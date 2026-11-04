@@ -4,7 +4,9 @@
 [![Swift](https://img.shields.io/badge/Swift-5.9+-orange.svg)](https://swift.org)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-LanRead is a SwiftUI reading app focused on EPUB reading, AI-assisted understanding, and private local-first data.
+LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books, highlight and annotate passages, track reading progress, and use AI summaries, translation, and explanations to explore what you read. Reading data is stored locally; AI features and optional Notion sync use the network.
+
+**Platforms:** iOS and iPadOS (this repository) · [Android source](https://github.com/visiontrail/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721) · [Website](https://isla-reader.top)
 
 ## README Languages
 
@@ -23,20 +25,6 @@ LanRead is a SwiftUI reading app focused on EPUB reading, AI-assisted understand
 - Primary format support: `EPUB` import from Files app
 - UI localizations in app bundle: English, Simplified Chinese, Japanese, Korean
 - Script default simulator (when no argument is passed): `iPhone 15 Pro`
-
-## Recent Progress (2026-03 Snapshot)
-
-- Reader stability updates around selection handling, page-edge interactions, and horizontal drift prevention.
-- Highlight workflow upgrades: multi-select merge, dedicated note editor behavior, and share-image export fallback for oversized cards.
-- AI interaction updates: multiline auto-resizing Ask-AI input and aligned action ordering for translate/explain/ask flows.
-- Metrics refinement: local-timezone window alignment (7-day/week/month) and split counters for summary vs skimming reader/AI events.
-- Skimming flow polish: interstitial timing tuned to chapter transitions with clearer readiness notices.
-
-## Validation Snapshot (2026-03-31)
-
-- `Isla ReaderTests`: 17 test files, 59 `@Test` cases.
-- `Isla ReaderUITests`: 2 UI smoke-test files.
-- `server/tests`: 5 backend pytest files.
 
 ## What Is Implemented
 
@@ -137,8 +125,8 @@ LanRead is a SwiftUI reading app focused on EPUB reading, AI-assisted understand
 ### 1) Clone and open
 
 ```bash
-git clone <your-repo-url>
-cd LanRead-ios
+git clone https://github.com/visiontrail/LanRead.git
+cd LanRead
 open "Isla Reader.xcodeproj"
 ```
 
@@ -219,6 +207,10 @@ See full server deployment/security details in [server/README.md](server/README.
 - AI permission and provider details are always available in `Settings > AI Data & Privacy`.
 - No account is required for local reading features.
 - You control export/import/reset from Settings.
+
+## Feedback
+
+Report bugs or request features in [GitHub Issues](https://github.com/visiontrail/LanRead/issues). Include the device, OS version, steps to reproduce, and any relevant logs without private book content or credentials.
 
 ## Related Docs
 

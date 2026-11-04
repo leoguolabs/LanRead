@@ -6,6 +6,8 @@
 
 LanRead는 SwiftUI 기반의 EPUB 리딩 앱으로, AI 기반 이해 보조와 로컬 우선 데이터 저장 방식을 중심으로 설계되었습니다.
 
+**플랫폼:** iOS 및 iPadOS (이 저장소) · [Android 소스](https://github.com/visiontrail/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721)
+
 ## README 언어
 
 - English: [README.md](README.md)
@@ -23,20 +25,6 @@ LanRead는 SwiftUI 기반의 EPUB 리딩 앱으로, AI 기반 이해 보조와 �
 - 가져오기 지원 포맷: Files 앱을 통한 `EPUB`
 - 앱 UI 현지화: 영어, 중국어(간체), 일본어, 한국어
 - 스크립트 기본 시뮬레이터(인자 생략 시): `iPhone 15 Pro`
-
-## 최근 진행 상황 (2026-03 스냅샷)
-
-- 리더 안정성 개선: 텍스트 선택 처리, 페이지 가장자리 상호작용, 가로 드리프트 방지 로직 보강.
-- 하이라이트 흐름 강화: 다중 선택 병합, 노트 편집 동작 개선, 대형 공유 카드 이미지 내보내기 폴백 추가.
-- AI 상호작용 개선: Ask AI 입력창 다중 줄 자동 크기 조절, 번역/설명/질문 동작 순서와 UX 정렬.
-- 메트릭 정교화: 로컬 타임존 기준 7일/주/월 윈도우 정렬, summary/skimming 리더·AI 이벤트 카운터 분리.
-- 스키밍 흐름 개선: 챕터 전환 안정화 후 인터스티셜 노출, 준비 상태 안내 메시지 명확화.
-
-## 검증 스냅샷 (2026-03-31)
-
-- `Isla ReaderTests`: 테스트 파일 17개, `@Test` 케이스 59개.
-- `Isla ReaderUITests`: UI 스모크 테스트 파일 2개.
-- `server/tests`: 백엔드 pytest 파일 5개.
 
 ## 구현된 기능
 
@@ -137,8 +125,8 @@ LanRead는 SwiftUI 기반의 EPUB 리딩 앱으로, AI 기반 이해 보조와 �
 ### 1) 클론 및 열기
 
 ```bash
-git clone <your-repo-url>
-cd LanRead-ios
+git clone https://github.com/visiontrail/LanRead.git
+cd LanRead
 open "Isla Reader.xcodeproj"
 ```
 
