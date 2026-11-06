@@ -6,7 +6,7 @@
 
 LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books, highlight and annotate passages, track reading progress, and use AI summaries, translation, and explanations to explore what you read. Reading data is stored locally; AI features and optional Notion sync use the network.
 
-**Platforms:** iOS and iPadOS (this repository) · [Android source](https://github.com/visiontrail/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721) · [Website](https://isla-reader.top)
+**Platforms:** iOS and iPadOS (this repository) · [Android source](https://github.com/leoguolabs/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721) · [Website](https://isla-reader.top)
 
 ## README Languages
 
@@ -125,7 +125,7 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 ### 1) Clone and open
 
 ```bash
-git clone https://github.com/visiontrail/LanRead.git
+git clone https://github.com/leoguolabs/LanRead.git
 cd LanRead
 open "Isla Reader.xcodeproj"
 ```
@@ -210,7 +210,7 @@ See full server deployment/security details in [server/README.md](server/README.
 
 ## Feedback
 
-Report bugs or request features in [GitHub Issues](https://github.com/visiontrail/LanRead/issues). Include the device, OS version, steps to reproduce, and any relevant logs without private book content or credentials.
+Report bugs or request features in [GitHub Issues](https://github.com/leoguolabs/LanRead/issues). Include the device, OS version, steps to reproduce, and any relevant logs without private book content or credentials.
 
 ## Related Docs
 

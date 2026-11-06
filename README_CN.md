@@ -6,7 +6,7 @@
 
 LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助理解与本地优先的数据体验。
 
-**平台：** iOS 和 iPadOS（本仓库） · [Android 源码](https://github.com/visiontrail/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721) · [官网](https://isla-reader.top)
+**平台：** iOS 和 iPadOS（本仓库） · [Android 源码](https://github.com/leoguolabs/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721) · [官网](https://isla-reader.top)
 
 ## README 语言版本
 
@@ -125,7 +125,7 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
 ### 1）克隆并打开工程
 
 ```bash
-git clone https://github.com/visiontrail/LanRead.git
+git clone https://github.com/leoguolabs/LanRead.git
 cd LanRead
 open "Isla Reader.xcodeproj"
 ```

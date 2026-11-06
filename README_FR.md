@@ -6,7 +6,7 @@
 
 LanRead est une application de lecture SwiftUI, centrée sur EPUB, l'assistance IA et un stockage local-first.
 
-**Plateformes :** iOS et iPadOS (ce dépôt) · [Code Android](https://github.com/visiontrail/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721)
+**Plateformes :** iOS et iPadOS (ce dépôt) · [Code Android](https://github.com/leoguolabs/LanRead-Android) · [App Store](https://apps.apple.com/us/app/lanread/id6759909721)
 
 ## Langues du README
 
@@ -125,7 +125,7 @@ LanRead est une application de lecture SwiftUI, centrée sur EPUB, l'assistance 
 ### 1) Cloner et ouvrir
 
 ```bash
-git clone https://github.com/visiontrail/LanRead.git
+git clone https://github.com/leoguolabs/LanRead.git
 cd LanRead
 open "Isla Reader.xcodeproj"
 ```
