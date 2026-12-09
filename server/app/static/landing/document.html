@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ doc.title }}</title>
+  <meta name="description" content="{{ doc.description }}" />
+  <meta name="theme-color" content="#0a0f18" />
+  <link rel="canonical" href="{{ canonical }}" />
+  {% for hreflang_code, href_url in hreflangs %}
+  <link rel="alternate" hreflang="{{ hreflang_code }}" href="{{ href_url }}" />
+  {% endfor %}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LanRead" />
+  <meta property="og:title" content="{{ doc.title }}" />
+  <meta property="og:description" content="{{ doc.description }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:locale" content="{{ og_locale }}" />
+  <meta property="og:image" content="{{ og_image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ doc.title }}" />
+  <meta name="twitter:description" content="{{ doc.description }}" />
+  <meta name="twitter:image" content="{{ og_image }}" />
+  <link rel="icon" href="/assets/lanread-icon.png" type="image/png" sizes="96x96" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/document.css" />
+  <script type="application/ld+json">{{ json_ld|safe }}</script>
+  {% if analytics_tags %}{{ analytics_tags|safe }}{% endif %}
+  <script defer src="/assets/seo-beacon.js"></script>
+</head>
+{% macro brand() -%}
+  <a class="brand" href="{{ home_href }}" aria-label="LanRead · {{ nav.home }}"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
+{%- endmacro %}
+{% macro page_links() -%}
+  {% for name, path in localized_paths.items() %}
+  <a href="{{ path }}"{% if name == page %} aria-current="page"{% endif %}>{{ nav[name] }}</a>
+  {% endfor %}
+{%- endmacro %}
+<body>
+  <div class="glow" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav">
+      {{ brand() }}
+      <nav class="links">{{ page_links() }}</nav>
+      <div class="right">
+        <nav class="lang" aria-label="{{ nav.language }}">
+          {% for item in language_switcher %}
+          <a href="{{ item.href }}" lang="{{ item.hreflang }}" hreflang="{{ item.hreflang }}" aria-label="{{ item.full }}"{% if item.active %} aria-current="true"{% endif %}>{{ item.short }}</a>
+          {% endfor %}
+        </nav>
+        <a class="btn primary sm" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="doc_header_{{ page }}">{{ nav.download }}</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="doc-intro">
+      <div>
+        <p class="mono doc-date">{{ doc.updated }}</p>
+        <h1>{{ doc.heading }}</h1>
+      </div>
+      <p class="doc-lead">{{ doc.lead }}</p>
+    </div>
+    <div class="doc-layout">
+      <nav class="contents" aria-label="{{ nav.contents }}">
+        <p class="mono">{{ nav.contents }}</p>
+        {% for id, section in doc.sections.items() %}
+        <a href="#{{ id }}">{{ section.title }}</a>
+        {% endfor %}
+      </nav>
+      <article>
+        {% for id, section in doc.sections.items() %}
+        <section id="{{ id }}" aria-labelledby="{{ id }}-title">
+          <h2 id="{{ id }}-title">{{ section.title }}</h2>
+          <ul>
+            {% for item in section['items'] %}
+            <li>{{ item|safe }}</li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endfor %}
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap fgrid">
+      {{ brand() }}
+      <nav class="flinks">
+        {{ page_links() }}
+        <a href="https://github.com/leoguolabs/LanRead" data-cta="github" data-cta-label="doc_footer_ios">GitHub</a>
+      </nav>
+      <span class="mono">© {{ year }} LanRead</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -6,6 +6,7 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from ..config import Settings, get_settings
+from ..admin_locale import render_admin
 from ..logging_utils import get_logger
 from ..update_policy_store import UpdatePolicy, get_update_policy_store
 from .metrics import require_dashboard_user
@@ -109,11 +110,11 @@ async def update_admin_update_policy(
 
 
 ADMIN_PAGE_HTML = """<!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LanRead Update Policy</title>
+  <title>{{ t("LanRead Update Policy") }}</title>
   <style>
     :root {
       --bg: #0b1021;
@@ -213,24 +214,28 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
 </head>
 <body>
   <main class="container">
+    <nav aria-label="{{ t('Language') }}" style="display:flex;gap:12px;justify-content:flex-end;margin:12px 0">
+        <a href="?lang=en" lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a>
+        <a href="?lang=hi" lang="hi"{% if lang == 'hi' %} aria-current="true"{% endif %}>हिन्दी</a>
+      </nav>
     <section class="card">
-      <h1>App Update Policy</h1>
-      <p>Configure soft/hard update prompts for iOS clients and publish without redeploying the app.</p>
+      <h1>{{ t("App Update Policy") }}</h1>
+      <p>{{ t("Configure soft/hard update prompts for iOS clients and publish without redeploying the app.") }}</p>
     </section>
 
     <section id="login-card" class="card">
-      <h2 style="margin:0 0 10px; font-size:18px;">Dashboard Login</h2>
+      <h2 style="margin:0 0 10px; font-size:18px;">{{ t("Dashboard Login") }}</h2>
       <form id="login-form" class="grid">
         <label>
-          Username
+          {{ t("Username") }}
           <input id="username" name="username" required autocomplete="username" />
         </label>
         <label>
-          Password
+          {{ t("Password") }}
           <input id="password" name="password" type="password" required autocomplete="current-password" />
         </label>
         <div class="actions">
-          <button class="btn-primary" type="submit">Sign In</button>
+          <button class="btn-primary" type="submit">{{ t("Sign In") }}</button>
         </div>
       </form>
       <div id="login-status" class="status"></div>
@@ -240,50 +245,50 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
       <form id="policy-form">
         <div class="checkbox" style="margin-bottom: 12px;">
           <input id="enabled" type="checkbox" />
-          <label for="enabled" style="display:inline; color:var(--text);">Enable update prompts</label>
+          <label for="enabled" style="display:inline; color:var(--text);">{{ t("Enable update prompts") }}</label>
         </div>
 
         <div class="grid">
           <label>
-            Mode
+            {{ t("Mode") }}
             <select id="mode">
-              <option value="soft">soft</option>
-              <option value="hard">hard</option>
+              <option value="soft">{{ t("soft") }}</option>
+              <option value="hard">{{ t("hard") }}</option>
             </select>
           </label>
           <label>
-            Remind Interval Hours
+            {{ t("Remind Interval Hours") }}
             <input id="remind_interval_hours" type="number" min="1" max="720" step="1" />
           </label>
           <label>
-            Latest Version
-            <input id="latest_version" placeholder="e.g. 1.1.0" />
+            {{ t("Latest Version") }}
+            <input id="latest_version" placeholder='{{ t("e.g. 1.1.0") }}' />
           </label>
           <label>
-            Minimum Supported Version
-            <input id="minimum_supported_version" placeholder="e.g. 1.0.0" />
+            {{ t("Minimum Supported Version") }}
+            <input id="minimum_supported_version" placeholder='{{ t("e.g. 1.0.0") }}' />
           </label>
         </div>
 
         <div class="grid" style="margin-top: 12px;">
           <label>
-            App Store URL
+            {{ t("App Store URL") }}
             <input id="app_store_url" placeholder="itms-apps://itunes.apple.com/app/id1234567890" />
           </label>
           <label>
-            Prompt Title
-            <input id="title" placeholder="Optional override title" />
+            {{ t("Prompt Title") }}
+            <input id="title" placeholder='{{ t("Optional override title") }}' />
           </label>
         </div>
 
         <label style="margin-top: 12px;">
-          Prompt Message
-          <textarea id="message" placeholder="Optional override message"></textarea>
+          {{ t("Prompt Message") }}
+          <textarea id="message" placeholder='{{ t("Optional override message") }}'></textarea>
         </label>
 
         <div class="actions" style="margin-top: 14px;">
-          <button class="btn-primary" type="submit">Save Policy</button>
-          <button class="btn-secondary" id="reload-button" type="button">Reload</button>
+          <button class="btn-primary" type="submit">{{ t("Save Policy") }}</button>
+          <button class="btn-secondary" id="reload-button" type="button">{{ t("Reload") }}</button>
         </div>
       </form>
 
@@ -293,6 +298,9 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
   </main>
 
   <script>
+    const locale = document.documentElement.lang;
+    const translations = {{ copy | tojson }};
+    const t = (label) => translations[label] ?? label;
     const loginCard = document.getElementById('login-card');
     const editorCard = document.getElementById('editor-card');
     const loginStatus = document.getElementById('login-status');
@@ -329,7 +337,7 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
       fields.message.value = policy.message || '';
       fields.app_store_url.value = policy.app_store_url || '';
       fields.remind_interval_hours.value = policy.remind_interval_hours ?? 24;
-      updatedAt.textContent = policy.updated_at ? `Last updated: ${new Date(policy.updated_at).toLocaleString()}` : '';
+      updatedAt.textContent = policy.updated_at ? `${t('Last updated:')} ${new Date(policy.updated_at).toLocaleString(locale)}` : '';
     };
 
     const collectPayload = () => ({
@@ -356,7 +364,7 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
     async function loadPolicy() {
       const res = await fetch('/admin/update-policy/config', { credentials: 'include' });
       if (res.status === 401) return { unauthorized: true };
-      if (!res.ok) throw new Error('Failed to load policy');
+      if (!res.ok) throw new Error(t('Failed to load policy'));
       return { data: await res.json() };
     }
 
@@ -369,7 +377,7 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
       });
       if (res.status === 401) return { unauthorized: true };
       if (!res.ok) {
-        let detail = 'Failed to save policy';
+        let detail = t('Failed to save policy');
         try {
           const parsed = await res.json();
           if (parsed.detail) detail = typeof parsed.detail === 'string' ? parsed.detail : JSON.stringify(parsed.detail);
@@ -394,21 +402,21 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
         }
         fillForm(loaded.data);
         setEditorVisible(true);
-        setStatus(policyStatus, 'Policy loaded.', 'ok');
+        setStatus(policyStatus, t('Policy loaded.'), 'ok');
       } catch (error) {
         setEditorVisible(false);
-        setStatus(loginStatus, error.message || 'Initialization failed.', 'error');
+        setStatus(loginStatus, error.message || t('Initialization failed.'), 'error');
       }
     }
 
     document.getElementById('login-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      setStatus(loginStatus, 'Signing in...', 'warn');
+      setStatus(loginStatus, t('Signing in...'), 'warn');
       const username = document.getElementById('username').value.trim();
       const password = document.getElementById('password').value;
       const ok = await login(username, password);
       if (!ok) {
-        setStatus(loginStatus, 'Login failed. Check credentials.', 'error');
+        setStatus(loginStatus, t('Login failed. Check credentials.'), 'error');
         return;
       }
       setStatus(loginStatus, '');
@@ -416,35 +424,35 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
     });
 
     document.getElementById('reload-button').addEventListener('click', async () => {
-      setStatus(policyStatus, 'Reloading...', 'warn');
+      setStatus(policyStatus, t('Reloading...'), 'warn');
       try {
         const loaded = await loadPolicy();
         if (loaded.unauthorized) {
           setEditorVisible(false);
-          setStatus(loginStatus, 'Session expired. Please sign in again.', 'warn');
+          setStatus(loginStatus, t('Session expired. Please sign in again.'), 'warn');
           return;
         }
         fillForm(loaded.data);
-        setStatus(policyStatus, 'Policy reloaded.', 'ok');
+        setStatus(policyStatus, t('Policy reloaded.'), 'ok');
       } catch (error) {
-        setStatus(policyStatus, error.message || 'Reload failed.', 'error');
+        setStatus(policyStatus, error.message || t('Reload failed.'), 'error');
       }
     });
 
     document.getElementById('policy-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      setStatus(policyStatus, 'Saving...', 'warn');
+      setStatus(policyStatus, t('Saving...'), 'warn');
       try {
         const saved = await savePolicy(collectPayload());
         if (saved.unauthorized) {
           setEditorVisible(false);
-          setStatus(loginStatus, 'Session expired. Please sign in again.', 'warn');
+          setStatus(loginStatus, t('Session expired. Please sign in again.'), 'warn');
           return;
         }
         fillForm(saved.data);
-        setStatus(policyStatus, 'Policy saved.', 'ok');
+        setStatus(policyStatus, t('Policy saved.'), 'ok');
       } catch (error) {
-        setStatus(policyStatus, error.message || 'Save failed.', 'error');
+        setStatus(policyStatus, error.message || t('Save failed.'), 'error');
       }
     });
 
@@ -456,5 +464,5 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
 
 
 @router.get("/admin/update-policy", response_class=HTMLResponse, include_in_schema=False)
-async def update_policy_admin_page() -> HTMLResponse:
-    return HTMLResponse(ADMIN_PAGE_HTML)
+async def update_policy_admin_page(lang: str = "en") -> HTMLResponse:
+    return render_admin(ADMIN_PAGE_HTML, lang)

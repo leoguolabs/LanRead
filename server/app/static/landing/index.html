@@ -1,2818 +1,1403 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ html_lang }}">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lan Read — Your first AI-powered reading companion</title>
-  <meta name="description" content="Lan Read turns ePub/txt into a conversational mentor on iOS and iPadOS: instant summaries, skimming, ask-while-reading, Notion export, privacy-first local storage." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700&family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f8f3e9;
-      --panel: rgba(255, 251, 245, 0.9);
-      --paper-edge: #e4d7c4;
-      --line: rgba(46,36,23,0.1);
-      --text: #16110c;
-      --muted: #645b52;
-      --accent: #16110c;
-      --radius: 18px;
-      --paper-shadow: 0 26px 80px rgba(79,60,34,0.12);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; color: var(--text);
-      background:
-        radial-gradient(circle at 50% -4%, rgba(255,255,255,0.92), rgba(255,255,255,0) 36%),
-        radial-gradient(circle at 14% 22%, rgba(188,166,136,0.24), rgba(188,166,136,0) 34%),
-        radial-gradient(circle at 86% 10%, rgba(159,138,113,0.14), rgba(159,138,113,0) 30%),
-        radial-gradient(circle at 50% 112%, rgba(255,255,255,0.66), rgba(255,255,255,0) 38%),
-        linear-gradient(180deg, #fcf9f2 0%, #f7f1e7 52%, #f0e7d9 100%);
-      font-family: "Epilogue", "DM Mono", system-ui, -apple-system, sans-serif;
-      min-height: 100vh; overflow-x: hidden;
-    }
-    .grain {
-      position: fixed; inset: -2%; pointer-events: none; opacity: 0.11;
-      background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.68' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0.04'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='0.95'/%3E%3C/svg%3E"),
-        linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0) 34%, rgba(112,86,56,0.025) 100%);
-      background-size: 300px 300px, 100% 100%;
-      mix-blend-mode: multiply; filter: contrast(103%) brightness(103%); z-index: 5;
-    }
-    .grid {
-      position: fixed; inset: -12% -10%; pointer-events: none; z-index: 1;
-      background:
-        radial-gradient(ellipse at 8% 42%, rgba(112,88,58,0.08) 0%, rgba(112,88,58,0) 50%),
-        radial-gradient(ellipse at 91% 14%, rgba(128,105,76,0.07) 0%, rgba(128,105,76,0) 46%),
-        radial-gradient(ellipse at 50% 115%, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0) 52%);
-      filter: blur(14px);
-      opacity: 0.78;
-    }
-    .grid::before,
-    .grid::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(126,102,72,0.11) 0%, rgba(126,102,72,0.035) 30%, rgba(126,102,72,0) 74%);
-      filter: blur(34px);
-    }
-    .grid::before {
-      left: -8%;
-      top: 18%;
-      width: min(42vw, 560px);
-      aspect-ratio: 1.9 / 1;
-    }
-    .grid::after {
-      right: -8%;
-      top: -2%;
-      width: min(40vw, 520px);
-      aspect-ratio: 1.95 / 1;
-      opacity: 0.62;
-    }
-    header {
-      position: sticky; top: 0; z-index: 10;
-      backdrop-filter: blur(18px);
-      background: rgba(251,247,239,0.72);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 10px 26px rgba(88,66,38,0.06);
-    }
-    nav {
-      max-width: 1180px; margin: 0 auto; padding: 14px 28px;
-      display: flex; align-items: center; justify-content: space-between; gap: 18px;
-      font-size: 14px; letter-spacing: 0.03em;
-    }
-    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-    .logo-wordmark {
-      display: inline-block;
-      font-family: "Newsreader", "Epilogue", serif;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .logo-wordmark.is-mixed-script {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.2em;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-    .logo-wordmark.is-mixed-script .latin {
-      font-family: "Newsreader", "Epilogue", serif;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      line-height: 1;
-    }
-    .logo-wordmark.is-mixed-script .separator {
-      font-family: "Newsreader", "Epilogue", serif;
-      letter-spacing: 0.14em;
-      line-height: 1;
-      transform: translateY(-0.01em);
-    }
-    .logo-wordmark.is-mixed-script .cjk {
-      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-      letter-spacing: 0.03em;
-      line-height: 1;
-      transform: translateY(-0.05em);
-    }
-    .logo .dot { width: 12px; height: 12px; border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 0 6px rgba(0,0,0,0.05); }
-    .nav-links { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-    .lang-switch { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
-    .lang-switch select {
-      padding: 7px 10px; border-radius: 12px; border: 1px solid var(--line);
-      background: var(--panel); color: var(--text); font-size: 13px;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      vertical-align: middle;
-      line-height: 1;
-      padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; transition: border .3s, color .3s, background .3s;
-    }
-    .pill:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,0,0,0.03); }
-    .hero {
-      position: relative; z-index: 2; max-width: 1180px; margin: 80px auto 120px; padding: 0 28px;
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center;
-    }
-    .halo {
-      position: absolute; inset: 12% auto auto -10%; width: 520px; height: 520px;
-      background: radial-gradient(circle at 40% 40%, rgba(0,0,0,0.10), transparent 52%),
-                  radial-gradient(circle at 68% 54%, rgba(0,0,0,0.06), transparent 60%);
-      filter: blur(32px); opacity: 0.6; pointer-events: none;
-    }
-    h1 {
-      font-size: clamp(42px, 4vw, 64px); line-height: 1.06; margin: 0 0 18px;
-      letter-spacing: -0.02em;
-      font-family: "Newsreader", "Epilogue", serif;
-    }
-    .lead { color: var(--muted); max-width: 540px; font-size: 17px; line-height: 1.7; margin-bottom: 22px; }
-    .vision { color: var(--muted); font-size: 16px; margin-top: 18px; line-height: 1.6; max-width: 620px; }
-    #features-privacy-note {
-      max-width: none;
-      width: 100%;
-    }
-    .cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .btn {
-      padding: 14px 22px; border-radius: 14px; border: 1px solid var(--accent);
-      color: #ffffff; background: var(--accent); font-weight: 600; text-decoration: none;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.16); transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
-    }
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(0,0,0,0.20); }
-    .ghost { background: transparent; color: var(--accent); border-color: var(--line); box-shadow: none; }
-    .ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(0,0,0,0.05); }
-    .book-hero {
-      position: relative;
-      padding: 10px 4px 12px;
-    }
-    .book-3d {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 5 / 3.7;
-      perspective: 1800px;
-      filter: drop-shadow(0 30px 50px rgba(0,0,0,0.14));
-    }
-    .book-cover {
-      position: absolute;
-      inset: 0;
-      border-radius: 18px 10px 10px 18px;
-      border: 1px solid rgba(18,15,12,0.32);
-      background:
-        radial-gradient(circle at 20% 12%, rgba(255,255,255,0.14), transparent 48%),
-        linear-gradient(135deg, #4a3c2a 0%, #2d2318 44%, #1f1911 100%);
-      color: #f7f0e2;
-      padding: clamp(18px, 2.2vw, 30px);
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      transition: transform 1s cubic-bezier(0.2, 0.75, 0.1, 1), box-shadow .8s ease, opacity .8s ease;
-      box-shadow:
-        inset 0 0 0 1px rgba(247,240,226,0.08),
-        inset 12px 0 30px rgba(0,0,0,0.35),
-        0 12px 24px rgba(0,0,0,0.3);
-      overflow: hidden;
-      z-index: 6;
-    }
-    .book-3d.is-open .book-cover {
-      transform: rotateY(-168deg);
-      opacity: 0.1;
-      box-shadow:
-        inset 0 0 0 1px rgba(247,240,226,0.04),
-        inset 16px 0 38px rgba(0,0,0,0.45),
-        0 0 0 rgba(0,0,0,0);
-      pointer-events: none;
-    }
-    .book-cover::before {
-      content: "";
-      position: absolute;
-      inset: 14px;
-      border: 1px solid rgba(247,240,226,0.24);
-      border-radius: 10px;
-    }
-    .book-cover::after {
-      content: "";
-      position: absolute;
-      inset: -30% -10% auto auto;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255,255,255,0.16), transparent 70%);
-      transform: rotate(-18deg);
-      pointer-events: none;
-    }
-    .cover-kicker {
-      margin: 0;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: rgba(247,240,226,0.82);
-    }
-    .book-cover h1 {
-      margin: 16px 0 14px;
-      font-size: clamp(28px, 3.2vw, 40px);
-      line-height: 1;
-      max-width: min(22ch, calc(100% - 22px));
-      text-wrap: balance;
-      color: #f9f3e8;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.24);
-    }
-    .cover-strip {
-      display: grid;
-      gap: 8px;
-      max-width: 260px;
-    }
-    .cover-strip span {
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      padding: 4px 10px 5px;
-      border-radius: 999px;
-      border: 1px solid rgba(247,240,226,0.28);
-      background: rgba(255,255,255,0.05);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(247,240,226,0.92);
-    }
-    .cover-emboss {
-      position: absolute;
-      left: clamp(20px, 2.8vw, 34px);
-      right: 120px;
-      bottom: 18px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(247,240,226,0.22);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(247,240,226,0.74);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cover-open-corner {
-      position: absolute;
-      right: 14px;
-      bottom: 12px;
-      width: 92px;
-      height: 82px;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      cursor: pointer;
-      color: #fbf6ea;
-      font-family: inherit;
-    }
-    .cover-open-corner::before {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 0;
-      height: 0;
-      border-left: 56px solid transparent;
-      border-top: 56px solid transparent;
-      border-right: 0;
-      border-bottom: 56px solid rgba(251,246,234,0.22);
-      filter: drop-shadow(-2px -2px 6px rgba(0,0,0,0.24));
-      transform-origin: right bottom;
-      animation: cornerFlap 1.3s ease-in-out infinite;
-      transition: border-bottom-color .25s ease;
-    }
-    .cover-open-corner::after {
-      content: "↗";
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      font-size: 20px;
-      opacity: 0.9;
-      transform: translateY(0);
-      animation: arrowHint 1.2s ease-in-out infinite;
-    }
-    .cover-open-corner span {
-      position: absolute;
-      right: 12px;
-      bottom: 56px;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      font-family: "DM Mono", monospace;
-    }
-    .cover-open-corner:hover::before { border-bottom-color: rgba(251,246,234,0.34); }
-    .book-interior {
-      position: absolute;
-      inset: 0;
-      border-radius: 10px 16px 16px 10px;
-      border: 1px solid rgba(20,20,20,0.16);
-      background:
-        linear-gradient(90deg, rgba(10,10,10,0.16) 0, rgba(10,10,10,0.03) 6%, transparent 14%),
-        linear-gradient(180deg, #fffdf8, #f7f1e4);
-      overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45), 0 16px 40px rgba(0,0,0,0.1);
-      opacity: 0;
-      transform: scale(0.985);
-      transition: opacity .35s ease, transform .35s ease;
-    }
-    .book-3d.is-open .book-interior {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .book-spine {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: -10px;
-      width: 18px;
-      border-radius: 14px 0 0 14px;
-      background: linear-gradient(180deg, #382d1f, #271e14);
-      border: 1px solid rgba(18,15,12,0.34);
-      box-shadow: inset -2px 0 6px rgba(0,0,0,0.4);
-    }
-    .book-pages {
-      position: absolute;
-      inset: 14px 16px 60px;
-      border-radius: 8px;
-      background:
-        linear-gradient(90deg, rgba(20,20,20,0.08), transparent 6%),
-        linear-gradient(180deg, #fffef9, #faf3e7);
-      border: 1px solid rgba(20,20,20,0.1);
-      overflow: hidden;
-    }
-    .book-pages::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(70,62,46,0.08) 1px, transparent 1px);
-      background-size: 100% 35px;
-      opacity: 0.72;
-      pointer-events: none;
-    }
-    .book-page {
-      position: absolute;
-      inset: 0;
-      padding: 18px 20px 20px;
-      opacity: 0;
-      transform: translateX(18px) scale(0.99);
-      pointer-events: none;
-      transition: opacity .32s ease, transform .38s ease;
-    }
-    .book-page.is-active {
-      opacity: 1;
-      transform: translateX(0) scale(1);
-      pointer-events: auto;
-    }
-    .book-page.page-out-next { animation: pageOutNext .42s cubic-bezier(0.39, 0.05, 0.52, 0.97) forwards; }
-    .book-page.page-out-prev { animation: pageOutPrev .42s cubic-bezier(0.39, 0.05, 0.52, 0.97) forwards; }
-    .book-page.page-in-next { animation: pageInNext .42s cubic-bezier(0.29, 0.75, 0.27, 1) forwards; }
-    .book-page.page-in-prev { animation: pageInPrev .42s cubic-bezier(0.29, 0.75, 0.27, 1) forwards; }
-    .book-page-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-      position: relative;
-      z-index: 1;
-    }
-    .ink-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 5px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(20,20,20,0.17);
-      background: rgba(20,20,20,0.04);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #3f3a34;
-    }
-    .ink-meta {
-      font-family: "DM Mono", monospace;
-      font-size: 11px;
-      color: #6b665f;
-      letter-spacing: 0.04em;
-    }
-    .book-page h3 {
-      margin: 0 0 8px;
-      font-size: clamp(20px, 2vw, 26px);
-      line-height: 1.15;
-      font-family: "Newsreader", serif;
-      position: relative;
-      z-index: 1;
-    }
-    .book-page p {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.62;
-      color: #454038;
-      position: relative;
-      z-index: 1;
-    }
-    .streaming-block {
-      margin-top: 14px;
-      padding: 13px 14px;
-      border: 1px solid rgba(20,20,20,0.12);
-      border-radius: 10px;
-      background: rgba(255,255,255,0.7);
-      min-height: 122px;
-    }
-    .streaming-text {
-      white-space: pre-wrap;
-      min-height: 86px;
-    }
-    .streaming-text.is-typing::after {
-      content: "▋";
-      margin-left: 3px;
-      animation: blinkCursor 0.8s steps(1, end) infinite;
-    }
-    .page-pill-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .page-pill {
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1px solid rgba(20,20,20,0.14);
-      background: rgba(255,255,255,0.58);
-      font-size: 13px;
-      color: #4e473d;
-    }
-    .page-illustration {
-      margin-top: 14px;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid rgba(20,20,20,0.14);
-      background: rgba(255,255,255,0.62);
-    }
-    .page-illustration img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid rgba(20,20,20,0.1);
-      background: linear-gradient(180deg, #fbf5e9, #f2e8d4);
-    }
-    .storage-sheet-stack {
-      position: relative;
-      margin-top: 4px;
-      isolation: isolate;
-    }
-    .storage-sheet-stack::before,
-    .storage-sheet-stack::after {
-      content: "";
-      position: absolute;
-      inset: 4px 8px -4px;
-      border-radius: 11px;
-      border: 1px solid rgba(20,20,20,0.1);
-      pointer-events: none;
-    }
-    .storage-sheet-stack::before {
-      z-index: -2;
-      background: linear-gradient(180deg, #f1e7d4, #eadfcb);
-      transform: rotate(-1deg);
-      opacity: 0.88;
-      box-shadow: 0 14px 26px rgba(25,18,7,0.08);
-    }
-    .storage-sheet-stack::after {
-      z-index: -1;
-      background: linear-gradient(180deg, #f8efdf, #efe3d0);
-      transform: rotate(0.9deg) translateY(2px);
-      opacity: 0.85;
-    }
-    .storage-sheet {
-      border-radius: 11px;
-      border: 1px solid rgba(20,20,20,0.16);
-      background:
-        linear-gradient(90deg, rgba(20,20,20,0.08), transparent 6%),
-        linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,240,226,0.93));
-      padding: 12px 12px 11px;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.58), 0 7px 20px rgba(20,16,8,0.08);
-      position: relative;
-      overflow: hidden;
-    }
-    .storage-sheet::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(58,50,40,0.09) 1px, transparent 1px);
-      background-size: 100% 32px;
-      opacity: 0.38;
-      pointer-events: none;
-    }
-    .storage-sheet h3,
-    .storage-sheet > p,
-    .storage-summary-card {
-      position: relative;
-      z-index: 1;
-    }
-    .storage-sheet > p {
-      margin-bottom: 9px;
-      font-size: 14px;
-      line-height: 1.55;
-    }
-    .storage-summary-card {
-      border-radius: 10px;
-      border: 1px solid rgba(20,20,20,0.13);
-      background: rgba(255,255,255,0.65);
-      padding: 10px 10px 9px;
-    }
-    .storage-summary-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: "DM Mono", monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #625a4d;
-    }
-    .storage-led {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 30% 30%, #f8f2e7 0 25%, #7e7466 55%, #5d5549 100%);
-      box-shadow: 0 0 0 2px rgba(20,20,20,0.09);
-      flex-shrink: 0;
-    }
-    .storage-chip-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 7px;
-      margin-top: 9px;
-    }
-    .storage-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(20,20,20,0.12);
-      background: rgba(255,255,255,0.64);
-      font-size: 12px;
-      line-height: 1.32;
-      color: #514a3f;
-    }
-    .storage-chip::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: #62594c;
-      box-shadow: 0 0 0 2px rgba(98,89,76,0.12);
-      flex-shrink: 0;
-    }
-    .export-sheet-stack {
-      position: relative;
-      margin-top: 4px;
-      isolation: isolate;
-    }
-    .export-sheet-stack::before,
-    .export-sheet-stack::after {
-      content: "";
-      position: absolute;
-      inset: 4px 8px -4px;
-      border-radius: 11px;
-      border: 1px solid rgba(20,20,20,0.1);
-      pointer-events: none;
-    }
-    .export-sheet-stack::before {
-      z-index: -2;
-      background: linear-gradient(180deg, #efe2ca, #e7d7bd);
-      transform: rotate(0.85deg);
-      opacity: 0.9;
-      box-shadow: 0 12px 22px rgba(27,18,8,0.08);
-    }
-    .export-sheet-stack::after {
-      z-index: -1;
-      background: linear-gradient(180deg, #f8eedb, #efe3cd);
-      transform: rotate(-0.9deg) translateY(2px);
-      opacity: 0.84;
-    }
-    .export-sheet {
-      border-radius: 11px;
-      border: 1px solid rgba(20,20,20,0.16);
-      background:
-        linear-gradient(90deg, rgba(20,20,20,0.08), transparent 6%),
-        linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,239,223,0.93));
-      padding: 12px 12px 11px;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.58), 0 7px 20px rgba(20,16,8,0.08);
-      position: relative;
-      overflow: hidden;
-    }
-    .export-sheet::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(58,50,40,0.085) 1px, transparent 1px);
-      background-size: 100% 30px;
-      opacity: 0.36;
-      pointer-events: none;
-    }
-    .export-sheet h3,
-    .export-sheet > p,
-    .export-flow,
-    .export-track {
-      position: relative;
-      z-index: 1;
-    }
-    .export-sheet > p {
-      margin-bottom: 9px;
-      font-size: 14px;
-      line-height: 1.52;
-    }
-    .export-flow {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 7px;
-      align-items: stretch;
-      margin-bottom: 8px;
-    }
-    .export-flow-item {
-      border-radius: 9px;
-      border: 1px solid rgba(20,20,20,0.14);
-      background: rgba(255,255,255,0.68);
-      padding: 8px 8px 7px;
-      min-width: 0;
-    }
-    .export-flow-key {
-      display: block;
-      font-family: "DM Mono", monospace;
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #655d50;
-    }
-    .export-chip-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .export-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 7px;
-      border-radius: 999px;
-      border: 1px solid rgba(20,20,20,0.14);
-      background: rgba(255,255,255,0.75);
-      font-size: 11px;
-      line-height: 1;
-      color: #4f473d;
-    }
-    .export-flow-divider {
-      align-self: center;
-      font-family: "DM Mono", monospace;
-      font-size: 14px;
-      color: #73695a;
-      letter-spacing: 0.02em;
-      padding: 0 1px;
-    }
-    .notion-target p {
-      margin: 6px 0 0;
-      font-size: 11px;
-      line-height: 1.36;
-      color: #564e43;
-    }
-    .export-track {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-    }
-    .export-track-item {
-      padding: 6px 7px;
-      border-radius: 8px;
-      border: 1px dashed rgba(20,20,20,0.2);
-      background: rgba(255,255,255,0.62);
-      font-size: 11px;
-      line-height: 1.25;
-      color: #51493e;
-      text-align: center;
-    }
-    .illustration-caption {
-      margin: 8px 2px 0;
-      font-size: 12px;
-      line-height: 1.45;
-      color: #625a4e;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-    .book-foot {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 10px;
-      display: grid;
-      grid-template-columns: 96px 1fr 96px;
-      align-items: end;
-      gap: 6px;
-    }
-    .page-corner {
-      border: none;
-      position: relative;
-      height: 46px;
-      width: 96px;
-      background: transparent;
-      cursor: pointer;
-      font-family: "DM Mono", monospace;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-size: 11px;
-      color: #4e4639;
-      transition: transform .2s ease, opacity .2s ease;
-    }
-    .page-corner span {
-      position: absolute;
-      bottom: 5px;
-      left: 14px;
-      right: 14px;
-      text-align: center;
-      z-index: 2;
-    }
-    .page-corner::before {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      width: 0;
-      height: 0;
-      border-style: solid;
-      transition: filter .25s ease, transform .25s ease;
-    }
-    .page-corner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0 2px, transparent 2px 5px);
-      opacity: 0;
-      transition: opacity .25s ease;
-    }
-    .page-corner.prev::before {
-      left: 0;
-      border-width: 46px 0 0 68px;
-      border-color: transparent transparent transparent rgba(228,216,198,0.95);
-      animation: footHintPrev 1.4s ease-in-out infinite;
-    }
-    .page-corner.next::before {
-      right: 0;
-      border-width: 0 68px 46px 0;
-      border-color: transparent rgba(228,216,198,0.95) transparent transparent;
-      animation: footHintNext 1.4s ease-in-out infinite;
-    }
-    .page-corner:hover {
-      transform: translateY(-2px);
-    }
-    .page-corner:hover::after { opacity: 0.45; }
-    .page-corner:hover::before { filter: brightness(1.06); }
-    .page-corner:disabled {
-      opacity: 0.38;
-      cursor: default;
-      transform: none;
-    }
-    .page-corner:disabled::before {
-      animation: none;
-    }
-    .page-counter {
-      text-align: center;
-      font-family: "DM Mono", monospace;
-      font-size: 12px;
-      color: #6f685e;
-      letter-spacing: 0.08em;
-      padding-bottom: 3px;
-    }
-    .book-hidden-subtitle {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      border: 0;
-      clip: rect(0 0 0 0);
-      overflow: hidden;
-    }
-    @keyframes pageOutNext {
-      0% { transform: translateX(0) rotateY(0deg); opacity: 1; }
-      100% { transform: translateX(-26px) rotateY(-8deg); opacity: 0; }
-    }
-    @keyframes pageOutPrev {
-      0% { transform: translateX(0) rotateY(0deg); opacity: 1; }
-      100% { transform: translateX(26px) rotateY(8deg); opacity: 0; }
-    }
-    @keyframes pageInNext {
-      0% { transform: translateX(26px) rotateY(8deg); opacity: 0; }
-      100% { transform: translateX(0) rotateY(0); opacity: 1; }
-    }
-    @keyframes pageInPrev {
-      0% { transform: translateX(-26px) rotateY(-8deg); opacity: 0; }
-      100% { transform: translateX(0) rotateY(0); opacity: 1; }
-    }
-    @keyframes blinkCursor {
-      0%, 48% { opacity: 1; }
-      49%, 100% { opacity: 0; }
-    }
-    @keyframes cornerFlap {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(-8deg) scale(1.02); }
-    }
-    @keyframes arrowHint {
-      0%, 100% { transform: translateY(0); opacity: 0.92; }
-      50% { transform: translateY(-5px); opacity: 1; }
-    }
-    @keyframes footHintPrev {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translate(-3px, -2px); }
-    }
-    @keyframes footHintNext {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translate(3px, -2px); }
-    }
-    .stat-card {
-      border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 18px 20px; background: var(--panel); backdrop-filter: blur(6px);
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 14px;
-      box-shadow: var(--paper-shadow);
-    }
-    .stat { display: flex; flex-direction: column; gap: 4px; }
-    .stat strong { font-size: 18px; color: var(--accent); letter-spacing: 0.01em; }
-    .monocard {
-      border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 24px; background: linear-gradient(120deg, rgba(0,0,0,0.02), rgba(0,0,0,0));
-      position: relative; overflow: hidden;
-    }
-    .monocard::before {
-      content: ""; position: absolute; inset: 16px; border: 1px dashed var(--line); border-radius: var(--radius);
-      mask-image: radial-gradient(circle at 50% 50%, rgba(0,0,0,0.9), rgba(0,0,0,0.2));
-    }
-    .outline-hero {
-      width: 100%;
-      aspect-ratio: 4/3;
-      border: none;
-      border-radius: 22px;
-      position: relative;
-      overflow: visible;
-      background: transparent;
-      box-shadow: none;
-      isolation: isolate;
-      padding: 6px 6px 10px;
-    }
-    .outline-hero::before,
-    .outline-hero::after {
-      content: "";
-      position: absolute;
-      inset: 12px;
-      border-radius: 16px;
-      pointer-events: none;
-    }
-    .outline-hero::before {
-      border: none;
-      display: none;
-      z-index: -1;
-    }
-    .outline-hero::after {
-      inset: auto 18px 12px;
-      height: 26px;
-      background: linear-gradient(90deg, rgba(20,20,20,0.16) 0, rgba(20,20,20,0.03) 60%, transparent 100%);
-      filter: blur(10px);
-      opacity: 0.38;
-      display: none;
-      z-index: -1;
-    }
-    .fan-stage {
-      position: relative;
-      width: 100%;
-      min-height: clamp(300px, 32vw, 390px);
-      perspective: 1800px;
-      cursor: pointer;
-    }
-    .fan-glow {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(circle at 74% 78%, rgba(30,24,14,0.07), transparent 44%);
-      transition: transform .28s ease;
-    }
-    .fan-card {
-      position: absolute;
-      left: 28%;
-      bottom: 8px;
-      width: min(48%, 211px);
-      aspect-ratio: 390 / 844;
-      border-radius: 28px;
-      overflow: hidden;
-      border: 1px solid rgba(21,18,13,0.34);
-      background: #111;
-      box-shadow:
-        0 16px 32px rgba(16,12,6,0.25),
-        0 6px 14px rgba(16,12,6,0.2);
-      transform-origin: 10% 92%;
-      opacity: 0;
-      transition:
-        transform .62s cubic-bezier(0.24, 0.74, 0.12, 1),
-        opacity .42s ease,
-        filter .42s ease,
-        box-shadow .42s ease;
-      backface-visibility: hidden;
-      pointer-events: none;
-    }
-    .fan-card::before {
-      content: "";
-      position: absolute;
-      top: 9px;
-      left: 50%;
-      width: 34%;
-      height: 4px;
-      transform: translateX(-50%);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.28);
-      z-index: 2;
-    }
-    .fan-card img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center center;
-    }
-    .fan-card.is-visible {
-      opacity: 1;
-      filter: saturate(1.04);
-    }
-    .fan-card.is-active {
-      box-shadow:
-        0 24px 44px rgba(12,8,3,0.32),
-        0 10px 18px rgba(12,8,3,0.2);
-    }
-    .fan-card.is-flipping {
-      animation: fanFlip .46s cubic-bezier(0.22, 0.75, 0.18, 1) forwards;
-    }
-    @keyframes fanFlip {
-      0% { filter: brightness(1); }
-      100% { filter: brightness(0.84); opacity: 0.04; }
-    }
-    .section { max-width: 1180px; margin: 0 auto 120px; padding: 0 28px; position: relative; z-index: 2; }
-    .section h2 { font-size: 26px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
-    .feature { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: var(--panel); min-height: 170px; box-shadow: 0 16px 40px rgba(0,0,0,0.06); position: relative; }
-    .feature h3 { margin: 0 0 10px; font-size: 18px; letter-spacing: 0.01em; color: var(--text); display: flex; align-items: center; gap: 10px; }
-    .feature p { margin: 0; color: var(--muted); line-height: 1.6; }
-    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(20,20,20,0.06); border: 1px solid var(--line); color: var(--muted); font-size: 12px; letter-spacing: 0.02em; }
-    .timeline {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
-    }
-    .step {
-      padding: 18px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: linear-gradient(100deg, rgba(0,0,0,0.02), rgba(0,0,0,0));
-      position: relative;
-    }
-    .step::after {
-      content: ""; position: absolute; inset: 12px; border: 1px dashed var(--line); border-radius: var(--radius);
-      opacity: 0.5;
-    }
-    .step span { display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center;
-      border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
-    footer {
-      border-top: 1px solid var(--line); padding: 30px 28px 60px; color: var(--muted); background: rgba(251,247,239,0.66);
-      position: relative; z-index: 2;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ seo.title }}</title>
+<meta name="description" content="{{ seo.description }}" />
+<meta name="theme-color" content="#0a0f18" />
+<link rel="canonical" href="{{ canonical }}" />
+{% for hreflang_code, href_url in hreflangs %}
+<link rel="alternate" hreflang="{{ hreflang_code }}" href="{{ href_url }}" />
+{% endfor %}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="LanRead" />
+<meta property="og:title" content="{{ seo.title }}" />
+<meta property="og:description" content="{{ seo.description }}" />
+<meta property="og:url" content="{{ canonical }}" />
+<meta property="og:locale" content="{{ og_locale }}" />
+<meta property="og:image" content="{{ og_image }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="{{ seo.title }}" />
+<meta name="twitter:description" content="{{ seo.description }}" />
+<meta name="twitter:image" content="{{ og_image }}" />
+<link rel="icon" href="/assets/lanread-icon.png" type="image/png" sizes="96x96" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/site.css" />
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% if analytics_tags %}{{ analytics_tags|safe }}{% endif %}
+<script defer src="/assets/seo-beacon.js"></script>
+<style>
+/* Hero */
+.hero{
+  position:relative;
+  padding:92px 0 88px;
+  display:grid;
+  grid-template-columns:1.04fr .96fr;
+  gap:64px;
+  align-items:center;
+}
+.pill{
+  display:inline-flex;
+  gap:10px;
+  align-items:center;
+  padding:6px 15px 6px 7px;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.025);
+  border-radius:999px;
+  font-size:13px;
+  color:var(--text-soft);
+  margin-bottom:28px;
+  backdrop-filter:blur(8px);
+}
+.pill b{
+  background:var(--amber-soft);
+  color:var(--amber-bright);
+  font:500 11px var(--mono);
+  padding:4px 9px;
+  border-radius:999px;
+  letter-spacing:.08em;
+}
+h1{
+  font-family:var(--serif);
+  font-weight:350;
+  font-size:clamp(50px,7.2vw,98px);
+  line-height:.96;
+  letter-spacing:-.038em;
+  text-wrap:balance;
+}
+:lang(zh) h1,:lang(ja) h1,:lang(ko) h1{
+  line-height:1.08;
+  letter-spacing:-.02em;
+}
+h1 em{font-weight:300}
+.lede{
+  margin:28px 0 38px;
+  font-size:19.5px;
+  line-height:1.68;
+  color:var(--text-soft);
+  max-width:520px;
+}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.meta{
+  display:flex;
+  gap:34px;
+  margin-top:46px;
+  padding-top:26px;
+  border-top:1px solid var(--line);
+  flex-wrap:wrap;
+}
+.meta div{font-size:13.5px;color:var(--mute)}
+.meta strong{
+  display:block;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:28px;
+  line-height:1.15;
+  color:var(--text);
+  margin-bottom:2px;
+}
 
-    .paper-sheet {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px 26px 30px;
-      box-shadow: var(--paper-shadow);
-      position: relative;
-      overflow: hidden;
-    }
-    .paper-sheet::after {
-      content: ""; position: absolute; inset: 12px; border-radius: 14px; border: 1px dashed rgba(20,20,20,0.06);
-      pointer-events: none;
-    }
-    .paper-sheet.ruled {
-      background-image: linear-gradient(rgba(20,20,20,0.04) 1px, transparent 1px);
-      background-size: 100% 46px;
-    }
-    .paper-sheet .note-tab {
-      position: absolute; left: -12px; top: 22px; width: 22px; height: 82px;
-      background: linear-gradient(180deg, #d5c9b1, #e7dbc5);
-      border: 1px solid rgba(20,20,20,0.15);
-      border-radius: 10px 6px 6px 10px;
-      box-shadow: 6px 12px 20px rgba(0,0,0,0.10);
-    }
-    .paper-edge {
-      position: absolute; inset: 18px -18px auto auto; height: 20px; background:
-        linear-gradient(90deg, rgba(20,20,20,0.10) 32%, transparent 32%),
-        var(--paper-edge);
-      border-radius: 999px; opacity: 0.65;
-    }
-    .bookmark {
-      position: absolute; right: 16px; top: -10px; width: 44px; height: 70px;
-      background: linear-gradient(180deg, #111, #2b2b2b);
-      clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
-      box-shadow: 0 12px 26px rgba(0,0,0,0.16);
-    }
-    .bookmark::after {
-      content: "lan"; position: absolute; inset: 0; display: grid; place-items: center;
-      color: #fff; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-      font-family: "DM Mono", monospace;
-    }
-    .privacy-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: var(--muted); line-height: 1.6; }
-    .download-sheet {
-      padding: 26px;
-    }
-    .download-panel-kicker,
-    .download-panel-title {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      border: 0;
-      clip: rect(0 0 0 0);
-      overflow: hidden;
-    }
-    .download-card-kicker {
-      margin: 0;
-      font-family: "DM Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .download-panel {
-      position: relative;
-      min-height: 448px;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 20px;
-      overflow: hidden;
-      background:
-        linear-gradient(160deg, rgba(255,255,255,0.58), rgba(243,233,217,0.62)),
-        rgba(255,251,245,0.74);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.44);
-    }
-    .download-panel::before,
-    .download-panel::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(18px);
-    }
-    .download-panel::before {
-      left: -6%;
-      top: -10%;
-      width: 180px;
-      height: 180px;
-      background: radial-gradient(circle, rgba(205,183,154,0.3), rgba(205,183,154,0));
-    }
-    .download-panel::after {
-      right: -4%;
-      bottom: -16%;
-      width: 220px;
-      height: 220px;
-      background: radial-gradient(circle, rgba(126,102,72,0.16), rgba(126,102,72,0));
-    }
-    .download-switch {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .download-switch-item {
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,0.52);
-      border-radius: 999px;
-      padding: 10px 14px;
-      font: inherit;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      color: var(--muted);
-      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
-    }
-    .download-switch-item::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: rgba(22,17,12,0.18);
-      box-shadow: 0 0 0 4px rgba(22,17,12,0.05);
-    }
-    .download-switch-item.is-active {
-      color: var(--accent);
-      background: rgba(22,17,12,0.06);
-      border-color: rgba(22,17,12,0.18);
-      transform: translateY(-1px);
-    }
-    .download-switch-item.is-active::before {
-      background: var(--accent);
-      box-shadow: 0 0 0 5px rgba(22,17,12,0.08);
-    }
-    .download-stage {
-      position: relative;
-      min-height: 350px;
-    }
-    .download-card {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      grid-template-columns: minmax(320px, 520px) minmax(220px, 280px);
-      justify-content: center;
-      gap: clamp(20px, 2.8vw, 40px);
-      align-items: center;
-      border: 1px solid rgba(22,17,12,0.12);
-      border-radius: 24px;
-      padding: 22px;
-      background: rgba(255,255,255,0.72);
-      box-shadow: 0 22px 48px rgba(54,39,16,0.08);
-      opacity: 0;
-      transform: translateY(12px) scale(0.985);
-      pointer-events: none;
-      transition: opacity .28s ease, transform .34s ease;
-    }
-    .download-card.is-active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-    .download-card-copy {
-      display: grid;
-      align-content: start;
-      gap: 10px;
-      min-width: 0;
-      max-width: 34rem;
-    }
-    .download-card-copy h3 {
-      margin: 0;
-      font-size: clamp(28px, 2.6vw, 36px);
-      line-height: 1.06;
-      letter-spacing: -0.03em;
-      font-family: "Newsreader", "Epilogue", serif;
-      max-width: none;
-      text-wrap: balance;
-    }
-    .download-card-copy p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.62;
-      max-width: 34ch;
-    }
-    .download-card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-top: 4px;
-    }
-    .download-badge-link,
-    .download-badge-disabled {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      transition: transform .2s ease, filter .2s ease, opacity .2s ease;
-    }
-    .download-badge-link:hover {
-      transform: translateY(-1px);
-      filter: drop-shadow(0 10px 18px rgba(43,33,24,0.12));
-    }
-    .download-badge-link:focus-visible,
-    .download-badge-disabled:focus-visible {
-      outline: 2px solid rgba(22,17,12,0.36);
-      outline-offset: 4px;
-      border-radius: 14px;
-    }
-    .download-badge-link img,
-    .download-badge-disabled img {
-      display: block;
-      width: auto;
-      height: 52px;
-      max-width: 100%;
-    }
-    .download-badge-disabled {
-      opacity: 0.58;
-      cursor: not-allowed;
-    }
-    .download-badge-disabled::after {
-      content: attr(data-status);
-      position: absolute;
-      right: 10px;
-      bottom: -9px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(22,17,12,0.14);
-      background: rgba(255,251,245,0.96);
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.2;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      box-shadow: 0 6px 14px rgba(43,33,24,0.08);
-    }
-    .device-scene {
-      position: relative;
-      display: grid;
-      place-items: center;
-      min-height: 280px;
-      padding: 8px;
-      width: 100%;
-      max-width: 320px;
-      justify-self: center;
-    }
-    .device-shadow {
-      position: absolute;
-      left: 50%;
-      bottom: 10px;
-      width: 76%;
-      height: 34px;
-      transform: translateX(-50%);
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(47,35,19,0.22), rgba(47,35,19,0));
-      filter: blur(10px);
-    }
-    .device-shell {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(20,20,20,0.2);
-      background: linear-gradient(180deg, #28211a, #17120d);
-      box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.08),
-        0 24px 42px rgba(24,18,9,0.16);
-    }
-    .device-screen {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      height: 100%;
-      border: 1px solid rgba(20,20,20,0.12);
-      background:
-        radial-gradient(circle at 78% 16%, rgba(255,255,255,0.36), rgba(255,255,255,0) 28%),
-        linear-gradient(180deg, #fbf4e6, #efe0c8 100%);
-      color: #2b2118;
-      display: grid;
-      align-content: space-between;
-      gap: 14px;
-      padding: 18px 16px 16px;
-    }
-    .device-screen::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: linear-gradient(rgba(58,50,40,0.08) 1px, transparent 1px);
-      background-size: 100% 30px;
-      opacity: 0.25;
-      pointer-events: none;
-    }
-    .device-ui-tag,
-    .device-ui-copy,
-    .device-bars {
-      position: relative;
-      z-index: 1;
-    }
-    .device-ui-tag {
-      font-family: "DM Mono", monospace;
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: rgba(43,33,24,0.68);
-    }
-    .device-ui-title {
-      position: relative;
-      z-index: 1;
-      display: block;
-      font-family: "Newsreader", serif;
-      font-size: clamp(24px, 2.2vw, 32px);
-      line-height: 1.02;
-      letter-spacing: -0.03em;
-      max-width: 9ch;
-    }
-    .device-ui-copy {
-      font-size: 13px;
-      line-height: 1.55;
-      color: rgba(43,33,24,0.72);
-      max-width: 18ch;
-    }
-    .device-bars {
-      display: grid;
-      gap: 8px;
-      width: min(100%, 170px);
-    }
-    .device-bars span {
-      display: block;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(43,33,24,0.14);
-    }
-    .device-bars span:nth-child(1) { width: 78%; }
-    .device-bars span:nth-child(2) { width: 100%; }
-    .device-bars span:nth-child(3) { width: 62%; }
-    .download-card[data-platform="iphone"] .device-shell {
-      width: 186px;
-      height: 324px;
-      border-radius: 36px;
-      padding: 14px;
-    }
-    .download-card[data-platform="iphone"] {
-      grid-template-columns: minmax(320px, 500px) 236px;
-      gap: clamp(18px, 2.2vw, 32px);
-    }
-    .download-card[data-platform="iphone"] .device-shell::before {
-      content: "";
-      position: absolute;
-      top: 14px;
-      left: 50%;
-      width: 34%;
-      height: 12px;
-      transform: translateX(-50%);
-      border-radius: 0 0 12px 12px;
-      background: rgba(0,0,0,0.64);
-      z-index: 2;
-    }
-    .download-card[data-platform="iphone"] .device-screen {
-      border-radius: 24px;
-    }
-    .download-card[data-platform="iphone"] .download-card-copy h3,
-    .download-card[data-platform="ipad"] .download-card-copy h3,
-    .download-card[data-platform="mac"] .download-card-copy h3 {
-      max-width: 15ch;
-    }
-    .download-card[data-platform="ipad"] {
-      grid-template-columns: minmax(320px, 540px) 284px;
-      gap: clamp(20px, 2.4vw, 34px);
-    }
-    html:lang(zh-Hans) .download-card-copy h3,
-    html:lang(ja) .download-card-copy h3,
-    html:lang(ko) .download-card-copy h3 {
-      max-width: 13.4em;
-      text-wrap: pretty;
-      line-break: strict;
-    }
-    html:lang(zh-Hans) .download-card-copy p,
-    html:lang(ja) .download-card-copy p,
-    html:lang(ko) .download-card-copy p {
-      max-width: 24em;
-      text-wrap: pretty;
-      line-break: strict;
-    }
-    .download-card[data-platform="ipad"] .device-shell {
-      width: 252px;
-      height: 324px;
-      border-radius: 30px;
-      padding: 16px;
-    }
-    .download-card[data-platform="ipad"] .device-shell::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: 8px;
-      width: 7px;
-      height: 7px;
-      transform: translateY(-50%);
-      border-radius: 50%;
-      background: rgba(255,255,255,0.24);
-      box-shadow: 0 0 0 2px rgba(0,0,0,0.2);
-    }
-    .download-card[data-platform="ipad"] .device-screen {
-      border-radius: 20px;
-    }
-    .download-card[data-platform="mac"] .device-shell {
-      width: min(100%, 332px);
-      height: 198px;
-      border-radius: 20px 20px 14px 14px;
-      padding: 10px 10px 14px;
-      align-self: center;
-    }
-    .download-card[data-platform="mac"] {
-      grid-template-columns: minmax(320px, 520px) minmax(260px, 332px);
-      gap: clamp(20px, 2.4vw, 34px);
-    }
-    .download-card[data-platform="mac"] .device-scene {
-      max-width: 332px;
-    }
-    .download-card[data-platform="mac"] .device-shell::before {
-      content: "";
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      width: 38px;
-      height: 4px;
-      transform: translateX(-50%);
-      border-radius: 999px;
-      background: rgba(255,255,255,0.22);
-    }
-    .download-card[data-platform="mac"] .device-shell::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -18px;
-      width: 128%;
-      height: 20px;
-      transform: translateX(-50%);
-      border-radius: 0 0 20px 20px;
-      background: linear-gradient(180deg, #d6c9b4, #bba98b);
-      box-shadow: 0 12px 18px rgba(42,31,14,0.12);
-    }
-    .download-card[data-platform="mac"] .device-screen {
-      border-radius: 12px 12px 9px 9px;
-      padding: 16px 18px 14px;
-    }
-    .download-card[data-platform="mac"] .device-ui-title {
-      font-size: clamp(20px, 1.9vw, 30px);
-      max-width: 11ch;
-    }
-    .download-card[data-platform="mac"] .device-ui-copy {
-      max-width: 24ch;
-    }
-    .download-card[data-platform="mac"] .device-bars {
-      width: min(100%, 220px);
-    }
-    .download-card[data-platform="mac"] .device-bars span:nth-child(1) { width: 56%; }
-    .download-card[data-platform="mac"] .device-bars span:nth-child(2) { width: 88%; }
-    .download-card[data-platform="mac"] .device-bars span:nth-child(3) { width: 44%; }
+/* Interactive book stage with archway silhouette */
+.stage{
+  position:relative;
+  perspective:1700px;
+  padding:18px 0 34px;
+}
+.arch-halo{
+  position:absolute;
+  inset:-26px -18px 18px 18px;
+  border-radius:260px 260px 28px 28px;
+  border:1px solid rgba(232,181,106,.16);
+  background:
+    radial-gradient(68% 58% at 22% 14%,rgba(245,211,153,.16),transparent 66%),
+    radial-gradient(75% 75% at 80% 85%,rgba(82,126,188,.18),transparent 68%),
+    linear-gradient(180deg,rgba(245,211,153,.05),rgba(17,24,38,.02));
+  pointer-events:none;
+}
+.arch-halo::after{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border-radius:246px 246px 20px 20px;
+  border:1px solid rgba(241,236,227,.06);
+}
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; margin-top: 46px; }
-      nav { padding: 12px 18px; flex-wrap: wrap; }
-      .lang-switch { width: 100%; justify-content: flex-end; }
-      .book-3d { aspect-ratio: 5 / 4.5; }
-      .outline-hero { aspect-ratio: 5 / 4.2; }
-      .fan-stage { min-height: 360px; }
-      .fan-card { width: min(51%, 213px); left: 32%; }
-      .book-cover h1 { max-width: min(18ch, calc(100% - 18px)); }
-      .book-pages { inset: 12px 12px 58px; }
-      .book-page { padding: 15px 14px 16px; }
-      .storage-sheet { padding: 10px 10px 9px; }
-      .storage-sheet > p { margin-bottom: 8px; font-size: 13px; }
-      .storage-summary-card { padding: 8px 8px 7px; }
-      .storage-chip { padding: 6px 7px; font-size: 11px; }
-      .export-sheet { padding: 10px 10px 9px; }
-      .export-sheet > p { margin-bottom: 8px; font-size: 13px; }
-      .export-flow { gap: 6px; }
-      .book-foot { left: 10px; right: 10px; grid-template-columns: 86px 1fr 86px; }
-      .page-corner { width: 86px; }
-      .page-corner.prev::before { border-width: 44px 0 0 60px; }
-      .page-corner.next::before { border-width: 0 60px 44px 0; }
-      .cta-row { margin-top: 14px; }
-      .download-sheet {
-        padding: 20px;
-      }
-      .download-panel {
-        min-height: 0;
-      }
-      .download-stage {
-        min-height: 0;
-      }
-      .download-card {
-        position: relative;
-        display: none;
-        grid-template-columns: 1fr;
-      }
-      .download-card.is-active {
-        display: grid;
-      }
-      .download-card-copy h3,
-      .download-card-copy p {
-        max-width: none;
-      }
-      .download-card-actions {
-        margin-top: 6px;
-      }
-      .device-scene {
-        min-height: 240px;
-      }
-    }
-    @media (max-width: 520px) {
-      .outline-hero { padding: 4px 4px 8px; }
-      .fan-stage { min-height: 324px; }
-      .fan-card { width: min(53%, 192px); border-radius: 24px; left: 34%; }
-      .book-cover { padding: 16px 14px 14px; }
-      .cover-strip span { font-size: 10px; }
-      .cover-open-corner { width: 74px; height: 70px; right: 8px; bottom: 8px; }
-      .cover-open-corner::before { border-left: 46px solid transparent; border-top: 46px solid transparent; border-bottom: 46px solid rgba(251,246,234,0.22); }
-      .cover-open-corner span { bottom: 46px; font-size: 9px; }
-      .cover-emboss { right: 74px; }
-      .export-flow {
-        grid-template-columns: 1fr;
-        gap: 5px;
-      }
-      .export-flow-divider {
-        justify-self: center;
-        transform: rotate(90deg);
-      }
-      .download-panel {
-        padding: 14px;
-      }
-      .download-card {
-        padding: 18px;
-      }
-      .download-card-copy h3 {
-        font-size: 28px;
-      }
-      .download-badge-link img,
-      .download-badge-disabled img {
-        height: 48px;
-      }
-      .download-card[data-platform="iphone"] .device-shell {
-        width: 170px;
-        height: 296px;
-      }
-      .download-card[data-platform="ipad"] .device-shell {
-        width: 224px;
-        height: 288px;
-      }
-      .download-card[data-platform="mac"] .device-shell {
-        width: min(100%, 312px);
-        height: 188px;
-      }
-    }
-  </style>
+.page{
+  position:relative;
+  background:linear-gradient(160deg,#fbf6ec 0%,var(--paper) 65%,#efe6d5 100%);
+  color:var(--paper-ink);
+  border-radius:8px 20px 20px 8px;
+  padding:42px 42px 54px;
+  font-family:var(--serif);
+  font-size:17.5px;
+  line-height:1.78;
+  transform:rotateY(-7deg) rotateX(3deg);
+  box-shadow:
+    -28px 46px 86px rgba(2,6,14,.62),
+    -4px 10px 26px rgba(2,6,14,.35),
+    inset 16px 0 26px -14px rgba(58,42,20,.24),
+    inset 0 1px 0 rgba(255,255,255,.75);
+  transition:transform .55s var(--ease),background .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.stage:hover .page{transform:rotateY(-4deg) rotateX(2deg)}
+.page[data-theme="day"]{
+  background:linear-gradient(165deg,#ffffff 0%,#f7f8fa 100%);
+  color:#1d2129;
+}
+.page[data-theme="night"]{
+  background:linear-gradient(165deg,#182336 0%,#111928 100%);
+  color:#e8e3d9;
+  box-shadow:
+    -28px 46px 86px rgba(2,6,14,.72),
+    inset 16px 0 26px -14px rgba(0,0,0,.5),
+    inset 0 0 0 1px rgba(241,236,227,.08);
+}
+.page-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+.page .chap{
+  font:500 10.5px var(--mono);
+  letter-spacing:.2em;
+  color:#8a7f6f;
+  margin:0;
+}
+.page[data-theme="night"] .chap,.page[data-theme="night"] .foot{color:#7f8ea6}
+.theme-dots{display:inline-flex;gap:6px;align-items:center}
+.theme-dot{
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  border:1.5px solid rgba(34,30,25,.2);
+  cursor:pointer;
+  padding:0;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+.theme-dot:hover{transform:scale(1.14)}
+.theme-dot.on{box-shadow:0 0 0 2px var(--amber)}
+.theme-dot.paper{background:#f5ecdc}
+.theme-dot.day{background:#ffffff}
+.theme-dot.night{background:#182336;border-color:rgba(255,255,255,.35)}
+
+.page h3{
+  font-weight:500;
+  font-size:27px;
+  line-height:1.18;
+  margin-bottom:16px;
+  letter-spacing:-.015em;
+}
+.page p+p{margin-top:12px;text-indent:1.4em}
+.hl{
+  background:linear-gradient(transparent 54%,rgba(232,181,106,0) 54%);
+  background-size:0 100%;
+  background-repeat:no-repeat;
+  border-radius:3px;
+  padding:0 2px;
+  transition:background-size 1.15s cubic-bezier(.5,0,.2,1);
+}
+.lit .hl{
+  background-image:linear-gradient(transparent 48%,rgba(232,181,106,.52) 48%);
+  background-size:100% 100%;
+}
+.page[data-theme="night"] .lit .hl,
+.lit .page[data-theme="night"] .hl{
+  background-image:linear-gradient(transparent 48%,rgba(232,181,106,.34) 48%);
+}
+.foot{
+  position:absolute;
+  bottom:18px;
+  left:42px;
+  right:42px;
+  display:flex;
+  justify-content:space-between;
+  font:11px var(--mono);
+  color:#9d9382;
+}
+
+/* Interactive AI Companion Bubble */
+.bubble{
+  position:absolute;
+  right:-26px;
+  bottom:-14px;
+  width:320px;
+  background:rgba(15,22,35,.92);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(232,181,106,.24);
+  border-radius:20px;
+  padding:18px 18px 16px;
+  box-shadow:0 30px 64px rgba(2,6,14,.62),inset 0 1px 0 rgba(255,255,255,.08);
+  opacity:0;
+  transform:translateY(18px);
+  transition:opacity .7s .65s var(--ease),transform .7s .65s var(--ease);
+}
+.lit .bubble{opacity:1;transform:none}
+.bubble .tabs{display:flex;gap:6px;margin-bottom:12px}
+.bubble .tabs button{
+  border:0;
+  font:500 11px var(--mono);
+  letter-spacing:.04em;
+  padding:5px 11px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  color:var(--mute);
+  cursor:pointer;
+  transition:background .2s var(--ease),color .2s var(--ease);
+}
+.bubble .tabs button:hover{color:var(--text)}
+.bubble .tabs button.on{
+  background:var(--amber);
+  color:#15120d;
+  font-weight:600;
+}
+.bubble p{
+  font-size:14px;
+  line-height:1.6;
+  color:#ded8cd;
+  min-height:66px;
+}
+.bubble .cur{
+  display:inline-block;
+  width:6px;
+  height:14px;
+  margin-left:3px;
+  background:var(--amber);
+  vertical-align:-2px;
+  border-radius:1px;
+  animation:blink 1.05s steps(2) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+.badge-float{
+  position:absolute;
+  left:-28px;
+  top:42px;
+  z-index:2;
+  background:rgba(17,24,38,.9);
+  backdrop-filter:blur(14px);
+  border:1px solid var(--line-strong);
+  border-radius:16px;
+  padding:11px 14px;
+  display:flex;
+  gap:11px;
+  align-items:center;
+  font-size:13px;
+  box-shadow:0 22px 44px rgba(2,6,14,.5),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.ring{
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:conic-gradient(var(--mint) 0 72%,rgba(255,255,255,.09) 0);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.ring::after{
+  content:"";
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:#121a29;
+}
+
+/* Ticker with edge fade */
+.ticker{
+  border-block:1px solid var(--line);
+  overflow:hidden;
+  padding:20px 0;
+  margin-top:24px;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);
+}
+.ticker .row{
+  display:flex;
+  gap:54px;
+  white-space:nowrap;
+  animation:slide 42s linear infinite;
+  width:max-content;
+}
+.ticker:hover .row{animation-play-state:paused}
+.ticker span{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:24px;
+  color:#6c778b;
+}
+:lang(zh) .ticker span,:lang(ja) .ticker span,:lang(ko) .ticker span{
+  font-style:normal;
+  font-size:21px;
+}
+.ticker span::before{
+  content:"✦";
+  font-style:normal;
+  color:var(--amber);
+  opacity:.75;
+  margin-right:54px;
+  font-size:12px;
+  vertical-align:4px;
+}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* Sections */
+section{padding:124px 0}
+.head{max-width:760px;margin-bottom:60px}
+.head h2{
+  font-family:var(--serif);
+  font-weight:350;
+  font-size:clamp(38px,4.8vw,64px);
+  line-height:1.04;
+  letter-spacing:-.032em;
+  margin-top:16px;
+  text-wrap:balance;
+}
+:lang(zh) .head h2,:lang(ja) .head h2,:lang(ko) .head h2{
+  line-height:1.15;
+  letter-spacing:-.015em;
+}
+.head p{
+  color:var(--text-soft);
+  font-size:18.5px;
+  line-height:1.68;
+  margin-top:20px;
+  max-width:600px;
+}
+
+/* Bento gallery */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.card{
+  background:linear-gradient(180deg,rgba(21,30,47,.88),rgba(12,18,29,.94));
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:32px;
+  position:relative;
+  overflow:hidden;
+  min-height:286px;
+  display:flex;
+  flex-direction:column;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055);
+  transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(60% 50% at 100% 0%,rgba(232,181,106,.07),transparent 65%);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .35s var(--ease);
+}
+.card:hover{
+  border-color:rgba(232,181,106,.32);
+  transform:translateY(-3px);
+  box-shadow:0 24px 50px -22px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.09);
+}
+.card:hover::after{opacity:1}
+.card h4{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:27px;
+  line-height:1.14;
+  letter-spacing:-.015em;
+  margin:14px 0 10px;
+  color:var(--text);
+}
+.card p{color:var(--text-soft);font-size:15.5px;line-height:1.62}
+.card .viz{margin-top:auto;padding-top:26px;position:relative;z-index:1}
+.c4{grid-column:span 4}.c2{grid-column:span 2}.c3{grid-column:span 3}
+
+.mini-excerpt{
+  background:rgba(10,15,24,.55);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 16px;
+  margin-bottom:14px;
+  font-family:var(--serif);
+  font-size:15px;
+  color:var(--paper-dim);
+  line-height:1.55;
+}
+.mini-excerpt mark{
+  background:rgba(232,181,106,.26);
+  color:var(--amber-bright);
+  padding:1px 5px;
+  border-radius:4px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font:500 11.5px var(--mono);
+  padding:7px 12px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  background:rgba(255,255,255,.025);
+  color:var(--text-soft);
+}
+.chip.a{border-color:rgba(232,181,106,.45);background:rgba(232,181,106,.1);color:var(--amber-bright)}
+.chip.l{border-color:rgba(177,163,255,.42);background:rgba(177,163,255,.09);color:var(--lilac)}
+.chip.m{border-color:rgba(110,212,176,.42);background:rgba(110,212,176,.09);color:var(--mint)}
+
+.summary-lines{
+  display:grid;
+  gap:9px;
+  padding:16px;
+  border-radius:14px;
+  background:rgba(10,15,24,.55);
+  border:1px solid var(--line);
+}
+.summary-lines span{
+  display:block;
+  height:7px;
+  border-radius:99px;
+  background:linear-gradient(90deg,rgba(232,181,106,.45),rgba(241,236,227,.1));
+}
+.summary-lines span:nth-child(2){width:84%;background:rgba(241,236,227,.14)}
+.summary-lines span:nth-child(3){width:62%;background:rgba(241,236,227,.1)}
+
+.chapters{display:grid;gap:8px}
+.chapters div{
+  display:grid;
+  grid-template-columns:34px 1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:12px 15px;
+  border-radius:13px;
+  background:rgba(10,15,24,.52);
+  border:1px solid rgba(241,236,227,.06);
+  font-size:14.5px;
+  transition:border-color .2s;
+}
+.chapters div:hover{border-color:rgba(232,181,106,.28)}
+.chapters div i{font:normal 11px var(--mono);color:var(--mute)}
+.chapters div b{font-weight:500;color:var(--text)}
+.chapters div u{text-decoration:none;font:500 11px var(--mono);color:var(--mint);letter-spacing:.05em}
+
+.bars{display:flex;align-items:flex-end;gap:9px;height:118px}
+.bars span{
+  flex:1;
+  background:rgba(241,236,227,.08);
+  border-radius:8px 8px 3px 3px;
+  position:relative;
+  transition:transform .3s var(--ease);
+}
+.card:hover .bars span.on{transform:scaleY(1.04);transform-origin:bottom}
+.bars span.on{
+  background:linear-gradient(180deg,var(--amber-bright) 0%,var(--amber) 55%,#c47d3b 100%);
+  box-shadow:0 0 24px rgba(232,181,106,.25);
+}
+.days{display:flex;gap:9px;margin-top:9px}
+.days i{flex:1;text-align:center;font:normal 10.5px var(--mono);color:var(--mute)}
+
+.live{
+  background:#05070c;
+  border-radius:28px;
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  border:1px solid rgba(255,255,255,.11);
+  box-shadow:0 16px 32px rgba(0,0,0,.45);
+}
+.live .ring{width:38px;height:38px;background:conic-gradient(var(--amber) 0 64%,rgba(255,255,255,.12) 0)}
+.live .ring::after{background:#05070c;width:28px;height:28px}
+.live small{display:block;color:var(--mute);font-size:12px}
+.live b{font-weight:500;font-size:15px;color:var(--text)}
+
+.notion{display:flex;align-items:center;gap:14px}
+.notion .n{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background:#f7f4ee;
+  color:#111;
+  display:grid;
+  place-items:center;
+  font:700 26px var(--serif);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.notion .flow{
+  flex:1;
+  height:2px;
+  background:repeating-linear-gradient(90deg,var(--amber) 0 8px,transparent 8px 16px);
+  background-size:32px 2px;
+  animation:flow 1.1s linear infinite;
+}
+@keyframes flow{to{background-position:32px 0}}
+.notion .bk{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background:linear-gradient(145deg,var(--amber-bright),var(--amber));
+  display:grid;
+  place-items:center;
+  color:#15120d;
+  font-size:20px;
+  box-shadow:0 10px 24px rgba(232,181,106,.28);
+}
+
+.quote-card{
+  background:linear-gradient(165deg,#fcf8f0,var(--paper));
+  color:var(--paper-ink);
+  border-radius:14px;
+  padding:20px;
+  font-family:var(--serif);
+  font-size:16.5px;
+  line-height:1.5;
+  transform:rotate(-1.8deg);
+  box-shadow:0 18px 36px rgba(0,0,0,.38);
+  transition:transform .3s var(--ease);
+}
+.card:hover .quote-card{transform:rotate(0deg) translateY(-2px)}
+.quote-card small{
+  display:block;
+  font:500 10px var(--mono);
+  color:#857b6b;
+  margin-top:12px;
+  letter-spacing:.12em;
+}
+
+/* Flow steps */
+#flow:lang(zh) .head{max-width:none}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-strong)}
+.step{
+  padding:36px 28px 0 0;
+  border-right:1px solid var(--line);
+  margin-right:28px;
+}
+.step:last-child{border:0;margin:0;padding-right:0}
+.step .n{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:54px;
+  color:var(--amber);
+  line-height:1;
+  font-weight:300;
+  transition:transform .25s var(--ease);
+}
+.step:hover .n{transform:translateX(4px)}
+.step h5{font-size:19px;font-weight:600;margin:22px 0 10px;color:var(--text)}
+.step p{color:var(--text-soft);font-size:15px;line-height:1.62}
+
+/* Screenshots gallery & Lightbox */
+.gallery-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  margin-bottom:32px;
+}
+.gallery-controls{display:flex;gap:10px}
+.gallery-controls[hidden]{display:none}
+.icon-btn{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  background:rgba(21,30,47,.8);
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.icon-btn:hover{
+  border-color:var(--amber);
+  background:rgba(232,181,106,.12);
+  color:var(--amber-bright);
+  transform:translateY(-1px);
+}
+.icon-btn:focus-visible{outline:2px solid var(--amber-bright);outline-offset:3px}
+#shot-toggle[data-playing="true"] .shot-play,
+#shot-toggle[data-playing="false"] .shot-pause{display:none}
+.shots{
+  display:flex;
+  gap:24px;
+  overflow-x:auto;
+  padding:12px max(28px,calc((100vw - var(--max))/2 + 28px)) 34px;
+  scrollbar-width:none;
+}
+.shots::-webkit-scrollbar{display:none}
+.shot-set{display:flex;flex:none;gap:inherit}
+.shots img{
+  height:540px;
+  width:auto;
+  border-radius:36px;
+  border:1px solid rgba(241,236,227,.14);
+  flex:none;
+  cursor:zoom-in;
+  box-shadow:0 32px 68px rgba(2,6,14,.58);
+  transition:transform .3s var(--ease),border-color .3s var(--ease);
+}
+.shots img:hover{
+  transform:translateY(-6px);
+  border-color:rgba(232,181,106,.42);
+}
+#gallery[hidden]{display:none}
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(6,10,18,.88);
+  backdrop-filter:blur(16px);
+  display:none;
+  place-items:center;
+  padding:28px;
+}
+.lightbox.open{display:grid}
+.lightbox img{
+  max-height:88vh;
+  max-width:92vw;
+  border-radius:32px;
+  box-shadow:0 40px 90px rgba(0,0,0,.75);
+  border:1px solid var(--line-strong);
+}
+.lightbox-close{
+  position:fixed;
+  top:22px;
+  right:24px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  background:rgba(17,24,38,.88);
+  color:var(--text);
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Privacy ledger */
+.privacy{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.ledger{
+  border:1px solid var(--line-strong);
+  border-radius:var(--r);
+  overflow:hidden;
+  background:linear-gradient(180deg,rgba(21,30,47,.84),rgba(12,18,29,.94));
+  box-shadow:0 26px 60px -28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.ledger div{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  padding:20px 24px;
+  border-bottom:1px solid var(--line);
+  font-size:15.5px;
+  color:var(--text);
+}
+.ledger div:last-child{border:0}
+.ledger span:last-child{
+  font:500 11px var(--mono);
+  letter-spacing:.1em;
+  padding:5px 11px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.loc{
+  background:rgba(110,212,176,.12);
+  border:1px solid rgba(110,212,176,.26);
+  color:var(--mint);
+}
+.net{
+  background:rgba(143,180,232,.12);
+  border:1px solid rgba(143,180,232,.28);
+  color:var(--mist);
+}
+
+/* FAQ */
+.faq-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.faq-item{
+  background:linear-gradient(180deg,rgba(21,30,47,.84),rgba(12,18,29,.92));
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:28px 30px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .25s var(--ease);
+}
+.faq-item:hover{border-color:rgba(232,181,106,.28)}
+.faq-item h3{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:21.5px;
+  line-height:1.28;
+  margin-bottom:12px;
+  color:var(--text);
+}
+.faq-item p{color:var(--text-soft);font-size:15.5px;line-height:1.68}
+
+/* Final archway CTA */
+.final{
+  position:relative;
+  text-align:center;
+  padding:148px 0 156px;
+  overflow:hidden;
+}
+.final-arch{
+  position:relative;
+  max-width:860px;
+  margin:0 auto;
+  padding:84px 36px 76px;
+  border-radius:440px 440px 32px 32px;
+  border:1px solid rgba(232,181,106,.2);
+  background:
+    radial-gradient(70% 55% at 50% 8%,rgba(245,211,153,.14),transparent 68%),
+    linear-gradient(180deg,rgba(21,30,47,.72),rgba(10,15,24,.3));
+  box-shadow:0 36px 80px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.final h2{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(48px,8vw,112px);
+  line-height:.94;
+  letter-spacing:-.04em;
+}
+:lang(zh) .final h2,:lang(ja) .final h2,:lang(ko) .final h2{
+  line-height:1.1;
+  letter-spacing:-.02em;
+}
+.final p{
+  color:var(--text-soft);
+  font-size:18.5px;
+  margin:26px auto 38px;
+  max-width:500px;
+}
+.final .cta{justify-content:center}
+
+/* Explore index */
+.explore-grid{
+  border-top:1px solid var(--line);
+  padding-top:46px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:28px;
+}
+.explore-col span.mono{display:block;margin-bottom:14px}
+.explore-links{display:flex;flex-direction:column;gap:9px;font-size:15px;color:var(--text-soft)}
+.explore-links a{transition:color .2s var(--ease)}
+.explore-links a:hover{color:var(--amber-bright)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+
+@media (max-width:980px){
+  .hero,.privacy,.faq-list{grid-template-columns:1fr}
+  .hero{padding:64px 0 68px;gap:48px}
+  .stage{margin:10px 6px 56px}
+  .page{transform:none}
+  .stage:hover .page{transform:none}
+  .bubble{right:-6px;bottom:-26px}
+  .badge-float{left:-4px;top:-18px}
+  .bento{grid-template-columns:1fr}
+  .c4,.c2,.c3{grid-column:auto}
+  .steps{grid-template-columns:1fr 1fr;gap:32px 0}
+  .step:nth-child(2){border:0;margin:0}
+  section{padding:88px 0}
+  .final{padding:96px 0}
+  .final-arch{padding:64px 24px 56px;border-radius:180px 180px 26px 26px}
+}
+@media (max-width:560px){
+  #flow:lang(zh) .head{container-type:inline-size}
+  #flow:lang(zh) h2{font-size:min(40px,8.33cqi)}
+  .steps{grid-template-columns:1fr}
+  .step{border:0;margin:0;padding-right:0}
+  .page{padding:30px 24px 48px;font-size:16px}
+  .bubble{position:relative;right:auto;bottom:auto;width:auto;margin:-18px 10px 0}
+  .badge-float{position:relative;left:auto;top:auto;margin-bottom:14px;width:fit-content}
+  .shots img{height:430px;border-radius:28px}
+  .meta{gap:22px}
+}
+</style>
 </head>
 <body>
-  <div class="grid" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <header>
-    <nav>
-      <div class="logo"><div class="dot"></div><span class="logo-wordmark" data-key="brand.name">Lan Read</span></div>
-      <div class="nav-links">
-        <a class="pill" href="#features" data-key="nav.features">Features</a>
-        <a class="pill" href="#workflow" data-key="nav.workflow">Workflow</a>
-      </div>
-      <div class="lang-switch">
-        <label for="language" data-key="nav.language">Language</label>
-        <select id="language" aria-label="Language selector">
-          <option value="en">English</option>
-          <option value="zh">中文</option>
-          <option value="ja">日本語</option>
-          <option value="ko">한국어</option>
-        </select>
-      </div>
+<div class="glow" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="{{ home_href }}" class="brand"><img src="/assets/lanread-icon.png" width="28" height="28" alt="LanRead" />LanRead</a>
+    <nav class="links" aria-label="{{ seo_nav.get('primary', 'Primary') }}">
+      <a href="#features" data-i="nav.features">Features</a>
+      <a href="#flow" data-i="nav.flow">How it works</a>
+      <a href="#privacy" data-i="nav.privacy">Privacy</a>
+      <a href="{{ tools_hub_href }}">{{ seo_nav.tools }}</a>
+      <a href="{{ localized_paths.changelog }}" data-i="nav.changelog">Changelog</a>
     </nav>
-  </header>
+    <div class="right">
+      <nav class="lang" id="lang" aria-label="{{ seo_nav.get('language', 'Language') }}">
+        {% for item in language_switcher %}
+        <a href="{{ item.href }}" lang="{{ item.hreflang }}" hreflang="{{ item.hreflang }}" aria-label="{{ item.full }}"{% if item.active %} aria-current="true" class="on"{% endif %}>{{ item.short }}</a>
+        {% endfor %}
+      </nav>
+      <a class="btn primary sm" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="home_header" data-i="cta.short">Get the app</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="{{ seo_nav.get('menu', 'Menu') }}" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <nav class="mobile-nav-links">
+      <a href="#features" data-i="nav.features">Features</a>
+      <a href="#flow" data-i="nav.flow">How it works</a>
+      <a href="#privacy" data-i="nav.privacy">Privacy</a>
+      <a href="{{ tools_hub_href }}">{{ seo_nav.tools }}</a>
+      <a href="{{ localized_paths.changelog }}" data-i="nav.changelog">Changelog</a>
+      <a href="{{ app_store_href }}" data-cta="appstore" data-cta-label="home_mobile_menu" data-i="cta.store" style="color:var(--amber)">Download on the App Store</a>
+    </nav>
+  </div>
+</header>
 
-  <section class="hero">
-    <div class="halo"></div>
-    <div class="book-hero">
-      <div class="book-3d" id="hero-book">
-        <div class="book-spine" aria-hidden="true"></div>
-        <div class="book-cover" id="book-cover">
-          <p class="cover-kicker">Lan Read · Edition 2026</p>
-          <h1 data-key="hero.title">Your first AI-powered reading companion</h1>
-          <div class="cover-strip" id="cover-strip"></div>
-          <p class="cover-emboss" id="cover-emboss"></p>
-          <button class="cover-open-corner" id="book-open-trigger" type="button" aria-label="Open book">
-            <span id="book-open-label">Open</span>
-          </button>
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="pill rv"><b>v1.0.5</b><span data-i="hero.pill">EPUB reader for iPhone &amp; iPad</span></div>
+      <h1 class="rv" data-i="hero.title" data-html>Read deeper.<br><em>Think</em> further.</h1>
+      <p class="lede rv" data-i="hero.lede">LanRead turns every EPUB into a conversation. Highlight a line, ask what it means, translate it, or skim a whole chapter in seconds — while your library never leaves your device.</p>
+      <div class="cta rv">
+        <a class="btn primary" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="home_hero">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-3.7zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+          <span data-i="cta.store">Download on the App Store</span></a>
+        <a class="btn ghost" href="https://github.com/leoguolabs/LanRead" data-cta="github" data-cta-label="home_hero_ios" data-i="cta.source">View source</a>
+      </div>
+      <div class="meta rv">
+        <div><strong>EPUB</strong><span data-i="meta.format">native import</span></div>
+        <div><strong>{{ language_count }}</strong><span data-i="meta.langs">interface languages</span></div>
+        <div><strong>100%</strong><span data-i="meta.local">local library</span></div>
+      </div>
+    </div>
+
+    <div class="stage rv" id="stage">
+      <div class="arch-halo" aria-hidden="true"></div>
+      <div class="badge-float"><span class="ring"></span><div><b data-i="float.t">Today · 24 min</b><br><span class="mono" style="font-size:10px" data-i="float.s">goal 72%</span></div></div>
+      <div class="page" id="demo-page" data-theme="paper">
+        <div class="page-top">
+          <div class="chap" data-i="page.chap">CHAPTER IV · THE LIGHTHOUSE</div>
+          <div class="theme-dots" role="group" aria-label="{{ home_copy.get('theme.group', 'Paper theme') }}">
+            {% for key, label in [('paper', 'Warm Paper'), ('day', 'Daylight'), ('night', 'Midnight')] %}
+            {% set theme_label = home_copy.get('theme.' ~ key, label) %}
+            <button type="button" class="theme-dot {{ key }}{% if loop.first %} on{% endif %}" data-set-theme="{{ key }}" title="{{ theme_label }}" aria-label="{{ theme_label }}"></button>
+            {% endfor %}
+          </div>
         </div>
-        <div class="book-interior" id="book-interior">
-          <div class="book-pages" id="book-pages">
-            <article class="book-page is-active" data-page-index="0">
-              <div class="book-page-head">
-                <span class="ink-tag" id="summary-tag">AI Summary</span>
-                <span class="ink-meta" id="summary-meta">Streaming</span>
-              </div>
-              <h3 id="summary-title">What this app does</h3>
-              <div class="streaming-block">
-                <p class="streaming-text" id="summary-stream"></p>
-              </div>
-            </article>
-            <article class="book-page" data-page-index="1">
-              <div class="book-page-head">
-                <span class="ink-tag" id="skim-tag">Skim Read</span>
-                <span class="ink-meta" id="skim-meta">Chapter skeleton</span>
-              </div>
-              <h3 id="skim-title">Read fast, decide where to dive</h3>
-              <p id="skim-body"></p>
-              <div class="page-pill-list" id="skim-pills"></div>
-            </article>
-            <article class="book-page" data-page-index="2">
-              <div class="book-page-head">
-                <span class="ink-tag" id="platforms-tag">Products</span>
-                <span class="ink-meta" id="platforms-meta">Coverage</span>
-              </div>
-              <h3 id="platforms-title"></h3>
-              <p id="platforms-body"></p>
-              <div class="page-illustration">
-                <img id="platforms-image" src="content/device-lineup.svg" alt="Lan Read products on iPhone and iPad" loading="lazy" />
-                <p class="illustration-caption" id="platforms-image-caption"></p>
-              </div>
-            </article>
-            <article class="book-page" data-page-index="3">
-              <div class="book-page-head">
-                <span class="ink-tag" id="storage-tag">Storage</span>
-                <span class="ink-meta" id="storage-meta">Local-first</span>
-              </div>
-              <div class="storage-sheet-stack">
-                <div class="storage-sheet">
-                  <h3 id="storage-title"></h3>
-                  <p id="storage-body"></p>
-                  <div class="storage-summary-card">
-                    <div class="storage-summary-head">
-                      <span class="storage-led" aria-hidden="true"></span>
-                      <span id="storage-card-title"></span>
-                    </div>
-                    <div class="storage-chip-list" id="storage-chip-list"></div>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="book-page" data-page-index="4">
-              <div class="book-page-head">
-                <span class="ink-tag" id="export-tag">Export</span>
-                <span class="ink-meta" id="export-meta">Notion</span>
-              </div>
-              <div class="export-sheet-stack">
-                <div class="export-sheet">
-                  <h3 id="export-title"></h3>
-                  <p id="export-body"></p>
-                  <div class="export-flow">
-                    <div class="export-flow-item">
-                      <span class="export-flow-key" id="export-flow-source-label"></span>
-                      <div class="export-chip-list" id="export-source-chips"></div>
-                    </div>
-                    <div class="export-flow-divider" aria-hidden="true">→</div>
-                    <div class="export-flow-item notion-target">
-                      <span class="export-flow-key" id="export-flow-target-label"></span>
-                      <p id="export-flow-target-body"></p>
-                    </div>
-                  </div>
-                  <div class="export-track" id="export-track-list"></div>
-                </div>
-              </div>
-            </article>
-            <article class="book-page" data-page-index="5">
-              <div class="book-page-head">
-                <span class="ink-tag" id="share-tag">Share Notes</span>
-                <span class="ink-meta" id="share-meta">Collaborate</span>
-              </div>
-              <h3 id="share-title"></h3>
-              <p id="share-body"></p>
-              <div class="page-illustration">
-                <img id="share-image" src="content/share-notes.svg" alt="Share reading notes with teammates and friends" loading="lazy" />
-                <p class="illustration-caption" id="share-image-caption"></p>
-              </div>
-            </article>
+        <h3 data-i="page.h">On the art of slow attention</h3>
+        <p data-i="page.p1" data-html>We read not to finish books, but to be changed by them. <span class="hl">Every sentence we linger on becomes a small room we can return to</span>, furnished with our own thoughts.</p>
+        <p data-i="page.p2">The margin, then, is not empty space. It is where the reader begins to write back.</p>
+        <div class="foot"><span data-i="page.number">p. 142</span><span>38%</span></div>
+      </div>
+      <div class="bubble">
+        <div class="tabs" role="tablist" aria-label="{{ home_copy.get('ai.actions', 'AI actions') }}">
+          <button type="button" class="on" role="tab" aria-selected="true" data-ai-tab="explain" data-i="ai.explain">Explain</button>
+          <button type="button" role="tab" aria-selected="false" data-ai-tab="translate" data-i="ai.translate">Translate</button>
+          <button type="button" role="tab" aria-selected="false" data-ai-tab="ask" data-i="ai.ask">Ask</button>
+        </div>
+        <p><span id="ai-out" data-i="ai.out">The author compares memorable passages to rooms: places you revisit and fill with your own reflections over time.</span><span class="cur" aria-hidden="true"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker"><div class="row" id="tick"></div></div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono" data-i="f.kicker">Everything a serious reader needs</span>
+        <h2 data-i="f.title" data-html>A reader that <em>reads with you</em>, not for you.</h2>
+        <p data-i="f.sub">Beautiful typography and themes up front. Quiet intelligence one tap away.</p>
+      </div>
+
+      <div class="bento">
+        <div class="card c4 rv">
+          <span class="mono" data-i="b1.k">AI on any selection</span>
+          <h4 data-i="b1.t">Translate, explain, or ask — right on the page.</h4>
+          <p data-i="b1.d">Select text or a highlight and get an answer in context. Like what you see? Drop it straight into your note.</p>
+          <div class="viz">
+            <div class="mini-excerpt">{% if home_copy.get('b1.excerpt') %}{{ home_copy['b1.excerpt'] | safe }}{% else %}“… <mark data-i="b1.mark">becomes a small room we can return to</mark>, furnished with our own thoughts.”{% endif %}</div>
+            <div class="chips">
+              <span class="chip a" data-i="ai.translate">Translate</span>
+              <span class="chip l" data-i="ai.explain">Explain</span>
+              <span class="chip m" data-i="ai.ask">Ask</span>
+              <span class="chip" data-i="b1.c4">→ Save to note</span>
+            </div>
           </div>
-          <div class="book-foot">
-            <button class="page-corner prev" id="book-prev" type="button" aria-label="Previous page">
-              <span id="book-prev-label">Prev</span>
-            </button>
-            <div class="page-counter" id="book-counter">01 / 06</div>
-            <button class="page-corner next" id="book-next" type="button" aria-label="Next page">
-              <span id="book-next-label">Next</span>
-            </button>
+        </div>
+        <div class="card c2 rv">
+          <span class="mono" data-i="b2.k">Start-reading summary</span>
+          <h4 data-i="b2.t">Know the book before page one.</h4>
+          <p data-i="b2.d">A streamed AI overview, cached on device so it is instant next time.</p>
+          <div class="viz">
+            <div class="summary-lines" aria-hidden="true"><span></span><span></span><span></span></div>
           </div>
+        </div>
+        <div class="card c3 rv">
+          <span class="mono" data-i="b3.k">Skimming mode</span>
+          <h4 data-i="b3.t">Chapter by chapter, at a glance.</h4>
+          <p data-i="b3.d">Structure, key sentences, keywords and guiding questions — then jump straight into the full text.</p>
+          <div class="viz chapters">
+            <div><i>01</i><b data-i="b3.c1">The shoreline</b><u data-i="b3.done">done</u></div>
+            <div><i>02</i><b data-i="b3.c2">Keepers of the flame</b><u data-i="b3.done">done</u></div>
+            <div><i>03</i><b data-i="b3.c3">Slow attention</b><u style="color:var(--amber-bright)" data-i="b3.now">reading</u></div>
+          </div>
+        </div>
+        <div class="card c3 rv">
+          <span class="mono" data-i="b4.k">Progress</span>
+          <h4 data-i="b4.t">Watch the habit take shape.</h4>
+          <p data-i="b4.d">Weekly, monthly and yearly reading time, goals, reminders — and a Live Activity on your Lock Screen.</p>
+          <div class="viz">
+            <div class="bars"><span style="height:40%"></span><span style="height:65%"></span><span style="height:30%"></span><span class="on" style="height:85%"></span><span style="height:55%"></span><span class="on" style="height:100%"></span><span style="height:70%"></span></div>
+            <div class="days"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i></div>
+          </div>
+        </div>
+        <div class="card c2 rv">
+          <span class="mono" data-i="b5.k">Notion sync</span>
+          <h4 data-i="b5.t">Highlights land in Notion.</h4>
+          <p data-i="b5.d">Connect once. A resilient queue keeps notes flowing, even offline.</p>
+          <div class="viz notion"><span class="bk">✦</span><span class="flow"></span><span class="n">N</span></div>
+        </div>
+        <div class="card c2 rv">
+          <span class="mono" data-i="b6.k">Share cards</span>
+          <h4 data-i="b6.t">Quotes worth posting.</h4>
+          <div class="viz"><div class="quote-card" data-i="b6.q" data-html>“The margin is where the reader begins to write back.”<small>— SHARED FROM LANREAD</small></div></div>
+        </div>
+        <div class="card c2 rv">
+          <span class="mono" data-i="b7.k">Lock Screen</span>
+          <h4 data-i="b7.t">Live Activity.</h4>
+          <div class="viz live"><span class="ring"></span><div><small data-i="b7.s">Daily goal</small><b data-i="b7.v">19 of 30 min</b></div></div>
         </div>
       </div>
-      <p class="book-hidden-subtitle" data-key="hero.subtitle">Import ePub or text, open to see AI summaries, skim chapters fast, and ask questions as you read. Local-first by default with Notion export.</p>
-      <p class="vision" id="vision-line">Let books talk with you. Read faster, understand deeper.</p>
-    </div>
-    <div class="outline-hero" id="screenshot-fan">
-      <div class="fan-glow" id="lines"></div>
-      <div class="fan-stage" id="screenshot-fan-stage" aria-label="Lan Read iPhone screenshots"></div>
     </div>
   </section>
 
-  <section class="section" id="features">
-    <h2 data-key="features.title">Features</h2>
-    <div class="paper-sheet">
-      <div class="grid-3" id="feature-grid"></div>
-      <p class="vision" id="features-privacy-note">No required signup. Library stays local; secure key exchange and AI calls remain opt-in.</p>
-      <div class="paper-edge" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <section class="section" id="download">
-    <h2 data-key="download.title">Download</h2>
-    <div class="paper-sheet download-sheet">
-      <div class="download-panel">
-        <span class="download-panel-kicker" data-key="download.kicker">App Download</span>
-        <span class="download-panel-title" id="download-heading">Choose the device you want to start reading on</span>
-        <div class="download-switch" id="download-switch" aria-label="Download platforms"></div>
-        <div class="download-stage" id="download-stage"></div>
+  <section id="flow" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono" data-i="w.kicker">How it works</span>
+        <h2 data-i="w.title" data-html>From file to <em>insight</em> in four moves.</h2>
       </div>
-      <div class="paper-edge" aria-hidden="true"></div>
+      <div class="steps rv">
+        <div class="step"><div class="n">i.</div><h5 data-i="s1.t">Import</h5><p data-i="s1.d">Open any EPUB from Files. Duplicates are detected automatically.</p></div>
+        <div class="step"><div class="n">ii.</div><h5 data-i="s2.t">Read</h5><p data-i="s2.d">Your themes, fonts and page turns. Bookmarks and a full table of contents.</p></div>
+        <div class="step"><div class="n">iii.</div><h5 data-i="s3.t">Mark</h5><p data-i="s3.d">Highlight, annotate, merge highlights and jump back any time.</p></div>
+        <div class="step"><div class="n">iv.</div><h5 data-i="s4.t">Understand</h5><p data-i="s4.d">Summaries, skimming and AI answers turn reading into understanding.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="privacy">
-    <h2 data-key="privacy.title">Privacy</h2>
-    <div class="paper-sheet ruled">
-      <ul class="privacy-list" id="privacy-lines"></ul>
-      <div class="paper-edge" aria-hidden="true"></div>
+  <section id="gallery" hidden style="padding-top:0">
+    <div class="wrap gallery-head rv">
+      <div><span class="mono" data-i="g.kicker">Inside the app</span></div>
+      <div class="gallery-controls">
+        <button type="button" class="icon-btn" id="shot-toggle" data-playing="false" aria-label="Play automatic scrolling" aria-controls="shots">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path class="shot-play" d="M5 2.75a.5.5 0 0 1 .77-.42l8 5.25a.5.5 0 0 1 0 .84l-8 5.25a.5.5 0 0 1-.77-.42Z"/>
+            <path class="shot-pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="shot-prev" aria-label="Previous screenshot">←</button>
+        <button type="button" class="icon-btn" id="shot-next" aria-label="Next screenshot">→</button>
+      </div>
+    </div>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="{{ home_copy.get('g.preview', 'Screenshot preview') }}">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="{{ home_copy.get('g.close', 'Close') }}">×</button>
+    <img id="lightbox-img" alt="{{ home_copy.get('g.preview', 'LanRead screenshot preview') }}" />
+  </div>
+
+  <section id="privacy" style="padding-top:0">
+    <div class="wrap privacy">
+      <div class="head rv" style="margin:0">
+        <span class="mono" data-i="p.kicker">Privacy by design</span>
+        <h2 data-i="p.title" data-html>Your books are <em>yours</em>.</h2>
+        <p data-i="p.sub">Your library, highlights and progress live on your device. The network is used only when you ask for AI help or turn on Notion sync. Export or wipe everything whenever you want.</p>
+      </div>
+      <div class="ledger rv">
+        <div><span data-i="l1">Books &amp; EPUB files</span><span class="loc" data-i="on">ON DEVICE</span></div>
+        <div><span data-i="l2">Highlights, notes, bookmarks</span><span class="loc" data-i="on">ON DEVICE</span></div>
+        <div><span data-i="l3">Reading stats &amp; goals</span><span class="loc" data-i="on">ON DEVICE</span></div>
+        <div><span data-i="l4">AI requests</span><span class="net" data-i="ask">WHEN YOU ASK</span></div>
+        <div><span data-i="l5">Notion sync</span><span class="net" data-i="opt">OPT-IN</span></div>
+        <div><span data-i="l6">JSON export &amp; full reset</span><span class="loc" data-i="any">ANY TIME</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="workflow">
-    <h2 data-key="workflow.title">Workflow</h2>
-    <div class="paper-sheet ruled">
-      <div class="timeline" id="workflow-grid"></div>
-      <div class="paper-edge" aria-hidden="true"></div>
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="mono">{{ seo.faq_kicker }}</span>
+        <h2>{{ seo.faq_title|safe }}</h2>
+      </div>
+      <div class="faq-list">
+        {% for item in seo.faqs %}
+        <article class="faq-item rv">
+          <h3>{{ item.q }}</h3>
+          <p>{{ item.a }}</p>
+        </article>
+        {% endfor %}
+      </div>
     </div>
   </section>
 
-  <footer>
-    <div style="max-width:1180px; margin:0 auto; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
-      <span data-key="footer.note">© 2026 Lan Read — Your first AI-powered reading companion.</span>
-      <span style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
-        <a class="pill" href="/" data-key="footer.home">Home</a>
-        <a class="pill" href="/privacy" data-key="footer.privacy">Privacy</a>
-        <a class="pill" href="/terms" data-key="footer.terms">Terms</a>
-        <a class="pill" href="changelog.html" data-key="footer.changelog">Changelog</a>
-        <a class="pill" href="support.html" data-key="footer.support">Support</a>
-        <a class="pill" href="https://github.com/visiontrail/Isla-Reader" data-key="footer.github" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </span>
-    </div>
-  </footer>
-
-  <script>
-    const lines = document.getElementById('lines');
-    if (lines) {
-      window.addEventListener('mousemove', (e) => {
-        const x = (e.clientX / window.innerWidth - 0.5) * 10;
-        const y = (e.clientY / window.innerHeight - 0.5) * 10;
-        lines.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      });
-    }
-
-    const languageSelect = document.getElementById('language');
-    const featureGrid = document.getElementById('feature-grid');
-    const workflowGrid = document.getElementById('workflow-grid');
-    const factGrid = document.getElementById('fact-grid');
-    const privacyLines = document.getElementById('privacy-lines');
-    const visionLine = document.getElementById('vision-line');
-    const featuresPrivacyNote = document.getElementById('features-privacy-note');
-    const downloadHeading = document.getElementById('download-heading');
-    const downloadSwitch = document.getElementById('download-switch');
-    const downloadStage = document.getElementById('download-stage');
-    const heroBook = document.getElementById('hero-book');
-    const bookOpenTrigger = document.getElementById('book-open-trigger');
-    const bookPrevButton = document.getElementById('book-prev');
-    const bookNextButton = document.getElementById('book-next');
-    const bookCounter = document.getElementById('book-counter');
-    const bookOpenLabel = document.getElementById('book-open-label');
-    const bookPrevLabel = document.getElementById('book-prev-label');
-    const bookNextLabel = document.getElementById('book-next-label');
-    const coverStrip = document.getElementById('cover-strip');
-    const coverEmboss = document.getElementById('cover-emboss');
-    const summaryTag = document.getElementById('summary-tag');
-    const summaryMeta = document.getElementById('summary-meta');
-    const summaryTitle = document.getElementById('summary-title');
-    const summaryStream = document.getElementById('summary-stream');
-    const skimTag = document.getElementById('skim-tag');
-    const skimMeta = document.getElementById('skim-meta');
-    const skimTitle = document.getElementById('skim-title');
-    const skimBody = document.getElementById('skim-body');
-    const skimPills = document.getElementById('skim-pills');
-    const platformsTag = document.getElementById('platforms-tag');
-    const platformsMeta = document.getElementById('platforms-meta');
-    const platformsTitle = document.getElementById('platforms-title');
-    const platformsBody = document.getElementById('platforms-body');
-    const platformsImage = document.getElementById('platforms-image');
-    const platformsImageCaption = document.getElementById('platforms-image-caption');
-    const storageTag = document.getElementById('storage-tag');
-    const storageMeta = document.getElementById('storage-meta');
-    const storageTitle = document.getElementById('storage-title');
-    const storageBody = document.getElementById('storage-body');
-    const storageCardTitle = document.getElementById('storage-card-title');
-    const storageChipList = document.getElementById('storage-chip-list');
-    const exportTag = document.getElementById('export-tag');
-    const exportMeta = document.getElementById('export-meta');
-    const exportTitle = document.getElementById('export-title');
-    const exportBody = document.getElementById('export-body');
-    const exportFlowSourceLabel = document.getElementById('export-flow-source-label');
-    const exportSourceChips = document.getElementById('export-source-chips');
-    const exportFlowTargetLabel = document.getElementById('export-flow-target-label');
-    const exportFlowTargetBody = document.getElementById('export-flow-target-body');
-    const exportTrackList = document.getElementById('export-track-list');
-    const shareTag = document.getElementById('share-tag');
-    const shareMeta = document.getElementById('share-meta');
-    const shareTitle = document.getElementById('share-title');
-    const shareBody = document.getElementById('share-body');
-    const shareImage = document.getElementById('share-image');
-    const shareImageCaption = document.getElementById('share-image-caption');
-    const screenshotFan = document.getElementById('screenshot-fan');
-    const screenshotFanStage = document.getElementById('screenshot-fan-stage');
-    const bookPages = Array.from(document.querySelectorAll('.book-page'));
-
-    let bookOpen = false;
-    let currentBookPage = 0;
-    let streamTimer = null;
-    let streamToken = 0;
-    let currentBookLocale = null;
-    let currentDownloadPlatform = 'iphone';
-    let currentDownloadData = null;
-    let screenshotCards = [];
-    let screenshotCardIndex = 0;
-    let screenshotFanTimer = null;
-    let screenshotFanResizeFrame = null;
-
-    const setText = (selector, value) => {
-      const node = document.querySelector(selector);
-      if (node && value) node.textContent = value;
-    };
-
-    const supportedLanguages = ['en', 'zh', 'ja', 'ko'];
-    const globalLanguageKey = 'lanread-lang';
-
-    const isSupportedLanguage = (lang) => supportedLanguages.includes(lang);
-
-    const languageFromQuery = () => {
-      const value = new URLSearchParams(window.location.search).get('lang');
-      return isSupportedLanguage(value) ? value : null;
-    };
-
-    const syncInternalLinks = (lang) => {
-      document.querySelectorAll('a[href]').forEach((anchor) => {
-        const rawHref = anchor.getAttribute('href');
-        if (!rawHref || rawHref.startsWith('#')) return;
-
-        let parsed;
-        try {
-          parsed = new URL(rawHref, window.location.origin);
-        } catch {
-          return;
-        }
-
-        if (parsed.origin !== window.location.origin) return;
-        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return;
-
-        parsed.searchParams.set('lang', lang);
-        anchor.setAttribute('href', `${parsed.pathname}${parsed.search}${parsed.hash}`);
-      });
-    };
-
-    const persistLanguage = (lang) => {
-      localStorage.setItem(globalLanguageKey, lang);
-      const currentURL = new URL(window.location.href);
-      currentURL.searchParams.set('lang', lang);
-      window.history.replaceState(null, '', `${currentURL.pathname}${currentURL.search}${currentURL.hash}`);
-      syncInternalLinks(lang);
-    };
-
-    const initialLanguage = () => {
-      const queryLang = languageFromQuery();
-      if (queryLang) return queryLang;
-
-      const sharedLang = localStorage.getItem(globalLanguageKey);
-      return isSupportedLanguage(sharedLang) ? sharedLang : 'en';
-    };
-
-    const cjkPattern = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/;
-    const latinPattern = /[A-Za-z]/;
-    const downloadBadgeAssets = {
-      appStore: {
-        href: 'https://apps.apple.com/us/app/lanread/id6759909721',
-        image: '/badges/download-app-store.svg',
-        alt: 'Download on the App Store'
-      },
-      macAppStore: {
-        image: '/badges/download-mac-app-store.svg',
-        alt: 'Download on the Mac App Store'
-      }
-    };
-    const downloadBadgeStatus = {
-      en: 'Coming soon',
-      zh: '即将推出',
-      ja: '近日公开',
-      ko: '곧 제공'
-    };
-    const renderDownloadBadgeMarkup = (platformId, macBadgeStatus) => {
-      if (platformId === 'mac') {
-        return `
-          <span
-            class="download-badge-disabled"
-            role="img"
-            aria-label="${escapeHtml(`${downloadBadgeAssets.macAppStore.alt} · ${macBadgeStatus}`)}"
-            data-status="${escapeHtml(macBadgeStatus)}"
-            tabindex="0"
-          >
-            <img src="${downloadBadgeAssets.macAppStore.image}" alt="" loading="lazy" />
-          </span>
-        `;
-      }
-
-      return `
-        <a
-          class="download-badge-link"
-          href="${downloadBadgeAssets.appStore.href}"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="${escapeHtml(downloadBadgeAssets.appStore.alt)}"
-        >
-          <img src="${downloadBadgeAssets.appStore.image}" alt="${escapeHtml(downloadBadgeAssets.appStore.alt)}" loading="lazy" />
-        </a>
-      `;
-    };
-
-    const escapeHtml = (value = '') => value
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-
-    const renderBrand = (value) => {
-      const node = document.querySelector('[data-key="brand.name"]');
-      if (!node) return;
-      const raw = (value || '').trim();
-      if (!raw) {
-        node.classList.remove('is-mixed-script');
-        node.textContent = '';
-        return;
-      }
-
-      const parts = raw.split(/\s*[·•・]\s*/).filter(Boolean);
-      const hasCjk = cjkPattern.test(raw);
-      const hasLatin = latinPattern.test(raw);
-      if (parts.length === 2 && hasCjk && hasLatin) {
-        const [first, second] = parts;
-        const firstHasCjk = cjkPattern.test(first);
-        const secondHasCjk = cjkPattern.test(second);
-        const firstHasLatin = latinPattern.test(first);
-        const secondHasLatin = latinPattern.test(second);
-        if ((firstHasCjk && secondHasLatin) || (firstHasLatin && secondHasCjk)) {
-          const latin = firstHasLatin ? first : second;
-          const cjk = firstHasCjk ? first : second;
-          node.classList.add('is-mixed-script');
-          node.innerHTML = `<span class="latin">${escapeHtml(latin)}</span><span class="separator">·</span><span class="cjk">${escapeHtml(cjk)}</span>`;
-          return;
-        }
-      }
-
-      node.classList.remove('is-mixed-script');
-      node.textContent = raw;
-    };
-
-    const fallbackEn = {
-      meta: {
-        title: 'Lan Read — Your first AI-powered reading companion',
-        description: 'Lan Read turns ePub/txt into a conversational mentor on iOS and iPadOS: instant summaries, skimming, ask-while-reading, Notion export, privacy-first local storage.'
-      },
-      brand: { name: 'Lan Read', tagline: 'Your first AI-Powered Reading Companion' },
-      nav: { features: 'Features', workflow: 'Workflow', language: 'Language' },
-      labels: { fieldnote: 'Product note', chapters: 'Features', notebook: 'Workflow', privacy: 'Privacy' },
-      hero: {
-        title: 'Your first AI-powered reading companion',
-        subtitle: 'Import ePub or text, open to see AI summaries, skim chapters fast, and ask questions as you read. Local-first by default with Notion export.',
-        primaryCta: 'Explore features',
-        secondaryCta: 'See workflow'
-      },
-      vision: 'Let books talk with you. Read faster, understand deeper.',
-      facts: [
-        { label: 'Platforms', value: 'iOS / iPadOS (macOS planned)' },
-        { label: 'Storage', value: 'Local-first, no required signup' },
-        { label: 'Reading data', value: 'On-device only' },
-        { label: 'Export', value: 'Notion export for highlights and bookmarks' },
-        { label: 'Share Notes', value: 'Share highlights and notes with teammates' }
-      ],
-      features: {
-        title: 'Features',
-        items: [
-          { title: 'Local Book Import', body: 'Bring your own ePub or .txt from Files or local storage; keep your library local.' },
-          { title: 'Instant AI Summaries', body: 'Open a book to see a concise overview and chapter structure with caching and manual refresh.' },
-          { title: 'Skimming Mode', body: 'Chapter skeleton summaries with quick navigation for fast context building.' },
-          { title: 'Ask While Reading', body: 'Ask about selected text, a chapter, or the whole book—explain, translate, or give examples; selection shortcuts are planned.', status: 'planned' },
-          { title: 'Reader Essentials', body: 'TOC, search, bookmarks, highlights, annotations, themes, adjustable fonts and line spacing, night mode.' },
-          { title: 'Export & Notes', body: 'Export bookmarks and highlights to Notion when needed.' },
-          { title: 'Share Knowledge Cards to Social Media', body: 'Share knowledge cards to social media platforms with one tap.' }
-        ],
-        privacyNote: 'No required signup. Library stays local; secure key exchange and AI calls remain opt-in.'
-      },
-      workflow: {
-        title: 'Workflow',
-        steps: [
-          { title: 'Import', body: 'Add ePub or text files from Files or local storage.' },
-          { title: 'Summarize', body: 'Open a book to get the AI overview and chapter skeleton; results are cached for reuse.' },
-          { title: 'Read & Ask', body: 'Highlight to ask, translate, or get examples while reading; selection shortcuts are planned.' },
-          { title: 'Export', body: 'Export highlights/bookmarks to Notion when needed.' },
-          { title: 'Share', body: 'Share note cards and annotated excerpts with teammates or friends.' }
-        ]
-      },
-      download: {
-        title: 'Download',
-        kicker: 'App Download',
-        heading: 'Choose the device you want to start reading on',
-        lead: 'Pick a surface, preview how Lan Read feels there, and jump into the App Store when you are ready to begin.',
-        points: [
-          'One universal app for iPhone and iPad, with the same local-first reading library.',
-          'Start without sign-up and keep books, highlights, and reading history on-device by default.',
-          'This section reads the App Store link from the server update policy, so the download target stays current.'
-        ],
-        cta: {
-          primaryEyebrow: 'Available now',
-          primaryTitle: 'Download for iPhone & iPad',
-          primaryMeta: 'Universal purchase on the App Store.',
-          primaryUnavailable: 'App Store link will appear here after it is configured on the server.',
-          secondaryEyebrow: 'Planned next',
-          secondaryTitle: 'Mac version',
-          secondaryMeta: 'The current focus is a polished iPhone and iPad reading experience first.'
-        },
-        platforms: [
-          {
-            id: 'iphone',
-            label: 'iPhone',
-            eyebrow: 'Pocket reading',
-            title: 'Open a book fast, get the overview, keep moving.',
-            body: '',
-            screenTag: 'iPhone surface',
-            screenTitle: 'Skim, highlight, keep context',
-            screenBody: 'Fast chapter mapping and one-hand reading flow.'
-          },
-          {
-            id: 'ipad',
-            label: 'iPad',
-            eyebrow: 'Long-form focus',
-            title: 'Spread out on a larger canvas for deeper reading.',
-            body: '',
-            screenTag: 'iPad surface',
-            screenTitle: 'See more of the book at once',
-            screenBody: 'Comfortable long sessions with a calmer visual rhythm.'
-          },
-          {
-            id: 'mac',
-            label: 'Mac',
-            eyebrow: 'Roadmap',
-            title: 'Mac is planned.',
-            body: '',
-            screenTag: 'Mac planning',
-            screenTitle: 'Bigger-screen reading is on the roadmap',
-            screenBody: 'Desktop comes after the mobile reading foundation is solid.'
-          }
-        ]
-      },
-      privacy: {
-        title: 'Privacy',
-        lines: [
-          'Your library stays on your device by default, so you can start reading with peace of mind.',
-          'No sign-up is required to get started, and your reading experience is designed to feel simple and private.',
-          'We keep data collection to a minimum and focus only on what helps improve reliability and the overall experience.'
-        ]
-      },
-      footer: {
-        note: '© 2026 Lan Read — Your first AI-powered reading companion.',
-        privacy: 'Privacy',
-        terms: 'Terms',
-        changelog: 'Changelog',
-        support: 'Support'
-      }
-    };
-
-    const content = {};
-
-    const loadLanguageFile = async (lang) => {
-      try {
-        const res = await fetch(`content/${lang}.json`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Failed to load content');
-        content[lang] = await res.json();
-      } catch (err) {
-        if (lang === 'en' && !content.en) content.en = fallbackEn;
-        console.warn(`Using fallback copy for ${lang}`, err);
-      }
-    };
-
-    const renderFacts = (facts = []) => {
-      if (!factGrid) return;
-      factGrid.innerHTML = facts.map(fact => `
-        <div class="stat">
-          <span>${fact.label}</span>
-          <strong>${fact.value}</strong>
+  <section class="final">
+    <div class="wrap">
+      <div class="final-arch rv">
+        <h2 data-i="end.title" data-html>Your next book<br>is <em>waiting</em>.</h2>
+        <p data-i="end.sub">Free on iPhone and iPad. Also available on Android.</p>
+        <div class="cta">
+          <a class="btn primary" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="home_final" data-i="cta.store">Download on the App Store</a>
+          <a class="btn ghost" href="https://github.com/leoguolabs/LanRead-Android" data-cta="github" data-cta-label="home_final_android" data-i="cta.android">Android source</a>
         </div>
-      `).join('');
-    };
+      </div>
+    </div>
+  </section>
 
-    const renderFeatures = (features, lang) => {
-      if (!featureGrid) return;
-      const plannedLabelMap = { zh: '规划中', ja: '予定', ko: '예정', en: 'Planned' };
-      const plannedLabel = plannedLabelMap[lang] || plannedLabelMap.en;
-      featureGrid.innerHTML = (features?.items || []).map(item => `
-        <div class="feature">
-          <h3>${item.title}${item.status ? `<span class="badge">${plannedLabel}</span>` : ''}</h3>
-          <p>${item.body}</p>
+  <section id="explore" style="padding:0 0 76px">
+    <div class="wrap explore-grid">
+      <div class="explore-col">
+        <span class="mono">{{ seo_nav.features }}</span>
+        <div class="explore-links">
+          {% for link in feature_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
         </div>
-      `).join('');
-      if (featuresPrivacyNote) featuresPrivacyNote.textContent = features?.privacyNote || '';
-    };
+      </div>
+      <div class="explore-col">
+        <span class="mono">{{ seo_nav.compare }}</span>
+        <div class="explore-links">
+          {% for link in compare_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+        </div>
+      </div>
+      <div class="explore-col">
+        <span class="mono">{{ seo_nav.tools }}</span>
+        <div class="explore-links">
+          <a href="{{ tools_hub_href }}">{{ seo_nav.try_tools }}</a>
+          {% for link in tool_links %}<a href="{{ link.href }}">{{ link.label }}</a>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
-    const renderWorkflow = (workflow) => {
-      if (!workflowGrid) return;
-      workflowGrid.innerHTML = (workflow?.steps || []).map((step, idx) => {
-        const number = String(idx + 1).padStart(2, '0');
-        return `
-          <div class="step">
-            <span>${number}</span>
-            <strong>${step.title}</strong>
-            <p class="lead" style="font-size:15px;margin-top:6px;">${step.body}</p>
-          </div>
-        `;
-      }).join('');
-    };
+<footer>
+  <div class="wrap fgrid">
+    <a href="{{ home_href }}" class="brand"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
+    <div class="flinks">
+      <a href="{{ tools_hub_href }}">{{ seo_nav.tools }}</a>
+      <a href="{{ localized_paths.changelog }}" data-i="nav.changelog">Changelog</a>
+      <a href="{{ localized_paths.support }}" data-i="ft.support">Support</a>
+      <a href="{{ localized_paths.privacy }}" data-i="nav.privacy">Privacy</a>
+      <a href="{{ localized_paths.terms }}" data-i="ft.terms">Terms</a>
+      <a href="https://github.com/leoguolabs/LanRead" data-cta="github" data-cta-label="home_footer_ios">GitHub</a>
+    </div>
+    <span class="mono">© <span id="yr">{{ year }}</span> LanRead</span>
+  </div>
+</footer>
 
-    const renderPrivacy = (privacy) => {
-      if (!privacyLines) return;
-      privacyLines.innerHTML = (privacy?.lines || []).map(line => `<li>${line}</li>`).join('');
-      setText('[data-key="privacy.title"]', privacy?.title);
-    };
+<script>
+const T={
+zh:{"nav.features":"功能","nav.flow":"使用方式","nav.privacy":"隐私","nav.changelog":"更新日志","cta.short":"获取应用",
+"hero.pill":"为 iPhone 与 iPad 打造的 EPUB 阅读器","hero.title":"读得更深，<br><em>想</em>得更远。",
+"hero.lede":"LanRead 让每一本 EPUB 都能与你对话。划一句话，问它的含义、即时翻译，或几秒内略读整章——而你的书库始终留在你的设备上。",
+"cta.store":"在 App Store 下载","cta.source":"查看源码","cta.android":"Android 源码",
+"meta.format":"原生导入","meta.langs":"种界面语言","meta.local":"本地书库",
+"float.t":"今日 · 24 分钟","float.s":"目标 72%","page.chap":"第四章 · 灯塔","page.h":"论慢慢专注的艺术",
+"page.p1":"我们阅读，不是为了读完一本书，而是为了被它改变。<span class=\"hl\">每一个让我们停留的句子，都会变成一间可以随时回去的小屋</span>，里面摆满了我们自己的思考。",
+"page.p2":"所以，页边从来不是空白。那是读者开始回信的地方。",
+"ai.explain":"解释","ai.translate":"翻译","ai.ask":"提问","ai.out":"作者把令人难忘的段落比作房间：你会反复回到那里，并随着时间用自己的思考把它填满。",
+"ai.out.translate":"“Every sentence we linger on becomes a small room we can return to” — 每一个让我们驻足细读的句子，都将化作一间随时可归的静室。",
+"ai.out.ask":"为什么说页边是回信的地方？因为批注让单向阅读变成双向对话，你的每次重读都会在那里与过去的自己重逢。",
+"f.kicker":"认真读书的人需要的一切","f.title":"一个<em>陪你读</em>、而不是替你读的阅读器。","f.sub":"优雅的排版与主题在前，安静的智能只需轻点一下。",
+"b1.k":"选中即可用 AI","b1.t":"翻译、解释、提问——就在书页上。","b1.d":"选中文本或高亮，即可在上下文中得到回答。觉得有用？一键存入笔记。","b1.mark":"变成一间可以随时回去的小屋","b1.c4":"→ 存入笔记",
+"b2.k":"开读摘要","b2.t":"翻开第一页之前，先了解这本书。","b2.d":"流式生成的 AI 概览，缓存在本地，下次秒开。",
+"b3.k":"略读模式","b3.t":"逐章浏览，一目了然。","b3.d":"结构要点、关键句、关键词与引导问题——然后直接跳入原文。","b3.c1":"海岸线","b3.c2":"守火之人","b3.c3":"慢慢专注","b3.done":"已读","b3.now":"阅读中",
+"b4.k":"阅读进度","b4.t":"看见习惯慢慢成形。","b4.d":"周、月、年阅读时长与目标、每日提醒，还有锁屏上的实时活动。",
+"b5.k":"Notion 同步","b5.t":"高亮自动进入 Notion。","b5.d":"连接一次即可。可靠的同步队列让笔记持续流转，离线也不丢。",
+"b6.k":"分享卡片","b6.t":"值得分享的句子。","b6.q":"“页边，是读者开始回信的地方。”<small>— 来自 LANREAD</small>",
+"b7.k":"锁屏","b7.t":"实时活动。","b7.s":"每日目标","b7.v":"30 分钟中已读 19",
+"w.kicker":"使用方式","w.title":"从文件到<em>洞见</em>，只需四步。",
+"s1.t":"导入","s1.d":"从「文件」打开任意 EPUB，自动识别重复书籍。","s2.t":"阅读","s2.d":"自定主题、字体与翻页方式，书签与完整目录。","s3.t":"标记","s3.d":"高亮、批注、合并高亮，随时跳回原处。","s4.t":"理解","s4.d":"摘要、略读与 AI 回答，把阅读变成理解。",
+"g.kicker":"应用内一览","g.play":"开始自动滚动","g.pause":"暂停自动滚动","g.prev":"上一张截图","g.next":"下一张截图",
+"p.kicker":"隐私优先","p.title":"你的书，<br><em>只属于你</em>。","p.sub":"书库、高亮与进度都保存在你的设备上。只有在你请求 AI 帮助或开启 Notion 同步时才会联网。随时导出或清除全部数据。",
+"l1":"书籍与 EPUB 文件","l2":"高亮、笔记、书签","l3":"阅读统计与目标","l4":"AI 请求","l5":"Notion 同步","l6":"JSON 导出与完全重置","on":"仅在设备","ask":"按需","opt":"可选","any":"随时",
+"end.title":"下一本书，<br>正在<em>等你</em>。","end.sub":"iPhone 与 iPad 免费下载，也提供 Android 版本。","ft.support":"支持","ft.terms":"条款",
+"tick":["划线","笔记","AI 摘要","翻译","略读","书签","阅读目标","Notion 同步","分享卡片","实时活动"]},
+ja:{"nav.features":"機能","nav.flow":"使い方","nav.privacy":"プライバシー","nav.changelog":"更新履歴","cta.short":"入手する",
+"hero.pill":"iPhone・iPad のための EPUB リーダー","hero.title":"深く読む。<br>もっと<em>考える</em>。",
+"hero.lede":"LanRead はすべての EPUB を対話に変えます。一文を選んで意味を尋ね、翻訳し、章全体を数秒で流し読み。ライブラリはデバイスから出ません。",
+"cta.store":"App Store でダウンロード","cta.source":"ソースを見る","cta.android":"Android ソース","meta.format":"ネイティブ読込","meta.langs":"表示言語","meta.local":"ローカル保存",
+"ai.explain":"解説","ai.translate":"翻訳","ai.ask":"質問",
+"ai.out":"著者は心に残る一節を『部屋』にたとえています。何度も立ち戻り、自分の思索で満たしていく場所という意味です。",
+"ai.out.translate":"「立ち止まって味わう一文はどれも、いつでも戻れる小さな部屋になり、私たち自身の思考で満たされていく。」",
+"ai.out.ask":"余白は受け身の読書を対話に変えます。メモを残すことで、未来の自分が再び語り合える場所が生まれます。",
+"f.title":"あなたの<em>代わりではなく、共に</em>読むリーダー。",
+"b1.t":"翻訳・解説・質問をページの上で。","b2.t":"一ページ目の前に本を知る。","b3.t":"章ごとに、ひと目で。","b4.t":"習慣が形になるのを見る。","b5.t":"ハイライトを Notion へ。","b6.t":"シェアしたくなる一文。","b7.t":"ライブアクティビティ。",
+"w.title":"ファイルから<em>洞察</em>まで、四つのステップ。","s1.t":"読み込む","s2.t":"読む","s3.t":"印をつける","s4.t":"理解する",
+"g.kicker":"アプリ画面","g.play":"自動スクロールを開始","g.pause":"自動スクロールを一時停止","g.prev":"前のスクリーンショット","g.next":"次のスクリーンショット",
+"p.title":"あなたの本は<em>あなたのもの</em>。","p.sub":"ライブラリ、ハイライト、進捗はデバイスに保存されます。通信は AI を使うときと Notion 同期をオンにしたときだけ。",
+"on":"端末内","ask":"必要時","opt":"任意","any":"いつでも","end.title":"次の一冊が<br><em>待っている</em>。","end.sub":"iPhone・iPad で無料。Android 版もあります。","ft.support":"サポート","ft.terms":"利用規約",
+"tick":["ハイライト","メモ","AI 要約","翻訳","流し読み","しおり","読書目標","Notion 同期","シェアカード","ライブアクティビティ"]},
+ko:{"nav.features":"기능","nav.flow":"사용 방법","nav.privacy":"개인정보","nav.changelog":"변경 기록","cta.short":"앱 받기",
+"hero.pill":"iPhone·iPad를 위한 EPUB 리더","hero.title":"더 깊이 읽고,<br>더 멀리 <em>생각</em>하다.",
+"hero.lede":"LanRead는 모든 EPUB을 대화로 바꿉니다. 문장을 선택해 의미를 묻고, 번역하고, 한 챕터를 몇 초 만에 훑어보세요. 서재는 기기를 떠나지 않습니다.",
+"cta.store":"App Store에서 다운로드","cta.source":"소스 보기","cta.android":"Android 소스","meta.format":"기본 가져오기","meta.langs":"인터페이스 언어","meta.local":"로컬 서재",
+"ai.explain":"설명","ai.translate":"번역","ai.ask":"질문",
+"ai.out":"저자는 기억에 남는 문장을 '방'에 비유합니다. 시간이 지나도 다시 돌아와 자신의 생각으로 채워가는 공간이라는 뜻입니다.",
+"ai.out.translate":"“우리가 오래 머무는 모든 문장은 언제든 돌아갈 수 있는 작은 방이 되어, 우리만의 생각으로 채워집니다.”",
+"ai.out.ask":"여백은 읽기를 대화로 바꿉니다. 메모를 남기는 순간, 책은 일방적인 텍스트에서 나만의 사유 공간이 됩니다.",
+"f.title":"대신 읽지 않고 <em>함께 읽는</em> 리더.",
+"b1.t":"번역, 설명, 질문을 페이지 위에서.","b2.t":"첫 페이지 전에 책을 파악하세요.","b3.t":"챕터별로 한눈에.","b4.t":"습관이 자라는 걸 지켜보세요.","b5.t":"하이라이트를 Notion으로.","b6.t":"공유하고 싶은 문장.","b7.t":"라이브 액티비티.",
+"w.title":"파일에서 <em>통찰</em>까지 네 단계.","s1.t":"가져오기","s2.t":"읽기","s3.t":"표시하기","s4.t":"이해하기",
+"g.kicker":"앱 화면 미리보기","g.play":"자동 스크롤 시작","g.pause":"자동 스크롤 일시 중지","g.prev":"이전 스크린샷","g.next":"다음 스크린샷",
+"p.title":"당신의 책은 <em>당신의 것</em>.","p.sub":"서재, 하이라이트, 진행 상황은 기기에 저장됩니다. AI 도움을 요청하거나 Notion 동기화를 켤 때만 네트워크를 사용합니다.",
+"on":"기기 내","ask":"요청 시","opt":"선택","any":"언제든","end.title":"다음 책이<br><em>기다리고</em> 있어요.","end.sub":"iPhone·iPad 무료. Android 버전도 있습니다.","ft.support":"지원","ft.terms":"약관",
+"tick":["하이라이트","노트","AI 요약","번역","훑어보기","북마크","독서 목표","Notion 동기화","공유 카드","라이브 액티비티"]}
+};
+const EN_TICK=["Highlights","Notes","AI summaries","Translation","Skimming","Bookmarks","Reading goals","Notion sync","Share cards","Live Activity"];
+const EN_AI={
+  explain:"The author compares memorable passages to rooms: places you revisit and fill with your own reflections over time.",
+  translate:"「每一个让我们停留的句子，都会变成一间可以随时回去的小屋，里面摆满了我们自己的思考。」",
+  ask:"Why call the margin a reply? Because annotating turns passive reading into a quiet dialogue with the author—and with your future self."
+};
+const currentLang="{{ lang }}";
+{% if lang == 'hi' %}T.hi = {{ home_copy | tojson }};{% endif %}
+const els=[...document.querySelectorAll("[data-i]")];
+els.forEach(e=>e._en=e.innerHTML);
 
-    const normalizeDownloadPlatform = (platforms = []) => {
-      if (!platforms.length) return 'iphone';
-      if (platforms.some((item) => item?.id === currentDownloadPlatform)) return currentDownloadPlatform;
-      return platforms[0]?.id || 'iphone';
-    };
+function getAiCopy(mode){
+  const d=T[currentLang]||{};
+  if(mode==="translate") return d["ai.out.translate"]||EN_AI.translate;
+  if(mode==="ask") return d["ai.out.ask"]||EN_AI.ask;
+  return d["ai.out"]||EN_AI.explain;
+}
 
-    const syncDownloadPlatformUI = () => {
-      const platforms = currentDownloadData?.platforms || [];
-      currentDownloadPlatform = normalizeDownloadPlatform(platforms);
+function setLang(l){
+  const d=T[l]||{};
+  els.forEach(e=>{const v=d[e.dataset.i];e.innerHTML=v!==undefined?v:e._en});
+  const words=d.tick||EN_TICK, row=document.getElementById("tick");
+  row.innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join("");
+}
+setLang(currentLang);
+document.getElementById("yr").textContent=new Date().getFullYear();
 
-      document.querySelectorAll('[data-download-platform]').forEach((node) => {
-        node.classList.toggle('is-active', node.getAttribute('data-download-platform') === currentDownloadPlatform);
-      });
-      document.querySelectorAll('.download-card').forEach((node) => {
-        node.classList.toggle('is-active', node.getAttribute('data-platform') === currentDownloadPlatform);
-      });
-    };
-
-    const renderDownload = (download, lang = 'en') => {
-      const d = download || fallbackEn.download;
-      currentDownloadData = d;
-      const platforms = Array.isArray(d?.platforms) ? d.platforms : [];
-      currentDownloadPlatform = normalizeDownloadPlatform(platforms);
-      const macBadgeStatus = downloadBadgeStatus[lang] || downloadBadgeStatus.en;
-
-      setText('[data-key="download.title"]', d?.title);
-      setText('[data-key="download.kicker"]', d?.kicker);
-      if (downloadHeading) downloadHeading.textContent = d?.heading || '';
-      if (downloadSwitch) {
-        downloadSwitch.innerHTML = platforms.map((platform) => `
-          <button
-            class="download-switch-item${platform.id === currentDownloadPlatform ? ' is-active' : ''}"
-            type="button"
-            data-download-platform="${escapeHtml(platform.id || '')}"
-          >
-            <span>${escapeHtml(platform.label || '')}</span>
-          </button>
-        `).join('');
-      }
-      if (downloadStage) {
-        downloadStage.innerHTML = platforms.map((platform) => `
-          <article class="download-card${platform.id === currentDownloadPlatform ? ' is-active' : ''}" data-platform="${escapeHtml(platform.id || '')}">
-            <div class="download-card-copy">
-              <span class="download-card-kicker">${escapeHtml(platform.eyebrow || '')}</span>
-              <h3>${escapeHtml(platform.title || '')}</h3>
-              ${platform.body ? `<p>${escapeHtml(platform.body || '')}</p>` : ''}
-              <div class="download-card-actions">
-                ${renderDownloadBadgeMarkup(platform.id, macBadgeStatus)}
-              </div>
-            </div>
-            <div class="device-scene">
-              <div class="device-shadow" aria-hidden="true"></div>
-              <div class="device-shell">
-                <div class="device-screen">
-                  <span class="device-ui-tag">${escapeHtml(platform.screenTag || platform.label || '')}</span>
-                  <strong class="device-ui-title">${escapeHtml(platform.screenTitle || '')}</strong>
-                  <span class="device-ui-copy">${escapeHtml(platform.screenBody || '')}</span>
-                  <div class="device-bars" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        `).join('');
-      }
-
-      syncDownloadPlatformUI();
-    };
-
-    const bookLocale = (lang, t) => {
-      const facts = t.facts || fallbackEn.facts;
-      const storageFact = facts[1] || { label: 'Storage', value: '' };
-      const exportFact = facts[3] || { label: 'Export', value: '' };
-      const shareFact = facts[4] || { label: 'Share Notes', value: '' };
-      if (lang === 'zh') {
-        return {
-          openLabel: '立即开始阅读',
-          coverLabel: '封皮',
-          prevLabel: '上一页',
-          nextLabel: '下一页',
-          coverStrip: ['AI 导读', '略读模式', '多设备阅读', '导出到 Notion', '分享笔记'],
-          coverEmboss: 'summary · skim · products · storage · export · share',
-          summaryTag: 'AI 导读',
-          summaryMeta: '打开一本书，先看清它在讲什么',
-          summaryTitle: '先理解全貌，再进入细节',
-          summaryStream: `Lan Read 让每一本书在开始阅读前，先给你一个清晰的整体轮廓。\n\n打开一本书，即可获得全书与章节概览。你可以先略读、再深读，并把阅读成果自然沉淀到自己的知识系统中。`,
-          skimTag: '略读模式',
-          skimMeta: '先抓重点，再决定深读哪里',
-          skimTitle: '几分钟建立上下文',
-          skimBody: '把章节压缩成清晰骨架，快速定位重点、关键词与关键问题，不必反复翻找。',
-          skimPills: ['章节摘要', '快速定位', '按需深读'],
-          platformsTag: '多设备阅读',
-          platformsMeta: '为 iPhone 与 iPad 分别优化',
-          platformsTitle: '在合适的设备上，获得合适的阅读体验',
-          platformsBody: '在 iPhone 上轻快进入阅读，在 iPad 上获得更沉浸、更适合长时间阅读的体验。Mac 版本正在规划中。',
-          platformsImageAlt: 'Lan Read 在 iPhone 与 iPad 上的产品形态',
-          platformsImageCaption: '已适配 iPhone 与 iPad，Mac 版本规划中。',
-          storageTag: '本地优先',
-          storageMeta: '先开始阅读，而不是先注册账号',
-          storageTitle: '默认保存在本地，无需注册',
-          storageBody: '书库、批注与阅读记录默认保存在你的设备里。你只在需要时导出，而不是被动上传。',
-          storageCardTitle: '无需注册',
-          storageChips: ['打开即读', '数据留在本地', '按需导出'],
-          exportTag: '导出到 Notion',
-          exportMeta: '把阅读成果直接带进你的知识系统',
-          exportTitle: '书签与高亮可导出到 Notion',
-          exportBody: '高亮、书签与相关上下文可导出到 Notion，减少二次整理，让复盘与写作更顺手。',
-          exportFlowSourceLabel: '导出内容',
-          exportSourceChips: ['高亮', '书签'],
-          exportFlowTargetLabel: 'Notion 页面',
-          exportFlowTargetBody: '把摘录与上下文一起带入 Notion，让知识沉淀更完整。',
-          exportTracks: ['笔记沉淀', '复盘整理', '写作可引用'],
-          shareTag: '分享笔记',
-          shareMeta: '让讨论围绕同一段内容发生',
-          shareTitle: '把高亮与批注整理成可分享的笔记卡片',
-          shareBody: '适合与朋友、读书小组或团队一起讨论。分享的不只是摘录，更是上下文。',
-          shareImageAlt: '将阅读笔记分享给同伴与小组',
-          shareImageCaption: '高亮与批注可生成可分享卡片。'
-        };
-      }
-      if (lang === 'ja') {
-        return {
-          openLabel: '開く',
-          coverLabel: '表紙',
-          prevLabel: '前へ',
-          nextLabel: '次へ',
-          coverStrip: ['AI要約', 'Skim read', '製品', 'エクスポート', '共有ノート'],
-          coverEmboss: 'summary · skim · products · storage · export · share',
-          summaryTag: 'AI要約',
-          summaryMeta: 'ストリーミング',
-          summaryTitle: 'このアプリでできること',
-          summaryStream: `Lan Read は、あなたの ePub / txt ライブラリを会話できる読書パートナーに変えます。\n\n本を開くと AI 要約で全体像を素早く把握でき、Skim read で章の骨格を短時間で確認できます。さらに Notion エクスポートに対応し、ローカルファーストの読書体験を崩しません。`,
-          skimTag: 'Skim read',
-          skimMeta: '章の骨格',
-          skimTitle: '全体を先に把握して、読む場所を決める',
-          skimBody: 'Skim read は章を構造化して要点を抽出し、優先ポイントや論点、重要語を数分で見つけられるようにします。',
-          skimPills: ['章単位の要約', '文脈へ素早くジャンプ', '先に絞ってから深く読む'],
-          platformsTag: '製品',
-          platformsMeta: '対応範囲',
-          platformsTitle: 'iPhone / iPad（Mac は計画中）',
-          platformsBody: 'OS 名称ではなく製品体験として設計しています。iPhone は片手での短時間利用、iPad は長時間読書と分割表示に最適化されています。',
-          platformsImageAlt: 'iPhone と iPad 上の Lan Read 製品体験',
-          platformsImageCaption: '製品フォーカス: iPhone + iPad（Mac は計画中）。',
-          storageTag: '保存',
-          storageMeta: 'ローカル優先',
-          storageTitle: `${storageFact.label}: ${storageFact.value}`,
-          storageBody: 'アカウント登録なしですぐ読書を始められます。書籍と読書履歴は端末内に保持されます。',
-          storageCardTitle: 'ローカル優先フロー',
-          storageChips: ['登録なしでそのまま読み始める', '書籍と注釈は端末内に保存', '読書履歴は自分で出力しない限り外に出ない'],
-          exportTag: 'エクスポート',
-          exportMeta: '知識フロー',
-          exportTitle: `${exportFact.label}: ${exportFact.value}`,
-          exportBody: 'ハイライトやブックマークを Notion に送ることで、読書結果をメモ、振り返り、執筆の流れに接続できます。',
-          exportFlowSourceLabel: 'エクスポート対象',
-          exportSourceChips: ['ハイライト', 'ブックマーク'],
-          exportFlowTargetLabel: 'Notion 保存先',
-          exportFlowTargetBody: '読書時の文脈を保ったまま Notion ページへ追記できます。',
-          exportTracks: ['ノート整理', '振り返り', '執筆フロー'],
-          shareTag: '共有',
-          shareMeta: '共同作業',
-          shareTitle: shareFact.value ? `${shareFact.label}: ${shareFact.value}` : shareFact.label,
-          shareBody: 'ノートカードや注釈の断片をワンタップで共有し、友人や学習グループと同じ文脈で読書ディスカッションを進められます。',
-          shareImageAlt: '読書ノートを友人やチームに共有',
-          shareImageCaption: 'Share Notes: ハイライトと注釈を共有カード化。'
-        };
-      }
-      if (lang === 'ko') {
-        return {
-          openLabel: '열기',
-          coverLabel: '표지',
-          prevLabel: '이전',
-          nextLabel: '다음',
-          coverStrip: ['AI 요약', 'Skim read', '제품', '내보내기', '노트 공유'],
-          coverEmboss: 'summary · skim · products · storage · export · share',
-          summaryTag: 'AI 요약',
-          summaryMeta: '스트리밍',
-          summaryTitle: '이 앱이 하는 일',
-          summaryStream: `Lan Read는 당신의 ePub / txt 라이브러리를 대화형 읽기 파트너로 바꿉니다.\n\n책을 열면 AI 요약으로 먼저 큰 흐름을 파악하고, Skim read로 장별 구조를 빠르게 훑을 수 있습니다. Notion 내보내기를 지원하면서도 로컬 우선 경험을 유지합니다.`,
-          skimTag: 'Skim read',
-          skimMeta: '챕터 골격',
-          skimTitle: '먼저 전체를 보고, 읽을 위치를 결정',
-          skimBody: 'Skim read는 장 내용을 구조 단위로 압축해 핵심 포인트, 논점, 용어를 몇 분 안에 찾도록 도와줍니다.',
-          skimPills: ['챕터 단위 요약', '빠른 문맥 점프', '먼저 선별 후 정독'],
-          platformsTag: '제품',
-          platformsMeta: '지원 범위',
-          platformsTitle: 'iPhone / iPad (Mac 예정)',
-          platformsBody: 'OS 라벨보다 제품 경험 중심으로 설계했습니다. iPhone은 한 손의 빠른 사용, iPad는 장시간 읽기와 분할 화면에 최적화됩니다.',
-          platformsImageAlt: 'iPhone과 iPad에서의 Lan Read 제품 경험',
-          platformsImageCaption: '제품 초점: iPhone + iPad, Mac은 계획 중.',
-          storageTag: '저장',
-          storageMeta: '로컬 우선',
-          storageTitle: `${storageFact.label}: ${storageFact.value}`,
-          storageBody: '계정 등록 없이 바로 읽기를 시작할 수 있습니다. 책과 읽기 기록은 기기에 로컬로 유지됩니다.',
-          storageCardTitle: '로컬 우선 읽기 흐름',
-          storageChips: ['가입 단계 없이 즉시 읽기 시작', '책과 메모를 기기 안에 유지', '직접 내보내기 전까지 읽기 흔적은 로컬 유지'],
-          exportTag: '내보내기',
-          exportMeta: '지식 흐름',
-          exportTitle: `${exportFact.label}: ${exportFact.value}`,
-          exportBody: '하이라이트와 북마크를 Notion으로 보내 읽기 결과를 메모, 복습, 작성 워크플로에 연결할 수 있습니다.',
-          exportFlowSourceLabel: '내보낼 항목',
-          exportSourceChips: ['하이라이트', '북마크'],
-          exportFlowTargetLabel: 'Notion 대상',
-          exportFlowTargetBody: '읽기 맥락과 함께 Notion 페이지로 보내 후처리 시간을 줄입니다.',
-          exportTracks: ['노트 축적', '복습 정리', '작성 인용'],
-          shareTag: '공유',
-          shareMeta: '협업',
-          shareTitle: shareFact.value ? `${shareFact.label}: ${shareFact.value}` : shareFact.label,
-          shareBody: '노트 카드와 주석 조각을 원터치로 공유해 친구나 스터디 그룹과 같은 문맥에서 바로 토론할 수 있습니다.',
-          shareImageAlt: '읽기 노트를 친구와 팀에 공유',
-          shareImageCaption: 'Share Notes: 하이라이트와 주석을 공유 카드로.'
-        };
-      }
-      return {
-        openLabel: 'Open',
-        coverLabel: 'Cover',
-        prevLabel: 'Prev',
-        nextLabel: 'Next',
-        coverStrip: ['AI Summary', 'Skim read', 'Products', 'Export', 'Share Notes'],
-        coverEmboss: 'summary · skim · products · storage · export · share',
-        summaryTag: 'AI Summary',
-        summaryMeta: 'Streaming',
-        summaryTitle: 'What this app does',
-        summaryStream: `Lan Read turns your ePub / txt library into a conversational reading companion.\n\nOpen a title and it generates an AI summary so you get orientation before deep reading. Then Skim read helps you scan chapter skeletons fast, with Notion export support while keeping a local-first default.`,
-        skimTag: 'Skim read',
-        skimMeta: 'Chapter skeleton',
-        skimTitle: 'Map quickly, then dive where it matters',
-        skimBody: 'Skim read compresses chapters into structural cues so you can find priorities, arguments, and terms in minutes instead of paging line by line.',
-        skimPills: ['Chapter-level snapshots', 'Fast context jump', 'Filter first, deep read next'],
-        platformsTag: 'Products',
-        platformsMeta: 'Coverage',
-        platformsTitle: 'iPhone / iPad (Mac planned)',
-        platformsBody: 'This is presented as product surfaces, not OS labels: iPhone is optimized for quick one-hand sessions, while iPad is tuned for long-form and split-view reading.',
-        platformsImageAlt: 'Lan Read product surfaces on iPhone and iPad',
-        platformsImageCaption: 'Product focus: iPhone + iPad, with Mac in planning.',
-        storageTag: 'Storage',
-        storageMeta: 'Local-first',
-        storageTitle: `${storageFact.label}: ${storageFact.value}`,
-        storageBody: 'You can start reading without account setup. Books and reading traces stay local by default.',
-        storageCardTitle: 'Local-first reading flow',
-        storageChips: ['No signup wall before you begin', 'Books and notes stay on your device', 'Reading traces remain local unless you export'],
-        exportTag: 'Export',
-        exportMeta: 'Knowledge flow',
-        exportTitle: `${exportFact.label}: ${exportFact.value}`,
-        exportBody: 'Highlights and bookmarks can move into Notion so reading output flows directly into your note, review, and writing process.',
-        exportFlowSourceLabel: 'Export set',
-        exportSourceChips: ['Highlights', 'Bookmarks'],
-        exportFlowTargetLabel: 'Notion destination',
-        exportFlowTargetBody: 'Push excerpts into your Notion pages with source context attached.',
-        exportTracks: ['Notes', 'Review', 'Writing'],
-        shareTag: 'Share Notes',
-        shareMeta: 'Collaborate',
-        shareTitle: shareFact.value ? `${shareFact.label}: ${shareFact.value}` : shareFact.label,
-        shareBody: 'Share note cards and annotated excerpts with teammates, study partners, or friends so everyone discusses the same passage context.',
-        shareImageAlt: 'Share reading notes with teammates and friends',
-        shareImageCaption: 'Share Notes turns highlights into shareable discussion cards.'
-      };
-    };
-
-    const updateBookControls = (index) => {
-      const total = String(bookPages.length).padStart(2, '0');
-      const current = String(index + 1).padStart(2, '0');
-      if (bookCounter) bookCounter.textContent = `${current} / ${total}`;
-
-      const canBackToCover = bookOpen && index === 0;
-      if (bookPrevLabel && currentBookLocale) {
-        bookPrevLabel.textContent = canBackToCover ? currentBookLocale.coverLabel : currentBookLocale.prevLabel;
-      }
-      if (bookPrevButton && currentBookLocale) {
-        bookPrevButton.setAttribute('aria-label', canBackToCover ? currentBookLocale.coverLabel : currentBookLocale.prevLabel);
-      }
-      if (bookPrevButton) bookPrevButton.disabled = !bookOpen;
-      if (bookNextButton) bookNextButton.disabled = bookOpen && index === bookPages.length - 1;
-    };
-
-    const setBookPage = (index) => {
-      bookPages.forEach((page, pageIndex) => {
-        page.classList.toggle('is-active', pageIndex === index);
-        page.classList.remove('page-out-next', 'page-out-prev', 'page-in-next', 'page-in-prev');
-      });
-      currentBookPage = index;
-      updateBookControls(index);
-    };
-
-    const runSummaryStream = (text) => {
-      if (!summaryStream) return;
-      streamToken += 1;
-      const token = streamToken;
-      if (streamTimer) clearInterval(streamTimer);
-      summaryStream.textContent = '';
-      summaryStream.classList.add('is-typing');
-      let cursor = 0;
-      streamTimer = setInterval(() => {
-        if (token !== streamToken) {
-          clearInterval(streamTimer);
-          streamTimer = null;
-          return;
-        }
-        cursor += 1;
-        summaryStream.textContent = text.slice(0, cursor);
-        if (cursor >= text.length) {
-          clearInterval(streamTimer);
-          streamTimer = null;
-          summaryStream.classList.remove('is-typing');
-        }
-      }, 17);
-    };
-
-    const renderBook = (t, lang) => {
-      const b = bookLocale(lang, t);
-      currentBookLocale = b;
-
-      if (bookOpenLabel) bookOpenLabel.textContent = b.openLabel;
-      if (bookPrevLabel) bookPrevLabel.textContent = b.prevLabel;
-      if (bookNextLabel) bookNextLabel.textContent = b.nextLabel;
-      if (bookOpenTrigger) bookOpenTrigger.setAttribute('aria-label', b.openLabel);
-      if (bookPrevButton) bookPrevButton.setAttribute('aria-label', b.prevLabel);
-      if (bookNextButton) bookNextButton.setAttribute('aria-label', b.nextLabel);
-
-      if (coverStrip) {
-        coverStrip.innerHTML = b.coverStrip.map(item => `<span>${item}</span>`).join('');
-      }
-      if (coverEmboss) coverEmboss.textContent = b.coverEmboss;
-
-      if (summaryTag) summaryTag.textContent = b.summaryTag;
-      if (summaryMeta) summaryMeta.textContent = b.summaryMeta;
-      if (summaryTitle) summaryTitle.textContent = b.summaryTitle;
-      if (skimTag) skimTag.textContent = b.skimTag;
-      if (skimMeta) skimMeta.textContent = b.skimMeta;
-      if (skimTitle) skimTitle.textContent = b.skimTitle;
-      if (skimBody) skimBody.textContent = b.skimBody;
-      if (skimPills) skimPills.innerHTML = b.skimPills.map(line => `<div class="page-pill">${line}</div>`).join('');
-
-      if (platformsTag) platformsTag.textContent = b.platformsTag;
-      if (platformsMeta) platformsMeta.textContent = b.platformsMeta;
-      if (platformsTitle) platformsTitle.textContent = b.platformsTitle;
-      if (platformsBody) platformsBody.textContent = b.platformsBody;
-      if (platformsImage) platformsImage.setAttribute('alt', b.platformsImageAlt || '');
-      if (platformsImageCaption) platformsImageCaption.textContent = b.platformsImageCaption || '';
-
-      if (storageTag) storageTag.textContent = b.storageTag;
-      if (storageMeta) storageMeta.textContent = b.storageMeta;
-      if (storageTitle) storageTitle.textContent = b.storageTitle;
-      if (storageBody) storageBody.textContent = b.storageBody;
-      if (storageCardTitle) storageCardTitle.textContent = b.storageCardTitle || '';
-      if (storageChipList) {
-        storageChipList.innerHTML = (b.storageChips || []).map(line => `<div class="storage-chip">${line}</div>`).join('');
-      }
-
-      if (exportTag) exportTag.textContent = b.exportTag;
-      if (exportMeta) exportMeta.textContent = b.exportMeta;
-      if (exportTitle) exportTitle.textContent = b.exportTitle;
-      if (exportBody) exportBody.textContent = b.exportBody;
-      if (exportFlowSourceLabel) exportFlowSourceLabel.textContent = b.exportFlowSourceLabel || '';
-      if (exportSourceChips) {
-        exportSourceChips.innerHTML = (b.exportSourceChips || []).map(line => `<span class="export-chip">${line}</span>`).join('');
-      }
-      if (exportFlowTargetLabel) exportFlowTargetLabel.textContent = b.exportFlowTargetLabel || '';
-      if (exportFlowTargetBody) exportFlowTargetBody.textContent = b.exportFlowTargetBody || '';
-      if (exportTrackList) {
-        exportTrackList.innerHTML = (b.exportTracks || []).map(line => `<div class="export-track-item">${line}</div>`).join('');
-      }
-
-      if (shareTag) shareTag.textContent = b.shareTag || '';
-      if (shareMeta) shareMeta.textContent = b.shareMeta || '';
-      if (shareTitle) shareTitle.textContent = b.shareTitle || '';
-      if (shareBody) shareBody.textContent = b.shareBody || '';
-      if (shareImage) shareImage.setAttribute('alt', b.shareImageAlt || '');
-      if (shareImageCaption) shareImageCaption.textContent = b.shareImageCaption || '';
-
-      if (!bookOpen) {
-        streamToken += 1;
-        if (streamTimer) {
-          clearInterval(streamTimer);
-          streamTimer = null;
-        }
-        if (summaryStream) {
-          summaryStream.textContent = '';
-          summaryStream.classList.remove('is-typing');
-        }
-      } else if (currentBookPage === 0) {
-        runSummaryStream(b.summaryStream);
-      }
-      updateBookControls(currentBookPage);
-    };
-
-    const clearScreenshotFanTimer = () => {
-      if (!screenshotFanTimer) return;
-      clearInterval(screenshotFanTimer);
-      screenshotFanTimer = null;
-    };
-
-    const layoutScreenshotFan = () => {
-      if (!screenshotCards.length || !screenshotFanStage) return;
-
-      const total = screenshotCards.length;
-      const visibleSlots = Math.min(6, total);
-      const stageRect = screenshotFanStage.getBoundingClientRect();
-      const sampleCardWidth = screenshotCards[0]?.getBoundingClientRect().width || stageRect.width * 0.48;
-      const stagePadding = Math.max(10, Math.min(22, stageRect.width * 0.04));
-      const baseLeft = Math.max(
-        stagePadding,
-        Math.min(stageRect.width * 0.24, stageRect.width - sampleCardWidth - stagePadding)
-      );
-      const stackDepth = Math.max(1, visibleSlots - 1);
-      const availableX = Math.max(24, stageRect.width - baseLeft - sampleCardWidth - stagePadding);
-      const xStep = Math.max(10, Math.min(34, availableX / stackDepth));
-      const yStep = Math.max(5, Math.min(10, xStep * 0.22));
-      const zStep = Math.max(48, Math.min(92, xStep * 2.2));
-
-      screenshotCards.forEach((card, index) => {
-        const delta = (index - screenshotCardIndex + total) % total;
-        const visible = delta < visibleSlots;
-
-        card.classList.toggle('is-visible', visible);
-        card.classList.toggle('is-active', delta === 0);
-        card.style.left = `${baseLeft}px`;
-        if (!visible) {
-          const hiddenX = (stackDepth + 1) * xStep + 28;
-          const hiddenY = (stackDepth + 1) * yStep + 30;
-          const hiddenZ = -(stackDepth + 1) * zStep - 160;
-          card.style.opacity = '0';
-          card.style.zIndex = '1';
-          card.style.transform = `translate3d(${hiddenX}px, ${hiddenY}px, ${hiddenZ}px) rotateZ(24deg) rotateY(-22deg) scale(0.8)`;
-          return;
-        }
-
-        const x = delta * xStep;
-        const y = delta * yStep;
-        const z = -delta * zStep;
-        const rotateZ = -10 + delta * 5.6;
-        const rotateY = -delta * 5.8;
-        const scale = 1 - delta * 0.024;
-        const opacity = 1 - delta * 0.15;
-
-        card.style.zIndex = String(120 - delta);
-        card.style.opacity = String(Math.max(0.24, opacity));
-        card.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${rotateZ}deg) rotateY(${rotateY}deg) scale(${scale})`;
-      });
-
-    };
-
-    const stepScreenshotFan = () => {
-      if (screenshotCards.length <= 1) return;
-      const currentCard = screenshotCards[screenshotCardIndex];
-      if (currentCard) {
-        currentCard.classList.add('is-flipping');
-        setTimeout(() => currentCard.classList.remove('is-flipping'), 450);
-      }
-      screenshotCardIndex = (screenshotCardIndex + 1) % screenshotCards.length;
-      layoutScreenshotFan();
-    };
-
-    const startScreenshotFanLoop = () => {
-      clearScreenshotFanTimer();
-      if (screenshotCards.length <= 1) return;
-      screenshotFanTimer = setInterval(stepScreenshotFan, 2300);
-    };
-
-    const renderScreenshotFan = (imageUrls = []) => {
-      if (!screenshotFanStage) return;
-      screenshotFanStage.innerHTML = '';
-      const ratioFallback = 390 / 844;
-      screenshotCards = imageUrls.map((url, index) => {
-        const card = document.createElement('figure');
-        card.className = 'fan-card';
-        card.style.aspectRatio = `${ratioFallback}`;
-
-        const img = document.createElement('img');
-        img.src = url;
-        img.alt = `Lan Read iPhone screenshot ${index + 1}`;
-        img.loading = index === 0 ? 'eager' : 'lazy';
-        img.addEventListener('load', () => {
-          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-            card.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
-          }
-        });
-        card.appendChild(img);
-        screenshotFanStage.appendChild(card);
-        return card;
-      });
-
-      screenshotCardIndex = 0;
-      layoutScreenshotFan();
-      startScreenshotFanLoop();
-    };
-
-    const loadScreenshotFan = async () => {
-      if (!screenshotFan) return;
-
-      try {
-        const response = await fetch('/showcase/iphone', { cache: 'no-store' });
-        if (!response.ok) throw new Error('Failed to fetch screenshot list');
-        const payload = await response.json();
-        const files = Array.isArray(payload?.images) ? payload.images : [];
-        if (!files.length) return;
-        const imageUrls = files.map((filename) => `/showcase/iphone/${encodeURIComponent(filename)}`);
-        renderScreenshotFan(imageUrls);
-      } catch (error) {
-        console.warn('Unable to load screenshot fan assets', error);
-      }
-    };
-
-    const openBook = () => {
-      if (bookOpen || !heroBook) return;
-      bookOpen = true;
-      heroBook.classList.add('is-open');
-      setBookPage(0);
-      if (currentBookLocale) runSummaryStream(currentBookLocale.summaryStream);
-    };
-
-    const closeBook = () => {
-      if (!bookOpen || !heroBook) return;
-      bookOpen = false;
-      heroBook.classList.remove('is-open');
-      streamToken += 1;
-      if (streamTimer) {
-        clearInterval(streamTimer);
-        streamTimer = null;
-      }
-      if (summaryStream) {
-        summaryStream.textContent = '';
-        summaryStream.classList.remove('is-typing');
-      }
-      setBookPage(0);
-    };
-
-    const flipBookPage = (direction) => {
-      if (!bookOpen) return;
-      if (direction === 'prev' && currentBookPage === 0) {
-        closeBook();
-        return;
-      }
-      const nextIndex = direction === 'next' ? currentBookPage + 1 : currentBookPage - 1;
-      if (nextIndex < 0 || nextIndex >= bookPages.length) return;
-
-      const currentEl = bookPages[currentBookPage];
-      const nextEl = bookPages[nextIndex];
-      currentEl.classList.remove('page-out-next', 'page-out-prev', 'page-in-next', 'page-in-prev');
-      nextEl.classList.remove('page-out-next', 'page-out-prev', 'page-in-next', 'page-in-prev');
-
-      currentEl.classList.add(direction === 'next' ? 'page-out-next' : 'page-out-prev');
-      nextEl.classList.add(direction === 'next' ? 'page-in-next' : 'page-in-prev');
-
-      currentEl.classList.remove('is-active');
-      nextEl.classList.add('is-active');
-      currentBookPage = nextIndex;
-      updateBookControls(nextIndex);
-
-      setTimeout(() => {
-        currentEl.classList.remove('page-out-next', 'page-out-prev');
-        nextEl.classList.remove('page-in-next', 'page-in-prev');
-      }, 430);
-
-      if (nextIndex === 0 && currentBookLocale) runSummaryStream(currentBookLocale.summaryStream);
-      else {
-        streamToken += 1;
-        if (streamTimer) {
-          clearInterval(streamTimer);
-          streamTimer = null;
-        }
-        if (summaryStream) summaryStream.classList.remove('is-typing');
-      }
-    };
-
-    const applyLanguage = (lang) => {
-      const chosen = content[lang] ? lang : (content.en ? 'en' : 'en');
-      const t = content[chosen] || fallbackEn;
-      const htmlLangMap = { en: 'en', zh: 'zh-Hans', ja: 'ja', ko: 'ko' };
-      document.documentElement.lang = htmlLangMap[chosen] || 'en';
-      languageSelect.value = chosen;
-
-      document.title = t.meta?.title || fallbackEn.meta.title;
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) metaDesc.setAttribute('content', t.meta?.description || '');
-
-      renderBrand(t.brand?.name);
-      setText('[data-key="nav.features"]', t.nav?.features);
-      setText('[data-key="nav.workflow"]', t.nav?.workflow);
-      setText('[data-key="nav.language"]', t.nav?.language);
-
-      setText('[data-key="labels.fieldnote"]', t.labels?.fieldnote);
-      setText('[data-key="labels.chapters"]', t.labels?.chapters);
-      setText('[data-key="labels.notebook"]', t.labels?.notebook);
-      setText('[data-key="labels.privacy"]', t.labels?.privacy);
-
-      setText('[data-key="hero.title"]', t.hero?.title);
-      setText('[data-key="hero.subtitle"]', t.hero?.subtitle);
-      setText('[data-key="hero.primaryCta"]', t.hero?.primaryCta);
-      setText('[data-key="hero.secondaryCta"]', t.hero?.secondaryCta);
-
-      setText('[data-key="features.title"]', t.features?.title);
-      setText('[data-key="workflow.title"]', t.workflow?.title);
-
-      if (visionLine) visionLine.textContent = t.vision || '';
-
-      renderFacts(t.facts);
-      renderFeatures(t.features, chosen);
-      renderDownload(t.download, chosen);
-      renderWorkflow(t.workflow);
-      renderPrivacy(t.privacy);
-      renderBook(t, chosen);
-
-      setText('[data-key="footer.note"]', t.footer?.note);
-      setText('[data-key="footer.home"]', t.footer?.home);
-      setText('[data-key="footer.privacy"]', t.footer?.privacy);
-      setText('[data-key="footer.terms"]', t.footer?.terms);
-      setText('[data-key="footer.changelog"]', t.footer?.changelog);
-      setText('[data-key="footer.support"]', t.footer?.support);
-      setText('[data-key="footer.github"]', t.footer?.github);
-
-      persistLanguage(chosen);
-    };
-
-    (async () => {
-      await Promise.all([loadLanguageFile('en'), loadLanguageFile('zh'), loadLanguageFile('ja'), loadLanguageFile('ko'), loadScreenshotFan()]);
-      applyLanguage(initialLanguage());
-      setBookPage(0);
-    })();
-
-    languageSelect.addEventListener('change', (e) => applyLanguage(e.target.value));
-    if (downloadSwitch) {
-      downloadSwitch.addEventListener('click', (event) => {
-        const target = event.target.closest('[data-download-platform]');
-        if (!target) return;
-        currentDownloadPlatform = target.getAttribute('data-download-platform') || currentDownloadPlatform;
-        syncDownloadPlatformUI();
-      });
-    }
-    if (bookOpenTrigger) {
-      bookOpenTrigger.addEventListener('click', (e) => {
-        e.preventDefault();
-        openBook();
-      });
-    }
-    if (bookNextButton) {
-      bookNextButton.addEventListener('click', () => {
-        if (!bookOpen) {
-          openBook();
-          return;
-        }
-        flipBookPage('next');
-      });
-    }
-    if (bookPrevButton) {
-      bookPrevButton.addEventListener('click', () => flipBookPage('prev'));
-    }
-    if (screenshotFanStage) {
-      screenshotFanStage.addEventListener('click', () => {
-        stepScreenshotFan();
-        startScreenshotFanLoop();
-      });
-    }
-    if (screenshotFan) {
-      screenshotFan.addEventListener('mouseenter', clearScreenshotFanTimer);
-      screenshotFan.addEventListener('mouseleave', startScreenshotFanLoop);
-      screenshotFan.addEventListener('focusin', clearScreenshotFanTimer);
-      screenshotFan.addEventListener('focusout', startScreenshotFanLoop);
-    }
-    window.addEventListener('resize', () => {
-      if (!screenshotCards.length) return;
-      if (screenshotFanResizeFrame) cancelAnimationFrame(screenshotFanResizeFrame);
-      screenshotFanResizeFrame = requestAnimationFrame(() => {
-        layoutScreenshotFan();
-        screenshotFanResizeFrame = null;
-      });
+// Interactive AI tabs in hero book demo
+const aiOut=document.getElementById("ai-out");
+document.querySelectorAll("[data-ai-tab]").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("[data-ai-tab]").forEach(b=>{
+      b.classList.remove("on");
+      b.setAttribute("aria-selected","false");
     });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        clearScreenshotFanTimer();
-      } else {
-        startScreenshotFanLoop();
-      }
-    });
-  </script>
+    btn.classList.add("on");
+    btn.setAttribute("aria-selected","true");
+    aiOut.textContent=getAiCopy(btn.dataset.aiTab);
+  });
+});
+
+// Interactive paper theme switcher in hero book demo
+const demoPage=document.getElementById("demo-page");
+document.querySelectorAll("[data-set-theme]").forEach(dot=>{
+  dot.addEventListener("click",()=>{
+    document.querySelectorAll("[data-set-theme]").forEach(d=>d.classList.remove("on"));
+    dot.classList.add("on");
+    demoPage.dataset.theme=dot.dataset.setTheme;
+  });
+});
+
+// Mobile menu toggle
+const menuBtn=document.getElementById("menu-btn");
+const mobileNav=document.getElementById("mobile-nav");
+if(menuBtn&&mobileNav){
+  menuBtn.addEventListener("click",()=>{
+    const open=mobileNav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded",String(open));
+  });
+  mobileNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+    mobileNav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded","false");
+  }));
+}
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%4)*65+"ms";io.observe(e)});
+setTimeout(()=>document.getElementById("stage").classList.add("lit"),550);
+
+// Screenshots gallery + lightbox
+fetch("/showcase/iphone").then(response => response.json()).then(({ images }) => {
+  if (!images?.length) return;
+
+  const gallery = document.getElementById("gallery");
+  const box = document.getElementById("shots");
+  const toggle = document.getElementById("shot-toggle");
+  const previous = document.getElementById("shot-prev");
+  const next = document.getElementById("shot-next");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightbox-img");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const copy = T[currentLang] || {};
+  const screenshots = document.createElement("div");
+  screenshots.className = "shot-set";
+  images.forEach(filename => {
+    const image = new Image(1320, 2868);
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.draggable = false;
+    image.alt = copy["g.image"] || "LanRead screenshot";
+    image.src = "/showcase/iphone/" + encodeURIComponent(filename);
+    screenshots.appendChild(image);
+  });
+  box.appendChild(screenshots);
+  gallery.querySelector(".gallery-controls").hidden = images.length < 2;
+  gallery.hidden = false;
+
+  let playing = !reducedMotion.matches;
+  let visible = false;
+  let hovering = false;
+  let activePointer = null;
+  let pauseTimer = 0;
+  let frame = 0;
+  let cycleWidth = 0;
+  let position = 0;
+  let lastFrameTime = null;
+
+  function advance(time) {
+    if (lastFrameTime !== null) {
+      position += Math.min(time - lastFrameTime, 50) * 0.032;
+      // Wrap between identical sets so the edge of the gallery stays filled.
+      if (position >= 2 * cycleWidth) position -= cycleWidth;
+      box.scrollLeft = position;
+    }
+    lastFrameTime = time;
+    frame = requestAnimationFrame(advance);
+  }
+
+  function syncPlayback() {
+    const canPlay = playing && visible && cycleWidth > 0 && !document.hidden &&
+      !hovering && activePointer === null && !pauseTimer && !lightbox.classList.contains("open");
+    if (canPlay && !frame) {
+      position = box.scrollLeft;
+      lastFrameTime = null;
+      frame = requestAnimationFrame(advance);
+    } else if (!canPlay && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    const label = playing ? copy["g.pause"] || "Pause automatic scrolling" : copy["g.play"] || "Play automatic scrolling";
+    toggle.dataset.playing = String(playing);
+    toggle.setAttribute("aria-label", label);
+    toggle.title = label;
+    syncPlayback();
+  }
+
+  function pauseAfterInteraction() {
+    clearTimeout(pauseTimer);
+    pauseTimer = setTimeout(() => {
+      pauseTimer = 0;
+      syncPlayback();
+    }, 1400);
+    syncPlayback();
+  }
+
+  function moveByScreenshot(direction) {
+    pauseAfterInteraction();
+    const step = cycleWidth / images.length;
+    if (direction < 0 && box.scrollLeft < step) box.scrollLeft += cycleWidth;
+    if (direction > 0 && box.scrollLeft + box.clientWidth + step > box.scrollWidth) box.scrollLeft -= cycleWidth;
+    box.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? "auto" : "smooth" });
+  }
+
+  box.addEventListener("click", event => {
+    if (!(event.target instanceof HTMLImageElement)) return;
+    lightboxImage.src = event.target.src;
+    lightbox.classList.add("open");
+    syncPlayback();
+  });
+  function closeLightbox() {
+    lightbox.classList.remove("open");
+    syncPlayback();
+  }
+  document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeLightbox();
+  });
+
+  if (images.length < 2) return;
+  function sizeLoop() {
+    const gap = Number.parseFloat(getComputedStyle(box).columnGap);
+    cycleWidth = screenshots.getBoundingClientRect().width + gap;
+    if (!cycleWidth) return;
+    const setsNeeded = 2 + Math.ceil(box.clientWidth / cycleWidth);
+    while (box.childElementCount < setsNeeded) {
+      const repeated = screenshots.cloneNode(true);
+      repeated.setAttribute("aria-hidden", "true");
+      box.appendChild(repeated);
+    }
+    if (frame) position = box.scrollLeft;
+    syncPlayback();
+  }
+  sizeLoop();
+  const galleryResize = new ResizeObserver(sizeLoop);
+  galleryResize.observe(box);
+  galleryResize.observe(screenshots);
+  new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+    syncPlayback();
+  }, { threshold: 0.25 }).observe(box);
+
+  document.addEventListener("visibilitychange", syncPlayback);
+  reducedMotion.addEventListener("change", event => setPlaying(!event.matches));
+  toggle.addEventListener("click", () => setPlaying(!playing));
+  setPlaying(playing);
+  previous.setAttribute("aria-label", copy["g.prev"] || "Previous screenshot");
+  next.setAttribute("aria-label", copy["g.next"] || "Next screenshot");
+  previous.addEventListener("click", () => moveByScreenshot(-1));
+  next.addEventListener("click", () => moveByScreenshot(1));
+
+  box.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") {
+      hovering = true;
+      syncPlayback();
+    }
+  });
+  box.addEventListener("pointerleave", () => {
+    hovering = false;
+    syncPlayback();
+  });
+  box.addEventListener("pointerdown", event => {
+    if (!event.isPrimary) return;
+    activePointer = event.pointerId;
+    syncPlayback();
+  });
+  function endGesture(event) {
+    if (event.pointerId !== activePointer) return;
+    activePointer = null;
+    pauseAfterInteraction();
+  }
+  window.addEventListener("pointerup", endGesture);
+  window.addEventListener("pointercancel", endGesture);
+  box.addEventListener("wheel", event => {
+    if (event.deltaX || event.shiftKey) pauseAfterInteraction();
+  }, { passive: true });
+  box.addEventListener("scroll", () => {
+    if (pauseTimer) pauseAfterInteraction();
+  }, { passive: true });
+}).catch(() => {});
+</script>
 </body>
 </html>

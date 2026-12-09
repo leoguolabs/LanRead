@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page_data.title }}</title>
+  <meta name="description" content="{{ page_data.description }}" />
+  <meta name="theme-color" content="#0a0f18" />
+  <link rel="canonical" href="{{ canonical }}" />
+  {% for hreflang_code, href_url in hreflangs %}
+  <link rel="alternate" hreflang="{{ hreflang_code }}" href="{{ href_url }}" />
+  {% endfor %}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LanRead" />
+  <meta property="og:title" content="{{ page_data.title }}" />
+  <meta property="og:description" content="{{ page_data.description }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:locale" content="{{ og_locale }}" />
+  <meta property="og:image" content="{{ og_image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page_data.title }}" />
+  <meta name="twitter:description" content="{{ page_data.description }}" />
+  <meta name="twitter:image" content="{{ og_image }}" />
+  <link rel="icon" href="/assets/lanread-icon.png" type="image/png" sizes="96x96" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/seo-pages.css" />
+  <script type="application/ld+json">{{ json_ld|safe }}</script>
+  {% if analytics_tags %}{{ analytics_tags|safe }}{% endif %}
+  <script defer src="/assets/seo-beacon.js"></script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="{{ home_href }}"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
+      <nav class="links">
+        <a href="{{ feature_hub_href }}"{% if section == 'features' %} aria-current="page"{% endif %}>{{ nav.features }}</a>
+        <a href="{{ compare_hub_href }}"{% if section == 'compare' %} aria-current="page"{% endif %}>{{ nav.compare }}</a>
+        <a href="{{ tools_hub_href }}">{{ nav.tools }}</a>
+        <a href="{{ localized_paths.changelog }}">{{ nav.changelog }}</a>
+      </nav>
+      <div class="right">
+        <nav class="lang" aria-label="{{ nav.get('language', 'Language') }}">
+          {% for item in language_switcher %}
+          <a href="{{ item.href }}" lang="{{ item.hreflang }}" hreflang="{{ item.hreflang }}" aria-label="{{ item.full }}"{% if item.active %} aria-current="true" class="on"{% endif %}>{{ item.short }}</a>
+          {% endfor %}
+        </nav>
+        <a class="btn primary sm" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="{{ section }}_{{ slug }}_header">{{ nav.download }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="seo-hero">
+      <nav class="seo-breadcrumb" aria-label="{{ nav.get('breadcrumb', 'Breadcrumb') }}">
+        <a href="{{ home_href }}">LanRead</a>
+        <span>/</span>
+        <span>{{ page_data.kicker }}</span>
+      </nav>
+      <span class="mono">{{ page_data.kicker }}</span>
+      <h1>{{ page_data.heading|safe }}</h1>
+      <p class="lede">{{ page_data.lead }}</p>
+      <div class="seo-cta-row">
+        <a class="btn primary" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="{{ section }}_{{ slug }}_hero">{{ nav.download_full }}</a>
+        <a class="btn ghost" href="{{ tools_hub_href }}">{{ nav.try_tools }}</a>
+      </div>
+    </section>
+
+    {% if page_data.rows %}
+    <section class="seo-section" style="padding-top:0">
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>{{ nav.feature_col }}</th>
+              <th class="hl-col">{{ nav.lanread_col }}</th>
+              <th>{{ page_data.competitor }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cap, lr_val, comp_val in page_data.rows %}
+            <tr>
+              <td>{{ cap }}</td>
+              <td class="hl-col">{{ lr_val }}</td>
+              <td>{{ comp_val }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page_data.highlights %}
+    <section class="seo-section">
+      <div class="seo-grid-3">
+        {% for card in page_data.highlights %}
+        <article class="seo-card">
+          <span class="mono">{{ card.tag }}</span>
+          <h3>{{ card.title }}</h3>
+          <p>{{ card.body }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page_data.workflow %}
+    <section class="seo-section">
+      <div class="workflow-grid">
+        {% for step in page_data.workflow %}
+        <div class="workflow-step">
+          <div class="num">{{ step.step }}</div>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.body }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page_data.faqs %}
+    <section class="seo-section">
+      <span class="mono">{{ nav.faq }}</span>
+      <h2>{{ nav.faq }}</h2>
+      <div class="seo-grid-2">
+        {% for faq in page_data.faqs %}
+        <article class="seo-card">
+          <h3>{{ faq.q }}</h3>
+          <p>{{ faq.a }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if related_links %}
+    <section class="seo-section" style="padding-top:12px">
+      <span class="mono" style="display:block;margin-bottom:14px">{{ nav.related }}</span>
+      <div class="related-pills">
+        {% for link in related_links %}
+        <a class="related-pill" href="{{ link.href }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="cta-banner">
+      <div>
+        <h2>{{ nav.lanread_col }}</h2>
+        <p>{{ page_data.description }}</p>
+      </div>
+      <a class="btn primary" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="{{ section }}_{{ slug }}_banner">{{ nav.download_full }}</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap fgrid">
+      <a class="brand" href="{{ home_href }}"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
+      <nav class="flinks">
+        <a href="{{ tools_hub_href }}">{{ nav.tools }}</a>
+        <a href="{{ localized_paths.changelog }}">{{ nav.changelog }}</a>
+        <a href="{{ localized_paths.support }}">{{ nav.support }}</a>
+        <a href="{{ localized_paths.privacy }}">{{ nav.privacy }}</a>
+        <a href="{{ localized_paths.terms }}">{{ nav.terms }}</a>
+        <a href="https://github.com/leoguolabs/LanRead" data-cta="github" data-cta-label="seo_footer_ios">{{ nav.github }}</a>
+      </nav>
+      <span class="mono">© {{ year }} LanRead</span>
+    </div>
+  </footer>
+</body>
+</html>

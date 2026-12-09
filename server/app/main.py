@@ -1,9 +1,14 @@
+from pathlib import Path
+
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.types import ASGIApp
 
 from .config import Settings, get_settings
 from .logging_utils import configure_logging, get_logger
+from . import seo_analytics
 from .routers import key, metrics, notion_oauth, pages, update_policy
 
 app = FastAPI(
@@ -12,6 +17,23 @@ app = FastAPI(
     description="Secure backend for LanRead API key delivery and future user services.",
 )
 logger = get_logger(__name__)
+
+
+def _configured_cors(app: ASGIApp) -> ASGIApp:
+    origins = get_settings().get_allowed_origins()
+    if not origins:
+        return app
+
+    return CORSMiddleware(
+        app,
+        allow_origins=origins,
+        allow_methods=["POST", "OPTIONS", "GET"],
+        allow_headers=["*"],
+        max_age=600,
+    )
+
+
+app.add_middleware(_configured_cors)
 
 
 def _is_https(request: Request) -> bool:
@@ -35,25 +57,10 @@ async def enforce_https(request: Request, call_next):
     return response
 
 
-def _configure_cors(app: FastAPI, settings: Settings) -> None:
-    origins = settings.get_allowed_origins()
-    if not origins:
-        return
-
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=origins,
-        allow_methods=["POST", "OPTIONS", "GET"],
-        allow_headers=["*"],
-        max_age=600,
-    )
-
-
 @app.on_event("startup")
 async def startup_event():
     settings = get_settings()
     configure_logging(settings)
-    _configure_cors(app, settings)
     logger.info(
         "Startup complete (require_https=%s, metrics_file=%s, log_file=%s)",
         settings.require_https,
@@ -72,6 +79,8 @@ async def health(settings: Settings = Depends(get_settings)) -> dict:
 
 app.include_router(key.router)
 app.include_router(metrics.router)
+app.include_router(seo_analytics.router)
 app.include_router(pages.router)
+app.mount("/assets", StaticFiles(directory=Path(__file__).parent / "static/landing/assets"), name="landing-assets")
 app.include_router(notion_oauth.router)
 app.include_router(update_policy.router)

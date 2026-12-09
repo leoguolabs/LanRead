@@ -69,6 +69,17 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("ISLA_NOTION_REDIRECT_URI", "NOTION_REDIRECT_URI"),
     )
+    # SEO, site canonicalization, and privacy-friendly web analytics
+    site_base_url: str = "https://isla-reader.top"
+    google_site_verification: Optional[str] = None
+    plausible_domain: Optional[str] = None
+    plausible_script_url: str = "https://plausible.io/js/script.outbound-links.js"
+    umami_website_id: Optional[str] = None
+    umami_script_url: Optional[str] = None
+    ga4_measurement_id: Optional[str] = None
+    app_store_provider_token: Optional[str] = None
+    seo_analytics_file: str = "data/seo_events.jsonl"
+    seo_analytics_max_events: int = 20_000
 
     model_config = SettingsConfigDict(
         env_file=".env",

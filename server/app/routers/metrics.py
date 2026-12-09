@@ -10,6 +10,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from ..config import Settings, get_settings
+from ..admin_locale import render_admin
 from ..logging_utils import get_logger
 from ..metrics_store import MetricEvent, MetricsStore, get_metrics_store
 
@@ -287,11 +288,11 @@ async def clear_metrics(
 
 
 DASHBOARD_HTML = """<!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LanRead Metrics</title>
+  <title>{{ t("LanRead Metrics") }}</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Chivo+Mono:wght@400;600&display=swap');
     :root {
@@ -619,108 +620,112 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       <div class="brand">
         <div class="pill">LanRead</div>
         <div>
-          <h1>Usage & Health</h1>
-          <div class="metric-sub">Login to view live AI/API telemetry</div>
+          <h1>{{ t("Usage & Health") }}</h1>
+          <div class="metric-sub">{{ t("Login to view live AI/API telemetry") }}</div>
         </div>
       </div>
       <div class="chips">
-        <div class="badge" id="session-indicator">Auth required</div>
+        <div class="badge" id="session-indicator">{{ t("Auth required") }}</div>
       </div>
+      <nav aria-label="{{ t('Language') }}" style="display:flex;gap:12px;justify-content:flex-end;margin:12px 0">
+        <a href="?lang=en" lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a>
+        <a href="?lang=hi" lang="hi"{% if lang == 'hi' %} aria-current="true"{% endif %}>हिन्दी</a>
+      </nav>
     </header>
 
     <section id="login-section" class="glass login-panel">
-      <h2>Login Required</h2>
-      <p class="metric-sub">Use the dashboard credentials to unlock usage analytics.</p>
+      <h2>{{ t("Login Required") }}</h2>
+      <p class="metric-sub">{{ t("Use the dashboard credentials to unlock usage analytics.") }}</p>
       <form id="login-form">
         <div class="field">
-          <label for="username">Username</label>
+          <label for="username">{{ t("Username") }}</label>
           <input id="username" name="username" type="text" autocomplete="username" required />
         </div>
         <div class="field">
-          <label for="password">Password</label>
+          <label for="password">{{ t("Password") }}</label>
           <input id="password" name="password" type="password" autocomplete="current-password" required />
         </div>
-        <button type="submit">Sign in</button>
+        <button type="submit">{{ t("Sign in") }}</button>
         <p class="metric-sub" id="login-error" style="color: var(--error); display:none;"></p>
       </form>
     </section>
 
     <section id="dashboard" class="hidden">
       <div class="section-title">
-        <h2>Aggregation</h2>
+        <h2>{{ t("Aggregation") }}</h2>
         <div class="chips" id="granularity-selector">
-          <button type="button" class="chip-button active" data-granularity="day">Daily</button>
-          <button type="button" class="chip-button" data-granularity="week">Weekly</button>
-          <button type="button" class="chip-button" data-granularity="month">Monthly</button>
+          <button type="button" class="chip-button active" data-granularity="day">{{ t("Daily") }}</button>
+          <button type="button" class="chip-button" data-granularity="week">{{ t("Weekly") }}</button>
+          <button type="button" class="chip-button" data-granularity="month">{{ t("Monthly") }}</button>
         </div>
       </div>
-      <div class="metric-sub aggregation-meta" id="granularity-window">Start: - · End: -</div>
+      <div class="metric-sub aggregation-meta" id="granularity-window">{{ t("Start:") }} - · {{ t("End:") }} -</div>
 
       <div class="grid">
         <div class="glass card">
-          <h3>Total Calls</h3>
+          <h3>{{ t("Total Calls") }}</h3>
           <div class="metric-value" id="total-calls">-</div>
-          <div class="metric-sub">Server API Calls: <span id="server-api-calls">-</span> · AI Model Calls: <span id="ai-model-calls">-</span></div>
+          <div class="metric-sub">{{ t("Server API Calls:") }} <span id="server-api-calls">-</span> · {{ t("AI Model Calls:") }} <span id="ai-model-calls">-</span></div>
         </div>
         <div class="glass card">
-          <h3>Success Rate</h3>
+          <h3>{{ t("Success Rate") }}</h3>
           <div class="metric-value" id="success-rate">-</div>
-          <div class="metric-sub">Retries captured in payload</div>
+          <div class="metric-sub">{{ t("Retries captured in payload") }}</div>
         </div>
         <div class="glass card">
           <h3>RPS / QPS</h3>
           <div class="metric-value" id="rps">-</div>
-          <div class="metric-sub">Avg over last <span id="rps-window">-</span> min</div>
+          <div class="metric-sub">{{ t("Avg over last") }} <span id="rps-window">-</span> {{ t("min") }}</div>
         </div>
         <div class="glass card">
-          <h3>Avg Latency</h3>
+          <h3>{{ t("Avg Latency") }}</h3>
           <div class="metric-value" id="avg-latency">-</div>
-          <div class="metric-sub">ms per call</div>
+          <div class="metric-sub">{{ t("ms per call") }}</div>
         </div>
         <div class="glass card">
-          <h3>Tokens / Bytes</h3>
+          <h3>{{ t("Tokens / Bytes") }}</h3>
           <div class="metric-value" id="tokens">-</div>
-          <div class="metric-sub">Total request bytes: <span id="bytes"></span></div>
+          <div class="metric-sub">{{ t("Total request bytes:") }} <span id="bytes"></span></div>
         </div>
         <div class="glass card">
-          <h3>Reader Opens</h3>
+          <h3>{{ t("Reader Opens") }}</h3>
           <div class="metric-value" id="reader-opens">-</div>
-          <div class="metric-sub">Books: <span id="reader-book-opens">-</span> · Chapters: <span id="reader-chapter-opens">-</span></div>
-          <div class="metric-sub">Summary Opens: <span id="reader-summary-opens">-</span></div>
-          <div class="metric-sub">Skimming Chapters: <span id="reader-skimming-chapter-opens">-</span></div>
+          <div class="metric-sub">{{ t("Books:") }} <span id="reader-book-opens">-</span> · {{ t("Chapters:") }} <span id="reader-chapter-opens">-</span></div>
+          <div class="metric-sub">{{ t("Summary Opens:") }} <span id="reader-summary-opens">-</span></div>
+          <div class="metric-sub">{{ t("Skimming Chapters:") }} <span id="reader-skimming-chapter-opens">-</span></div>
         </div>
         <div class="glass card">
-          <h3>AI Known Hits</h3>
+          <h3>{{ t("AI Known Hits") }}</h3>
           <div class="metric-value" id="knowledge-hit-count">-</div>
-          <div class="metric-sub">Total probes: <span id="knowledge-probe-count">-</span> · Total hit rate: <span id="knowledge-hit-rate">-</span></div>
-          <div class="metric-sub">Summary: <span id="knowledge-summary-hit-count">-</span>/<span id="knowledge-summary-probe-count">-</span> (<span id="knowledge-summary-hit-rate">-</span>)</div>
-          <div class="metric-sub">Skimming: <span id="knowledge-skimming-hit-count">-</span>/<span id="knowledge-skimming-probe-count">-</span> (<span id="knowledge-skimming-hit-rate">-</span>)</div>
+          <div class="metric-sub">{{ t("Total probes:") }} <span id="knowledge-probe-count">-</span> · {{ t("Total hit rate:") }} <span id="knowledge-hit-rate">-</span></div>
+          <div class="metric-sub">{{ t("Summary:") }} <span id="knowledge-summary-hit-count">-</span>/<span id="knowledge-summary-probe-count">-</span> (<span id="knowledge-summary-hit-rate">-</span>)</div>
+          <div class="metric-sub">{{ t("Skimming:") }} <span id="knowledge-skimming-hit-count">-</span>/<span id="knowledge-skimming-probe-count">-</span> (<span id="knowledge-skimming-hit-rate">-</span>)</div>
         </div>
         <div class="glass card">
-          <h3>Ads Calls</h3>
+          <h3>{{ t("Ads Calls") }}</h3>
           <div class="metric-value" id="ads-calls">-</div>
-          <div class="metric-sub">Success: <span id="ads-success-calls">-</span> · Failure: <span id="ads-failure-calls">-</span></div>
-          <div class="metric-sub">Banner S/F: <span id="ads-banner-success">-</span>/<span id="ads-banner-failure">-</span></div>
-          <div class="metric-sub">Interstitial S/F: <span id="ads-interstitial-success">-</span>/<span id="ads-interstitial-failure">-</span></div>
-          <div class="metric-sub">Rewarded Interstitial S/F: <span id="ads-rewarded-interstitial-success">-</span>/<span id="ads-rewarded-interstitial-failure">-</span></div>
+          <div class="metric-sub">{{ t("Success:") }} <span id="ads-success-calls">-</span> · {{ t("Failure:") }} <span id="ads-failure-calls">-</span></div>
+          <div class="metric-sub">{{ t("Banner S/F:") }} <span id="ads-banner-success">-</span>/<span id="ads-banner-failure">-</span></div>
+          <div class="metric-sub">{{ t("Interstitial S/F:") }} <span id="ads-interstitial-success">-</span>/<span id="ads-interstitial-failure">-</span></div>
+          <div class="metric-sub">{{ t("Rewarded Interstitial S/F:") }} <span id="ads-rewarded-interstitial-success">-</span>/<span id="ads-rewarded-interstitial-failure">-</span></div>
         </div>
       </div>
 
       <div class="section-title">
-        <h2>Interface Performance</h2>
-        <div class="pill">Live per-endpoint</div>
+        <h2>{{ t("Interface Performance") }}</h2>
+        <div class="pill">{{ t("Live per-endpoint") }}</div>
       </div>
       <div class="glass card" style="overflow-x:auto;">
         <table id="interface-table">
           <thead>
             <tr>
-              <th>Interface</th>
-              <th>Calls</th>
-              <th>Success</th>
-              <th>Avg ms</th>
-              <th>P95 ms</th>
-              <th>Errors</th>
-              <th>Sources</th>
+              <th>{{ t("Interface") }}</th>
+              <th>{{ t("Calls") }}</th>
+              <th>{{ t("Success") }}</th>
+              <th>{{ t("Avg ms") }}</th>
+              <th>{{ t("P95 ms") }}</th>
+              <th>{{ t("Errors") }}</th>
+              <th>{{ t("Sources") }}</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -728,17 +733,17 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       </div>
 
       <div class="section-title">
-        <h2>Funnel by Source</h2>
-        <div class="pill">Start Reading / Chapter Summary / Translation</div>
+        <h2>{{ t("Funnel by Source") }}</h2>
+        <div class="pill">{{ t("Start Reading / Chapter Summary / Translation") }}</div>
       </div>
       <div class="glass card" style="overflow-x:auto;">
         <table id="source-table">
           <thead>
             <tr>
-              <th>Source</th>
-              <th>Calls</th>
-              <th>Success</th>
-              <th>Avg ms</th>
+              <th>{{ t("Source") }}</th>
+              <th>{{ t("Calls") }}</th>
+              <th>{{ t("Success") }}</th>
+              <th>{{ t("Avg ms") }}</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -746,37 +751,37 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       </div>
 
       <div class="section-title">
-        <h2>Activity</h2>
-        <div class="pill" id="timeline-range">Past 24h · Hourly buckets</div>
+        <h2>{{ t("Activity") }}</h2>
+        <div class="pill" id="timeline-range">{{ t("Past 24h · Hourly buckets") }}</div>
       </div>
       <div class="glass card">
         <div class="timeline" id="timeline"></div>
         <div class="timeline-axis" id="timeline-axis"></div>
         <div class="metric-sub timeline-caption">
-          <span id="timeline-caption">X-axis: bucket start time</span>
-          <span class="timeline-legend">Blue = total calls, red = failed calls</span>
+          <span id="timeline-caption">{{ t("X-axis: bucket start time") }}</span>
+          <span class="timeline-legend">{{ t("Blue = total calls, red = failed calls") }}</span>
         </div>
       </div>
 
       <div class="section-title">
-        <h2>Recent Calls</h2>
+        <h2>{{ t("Recent Calls") }}</h2>
         <div class="actions-row">
-          <div class="pill">Past 7 days</div>
-          <a class="btn ghost" href="/admin/update-policy">Update Policy</a>
-          <button type="button" class="btn ghost" id="export-button">Export CSV</button>
-          <button type="button" class="btn danger" id="clear-button">Clear Metrics</button>
+          <div class="pill">{{ t("Past 7 days") }}</div>
+          <a class="btn ghost" href="/admin/update-policy?lang={{ lang }}">{{ t("Update Policy") }}</a>
+          <button type="button" class="btn ghost" id="export-button">{{ t("Export CSV") }}</button>
+          <button type="button" class="btn danger" id="clear-button">{{ t("Clear Metrics") }}</button>
         </div>
       </div>
       <div class="glass card" style="overflow-x:auto;">
         <table id="recent-table">
           <thead>
             <tr>
-              <th>When</th>
-              <th>Interface</th>
-              <th>Status</th>
-              <th>Latency</th>
-              <th>Source</th>
-              <th>Error</th>
+              <th>{{ t("When") }}</th>
+              <th>{{ t("Interface") }}</th>
+              <th>{{ t("Status") }}</th>
+              <th>{{ t("Latency") }}</th>
+              <th>{{ t("Source") }}</th>
+              <th>{{ t("Error") }}</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -784,17 +789,20 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       </div>
 
       <div class="section-title">
-        <h2>Reserved Panels</h2>
-        <div class="pill">Space for future metrics</div>
+        <h2>{{ t("Reserved Panels") }}</h2>
+        <div class="pill">{{ t("Space for future metrics") }}</div>
       </div>
       <div class="grid">
-        <div class="glass card placeholder">Coming soon: cost per model / provider</div>
-        <div class="glass card placeholder">Coming soon: device breakdown & regional stability</div>
+        <div class="glass card placeholder">{{ t("Coming soon: cost per model / provider") }}</div>
+        <div class="glass card placeholder">{{ t("Coming soon: device breakdown & regional stability") }}</div>
       </div>
     </section>
   </div>
 
   <script>
+    const locale = document.documentElement.lang;
+    const translations = {{ copy | tojson }};
+    const t = (label) => translations[label] ?? label;
     const loginForm = document.getElementById('login-form');
     const loginSection = document.getElementById('login-section');
     const dashboard = document.getElementById('dashboard');
@@ -814,7 +822,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       const date = new Date(value);
       if (Number.isNaN(date.getTime())) return value;
       try {
-        return new Intl.DateTimeFormat(undefined, {
+        return new Intl.DateTimeFormat(locale, {
           year: 'numeric',
           month: 'short',
           day: '2-digit',
@@ -825,7 +833,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
           timeZoneName: 'short'
         }).format(date);
       } catch (_) {
-        return date.toLocaleString();
+        return date.toLocaleString(locale);
       }
     }
 
@@ -859,15 +867,15 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         body: JSON.stringify({ username, password })
       });
       if (res.ok) {
-        sessionIndicator.textContent = 'Authenticated';
+        sessionIndicator.textContent = t('Authenticated');
         sessionIndicator.classList.add('status-ok');
         loginSection.classList.add('hidden');
         dashboard.classList.remove('hidden');
         loadData();
       } else {
-        loginError.textContent = '登录失败，请检查账号密码。';
+        loginError.textContent = t('登录失败，请检查账号密码。');
         loginError.style.display = 'block';
-        sessionIndicator.textContent = 'Auth required';
+        sessionIndicator.textContent = t('Auth required');
         sessionIndicator.classList.remove('status-ok');
       }
     });
@@ -875,13 +883,13 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     async function checkSession() {
       const res = await fetch('/admin/metrics/me', { credentials: 'include' });
       if (res.ok) {
-        sessionIndicator.textContent = 'Authenticated';
+        sessionIndicator.textContent = t('Authenticated');
         sessionIndicator.classList.add('status-ok');
         loginSection.classList.add('hidden');
         dashboard.classList.remove('hidden');
         loadData();
       } else {
-        sessionIndicator.textContent = 'Auth required';
+        sessionIndicator.textContent = t('Auth required');
         loginSection.classList.remove('hidden');
       }
     }
@@ -896,9 +904,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     async function exportMetrics() {
       const res = await fetch('/admin/metrics/export', { credentials: 'include' });
       if (!res.ok) {
-        alert('导出失败，请检查登录状态后重试');
+        alert(t('导出失败，请检查登录状态后重试'));
         if (res.status === 401) {
-          sessionIndicator.textContent = 'Auth required';
+          sessionIndicator.textContent = t('Auth required');
           dashboard.classList.add('hidden');
           loginSection.classList.remove('hidden');
         }
@@ -916,7 +924,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     }
 
     async function clearMetrics() {
-      const accepted = window.confirm('确认清空所有 metrics 数据？该操作不可恢复。');
+      const accepted = window.confirm(t('确认清空所有 metrics 数据？该操作不可恢复。'));
       if (!accepted) return;
 
       const res = await fetch('/admin/metrics/clear', {
@@ -925,9 +933,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       });
 
       if (!res.ok) {
-        alert('清空失败，请检查登录状态后重试');
+        alert(t('清空失败，请检查登录状态后重试'));
         if (res.status === 401) {
-          sessionIndicator.textContent = 'Auth required';
+          sessionIndicator.textContent = t('Auth required');
           dashboard.classList.add('hidden');
           loginSection.classList.remove('hidden');
         }
@@ -935,11 +943,11 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       }
 
       await loadData();
-      alert('Metrics 数据已清空。');
+      alert(t('Metrics 数据已清空。'));
     }
 
     function formatNumber(value) {
-      return Number(value || 0).toLocaleString();
+      return Number(value || 0).toLocaleString(locale);
     }
 
     function formatBucketLabel(value, bucketType) {
@@ -948,27 +956,27 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       if (Number.isNaN(date.getTime())) return value;
       try {
         if (bucketType === 'day') {
-          return new Intl.DateTimeFormat(undefined, {
+          return new Intl.DateTimeFormat(locale, {
             month: 'short',
             day: 'numeric'
           }).format(date);
         }
-        return new Intl.DateTimeFormat(undefined, {
+        return new Intl.DateTimeFormat(locale, {
           month: 'short',
           day: 'numeric',
           hour: '2-digit',
           hour12: false
         }).format(date);
       } catch (_) {
-        return bucketType === 'day' ? date.toLocaleDateString() : date.toLocaleString();
+        return bucketType === 'day' ? date.toLocaleDateString(locale) : date.toLocaleString(locale);
       }
     }
 
     function browserTimezoneLabel() {
       try {
-        return Intl.DateTimeFormat().resolvedOptions().timeZone || 'local time';
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || t('local time');
       } catch (_) {
-        return 'local time';
+        return t('local time');
       }
     }
 
@@ -980,7 +988,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     }
 
     function simplifyError(reason) {
-      if (!reason) return 'Unknown error';
+      if (!reason) return t('Unknown error');
       const trimmed = String(reason).trim();
       const tryExtractFromObject = (value) => {
         if (!value || typeof value !== 'object') return null;
@@ -1020,19 +1028,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     }
 
     function applyMeta(meta = {}) {
-      const windowLabel = meta.windowLabel || 'Past 24 hours';
-      const bucketHint = meta.timelineLabel || (meta.timelineBucket === 'day' ? 'Daily buckets' : 'Hourly buckets');
+      const windowLabel = t(meta.windowLabel || 'Past 24 hours');
+      const bucketHint = t(meta.timelineLabel || (meta.timelineBucket === 'day' ? 'Daily buckets' : 'Hourly buckets'));
       const windowStart = formatWindowDateTime(meta.windowStart);
       const windowEnd = formatWindowDateTime(meta.windowEnd);
       if (timelineRange) {
         timelineRange.textContent = `${windowLabel} · ${bucketHint}`;
       }
       if (timelineCaption) {
-        const axisUnit = meta.timelineBucket === 'day' ? 'day' : 'hour';
-        timelineCaption.textContent = `X-axis: ${axisUnit} bucket start time (${browserTimezoneLabel()})`;
+        const axis = meta.timelineBucket === 'day' ? t('day bucket start time') : t('hour bucket start time');
+        timelineCaption.textContent = `${t('X-axis')}: ${axis} (${browserTimezoneLabel()})`;
       }
       if (granularityWindow) {
-        granularityWindow.innerHTML = `<strong>Start:</strong> ${windowStart} <strong>End:</strong> ${windowEnd}`;
+        granularityWindow.innerHTML = `<strong>${t('Start:')}</strong> ${windowStart} <strong>${t('End:')}</strong> ${windowEnd}`;
       }
       if (meta.granularity) {
         syncGranularityUI(meta.granularity);
@@ -1072,9 +1080,9 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       const rpsValue = Number(totals.rps || 0);
       document.getElementById('rps').textContent = rpsValue >= 1 ? rpsValue.toFixed(2) : rpsValue.toFixed(3);
       document.getElementById('rps-window').textContent = rpsWindowMinutes;
-      document.getElementById('avg-latency').textContent = (totals.avgLatencyMs || 0).toFixed(1) + ' ms';
-      document.getElementById('tokens').textContent = formatNumber(totals.totalTokens || 0) + ' tok';
-      document.getElementById('bytes').textContent = formatNumber(totals.totalBytes || 0) + ' bytes';
+      document.getElementById('avg-latency').textContent = (totals.avgLatencyMs || 0).toFixed(1) + t(' ms');
+      document.getElementById('tokens').textContent = formatNumber(totals.totalTokens || 0) + t(' tok');
+      document.getElementById('bytes').textContent = formatNumber(totals.totalBytes || 0) + t(' bytes');
       const readerBookOpenCount = Number(totals.readerBookOpenCount || 0);
       const readerChapterOpenCount = Number(totals.readerChapterOpenCount || 0);
       const readerSummaryOpenCount = Number(totals.readerSummaryOpenCount || 0);
@@ -1147,7 +1155,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       container.innerHTML = '';
       if (axis) axis.innerHTML = '';
       if (!buckets.length) {
-        container.innerHTML = '<div class="timeline-empty">No activity in the selected window.</div>';
+        container.innerHTML = `<div class="timeline-empty">${t('No activity in the selected window.')}</div>`;
         container.style.display = 'block';
         if (axis) axis.style.display = 'none';
         return;
@@ -1175,7 +1183,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         const label = document.createElement('span');
         label.textContent = bucket.count;
         bar.appendChild(label);
-        bar.title = `${formatBucketLabel(bucket.bucket, bucketType)} | total ${formatNumber(bucket.count)} | failed ${formatNumber(bucket.failures)}`;
+        bar.title = `${formatBucketLabel(bucket.bucket, bucketType)} | ${t('total')} ${formatNumber(bucket.count)} | ${t('failed')} ${formatNumber(bucket.failures)}`;
         container.appendChild(bar);
       });
       if (axis) {
@@ -1200,7 +1208,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
         const ok = row.statusCode >= 200 && row.statusCode < 300;
         const errorText = ok ? '-' : escapeText(simplifyError(row.errorReason));
         tr.innerHTML = `
-          <td>${date.toLocaleString()}</td>
+          <td>${date.toLocaleString(locale)}</td>
           <td>${escapeText(row.interface)}</td>
           <td><span class="status-${ok ? 'ok' : 'bad'}">${row.statusCode}</span></td>
           <td>${(row.latencyMs || 0).toFixed(1)} ms</td>
@@ -1218,7 +1226,7 @@ DASHBOARD_HTML = """<!DOCTYPE html>
       });
       const res = await fetch(`/admin/metrics/data?${params.toString()}`, { credentials: 'include' });
       if (!res.ok) {
-        sessionIndicator.textContent = 'Auth required';
+        sessionIndicator.textContent = t('Auth required');
         dashboard.classList.add('hidden');
         loginSection.classList.remove('hidden');
         return;
@@ -1239,5 +1247,5 @@ DASHBOARD_HTML = """<!DOCTYPE html>
 
 
 @router.get("/admin/metrics", response_class=HTMLResponse, include_in_schema=False)
-async def metrics_page() -> HTMLResponse:
-    return HTMLResponse(DASHBOARD_HTML)
+async def metrics_page(lang: str = "en") -> HTMLResponse:
+    return render_admin(DASHBOARD_HTML, lang)
