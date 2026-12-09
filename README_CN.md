@@ -23,7 +23,7 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
 - App 目标平台：iOS/iPadOS 16.0+
 - Xcode 工程当前 Marketing Version：`1.0.5`
 - 主要导入格式：通过“文件”App 导入 `EPUB`
-- App 内置 UI 语言：英文、简体中文、日文、韩文
+- App 内置 UI 语言：英文、简体中文、日文、韩文、印地语
 - 脚本默认模拟器（不传参数时）：`iPhone 15 Pro`
 
 ## 已实现功能
@@ -104,7 +104,7 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
 │   ├── Models/                        # Core Data 实体/扩展
 │   ├── Utils/                         # AI、Notion、提醒、缓存等服务
 │   ├── Assets.xcassets/
-│   ├── *.lproj/                       # 应用内多语言（en/zh-Hans/ja/ko）
+│   ├── *.lproj/                       # 应用内多语言（en/zh-Hans/ja/ko/hi）
 │   └── Isla_Reader.xcdatamodeld/
 ├── Isla ReaderTests/                  # 单元测试（Swift Testing）
 ├── Isla ReaderUITests/                # UI 冒烟测试（XCTest）

@@ -3,6 +3,48 @@
 # AI Summary 动态本地化测试脚本
 # 用于验证提示词模板是否正确响应语言切换
 
+set -e
+cd "$(dirname "$0")/.."
+
+python3 - <<'PY'
+import json
+from pathlib import Path
+import re
+import subprocess
+
+root = Path("Isla Reader")
+
+def read_strings(path):
+    result = subprocess.check_output(["plutil", "-convert", "json", "-o", "-", str(path)])
+    return json.loads(result)
+
+def arguments(value):
+    specifiers = re.findall(r"%(?:(\d+)\$)?(?:(\.\d+))?([@df%])", value)
+    next_position = 1
+    result = []
+    for index, precision, kind in specifiers:
+        if kind == "%":
+            continue
+        result.append((int(index) if index else next_position, precision, kind))
+        if not index:
+            next_position += 1
+    return sorted(result)
+
+english = read_strings(root / "en.lproj/Localizable.strings")
+for folder in sorted(root.glob("*.lproj")):
+    strings = read_strings(folder / "Localizable.strings")
+    assert strings.keys() == english.keys(), f"{folder.name}: Localizable.strings keys differ from English"
+    assert all(strings.values()), f"{folder.name}: empty localized value"
+
+hindi = read_strings(root / "hi.lproj/Localizable.strings")
+for key, value in english.items():
+    assert arguments(hindi[key]) == arguments(value), f"hi: format arguments differ for {key}"
+for scope in ("book", "chapter"):
+    assert hindi[f"ai.summary.{scope}.prompt.language"] == "कृपया हिन्दी में जवाब दें।"
+
+print(f"已验证 {len(hindi)} 个印地语界面键、格式参数和 AI 输出语言。")
+PY
+
 echo "======================================"
 echo "AI Summary 动态本地化测试"
 echo "======================================"
@@ -44,7 +86,8 @@ echo "     ✓ 提示词 (Prompt) 中包含英文指令"
 echo "     ✓ 例如：'Please generate a reading guide summary'"
 echo ""
 echo "7. 测试其他语言"
-echo "   - 重复步骤 3-6，测试日语 (ja) 和韩语 (ko)"
+echo "   - 重复步骤 3-6，测试日语 (ja)、韩语 (ko) 和印地语 (hi)"
+echo "   - 检查印地语提示词是否包含 'कृपया हिन्दी में जवाब दें।'"
 echo ""
 
 echo "======================================"
@@ -89,6 +132,7 @@ echo "  • Isla Reader/en.lproj/Localizable.strings"
 echo "  • Isla Reader/zh-Hans.lproj/Localizable.strings"
 echo "  • Isla Reader/ja.lproj/Localizable.strings"
 echo "  • Isla Reader/ko.lproj/Localizable.strings"
+echo "  • Isla Reader/hi.lproj/Localizable.strings"
 echo ""
 
 echo "======================================"

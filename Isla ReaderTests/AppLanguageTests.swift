@@ -41,6 +41,45 @@ struct AppLanguageTests {
     }
 
     @Test
+    func hindiWorksAsAnExplicitAndSystemLanguage() {
+        let language = AppLanguage.hi
+        #expect(language.displayName == "हिन्दी")
+        #expect(language.locale.language.languageCode?.identifier == "hi")
+        #expect(language.aiOutputLanguageName() == "Hindi")
+        #expect(language.cacheIdentifier() == "hi")
+        #expect(language.privacyPolicyURL.path == "/hi/privacy")
+        #expect(AppLanguage.system.resolved(preferredLocalizations: ["hi"], localeIdentifier: "en_US") == .hi)
+        #expect(AppLanguage.system.resolved(preferredLocalizations: ["Base"], localeIdentifier: "hi_IN") == .hi)
+
+        let bundleURL = Bundle.main.url(forResource: "hi", withExtension: "lproj")
+        let bundle = bundleURL.flatMap(Bundle.init(url:))
+        #expect(bundle?.localizedString(forKey: "tab.library", value: nil, table: nil) == "लाइब्रेरी")
+        #expect(bundle?.localizedString(forKey: "ai.summary.book.prompt.language", value: nil, table: nil) == "कृपया हिन्दी में जवाब दें।")
+    }
+
+    @Test @MainActor
+    func hindiGuideUsesHindiPromptAndRejectsEnglishCache() throws {
+        let persistence = PersistenceController(inMemory: true)
+        let book = Book(context: persistence.container.viewContext)
+        book.id = UUID()
+        book.title = "LanRead"
+        book.aiSummary = "An earlier English guide"
+        book.aiSummaryGeneratedAt = Date()
+        let cache = AISummaryService.SavedGuideDetails(keyPoints: ["A point"], language: "en")
+        book.aiKeyPoints = String(decoding: try JSONEncoder().encode(cache), as: UTF8.self)
+
+        let service = AISummaryService.shared
+        #expect(service.cachedSummary(for: book, language: .en)?.summary == book.aiSummary)
+        #expect(service.cachedSummary(for: book, includingOutdated: true, language: .hi) == nil)
+
+        let chapter = Chapter(title: "सूरज", content: "पहली किरण से पहाड़ की चोटी पर उजाला फैलता है।",
+                              htmlContent: "", order: 0)
+        let prompt = service.bookSummaryPrompt(for: book, chapters: [chapter], language: .hi)
+        #expect(prompt.contains(chapter.content))
+        #expect(prompt.contains("कृपया हिन्दी में जवाब दें।"))
+    }
+
+    @Test
     func skimmingCacheKeyIncludesEffectiveLanguage() {
         let bookID = UUID(uuidString: "00000000-0000-0000-0000-000000000123")!
 

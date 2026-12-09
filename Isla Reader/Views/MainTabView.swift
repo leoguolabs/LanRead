@@ -74,6 +74,22 @@ struct MainTabView: View {
         .onChange(of: reminderCoordinator.reminderTapRequestID) { _ in
             processPendingReminderTapIfNeeded(isSceneActive: scenePhase == .active)
         }
+        .onChange(of: appSettings.language) { _ in
+            guard appSettings.isReadingReminderEnabled else { return }
+            Task {
+                let goal = appSettings.dailyReadingGoal
+                await ReadingReminderService.shared.refreshReminderIfNeeded(
+                    isEnabled: true,
+                    goalMinutes: goal,
+                    hour: appSettings.readingReminderHour,
+                    minute: appSettings.readingReminderMinute
+                )
+                await ReadingLiveActivityManager.shared.updateIfNeeded(
+                    goalMinutes: goal,
+                    minutesReadToday: ReadingDailyStatsStore.shared.todayReadingMinutes()
+                )
+            }
+        }
         .onChange(of: scenePhase) { phase in
             let isSceneActive = phase == .active
             DebugLogger.info("[LiveActivityFlow] scenePhase changed. phase=\(String(describing: phase)), isSceneActive=\(isSceneActive)")
@@ -364,7 +380,7 @@ private struct AIPrivacyLaunchConsentSheet: View {
     }
 
     private var privacyPolicyURL: URL {
-        URL(string: "https://isla-reader.top/privacy")!
+        AppSettings.shared.language.privacyPolicyURL
     }
 }
 

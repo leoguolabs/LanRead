@@ -13,6 +13,7 @@ struct ReadingReminderAttributes: ActivityAttributes {
         var goalMinutes: Int
         var minutesReadToday: Int
         var deepLink: String
+        var languageCode: String? = nil
     }
 
     var reminderDate: Date

@@ -276,9 +276,7 @@ struct AISummaryView: View {
             }
             
             // 关键要点
-            if let keyPointsString = book.aiKeyPoints,
-               let keyPointsData = keyPointsString.data(using: .utf8),
-               let keyPoints = try? JSONDecoder().decode([String].self, from: keyPointsData),
+            if let keyPoints = summaryService.cachedSummary(for: book, includingOutdated: true)?.keyPoints,
                !keyPoints.isEmpty {
                 
                 VStack(alignment: .leading, spacing: 8) {
@@ -369,17 +367,9 @@ struct AISummaryView: View {
         // 刷新 Book 对象以确保获取最新数据
         viewContext.refresh(book, mergeChanges: true)
         
-        // 检查是否已有摘要
-        let hasAISummary = book.aiSummary != nil && !(book.aiSummary?.isEmpty ?? true)
-        let hasGeneratedAt = book.aiSummaryGeneratedAt != nil
-        
-        DebugLogger.info("AISummaryView: hasAISummary = \(hasAISummary)")
-        DebugLogger.info("AISummaryView: hasGeneratedAt = \(hasGeneratedAt)")
-        
-        if hasAISummary && hasGeneratedAt {
-            DebugLogger.success("AISummaryView: 书籍已有摘要，直接显示")
-            DebugLogger.info("AISummaryView: 摘要生成时间 = \(String(describing: book.aiSummaryGeneratedAt))")
-            summaryService.currentSummary = book.aiSummary ?? ""
+        summaryService.error = nil
+        if let savedSummary = summaryService.cachedSummary(for: book, includingOutdated: true) {
+            summaryService.currentSummary = savedSummary.summary
             DebugLogger.info("AISummaryView: 摘要内容长度 = \(summaryService.currentSummary.count)")
             
             withAnimation(.easeInOut(duration: 0.5).delay(1.0)) {
@@ -387,6 +377,7 @@ struct AISummaryView: View {
                 showingSummary = true
             }
         } else {
+            summaryService.currentSummary = ""
             // 首次打开，生成摘要
             DebugLogger.info("AISummaryView: 书籍没有摘要，准备生成")
             generateSummaryWithStream()

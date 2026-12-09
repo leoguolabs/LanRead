@@ -40,8 +40,22 @@ struct ReadingReminderLiveActivityWidget: Widget {
 private struct ReadingReminderLockScreenView: View {
     let context: ActivityViewContext<ReadingReminderAttributes>
 
+    private func localized(_ key: String, fallback: String) -> String {
+        guard let code = context.state.languageCode,
+              let url = Bundle.main.url(forResource: code, withExtension: "lproj"),
+              let bundle = Bundle(url: url) else {
+            return Bundle.main.localizedString(forKey: key, value: fallback, table: nil)
+        }
+        return bundle.localizedString(forKey: key, value: fallback, table: nil)
+    }
+
     private var goalText: String {
-        "Today: \(max(0, context.state.minutesReadToday)) / \(max(1, context.state.goalMinutes)) min"
+        String(
+            format: localized("live_activity.goal", fallback: "Today: %d / %d min"),
+            locale: context.state.languageCode.map { Locale(identifier: $0) } ?? .current,
+            max(0, context.state.minutesReadToday),
+            max(1, context.state.goalMinutes)
+        )
     }
 
     private var continueURL: URL {
@@ -50,7 +64,7 @@ private struct ReadingReminderLockScreenView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("📖 Start Reading")
+            Text(localized("live_activity.title", fallback: "📖 Start Reading"))
                 .font(.system(size: 26, weight: .bold))
                 .foregroundStyle(Color.black.opacity(0.78))
                 .lineLimit(1)
@@ -61,7 +75,7 @@ private struct ReadingReminderLockScreenView: View {
                 .lineLimit(1)
 
             Link(destination: continueURL) {
-                Text("Continue Reading")
+                Text(localized("live_activity.continue", fallback: "Continue Reading"))
                     .font(.system(size: 20, weight: .medium))
                     .foregroundStyle(.white)
                     .frame(maxWidth: .infinity)

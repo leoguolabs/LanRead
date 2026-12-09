@@ -58,6 +58,7 @@ struct SettingsView: View {
                             }
                         }
                         .pickerStyle(.menu)
+                        .accessibilityIdentifier("settings.language.picker")
                     }
                     
                     HStack {
@@ -72,6 +73,7 @@ struct SettingsView: View {
                             }
                         }
                         .pickerStyle(.menu)
+                        .accessibilityIdentifier("settings.translation.picker")
                     }
                 }
                 
@@ -241,7 +243,7 @@ struct SettingsView: View {
                         )
                     }
                     
-                    Link(destination: URL(string: "https://isla-reader.top/privacy")!) {
+                    Link(destination: appSettings.language.privacyPolicyURL) {
                         settingsRowLabel(
                             NSLocalizedString("app.privacy_policy", comment: ""),
                             systemImage: "hand.raised"
@@ -436,7 +438,7 @@ struct SettingsView: View {
     }
 
     private var privacyPolicyURL: URL {
-        URL(string: "https://isla-reader.top/privacy")!
+        AppSettings.shared.language.privacyPolicyURL
     }
 
     private var aiPermissionStatusText: String {
@@ -1491,7 +1493,7 @@ struct NotionAuthView: View {
     }
 
     private var privacyPolicyURL: URL {
-        URL(string: "https://isla-reader.top/privacy")!
+        AppSettings.shared.language.privacyPolicyURL
     }
 
     private func requestAuthorizationConsent() {
