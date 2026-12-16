@@ -77,7 +77,8 @@ final class ReadingLiveActivityManager {
         let contentState = ReadingReminderAttributes.ContentState(
             goalMinutes: safeGoalMinutes,
             minutesReadToday: safeMinutesReadToday,
-            deepLink: deepLink
+            deepLink: deepLink,
+            languageCode: AppSettings.shared.language.resolved().rawValue
         )
 
         guard contentState != lastPublishedContentState else {
@@ -135,7 +136,8 @@ final class ReadingLiveActivityManager {
         let contentState = ReadingReminderAttributes.ContentState(
             goalMinutes: safeGoalMinutes,
             minutesReadToday: safeMinutesReadToday,
-            deepLink: deepLink
+            deepLink: deepLink,
+            languageCode: AppSettings.shared.language.resolved().rawValue
         )
 
         do {

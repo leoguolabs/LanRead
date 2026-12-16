@@ -32,6 +32,19 @@ class AISummaryService: ObservableObject {
     @Published var currentSummary: String = ""
     @Published var error: String?
     
+    struct SavedGuideDetails: Codable {
+        static let currentVersion = 1
+        let sourceVersion: Int
+        let keyPoints: [String]
+        let language: String?
+
+        init(keyPoints: [String], language: String? = nil) {
+            self.sourceVersion = Self.currentVersion
+            self.keyPoints = keyPoints
+            self.language = language
+        }
+    }
+
     private enum SummaryContextStrategy: String {
         case knownByModel = "known_by_model"
         case summaryLikeChapters = "summary_like_chapters"
@@ -51,6 +64,7 @@ class AISummaryService: ObservableObject {
     private init() {}
     
     func generateSummary(for book: Book) async throws -> BookSummary {
+        let language = AppSettings.shared.language.resolved()
         await MainActor.run {
             isGenerating = true
             generationProgress = 0.0
@@ -68,7 +82,7 @@ class AISummaryService: ObservableObject {
         do {
             // 1. 检查是否已有缓存的摘要
             await updateProgress(0.1)
-            if let cachedSummary = try getCachedSummary(for: book) {
+            if let cachedSummary = cachedSummary(for: book, language: language) {
                 await MainActor.run {
                     currentSummary = cachedSummary.summary
                 }
@@ -81,7 +95,7 @@ class AISummaryService: ObservableObject {
             
             // 3. 生成全书摘要
             await updateProgress(0.45)
-            let bookSummary = try await generateBookSummary(book: book, chapters: chapters)
+            let bookSummary = try await generateBookSummary(book: book, chapters: chapters, language: language)
             
             // 4. 创建完整摘要对象（略读/章节摘要改为按需生成，不在此阶段调用）
             await updateProgress(0.7)
@@ -96,7 +110,7 @@ class AISummaryService: ObservableObject {
             
             // 5. 缓存摘要
             await updateProgress(0.9)
-            try cacheSummary(summary, for: book)
+            try cacheSummary(summary, for: book, language: language)
             
             await updateProgress(1.0)
             await MainActor.run {
@@ -114,6 +128,7 @@ class AISummaryService: ObservableObject {
     }
     
     func generateSummaryStream(for book: Book) -> AsyncThrowingStream<String, Error> {
+        let language = AppSettings.shared.language.resolved()
         DebugLogger.info("AISummaryService: generateSummaryStream 调用")
         DebugLogger.info("AISummaryService: 书籍 = \(book.displayTitle)")
         
@@ -132,7 +147,7 @@ class AISummaryService: ObservableObject {
                     
                     // 检查缓存
                     DebugLogger.info("AISummaryService: 检查是否有缓存的摘要")
-                    if let cachedSummary = try getCachedSummary(for: book) {
+                    if let cachedSummary = cachedSummary(for: book, language: language) {
                         DebugLogger.success("AISummaryService: 找到缓存的摘要，使用缓存")
                         // 模拟流式输出缓存的摘要
                         await simulateStreamOutput(cachedSummary.summary, continuation: continuation)
@@ -152,7 +167,7 @@ class AISummaryService: ObservableObject {
                     DebugLogger.success("AISummaryService: 书籍内容解析完成，共 \(chapters.count) 个章节")
                     
                     // 生成摘要并流式输出
-                    try await generateSummaryWithStream(book: book, chapters: chapters, continuation: continuation)
+                    try await generateSummaryWithStream(book: book, chapters: chapters, language: language, continuation: continuation)
                     
                     continuation.finish()
                     
@@ -211,12 +226,12 @@ class AISummaryService: ObservableObject {
         return chapters
     }
     
-    private func generateBookSummary(book: Book, chapters: [Chapter]) async throws -> (summary: String, keyPoints: [String]) {
+    private func generateBookSummary(book: Book, chapters: [Chapter], language: AppLanguage) async throws -> (summary: String, keyPoints: [String]) {
         DebugLogger.info("AISummaryService: 开始生成书籍摘要")
         DebugLogger.info("AISummaryService: 书籍 = \(book.displayTitle)")
         DebugLogger.info("AISummaryService: 章节数 = \(chapters.count)")
         
-        let response = try await generateBookSummaryRawResponse(book: book, chapters: chapters)
+        let response = try await generateBookSummaryRawResponse(book: book, chapters: chapters, language: language)
         DebugLogger.success("AISummaryService: AI API调用成功")
         
         // 解析响应
@@ -256,11 +271,11 @@ class AISummaryService: ObservableObject {
         return mappings
     }
     
-    private func generateSummaryWithStream(book: Book, chapters: [Chapter], continuation: AsyncThrowingStream<String, Error>.Continuation) async throws {
+    private func generateSummaryWithStream(book: Book, chapters: [Chapter], language: AppLanguage, continuation: AsyncThrowingStream<String, Error>.Continuation) async throws {
         DebugLogger.info("AISummaryService: 开始流式生成摘要")
         DebugLogger.info("AISummaryService: 书籍 = \(book.displayTitle)")
         
-        let fullSummary = try await generateBookSummaryRawResponse(book: book, chapters: chapters)
+        let fullSummary = try await generateBookSummaryRawResponse(book: book, chapters: chapters, language: language)
         DebugLogger.success("AISummaryService: 流式API调用完成")
         DebugLogger.info("AISummaryService: 完整摘要长度 = \(fullSummary.count)")
         
@@ -286,7 +301,7 @@ class AISummaryService: ObservableObject {
         )
         
         DebugLogger.info("AISummaryService: 开始缓存摘要")
-        try cacheSummary(bookSummary, for: book)
+        try cacheSummary(bookSummary, for: book, language: language)
         DebugLogger.success("AISummaryService: 摘要已缓存到Core Data")
     }
     
@@ -321,7 +336,7 @@ class AISummaryService: ObservableObject {
         DebugLogger.success("AISummaryService: 流式输出完成")
     }
     
-    private func generateBookSummaryRawResponse(book: Book, chapters: [Chapter]) async throws -> String {
+    private func generateBookSummaryRawResponse(book: Book, chapters: [Chapter], language: AppLanguage) async throws -> String {
         let modelKnowsBook = try await checkModelKnowledge(for: book)
         let context = buildSummaryPromptContext(chapters: chapters, modelKnowsBook: modelKnowsBook)
         
@@ -329,7 +344,7 @@ class AISummaryService: ObservableObject {
             "AISummaryService: 摘要上下文策略 = \(context.strategy.rawValue), 选中章节数 = \(context.selectedChapterCount)"
         )
         
-        let prompt = buildSummaryPrompt(book: book, chapters: chapters, context: context)
+        let prompt = buildSummaryPrompt(book: book, chapters: chapters, context: context, language: language)
         DebugLogger.info("AISummaryService: 已构建提示词")
         
         return try await callAIAPI(prompt: prompt, source: .startReading)
@@ -442,14 +457,21 @@ class AISummaryService: ObservableObject {
         )
     }
     
-    private func buildSummaryPrompt(book: Book, chapters: [Chapter], context: SummaryPromptContext) -> String {
+    func bookSummaryPrompt(for book: Book, chapters: [Chapter], language: AppLanguage) -> String {
+        let context = buildSummaryPromptContext(chapters: chapters, modelKnowsBook: false)
+        return buildSummaryPrompt(book: book, chapters: chapters, context: context, language: language)
+    }
+
+    private func buildSummaryPrompt(
+        book: Book, chapters: [Chapter], context: SummaryPromptContext, language: AppLanguage
+    ) -> String {
         DebugLogger.info("AISummaryService: 开始构建摘要提示词")
         DebugLogger.info("AISummaryService: 当前应用语言设置 = \(AppSettings.shared.language.rawValue)")
         
         // Get localized strings based on user's language setting
-        let bookName = LocalizationHelper.localizedString("ai.summary.book_name", comment: "")
-        let author = LocalizationHelper.localizedString("ai.summary.author", comment: "")
-        let chapterCount = LocalizationHelper.localizedString("ai.summary.chapter_count", comment: "")
+        let bookName = LocalizationHelper.localizedString("ai.summary.book_name", language: language)
+        let author = LocalizationHelper.localizedString("ai.summary.author", language: language)
+        let chapterCount = LocalizationHelper.localizedString("ai.summary.chapter_count", language: language)
         
         let bookInfo = """
         \(bookName) \(normalizeTitle(book.displayTitle))
@@ -480,17 +502,17 @@ class AISummaryService: ObservableObject {
         }
         
         // Get localized prompt strings
-        let promptTitle = LocalizationHelper.localizedString("ai.summary.book.prompt.title", comment: "")
-        let bookInfoLabel = LocalizationHelper.localizedString("ai.summary.book.prompt.book_info", comment: "")
-        let contentExcerpt = LocalizationHelper.localizedString("ai.summary.book.prompt.content_excerpt", comment: "")
-        let requirements = LocalizationHelper.localizedString("ai.summary.book.prompt.requirements", comment: "")
-        let requirement1 = LocalizationHelper.localizedString("ai.summary.book.prompt.requirement1", comment: "")
-        let requirement2 = LocalizationHelper.localizedString("ai.summary.book.prompt.requirement2", comment: "")
-        let requirement3 = LocalizationHelper.localizedString("ai.summary.book.prompt.requirement3", comment: "")
-        let format = LocalizationHelper.localizedString("ai.summary.book.prompt.format", comment: "")
-        let format1 = LocalizationHelper.localizedString("ai.summary.book.prompt.format1", comment: "")
-        let format2 = LocalizationHelper.localizedString("ai.summary.book.prompt.format2", comment: "")
-        let language = LocalizationHelper.localizedString("ai.summary.book.prompt.language", comment: "")
+        let promptTitle = LocalizationHelper.localizedString("ai.summary.book.prompt.title", language: language)
+        let bookInfoLabel = LocalizationHelper.localizedString("ai.summary.book.prompt.book_info", language: language)
+        let contentExcerpt = LocalizationHelper.localizedString("ai.summary.book.prompt.content_excerpt", language: language)
+        let requirements = LocalizationHelper.localizedString("ai.summary.book.prompt.requirements", language: language)
+        let requirement1 = LocalizationHelper.localizedString("ai.summary.book.prompt.requirement1", language: language)
+        let requirement2 = LocalizationHelper.localizedString("ai.summary.book.prompt.requirement2", language: language)
+        let requirement3 = LocalizationHelper.localizedString("ai.summary.book.prompt.requirement3", language: language)
+        let format = LocalizationHelper.localizedString("ai.summary.book.prompt.format", language: language)
+        let format1 = LocalizationHelper.localizedString("ai.summary.book.prompt.format1", language: language)
+        let format2 = LocalizationHelper.localizedString("ai.summary.book.prompt.format2", language: language)
+        let outputLanguage = LocalizationHelper.localizedString("ai.summary.book.prompt.language", language: language)
         
         var promptSections: [String] = [
             promptTitle,
@@ -516,7 +538,7 @@ class AISummaryService: ObservableObject {
             \(format)
             \(format1)
             \(format2)
-            \(language)
+            \(outputLanguage)
             """
         )
         
@@ -848,25 +870,8 @@ class AISummaryService: ObservableObject {
     }
     
     private func generateLocalizedMockResponse() -> String {
-        // Get current language from app settings
-        let appLanguage = AppSettings.shared.language
-        let currentLanguage: String
-        
-        switch appLanguage {
-        case .system:
-            currentLanguage = Locale.current.language.languageCode?.identifier ?? "en"
-        case .en:
-            currentLanguage = "en"
+        switch AppSettings.shared.language.resolved() {
         case .zhHans:
-            currentLanguage = "zh"
-        case .ja:
-            currentLanguage = "ja"
-        case .ko:
-            currentLanguage = "ko"
-        }
-        
-        switch currentLanguage {
-        case "zh":
             return """
             # 书籍总结
             
@@ -891,7 +896,7 @@ class AISummaryService: ObservableObject {
             3. **实用的人生智慧** - 提供面对挑战的实用建议
             """
             
-        case "ja":
+        case .ja:
             return """
             これは個人の成長と自己発見に関する素晴らしい作品です。著者は生き生きとした物語を通じて、主人公の人生における様々な経験と気づきを描いています。本書は人間性の複雑さ、成長の必要性、そして困難に直面する際の勇気と知恵を深く探求しています。
             
@@ -904,7 +909,7 @@ class AISummaryService: ObservableObject {
             • 人間関係と自己認識のバランス
             """
             
-        case "ko":
+        case .ko:
             return """
             이것은 개인의 성장과 자기 발견에 관한 훌륭한 작품입니다. 저자는 생생한 스토리를 통해 주인공이 인생 여정에서 겪는 다양한 경험과 깨달음을 보여줍니다. 책은 인간성의 복잡성, 성장의 필요성, 그리고 도전에 직면했을 때의 용기와 지혜를 깊이 탐구합니다.
             
@@ -917,7 +922,19 @@ class AISummaryService: ObservableObject {
             • 인간관계와 자기 인식의 균형
             """
             
-        default: // English
+        case .hi:
+            return """
+            # पुस्तक का सारांश
+
+            यह पुस्तक व्यक्तिगत विकास और खुद को समझने की यात्रा पर आधारित है। लेखक मुख्य पात्र के अनुभवों से दिखाते हैं कि मुश्किल समय में साहस और उम्मीद कैसे बनाए रखें।
+
+            ## मुख्य बिंदु
+
+            - अपने अनुभवों से सीखना और आगे बढ़ना
+            - कठिन फ़ैसलों में अपने मूल्यों को पहचानना
+            - रिश्तों और आत्म-चिंतन के बीच संतुलन बनाना
+            """
+        case .system, .en:
             return """
             This is an excellent work about personal growth and self-discovery. Through vivid storytelling, the author presents the protagonist's various experiences and insights throughout their life journey. The book deeply explores the complexity of human nature, the necessity of growth, and the courage and wisdom needed when facing challenges.
             
@@ -965,56 +982,35 @@ class AISummaryService: ObservableObject {
         return (summary: finalSummary, keyPoints: keyPoints)
     }
     
-    private func getCachedSummary(for book: Book) throws -> BookSummary? {
-        DebugLogger.info("AISummaryService: 检查缓存摘要")
-        DebugLogger.info("AISummaryService: book.aiSummary 是否存在 = \(book.aiSummary != nil)")
-        DebugLogger.info("AISummaryService: book.aiKeyPoints 是否存在 = \(book.aiKeyPoints != nil)")
-        DebugLogger.info("AISummaryService: book.aiSummaryGeneratedAt 是否存在 = \(book.aiSummaryGeneratedAt != nil)")
-        
-        guard let aiSummary = book.aiSummary,
-              !aiSummary.isEmpty,
-              let aiKeyPointsString = book.aiKeyPoints,
-              let generatedAt = book.aiSummaryGeneratedAt else {
-            DebugLogger.info("AISummaryService: 没有找到缓存的摘要数据")
+    func cachedSummary(
+        for book: Book,
+        includingOutdated: Bool = false,
+        language: AppLanguage = AppSettings.shared.language.resolved()
+    ) -> BookSummary? {
+        guard let text = book.aiSummary, !text.isEmpty, let date = book.aiSummaryGeneratedAt else { return nil }
+        let data = Data((book.aiKeyPoints ?? "").utf8)
+        let decoder = JSONDecoder()
+        let details = try? decoder.decode(SavedGuideDetails.self, from: data)
+        if let cachedLanguage = details?.language {
+            guard cachedLanguage == language.rawValue else { return nil }
+        } else if language == .hi {
+            // A guide saved before language tracking cannot be reused as Hindi.
             return nil
         }
-        
-        DebugLogger.info("AISummaryService: 找到缓存摘要，生成时间 = \(generatedAt)")
-        
-        // 检查摘要是否过期（30天）- 延长到30天以便测试和使用
-        let thirtyDaysAgo = Calendar.current.date(byAdding: .day, value: -30, to: Date()) ?? Date()
-        if generatedAt < thirtyDaysAgo {
-            DebugLogger.warning("AISummaryService: 缓存摘要已过期（超过30天）")
-            DebugLogger.info("AISummaryService: 当前时间 = \(Date())")
-            DebugLogger.info("AISummaryService: 摘要生成时间 = \(generatedAt)")
-            return nil
-        }
-        
-        DebugLogger.success("AISummaryService: 缓存摘要有效，将使用缓存")
-        
-        let keyPointsData = aiKeyPointsString.data(using: .utf8) ?? Data()
-        let keyPoints = (try? JSONDecoder().decode([String].self, from: keyPointsData)) ?? []
-        
-        DebugLogger.info("AISummaryService: 缓存摘要长度 = \(aiSummary.count)")
-        DebugLogger.info("AISummaryService: 缓存关键要点数 = \(keyPoints.count)")
-        
-        return BookSummary(
-            id: UUID(),
-            bookId: book.id,
-            summary: aiSummary,
-            keyPoints: keyPoints,
-            chapterMappings: [], // 章节摘要暂时不缓存
-            createdAt: generatedAt
-        )
+        let freshSince = Calendar.current.date(byAdding: .day, value: -30, to: Date()) ?? Date()
+        guard includingOutdated || date >= freshSince else { return nil }
+        let points = details?.keyPoints ?? (try? decoder.decode([String].self, from: data)) ?? []
+        return BookSummary(id: book.id, bookId: book.id, summary: text, keyPoints: points,
+                           chapterMappings: [], createdAt: date)
     }
-    
-    private func cacheSummary(_ summary: BookSummary, for book: Book) throws {
+
+    private func cacheSummary(_ summary: BookSummary, for book: Book, language: AppLanguage) throws {
         DebugLogger.info("AISummaryService: 开始缓存摘要")
         DebugLogger.info("AISummaryService: 书籍 = \(book.displayTitle)")
         DebugLogger.info("AISummaryService: 摘要长度 = \(summary.summary.count)")
         DebugLogger.info("AISummaryService: 关键要点数 = \(summary.keyPoints.count)")
         
-        let keyPointsData = try JSONEncoder().encode(summary.keyPoints)
+        let keyPointsData = try JSONEncoder().encode(SavedGuideDetails(keyPoints: summary.keyPoints, language: language.rawValue))
         let keyPointsString = String(data: keyPointsData, encoding: .utf8)
         
         DebugLogger.info("AISummaryService: 关键要点已序列化为JSON")

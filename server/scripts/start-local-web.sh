@@ -50,6 +50,7 @@ if "${VENV_PYTHON}" - <<'PY' >/dev/null 2>&1
 import fastapi
 import uvicorn
 import pydantic_settings
+import jinja2
 import httpx
 PY
 then
@@ -122,7 +123,7 @@ if ! curl --fail --silent "${HEALTH_URL}" >/dev/null 2>&1; then
 fi
 
 home_html="$(curl --fail --silent "${HOME_URL}")"
-if ! grep -q "Lan Read" <<<"${home_html}"; then
+if ! grep -q "<title>LanRead" <<<"${home_html}"; then
   echo "首页验证失败: ${HOME_URL} 未返回预期内容。" >&2
   exit 1
 fi

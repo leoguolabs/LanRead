@@ -36,7 +36,7 @@ final class ReadingAIService {
     private init() {}
 
     func translate(text: String, targetLanguage: AppLanguage) async throws -> String {
-        let languageName = displayName(for: targetLanguage)
+        let languageName = targetLanguage.aiOutputLanguageName()
         let prompt = """
         You are a professional translator inside an eBook reader. Translate the following passage into \(languageName) with clear, natural phrasing. Keep the meaning faithful and avoid extra commentary.
 
@@ -48,7 +48,7 @@ final class ReadingAIService {
     }
 
     func explain(text: String, locale: AppLanguage) async throws -> String {
-        let languageName = displayName(for: locale)
+        let languageName = locale.aiOutputLanguageName()
         let prompt = """
         You help readers understand tricky passages. In \(languageName), briefly explain the following excerpt in under 120 words. Start with a one-sentence summary, then list 2-3 concise bullet insights only if helpful. Keep tone clear and neutral.
 
@@ -60,7 +60,7 @@ final class ReadingAIService {
     }
 
     func ask(question: String, about text: String, locale: AppLanguage) async throws -> String {
-        let languageName = displayName(for: locale)
+        let languageName = locale.aiOutputLanguageName()
         let prompt = """
         You are an assistant embedded in an eBook reader. In \(languageName), answer the reader's question based only on the excerpt when possible. Keep the answer concise, clear, and practical.
 
@@ -178,21 +178,6 @@ final class ReadingAIService {
             DebugLogger.error("ReadingAIService: 网络或解析异常 - \(error.localizedDescription)")
             errorReason = error.localizedDescription
             throw ReadingAIError.network
-        }
-    }
-
-    private func displayName(for language: AppLanguage) -> String {
-        switch language {
-        case .system:
-            return Locale.current.localizedString(forLanguageCode: Locale.current.language.languageCode?.identifier ?? "en") ?? "your language"
-        case .en:
-            return "English"
-        case .zhHans:
-            return "中文"
-        case .ja:
-            return "日本語"
-        case .ko:
-            return "한국어"
         }
     }
 }

@@ -200,6 +200,8 @@ struct LibraryView: View {
                             .font(.title2)
                     }
                     .lanReadGlassButtonStyle()
+                    .accessibilityLabel(Text("library.import.title"))
+                    .accessibilityIdentifier("library.import")
                 }
                 #endif
             }
@@ -787,6 +789,7 @@ private enum LibraryAlert: Identifiable, Equatable {
 struct BookInfoSheet: View {
     let libraryItem: LibraryItem
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     
     private var book: Book {
         libraryItem.book
@@ -834,7 +837,7 @@ struct BookInfoSheet: View {
     
     private var languageText: String {
         if let language = book.language, !language.isEmpty {
-            let localizedName = Locale.current.localizedString(forLanguageCode: language)
+            let localizedName = locale.localizedString(forLanguageCode: language)
             return localizedName ?? language
         }
         return NSLocalizedString("book.info.unknown", comment: "")

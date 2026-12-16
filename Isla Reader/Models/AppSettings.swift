@@ -116,6 +116,7 @@ public enum AppLanguage: String, CaseIterable {
     case zhHans = "zh-Hans"
     case ja = "ja"
     case ko = "ko"
+    case hi = "hi"
     
     var displayName: String {
         switch self {
@@ -129,6 +130,8 @@ public enum AppLanguage: String, CaseIterable {
             return "日本語"
         case .ko:
             return "한국어"
+        case .hi:
+            return "हिन्दी"
         }
     }
     
@@ -144,6 +147,8 @@ public enum AppLanguage: String, CaseIterable {
             return Locale(identifier: "ja")
         case .ko:
             return Locale(identifier: "ko")
+        case .hi:
+            return Locale(identifier: "hi-IN")
         }
     }
 
@@ -181,6 +186,8 @@ public enum AppLanguage: String, CaseIterable {
             return "Japanese"
         case .ko:
             return "Korean"
+        case .hi:
+            return "Hindi"
         }
     }
 
@@ -192,6 +199,16 @@ public enum AppLanguage: String, CaseIterable {
             preferredLocalizations: preferredLocalizations,
             localeIdentifier: localeIdentifier
         ).rawValue
+    }
+
+    var privacyPolicyURL: URL {
+        let language = resolved()
+        let prefix = switch language {
+        case .system, .en: ""
+        case .zhHans: "/zh"
+        case .ja, .ko, .hi: "/\(language.rawValue)"
+        }
+        return URL(string: "https://isla-reader.top\(prefix)/privacy")!
     }
 
     private static func from(identifier: String) -> AppLanguage? {
@@ -211,6 +228,10 @@ public enum AppLanguage: String, CaseIterable {
 
         if normalized.hasPrefix("ko") {
             return .ko
+        }
+
+        if normalized == "hi" || normalized.hasPrefix("hi-") || normalized.hasPrefix("hi_") {
+            return .hi
         }
 
         return nil

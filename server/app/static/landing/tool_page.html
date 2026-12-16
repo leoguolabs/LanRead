@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page_data.title }}</title>
+  <meta name="description" content="{{ page_data.description }}" />
+  <meta name="theme-color" content="#0a0f18" />
+  <link rel="canonical" href="{{ canonical }}" />
+  {% for hreflang_code, href_url in hreflangs %}
+  <link rel="alternate" hreflang="{{ hreflang_code }}" href="{{ href_url }}" />
+  {% endfor %}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LanRead" />
+  <meta property="og:title" content="{{ page_data.title }}" />
+  <meta property="og:description" content="{{ page_data.description }}" />
+  <meta property="og:url" content="{{ canonical }}" />
+  <meta property="og:locale" content="{{ og_locale }}" />
+  <meta property="og:image" content="{{ og_image }}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page_data.title }}" />
+  <meta name="twitter:description" content="{{ page_data.description }}" />
+  <meta name="twitter:image" content="{{ og_image }}" />
+  <link rel="icon" href="/assets/lanread-icon.png" type="image/png" sizes="96x96" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/seo-pages.css" />
+  <script type="application/ld+json">{{ json_ld|safe }}</script>
+  {% if analytics_tags %}{{ analytics_tags|safe }}{% endif %}
+  <script defer src="/assets/seo-beacon.js"></script>
+  <script defer src="/assets/epub-local.js"></script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div><div class="glow b" aria-hidden="true"></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="{{ home_href }}"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
+      <nav class="links">
+        <a href="{{ feature_hub_href }}">{{ nav.features }}</a>
+        <a href="{{ compare_hub_href }}">{{ nav.compare }}</a>
+        <a href="{{ tools_hub_href }}" aria-current="page">{{ nav.tools }}</a>
+        <a href="{{ localized_paths.changelog }}">{{ nav.changelog }}</a>
+      </nav>
+      <div class="right">
+        <nav class="lang" aria-label="{{ nav.get('language', 'Language') }}">
+          {% for item in language_switcher %}
+          <a href="{{ item.href }}" lang="{{ item.hreflang }}" hreflang="{{ item.hreflang }}" aria-label="{{ item.full }}"{% if item.active %} aria-current="true" class="on"{% endif %}>{{ item.short }}</a>
+          {% endfor %}
+        </nav>
+        <a class="btn primary sm" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="tool_{{ slug }}_header">{{ nav.download }}</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="seo-hero" style="padding-bottom:32px">
+      <nav class="seo-breadcrumb" aria-label="{{ nav.get('breadcrumb', 'Breadcrumb') }}">
+        <a href="{{ home_href }}">LanRead</a>
+        <span>/</span>
+        <a href="{{ tools_hub_href }}">{{ nav.tools }}</a>
+        <span>/</span>
+        <span>{{ page_data.short_name }}</span>
+      </nav>
+      <span class="mono">{{ page_data.kicker }}</span>
+      <h1>{{ page_data.heading|safe }}</h1>
+      <p class="lede">{{ page_data.lead }}</p>
+    </section>
+
+    <section class="tool-panel" id="tool-root" data-tool="{{ slug }}">
+      {% if slug != 'quote-card-generator' %}
+      <label class="dropzone" id="dropzone">
+        <strong>{{ ui.drop }}</strong>
+        <span>{{ ui.support }}</span>
+        <span class="privacy-chip">{{ ui.local }}</span>
+        <input type="file" id="epub-input" accept=".epub,application/epub+zip" />
+      </label>
+      <p id="tool-status" style="margin-top:14px;color:var(--mute);font-size:14px"></p>
+      {% endif %}
+
+      {% if slug == 'epub-word-count' %}
+      <div id="wc-result" hidden>
+        <div class="tool-controls">
+          <label for="wc-speed" style="font:500 12px var(--mono);color:var(--mute)">{{ ui.speed }}</label>
+          <input class="tool-input" id="wc-speed" type="number" min="80" max="1000" value="250" style="width:110px" />
+          <button class="tool-btn" id="wc-copy-md" type="button">{{ ui.copy_table }}</button>
+        </div>
+        <div class="tool-stats" id="wc-stats"></div>
+        <div style="overflow-x:auto">
+          <table class="tool-table">
+            <thead><tr><th>#</th><th>{{ ui.chapter }}</th><th>{{ ui.units }}</th><th>{{ ui.share }}</th><th>{{ ui.time }}</th></tr></thead>
+            <tbody id="wc-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      {% elif slug == 'epub-metadata-viewer' %}
+      <div id="meta-result" hidden>
+        <div class="meta-layout">
+          <div class="cover-box" id="meta-cover-box">
+            <img id="meta-cover-img" alt="{{ ui.cover }}" hidden />
+            <p id="meta-no-cover" style="color:var(--mute);font-size:13px;padding:30px 0">{{ ui.no_cover }}</p>
+            <a class="tool-btn primary" id="meta-cover-dl" download="cover.jpg" hidden>{{ ui.download_cover }}</a>
+          </div>
+          <div>
+            <table class="tool-table"><tbody id="meta-tbody"></tbody></table>
+            <div class="tool-controls" style="margin-top:20px">
+              <strong style="font-family:var(--serif);font-size:20px;font-weight:400">{{ ui.toc }}</strong>
+              <button class="tool-btn" id="meta-copy-toc" type="button">{{ ui.copy_toc }}</button>
+            </div>
+            <pre class="tool-output" id="meta-toc"></pre>
+          </div>
+        </div>
+      </div>
+      {% elif slug == 'epub-to-markdown' %}
+      <div id="md-result" hidden>
+        <div class="tool-controls">
+          <button class="tool-btn" id="md-select-all" type="button">{{ ui.select_all }}</button>
+          <button class="tool-btn" id="md-clear-all" type="button">{{ ui["clear"] }}</button>
+          <button class="tool-btn" id="md-copy" type="button">{{ ui.copy_markdown }}</button>
+          <button class="tool-btn primary" id="md-download" type="button">{{ ui.download_markdown }}</button>
+        </div>
+        <div id="md-chapters" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px"></div>
+        <pre class="tool-output" id="md-preview"></pre>
+      </div>
+      {% elif slug == 'quote-card-generator' %}
+      <div class="quote-studio">
+        <div>
+          <div class="field-group">
+            <label for="qc-quote">{{ ui.quote }}</label>
+            <textarea class="tool-textarea" id="qc-quote">{{ ui.sample_quote }}</textarea>
+          </div>
+          <div class="field-group">
+            <label for="qc-book">{{ ui.book_title }}</label>
+            <input class="tool-input" id="qc-book" type="text" value="{{ ui.sample_book }}" />
+          </div>
+          <div class="field-group">
+            <label for="qc-author">{{ ui.author }}</label>
+            <input class="tool-input" id="qc-author" type="text" value="{{ ui.sample_author }}" />
+          </div>
+          <div class="tool-controls">
+            <select class="tool-select" id="qc-theme" aria-label="{{ ui.theme }}">
+              <option value="paper">{{ ui.paper }}</option>
+              <option value="ink">{{ ui.ink }}</option>
+              <option value="sage">{{ ui.sage }}</option>
+              <option value="amber">{{ ui.amber }}</option>
+            </select>
+            <select class="tool-select" id="qc-ratio" aria-label="{{ ui.ratio }}">
+              <option value="1:1">{{ ui.square }}</option>
+              <option value="4:5">{{ ui.portrait }}</option>
+              <option value="9:16">{{ ui.story }}</option>
+            </select>
+            <button class="tool-btn primary" id="qc-download" type="button">{{ ui.download_png }}</button>
+          </div>
+        </div>
+        <div class="quote-preview-wrap">
+          <canvas id="qc-canvas" role="img" aria-label="{{ ui.preview }}" width="1080" height="1080"></canvas>
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    {% if page_data.faqs %}
+    <section class="seo-section">
+      <span class="mono">{{ nav.faq }}</span>
+      <h2>{{ nav.faq }}</h2>
+      <div class="seo-grid-2">
+        {% for faq in page_data.faqs %}
+        <article class="seo-card">
+          <h3>{{ faq.q }}</h3>
+          <p>{{ faq.a }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if related_links %}
+    <section class="seo-section" style="padding-top:12px">
+      <span class="mono" style="display:block;margin-bottom:14px">{{ nav.related }}</span>
+      <div class="related-pills">
+        {% for link in related_links %}
+        <a class="related-pill" href="{{ link.href }}">{{ link.label }}</a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="cta-banner">
+      <div>
+        <h2>{{ hub.cta_title|safe }}</h2>
+        <p>{{ hub.cta_sub }}</p>
+      </div>
+      <a class="btn primary" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="tool_{{ slug }}_banner">{{ nav.download_full }}</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap fgrid">
+      <a class="brand" href="{{ home_href }}"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
+      <nav class="flinks">
+        <a href="{{ tools_hub_href }}">{{ nav.tools }}</a>
+        <a href="{{ localized_paths.changelog }}">{{ nav.changelog }}</a>
+        <a href="{{ localized_paths.support }}">{{ nav.support }}</a>
+        <a href="{{ localized_paths.privacy }}">{{ nav.privacy }}</a>
+        <a href="{{ localized_paths.terms }}">{{ nav.terms }}</a>
+        <a href="https://github.com/leoguolabs/LanRead" data-cta="github" data-cta-label="tool_footer_ios">{{ nav.github }}</a>
+      </nav>
+      <span class="mono">© {{ year }} LanRead</span>
+    </div>
+  </footer>
+
+  <script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const root = document.getElementById("tool-root");
+    const tool = root.dataset.tool;
+    const locale = document.documentElement.lang;
+    const copy = {{ ui.runtime | tojson }};
+    const number = new Intl.NumberFormat(locale);
+
+    function message(template, values = {}) {
+      return template.replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    }
+
+    if (tool === "quote-card-generator") {
+      const canvas = document.getElementById("qc-canvas");
+      const ctx = canvas.getContext("2d");
+      const quoteEl = document.getElementById("qc-quote");
+      const bookEl = document.getElementById("qc-book");
+      const authorEl = document.getElementById("qc-author");
+      const themeEl = document.getElementById("qc-theme");
+      const ratioEl = document.getElementById("qc-ratio");
+
+      const themes = {
+        paper: { bg: "#f6f1e7", card: "#fffdf8", fg: "#24211c", mute: "#7f7769", accent: "#c97b18" },
+        ink: { bg: "#0d0f14", card: "#151923", fg: "#ece8df", mute: "#8d909c", accent: "#ffb547" },
+        sage: { bg: "#141d1a", card: "#1b2823", fg: "#e7efe9", mute: "#8da69a", accent: "#6fe3b4" },
+        amber: { bg: "#201710", card: "#2b1f16", fg: "#f7eadc", mute: "#b59b82", accent: "#ffb547" },
+      };
+
+      const graphemes = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(locale) : null;
+
+      function wrapLines(text, maxWidth, font) {
+        ctx.font = font;
+        const lines = [];
+        for (const para of text.split("\n")) {
+          let line = "";
+          const characters = graphemes
+            ? Array.from(graphemes.segment(para), ({ segment }) => segment)
+            : Array.from(para);
+          for (const ch of characters) {
+            const test = line + ch;
+            if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+              lines.push(line.trim());
+              line = ch === " " ? "" : ch;
+            } else {
+              line = test;
+            }
+          }
+          if (line.trim()) lines.push(line.trim());
+        }
+        return lines;
+      }
+
+      function renderCard() {
+        const ratio = ratioEl.value;
+        const W = 1080;
+        const H = ratio === "4:5" ? 1350 : ratio === "9:16" ? 1920 : 1080;
+        canvas.width = W;
+        canvas.height = H;
+        const t = themes[themeEl.value] || themes.paper;
+
+        ctx.fillStyle = t.bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const pad = 88;
+        ctx.fillStyle = t.card;
+        ctx.beginPath();
+        ctx.roundRect(pad, pad, W - pad * 2, H - pad * 2, 36);
+        ctx.fill();
+
+        ctx.fillStyle = t.accent;
+        ctx.font = "600 84px Georgia, serif";
+        ctx.fillText("“", pad + 64, pad + 132);
+
+        const quoteFont = "400 44px Georgia, 'Noto Serif Devanagari', 'Kohinoor Devanagari', 'Noto Serif SC', serif";
+        const lines = wrapLines(quoteEl.value.trim() || " ", W - pad * 2 - 140, quoteFont);
+        ctx.fillStyle = t.fg;
+        ctx.font = quoteFont;
+        let y = pad + 210;
+        const lh = 68;
+        for (const l of lines.slice(0, 14)) {
+          ctx.fillText(l, pad + 68, y);
+          y += lh;
+        }
+
+        ctx.strokeStyle = t.accent;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(pad + 68, H - pad - 150);
+        ctx.lineTo(pad + 148, H - pad - 150);
+        ctx.stroke();
+
+        ctx.fillStyle = t.fg;
+        ctx.font = "600 28px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText(bookEl.value.trim() || "", pad + 68, H - pad - 104);
+
+        ctx.fillStyle = t.mute;
+        ctx.font = "400 24px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText(authorEl.value.trim() || "", pad + 68, H - pad - 66);
+
+        ctx.textAlign = "right";
+        ctx.font = "500 20px ui-monospace, monospace";
+        ctx.fillText("LANREAD", W - pad - 68, H - pad - 66);
+        ctx.textAlign = "left";
+      }
+
+      [quoteEl, bookEl, authorEl, themeEl, ratioEl].forEach((el) => el.addEventListener("input", renderCard));
+      renderCard();
+
+      document.getElementById("qc-download").addEventListener("click", () => {
+        renderCard();
+        const a = document.createElement("a");
+        a.download = "lanread-quote-card.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        LanReadEpub.trackComplete("quote-card-generator");
+      });
+      return;
+    }
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("epub-input");
+    const statusEl = document.getElementById("tool-status");
+    let parsedBook = null;
+
+    const minutes = new Intl.NumberFormat(locale, { style: "unit", unit: "minute", unitDisplay: "short" });
+    const hours = new Intl.NumberFormat(locale, { style: "unit", unit: "hour", unitDisplay: "short" });
+    const percentage = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
+    const kilobytes = new Intl.NumberFormat(locale, { style: "unit", unit: "kilobyte", maximumFractionDigits: 1 });
+
+    function filenameStem(title, maxLength) {
+      return title.replace(/[^\p{L}\p{M}\p{N}_-]+/gu, "_").slice(0, maxLength) || "lanread";
+    }
+
+    function escapeHtml(text) {
+      const span = document.createElement("span");
+      span.textContent = text;
+      return span.innerHTML;
+    }
+
+    function fmtTime(mins) {
+      const total = Math.max(1, Math.round(mins));
+      if (total < 60) return minutes.format(total);
+      return `${hours.format(Math.floor(total / 60))} ${minutes.format(total % 60)}`;
+    }
+
+    function renderWordCount() {
+      if (!parsedBook) return;
+      const speed = Math.max(80, Number(document.getElementById("wc-speed").value) || 250);
+      const totalWords = parsedBook.chapters.reduce((s, c) => s + c.words, 0);
+      const totalCjk = parsedBook.chapters.reduce((s, c) => s + c.cjkChars, 0);
+      const totalUnits = totalWords + totalCjk;
+      const totalMins = totalUnits / speed;
+
+      document.getElementById("wc-stats").innerHTML = `
+        <div class="stat-box"><small>${copy.total}</small><strong>${number.format(totalUnits)}</strong></div>
+        <div class="stat-box"><small>${copy.readingTime}</small><strong>${fmtTime(totalMins)}</strong></div>
+        <div class="stat-box"><small>${copy.chapters}</small><strong>${number.format(parsedBook.chapters.length)}</strong></div>
+        <div class="stat-box"><small>${copy.breakdown}</small><strong>${number.format(totalWords)} / ${number.format(totalCjk)}</strong></div>
+      `;
+      document.getElementById("wc-tbody").innerHTML = parsedBook.chapters
+        .map((c) => {
+          const share = percentage.format(totalUnits ? c.totalUnits / totalUnits : 0);
+          return `<tr><td>${number.format(c.index)}</td><td>${escapeHtml(c.title)}</td><td>${number.format(c.totalUnits)}</td><td>${share}</td><td>${fmtTime(c.totalUnits / speed)}</td></tr>`;
+        })
+        .join("");
+      document.getElementById("wc-result").hidden = false;
+    }
+
+    function renderMetadata() {
+      if (!parsedBook) return;
+      const m = parsedBook.metadata;
+      const rows = [
+        [copy.title, m.title],
+        [copy.author, m.author],
+        [copy.publisher, m.publisher],
+        [copy.language, m.language],
+        [copy.identifier, m.identifier],
+        [copy.date, m.date],
+        [copy.size, kilobytes.format(m.fileSizeBytes / 1024)],
+      ];
+      document.getElementById("meta-tbody").innerHTML = rows
+        .map(([k, v]) => `<tr><th style="width:180px">${k}</th><td>${escapeHtml(v)}</td></tr>`)
+        .join("");
+
+      const img = document.getElementById("meta-cover-img");
+      const noCover = document.getElementById("meta-no-cover");
+      const dl = document.getElementById("meta-cover-dl");
+      if (parsedBook.coverDataUrl) {
+        img.src = parsedBook.coverDataUrl;
+        img.hidden = false;
+        noCover.hidden = true;
+        dl.href = parsedBook.coverDataUrl;
+        dl.download = `${filenameStem(m.title, 40)}-cover.${parsedBook.coverMime.includes("png") ? "png" : "jpg"}`;
+        dl.hidden = false;
+      } else {
+        img.hidden = true;
+        noCover.hidden = false;
+        dl.hidden = true;
+      }
+
+      const tocLines = (parsedBook.toc.length ? parsedBook.toc.map((t) => `- ${t.label}`) : parsedBook.chapters.map((c) => `- ${c.title}`)).join("\n");
+      document.getElementById("meta-toc").textContent = tocLines;
+      document.getElementById("meta-result").hidden = false;
+    }
+
+    function renderMarkdownExporter() {
+      if (!parsedBook) return;
+      const box = document.getElementById("md-chapters");
+      box.innerHTML = parsedBook.chapters
+        .map((c, idx) => `<label class="tool-btn" style="font-size:13px"><input type="checkbox" data-idx="${idx}" ${idx < 3 ? "checked" : ""} /> ${number.format(c.index)}. ${escapeHtml(c.title)}</label>`)
+        .join("");
+
+      function buildMarkdown() {
+        const m = parsedBook.metadata;
+        const selected = [...box.querySelectorAll("input:checked")].map((i) => parsedBook.chapters[Number(i.dataset.idx)]);
+        const frontmatter = `---\ntitle: "${m.title.replace(/"/g, '\\"')}"\nauthor: "${m.author.replace(/"/g, '\\"')}"\nlanguage: "${m.language}"\nsource: "${copy.converted}"\n---\n\n# ${m.title}\n\n`;
+        return frontmatter + selected.map((c) => `## ${c.title}\n\n${c.markdown}`).join("\n\n---\n\n");
+      }
+
+      function updatePreview() {
+        document.getElementById("md-preview").textContent = buildMarkdown();
+      }
+      box.addEventListener("change", updatePreview);
+      document.getElementById("md-select-all").onclick = () => {
+        box.querySelectorAll("input").forEach((i) => (i.checked = true));
+        updatePreview();
+      };
+      document.getElementById("md-clear-all").onclick = () => {
+        box.querySelectorAll("input").forEach((i) => (i.checked = false));
+        updatePreview();
+      };
+      document.getElementById("md-copy").onclick = () => navigator.clipboard.writeText(buildMarkdown());
+      document.getElementById("md-download").onclick = () => {
+        const blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `${filenameStem(parsedBook.metadata.title, 48)}.md`;
+        a.click();
+      };
+      updatePreview();
+      document.getElementById("md-result").hidden = false;
+    }
+
+    async function handleFile(file) {
+      if (!file) return;
+      statusEl.textContent = message(copy.loading, { file: file.name });
+      try {
+        parsedBook = await LanReadEpub.parseFile(file, { unknownAuthor: copy.unknown, chapterLabel: copy.chapter });
+        statusEl.textContent = message(copy.loaded, {
+          title: parsedBook.metadata.title,
+          count: number.format(parsedBook.chapters.length),
+        });
+        if (tool === "epub-word-count") renderWordCount();
+        else if (tool === "epub-metadata-viewer") renderMetadata();
+        else if (tool === "epub-to-markdown") renderMarkdownExporter();
+        LanReadEpub.trackComplete(tool);
+      } catch (err) {
+        const detail = message(copy.errors[err.code] || copy.errors.unexpected, err.details);
+        statusEl.textContent = message(copy.failure, { detail });
+      }
+    }
+
+    if (tool === "epub-word-count") {
+      document.getElementById("wc-speed").addEventListener("input", renderWordCount);
+      document.getElementById("wc-copy-md").addEventListener("click", () => {
+        if (!parsedBook) return;
+        const lines = [`| # | ${copy.chapter} | ${copy.units} |`, "|---|---|---|", ...parsedBook.chapters.map((c) => `| ${c.index} | ${c.title} | ${c.totalUnits} |`)];
+        navigator.clipboard.writeText(lines.join("\n"));
+      });
+    }
+    if (tool === "epub-metadata-viewer") {
+      document.getElementById("meta-copy-toc").addEventListener("click", () => {
+        navigator.clipboard.writeText(document.getElementById("meta-toc").textContent);
+      });
+    }
+
+    fileInput.addEventListener("change", (e) => handleFile(e.target.files[0]));
+    dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("drag");
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    });
+  });
+  </script>
+</body>
+</html>
