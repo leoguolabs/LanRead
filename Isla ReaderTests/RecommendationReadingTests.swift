@@ -1,0 +1,113 @@
+import CryptoKit
+import Foundation
+import Testing
+@testable import LanRead
+
+private final class DiscoverFixture: URLProtocol {
+    static let guide = Data(#"{"version":1,"workID":"OL1W","language":"en","title":"Test guide","edition":"First","summary":"Overview","keyPoints":["Point"],"chapters":[{"chapterTitle":"One","aiNarrative":"Chapter one"}]}"#.utf8)
+    static let digest = SHA256.hash(data: guide).map { String(format: "%02x", $0) }.joined()
+    static let card = #"{"id":"OL1W","title":"Test guide","authors":["Author"],"topics":[],"readers":2,"recommendations":1,"hasSiteCover":true,"guides":{"en":"\#(digest)"}}"#
+
+    override class func canInit(with request: URLRequest) -> Bool { true }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func stopLoading() {}
+
+    override func startLoading() {
+        guard let url = request.url else { return }
+        let data: Data
+        switch url.path {
+        case "/discover/api/v1/books":
+            data = Data(#"{"books":[\#(Self.card)],"featured":[],"total":1,"nextOffset":null}"#.utf8)
+        case "/discover/api/v1/books/OL1W":
+            data = Data(#"{"book":\#(Self.card),"context":null,"excerpts":[[123,"reader","2026-01-01","text"]],"sameDiscussion":false,"suggestions":[],"related":[]}"#.utf8)
+        case "/discover/api/v1/guides/" + Self.digest:
+            data = Self.guide
+        default:
+            client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
+            return
+        }
+        let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+}
+
+struct RecommendationReadingTests {
+    @Test @MainActor
+    func browsingUsesNetworkAndOnlyReadingCreatesAnOfflineLibraryEntry() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [DiscoverFixture.self]
+        let api = RecommendationAPI(site: URL(string: "https://example.test/discover/")!,
+                                    session: URLSession(configuration: configuration))
+        defer { api.session.invalidateAndCancel() }
+        #expect(RecommendationAPI.live.session.configuration.urlCache == nil)
+        for name in ["RecommendationStarter.json", "books.json", "covers", "context", "discussions", "co-index.json"] {
+            #expect(Bundle.main.url(forResource: name, withExtension: nil) == nil)
+        }
+        let store = PersistenceController(inMemory: true)
+        let context = store.container.viewContext
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let page = try await api.page(search: "", readyOnly: false, offset: 0)
+        let item = try #require(page.books.first)
+        let details = try await api.details(for: item.id)
+        #expect(details.book.id == item.id)
+        #expect(details.excerpts.first?.url.absoluteString == "https://news.ycombinator.com/item?id=123")
+        #expect(try context.count(for: Book.fetchRequest()) == 0)
+        #expect(!FileManager.default.fileExists(atPath: directory.path))
+
+        let selection = try #require(GuideSelection.resolve(item.guides, preferred: "en"))
+        let offlineVersion = GuideSelection(language: "en", digest: String(repeating: "0", count: 64))
+        await #expect(throws: URLError.self) {
+            try await RecommendationCatalog.open(item, selection: offlineVersion, in: context, booksDirectory: directory, api: api)
+        }
+        #expect(try context.count(for: Book.fetchRequest()) == 0)
+        let book = try await RecommendationCatalog.open(item, selection: selection, in: context, booksDirectory: directory, api: api)
+        let file = directory.appendingPathComponent(book.filePath)
+        let guide = try PublishedReadingGuide.read(from: file)
+        let chapters = try SkimmingModeService.shared.chapters(from: book)
+        #expect(chapters.map(\.title) == guide.readerMetadata(author: book.author).tocItems.map(\.title))
+        #expect(SkimmingModeService.shared.publishedSummaries(for: book)[0] == guide.chapters[0])
+        #expect(AISummaryService.shared.cachedSummary(for: book, language: .hi)?.summary == guide.summary)
+        let cacheUsage = await CacheCleanupService.shared.currentUsage(context: context)
+        #expect(cacheUsage.aiSummaryBytes == 0 && cacheUsage.skimmingSummaryBytes == 0)
+
+        let note = Highlight(context: context)
+        note.id = UUID()
+        note.note = "My note"
+        note.startPosition = #"{"chapterIndex":0,"pageIndex":0}"#
+        note.endPosition = note.startPosition
+        note.selectedText = "Chapter one"
+        note.pageNumber = 1
+        note.colorHex = "FFFF00"
+        note.createdAt = Date()
+        note.updatedAt = Date()
+        note.book = book
+        book.readingProgress?.currentPage = 3
+        try context.save()
+        let reopened = try await RecommendationCatalog.open(item, selection: offlineVersion, in: context, booksDirectory: directory, api: api)
+        #expect(reopened.objectID == book.objectID && reopened.checksum == selection.digest)
+        #expect(reopened.readingProgress?.currentPage == 3 && note.book.objectID == reopened.objectID)
+        #expect(try context.count(for: Book.fetchRequest()) == 1)
+    }
+
+    @Test
+    func interfaceLabelsAreAvailableBeforeTheNetworkResponds() {
+        for language in AppLanguage.allCases where language != .system {
+            #expect(BooklistCopy(language: language)["homeSource"].contains("Hacker News"))
+            #expect(BooklistCopy(language: language)["details"] != "details")
+        }
+    }
+
+    @Test
+    func recommendationURLsOnlyAcceptACatalogWorkAndPickAvailableGuideLanguages() {
+        #expect(RecommendationCatalog.workID(from: URL(string: "lanread://recommendation/OL88800W?lang=en&read=2")!) == "OL88800W")
+        #expect(RecommendationCatalog.workID(from: URL(string: "lanread://recommendation/nested/OL88800W")!) == nil)
+        #expect(RecommendationCatalog.workID(from: URL(string: "lanread://continue-reading")!) == nil)
+        #expect(GuideSelection.resolve(["en": "../bad"], preferred: "en") == nil)
+        let digest = String(repeating: "a", count: 64)
+        #expect(GuideSelection.resolve(["en": digest], preferred: "ja")?.language == "en")
+    }
+}

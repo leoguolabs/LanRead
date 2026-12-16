@@ -1,0 +1,471 @@
+{
+  "generatedAt": "2026-12-15",
+  "description": "Ordinal page references for contextual review; includes web pages, fictional documents and other false positives.",
+  "pattern": "第[一二三四五六七八九十百\\d]+页|(?:\\d+|[一二三四五六七八九十百]+)ページ目|(?:첫|둘째|셋째|마지막|세 번째|두 번째)\\s*쪽|\\b(?:first|second|third|fourth|fifth|last|\\d+(?:st|nd|rd|th))\\s+page\\b|(?:पहला|पहले|दूसरा|दूसरे|तीसरा|तीसरे|आख़िरी)\\s+पन्न[ाे]",
+  "count": 77,
+  "books": 38,
+  "candidates": [
+    {
+      "file": "a-random-walk-down-wall-street.hi.json",
+      "field": "chapters[11].aiNarrative",
+      "match": "दूसरा पन्ना",
+      "context": "एक पात्र की मुराद पूरी हुई। रात भर उसने शेयरों के भाव पढ़े। दूसरा पन्ना खोला तो अपनी मौत की ख़बर मिली। आगे का हाल जानने को उतावले पाठकों के लिए मल्कील "
+    },
+    {
+      "file": "antifragile.en.json",
+      "field": "chapters[36].aiNarrative",
+      "match": "last page",
+      "context": "ome empty-handed for ages. Imagine them each turning to the last page of a diary for a picture of tomorrow. One feels safe too soon. The other may gi"
+    },
+    {
+      "file": "antifragile.hi.json",
+      "field": "chapters[36].aiNarrative",
+      "match": "आख़िरी पन्ना",
+      "context": " निकला आदमी कब से ख़ाली हाथ लौट रहा है। दोनों अपनी डायरी का आख़िरी पन्ना आने वाले कल का नमूना मान लें तो टर्की जल्दी तसल्ली कर बैठेगा और खोजी शायद जल्दी"
+    },
+    {
+      "file": "antifragile.ko.json",
+      "field": "chapters[36].aiNarrative",
+      "match": "마지막 쪽",
+      "context": " 일째 먹이를 얻어먹고도 탈이 없다. 금을 찾으러 다니는 사람은 오래도록 빈손으로 돌아왔다. 둘 다 일기장 마지막 쪽을 내일의 견본으로 삼는다면 칠면조는 너무 일찍 안심하고 금 찾는 이는 너무 일찍 포기할지 모른다. 칠면조와 거꾸로 된 칠면조 항목을 붙여 읽으"
+    },
+    {
+      "file": "atlas-shrugged.hi.json",
+      "field": "chapters[30].aiNarrative",
+      "match": "आख़िरी पन्ने",
+      "context": "उसे ढूँढ़ने का इश्तहार अख़बार के आख़िरी पन्ने पर है। डैग्नी अभी तक उसकी तलाश में घूम रहे आदमी के लिए संदेश छोड़ने को होटल फ़ो"
+    },
+    {
+      "file": "awk-1988.hi.json",
+      "field": "chapters[3].inspectionQuestions[0]",
+      "match": "आख़िरी पन्ने",
+      "context": "अगर सिर्फ़ महाद्वीप का नाम बदलने पर उसका जोड़ छापें तो आख़िरी पन्ने से क्या ग़ायब होगा?"
+    },
+    {
+      "file": "cadillac-desert.hi.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": " में गिना। कुछ साल बाद डूबती हुई एक पिनटेल बत्तख़ अख़बार के पहले पन्ने पर थी।\n\nमीड झील में गाद कम जमने लगी थी क्योंकि ऊपर एक और जलाशय उसे पहले ही रोक "
+    },
+    {
+      "file": "daemon.hi.json",
+      "field": "summary",
+      "match": "पहले पन्ने",
+      "context": "पा के कोट का दामन खींचता है। देखो तो, लॉस एंजेलिस टाइम्स के पहले पन्ने पर पापा! माँ भी एक नज़र डालती है। मैंट्ज़ की तस्वीर अच्छी नहीं आई। बाद में क्रि"
+    },
+    {
+      "file": "daemon.hi.json",
+      "field": "summary",
+      "match": "पहले पन्ने",
+      "context": " नहीं आई। बाद में क्रिस को लेने कौन जाएगा? माँ कुछ कर लेगी। पहले पन्ने पर छपे जासूस पीट सेबेक को थोड़ी देर में एक मरे हुए आदमी की आवाज़ सुनाई देगी। वह"
+    },
+    {
+      "file": "daemon.hi.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "पहला पन्ना",
+      "context": "में नाश्ता भरे पापा का कोट खींचता है। लॉस एंजेलिस टाइम्स का पहला पन्ना देखिए। लॉरा एक नज़र डालती है। मैंट्ज़ की तस्वीर अच्छी नहीं आई। बेटे को बाद में "
+    },
+    {
+      "file": "daemon.hi.json",
+      "field": "chapters[6].keywords[0]",
+      "match": "पहला पन्ना",
+      "context": "पहला पन्ना"
+    },
+    {
+      "file": "daemon.hi.json",
+      "field": "chapters[6].inspectionQuestions[1]",
+      "match": "पहले पन्ने",
+      "context": "क्रिस जब पहले पन्ने पर पिता की तस्वीर दिखाता है तब लॉरा को और किस बात की फ़िक्र है?"
+    },
+    {
+      "file": "design-patterns.en.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "last page",
+      "context": "e down to the little page icon. A click can take you to the last page. So can a menu item. Are we about to write a version of that trip for every kin"
+    },
+    {
+      "file": "design-patterns.en.json",
+      "field": "chapters[6].inspectionQuestions[1]",
+      "match": "last page",
+      "context": "Where should the work of turning to the last page live if either a menu item or an icon can request it?"
+    },
+    {
+      "file": "design-patterns.ko.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "마지막 쪽",
+      "context": " 새 환경에 옮기는 사람이 이제 따로 일할 수 있다.\n\n문서 아래의 작은 아이콘에 마우스를 갖다 대 보자. 마지막 쪽으로 가는 길은 메뉴에도 있다. 이번에도 화면 부품마다 쪽 넘기는 일을 새로 써야 할까? 두 입구에 같은 일을 해 줄 명령 객체를 주면 된다. "
+    },
+    {
+      "file": "do-androids-dream-of-electric-sheep.hi.json",
+      "field": "chapters[15].aiNarrative",
+      "match": "आख़िरी पन्ना",
+      "context": " करना चाहेगी?\n\nरेचल जंग से पहले की बर्बन की एक बोतल लाई है। आख़िरी पन्ना पढ़कर वह पलंग पर बैठती है और चादर का एक उधड़ा धागा उँगलियों में लपेटकर गोली बना"
+    },
+    {
+      "file": "dont-make-me-think-revisited.en.json",
+      "field": "chapters[11].aiNarrative",
+      "match": "last page",
+      "context": "e picture fills his phone. A fine picture. He saw it on the last page. He scrolls past it to find out what happened next. At this rate, how many wait"
+    },
+    {
+      "file": "dont-make-me-think-revisited.hi.json",
+      "field": "chapters[12].inspectionQuestions[0]",
+      "match": "पहले पन्ने",
+      "context": "कल सुबह निकलना है। पहले पन्ने पर सब पहले जैसा है। अभी क्या जानना बाकी है?"
+    },
+    {
+      "file": "east-of-eden.hi.json",
+      "field": "chapters[51].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": " चाल से पता चल जाता था।\n\nउसने किताबें कैल को थमाईं। कॉपी के पहले पन्ने पर ऐरन का कार्ड था। मैं तुम्हारे लायक़ नहीं हूँ। मेरे पिता से दूर रहना। कैल ने "
+    },
+    {
+      "file": "east-of-eden.zh-Hans.json",
+      "field": "chapters[51].aiNarrative",
+      "match": "第一页",
+      "context": "了，刚才明明还在后面呢。他解释以前找她，她都走开。她说，那时你还生着气，看你走路就知道。\n\n她把书交给他拿，让他翻开夹在第一页旁的明信片。阿伦说自己不配她，还叫她别接近父亲。卡尔终于把感恩节那晚的事说了。阿布拉却说，她早就不爱阿伦了。小时候一起编故事，长大了，他非要结局合自己的意，她只"
+    },
+    {
+      "file": "eloquent-javascript.hi.json",
+      "field": "chapters[24].aiNarrative",
+      "match": "दूसरे पन्ने",
+      "context": "िया तो पैर ज़मीन पर रखकर भी दौड़ सके।\n\nसमय भी झटका देता है। दूसरे पन्ने पर थोड़ी देर बिताकर लौटे और पूरा अंतर एक साथ चला दिया तो खिलाड़ी उस जगह से आगे "
+    },
+    {
+      "file": "guns-germs-and-steel.hi.json",
+      "field": "chapters[0].aiNarrative",
+      "match": "पहला पन्ना",
+      "context": "दुनिया के इतिहास का पहला पन्ना 3000 ईसा पूर्व से खोलिए। अब तो हम वक़्त पर पहुँच गए होंगे, इंसान को पहले क़दम उ"
+    },
+    {
+      "file": "heart-of-darkness.en.json",
+      "field": "chapters[7].aiNarrative",
+      "match": "last page",
+      "context": "ns? Just that shaky scrawl added later at the bottom of the last page, calling for extermination. Back on the boat he wonders if getting to this man "
+    },
+    {
+      "file": "heart-of-darkness.en.json",
+      "field": "chapters[7].keySentences[1]",
+      "match": "last page",
+      "context": "A murderous afterthought at the foot of the last page changes the sound of a whole report on benevolence."
+    },
+    {
+      "file": "heart-of-darkness.hi.json",
+      "field": "chapters[7].aiNarrative",
+      "match": "आख़िरी पन्ने",
+      "context": "ई कर सकते हैं। पढ़कर मार्लो में भी जोश आ गया। करना क्या है? आख़िरी पन्ने के नीचे बाद में घसीटी हुई एक पंक्ति मिली। वापस स्टीमर पर आए। ऐसे आदमी को खोजने "
+    },
+    {
+      "file": "high-performance-browser-networking.en.json",
+      "field": "chapters[3].inspectionQuestions[0]",
+      "match": "first page",
+      "context": "he certificate arrives, what still has to happen before the first page data can travel?"
+    },
+    {
+      "file": "high-performance-browser-networking.hi.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": "र सिग्नल की पट्टियाँ पूरे समय बनी रहीं। फिर भी देर बाद खोले पहले पन्ने को दूसरे से ज़्यादा वक़्त लगा। रेडियो संसाधनों के नियंत्रण वाले चित्र देखिए। फ़"
+    },
+    {
+      "file": "hyperion.hi.json",
+      "field": "chapters[15].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": "पाँच साल हो गए।\n\nअगला उपन्यास एक डिब्बे में ख़ुद पहुँचा आए। पहले पन्ने पर एक वाक्य, अक्टूबर में पुरानी पृथ्वी मर गई। अगले 299 पन्ने कोरे। संपादक ने घर"
+    },
+    {
+      "file": "manufacturing-consent.hi.json",
+      "field": "summary",
+      "match": "पहले पन्ने",
+      "context": "त्रकार आख़िर तक लगा रहेगा?\n\nएडवर्ड एस. हरमन और नोम चॉम्स्की पहले पन्ने की ख़बरें गिनते हैं, कॉलमों की लंबाई नापते हैं। फिर ढूँढ़ते हैं कि एक चिट्ठी का"
+    },
+    {
+      "file": "manufacturing-consent.hi.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": "े सुनते हैं।\n\nपहले इतना बताइए, ढूँढ़ने में वक़्त कितना लगा? पहले पन्ने पर थी? अगले दिन किसी ने आगे की ख़बर ली? यह समझने के लिए कि बात कितनी बड़ी थी, क"
+    },
+    {
+      "file": "manufacturing-consent.hi.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": "8 सितंबर 2002 की सुबह न्यूयॉर्क टाइम्स के पहले पन्ने पर जूडिथ मिलर और माइकल गॉर्डन की इराक़ पर एक ख़बर छपी। कुछ जानकारी ऐसे अधिकारिय"
+    },
+    {
+      "file": "on-writing-well.hi.json",
+      "field": "chapters[14].aiNarrative",
+      "match": "दूसरे पन्ने",
+      "context": "हेंगे। घर पर टाइप करते हुए दिखता है कि पाँचवें पन्ने की बात दूसरे पन्ने की उलझन खोलती है। आगे ले आइए। मगर आदमी ने बाद में राय बदली हो तो अपने काम का आध"
+    },
+    {
+      "file": "on-writing-well.hi.json",
+      "field": "chapters[17].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": " हैं।\n\nश्मेक के लेख में चिंपैंज़ी टिक-टैक-टो खेल रहा है। यह पहले पन्ने की ख़बर कैसे हुई? अनुच्छेदों के बीच ज़िन्सर हमारे सवाल पूछते हैं। पहले कितना मा"
+    },
+    {
+      "file": "on-writing-well.hi.json",
+      "field": "chapters[17].keywords[4]",
+      "match": "पहला पन्ना",
+      "context": "पहला पन्ना"
+    },
+    {
+      "file": "on-writing-well.zh-Hans.json",
+      "field": "chapters[14].aiNarrative",
+      "match": "第五页",
+      "context": "采访刚有意思，那人的话快得笔都赶不上了。津瑟宁可当面请他稍等。回家把字打出来，第五页的一句恰好解开第二页的疑团，挪过去便好。要是说话的人后来改了主意，光挑合自己心意的半段留下，那就亏待他了。\n\n请史密斯先生开口谈每周进一回城，讲完这半句再报姓名"
+    },
+    {
+      "file": "on-writing-well.zh-Hans.json",
+      "field": "chapters[14].aiNarrative",
+      "match": "第二页",
+      "context": "采访刚有意思，那人的话快得笔都赶不上了。津瑟宁可当面请他稍等。回家把字打出来，第五页的一句恰好解开第二页的疑团，挪过去便好。要是说话的人后来改了主意，光挑合自己心意的半段留下，那就亏待他了。\n\n请史密斯先生开口谈每周进一回城，讲完这半句再报姓名，他还有下半句要讲和"
+    },
+    {
+      "file": "practical-common-lisp.hi.json",
+      "field": "chapters[37].aiNarrative",
+      "match": "दूसरे पन्ने",
+      "context": "ित्रों में एक चक्कर लगता है। पहले कुकी का मर्तबान ख़ाली था। दूसरे पन्ने ने बताया कि कुकी रख दी है। लिंक पकड़कर लौटे तो पुरानी खाली जगह में MyCookie और "
+    },
+    {
+      "file": "ready-player-one.en.json",
+      "field": "chapters[16].aiNarrative",
+      "match": "first page",
+      "context": "Cover the upper half of the scoreboard on the first page. What’s left looks almost like a printing error. Five employee numbers, each wi"
+    },
+    {
+      "file": "ready-player-one.ko.json",
+      "field": "chapters[16].aiNarrative",
+      "match": "첫 쪽",
+      "context": "첫 쪽 전광판 위쪽 반을 가려 보자. 남은 다섯 줄이 하도 비슷해서 인쇄를 잘못한 것 같다. 사원 번호 다섯 개에 점수는 똑같이 10만 5천 점. 열"
+    },
+    {
+      "file": "rust-programming-language.hi.json",
+      "field": "chapters[22].aiNarrative",
+      "match": "पहला पन्ना",
+      "context": "लाल और पीला मिलाना है। art लाइब्रेरी का पहला पन्ना खोला तो सामने कुल दो नाम आए, kinds और utils। पहले बूझिए कि रंग कहाँ चुनें और फि"
+    },
+    {
+      "file": "rust-programming-language.hi.json",
+      "field": "chapters[22].inspectionQuestions[0]",
+      "match": "पहले पन्ने",
+      "context": "पहले पन्ने पर सिर्फ़ दो मॉड्यूल हैं तो रंग मिलाने वाला फ़ंक्शन कहाँ खोजेंगे?"
+    },
+    {
+      "file": "security-engineering-v3.hi.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "पहला पन्ना",
+      "context": " दिन पहले वाले अधिकारी ने प्रमाणपत्रों का पुलिंदा थमा दिया। पहला पन्ना बताता है कि नए ताले की क्या जाँच हुई थी। रात की पाली वाले साथी को चाबी देते वक़"
+    },
+    {
+      "file": "security-engineering-v3.hi.json",
+      "field": "chapters[14].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": "किसी तरह टल गई बड़ी अनहोनी का इतिहास पढ़ना आसान लगता है। पहले पन्ने पर ही हमें आख़िरी पंक्ति मालूम है। उस दिन वहाँ मौजूद लोग अभी अगली ख़बर का इंतज़"
+    },
+    {
+      "file": "skunk-works.hi.json",
+      "field": "chapters[7].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": "से कभी रिच की ज़रा देर को मुलाक़ात हुई थी। फिर जब अख़बार के पहले पन्ने पर उसका नाम देखा, कारखाने में कुछ लोग उससे नाराज़ थे। आख़िर गैरी पावर्स से ऐसी "
+    },
+    {
+      "file": "so-good-they-cant-ignore-you.hi.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "दूसरा पन्ना",
+      "context": "ं। दूसरे पर लिखिए कि कौन उन्हें किस काम के कितने पैसे देगा। दूसरा पन्ना भरना मुश्किल है। कितने दिन कोशिश कर सकते हैं, यह बचत और घर के हालात पर भी निर्भ"
+    },
+    {
+      "file": "statistical-rethinking-2e.hi.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "आख़िरी पन्ना",
+      "context": "पांडुलिपि पूरी नहीं हुई। मगर सुबह से शाम तक नकल करते रहे और आख़िरी पन्ना छूट गया तो भी बही में वही शून्य आएगा।\n\nचित्र 12.3 में शून्य के ऊपर की लकीर के द"
+    },
+    {
+      "file": "surveillance-capitalism.hi.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "दूसरे पन्ने",
+      "context": "ती हैं। वह पन्ना पलटने का बटन आपके पास नहीं है।\n\nमान लें कि दूसरे पन्ने पर आपको इस विषय का शौक़ीन बताया गया है। आप तीन बार लौटे क्योंकि किसी के नाम की "
+    },
+    {
+      "file": "surveillance-capitalism.hi.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "पहला पन्ना",
+      "context": "्तनी पर शक था। किसे समझाएँगे? और किसने तय किया कि आप सिर्फ़ पहला पन्ना पढ़ सकते हैं?"
+    },
+    {
+      "file": "surveillance-capitalism.ja.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "二ページ目",
+      "context": "裏で分析できるもう一つの記録を、著者は「影のテキスト」と呼びます。画面にはそのページをめくるボタンがありません。\n\nもし二ページ目に、この話題が大好きな人と書かれていたら。三度も戻ったのは人の名前を書き間違えた気がしたからだと伝えたい。誰が聞いてくれますか。そもそも一ページ目しか読めないと"
+    },
+    {
+      "file": "surveillance-capitalism.ja.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "一ページ目",
+      "context": "好きな人と書かれていたら。三度も戻ったのは人の名前を書き間違えた気がしたからだと伝えたい。誰が聞いてくれますか。そもそも一ページ目しか読めないと決めたのは誰でしょう。"
+    },
+    {
+      "file": "surveillance-capitalism.ko.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "둘째 쪽",
+      "context": " 또 한 벌의 기록을 주보프는 ‘그림자 텍스트’라 부릅니다. 내 화면에는 그 쪽을 펼칠 단추가 없습니다.\n\n둘째 쪽에 내가 이 주제를 퍽 좋아한다고 적혀 있다면 억울하겠습니다. 세 번이나 돌아온 건 남의 이름을 잘못 쓴 것 같아서였거든요. 누구에게 말하면 좋"
+    },
+    {
+      "file": "surveillance-capitalism.ko.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "첫 쪽",
+      "context": "겠습니다. 세 번이나 돌아온 건 남의 이름을 잘못 쓴 것 같아서였거든요. 누구에게 말하면 좋을까요? 애초에 첫 쪽만 읽을 수 있다고 정한 건 누구였을까요?"
+    },
+    {
+      "file": "surveillance-capitalism.zh-Hans.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "第二页",
+      "context": "看了几次，有人记过吗？祖博夫把平台留在背后、另作分析的那份记录叫作“影子文本”。你的屏幕上没有翻到那一页的按钮。\n\n要是第二页据此认定你特别喜欢这个话题，你倒很想告诉它，那几次点开，都因为担心写错了一个人的名字。去找谁说？再问一句，是谁决定你只能读第一页的？"
+    },
+    {
+      "file": "surveillance-capitalism.zh-Hans.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "第一页",
+      "context": "此认定你特别喜欢这个话题，你倒很想告诉它，那几次点开，都因为担心写错了一个人的名字。去找谁说？再问一句，是谁决定你只能读第一页的？"
+    },
+    {
+      "file": "the-black-swan.hi.json",
+      "field": "chapters[17].aiNarrative",
+      "match": "पहले पन्ने",
+      "context": "सामना कंपनी के उठाए भारी जोखिम से हुआ। लॉक की मिसाल लेकर वे पहले पन्ने पर लौटते हैं। आगे की हर दलील सही मान लें। पहली पंक्ति की ज़िम्मेदारी किसने ली?"
+    },
+    {
+      "file": "the-black-swan.zh-Hans.json",
+      "field": "chapters[17].aiNarrative",
+      "match": "第一页",
+      "context": "机波及长期资本管理公司。按塔勒布的解释，模型里几乎没留位置的变动，恰好撞上了公司承担的巨大风险。他借洛克的比方把手指移回第一页。后面一行行推导可以都对，开头那一句是谁担保的？"
+    },
+    {
+      "file": "the-blank-slate.en.json",
+      "field": "chapters[10].aiNarrative",
+      "match": "last page",
+      "context": "e the investigators pull off a complete account. Should the last page say that nobody is responsible?\n\nPinker winds the clock back a little further. "
+    },
+    {
+      "file": "the-blank-slate.hi.json",
+      "field": "chapters[10].aiNarrative",
+      "match": "आख़िरी पन्ने",
+      "context": "्या हुआ। मान लीजिए जाँच में एक-एक वजह पता चल गई। रिपोर्ट के आख़िरी पन्ने पर क्या लिख देंगे कि इस व्यक्ति की कोई ज़िम्मेदारी नहीं बनती?\n\nपिंकर घड़ी थोड़ी"
+    },
+    {
+      "file": "the-catcher-in-the-rye.hi.json",
+      "field": "chapters[2].aiNarrative",
+      "match": "आख़िरी पन्ना",
+      "context": "ै। लाल टोपी पहन ली, आउट ऑफ़ अफ़्रीका खोल ली। अच्छी किताब का आख़िरी पन्ना पलटकर उसका मन करता है कि लेखक से ऐसी दोस्ती हो कि जब चाहे फ़ोन कर ले। टॉमस हार्"
+    },
+    {
+      "file": "the-diamond-age.hi.json",
+      "field": "chapters[40].aiNarrative",
+      "match": "पहला पन्ना",
+      "context": "कुछ लटक रहा था। आँखों में सोने का कपड़ा झिलमिला गया। फिर से पहला पन्ना, मछुआरे के बिस्तर के नीचे का संदूक़। अभी राजकुमारी समंदर की खोज में निकलने को थ"
+    },
+    {
+      "file": "the-great-gatsby.hi.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "आख़िरी पन्ना",
+      "context": "ूछा कि जिमी कहाँ है। पिता बेटे के बचपन की एक किताब लाए हैं। आख़िरी पन्ना खोलकर एक बात पढ़ते हैं, फिर निक का चेहरा देखते हैं। उठने का वक़्त। बोलने का अभ्"
+    },
+    {
+      "file": "the-hitchhikers-guide-to-the-galaxy.en.json",
+      "field": "chapters[7].keySentences[0]",
+      "match": "first page",
+      "context": "with thousands of contributors can be lost for words on the first page."
+    },
+    {
+      "file": "the-intelligent-investor.hi.json",
+      "field": "chapters[16].aiNarrative",
+      "match": "आख़िरी पन्ने",
+      "context": "ेवरों की भी अपनी आदतें हैं। रोड्रिगेज़ कई सालाना रिपोर्ट के आख़िरी पन्ने पर विभाग प्रमुखों के नाम मिलाते हैं। बार-बार चेहरे बदलने की अलग पंक्ति खातों मे"
+    },
+    {
+      "file": "the-machine-stops.en.json",
+      "field": "chapters[2].aiNarrative",
+      "match": "first page",
+      "context": "e kissing the instruction book. Now there's a prayer on the first page. Plenty of people can recite it. Nobody left alive can explain how the whole Ma"
+    },
+    {
+      "file": "the-mom-test-fulltext-2013.hi.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "पहला पन्ना",
+      "context": "किसी ने आपकी वेबसाइट का पहला पन्ना खोला। गिनती में एक क्लिक और जुड़ गया। आप उसी जगह एक छोटा सा न्योता भी रख सकते ह"
+    },
+    {
+      "file": "the-mom-test-fulltext-2013.hi.json",
+      "field": "chapters[6].keywords[4]",
+      "match": "पहला पन्ना",
+      "context": "वेबसाइट का पहला पन्ना"
+    },
+    {
+      "file": "the-mythical-man-month.en.json",
+      "field": "chapters[3].inspectionQuestions[1]",
+      "match": "last page",
+      "context": "ace targets in hand, which jobs really need to wait for the last page of the manual?"
+    },
+    {
+      "file": "the-mythical-man-month.hi.json",
+      "field": "chapters[3].inspectionQuestions[1]",
+      "match": "आख़िरी पन्ना",
+      "context": " व मेमोरी की हदें मालूम हों तो किन कामों को सचमुच ब्योरे का आख़िरी पन्ना लिखे जाने तक रुकना पड़ेगा?"
+    },
+    {
+      "file": "the-mythical-man-month.ko.json",
+      "field": "chapters[3].inspectionQuestions[1]",
+      "match": "마지막 쪽",
+      "context": "기계 구성과 시간, 메모리 목표치가 나와 있다면 사양서 마지막 쪽까지 꼭 기다려야 하는 일은 어떤 걸까?"
+    },
+    {
+      "file": "the-road-to-reality.en.json",
+      "field": "chapters[39].aiNarrative",
+      "match": "second page",
+      "context": " axes match, your up goes with a down, every time. Slip the second page into a drawer and try finding that splendid anticorrelation on the sheet you ha"
+    },
+    {
+      "file": "the-war-of-art.en.json",
+      "field": "summary",
+      "match": "last page",
+      "context": " tenths of the way through, then another practically on the last page. When he does finish one, he goes down the street for coffee to break the news "
+    },
+    {
+      "file": "the-war-of-art.en.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "last page",
+      "context": "e novels. In Northern California he finally got to roll the last page out of the machine and lay it on a thick stack of manuscript. No buyer waiting."
+    },
+    {
+      "file": "the-war-of-art.hi.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "आख़िरी पन्ना",
+      "context": "िफ़ोर्निया में आख़िर वो दिन आया जब टाइपराइटर का रोलर घुमाकर आख़िरी पन्ना निकाला और काग़ज़ों की मोटी गड्डी पर रख दिया। ख़रीदार तो दूर, किसी को ख़बर तक नह"
+    },
+    {
+      "file": "the-war-of-art.hi.json",
+      "field": "chapters[9].keywords[3]",
+      "match": "आख़िरी पन्ना",
+      "context": "उपन्यास का आख़िरी पन्ना"
+    },
+    {
+      "file": "the-war-of-art.hi.json",
+      "field": "chapters[9].inspectionQuestions[0]",
+      "match": "आख़िरी पन्ना",
+      "context": "ा उपन्यास जो पूरा हुआ वो कभी बिका ही नहीं। फिर टाइपराइटर से आख़िरी पन्ना निकालने का वह पल अब तक क्यों याद है?"
+    },
+    {
+      "file": "traction-weinberg-mares.hi.json",
+      "field": "chapters[9].inspectionQuestions[0]",
+      "match": "पहले पन्ने",
+      "context": "लिंक खोलते ही कोई लौट गया तो विज्ञापन के किस वादे और पहले पन्ने में फ़र्क़ रहा होगा?"
+    },
+    {
+      "file": "traction-weinberg-mares.zh-Hans.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "第一页",
+      "context": "一个人想查家谱，在搜索框里敲下几个字。广告答应帮他找到什么？点开第一页，他看得出该从哪儿查起吗？Archives.com 把吸引人点进去的那几行字和点进去之后看见的页面，放在一起试。\n\n假定一次点击一美元。十个人进来，九个人看完就"
+    }
+  ]
+}

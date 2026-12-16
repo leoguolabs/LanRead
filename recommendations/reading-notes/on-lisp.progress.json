@@ -1,0 +1,205 @@
+{
+  "workID": "OL7944707W",
+  "weeklyRank": 32,
+  "title": "On Lisp",
+  "author": "Paul Graham",
+  "edition": "Prentice Hall, 1993; author-provided digital reproduction (426 PDF pages).",
+  "sourceLandingPage": "https://paulgraham.com/onlisptext.html",
+  "sourcePDF": "https://sep.turbifycdn.com/ty/cdn/paulgraham/onlisp.pdf",
+  "sourceSha256": "09918af3f18a2a7866ef77d24f4611870ad2030ae4eb70308aaa822bf17f54a6",
+  "temporarySourcePath": "/tmp/lanread-on-lisp-source.pdf",
+  "sourceRetained": false,
+  "sourceLimitations": "作者称数字版有九幅图缺失，并保留印刷版错误；后续需对照作者勘误，不能将缺图内容写成已观察到。PDF 前两页为书名页和版权页的占位文字。",
+  "status": "published-locally-and-verified",
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingCoverage": {
+    "pagesRead": "PDF 1–426：序言、目录、二十五章正文、附录、注释和索引；九幅缺图或缺失的箭头以第三方依纸书扫描重建的图文补核。",
+    "nextPdfPage": null,
+    "notes": [
+      "序言把自底向上设计描述为让语言与程序相互适应：函数与宏可扩展 Lisp，后半转向宏与嵌入式语言，最后讨论对象系统。",
+      "作者强调所谓其他语言做不到的事，是实践成本意义而非图灵可计算性意义；历史性断言应归于作者与写作时代。",
+      "目录列出 25 章、附录、注释等。作者说明多数示例使用 Common Lisp，少数后续例子使用 Scheme，标准化状态是写作时代背景。",
+      "第一章开头主张编程时计划和实现可以共同演进；作者强调发现错误后及时重写，这是其方法主张而非项目结果保证。",
+      "第一章：自底向上不只是反转编程顺序，而是构造更抽象的操作符和更小的应用；作者以 map1-n、for 宏及嵌入式语言为例。交互式检查与扩展能力有用，作者也承认可扩展性是双刃剑；关于语言效率、团队生产力与未来趋势是其时代里的论述。",
+      "第二章：函数是一等对象，可作为参数、结果与属性；Common Lisp 函数和变量有不同命名空间，apply 和 funcall 接受不同的参数表示。词法作用域允许闭包携带绑定，make-adder 产生不同加法器，三个闭包可共享数据库状态；labels 可定义递归局部函数。尾递归优化依编译器和设置，不应许诺普遍生效。作者强调动态调用 compile 属罕见手段，通常编译整个文件；代码可表示为列表并供编译器处理，不等于 Common Lisp 的函数对象本身是列表。",
+      "第三章：通过 bad-reverse 与 good-reverse 比较原地修改和返回新列表，前者代码示例对链表反复 nth 成本为 O(n²)，后者 O(n)；nreverse 可能复用输入但仍应使用返回值。作者并不要求消除全部副作用，主张局部控制，区分修改自己新建的对象与改动调用方传入、共享的数据；共享结构和可变全局变量让外表无副作用的函数也可能失去稳定结果。交互式逐函数测试帮助检查抽象，但样例测试不能保证全部正确。",
+      "第四章：由寻找最近有书店的小镇引出 find2，让一次搜索同时返回元素和测试结果，避免重复昂贵查询；将通用操作与作为参数的具体函数分开。工具函数像长期投资，复用会放大错误，因此应认真设计、验证，不确定是否复用时先留在当前程序。具体工具涵盖比较列表长度、分组、树展开和裁剪、搜索、映射、输入输出及符号字符串；mapcan 用 nconc 拼接结果，可能破坏返回的旧列表，mappend 使用 append 避免该问题。before 可在第二元素缺席时仍返回真；after 要求两者出现。作者提醒自己的示例一般不做错误检查，也承认小而独立的程序可能不值得引入工具库。短代码不自动意味着维护或运行成本更低。",
+      "第五章：把函数作为返回值，借闭包实现 complement、compose 及谓词组合；以积木说明正交性。memoize 用闭包中的哈希表保存结果，但示例按 equal 比较参数列表、只支持单个返回值，缓存适用性也依赖函数和参数语义。lrec 将后续递归封装为可选择调用的函数，从而支持短路；树遍历 ttrav 全遍历，而 trec 将两个递归分支交给调用者按需触发。递归构造器可能牺牲尾递归效率，提前构造也有读取时定义可用等条件。图 5.7 所在页只有图例与文本，不应声称读到缺失图形。",
+      "第六章：以二十个问题猜人物为例，先用结构体节点和独立遍历器表达二叉树，再将每个节点变成带局部状态的闭包；第一种闭包方案运行时按名查哈希表，第二种在树不需动态重定义时预编译并持有子闭包，减少查找但改变更新灵活性。该编译方案明确假定网络是树。编译节点表示与机器码编译是两个不同含义；作者的速度与优雅评价不是普遍性能保证。",
+      "第七章：宏以源代码形式生成表达式，宏展开和运行求值是不同阶段；nil! 生成赋值表达式，反引号、逗号及拼接逗号用于构造模板。以猫饿了便盯人、叫唤和蹭腿的 while 宏说明循环体拼接；macroexpand-1 用于检查一步展开，macroexpand 可继续展开最外层宏。宏形参支持解构，复杂展开本身是程序：模拟 do 时需 psetq 的并行赋值，并用 gensym 防标签碰撞。作者区分展开器和展开后代码的性能关注，承认某些转换程序中展开性能同样重要；宏定义变化通常要重新编译调用者。函数与宏不能无条件互换，求值次数、顺序和自由变量等会影响语义。符号宏提供局部符号展开。",
+      "第八章：默认先用函数，宏适用于需要变换表达式、建立词法绑定、条件或重复求值的场景；也讨论编译时计算、内联、可作为数据传递、调试和递归等权衡。CAD 移动与缩放示例在更改前后计算边界，再用 with-redraw 将重复框架提取为宏；嵌入式语言可通过变换为宿主 Lisp 表达式，比较解释器与编译的取舍。PDF 第 120 页关于 while 的正文将循环体执行条件写成返回 nil，与紧邻的代码及第 126 页解释矛盾；应按代码的非 nil 条件理解并核对作者勘误，不照抄该句。图 8.2 的示例使用固定 xa 等局部名，有潜在捕获风险，须查勘误而不直接宣称示例无缺陷。",
+      "第九章：宏展开的名字冲突可使调用者的变量被宏绑定捕获，或让宏的自由变量落入调用环境绑定。for 循环中的 limit 冲突可能产生错误，也可能悄悄改变结果甚至使循环不终止。先求值、把代码放入闭包、gensym 和包隔离各有适用范围与代价；奇特名字并不保证唯一，gensym 主要解决引入的局部名与调用代码冲突。捕获也可能涉及函数、block 或标签。作者提醒其检测规则是实用指南而非形式化完备证明。PDF 关于 #: 读取的说明需对照勘误和现行 Common Lisp 规范，不直接沿用。",
+      "第十章：宏参数是形式而不是已求出的值，错误的 for 展开可能反复计算终点并因副作用永不结束；另一个版本将终点放在起点之前求值，违反调用者通常期待的顺序。展开器应避免依赖不可控的展开次数及破坏性修改参数列表，书中 echo 例子展示源代码可在反复展开时意外增长。递归宏需区分展开期递归和运行期递归：对未知运行时值无限递归展开不会因运行时条件终止，可使用辅助递归函数或 labels；按实际宏参数逐步缩短的展开则可终止。",
+      "第十一章：经典宏包括建立词法与资源上下文、条件执行和迭代；with-db 示例用 unwind-protect 确保退出时运行清理，但原示例在上锁失败时仍尝试 release，不能泛化为完善的锁管理。in 宏只在需要时计算候选值，do-tuples/o 与 /c 分别遍历开放路径和回到起点的闭合路径；mvdo* 顺序更新、mvdo 并行更新多个值。作者补充条件与重复求值也能通过把代码包装成闭包交给函数实现，宏在拆解源形式和引入调用者词法绑定时更必要；两者返回值仍可能不同。",
+      "第十二章：setf 将变量、数组元素或访问器调用都作为可更新位置；一个看似直接的 toggle 在位置中包含 incf 时会重复求值，define-modify-macro 可帮忙处理一般更新。作者用 get-setf-method 拆出位置子表达式、临时变量、读取式和赋值式，说明如何使复杂宏按顺序仅求值一次；该接口和示例基于书写作时的 CLTL2，使用前需核对现行标准。缓存数据库示例说明读取与更新可针对不同底层结构。书中一处说 sortf 展开代码指数增长，但代码生成 n(n−1)/2 个成对比较，紧接着又称算法 O(n²)；保留为待勘误疑点，不重复未经核实的指数说法。",
+      "第十三章：宏可利用展开时已知的信息，提前完成参数个数计算、常量预计算或生成特化代码。most-of 一旦已达到多数即可短路；nthmost 对较小常量排名保留当前最大的若干项，作者也承认复杂宏只有收益足够大才值得维护。贝塞尔曲线例子固定分段数并将预计算系数嵌进生成代码；作者对性能的判断依赖编译器和运行环境，不应保证现代平台一定更快。其余章节的模式匹配与嵌入式语言继续利用已知的输入结构。",
+      "第十四章：有意变量捕获也可用来提供代词式 it；aif、awhen、awhile 和 aand 将前一步结果留给后续表达式，例如依次查询物主、地址与城镇。绑定应限制在合理作用域，跨包使用需共享被捕获符号；滥用 ablock 可能使代码难读。nil 同时表示空表、假与某些查找失败，因此 find-if 找到 nil 和未找到可能无法区分；gethash 的第二返回值可标识是否找到，aif2 系列处理这一情况。作者认为明确命名并说明新绑定的照应宏不违反其讨论的参照透明约定，这是一种论证而非所有人共识。",
+      "第十五章：用 fn 宏生成函数组合代码，将第五章函数构造器包装成较简洁接口；照应式 on-cdrs、on-trees 用 it、rec、left、right 表达列表与树递归并允许短路。作者指出所列集合操作有时可直接用 reduce，递归构造器一般不保证尾递归效率，适用于原型或非关键路径。delay 把表达式包装在闭包中，force 第一次需要时计算并缓存结果，示例并未讨论并发求值。",
+      "第十六章：用生成宏的宏提炼重复定义，abbrev 制作简写，propmacro 将对象属性访问包装成可供 setf 使用的接口，底层表示可在满足接口契约时调整。嵌套反引号应从期望展开逐层推导；简写宏不能像函数一样直接传给 apply。defanaph 生成带 it 的变体，分别处理所有参数、仅首参数与广义位置三种求值规则；最初版本只适用于按从左到右全部求值的操作，不能直接用于 if 或 setf。书中餐馆税率例子只反映其写作时期的设定。",
+      "第十七章：区分读取期的 reader macro、展开/编译期的普通宏与运行期的函数；读取器处理原始文本，普通宏接收读成 Lisp 对象的形式。set-macro-character 与分派字符可以定义引用、固定函数和成对分隔符，例子 #[2 7] 生成包含区间整数的列表。改变读取表会影响后续读取，书中也说明读取器回调调用时机与次数不保证，避免依赖额外副作用。展示源码中单引号在宏定义被读取时已展开，避免把三个阶段混在一起。",
+      "第十八章：解构按结构绑定数据，可从列表扩展到嵌套序列、二维矩阵、稀疏数组与结构体；缺少预期元素会报错。with-places 用 symbol-macrolet 提供指向原位置的访问，区别于事先取值绑定；反复访问有不同成本。模式匹配例子同时检查常量、重复变量和通配符，匹配失败与成功但无新绑定需用第二个返回值区分。已知模式时可生成专门比较代码，但适用约束与一般双向匹配不同。书中关于 with-places 使用 setq 的断言应对照当前语言规范，暂不作为通用事实。",
+      "第十九章：用画家和出生年份的事实构建谓词索引数据库，以 and/or/not 组合查询。解释器逐条匹配并建立绑定，编译器在宏展开期生成专用代码，利用调用点的词法环境；编译版本对字面量的引用方式及新增 lisp 过滤操作与解释器不同，不能写成两者语法完全相同。否定只筛选已有绑定，不负责枚举所有不存在的事实；or 中只有各分支都提供的变量才保证被绑定。性能比较取决于重复执行和实现，单次顶层查询仍需编译开销。",
+      "第二十章：continuation 表示当前表达式求值后还要进行的计算。Scheme call/cc 保存并重启剩余计算，重启可多次使用且不同 continuation 可共享可变状态；深度优先遍历逐个保存分支，以便交错遍历两棵树。Common Lisp 示例通过闭包与 =defun/=bind/=values 手工传递后续计算，但必须遵守尾调用等约束，并不等同无约束的完整 call/cc。自动 CPS 转换需要理解代码结构的 code-walker。图 20.2 树形图缺失，但正文列出两棵树的列表表示。Scheme 的真假及空表描述是时代相关内容，应查标准，不可机械当作现行规则。",
+      "第二十一章：用 continuation 保存协作式进程状态，fork 建立带优先级的进程，wait 与 yield 把剩余计算交给调度器；最高优先级可运行任务获选，默认任务提供交互。开门访客与主人通过黑板消息协调，罗马例子展示优先级改变。作者明确说实现并不防死锁或不一致状态，wait 测试可能重复调用因此不应依赖副作用；这是学习调度算法的原型，不是可直接投入生产的操作系统进程实现。",
+      "第二十二章：choose/fail 把搜索写成仿佛能预知未来的选择，实际实现以续延保存备选并回溯；深度优先遇到无限分支或环可能错过已有解，广度优先在适当条件与资源足够时更公平但有空间代价，也不能保证任意不终止程序都能找到解。糖果奖券被误吞的例子用 mark/cut 在每城市找到唯一中奖盒后剪去余下分支；该剪枝依赖每城至多一个中奖盒的假设，错误假设会丢解。Common Lisp 版本继承续延宏的调用位置与尾调用限制，副作用不会自动回滚。图 22.11 缺失，正文描述其有向环。",
+      "第二十三章：增强转移网络 ATN 用有向弧、寄存器和递归子网络表示语法；玩具语法把 spot runs 分析成主语与动词。编译器将节点与弧转换成函数和宏，并用续延回溯尝试多条路径；寄存器以非破坏性结构保存，避免分支相互污染。样例词典与句子 Time flies like an arrow 展示两种语法解析，句法成立并不保证语义合理。该实现是教学原型，作者对自然语言、屈折语言及适用领域的看法带有时代和实现范围，不能当成现代自然语言处理结论。图 23.2、23.6 缺失，节点代码与示例文字仍可读。",
+      "第二十四章：在查询、匹配和非确定选择之上增加规则，把事实作为无条件规则；通过匹配规则头并递归证明规则体推导结果，重新命名规则变量以免冲突。append 关系既能拼接，也能在给定结果时枚举拆分；含无穷答案的查询须逐个产生结果，而深度优先和规则顺序仍可能导致不终止。cut 可以剪枝，也可能改变答案集；算术等 lisp 表达式通常要求相关变量已有值。作者先构建解释器再生成规则函数，并区分源码变换、机器码编译和专门的 Prolog 优化；样例是教学实现，不应当成完整生产级 Prolog。图 24.1 缺失但各层功能有文字说明。",
+      "第二十五章：先用哈希表、闭包和父对象搭建简化对象系统，随后加入继承、before/after/around 方法与方法组合；备份示例用 around 方法计时，橘子示例合并不同祖先的属性。CLOS 的泛型函数可以依据多个参数的类或特定对象选择方法，标准方法组合按适用性排序并允许 call-next-method，不能简单等同于单一对象收消息。作者说明手写系统只是原型，CLOS 更完整；最后提醒扩展程序并不总需要创建一套类。图 25.2 缺失，多继承菱形关系有文字描述。",
+      "附录：Common Lisp 包管理的是符号名称，导出、导入与包使用决定可见性；读取和求值的时机可能让相同拼写指向不同符号。包示例采用 CLTL2 时期接口，不能直接当作现行代码模板。书末注释补充：代码密度应来自抽象而不是删除换行；示例 match 不是完整统一算法；内部匹配变量会遮蔽外层同名变量；另一个深度优先去环选择器对无限搜索空间和选择点定义有局限。"
+    ],
+    "dialogueOrTextComplete": true,
+    "missingFiguresReviewed": {
+      "source": "https://www.lurklurk.org/onlisp/onlisp.html",
+      "provenance": "David Drysdale 说明依据纸书扫描重建七幅图；另外两幅原有代码图缺箭头，网页按扫描说明箭头对应关系。它们是第三方补图，不是作者原电子版。",
+      "figures": {
+        "5.7": "三个 cons 树分别对应点对、三元素表和嵌套列表，nil 为终点。",
+        "7.2": "memq 示例中 x 与 choices 分别从调用对应至展开中的相同参数。",
+        "7.3": "while 示例将 hungry 映射到循环结束测试，连续三行循环体映射到展开体。",
+        "20.2": "两棵有根树：a 的子节点 b、c 与其后代，以及数字树 1→2→3/4/5。",
+        "22.11": "有向图 a→b→c→a 构成环，另有 a→d→e。",
+        "23.2": "简单网络从 s 经 noun 到 s2，再经 verb 到虚线终点 s3。",
+        "23.6": "句子、名词短语、介词短语及修饰语四个子网络通过标注的转移连接。",
+        "24.1": "Lisp 与工具、续延宏和模式匹配、非确定选择、Prolog 与 Prolog 程序组成多层结构。",
+        "25.2": "菱形继承中 a 继承 b、c，b 和 c 都继承 d。"
+      }
+    }
+  },
+  "errataReview": {
+    "authorURL": "https://paulgraham.com/onlisperrata.html",
+    "authorCaveat": "作者区分已核实 caught 与仅收到报告 reported。",
+    "confirmed": [
+      "第176页 sortf 展开大小应为二次而非指数；这印证代码中的成对比较。",
+      "第267页续延全局初值应为 values，而非 identity。",
+      "第23页 our-find-if 在没有匹配元素时无限递归。",
+      "第191与198页 acond/acond2 的单项子句返回值问题。",
+      "第222页 asetf 定义使用的操作符需修改；第301页 mark/cut 示例使用 eq? 而非 equal?。"
+    ],
+    "reportedNotAuthorChecked": [
+      "第156页 do-tuples/o 的循环边界有读者报告问题，作者未标为已核实。"
+    ],
+    "textualInconsistency": "第107页 while 说明写成测试值为 nil 才执行，与同页代码和154页说明相反；作者勘误页未列出，不把它说成作者已确认。"
+  },
+  "currentStandardChecks": [
+    {
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Body/s_setq.htm",
+      "finding": "现行 Common Lisp 规范明确：setq 赋值目标若是 symbol-macrolet 建立的符号宏，按 setf 处理；书第237页认为必须使用 setf 的说法不适用于该标准。"
+    },
+    {
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Body/02_dhe.htm",
+      "finding": "现行规范中 #: 后的名字会读成新的非驻留符号；不会单因使用该语法报错，且再次读取不会恢复原符号身份。"
+    },
+    {
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Body/f_get_se.htm",
+      "finding": "现行标准使用 get-setf-expansion，并返回五个组成位置展开的值；书中使用 CLTL2 时期的 get-setf-method。"
+    }
+  ],
+  "nextSection": "继续处理本周书单及理事总榜范围内其余尚未完成的书。",
+  "publishedGuides": {
+    "zh-Hans": {
+      "file": "recommendations/guides/on-lisp.zh-Hans.json",
+      "sha256": "11ef68370e1c657828fd764600fb90fc686bdae483ba61264e7ef2d4b78e43b4",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "preview book index and guide response SHA-256; 25 chapters; App field counts, structure empty"
+    },
+    "en": {
+      "file": "recommendations/guides/on-lisp.en.json",
+      "sha256": "9996a6e7b188d02ad52062753abb69c423bc8873589df629306943d2ca138959",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "preview book index and guide response SHA-256; 25 chapters; App field counts, structure empty"
+    },
+    "ja": {
+      "file": "recommendations/guides/on-lisp.ja.json",
+      "sha256": "0b81a09e0661d72aee949f6d134585030cf35a8f0ec0892a1dec1db58037628d",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "preview book index and guide response SHA-256; 25 chapters; App field counts, structure empty"
+    },
+    "ko": {
+      "file": "recommendations/guides/on-lisp.ko.json",
+      "sha256": "85e12d5066bdb0868c45239261a56a80f283e563db52ba593fca702c8827b080",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "preview book index and guide response SHA-256; 25 chapters; App field counts, structure empty"
+    },
+    "hi": {
+      "file": "recommendations/guides/on-lisp.hi.json",
+      "sha256": "aa7539f3450c1ebf64203af1a79b576a6dd67f60c43e9c144bbdb0a5141bd057",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "preview book index and guide response SHA-256; 25 chapters; App field counts, structure empty"
+    }
+  },
+  "pendingLanguages": [],
+  "readingUnits": 25,
+  "guideHashes": {
+    "zh-Hans": "361aebcb67280dbc4b3ee962c0dce163f0b435a2345c320712bbe2dcc7ae6e7d",
+    "en": "5d3fe5b5aca07623ab555812696926ff600dc64e35f324ff8da6991a1530a8a3",
+    "ja": "4c23860c8062e889753ee65530ff516dda6081d7099cc03631a1b1dcd0e6bd97",
+    "ko": "463440a2200eabf1470f903d01a2f42f3a8478a11fbf5e7614400e8232d453c7",
+    "hi": "6a056d7c7fb12b3f669eb19c9d6a2dd34f2532b5a77b9b31377e63a2d12083f8"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 125 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "publicationHistoryNote": "The publishedGuides entries preserve the earlier preview verification. guideHashes is the current local index. These edits have not been deployed.",
+  "editorialReviewUnits": {
+    "zh-Hans": [
+      11,
+      17,
+      18,
+      23
+    ],
+    "en": [
+      11,
+      17,
+      18,
+      23
+    ],
+    "ja": [
+      11,
+      17,
+      18,
+      23
+    ],
+    "ko": [
+      11,
+      17,
+      18,
+      23
+    ],
+    "hi": [
+      11,
+      17,
+      18,
+      23
+    ]
+  },
+  "supplementaryChecks": [
+    {
+      "url": "https://sep.turbifycdn.com/ty/cdn/paulgraham/onlisp.pdf",
+      "sha256": "09918af3f18a2a7866ef77d24f4611870ad2030ae4eb70308aaa822bf17f54a6",
+      "sourceRetained": false,
+      "note": "另读原 PDF 物理页 160–163、169–174、237–244、249–253、319–322、328–334，放大核对 162、171、240、250、333 页。图 17.3 暂将整数表以 quote 包住。图 23.12 两个 FLIES 都是名词。另查现行 Common Lisp HyperSpec 的 setq 赋值规则。未执行下载的程序。"
+    }
+  ],
+  "editorialUpdates": [
+    "2026-12-15: Removed five-language page location from Common Lisp correction. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only."
+  ]
+}

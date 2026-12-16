@@ -1,0 +1,324 @@
+{
+  "workID": "OL2938928W",
+  "title": "The Little Schemer",
+  "author": "Daniel P. Friedman",
+  "rank": 39,
+  "weeklyRank": null,
+  "week": "2026-12-07",
+  "edition": "Daniel P. Friedman and Matthias Felleisen. The Little Schemer. Fourth edition. Drawings by Duane Bibby, foreword by Gerald J. Sussman. The MIT Press, copyright 1996, ISBN 0-262-56099-2. English scan viewed online in 211 pages through printed page 196.",
+  "editionReference": "https://mitpress.mit.edu/9780262560993/the-little-schemer/",
+  "source": "https://studylib.net/doc/28107544/the-little-schemer-fourth-edition-properly-bookmarked-4nb...",
+  "sourceNote": "English scan in a public web reader. The host’s distribution rights have not been independently confirmed. Reference for editorial review only. Copyright 1996 in this copy. MIT Press lists December 21, 1995. The page manifest fingerprint covers the ordered page numbers, rendered widths, PNG sizes and hashes, not the publisher’s PDF.",
+  "pageManifestSHA256": "6dd39482b9c10d08a69243aa9f36e226b9ed59a2277ea3037feefcec6cbc8099",
+  "pages": 211,
+  "readingCoverage": {
+    "complete": true,
+    "method": "逐页阅读在线阅读器第 1–211 页的原页图像，至印刷页 196 索引末。含封面、卷首、十章正文、中场和索引。阅读器页码比正文印刷页码多 15。第 7、9、11、15 页为留白。每页临时预览阅后即删，未下载整本文件。",
+    "sections": [
+      {
+        "pages": [
+          1,
+          8
+        ],
+        "title": "卷前 · 小象手里的书",
+        "notes": "封面穿Lambda上衣的小象一边读同一本书一边玩拼装玩具。第2页十条从先问终止条件讲到同时收集多个结果，第3页五条约定限定 car、cdr、cons、null?、eq?。第4、5页书名与版权，第四版，前身为The Little LISPer，杜安·比比绘，萨斯曼作序，版权1996，0-262-56099-2。献给玛丽、赫尔加和孩子。第7页空，8页目录每项用括号包，末项和整表各收一个括号。",
+        "cautions": "MIT Press 列出版日1995年12月21日，版权页印1996年。勿混同第二册The Seasoned Schemer。"
+      },
+      {
+        "pages": [
+          9,
+          16
+        ],
+        "title": "萨斯曼序与作者前言",
+        "notes": "第9、11、15页留白，10页序沿用前身二三版。萨斯曼1967年上摄影课想拍出韦斯顿的作品，头次实验课记住显影剂滑、定影剂臭。练琴用哈农或车尔尼，这本书用问答练手。12–14页作者谈庆祝Scheme二十年，源于两周课，面向不少预备做公共事务的学生。程序可改可试，结构与资料照应。致谢排版工具，建议至少分三次读。atom?空表测试，S和L脚注区分Scheme与Common Lisp。第十章前可略过字体差异，吃的东西好想又解闷，左栏末尾程序词后省标点。16页半题名。",
+        "cautions": "只用教学版Scheme，不充作完整语言规则。"
+      },
+      {
+        "pages": [
+          17,
+          22
+        ],
+        "title": "第1章 · 一句问候有几件东西",
+        "notes": "小象戴着各自的名字玩积木。原子可作符号或数，外头加一对括号就有表。六个英文词问候，另套括号变成最外层三件。空表算表，不算原子。car取非空表第一项，可能是一整表。cdr拿余表，只有一个汉堡则剩空表。热狗被括号套住两层要一层层取。先取首项若是原子就不能再取余。花生加在黄油与果酱前。",
+        "cautions": "印刷第2页为章画，印刷号加15。受限用法里不能问，不是返回假。"
+      },
+      {
+        "pages": [
+          23,
+          28
+        ],
+        "title": "第1章 · 果酱有了专座",
+        "notes": "cons把香蕉和and成组加到前面，用表作第一项仍保留里层括号。第二项限表，空表也行。null?只问表，atom?问任意S表达式，Harry是原子，一人份名单也算表。eq?在这里只比两个非数原子。酸奶的余表不能拿来与孤立的牛奶比。开头两颗豆用首项与余表首项认出相同。去做花生酱果酱三明治，作者画框专门留给果酱印。",
+        "cautions": "PDF第23、25、27页脚对照真实语言中有的用法更宽。第24、25页显示不全时已重新读完。"
+      },
+      {
+        "pages": [
+          29,
+          36
+        ],
+        "title": "第2章 · 谁把鸡蛋装进了小碗",
+        "notes": "大小象踩木桶。Jack名字单独套括号，首项就成表，lat?判假。空表内没有一项违例，判真。叫读者写lat?，转身又说还少学几招。培根、and、鸡蛋三个原子，走到空表才能说真。改成把and与鸡蛋圈起，第二轮见首项是表，else给假。三个右括号依次关cond、lambda、define。or先问一个，真就不必再问。",
+        "cautions": "and 在菜单里是数据。空表为原子表，自己并非原子。"
+      },
+      {
+        "pages": [
+          37,
+          46
+        ],
+        "title": "第2章 · 肉后面的汁不必再问",
+        "notes": "茶、鸡蛋两组先试成员。第一条戒律暂定先问空。member?碰空表是假。土豆泥、and、肉、汁里，先前词逐个比，肉在第四位，or短路，最后的汁连问都不用问。把真沿着四个不同长度的名单还回去，紧接着快走一回。找肝，到贝果、and、熏三文鱼后还得问空，假逐级回。31页留白涂鸦。",
+        "cautions": "用章内受限原子表。先问空的约定会改。"
+      },
+      {
+        "pages": [
+          47,
+          57
+        ],
+        "title": "第3章 · 午饭呢",
+        "notes": "rember去首个匹配。删第一项培根能过关，删第三项and，培根生菜全没只余番茄，错在前面没留下接回去的动作。改用cons，回头先接生菜再接培根。午饭写在脚注里。第二条戒律和简化后再走一次，酱油和番茄酱留第二个sauce。",
+        "cautions": "只删第一次。"
+      },
+      {
+        "pages": [
+          58,
+          62
+        ],
+        "title": "第3章 · a、c、e",
+        "notes": "firsts从每个非空小表取第一项，里面还可有小表。三个对子，a c e，取第二个则b d f，第三条戒律解释一项如何得到。漏掉空表时三个cons无处落脚，作者画三种顺序，喜欢哪种都行。",
+        "cautions": "外层可空，内层不可空，62末进insertR。"
+      },
+      {
+        "pages": [
+          63,
+          72
+        ],
+        "title": "第3章 · 鱼前头的炸字",
+        "notes": "冰淇淋浇头，第一稿删掉fudge，第二稿替换成topping，两项都在才对。错稿可以直接当subst。subst2，香蕉先于巧克力所以只换香草。multirember删掉三处cup，连hick cup也不例外。multiinsertL遇第一条鱼还喂原表，永远过不去。第四条暂说下一次须改变参数逼近终止。",
+        "cautions": "同一张输入表绕圈，未得到无穷长结果。"
+      },
+      {
+        "pages": [
+          73,
+          79
+        ],
+        "title": "第4章 · 数也有个头吗",
+        "notes": "小象围着筹码。数都算原子，练习只谈非负整数，零减一和18减25暂时没答案。46加12，把第二个数减到零，回来加一。空表也是数字元组，苹果和子表都不行。空表和为零，3、5、2、8合为18。第一条加数字问零。",
+        "cautions": "脚注单独说实际运算。区别输入是表，输出是数。"
+      },
+      {
+        "pages": [
+          80,
+          86
+        ],
+        "title": "第4章 · 没搭上伴的八和一",
+        "notes": "12乘3反复加，往下3到0，往回加三次12。第五条总结加法从0起，乘法从1起，构表想想空表。两列五个数两两相加都是11；(3 7)配(4 6)得(7 13)，长的一边添8和1得另问哪个先空，直接留余。",
+        "cautions": "乘法本身的定义用加，幂用乘，别颠倒底数。86末进比较。"
+      },
+      {
+        "pages": [
+          87,
+          94
+        ],
+        "title": "第4章 · 三比三大",
+        "notes": "大于的初稿同时减到零先问第二项为零就判真，改顺序。还调侃先想再试的顺序。幂，匿名算式猜除法，15除4余3，能减三回；火腿奶酪黑麦三明治加芥末。pick第四拿通心粉，0无答。数字和水果分列，eqan?分两数或一数或两个非数，occur计次。one?让去掉柠檬蛋白派里第三词salty的rempick更清楚。",
+        "cautions": "除数正，序号从一开始。"
+      },
+      {
+        "pages": [
+          95,
+          103
+        ],
+        "title": "第5章 · 小象眼前全是星星",
+        "notes": "杂耍小象撞头。cup和sauce钻到里层。带星号函数遇首项为表就走首项和余表，定稿第一、四条。给绕口令里每个chuck右边添roast、左边添pecker。五根香蕉换橙，数要相加，找薯条第一处就够。leftmost只沿首项走，左边空表无答。",
+        "cautions": "保留括号，先区分空表、首项为原子、首项为表。"
+      },
+      {
+        "pages": [
+          104,
+          110
+        ],
+        "title": "第5章 · 香蕉分在哪一层",
+        "notes": "披萨的and短路。草莓冰淇淋词序不同，香蕉船词序相同，括号仍不同，香肠和萨拉米险些相同。两张表三乘三九种情况，先排除空表才能问首项，逐步写到两表的首项交equal?，余表交eqlist?，前者遇两表又交还。第六条劝先做对。rember能删除首个整表，只沿最外层走。",
+        "cautions": "insertL*用eq?之前仍要先看首项是原子。"
+      },
+      {
+        "pages": [
+          111,
+          118
+        ],
+        "title": "第6章 · 饼干也算算式吗",
+        "notes": "象影另有其人。按章定义单个原子cookie也算。引用加号只是符号。括号是表示法。已知形式有效才可只问两边是不是数，香肠不合格。求值1加3的四次方82。第七条要求找同类的子部分，3加4能写成多种样子。",
+        "cautions": "不给cookie强行求值，区分算式和全数字算式。"
+      },
+      {
+        "pages": [
+          119,
+          124
+        ],
+        "title": "第6章 · 加号挪个位",
+        "notes": "把+挪到头，再取余得到装有1和3的表，不能当算式，剩下的单元素表也不等于3。给取两个子式和取符号分别起名，换回中缀只改其中两个。第八条分离表示。换一套数字，用三个并排空表表达3，加法仍顺利，旧lat?判1 2 3是原子表，换新记法立刻判假。",
+        "cautions": "用外层表装三个空表，不用三层套。"
+      },
+      {
+        "pages": [
+          125,
+          132
+        ],
+        "title": "第7章 · 谁把大鸡变成了大翅膀",
+        "notes": "户外聚餐。水果去重，一种看后面还有没有，留最后一次，梨排第一；另一种留第一次，苹果排第一。鸡大还是翅膀大，词集合一样。互为子集。通心粉两道菜连and也是交集。交并差和多张表的交，四组共有6和and。",
+        "cautions": "多集合求交假设至少一张。读到两梨成对。"
+      },
+      {
+        "pages": [
+          133,
+          138
+        ],
+        "title": "第7章 · 对调李子和西梅干",
+        "notes": "二项表可含小表。关系为不重复的有序对组成的集合。firsts拿第一列判断能否成函数，4同时对3和2不行。逐对调头，次项也不重复才有反向函数。plum和stewed同指prune就不行。末页竟真用表达式写巧克力饼干配方，12分钟。",
+        "cautions": "fullfun?为单射检查，参数已是函数。"
+      },
+      {
+        "pages": [
+          139,
+          145
+        ],
+        "title": "第8章 · 只认沙拉",
+        "notes": "小象读前身Little LISPer。rember-f把比较法当参数，五、果冻、爆米花表各有比法。另一种分步给参数，先给salad收一支会认沙拉的函数，再给金枪鱼才得假，取不取名都行。让删除函数先领比较法再等目标和原表。",
+        "cautions": "第145页的eq?有当函数也有当数据，读字体。"
+      },
+      {
+        "pages": [
+          146,
+          151
+        ],
+        "title": "第8章 · 插入器怎么把香肠删了",
+        "notes": "左插右插只差碰到时怎样接。insert-g交给seqL、seqR，替换只领新，两个都不接时旧的删除法又回来了。第九条，提取重复。算式取符号换成运算函数。判定法也能预先把金枪鱼记住。",
+        "cautions": "删除版#f占位，没作为食材入表。"
+      },
+      {
+        "pages": [
+          152,
+          155
+        ],
+        "title": "第8章 · 谁收下被挑走的金枪鱼",
+        "notes": "只认金枪鱼的一元测试。multirember&co给收集器两份表。空表先给两空，遇到tuna要在第二份加回一项再叫原收集器，问第二份是否空得到假。草莓、金枪鱼、and、剑鱼换最后一位朋友数第一份就有三项。第十条同时收集多值。",
+        "cautions": "返回什么由收集器决定，接到两份不等于返回两份。"
+      },
+      {
+        "pages": [
+          156,
+          162
+        ],
+        "title": "第8章 · 两颗九吃完还剩一对括号",
+        "notes": "新词salty放在fish前chips后，各两次，结果交给收集器。嵌套数表中过滤奇数，(9 9)留下空表。空表起值为空表、乘积1、和0。有子表先拿到一组三值，再处理余表，分别接、乘、加。奇数和38、偶数积1920，最后的朋友先放和再放积。吃个扭结饼别忘芥末。",
+        "cautions": "先后次序区分实参与最终组合。"
+      },
+      {
+        "pages": [
+          163,
+          171
+        ],
+        "title": "第9章 · 鱼子酱明明还在第四格",
+        "notes": "数字指到下一格。6→7→3→4有鱼子酱；第三换成玉米糁返回假；1→7→3→2→1一直循环。eternity对任何输入都不停。shift挪括号，三原子数不变，左边每层双倍权能从7降5，align会停，shuffle交换两对无限循环。C提及考拉兹，A(2,2)=7，A(4,3)虽有值难等。",
+        "cautions": "区分无结果、返回假、现实中等不起，按书中口径。"
+      },
+      {
+        "pages": [
+          172,
+          174
+        ],
+        "title": "第9章 · 只问空表会不会停",
+        "notes": "假设有函数总能预测任意函数拿到空表是否停。length和eternity没问题。last-try先问它自己，若报不停，and短路交假已经停，报停则跑进eternity。书页致意图灵、哥德尔。",
+        "cautions": "否定通用判定，不否定具体可证。"
+      },
+      {
+        "pages": [
+          175,
+          181
+        ],
+        "title": "第9章 · 先造个只会数空表的",
+        "notes": "暂收回define，去掉length自名，用永远不停顶位。只会数零，层层增加，可数一项两项三项。不能真写无限多层。用mk-length代相同部分，提到奥威尔，传入自身，拿apples一项试。",
+        "cautions": "实际只需有限层，层数事先未知。"
+      },
+      {
+        "pages": [
+          182,
+          188
+        ],
+        "title": "第9章 · 苹果还没送到",
+        "notes": "需要时让造函数的东西再领自己一次。急着把框内自身应用整块提出当参数，apples没轮上就得先算同一件事。改包成等x的函数，先交函数，余表送到才展开。抽离数长度那部分，露出应用序Y组合子。Y给Y的结果没说，倒关心起帽子来。",
+        "cautions": "以本书命名为准，强调应用序。"
+      },
+      {
+        "pages": [
+          189,
+          193
+        ],
+        "title": "第10章 · 主菜原来是意大利面",
+        "notes": "藏宝图。一项环境记录中名称不重复，值可重复，对应行等长。整张表前面新加一项主菜意大利面，盖过后面同名的tastes，没找到才让后备函数沿余表去找。无衬线体玩笑。从表达式拼出数据再求值，引用整段又不同。",
+        "cautions": "单条entry和整张表区分。"
+      },
+      {
+        "pages": [
+          194,
+          200
+        ],
+        "title": "第10章 · nothing能有值吗",
+        "notes": "引用nothing得到词本身，单独名字未绑定，用作参数就有值。六类动作，常量、引用、名字、lambda、cond、应用，meaning拿表达式和环境。lambda记下表、形参、函数体。coffee真选klatsch，后面的party不必查。",
+        "cautions": "书中假定输入格式正确，cond总能选到。"
+      },
+      {
+        "pages": [
+          201,
+          206
+        ],
+        "title": "第10章 · 六从哪儿来的",
+        "notes": "应用要先拿齐实参值。原语或闭包区别处理。将新x和y放进闭包保存下来的环境最前。取z得到旧6，x为新(a b c)，实参表里第二项仍是一表，cons后6与a b c并列。可以用Y递归。查看表达式表示仍不能造通用停机判定。",
+        "cautions": "最后一步成表是依定义推出，书页停在选择分支。"
+      },
+      {
+        "pages": [
+          207,
+          211
+        ],
+        "title": "中场与索引 · 爬上凳子排索引",
+        "notes": "满桌小象赴宴，九本书拿来消遣，平面国、带注爱丽丝、GEB、波利亚、斯穆里安等。209页小象持all-nums积木。210至211索引有三个问号对应印刷74，cookies在123，value横跨102–104、106、134、135、182，末项zub1。",
+        "cautions": "读到扫描本印刷196末。"
+      }
+    ]
+  },
+  "status": "published-locally-and-verified",
+  "sourceRetained": false,
+  "deletedAt": "2026-12-14T02:59:45+08:00",
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 24,
+  "guideHashes": {
+    "zh-Hans": "442284c47605b5f654a33277bc57a29cf93258d6b4ce144acc78d0a7a3c80450",
+    "en": "f71cab30e63b208a2c5df4576d623538ac2ab18e6bd8d9f8c4a84761e1fa95e0",
+    "ja": "a95c98a08f57869eb0e3b696ce17ebc63b24146d794818212f5c491a0d3f2e33",
+    "ko": "59f94ccccf7615a307f5f82716aa93ba9f6befe50d41a67b7dba5dbb71430ea2",
+    "hi": "58c2d5864b75bb06c9ee514fc8a711debf43b9fe5b8fbc88a7596691a01ed238"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 120 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-15: Removed edition page navigation from five-language Y-combinator and index discussions. Local only.",
+    "2026-12-15: Recast relative page-turn directions in four chapters across affected languages. Local only.",
+    "2026-12-15: Recast five-language contents-parentheses example without page-turn directions. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased source-page references while retaining the recursive list examples. Local only.",
+    "2026-12-15: Rephrased source-page references while preserving the examples. Local only.",
+    "2026-12-15: Rephrased source-page cues while preserving the sandwich and higher-order-function examples. Local only.",
+    "2026-12-15: Reworked five-language guide to keep its interactive caviar and nontermination examples without relying on physical pages or columns. Local only.",
+    "2026-12-15: Replaced illustration and index-location ending with a five-language synthesis of recursion, closure environments and the interpreter, grounded in reading notes. Local only."
+  ]
+}

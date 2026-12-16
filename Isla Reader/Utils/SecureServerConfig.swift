@@ -32,6 +32,21 @@ enum SecureServerConfigError: LocalizedError {
 }
 
 enum SecureServerConfig {
+    static var discoverySiteURL: URL {
+        if let separate = publicURL(for: "DiscoverySiteURL") { return separate }
+        let base = publicURL(for: "SecureServerBaseURL") ?? URL(string: "https://isla-reader.top")!
+        return base.appendingPathComponent("discover", isDirectory: true)
+    }
+
+    private static func publicURL(for key: String) -> URL? {
+        let value = trimmedValue(for: key)
+        guard let url = URL(string: value), url.host != nil,
+              url.user == nil, url.password == nil, url.query == nil, url.fragment == nil,
+              url.scheme == "https" || (url.scheme == "http" && !parseBool(trimmedValue(for: "SecureServerRequireTLS"), defaultValue: true))
+        else { return nil }
+        return url
+    }
+
     static func current() throws -> SecureServerConfiguration {
         let baseURLString = trimmedValue(for: "SecureServerBaseURL")
         let clientId = trimmedValue(for: "SecureServerClientID")

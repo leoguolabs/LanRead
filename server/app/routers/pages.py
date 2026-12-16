@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from jinja2 import Environment, FileSystemLoader
 
+from ..discovery import locales as discovery_locales, render_footer
 from ..config import get_settings
 from ..seo_analytics import record_page_hit
 from ..seo_meta import (
@@ -165,6 +166,19 @@ def _localized_doc_paths(lang: str) -> Dict[str, str]:
     return {name: localized_path(name, lang) for name in DOCUMENT_CANONICAL_PATHS}
 
 
+def _footer_context(lang: str, app_href: str) -> dict:
+    interface = LANG_META[lang]["hreflang"]
+    copy = discovery_locales()[interface]
+    return {
+        "discover_href": f"/discover/?ui={interface}",
+        "discover_label": copy["siteName"],
+        "site_language_label": copy["siteLanguage"],
+        "theme_label": copy["theme"],
+        "shared_footer": render_footer(interface, download=app_href),
+        "year": date.today().year,
+    }
+
+
 def _render_home(request: Request, lang: str) -> Response:
     code = normalize_lang(lang)
     settings = get_settings()
@@ -208,7 +222,7 @@ def _render_home(request: Request, lang: str) -> Response:
         language_switcher=_language_switcher_items("home", code),
         language_count=len(LANGUAGES),
         app_store_href=app_href,
-        year=date.today().year,
+        **_footer_context(code, app_href),
     )
     html = _apply_ssr_home_translations(html, home_copy)
     headers = {
@@ -263,8 +277,11 @@ async def robots_txt(request: Request) -> Response:
         "Disallow: /v1/\n"
         "Disallow: /metrics\n"
         "Disallow: /health\n"
+        "Disallow: /discover/api/\n"
         "\n"
+        f"Sitemap: {base_url}/sitemap-index.xml\n"
         f"Sitemap: {base_url}/sitemap.xml\n"
+        f"Sitemap: {base_url}/discover/sitemap.xml\n"
     )
     headers = {"Cache-Control": "public, max-age=3600"}
     if request.method == "HEAD":
@@ -272,10 +289,34 @@ async def robots_txt(request: Request) -> Response:
     return PlainTextResponse(body, headers=headers)
 
 
+@router.api_route("/sitemap-index.xml", methods=["GET", "HEAD"], include_in_schema=False)
+async def sitemap_index_xml(request: Request) -> Response:
+    base_url = get_settings().site_base_url.rstrip("/")
+    children = (
+        f"{base_url}/sitemap.xml",
+        f"{base_url}/discover/sitemap-guides.xml",
+        f"{base_url}/discover/sitemap-hubs.xml",
+        f"{base_url}/discover/sitemap-books.xml",
+    )
+    entries = "\n".join(
+        f"  <sitemap>\n    <loc>{escape(loc)}</loc>\n  </sitemap>"
+        for loc in children
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}\n"
+        "</sitemapindex>\n"
+    )
+    headers = {"Cache-Control": "public, max-age=3600"}
+    if request.method == "HEAD":
+        return Response(status_code=200, headers={**headers, "Content-Type": "application/xml; charset=utf-8"})
+    return Response(content=xml, media_type="application/xml; charset=utf-8", headers=headers)
+
+
 @router.api_route("/sitemap.xml", methods=["GET", "HEAD"], include_in_schema=False)
 async def sitemap_xml(request: Request) -> Response:
     base_url = get_settings().site_base_url.rstrip("/")
-    today = date.today().isoformat()
     page_specs = [
         ("home", "weekly", "1.0"),
         ("/tools/", "weekly", "0.9"),
@@ -299,7 +340,6 @@ async def sitemap_xml(request: Request) -> Response:
             url_blocks.append(
                 "  <url>\n"
                 f"    <loc>{escape(loc)}</loc>\n"
-                f"    <lastmod>{today}</lastmod>\n"
                 f"    <changefreq>{changefreq}</changefreq>\n"
                 f"    <priority>{priority}</priority>\n"
                 f"{alt_xml}\n"
@@ -460,7 +500,7 @@ def _document_response(request: Request, page: str, lang: str) -> Response:
         localized_paths=_localized_doc_paths(code),
         language_switcher=_language_switcher_items(page, code),
         app_store_href=app_href,
-        year=date.today().year,
+        **_footer_context(code, app_href),
     )
     if page == "privacy":
         provider, host = _current_ai_provider_context()
@@ -593,7 +633,7 @@ def _render_seo_page(request: Request, section: str, slug: str, lang: str) -> Re
         language_switcher=_language_switcher_items(path_key, code),
         related_links=_related_links_for_seo(code, localized_path(path_key, code)),
         app_store_href=app_href,
-        year=date.today().year,
+        **_footer_context(code, app_href),
     )
     headers = {
         "Content-Language": meta["hreflang"],
@@ -654,7 +694,7 @@ def _render_tools_hub(request: Request, lang: str) -> Response:
         language_switcher=_language_switcher_items(path_key, code),
         related_links=_related_links_for_seo(code, localized_path(path_key, code)),
         app_store_href=app_href,
-        year=date.today().year,
+        **_footer_context(code, app_href),
     )
     headers = {
         "Content-Language": meta["hreflang"],
@@ -713,7 +753,7 @@ def _render_tool_page(request: Request, slug: str, lang: str) -> Response:
         language_switcher=_language_switcher_items(path_key, code),
         related_links=_related_links_for_seo(code, localized_path(path_key, code)),
         app_store_href=app_href,
-        year=date.today().year,
+        **_footer_context(code, app_href),
     )
     headers = {
         "Content-Language": meta["hreflang"],

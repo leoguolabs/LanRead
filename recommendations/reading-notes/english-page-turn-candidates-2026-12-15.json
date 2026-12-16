@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-15",
+  "description": "Heuristic page-turn candidates requiring contextual review; includes false positives.",
+  "pattern": "\\b(?:turn|flip|leaf)(?:\\s+\\w+){0,5}\\s+pages?\\b|\\b(?:pages?)(?:\\s+\\w+){0,4}\\s+(?:later|earlier)\\b",
+  "count": 14,
+  "books": 13,
+  "candidates": [
+    {
+      "file": "east-of-eden.en.json",
+      "field": "chapters[11].aiNarrative",
+      "match": "turn a page",
+      "context": " land, excuses made for slavery. Wouldn’t it be pleasant to turn a page, gather up the cards and deal again? Barely have we threatened the first rogue "
+    },
+    {
+      "file": "enders-game.en.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "turn the pages",
+      "context": "ing he and Peter could be ordinary brothers. Maybe he could turn the pages while Peter practiced the piano. Then Stilson stops him after school. By the ti"
+    },
+    {
+      "file": "four-thousand-weeks.en.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "turn page after page",
+      "context": "lways had company. A couple assigned different colors could turn page after page in the calendar without a day off together. Swedish colleagues arranging a comm"
+    },
+    {
+      "file": "introduction-to-algorithms.en.json",
+      "field": "chapters[23].aiNarrative",
+      "match": "Turn one more page",
+      "context": "ext page has Q, T and X. Between Q and T lies the way to R. Turn one more page and there it is beside S. A single disk read buys several comparisons.\n\nA page "
+    },
+    {
+      "file": "introduction-to-algorithms.en.json",
+      "field": "chapters[23].aiNarrative",
+      "match": "leaf pages",
+      "context": "re 18.3. Two levels below the root there are over a million leaf pages, enough for over a billion keys in the leaves alone. Keep the root in memory an"
+    },
+    {
+      "file": "managing-humans.en.json",
+      "field": "chapters[46].aiNarrative",
+      "match": "turn straight to the right page",
+      "context": "body saw coming you have to hear the last half sentence and turn straight to the right page in that old collection. Sometimes it touches on something nobody wants to admit"
+    },
+    {
+      "file": "on-writing-king.en.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "pages later",
+      "context": "h he’s borrowed. Try making one up, she suggests. Four neat pages later a white rabbit in an old car is leading a band of magical animals to the rescue"
+    },
+    {
+      "file": "practical-common-lisp.en.json",
+      "field": "chapters[42].aiNarrative",
+      "match": "pages earlier",
+      "context": " boundaries.\n\nNow we can take apart the lists used to write pages earlier. Attributes can follow the tag directly or sit in a separate group with it. The"
+    },
+    {
+      "file": "ready-player-one.en.json",
+      "field": "chapters[37].aiNarrative",
+      "match": "turn the pages",
+      "context": "and in spiral notebooks. Her account is gone. She can still turn the pages.\n\nHer notes buy him forty more games. By his fourth try he’s passed Halliday’s "
+    },
+    {
+      "file": "snow-crash.en.json",
+      "field": "chapters[13].aiNarrative",
+      "match": "Turn to the religion pages",
+      "context": "a sports reporter. There's a five-year gap in the coverage. Turn to the religion pages and familiar names keep popping up. Reverend Wayne. The Pearly Gates franchises"
+    },
+    {
+      "file": "software-estimation.en.json",
+      "field": "chapters[7].aiNarrative",
+      "match": "pages later",
+      "context": "e project manager held out for fresh evidence. Nine hundred pages later, the average was three minutes."
+    },
+    {
+      "file": "the-little-schemer.en.json",
+      "field": "chapters[0].aiNarrative",
+      "match": "turn the pages",
+      "context": "easy to read the two sides of a dialogue as fast as you can turn the pages. You could get through a book of piano exercises that way, too. Cover the answe"
+    },
+    {
+      "file": "the-war-of-art.en.json",
+      "field": "chapters[0].aiNarrative",
+      "match": "turn up on the page",
+      "context": " Pressfield credits a visiting Muse with the surprises that turn up on the page. McKee would look to native gifts and the unconscious. Give the other fellow un"
+    },
+    {
+      "file": "why-we-sleep.en.json",
+      "field": "chapters[25].aiNarrative",
+      "match": "Turn the calendar one page",
+      "context": " Across several months some people slept better on average. Turn the calendar one page at a time and a more active day didn’t reliably come with an especially good ni"
+    }
+  ]
+}

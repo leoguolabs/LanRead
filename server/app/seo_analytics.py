@@ -169,6 +169,7 @@ class SEOAnalyticsStore:
         by_channel: Counter[str] = Counter()
         by_lang: Counter[str] = Counter()
         by_path: Counter[str] = Counter()
+        by_section: Counter[str] = Counter()
         by_bot: Counter[str] = Counter()
         by_cta: Counter[str] = Counter()
         by_day: Dict[str, Dict[str, int]] = {}
@@ -190,6 +191,7 @@ class SEOAnalyticsStore:
             path = item.get("path", "/")
             lang = item.get("lang", "en")
             channel = item.get("source_channel", "direct")
+            section = "discover" if path.startswith("/discover") else "main"
 
             if ev_type == "bot_crawl":
                 bot_crawls += 1
@@ -208,6 +210,7 @@ class SEOAnalyticsStore:
                 by_channel[channel] += 1
                 by_lang[lang] += 1
                 by_path[path] += 1
+                by_section[section] += 1
                 if channel == "google_organic":
                     google_organic_visits += 1
                     day_bucket["google_organic"] += 1
@@ -228,6 +231,7 @@ class SEOAnalyticsStore:
                 "appstore_ctr_percent": appstore_ctr,
             },
             "by_channel": dict(by_channel.most_common(12)),
+            "by_section": dict(by_section.most_common(6)),
             "by_lang": dict(by_lang.most_common(10)),
             "top_pages": dict(by_path.most_common(20)),
             "by_bot": dict(by_bot.most_common(12)),
@@ -387,6 +391,7 @@ async def seo_dashboard(
     <div class="card"><small>App Store CTR</small><strong>{totals["appstore_ctr_percent"]}%</strong></div>
   </div>
   <div class="tables">
+    <table><thead><tr><th>Section</th><th>Visits</th></tr></thead><tbody>{_rows(data["by_section"])}</tbody></table>
     <table><thead><tr><th>Channel</th><th>Visits</th></tr></thead><tbody>{_rows(data["by_channel"])}</tbody></table>
     <table><thead><tr><th>Language</th><th>Visits</th></tr></thead><tbody>{_rows(data["by_lang"])}</tbody></table>
     <table><thead><tr><th>Top Pages</th><th>Visits</th></tr></thead><tbody>{_rows(data["top_pages"])}</tbody></table>

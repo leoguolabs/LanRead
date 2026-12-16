@@ -260,11 +260,18 @@ final class ReadingDailyStatsStore {
         return max(0, defaults.integer(forKey: Keys.todayReadingSeconds))
     }
 
-    func addReadingSeconds(_ seconds: Int) {
-        guard seconds > 0 else { return }
+    func addReadingSeconds(_ seconds: Int, endingAt end: Date = Date()) {
+        let todayStart = calendar.startOfDay(for: Date())
+        let secondsToday = min(seconds, Int(end.timeIntervalSince(todayStart).rounded(.down)))
+        guard secondsToday > 0 else { return }
         normalizeForToday()
         let current = max(0, defaults.integer(forKey: Keys.todayReadingSeconds))
-        defaults.set(current + seconds, forKey: Keys.todayReadingSeconds)
+        defaults.set(current + secondsToday, forKey: Keys.todayReadingSeconds)
+    }
+
+    func reset() {
+        defaults.removeObject(forKey: Keys.todayStartTimestamp)
+        defaults.removeObject(forKey: Keys.todayReadingSeconds)
     }
 
     private func normalizeForToday() {

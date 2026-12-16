@@ -1,0 +1,46 @@
+{
+  "build": "succeeded",
+  "built_at": "2026-10-13T13:32:10.017574",
+  "xcode": "27.0 (27A266a)",
+  "simulator_runtime": "iOS 26.5",
+  "simulator_udid": "66B519A8-D632-4773-B0B2-B0642783B786",
+  "source": "isolated copy of current worktree plus usage recorder",
+  "bundle_id": "top.islareader.lanread",
+  "version": "1.0.5",
+  "build_number": "1",
+  "binary_sha256": "f39e01bb2f94f15862967bd9ffc8e022b05ba6840f6bacd809ad952b3a1ed702",
+  "ui_test_status": "Five visible AI features exercised and results displayed",
+  "installed_and_launched": true,
+  "last_ui_check": "2026-10-13T18:06:11.666944+08:00",
+  "completed_at": "2026-10-13T14:17:30.015561+08:00",
+  "installed_binary_sha256": "85740b616fb344fe76cfc8a38644c342231800de8efb132ee552ac22356b4261",
+  "user_ai_permission": "user confirmed allowing data sharing; current request authorizes handling equivalent AI consent prompts",
+  "ui_features": {
+    "book_summary": "Content Summary, Key Points, generated time visible",
+    "chapter_skimming": "chapter skeleton, key sentences, keywords, inspection questions and narrative visible",
+    "translation": "Chinese selection produced visible English translation",
+    "explanation": "selected excerpt explained with summary and bullet insights",
+    "question": "question answered based on selected excerpt"
+  },
+  "cache_validation": {
+    "method": "Relaunch app, reopen same summary and first skimming chapter",
+    "provider_record_count_before": 13,
+    "provider_record_count_after": 13,
+    "additional_tokens": 0,
+    "scope": "book summary and skimming only"
+  },
+  "preload_observed": {
+    "requested_chapters": 1,
+    "generated_chapters": 4,
+    "provider_calls": 8,
+    "source_constant": "preloadAheadChapterCount = 3"
+  },
+  "swift_integration_tests": "Passed: 1 sequential test invoking three real application services",
+  "limitations": [
+    "Small sample; no population failure rate or token percentile inferred",
+    "API replay has two unpriced transport failures, one malformed JSON and one truncated translation",
+    "No rewarded-ad revenue observed in AdMob account; ad coverage remains a scenario"
+  ],
+  "post_recovery_audit": "post-recovery-audit.json",
+  "post_recovery_ui_status": "Existing translation visible; UI responsive; returned to reader; no new AI calls"
+}

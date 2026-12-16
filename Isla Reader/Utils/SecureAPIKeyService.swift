@@ -6,15 +6,17 @@
 import CryptoKit
 import Foundation
 
-private actor SecureAIConfigCache {
-    private var config: SecureAIConfiguration?
+actor SecureAIConfigCache {
+    private var entry: (config: SecureAIConfiguration, issuedAt: Date, expiresAt: Date)?
 
-    func cached() -> SecureAIConfiguration? {
-        config
+    func cached(at date: Date = Date()) -> SecureAIConfiguration? {
+        guard let entry, date < entry.expiresAt else { return nil }
+        return entry.config
     }
 
-    func store(_ config: SecureAIConfiguration) {
-        self.config = config
+    func store(_ config: SecureAIConfiguration, issuedAt: Date, expiresIn: Int) {
+        if let entry, entry.issuedAt > issuedAt { return }
+        entry = (config, issuedAt, issuedAt.addingTimeInterval(TimeInterval(expiresIn)))
     }
 }
 
@@ -151,7 +153,7 @@ final class SecureAPIKeyService {
                 model: model
             )
 
-            await cache.store(aiConfig)
+            await cache.store(aiConfig, issuedAt: responsePayload.issuedAt, expiresIn: responsePayload.expiresIn)
             DebugLogger.success("SecureAPIKeyService: 成功获取 AI 配置")
             return aiConfig
         } catch let error as SecureAPIKeyError {

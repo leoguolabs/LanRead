@@ -1,0 +1,262 @@
+Real World Haskell — English working draft, incomplete and unpublished
+
+Introduction
+What can a function's type tell you about whether it touches a file? Why might a modest-looking list keep a large amount of memory alive? This book follows those questions into real programs, from text processing and JSON to databases, networking and concurrency.
+
+The authors keep asking what happens at the edges: how errors travel, when a resource is released, and how two threads coordinate. Types, laziness and pure functions become tools for reasoning about those situations rather than vocabulary to memorize.
+
+The examples belong to the Haskell tools and libraries of around 2008. This guide follows the authors' prepublication draft, which contains a few mistakes; check current documentation and test code before applying its historical examples.
+Keywords: pure functions, lazy evaluation, types, composition, practical programs
+Questions: What can a type signature tell us, and what can it not guarantee? When does laziness save work, and when does it hide its cost? How can we make side effects visible while keeping the core easy to test?
+
+Chapter 1 · Getting started
+Keywords: GHC, GHCi, lists, types
+Questions: How can a list have no end? Does asking for an expression's type necessarily evaluate it?
+Open GHCi and try arithmetic, Boolean values and parentheses. Familiar operations soon reveal Haskell's own rules for function application and infix operators.
+
+Strings turn out to be lists of characters. List construction and ranges lead to a surprising experiment: define an endless sequence, then ask for only the first few values. The whole sequence need not be sitting in memory.
+
+The chapter closes with type queries and a small line-counting program. Look at an expression's type as well as its result; that habit makes later function signatures much easier to read. The installation versions are historical.
+
+Chapter 2 · Types and functions
+Keywords: type inference, currying, purity, laziness
+Questions: How can a function that seems to take several arguments be given only one? Which mistakes can static types still leave behind?
+Lists, tuples and functions offer different shapes for data. A list holds elements of one type; a tuple can place different types in fixed positions. A type signature tells you what a function accepts and returns.
+
+Follow the arrows and a multi-argument function can be understood one argument at a time. Give it fewer arguments and you get another function. A recursive drop example also shows how evaluation can wait until a result is needed.
+
+Types distinguish pure computation from IO, but they cannot rule out every failure. A partial function such as head can still fail on an empty list, and a well-typed program can still contain a logic error.
+
+Chapter 3 · Defining types, streamlining functions
+Keywords: algebraic types, pattern matching, Maybe, trees
+Questions: How can bookshop records become clear types? What happens when a pattern match leaves a case out?
+A bookshop provides the raw material for new types: books and magazines share some details but not necessarily every field. Constructors and records let the shape of that data appear in the code.
+
+Pattern matching opens a value by checking its constructor and binding the parts inside. Maybe gives absence an explicit representation, while recursive lists and trees extend the same ideas to nested data.
+
+The chapter also introduces let, where, guards and layout. A convex-hull exercise puts the pieces to work. Keep an eye on match order and missing cases: defining a type does not automatically handle every value it permits.
+
+Chapter 4 · Functional programming
+Keywords: recursion, map, fold, strictness
+Questions: When can map or fold replace a recursive loop? Why can a single traversal still build up unfinished work?
+The authors put line-ending processing in a pure function and leave file IO around it. The boundary lets the core be checked with ordinary values while the outer layer deals with the filesystem.
+
+Recurring list patterns become map, filter and folds. A right fold can produce parts of a result incrementally; a lazy left fold can accumulate a long chain of deferred calculations. foldl' evaluates its accumulator earlier.
+
+Strictness is not a universal speed switch. foldl' forces the accumulator only to its outer constructor, so fields inside a tuple may remain unevaluated. The chapter also uses local functions and composition without treating brevity as an end in itself.
+
+Chapter 5 · Writing a JSON library
+Keywords: JSON, modules, document trees, rendering
+Questions: How can different JSON values be represented explicitly? How does a renderer decide where a line should break?
+The authors model null, numbers, strings, arrays and objects with constructors. Accessors return Maybe when a value does not have the requested shape, so callers can handle that case explicitly.
+
+Instead of scattering string concatenation throughout the code, they build a document tree with text, concatenation and alternative layouts. A renderer selects a layout according to the available width.
+
+The example separates the public interface from its implementation and uses type signatures to expose intent. It teaches library design; its Unicode handling and edge cases still need checking before anyone relies on it as a complete JSON implementation.
+
+Chapter 6 · Using typeclasses
+Keywords: typeclasses, instances, constraints, newtype
+Questions: How can one operation work with different types? What happens when two instances appear to apply to the same value?
+Familiar names such as Show, Eq and Ord introduce typeclasses: a class describes operations, and an instance supplies them for a particular type. Constraints in a signature tell callers which capabilities are needed.
+
+JSON conversion brings failure back into view, this time with Either carrying an explanation. General lists and lists of pairs can create overlapping instance choices. A newtype gives an existing representation a distinct identity and makes the intended conversion clearer.
+
+Default methods and derived instances save work, but they still deserve inspection. The draft's examples use older extensions and library conventions, so check the current compiler when trying them.
+
+Chapter 7 · Input and output
+Keywords: IO, actions, handles, lazy reading
+Questions: Does return exit an IO function? After a file is opened, when does reading actually occur?
+An IO action is a value that can be combined with other actions. In do notation, the left arrow binds a result; let names a pure value. return constructs an action rather than jumping out of a function.
+
+The authors open files, work with handles and standard streams, and discuss buffering. A handle has a lifetime, so cleanup with finally matters even when something fails partway through.
+
+Lazy reading can process input as it is demanded, but it also delays some reads and errors. Closing a handle too early or retaining old data can change the outcome. Follow the resource's lifetime as carefully as the data.
+
+Chapter 8 · Efficient file processing and filename matching
+Keywords: ByteString, regular expressions, glob, streaming
+Questions: What changes when text is represented as bytes? How should a malformed glob pattern be reported?
+Strict ByteStrings store compact contiguous bytes; lazy ByteStrings work in chunks. Char8 is a byte-oriented interface, not a substitute for Unicode decoding.
+
+The authors translate filename globs into regular expressions and search for matches. Returning an error with Either makes malformed patterns easier for a caller to handle than an abrupt failure.
+
+The examples also inspect ELF signatures and stock data. Their value lies in tracing representations and failure boundaries; check the input format carefully, since the draft's CSV column description is inconsistent.
+
+Chapter 9 · Filesystem searching
+Keywords: traversal, predicates, resources, early exit
+Questions: Why scan a whole tree when the first match is enough? What information is lost if every filesystem error becomes an empty result?
+The authors separate IO that obtains file metadata from pure predicates that decide which paths match. That separation makes the selection rules easier to reuse and check.
+
+A small predicate language combines comparisons. A controlled traversal can reorder entries, skip subtrees or stop as soon as it has an answer.
+
+bracket arranges resource acquisition and release. One recursive path example in the draft warrants checking, and real filesystem code must also account for permissions, links and changes during traversal.
+
+Chapter 10 · Binary parsing
+Keywords: PGM, parser state, offsets, Functor
+Questions: How can a parser report where it failed? How do small parsing steps pass the remaining input along?
+A grayscale PGM image gives the parser a concrete job: read a marker and dimensions, then extract pixels. Nested cases soon become awkward when each step must carry both the remaining bytes and a possible failure.
+
+The authors wrap those details in a parser type. Its state holds the unread input and an offset; combinators connect successive steps, while Either can carry an explanation.
+
+Functor generalizes applying a function inside a context. The image parser deliberately leaves some format cases for exercises, so it should not be assumed to handle every PGM file.
+
+Chapter 11 · Testing and quality assurance
+Keywords: QuickCheck, properties, generators, coverage
+Questions: Is a sorted output necessarily a correct sort? What can a large random test run still miss?
+Checking that a result is ordered is not enough: a function that always returns an empty list would pass. The authors add properties such as preservation of elements and idempotence, then ask QuickCheck to look for counterexamples.
+
+They generate document trees to exercise a pretty printer and use coverage information to find branches that tests did not reach. Recursive generators need size limits if the tests themselves are to stay manageable.
+
+Neither a high test count nor full coverage proves correctness. Useful properties capture the behavior that matters, and useful generators reach awkward inputs. The book uses the QuickCheck interfaces of its time.
+
+Chapter 12 · Barcode recognition
+Keywords: EAN-13, scanlines, run lengths, checksum
+Questions: How do black and white bars become digits? What can constrain a reading when a bar is ambiguous?
+The authors break barcode recognition into stages: read an image, select a scanline, turn brightness into black and white, then measure the lengths of runs.
+
+Widths are rarely perfect, so the parser keeps candidate digits and uses parity patterns and the checksum to narrow them down. Persistent structures help share intermediate work instead of copying every possibility from scratch.
+
+The draft contains errors in its checksum and some list-processing examples, and its figures were not individually inspected. Follow the decomposition, then independently verify any implementation and the format rules.
+
+Chapter 13 · Data structures
+Keywords: Map, closures, expressions, difference lists
+Questions: Why can a stored function retain an old name after a record field changes? What makes repeated list concatenation expensive?
+An association list is simple but searches one entry at a time. A Map supports indexed lookup and updates, sharing unchanged parts of its persistent structure.
+
+A function stored in a record closes over the environment in which it was created. Updating another field does not rewrite that captured environment. Symbolic expressions then show how typeclass instances can give custom values familiar operations.
+
+Difference lists turn append into function composition, useful for some repeated concatenation patterns. Their trade-offs differ from ordinary lists, and the draft's numeric simplifications need care around floating-point behavior.
+
+Chapter 14 · Monads
+Keywords: bind, Maybe, state, laws
+Questions: How can a chain of fallible steps avoid repeated case analysis? How can state or a log travel through the same chain?
+Starting with Maybe and a parser, the authors find a repeated pattern: take the previous result, decide whether to continue, and feed a value to the next step. Bind captures that connection.
+
+The same structure supports different behavior. Maybe carries failure, lists represent alternatives, and State threads state through a computation. do notation makes the sequence easier to read.
+
+Identity and associativity laws explain which rearrangements should preserve meaning, though a compiler does not prove that an instance obeys them. The draft's Monad and fail APIs are historical.
+
+Chapter 15 · Programming with monads
+Keywords: Reader, State, Supply, testable interfaces
+Questions: How can code share configuration without passing it by hand everywhere? How can file-writing logic be tested without writing files?
+Form parameters offer a practical case for Maybe: a field can be missing or present but empty. Composing operations reduces nested checks, while list alternatives give similar syntax a different meaning.
+
+Supply threads a series of values through state; Reader provides a shared environment. A newtype and typeclass hide implementation details behind the capabilities a caller needs.
+
+For file operations, one implementation can perform IO while another records events for inspection. Randomly generated values are not automatically unique or secure; those promises depend on the actual implementation.
+
+Chapter 16 · Using Parsec
+Keywords: parser combinators, CSV, backtracking, errors
+Questions: When has a parser committed to a branch? Why is a comma inside quotes not an ordinary separator?
+The authors combine small parsers for CSV fields, separators and line endings. Quoted commas and doubled quotes make the rules more interesting than a simple split.
+
+Once a parser has consumed input, another alternative may no longer be available. try permits backtracking where appropriate; useful error labels help explain where parsing stopped.
+
+Form, JSON and HTTP examples reuse the approach. They omit important edge cases such as complete Unicode handling, robust message framing and timeouts, so treat them as teaching examples rather than complete protocol implementations.
+
+Chapter 17 · Interfacing with C
+Keywords: FFI, PCRE, ownership, foreign pointers
+Questions: Can Haskell check every C type for you? Who frees memory allocated by the C library?
+Calling a C math function is a small first step. Wrapping the PCRE library exposes more decisions: calling conventions, argument representations, error values and resource ownership all have to line up.
+
+hsc2hs imports constants from headers, newtypes distinguish option categories, and ForeignPtr can associate a finalizer with C-allocated data. The higher-level interface returns familiar Haskell values.
+
+That convenience rests on careful checks. unsafePerformIO is only defensible when hidden effects really cannot escape. The example also maps several matching failures to Nothing, losing details a production interface may need.
+
+Chapter 18 · Monad transformers
+Keywords: WriterT, ReaderT, StateT, ordering
+Questions: How can a computation combine configuration, state and logging? Can a log survive a failure?
+A directory walk needs IO and may also need to record visits. WriterT adds a recording layer; ReaderT and StateT add configuration and changing state.
+
+The authors unwrap a stack layer by layer and build MaybeT to show how early failure interacts with an underlying computation. lift reaches a lower layer, while newtype can hide a stack behind a smaller interface.
+
+Order changes behavior. WriterT over Maybe can lose its log on failure; MaybeT over Writer can retain the log alongside the failed result. The order of the layers is part of the program's semantics.
+
+Chapter 19 · Error handling
+Keywords: Maybe, Either, exceptions, evaluation
+Questions: What changes when failure belongs to each list element rather than the whole list? Why might try miss an error inside its apparent scope?
+A division example contrasts Maybe [a], which must establish whether the whole result succeeds, with [Maybe a], which can report outcomes incrementally. Either can also carry an explanation.
+
+Lazy evaluation complicates exceptions: try (return x) may merely wrap an unevaluated x. evaluate forces the outer result at a chosen boundary; nested data can require deeper evaluation.
+
+Selective handlers avoid swallowing unrelated failures. The chapter's ErrorT parser illustrates typed errors and state, using APIs that reflect the older library ecosystem.
+
+Chapter 20 · Systems programming
+Keywords: processes, pipes, file descriptors, time
+Questions: How are two external commands connected? Why can a reader wait for EOF after a child has exited?
+The chapter starts with external commands, filesystem operations and exit codes. Passing arguments separately avoids asking a shell to reinterpret a command string. Date examples distinguish calendar periods from fixed durations.
+
+The authors build a pipe with file descriptors, fork, redirection and execution. A write end left open in another process can keep the reader waiting for EOF.
+
+The resulting interface combines external commands and Haskell functions. Output must be consumed in a sensible order relative to waiting for child processes, or buffering can lead to a hang. The code is a historical teaching implementation.
+
+Chapter 21 · Using databases
+Keywords: HDBC, transactions, parameters, lazy results
+Questions: How can several changes succeed or fail together? Why can a query parameter stand for a value but not a table name?
+Using SQLite and HDBC, the authors connect, create tables and modify data. commit, rollback and withTransaction give related changes a shared transaction boundary.
+
+Placeholders keep values separate from SQL syntax, and prepared statements can be reused. SqlValue and Maybe help convert result fields while accounting for NULL.
+
+Lazy database results can reduce upfront memory use but tie consumption to the connection's lifetime. Strict or row-by-row processing can make that boundary easier to see. Driver and database defaults in the draft belong to its era.
+
+Chapter 22 · Web client programming
+Keywords: podcasts, RSS, SQLite, download state
+Questions: How does an update avoid adding the same episode twice? When should a download be marked complete?
+The authors assemble a podcast downloader from small modules. Podcast and Episode values describe subscriptions and individual episodes; a database stores them and helps prevent duplicates.
+
+The client downloads RSS, extracts enclosure URLs and adds new episodes. Commands add subscriptions, update feeds and download audio; after writing a file, the program records its completion.
+
+Putting the modules together reveals limits too: the example holds whole responses in memory and handles redirects and invalid URLs simply. A real client needs more complete network and resource handling.
+
+Chapter 23 · GUI programming with gtk2hs
+Keywords: Glade, event loop, callbacks, worker threads
+Questions: Why should a button handler not wait for a long download? How can a background task report its progress?
+The podcast downloader gains a window. Glade describes widgets; the program loads the interface and registers callbacks for buttons and dialogs.
+
+The event loop must remain responsive, so the example runs long downloads in a thread and displays progress and cancellation in a status window. Database and download logic can be reused with a new interface.
+
+Threaded UI work raises further questions: which thread may update a widget, and what state remains after cancellation? The example uses the gtk2hs environment of its day and needs modern review.
+
+Chapter 24 · Concurrent and multicore programming
+Keywords: MVar, threads, laziness, parallel strategies
+Questions: Does a value handed to a thread get evaluated there? Why might adding cores make a program slower?
+Threads can communicate through an MVar, a box that is either full or empty. A thread manager illustrates waiting and exception cleanup; inconsistent acquisition order shows how deadlock can arise.
+
+A lazy value may cross a thread boundary before it has actually been computed. Parallel sorting therefore needs attention to evaluation depth and task size: too many tiny tasks can cost more to schedule than they save.
+
+The authors apply strategies to log processing and discuss file handles and chunks. Their benchmarks describe a particular historical runtime; one draft claim about forcing list elements does not match the shown spine-only force function.
+
+Chapter 25 · Profiling and optimization
+Keywords: heap profiling, foldl', strict fields, fusion
+Questions: Why can calculating a mean retain a whole list? Why might foldl' still leave a space problem?
+A mean function computes sum and length separately. The list remains available for the second traversal, so the authors use runtime statistics and heap profiles to investigate the resulting memory pressure.
+
+A single fold introduces another possibility: a growing chain of unevaluated accumulator values. foldl' forces the outer accumulator, but tuple fields can remain lazy. Strict fields or explicit evaluation can address that case.
+
+The chapter goes on to inspect compiler output and remove intermediate structures through fusion. The measurements and flags are historical; the lasting method is to measure, explain the cost and check the effect of each change.
+
+Chapter 26 · Building a Bloom filter
+Keywords: false positives, hashing, ST, property tests
+Questions: How can a compact set answer “possibly present”? Why can't one element's bits simply be cleared on removal?
+A Bloom filter sets several bit positions for each inserted value. An unset bit proves the queried value is absent; all bits set can mean either presence or a false positive.
+
+Mutable and immutable APIs share an implementation using ST for local mutation. Capacity, desired false-positive rate and hash choices determine the space required; FFI and packaging bring in further design decisions.
+
+QuickCheck checks properties such as inserted values remaining discoverable, and profiling points to expensive code. The draft contains hash-count and size-unit mistakes; its code was not executed for this guide.
+
+Chapter 27 · Sockets and syslog
+Keywords: UDP, TCP, framing, concurrent server
+Questions: How does a receiver find message boundaries in a datagram and in a stream? How can concurrent clients avoid mixing their output?
+The authors first build a UDP syslog client and server. A datagram preserves a message boundary, but UDP does not guarantee that every message arrives.
+
+The TCP version deals in an ordered byte stream, so the example chooses a newline to mark each message. A separate thread handles each connection, while an MVar coordinates shared output.
+
+Buffering and flush affect when messages are sent. The draft's severity numbering needs checking against the protocol before interoperability is assumed; the code explains socket mechanics rather than providing a ready deployment.
+
+Chapter 28 · Software transactional memory
+Keywords: STM, TVar, retry, transaction boundaries
+Questions: Can an item exchange and payment happen as one operation? How does a thread wait until a condition changes?
+Two game players trade an item for money. If the two updates commit separately, another thread can observe an incomplete trade. STM groups related TVar operations inside atomically.
+
+retry waits for relevant state to change when a transaction cannot proceed; orElse offers another transactional choice. A link checker then combines a fixed worker pool, queues and completion tracking.
+
+Transactions can run again, so external side effects require care: decide inside STM and perform IO afterward when possible. STM cannot repair a badly chosen transaction boundary, and a condition that never changes can leave a thread waiting indefinitely. The draft's inventory-removal function has an error.

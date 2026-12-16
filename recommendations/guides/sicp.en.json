@@ -1,0 +1,677 @@
+{
+  "version": 1,
+  "workID": "OL3267304W",
+  "title": "Structure and Interpretation of Computer Programs",
+  "edition": "Harold Abelson and Gerald Jay Sussman with Julie Sussman. Second edition, MIT Press, 1996. MIT-hosted unofficial Texinfo edition 2.andresraba5.6, February 2, 2016.",
+  "language": "en",
+  "basis": "source",
+  "summary": "The phone rings in the middle of a calculation. You have time to jot down three numbers, 24, 5, 6. Could you pick up where you left off? In figure 1.4 the job is to multiply the numbers from 1 through 6. You have 24 so far, 5 is up next, and 6 is the limit. Two more lines on your scrap of paper give you 120, 6, 6 and then 720, 7, 6. Where did that 7 come from?\n\nBack up one picture. Same problem. This time you work your way down to a question you can answer on the spot. What's the factorial of 1? By the time you say “one,” several multiplications are waiting for you on the way back. Both procedures call themselves. If the phone rings now, what else will you need to write down?\n\nIn chapter 2 someone waves at you from the page. Tip the frame and the little figure leans over. Try it with a portrait of William Barton Rogers, the first president of MIT. It works for him too. Put one portrait on the left and stack two smaller ones on the right. Can that whole arrangement take the place of the picture on the left next time?\n\nRemember those unfinished multiplications? By chapter 5 you're building the machinery that keeps track of them. The book's evaluator works out the factorial of 5 and reports 120, along with two curious numbers. It put something on its stack 144 times. At its tallest the stack held just 28 items. How much room would you have set aside?",
+  "keyPoints": [
+    "Does the 7 in the last line of figure 1.4 ever get multiplied in?",
+    "In figure 1.3 how long does the multiplication by 6 have to wait, and what remembers it?",
+    "What must a whole gallery of portraits be able to do if it's going to fit a new frame?",
+    "Can a count of pushes tell you when the stack was deepest?"
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Front Matter · Reading a Program",
+      "keySentences": [
+        "Reading a program includes deciding which details matter for the question at hand.",
+        "The authors want students to make changes that fit the original programmer’s style.",
+        "Concurrency and nondeterminism bring questions of time into the second edition."
+      ],
+      "keywords": [
+        "reading programs",
+        "abstraction",
+        "programming style",
+        "simulator",
+        "time"
+      ],
+      "inspectionQuestions": [
+        "How can you change another person’s program while preserving its style?",
+        "Why might a class use a simulator before studying how it is built?"
+      ],
+      "aiNarrative": "A beautifully written program lands on your desk. You are asked to change one part. Do you have to understand every line first? The authors want students to make a second judgment as well: can the new passage fit so naturally that the original programmer’s style is still recognizable?\n\nThe teachers face the same choice in class. They may use the Chapter 5 simulator without immediately explaining how it is built. That is not a promise to ignore its machinery forever. Once a student asks how the machine finds the next instruction, the details have a reason to come into view.\n\nThe later edition brings time into the picture more explicitly, including through concurrent and nondeterministic computation. As you read, notice when a program gives you a useful thing to work with and when curiosity makes you open it up. Both moves are part of understanding a program.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1 · Why keep guessing after you have the root?",
+      "keySentences": [
+        "An ordinary call requires values for all its arguments.",
+        "The built-in if evaluates only the chosen branch.",
+        "An absolute tolerance on the squared guess can stop the search too soon for tiny inputs."
+      ],
+      "keywords": [
+        "combinations",
+        "procedure definitions",
+        "substitution",
+        "special forms",
+        "square roots"
+      ],
+      "inspectionQuestions": [
+        "What work separates typing 486 from adding 137 and 349?",
+        "Why does Eva’s conditional work with 0 and 5 but get stuck finding a square root?"
+      ],
+      "aiNarrative": "Type 486 and the interpreter prints 486. Ask it to add 137 and 349 and you get 486 again. This time it has recognized addition, evaluated the two operands and applied the procedure to their values. Alyssa wonders why she can’t write an ordinary procedure for if as well.\n\nEva writes one. It has no trouble choosing between 0 and 5. Now Alyssa puts it into the square root program. To find the root of 2, start at 1 and average each guess with 2 divided by that guess. The guesses go from 1.5 to about 1.4167 and then 1.4142. By now we’re close enough to stop.\n\nThere’s a catch. Eva’s procedure needs all its arguments before it can choose. One is the perfectly good guess in hand. Another asks for one more round, which in turn demands another. The built-in if had been doing something easy to overlook. It could leave an entire branch untouched.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1 · How much of a tree do you have to remember?",
+      "keySentences": [
+        "Tree height and total node count measure different costs.",
+        "Proper tail calls let iterative factorial run in constant control space.",
+        "Splitting on the use of a particular coin gives two disjoint groups of solutions."
+      ],
+      "keywords": [
+        "tree recursion",
+        "iteration",
+        "state variables",
+        "counting change",
+        "orders of growth"
+      ],
+      "inspectionQuestions": [
+        "Which whole subtree appears twice in Figure 1.5?",
+        "Why count one way of making change when the amount left is zero?"
+      ],
+      "aiNarrative": "To compute Fib(5) you ask for Fib(4) and Fib(3). Look under Fib(4) and there’s Fib(3) again, complete with all its descendants. Circle the two copies in Figure 1.5. The tree has eight leaves, though on any one trip down you hardly need to keep eight paths in mind.\n\nIf all you want is the next number, carry two neighbors along. Start with 1 and 0. Put their sum first and the old first number second, keeping count of the rounds left. The duplicate branches disappear.\n\nBranches earn their keep when you make change for a dollar with five coin denominations. Separate the ways that use no half dollars from those that use at least one. In the second group, take out one half dollar. You can still use another for the remaining fifty cents. Reaching exactly zero means you’ve completed one solution. The groups together yield 292 ways.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1 · Two routes to 55",
+      "keySentences": [
+        "Summation accepts rules for computing a term and moving to the next one.",
+        "Average damping applied to squaring yields a procedure.",
+        "Repeated application of a function needn’t approach a fixed point."
+      ],
+      "keywords": [
+        "higher-order procedures",
+        "summation",
+        "fixed points",
+        "average damping",
+        "composition"
+      ],
+      "inspectionQuestions": [
+        "Which part of the sum from 1 to 10 changes 55 into 3025?",
+        "Why does repeatedly dividing 2 by your last guess bring you back to 1?"
+      ],
+      "aiNarrative": "Add the integers from 1 through 10 and you get 55. Cube each one before adding and you get 3025. Both calculations start at 1, advance by one and stop past 10. The authors write that journey once and let the caller supply a procedure for what to collect at each stop.\n\nIn another example, 55 turns up again. Hand the squaring procedure to average damping and you get back a new procedure. Give it 10 and it averages 10 and 100. Tomorrow you can give it a different number.\n\nThis little trick explains something peculiar about square roots. You want a number that stays put when you divide 2 by it. Start at 1 and follow that rule exactly. You get 2, then 1 again. Go only halfway toward the suggested value each time and your first step lands at 1.5. There’s the familiar guessing rule, with average damping applied to division.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · How two thirds came out as six ninths",
+      "keySentences": [
+        "With a nonzero denominator, reduction can wait until the parts are requested.",
+        "Retrieving both original items is a test of a proposed representation of pairs.",
+        "Treating repeated occurrences of an uncertain quantity independently can widen the resulting interval."
+      ],
+      "keywords": [
+        "rational numbers",
+        "constructors",
+        "selectors",
+        "abstraction barriers",
+        "interval arithmetic"
+      ],
+      "inspectionQuestions": [
+        "Must you rewrite addition to get 2/3 in place of 6/9?",
+        "How could a procedure that answers just two requests pass for a pair?"
+      ],
+      "aiNarrative": "One half plus one third prints as 5/6. Add a third to another third and up comes 6/9. Trace the familiar rule for a common denominator. The numerator is 3 plus 3 and the denominator is 3 times 3. Addition worked perfectly. The fraction simply came back unreduced.\n\nTo see 2/3, divide both parts by their greatest common divisor when you make the fraction. Or wait until someone asks for the parts. The second choice could mean doing the same division many times. Either way, whoever writes addition can keep asking for a numerator and a denominator.\n\nDo two things even need two boxes? The authors make a procedure that remembers both items. Send it 0 and it reports the first. Send it 1 and it reports the second. Anyone confined to those two questions would be hard pressed to tell that the boxes had gone.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · Three items, four leaves",
+      "keySentences": [
+        "An item in a list can itself be a list.",
+        "Counting leaves takes you inside subtrees and counts nothing for the empty list.",
+        "Different sources can share filters and accumulators once they supply sequences."
+      ],
+      "keywords": [
+        "lists",
+        "trees",
+        "closure property",
+        "mapping",
+        "accumulation"
+      ],
+      "inspectionQuestions": [
+        "How can using a whole tree twice make a shorter list with more leaves?",
+        "Could you discard odd indices first when looking for even Fibonacci numbers?"
+      ],
+      "aiNarrative": "Put parentheses around 1 and 2. Set that little parcel alongside 3 and 4. How long is the list? Three items, counting across the top. How many leaves on the tree? Open the parcel, count 1 and 2 separately and you get four. The arrows stay put. Your question changes the route you take.\n\nMake the whole tree the first item of a new list and use it again for the second. The length drops to two, yet there are eight leaves. The counting procedure follows each path, even when both take it to the same tree.\n\nFigure 2.7 lines up the leaves of a tree, filters out the even ones, squares the rest and adds from zero. The other sequence starts with indices, computes Fibonacci numbers and then keeps even values. Try discarding odd indices first. At index 3 you’d throw away a 2, exactly the sort of thing you wanted.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · Give the waving figure a smile",
+      "keySentences": [
+        "A painter is a procedure that draws when given a frame.",
+        "Putting two painters side by side produces another painter.",
+        "The same frame divisions work for line drawings and shaded portraits."
+      ],
+      "keywords": [
+        "painters",
+        "frames",
+        "coordinate maps",
+        "recursive splitting",
+        "stratified design"
+      ],
+      "inspectionQuestions": [
+        "Where does the center of a picture go when the frame leans over?",
+        "Do you need the location of every little face to make everyone smile?"
+      ],
+      "aiNarrative": "Tilt a square frame and the waving figure leans over. Narrow the frame and the figure gets thinner. A portrait of William Barton Rogers fits into the same four frames. One picture has lines, the other shades of gray. Whoever arranges them can leave the business of drawing a nose to someone else.\n\nSupply a corner and two edges starting there. Go halfway along one edge, then halfway along a line parallel and equal to the other. You’ve reached the center. For two pictures side by side, divide the big frame down the middle and hand each painter a smaller one.\n\nExercise 2.52 asks for a smile. A few strokes in the original drawing will put a smile on every copy. To lose a copy in a corner, edit the splitting rule. To make the big portraits face outward, go back to the arrangement of the four corners.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · How many letters fit into eight bits?",
+      "keySentences": [
+        "Quotation lets a program take an expression apart without evaluating it.",
+        "Sum and product constructors can simplify a derivative without changing the differentiation rules.",
+        "In a prefix code, no complete codeword is the beginning of another."
+      ],
+      "keywords": [
+        "quotation",
+        "symbolic differentiation",
+        "sets",
+        "Huffman trees",
+        "prefix codes"
+      ],
+      "inspectionQuestions": [
+        "Why does Eva get quote when she takes the head of a doubly quoted abracadabra?",
+        "In Figure 2.18, what lets you write B as soon as you’ve read 100?"
+      ],
+      "aiNarrative": "Ask someone to tell you their name. Now ask them to say “their name.” You’ll probably hear two different answers. Eva puts two single quotes in front of abracadabra and takes the first element. Out comes quote. The outer quote has turned even the inner quotation into material she can take apart.\n\nA product can be handled this way too. Differentiate xy with respect to x, holding y constant. The product rule gives x times zero plus one times y. Teach the product constructor about zero and one, let the sum constructor drop zeros and only y remains.\n\nNow read 10001010 in Figure 2.18. Go right for 1 and left for 0. Three moves bring you to a leaf marked B. There’s nowhere further to go. Start over at the root. One zero gives you A and the remaining 1010 gives you C. The letters take different numbers of bits, yet you never guess where to stop.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · Same 3 and 4, different distances",
+      "keySentences": [
+        "Two numbers alone don’t identify their coordinate system.",
+        "A generic selector reads the tag before handing the contents to the appropriate procedure.",
+        "With message passing an object can decide how to answer a request."
+      ],
+      "keywords": [
+        "rectangular coordinates",
+        "polar coordinates",
+        "type tags",
+        "data-directed programming",
+        "message passing"
+      ],
+      "inspectionQuestions": [
+        "Why does Alyssa report a magnitude of just 3?",
+        "If a third representation arrives, what changes in a row of tests and what changes in a table of procedures?"
+      ],
+      "aiNarrative": "Ben fills two boxes with 3 and 4. Alyssa fills hers with 3 and 4 as well. Asked how far the complex number lies from the origin, Ben squares both numbers, adds and takes the square root. He gets 5. Alyssa glances at the first box and says 3.\n\nBen wrote down how far across and how far up. Alyssa recorded a distance followed by an angle. Cut the headings off both slips and even their authors might struggle to tell which number was which. Put a coordinate tag on each pair and the magnitude procedure can tell whether a square root is in order.\n\nFigure 2.22 lays out operations in rows and representations in columns. Each programmer fills in a familiar column. A request for magnitude and a tag now lead to a particular cell containing a procedure. A newcomer can add a column and leave both working algorithms alone.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · When the coefficients are polynomials too",
+      "keySentences": [
+        "A mixed operation may already be available before any conversion is tried.",
+        "A proposed step down the type tower needs a test for lost information.",
+        "Storing exponents alongside nonzero coefficients saves space in sparse polynomials."
+      ],
+      "keywords": [
+        "generic arithmetic",
+        "raising types",
+        "projection",
+        "polynomials",
+        "sparse representation"
+      ],
+      "inspectionQuestions": [
+        "How could the program check whether it’s safe to simplify 6+0i?",
+        "When collecting terms in x, how can it add y+1 to the ordinary number 2?"
+      ],
+      "aiNarrative": "Add 2+3i and 4−3i to get 6+0i. A person might just write 6. A program needs a rule for taking that liberty. An exercise suggests trying one step down the type tower, going back up and comparing the result with the original. If they’re equal, keep the simpler form and try again.\n\nGoing the other way helps too. In two polynomials in x, the coefficient of x is y+1 in one and 2 in the other. Ordinary addition of numbers can’t quite handle the job of collecting those terms. Treat 2 as a constant polynomial in y and the calculation can proceed.\n\nWe started by adding polynomials. Now, inside the coefficients, we find ourselves adding polynomials again. The author of the outer procedure needn’t decide how many levels deep to go. Pass each pair of coefficients to generic addition and the data will tell us whether we’ve reached numbers or another pair of term lists.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · Withdraw 25 again and the answer changes",
+      "keySentences": [
+        "Assignment changes the value a name will yield later.",
+        "A local balance can survive from one call to the next.",
+        "Replacing a stateful call with its last result can change a computation."
+      ],
+      "keywords": [
+        "local state",
+        "assignment",
+        "balance",
+        "identity",
+        "referential transparency"
+      ],
+      "inspectionQuestions": [
+        "After a request for 60 fails, where does the next withdrawal start?",
+        "If two account names both show 100, how could you tell whether they name the same account?"
+      ],
+      "aiNarrative": "Start with 100 and withdraw 25. The display reads 75. Type exactly the same request and this time it reads 50. A withdrawal of 60 is refused. Take out 15 and you have 35 left. You could keep the entire history, but for these requests the account needs to remember only the latest balance.\n\nTucking that memory inside a withdrawal procedure brings a puzzle. With squaring you could fill in the supplied number everywhere you saw x. Try filling in the opening balance of 100 everywhere you see balance. Even after the first deduction, the line that reports what’s left would still say 100.\n\nPeter and Paul each have a name for an account. Both names yield 100. Maybe each man has his own money. Maybe they have two names for one pot. Let Peter make a withdrawal and ask Paul to look again. The difference comes to light through something that happened between two questions.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · Which frame survives a withdrawal of 50?",
+      "keySentences": [
+        "A variable search starts in the current frame and follows links outward.",
+        "A call adds a frame to the environment saved by the compound procedure.",
+        "Assignment changes the first matching binding along the way."
+      ],
+      "keywords": [
+        "environment model",
+        "frames",
+        "bindings",
+        "lexical scope",
+        "closures"
+      ],
+      "inspectionQuestions": [
+        "Why do A and B give different answers for x in Figure 3.1?",
+        "How can one piece of withdrawal code keep track of two balances?"
+      ],
+      "aiNarrative": "Figure 3.1 has two entries for x. Start at A and the frame right in front of you says 7. Start at B and there’s no x nearby. Follow the arrow out and you find 3. Knowing where you stand beats searching the whole page for the letter.\n\nNow watch a withdrawal. Creating the procedure W1 with 100 leaves a balance in frame E1. Ask W1 to withdraw 50 and a little frame opens up for the amount of this transaction. To find the 100 it follows a link back to E1, where that entry changes to 50.\n\nWhen the transaction ends, nothing points to the frame for the amount. E1 stays around because W1 still points there. Create W2 with another 100 and the new arrow leads to E2. Both procedures can share their code while one balance has fallen to 50 and the other sits untouched at 100.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · If the queue is empty, why can I still see b?",
+      "keySentences": [
+        "Shared pairs and independent copies can look identical in print.",
+        "A pointer to the last pair saves a walk through the queue on insertion.",
+        "A permanent table header gives new records a stable point of entry."
+      ],
+      "keywords": [
+        "mutable pairs",
+        "sharing",
+        "queues",
+        "rear pointers",
+        "lookup tables"
+      ],
+      "inspectionQuestions": [
+        "How can changing one a produce two copies of wow on the screen?",
+        "Which pointer stays put when you remove the last item from this queue?"
+      ],
+      "aiNarrative": "Ben puts a and b into a queue and the machine prints ((a b) b). He removes both items in turn. The paper still says (() b). Going by the printout, you might suspect that b sneaked into line twice.\n\nThe queue has two arrows. From the front you can read a followed by b. The rear points straight to the last pair so the next arrival can be attached quickly. The printer follows both routes. Removal moves only the front pointer. When that reaches the empty list, the queue is empty. The next arrival will get both arrows.\n\nIn another example, two structures look identical in print. Change one a in each. One printout now has two occurrences of wow and the other has just one. Draw the arrows and it becomes clear. In the first structure two routes lead to the very same box that just changed.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · Wait until time 16 to read the adder",
+      "keySentences": [
+        "The circuit simulator schedules output changes on a time-ordered agenda.",
+        "Available information determines which way a constraint network can calculate.",
+        "A connector remembers who supplied its current value."
+      ],
+      "keywords": [
+        "event-driven simulation",
+        "half adder",
+        "agenda",
+        "constraint propagation",
+        "connectors"
+      ],
+      "inspectionQuestions": [
+        "At time 11 the carry is high. Why is the sum still high too?",
+        "Who must withdraw which number before the Fahrenheit end will accept 212?"
+      ],
+      "aiNarrative": "With both inputs at 1, a half adder should show a carry of 1 and a sum of 0. Look at the wrong moment and you might see two ones. The book raises the first input to 1 and waits until the sum reaches 1 at simulated time 8. Only then does it raise the second input.\n\nThe carry has a short trip. It arrives at time 11. The other change still has to pass through an inverter and an AND gate. The agenda puts the fall of the sum at time 16. A table of final answers would miss those moments with both outputs high.\n\nNow put 25 at the Celsius end of a converter. Out comes 77 Fahrenheit. Insist on 212 and no amount of waiting will settle the contradiction. Whoever supplied 25 must withdraw it. Once both ends show question marks, enter 212 Fahrenheit. The same relations work backward to give 100 Celsius.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · How can squaring and adding one give 110?",
+      "keySentences": [
+        "Some interleavings give results that no ordering of complete operations can produce.",
+        "Operations that must exclude one another need a common serialization agreement.",
+        "Two parties can each hold a resource while waiting indefinitely for the other."
+      ],
+      "keywords": [
+        "concurrency",
+        "interleaving",
+        "serialization",
+        "mutual exclusion",
+        "deadlock"
+      ],
+      "inspectionQuestions": [
+        "Which two values of x does the multiplication read to produce 110?",
+        "Why might an exchange go wrong even if each account handles deposits and withdrawals perfectly?"
+      ],
+      "aiNarrative": "Write 10 on a piece of paper. One person wants to square the number and another wants to add one. Square first and the final answer is 101. Add one first and it’s 121. The book also lists 110. It falls neatly between the two, but try saying who went first.\n\nThe person doing the squaring looked twice. The first look yielded 10. The other person then changed the paper to 11. On the second look the multiplier saw 11, and 10 times 11 duly gave 110. Wrap each complete update in the same serializer and only the first two answers remain.\n\nCould each bank account simply take care of its own deposits and withdrawals? When two balances are exchanged, another exchange might make the calculated difference stale. Yet if two people each claim one account and wait for the other, neither gets anywhere. An exercise asks them to take accounts in a common numerical order.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · Stop at the second prime",
+      "keySentences": [
+        "In this implementation the head is evaluated immediately and the tail is delayed.",
+        "Remembering a computed tail saves work on a second request.",
+        "A productive self-reference needs enough terms already available to determine the next."
+      ],
+      "keywords": [
+        "streams",
+        "delayed evaluation",
+        "memoization",
+        "prime sieve",
+        "self-reference"
+      ],
+      "inspectionQuestions": [
+        "Why does the list version count all the way to a million to find just two primes?",
+        "Which terms does the Fibonacci stream supply before referring to itself?"
+      ],
+      "aiNarrative": "Find the second prime between ten thousand and a million. With the familiar list operations, enumerate all the integers in that interval, filter out the composites and take the second item left. By the time 10009 appears you might regret the trouble of counting to a million. Most of those numbers never got a second glance.\n\nA stream offers 10000 and leaves instructions for generating the rest. The filter keeps asking until it reaches 10007, the first prime. Only when you request another does the filter pass over 10008 and hand you 10009. Nobody asks for more, so the work stops there.\n\nMuch of the saving would vanish if every request sent you back to the beginning. The book keeps a record of each tail already computed. Now consider the Fibonacci stream. It supplies 0 and 1 first. Adding the stream to a copy shifted by one place gives it enough to produce the next term.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · When taking turns keeps someone waiting",
+      "keySentences": [
+        "Interleaving makes room for later rows despite an infinite first row.",
+        "Distinct pairs with equal sums of cubes matter in a weighted merge.",
+        "A merged history must respect the order of events the participants already know."
+      ],
+      "keywords": [
+        "interleaving",
+        "weights",
+        "Ramanujan numbers",
+        "feedback",
+        "transaction order"
+      ],
+      "inspectionQuestions": [
+        "How can the second row get a turn if the first row never ends?",
+        "Should Peter have to wait for Paul’s next trip to the bank?"
+      ],
+      "aiNarrative": "Arrange pairs of positive integers in a triangle. The first row begins (1,1), (1,2), (1,3) and runs forever to the right. Finish it before starting the next and you’ll never see (2,2). The authors take the top corner first, then alternate between the rest of the first row and the smaller triangle.\n\nAnother arrangement sorts pairs by the sum of their cubes. Resist the urge to discard ties. Cube 1 and 12 and add. Cube 9 and 10 and add. Both give 1729, the number Hardy found so dull on his taxi ride to visit Ramanujan.\n\nBack at the bank, strict alternation would make Peter wait after one transaction until Paul, an infrequent visitor, turned up. If the two men have met, they may also know which transactions took place before that meeting. Giving both streams a turn is a thin account of what it means to merge two people’s experiences.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · Who mistook a definition for a call?",
+      "keySentences": [
+        "Evaluation takes an expression and an environment in which to read it.",
+        "Applying a compound procedure extends its saved environment with bindings for the arguments.",
+        "Procedures made by the new evaluator can have a different representation from those of the host Scheme."
+      ],
+      "keywords": [
+        "metacircular evaluator",
+        "syntax tests",
+        "procedure application",
+        "environment",
+        "host language"
+      ],
+      "inspectionQuestions": [
+        "Who turns 2 times 3 into 6 before addition takes over?",
+        "How would Louis’s new order of tests read the definition of x?"
+      ],
+      "aiNarrative": "Hand the addition procedure a 1 and a slip of paper saying “2 times 3.” Can it add them? Primitive addition expects numbers. The evaluator must open the slip, recognize multiplication and get 6 before it can offer 1 and 6 to addition. Apply a procedure you defined yourself and the evaluator has to go back to reading expressions in its body.\n\nLouis notices how often programs make calls. Why wait so long to recognize one? Unfortunately the current test is generous. Any pair will do, including the first pair of a list that happens to be a definition. Move the call test ahead of definitions and even (define x 3) looks like a request for a procedure named define.\n\nNow the long sequence of tests makes sense. Give definitions, conditionals and quotations their own rules first. What’s left can be read as an ordinary call. With this little evaluator written in Scheme, one small edit lets you see why order matters.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · One expression, two answers and an error",
+      "keySentences": [
+        "A program in the user’s hands can be a list in the evaluator’s hands.",
+        "A local name can already have a place before its value is ready.",
+        "Syntax can be analyzed in advance while variable lookup waits for execution."
+      ],
+      "keywords": [
+        "universal machines",
+        "internal definitions",
+        "scope",
+        "unassigned values",
+        "syntax analysis"
+      ],
+      "inspectionQuestions": [
+        "Which a does Ben use for b on the way to 16?",
+        "Why would Alyssa report an error before borrowing the outer 1?"
+      ],
+      "aiNarrative": "Outside a procedure, a is 1. Inside, the first definition sets b to a plus x. The next sets a to 5. Finally we want a plus b. Give x the value 10 and Ben comes up with 16. On the first line he sees only the outer 1, so b gets 11.\n\nAlyssa objects. If the inner a covers the entire body, it must be the one we need for b. It hasn’t received its 5 yet. She wants an error. Eva thinks we can see perfectly well that a will be 5. Why not do that part first? Then b gets 15 and the answer is 20.\n\nEarlier, procedures for testing odd and even called each other. There’s good reason to have both names present from the start. The book reserves a place for each internal name, marks it unassigned and fills the places in order. When b goes looking, the mark is still there.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · The square is 100. What does the counter say?",
+      "keySentences": [
+        "The lazy evaluator keeps an argument expression and its calling environment together for compound procedures.",
+        "Primitive procedures require actual argument values.",
+        "Memoization attaches a result to a particular delayed computation."
+      ],
+      "keywords": [
+        "lazy evaluation",
+        "thunks",
+        "calling environment",
+        "memoization",
+        "side effects"
+      ],
+      "inspectionQuestions": [
+        "How can try return 1 with a division by zero as its second argument?",
+        "How many ticks does the counter get from the two appearances of x in a product?"
+      ],
+      "aiNarrative": "Offer try a zero and a division nobody has performed yet. The first argument is zero, so try returns 1. The division was 1 divided by 0. An evaluator that insists on both arguments up front would never have given try a chance to speak. Here the second argument goes unclaimed.\n\nNow enlist a little procedure called id. It gives back whatever you hand it and adds one to a counter each time it runs. Start the counter at zero. Ask the squaring procedure to square the result of calling id on 10. Its body multiplies x by x and both sides need numbers.\n\nThe first request for x sends id to work. It delivers 10. Store that answer in the waiting slot and the second request finds it there. The counter stays at 1. Leave the original computation in the slot and it runs again, ticking up to 2. Both products print as 100.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · Who brought the cat?",
+      "keySentences": [
+        "This evaluator tries alternatives in order and backs up to a choice with options left.",
+        "A successful answer comes with a way to look for the next one.",
+        "Backtracking past an ordinary assignment restores the previous value in this implementation."
+      ],
+      "keywords": [
+        "nondeterminism",
+        "choice points",
+        "backtracking",
+        "parsing",
+        "failure continuations"
+      ],
+      "inspectionQuestions": [
+        "What does “with the cat” attach to on each reading?",
+        "If the parser crossed off the words it used, how can it read them again?"
+      ],
+      "aiNarrative": "A professor lectures to a student. Somewhere in the picture there’s a cat. Where does the final phrase “with the cat” belong? On the first reading the parser attaches it to the act of lecturing, as if the professor had brought the cat along. Type try-again and the cat turns up beside the student.\n\nEach time the parser recognizes a word, it takes that word off the front of the list. To accept a complete sentence it must leave no words behind. Where can it possibly find those last few words for a second reading?\n\nWhen it hands over the first answer, it also keeps a route back. Retrace a step that changed the word list and the old list comes back. This time let the phrase describing the student take in a few more words. The sentence comes out complete again. The grammar admits both readings. The cat’s actual companion remains a mystery.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · Which meetings does Alyssa have on Wednesday?",
+      "keySentences": [
+        "Facts record individual meetings and a rule connects them to a person.",
+        "Repeated occurrences of one variable require compatible answers.",
+        "Unification can fill gaps on both sides of a comparison."
+      ],
+      "keywords": [
+        "assertions",
+        "pattern matching",
+        "rules",
+        "variable bindings",
+        "unification"
+      ],
+      "inspectionQuestions": [
+        "Which meeting belongs on Alyssa’s calendar before you even know her division?",
+        "Why does one blank after computer leave Louis out?"
+      ],
+      "aiNarrative": "Ben puts the division meetings and the company meeting into the database. Alyssa is unimpressed. On Wednesday morning she’d like to give her name and find out where she has to be that day. Must she still read through the schedule for every division?\n\nShe proposes a rule. Include every company meeting. Also find the division where she works and include its meetings. Follow the records in the book and you get the computer division at three in the afternoon and the whole company at four. Each appointment has a different reason to be on her calendar.\n\nA single dot matters when looking people up by division. Leave room for just one item after computer in a job title and you get four people, missing Louis. He has two words there, programmer and trainee. Put a dot before the variable so it can take the entire remaining list and the trainee appears alongside his colleagues.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · Should Oliver collect four salaries?",
+      "keySentences": [
+        "Several paths through one rule can establish the same answer.",
+        "A negative test rejects a current set of bindings if the subquery can succeed with them.",
+        "Each use of a rule gives its internal variables fresh identifiers."
+      ],
+      "keywords": [
+        "derivations",
+        "duplicate answers",
+        "negation as failure",
+        "rule variables",
+        "query evaluator"
+      ],
+      "inspectionQuestions": [
+        "If two of Oliver’s direct reports supervise others, why does his name appear four times?",
+        "Does a failed search for evidence that Ben is a baseball fan settle his taste in sports?"
+      ],
+      "aiNarrative": "Ask who supervises a supervisor and the query system returns five lines. Ben gets one. All four others belong to Oliver Warbucks. Ben has been thinking about adding a statistics feature that could total the salary attached to each result. A glance at that list suggests trouble before he even starts adding.\n\nFollow Oliver’s reporting lines downward. Through Ben you can reach three employees. Through Eben you reach one more. Each of the four paths proves that Oliver qualifies. To calculate payroll you need to recognize which lines describe the same person. Discarding duplicate salaries would shortchange two people who happen to earn the same amount.\n\nNow ask whether Ben is a baseball fan. The database is silent, so the search fails. That suffices for a negative test to succeed here. Read it as “Ben dislikes baseball” and you’ve just volunteered an opinion on Ben’s behalf.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Where can we put the remainder?",
+      "keySentences": [
+        "Data paths determine where values can travel and the controller decides when.",
+        "A register holding a return address lets many callers share a single instruction sequence.",
+        "Nested calls retrieve saved values in reverse order."
+      ],
+      "keywords": [
+        "data paths",
+        "controllers",
+        "registers",
+        "return addresses",
+        "stacks"
+      ],
+      "inspectionQuestions": [
+        "If a takes b before the division, where has the original dividend gone?",
+        "Why does the Fibonacci machine save the answer from its first recursive call?"
+      ],
+      "aiNarrative": "Put 206 and 40 in registers a and b. You want the next round to start with 40 and the remainder, 6. Copy the 40 into register a too soon and both boxes read 40. The 206 has gone and you still need it for the division.\n\nFollow the marble through the controller diagram. Leave the remainder in a third register, t. Now a can take b and b can take t. Keep going until the pair reads 2 and 0. The answer is in a. Each round can give up its old numbers for good.\n\nThe factorial machine still owes a multiplication when the smaller factorial comes back. It stacks the return address and then the multiplier, taking the multiplier back first. Fibonacci needs one more precaution. The second trip will write its answer in the very same register as the first, so the first answer needs somewhere to wait.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Which “here” does the machine jump to?",
+      "keySentences": [
+        "The assembler associates each label with a position in the instruction list.",
+        "It can locate a register in advance while leaving its contents to be read at execution time.",
+        "Total pushes and greatest stack depth count different things."
+      ],
+      "keywords": [
+        "simulator",
+        "assembler",
+        "labels",
+        "program counter",
+        "breakpoints"
+      ],
+      "inspectionQuestions": [
+        "What would each here in Exercise 5.8 put in a, and which does this version choose?",
+        "Has a changed yet if you stop just before the fourth instruction after test-b?"
+      ],
+      "aiNarrative": "An instruction says to jump to here. Look down the page and two places bear the label here. One puts 3 in register a, the other puts 4 there, and both jump to the end. Exercise 5.8 asks you to resist fixing the mistake long enough to predict the result.\n\nBefore the simulator starts, the assembler has already picked the labels out of the controller text and matched them with destinations. In the table it builds, the first occurrence wins. The machine leaves 3 in a. If you want the machine to complain about the ambiguity, building the table is a good time to do it.\n\nAlyssa would like to pause just before an instruction. Stop before the fourth one after test-b in the greatest common divisor machine. The program counter points at the assignment to a, but the register still holds its old value. One more step makes all the difference.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · A broken heart at the old address",
+      "keySentences": [
+        "Both parts of a pair occupy the same index in separate vectors.",
+        "Space occupied by pairs unreachable from the registers can be reclaimed.",
+        "When the scan catches up with the next free slot, every relocated pair has been examined."
+      ],
+      "keywords": [
+        "vectors",
+        "typed pointers",
+        "reachability",
+        "stop-and-copy collection",
+        "forwarding addresses"
+      ],
+      "inspectionQuestions": [
+        "Which of p5 and n4 in Figure 5.14 sends you looking for another pair of boxes?",
+        "When two paths lead to the same old pair, does the second visit require another copy?"
+      ],
+      "aiNarrative": "The list with three items and four leaves is back. Figure 5.14 spreads it across two rows of storage. Follow the outer list through indices 1, 2 and 4. The p5 at the top of column 1 sends you to index 5 for the little list inside. At n4 you can stop looking. Here you have the number 4 itself.\n\nWhen working memory fills up, this collector pauses the computation. All the pairs reachable from the registers have to move to a fresh area. Imagine two arrows pointing to the same pair. Copy it once for each arrow and a shared object quietly becomes two independent ones.\n\nSo a pair leaves something behind. Its first box gets a mark called a broken heart and its second box holds the new address. Follow the other arrow to the broken heart and you can redirect it immediately. A change made through either route will still be visible through the other.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Does the last expression need to come back?",
+      "keySentences": [
+        "This evaluator computes operands from left to right.",
+        "A compound procedure combines its definition environment with bindings for this call.",
+        "A tail call can use the stack temporarily without leaving an extra return record per round."
+      ],
+      "keywords": [
+        "explicit-control evaluator",
+        "argument lists",
+        "environments",
+        "tail recursion",
+        "stack depth"
+      ],
+      "inspectionQuestions": [
+        "Why must the evaluator recover the accumulated argument list after the last operand?",
+        "What would each guess leave behind if the final expression received the same treatment as all the others?"
+      ],
+      "aiNarrative": "A square root guess falls short of the test, so you pass an improved guess to the next round. Suppose that round finds the answer. What would the previous one do with it? There’s no multiplication waiting and no expression left to evaluate. The answer can go straight to whoever first asked for it.\n\nChapter 5 makes this a question of when to restore a register. Just before evaluating the last expression of a procedure body, the evaluator takes the original return address off the stack. Even if the last step calls the guessing procedure again, the destination is ready.\n\nThe authors write a tidier-looking version that treats every expression alike. Save registers, evaluate, come back and restore. You get the same square root, but now even the last step has to come back, solely to clean up after itself. Every additional guess adds another record waiting for that cleanup.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · How does 84 come first if 96 is evaluated first?",
+      "keySentences": [
+        "Each generated sequence has a destination for its result and a plan for where to go next.",
+        "A save depends on whether earlier code changes a register whose old value later code needs.",
+        "Generating code for a procedure body doesn’t mean entering it yet."
+      ],
+      "keywords": [
+        "target registers",
+        "linkage",
+        "instruction sequences",
+        "operand order",
+        "register preservation"
+      ],
+      "inspectionQuestions": [
+        "When compiling (f 84 96), what can you already tell and what must wait until the program runs?",
+        "If you restore val during an assignment, what have you just lost?"
+      ],
+      "aiNarrative": "Give f the arguments 84 and 96. Each time the interpreter runs this expression it recognizes a call and works its way to the end of the operand list. The compiler can see the two operands once and write the destinations into the instructions. Looking up which procedure f stands for can wait until execution.\n\nHere’s a surprise. The code this compiler produces evaluates 96 on the right first. It makes a list containing just that value. Next comes 84, which goes on the front. The first argument to f is still 84. If both operands changed the same variable, the order of evaluation could show through.\n\nThere’s another decision when joining instructions. Which old values deserve keeping? Even after a complicated calculation on the right of an assignment, you may need the original environment. Restore the result register val as well and you’ve just covered the new value with the old one.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Calling a compiled factorial at the familiar prompt",
+      "keySentences": [
+        "A compiled procedure pairs an entry point with the environment of its definition.",
+        "A lexical address counts frames to pass and names to skip within a frame.",
+        "The text lets interpreted code call compiled procedures and leaves the reverse direction as an exercise."
+      ],
+      "keywords": [
+        "compiled procedures",
+        "lexical addresses",
+        "compile-time environment",
+        "entry points",
+        "stack statistics"
+      ],
+      "inspectionQuestions": [
+        "Why does defining factorial send the machine straight past the multiplication?",
+        "The interpreter left the return address on the stack. Where does compiled code expect it?"
+      ],
+      "aiNarrative": "Figure 5.17 lays out the instructions for factorial. Yet the machine constructs a procedure, jumps right over all those instructions, installs the name factorial and reports ok. The multiplication can wait until somebody asks for a factorial.\n\nCompilation can also work out directions for finding a name. In another example the innermost frame holds y and z. One frame out come a through e, then x and y. So x has address (2,0). Pass two frames and take the first entry. You can know where to look before you know what value you’ll find there.\n\nBack at the prompt, ask for the factorial of 5. The interpreter moves the return address from the stack into the register the compiled procedure expects and enters the code it skipped earlier. Again the answer is 120. This call took 31 pushes and reached a depth of 14. Interpreting the same procedure took 144 pushes and reached 28.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Epilogue · What the Stack Remembers for Recursion",
+      "keySentences": [
+        "Recursive factorial saves the old n and return location before a call.",
+        "The Fibonacci machine must preserve the first result while it performs the second recursive call.",
+        "A stack restores pending work in last-in, first-out order."
+      ],
+      "keywords": [
+        "recursion",
+        "factorial",
+        "Fibonacci",
+        "stack",
+        "register machines"
+      ],
+      "inspectionQuestions": [
+        "Why must the factorial machine save the old n and the return location?",
+        "What result must be saved before the second Fibonacci recursion?"
+      ],
+      "aiNarrative": "To calculate a factorial, the machine cannot simply reduce n to one. After each recursive call it still has to multiply by the old n and know where to return. The register machine saves that n and return location on a stack, then restores them in reverse order when the smaller problem is done.\n\nFibonacci adds another complication. After the first recursive call returns, a second call remains. Before setting out again, the machine must preserve the first result; only when the second result returns can the two be added. The stack holds more than numbers: it holds work the computation still owes.\n\nFrom writing a recursive procedure to arranging saves and restores by hand, the book shows one idea at different levels. Look again at a neat function call and ask: when this call finishes, what is waiting for its result?",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

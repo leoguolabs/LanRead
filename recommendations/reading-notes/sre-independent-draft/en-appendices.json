@@ -1,0 +1,50 @@
+[
+  {
+    "chapterTitle": "Appendix A · Availability Table",
+    "keywords": ["availability", "downtime", "request success"],
+    "inspectionQuestions": ["How does one more decimal place change the allowed downtime?", "What can a time-based measure miss during a partial outage?"],
+    "keySentences": ["An availability target can be translated into an unavailable time budget.", "Higher availability leaves less room for interruption.", "Request success can be useful when failures are partial or traffic varies."],
+    "aiNarrative": "The difference between 99.9% and 99.99% looks like one decimal place, but it reduces the allowed unavailable time tenfold. The table expresses several targets over periods such as a month or a year.\n\nThat translation treats availability as time. If only some replicas fail, or demand changes substantially during the day, equal lengths of interruption may affect different numbers of users.\n\nA request-based success measure can add another perspective. Whichever measure a team uses, it needs a clear population and an understanding of the impact behind the number.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Appendix B · Best Practices for Production Services",
+    "keywords": ["configuration validation", "staged rollout", "capacity margin"],
+    "inspectionQuestions": ["How can a service respond safely to suspicious new configuration?", "Why should configuration changes be monitored and rolled out in stages?"],
+    "keySentences": ["Validating input and retaining a known-good state can limit configuration failures.", "Staged rollout, monitoring and rollback apply to configuration as well as code.", "Capacity, overload protection and sustainable on-call work belong in the same discussion."],
+    "aiNarrative": "An empty configuration file is accepted and a DNS service begins returning failures. In another historical example, an overly broad rule marks ordinary sites as dangerous. Configuration can change a service as dramatically as executable code.\n\nThe appendix recommends checking syntax and implausible changes, retaining a previous usable state when new data is suspect, and alerting an operator. Code and configuration should both move through monitored stages with a practical way to roll back.\n\nOther recommendations connect the book's themes: user-centered objectives, capacity for maintenance and failures, overload protection, and engineering time for on-call teams. The staffing and redundancy examples reflect the authors' setting and need local evaluation.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Appendix C · Example Incident State Document",
+    "keywords": ["incident status", "command roles", "handoff"],
+    "inspectionQuestions": ["Why put the current commander and status where responders can find them quickly?", "How do exit criteria help a team decide whether recovery is complete?"],
+    "keySentences": ["The example records status, command roles, outstanding work and a timeline.", "Exit criteria include both the content update and sustained service performance.", "The record needs updates as the incident and its owners change."],
+    "aiNarrative": "A fictional Shakespeare search service is in cascading failure. The document begins with the current status and the people coordinating the response, so a newcomer can find the command structure without reconstructing a long chat.\n\nIt lists completed indexing work, emergency resources and remaining tasks. The exit criteria require both an updated corpus and a sustained return to the service's availability and latency targets.\n\nThe latest actions appear in a timeline. This is a working document for an active incident; a later postmortem can add a fuller account of impact, causes and preventive work.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Appendix D · Example Postmortem",
+    "keywords": ["resource leak", "cascading failure", "action items"],
+    "inspectionQuestions": ["How did the traffic surge and search bug combine to cause the outage?", "Why record what went well and where the team was lucky as well as what went wrong?"],
+    "keySentences": ["A fictional surge exposed a resource leak when searches missed the corpus.", "Responders updated the index, added capacity and restored traffic gradually.", "The review assigns owners to fixes, exercises and preventive work."],
+    "aiNarrative": "News of a newly discovered sonnet sends readers to Shakespeare search, but the sonnet is not yet in the index. Searches for a new term trigger a resource leak. The sudden traffic and the latent defect combine into a cascading failure. The book uses this fictional incident to demonstrate a postmortem.\n\nResponders temporarily direct traffic to a sacrificial cluster, update the index and add capacity before gradually restoring traffic. An order-of-magnitude error in an early capacity estimate forces them to adjust the plan.\n\nThe review records the timeline, impact, effective actions and fortunate circumstances. Follow-up work includes fixing the leak, testing cascading failure and adding load shedding, with named owners responsible for progress.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Appendix E · Launch Coordination Checklist",
+    "keywords": ["dependencies", "capacity", "launch readiness"],
+    "inspectionQuestions": ["Why examine external dependencies as well as internal services before launch?", "What recovery preparations belong alongside a capacity test?"],
+    "keySentences": ["The checklist covers architecture, capacity, recovery, monitoring and security.", "Automation, growth, external dependencies and scheduling also affect launch risk.", "Teams need to apply checklist questions to their own service."],
+    "aiNarrative": "A small visible feature can depend on several services, a network path and an outside provider. The launch checklist begins by asking teams to understand that architecture and the requests that pass through it.\n\nCapacity planning considers launch spikes as well as normal demand. Teams also examine machine and cluster failures, monitoring, backup and restoration, security, configuration changes and staged rollout.\n\nGrowth, partner systems and the timing of the launch add further questions. The checklist is a starting point for discussion. Each service has its own users and dependencies, so each item needs a concrete answer in that context.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Appendix F · Example Production Meeting Minutes",
+    "keywords": ["service metrics", "alert review", "follow-up"],
+    "inspectionQuestions": ["Why revisit an incident in a production meeting after service has recovered?", "How should a team consider risk when adjusting a noisy alert?"],
+    "keySentences": ["The minutes review outages, alerts, planned changes and service metrics.", "The team tracks earlier actions and assigns owners to new ones.", "An alert threshold change needs to be considered alongside ongoing investigation and risk."],
+    "aiNarrative": "After the fictional Shakespeare search incident, the team reviews the resource leak, the traffic surge and the fix already deployed. The outage consumed the availability budget, so the group also discusses the consequences for releases.\n\nThe meeting examines a recurring alert, upcoming data-center maintenance, borrowed capacity and service latency and availability. The team records a threshold adjustment while investigation of the replication delay continues.\n\nNew actions have owners: one person will adjust monitoring, another will return temporary capacity. At the next meeting, the team can check whether those actions happened and whether the service remains healthy.",
+    "structure": []
+  }
+]

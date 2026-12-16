@@ -1,0 +1,37 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "第二卷第 22 章 · 交流电路与无穷长的梯子",
+    "keywords": ["交流电路", "复阻抗", "滤波器", "传输线"],
+    "inspectionQuestions": ["只有理想电感和电容的无穷长电路，为什么从入口看可以表现出电阻？", "交流信号通过不同电路元件时，幅度和相位会怎样变化？"],
+    "keySentences": ["在线性正弦稳态下，复阻抗可以同时记录电压电流的幅度关系与相位差。", "理想电感和电容储存并返回能量，电阻则消耗平均功率。", "无穷长理想梯形电路可把能量向远处传走，因此入口可能表现出电阻性。"],
+    "aiNarrative": "交流电流不断改变方向，电压和电流的峰值也未必同时到来。费曼用复阻抗把幅度和相位放在同一个计算里，再通过基尔霍夫规则组合电阻、电感、电容和信号源。这种简洁写法依赖线性正弦稳态等条件。\n\n理想电感和电容可以先储存能量，再把它交还电路；电阻则消耗平均功率。现在把电感和电容接成一架无穷长的梯子。入口看起来竟可能像接了电阻：能量沿梯子一直向远处传播，并不需要每个元件都把能量变成热。\n\n梯子的结构还会让某些频率容易通过，让另一些受到抑制。滤波器和传输线于是有了共同的故事。加入晶体管等有源元件时，也要把供电算进系统，不能让放大的能量凭空出现。"
+  },
+  "en": {
+    "chapterTitle": "Volume II, Chapter 22 · AC circuits and an infinite ladder",
+    "keywords": ["AC circuits", "complex impedance", "filters", "transmission lines"],
+    "inspectionQuestions": ["Why can an infinite circuit made only of ideal inductors and capacitors look resistive at its input?", "How do amplitude and phase change as an AC signal passes through different circuit elements?"],
+    "keySentences": ["In linear sinusoidal steady state, complex impedance records both amplitude relationships and phase differences.", "Ideal inductors and capacitors store and return energy, while resistance dissipates average power.", "An infinite ideal ladder can carry energy away, making its input appear resistive."],
+    "aiNarrative": "Alternating current continually changes direction, and voltage and current peaks need not arrive together. Feynman uses complex impedance to keep amplitude and phase in one calculation, then combines resistors, inductors, capacitors and sources with Kirchhoff’s rules. This compact description relies on conditions such as linear sinusoidal steady state.\n\nIdeal inductors and capacitors can store energy and return it to the circuit; resistance dissipates average power. Now connect inductors and capacitors into an infinite ladder. Its input can look resistive because energy travels away along the ladder indefinitely, not because each element turns it into heat.\n\nThe ladder’s structure can pass some frequencies while suppressing others. Filters and transmission lines thus share a story. Add an active element such as a transistor and the power supply belongs in the system too: amplified energy does not appear from nowhere."
+  },
+  "ja": {
+    "chapterTitle": "第 II 巻 第 22 章 · 交流回路と無限のはしご",
+    "keywords": ["交流回路", "複素インピーダンス", "フィルター", "伝送線路"],
+    "inspectionQuestions": ["理想的なインダクターとコンデンサーだけからなる無限回路が、入口から抵抗のように見えるのはなぜだろう？", "交流信号がさまざまな回路素子を通るとき、振幅と位相はどう変わるだろう？"],
+    "keySentences": ["線形な正弦波定常状態では、複素インピーダンスが振幅の関係と位相差を同時に表す。", "理想的なインダクターとコンデンサーはエネルギーを蓄えて返し、抵抗は平均電力を消費する。", "無限の理想はしご回路はエネルギーを遠方へ運ぶため、入口が抵抗性に見えうる。"],
+    "aiNarrative": "交流電流は向きを変え続け、電圧と電流の山が同時に来るとも限らない。ファインマンは複素インピーダンスで振幅と位相を一つの計算に収め、キルヒホッフの法則で抵抗、インダクター、コンデンサー、電源を組み合わせる。この簡潔な記述には線形な正弦波定常状態などの条件がある。\n\n理想的なインダクターとコンデンサーはエネルギーを蓄えて回路へ返し、抵抗は平均電力を消費する。今度はインダクターとコンデンサーを無限のはしご状につないでみよう。入口が抵抗のように見えることがある。エネルギーがはしごを遠方へ伝わり続けるためで、各素子が熱に変える必要はない。\n\nはしごの構造によって、通りやすい周波数と抑えられる周波数が生まれる。フィルターと伝送線路はここでつながる。トランジスターのような能動素子を加えるときは、電源も系に含めよう。増幅されたエネルギーは無から現れない。"
+  },
+  "ko": {
+    "chapterTitle": "제2권 22장 · 교류 회로와 끝없는 사다리",
+    "keywords": ["교류 회로", "복소 임피던스", "필터", "전송선"],
+    "inspectionQuestions": ["이상적인 인덕터와 축전기만으로 만든 무한 회로가 입력에서 저항처럼 보일 수 있는 이유는 무엇일까?", "교류 신호가 서로 다른 회로 소자를 지날 때 진폭과 위상은 어떻게 달라질까?"],
+    "keySentences": ["선형 사인파 정상 상태에서 복소 임피던스는 진폭 관계와 위상차를 함께 나타낸다.", "이상적인 인덕터와 축전기는 에너지를 저장했다 돌려주고 저항은 평균 전력을 소모한다.", "무한한 이상적 사다리 회로는 에너지를 멀리 전달해 입력이 저항성으로 보일 수 있다."],
+    "aiNarrative": "교류 전류는 방향을 계속 바꾸며 전압과 전류의 꼭대기가 반드시 동시에 오지는 않는다. 파인만은 복소 임피던스로 진폭과 위상을 한 계산에 담고 키르히호프 법칙으로 저항, 인덕터, 축전기와 전원을 조합한다. 이 간결한 표현은 선형 사인파 정상 상태 같은 조건에 의존한다.\n\n이상적인 인덕터와 축전기는 에너지를 저장했다 회로에 돌려줄 수 있고, 저항은 평균 전력을 소모한다. 이제 인덕터와 축전기를 끝없는 사다리처럼 연결해 보자. 입력이 저항처럼 보일 수 있다. 에너지가 사다리를 따라 계속 멀리 전파되기 때문이지 각 소자가 열을 내기 때문은 아니다.\n\n사다리의 구조는 어떤 주파수는 통과시키고 다른 주파수는 억제할 수 있다. 필터와 전송선이 여기서 연결된다. 트랜지스터 같은 능동 소자를 넣으면 전원도 계에 포함해야 한다. 증폭된 에너지는 아무 데서나 생기지 않는다."
+  },
+  "hi": {
+    "chapterTitle": "खंड II, अध्याय 22 · प्रत्यावर्ती परिपथ और अनंत सीढ़ी",
+    "keywords": ["प्रत्यावर्ती परिपथ", "सम्मिश्र प्रतिबाधा", "फिल्टर", "संचरण रेखा"],
+    "inspectionQuestions": ["केवल आदर्श प्रेरकों और संधारित्रों से बना अनंत परिपथ प्रवेश पर प्रतिरोध जैसा क्यों दिख सकता है?", "प्रत्यावर्ती संकेत अलग परिपथ अवयवों से गुजरते समय आयाम और फेज में कैसे बदलता है?"],
+    "keySentences": ["रैखिक साइन तरंग की स्थिर अवस्था में सम्मिश्र प्रतिबाधा आयाम संबंध और फेज अंतर दोनों दर्ज करती है।", "आदर्श प्रेरक और संधारित्र ऊर्जा संचित करके लौटाते हैं, जबकि प्रतिरोध औसत शक्ति खर्च करता है।", "अनंत आदर्श सीढ़ी ऊर्जा दूर ले जा सकती है, जिससे उसका प्रवेश प्रतिरोधी दिखाई दे सकता है।"],
+    "aiNarrative": "प्रत्यावर्ती धारा लगातार दिशा बदलती है और वोल्टेज व धारा की चोटियां जरूरी नहीं कि साथ आएं। फाइनमैन सम्मिश्र प्रतिबाधा से आयाम और फेज को एक ही गणना में रखते हैं, फिर किरखॉफ के नियमों से प्रतिरोधक, प्रेरक, संधारित्र और स्रोत जोड़ते हैं। यह संक्षिप्त वर्णन रैखिक साइन तरंग की स्थिर अवस्था जैसी शर्तों पर निर्भर है।\n\nआदर्श प्रेरक और संधारित्र ऊर्जा संचित करके परिपथ को लौटा सकते हैं; प्रतिरोध औसत शक्ति खर्च करता है। अब प्रेरकों और संधारित्रों को अनंत सीढ़ी की तरह जोड़ें। उसका प्रवेश प्रतिरोध जैसा दिख सकता है, क्योंकि ऊर्जा सीढ़ी पर लगातार दूर जाती रहती है; हर अवयव को उसे ऊष्मा में बदलना जरूरी नहीं।\n\nसीढ़ी की बनावट कुछ आवृत्तियों को गुजरने और दूसरी को दबने दे सकती है। फिल्टर और संचरण रेखा की कहानी यहां जुड़ती है। ट्रांजिस्टर जैसा सक्रिय अवयव जोड़ें तो विद्युत आपूर्ति भी तंत्र में गिननी होगी। प्रवर्धित ऊर्जा कहीं से अपने आप नहीं आती।"
+  }
+}

@@ -1,0 +1,393 @@
+[
+  {
+    "case": "short_en_to_zh",
+    "feature": "translate",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 601,
+    "max_tokens": 480,
+    "timestamp_utc": "2026-10-13T04:55:49Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 146,
+      "completion_tokens": 71,
+      "total_tokens": 217,
+      "completion_tokens_details": {
+        "text_tokens": 71
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 146
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-1fb75d8a-b2fb-4534-8865-b701c43f8838",
+    "finish_reason": "stop",
+    "output": "阅读艰深的书籍时，若能区分“观察”与“解读”，便会轻松许多。首先，明确作者试图回答的核心问题；接着梳理其主张及支撑这些主张的证据。生动的例子虽能阐释某种机制，却不足以证明该机制发生的频率。遇到存疑之处，不妨简要记录，待读完下一节后再行回顾。",
+    "cost_cny_catalog": 0.0001712,
+    "latency_seconds": 4.6
+  },
+  {
+    "case": "long_zh_to_en",
+    "feature": "translate",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 5597,
+    "max_tokens": 480,
+    "timestamp_utc": "2026-10-13T04:55:54Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 3110,
+      "completion_tokens": 99,
+      "total_tokens": 3209,
+      "completion_tokens_details": {
+        "text_tokens": 99
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 3110
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-b0301e2d-22fc-457c-94f7-b347108530e4",
+    "finish_reason": "stop",
+    "output": "When reading complex material, readers should distinguish between facts, inferences, and value judgments. First, identify the question the author is trying to answer, then note the relationship between arguments and evidence. While a single vivid case can illustrate a mechanism, it cannot prove how frequently that mechanism occurs. When comparing two explanations, examine the sample selection, measurement methods, and counterexamples. Reading speed is not the only goal; being able to restate the argument and identify unresolved issues is far more important.",
+    "cost_cny_catalog": 0.00082,
+    "latency_seconds": 4.49
+  },
+  {
+    "case": "short_en_to_zh",
+    "feature": "explain",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 648,
+    "max_tokens": 520,
+    "timestamp_utc": "2026-10-13T04:55:58Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 164,
+      "completion_tokens": 69,
+      "total_tokens": 233,
+      "completion_tokens_details": {
+        "text_tokens": 69
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 164
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-be0f0e52-ef88-4ab4-9474-1eee18d8cded",
+    "finish_reason": "stop",
+    "output": "这段文字建议通过区分观察与解读来更轻松地阅读难懂书籍。\n\n- 首先明确作者试图回答的核心问题，并梳理其主张及支撑证据。\n- 注意生动例子仅能解释机制，无法证明该机制发生的频率。\n- 记录阅读中的不确定之处，待后续章节再行回顾。",
+    "cost_cny_catalog": 0.0001708,
+    "latency_seconds": 3.8
+  },
+  {
+    "case": "long_zh_to_en",
+    "feature": "explain",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 5644,
+    "max_tokens": 520,
+    "timestamp_utc": "2026-10-13T04:56:02Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 3128,
+      "completion_tokens": 93,
+      "total_tokens": 3221,
+      "completion_tokens_details": {
+        "text_tokens": 93
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 3128
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-772e0883-39c2-406b-9391-6b1506dfe21e",
+    "finish_reason": "stop",
+    "output": "This passage outlines essential critical reading strategies for analyzing complex texts effectively.\n\n*   **Categorize Content:** Distinguish between facts, inferences, and value judgments to understand the author's argument structure.\n*   **Evaluate Evidence:** Recognize that single anecdotes illustrate mechanisms but do not prove frequency; compare competing explanations by checking samples and counterexamples.\n*   **Prioritize Understanding:** Focus on comprehending and restating arguments rather than just reading speed.",
+    "cost_cny_catalog": 0.0008116,
+    "latency_seconds": 7.6
+  },
+  {
+    "case": "short_en_to_zh",
+    "feature": "ask",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 673,
+    "max_tokens": 620,
+    "timestamp_utc": "2026-10-13T04:56:10Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 167,
+      "completion_tokens": 21,
+      "total_tokens": 188,
+      "completion_tokens_details": {
+        "text_tokens": 21
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 167
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-b664153e-9e1e-4027-ab9e-cae70e25e9e8",
+    "finish_reason": "stop",
+    "output": "因为一个生动的例子虽然能解释机制是如何运作的，但它本身无法证明该机制发生的频率。",
+    "cost_cny_catalog": 7.54e-05,
+    "latency_seconds": 4.84
+  },
+  {
+    "case": "long_zh_to_en",
+    "feature": "ask",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 5669,
+    "max_tokens": 620,
+    "timestamp_utc": "2026-10-13T04:56:15Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 3131,
+      "completion_tokens": 32,
+      "total_tokens": 3163,
+      "completion_tokens_details": {
+        "text_tokens": 32
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 3131
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-d178f5b5-d689-4011-a8d6-78f9e6534500",
+    "finish_reason": "stop",
+    "output": "A single example cannot establish frequency because, while it can explain how a mechanism works, one case does not provide enough data to show how often that mechanism occurs.",
+    "cost_cny_catalog": 0.0006902000000000001,
+    "latency_seconds": 6.47
+  },
+  {
+    "case": "summary_known_probe",
+    "feature": "summary_probe",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 224,
+    "max_tokens": 8,
+    "timestamp_utc": "2026-10-13T04:56:21Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 72,
+      "completion_tokens": 1,
+      "total_tokens": 73,
+      "completion_tokens_details": {
+        "text_tokens": 1
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 72
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-83c044a7-dd95-44e5-8bba-ccb5f13cb250",
+    "finish_reason": "stop",
+    "output": "YES",
+    "cost_cny_catalog": 1.64e-05,
+    "latency_seconds": 3.93
+  },
+  {
+    "case": "summary_known",
+    "feature": "summary",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 414,
+    "max_tokens": 2000,
+    "timestamp_utc": "2026-10-13T04:56:25Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 169,
+      "completion_tokens": 169,
+      "total_tokens": 338,
+      "completion_tokens_details": {
+        "text_tokens": 169
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 169
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-5fe12fae-37cd-4284-9118-8ae9b1a421bb",
+    "finish_reason": "stop",
+    "output": "《傲慢与偏见》是简·奥斯汀的经典之作，通过伊丽莎白与达西的婚恋故事，生动描绘了19世纪英国乡绅社会的世态人情。小说核心观点在于批判以金钱和地位为导向的婚姻观，强调理性与情感平衡的重要性。作品以幽默笔触揭示人性弱点，指出“傲慢”与“偏见”如何阻碍人际理解。其阅读价值在于对人性深刻的洞察及精妙的叙事艺术，至今仍能引发读者对自我认知与社会关系的思考。\n\n• 探讨理性与情感的冲突，主张婚姻应建立在相互尊重与真爱之上\n• 刻画伊丽莎白独立智慧的形象，展现女性自我意识的觉醒\n• 讽刺当时社会对财富阶层的盲目崇拜及阶级固化现象\n• 揭示第一印象的误导性，强调沟通与自省在人际关系中的关键作用",
+    "cost_cny_catalog": 0.00037180000000000004,
+    "latency_seconds": 6.35
+  },
+  {
+    "case": "summary_unknown_probe",
+    "feature": "summary_probe",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 249,
+    "max_tokens": 8,
+    "timestamp_utc": "2026-10-13T04:56:31Z",
+    "status": "error",
+    "error": "Remote end closed connection without response",
+    "latency_seconds": 15.66
+  },
+  {
+    "case": "summary_unknown",
+    "feature": "summary",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 3755,
+    "max_tokens": 2000,
+    "timestamp_utc": "2026-10-13T04:56:47Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 1990,
+      "completion_tokens": 164,
+      "total_tokens": 2154,
+      "completion_tokens_details": {
+        "text_tokens": 164
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 1990
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-5b2a40ad-4aed-4790-8c9d-5cd74cc29c35",
+    "finish_reason": "stop",
+    "output": "本书《LanRead Credit QA 2026 - Evidence and Reading》聚焦于复杂材料的深度阅读策略，核心在于引导读者精准区分事实、推断与价值判断。书中强调，阅读目标不应仅停留在速度，而应致力于复述论证逻辑并识别未决问题。通过剖析论点与证据的关系，警示单一案例无法证明频率，并提倡在比较解释时严格审视样本与方法，从而提升批判性思维与证据评估能力。\n\n• 区分事实、推断与价值判断是理解复杂材料的基础。\n• 单个生动案例可解释机制，但不足以证明其发生频率。\n• 比较不同解释时，需重点检查样本选择、测量方法及反例。\n• 阅读的核心价值在于复述论证逻辑及指出尚未解决的问题。",
+    "cost_cny_catalog": 0.000726,
+    "latency_seconds": 5.41
+  },
+  {
+    "case": "skimming_known_probe",
+    "feature": "skimming_probe",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 429,
+    "max_tokens": 8,
+    "timestamp_utc": "2026-10-13T04:56:53Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 113,
+      "completion_tokens": 1,
+      "total_tokens": 114,
+      "completion_tokens_details": {
+        "text_tokens": 1
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 113
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-a66965d3-c916-4003-a97e-093b566764df",
+    "finish_reason": "stop",
+    "output": "YES",
+    "cost_cny_catalog": 2.46e-05,
+    "latency_seconds": 3.49
+  },
+  {
+    "case": "skimming_known",
+    "feature": "skimming",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 1728,
+    "max_tokens": 1200,
+    "timestamp_utc": "2026-10-13T04:56:56Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 418,
+      "completion_tokens": 519,
+      "total_tokens": 937,
+      "completion_tokens_details": {
+        "text_tokens": 519
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 418
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-4fbda3dc-8709-409c-afa1-ab5d8a09747f",
+    "finish_reason": "stop",
+    "output": "{\n  \"chapterTitle\": \"第一章\",\n  \"readingGoal\": \"揭示《傲慢与偏见》开篇的叙事架构、核心论点及引导深入阅读的提问。\",\n  \"structure\": [\n    {\n      \"label\": \"开篇钩子\",\n      \"insight\": \"以反讽口吻确立全书基调：'凡是有钱的单身汉，总想娶位太太'，瞬间构建社会期待与个体现实之间的张力。\"\n    },\n    \"label\": \"论证高峰\",\n    \"insight\": \"班纳特夫妇对话展现性格冲突：丈夫的冷嘲热讽与妻子的焦虑功利形成鲜明对比，推动情节进入具体情境。\"\n    \"label\": \"转折信号\",\n    \"insight\": \"引入宾利先生这一关键变量，打破贝内特家原有的平静，为后续社交舞会与人物命运交织埋下伏笔。\"\n  ],\n  \"keySentences\": [\n    \"凡是有钱的单身汉，总想娶位太太，这是一条举世公认的真理。\",\n    \"你若是真心想把女儿嫁出去，就该去拜访这位新来的邻居。\",\n    \"他是个有钱人，而且据说每年有四五千英镑的收入。\"\n  ],\n  \"keywords\": [\n    \"婚姻市场\",\n    \"社会阶级\",\n    \"反讽叙事\",\n    \"经济理性\",\n    \"家庭动态\"\n  ],\n  \"inspectionQuestions\": [\n    \"作者如何通过第一句反讽奠定整部小说的批判基调？\",\n    \"班纳特夫妇的对话如何预示了后续关于婚姻与金钱的核心冲突？\"\n  ],\n  \"aiNarrative\": \"第一章如同一座精密的钟表，以一句**反讽叙事**的格言开启，迅速将读者拉入19世纪英国乡村的**婚姻市场**。叙事骨架清晰：从普遍真理切入，过渡到班纳特夫妇的具体互动，最终由**经济理性**驱动的情节转折（宾利先生的到来）引爆悬念。作者并未急于展开故事，而是先搭建舞台——通过夫妻间的性格反差，揭示了当时社会对女性命运的**社会阶级**束缚。这一章不仅是故事的起点，更是对人性与制度的微型解剖，为后续伊丽莎白与达西的交锋埋下伏笔。阅读时，应重点关注对话中的潜台词与叙述者的声音，而非仅关注事件本身。\",\n  \"estimatedMinutes\": 3\n}",
+    "cost_cny_catalog": 0.0011216,
+    "json_valid": false,
+    "latency_seconds": 15.58
+  },
+  {
+    "case": "skimming_unknown_short_probe",
+    "feature": "skimming_probe",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 455,
+    "max_tokens": 8,
+    "timestamp_utc": "2026-10-13T04:57:12Z",
+    "status": "error",
+    "error": "Remote end closed connection without response",
+    "latency_seconds": 15.82
+  },
+  {
+    "case": "skimming_unknown_short",
+    "feature": "skimming",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 2113,
+    "max_tokens": 1200,
+    "timestamp_utc": "2026-10-13T04:57:28Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 493,
+      "completion_tokens": 503,
+      "total_tokens": 996,
+      "completion_tokens_details": {
+        "text_tokens": 503
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 493
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-5933eb70-e3d5-4c77-a94d-faf0f4d86ee0",
+    "finish_reason": "stop",
+    "output": "{\n  \"chapterTitle\": \"Evidence 1\",\n  \"readingGoal\": \"揭示论证架构、核心论点、逻辑转折及深入研读的入门问题\",\n  \"structure\": [\n    {\n      \"label\": \"开篇钩子：观察与阐释分离\",\n      \"insight\": \"提出阅读难书的关键策略：将客观观察与主观阐释剥离，为后续分析奠定方法论基础。\"\n    },\n    {\n      \"label\": \"论证高峰：证据的局限性\",\n      \"insight\": \"指出生动案例虽能解释机制，但无法独立确立该机制发生的频率或普遍性，强调证据需量化支撑。\"\n    },\n    {\n      \"label\": \"收尾信号：动态笔记法\",\n      \"insight\": \"建议记录不确定性并留待后续章节回看，构建循环递进的阅读节奏而非线性死读。\"\n    }\n  ],\n  \"keySentences\": [\n    \"阅读一本难书更容易的方法是读者将观察与阐释分开。\",\n    \"生动的例子可以解释一个机制，但它本身不能确立该机制发生的频率。\",\n    \"对不确定性做简短记录，并在阅读下一节后再回头处理。\"\n  ],\n  \"keywords\": [\n    \"观察与阐释分离\",\n    \"证据频率\",\n    \"机制解释\",\n    \"动态笔记\",\n    \"作者意图\"\n  ],\n  \"inspectionQuestions\": [\n    \"作者试图回答的核心问题是什么？\",\n    \"本章如何界定‘证据’在建立主张时的有效边界？\",\n    \"面对不确定性，作者建议采取何种具体的阅读行动？\"\n  ],\n  \"aiNarrative\": \"本章作为《证据 1》的开篇，迅速确立了**略读模式**的核心骨架：首先通过**观察与阐释分离**的策略，引导读者跳出细节泥潭，直击作者意图。随后，论证进入关键转折点，明确指出**生动例子**仅能解释**机制**，却无法替代对**证据频率**的统计验证，这是区分故事与事实的分水岭。最后，以**动态笔记**作为收尾信号，鼓励读者标记**不确定性**并延续至后续章节。整体逻辑从方法论切入，经批判性审视，落脚于实操技巧，为深度研读构建了清晰的认知路径。\",\n  \"estimatedMinutes\": 3\n}",
+    "cost_cny_catalog": 0.0011045999999999999,
+    "json_valid": true,
+    "required_keys_present": true,
+    "latency_seconds": 12.21
+  },
+  {
+    "case": "skimming_unknown_long_probe",
+    "feature": "skimming_probe",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 455,
+    "max_tokens": 8,
+    "timestamp_utc": "2026-10-13T04:57:40Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 121,
+      "completion_tokens": 1,
+      "total_tokens": 122,
+      "completion_tokens_details": {
+        "text_tokens": 1
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 121
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-085da35c-80c2-459c-a72b-ec24a429ef41",
+    "finish_reason": "stop",
+    "output": "NO",
+    "cost_cny_catalog": 2.6200000000000003e-05,
+    "latency_seconds": 6.06
+  },
+  {
+    "case": "skimming_unknown_long",
+    "feature": "skimming",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 28704,
+    "max_tokens": 1200,
+    "timestamp_utc": "2026-10-13T04:57:46Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 15618,
+      "completion_tokens": 611,
+      "total_tokens": 16229,
+      "completion_tokens_details": {
+        "text_tokens": 611
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 15618
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-5bf21006-ff21-467a-8395-60dc478b83c4",
+    "finish_reason": "stop",
+    "output": "{\n  \"chapterTitle\": \"证据 2\",\n  \"readingGoal\": \"暴露章节架构、核心论点、逻辑转折及深度研读的入门问题，而非陷入细节。\",\n  \"structure\": [\n    {\n      \"label\": \"开篇钩子：认知分层\",\n      \"insight\": \"确立阅读复杂材料的首要原则：严格区分事实、推断与价值判断，这是批判性思维的基石。\"\n    },\n    {\n      \"label\": \"论证核心：问题驱动\",\n      \"insight\": \"指出读者应首先锁定作者试图回答的核心问题，并梳理论点与证据之间的逻辑链条。\"\n    },\n    {\n      \"label\": \"关键转折：案例的局限\",\n      \"insight\": \"揭示单个生动案例仅能解释机制（How），却无法证明频率（How often），警示以偏概全的风险。\"\n    },\n    {\n      \"label\": \"方法论高峰：比较验证\",\n      \"insight\": \"提出在比较两种解释时，必须审查样本选择、测量方法及反例，以确保结论的稳健性。\"\n    },\n    {\n      \"label\": \"收尾信号：目标重定义\",\n      \"insight\": \"重新定义阅读成功的标准：不在于速度，而在于能否复述论证并精准指出尚未解决的问题。\"\n    }\n  ],\n  \"keySentences\": [\n    \"阅读复杂材料时，读者应区分事实、推断与价值判断。\",\n    \"单个生动案例可以解释机制，但不能证明该机制出现的频率。\",\n    \"阅读速度不是唯一目标，能否复述论证并指出尚未解决的问题更加重要。\"\n  ],\n  \"keywords\": [\n    \"事实与推断\",\n    \"机制与频率\",\n    \"样本选择\",\n    \"论证复述\",\n    \"未解问题\"\n  ],\n  \"inspectionQuestions\": [\n    \"作者如何界定事实、推断与价值判断的边界？\",\n    \"为什么单个案例不足以支撑普遍性的频率结论？\",\n    \"在阅读结束时，我能否清晰复述作者的论证路径并列出其遗留问题？\"\n  ],\n  \"aiNarrative\": \"本章虽篇幅短小但密度极高，构建了一套严谨的**证据评估框架**。开篇即通过**事实与推断**的切割，为后续分析奠定认知基础。随后，文本迅速转入核心陷阱：**机制解释**不等于**频率证明**，这一转折警示读者警惕“生动案例”的误导。在方法论层面，作者强调通过审查**样本选择**和**反例**来比较不同解释，体现了科学思维的严谨性。最后，章节以**论证复述**和**未解问题**作为阅读成效的最终标尺，将阅读从被动接收转化为主动的批判性对话。\",\n  \"estimatedMinutes\": 3\n}",
+    "cost_cny_catalog": 0.004345600000000001,
+    "json_valid": true,
+    "required_keys_present": true,
+    "latency_seconds": 11.62
+  }
+]

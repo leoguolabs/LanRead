@@ -65,16 +65,18 @@ final class DataBackupService {
     func importReadingData(from url: URL, context: NSManagedObjectContext) async throws -> ReadingDataImportResult {
         DebugLogger.info("DataBackupService: 开始导入阅读数据 - \(url.lastPathComponent)")
         let data = try Data(contentsOf: url)
-        let backup = try decodeReadingDataBackup(from: data)
+        let (backup, notes) = try decodeReadingDataBackup(from: data)
         
         return try await context.perform {
             let fetch: NSFetchRequest<Book> = Book.fetchRequest()
             let books = try context.fetch(fetch)
-            let bookMap = Dictionary(uniqueKeysWithValues: books.map { ($0.checksum, $0) })
+            let bookMap = Dictionary(books.map { ($0.checksum, $0) }, uniquingKeysWith: { first, _ in first })
             
             var matchedBooks = 0
             var updatedProgress = 0
             var updatedBookmarks = 0
+            var updatedHighlights = 0
+            var updatedAnnotations = 0
             
             for item in backup.books {
                 guard let book = bookMap[item.checksum] else {
@@ -100,6 +102,7 @@ final class DataBackupService {
                     progress.currentPosition = snapshot.currentPosition
                     progress.progressPercentage = snapshot.progressPercentage
                     progress.lastReadAt = snapshot.lastReadAt
+                    progress.dailyReadingTimes = snapshot.dailyReadingTimes
                     progress.totalReadingTime = snapshot.totalReadingTime
                     progress.detailedReadingTime = snapshot.detailedReadingTime ?? snapshot.totalReadingTime
                     progress.skimmingReadingTime = snapshot.skimmingReadingTime ?? 0
@@ -144,16 +147,70 @@ final class DataBackupService {
                 }
             }
             
+            // Merge notes by their stable IDs. Restoring a backup twice must not
+            // duplicate notes or remove notes written since the backup.
+            let highlightsByBook = Dictionary(grouping: notes?.highlights ?? [], by: \.bookChecksum)
+            for (checksum, snapshots) in highlightsByBook {
+                guard let book = bookMap[checksum] else { continue }
+                let existing = book.highlights as? Set<Highlight> ?? []
+                var highlights = Dictionary(existing.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+                for snapshot in snapshots {
+                    let highlight = highlights[snapshot.id] ?? Highlight(context: context)
+                    highlight.id = snapshot.id
+                    highlight.selectedText = snapshot.selectedText
+                    highlight.startPosition = snapshot.startPosition
+                    highlight.endPosition = snapshot.endPosition
+                    highlight.chapter = snapshot.chapter
+                    highlight.pageNumber = snapshot.pageNumber
+                    highlight.colorHex = snapshot.colorHex
+                    highlight.note = snapshot.note
+                    highlight.createdAt = snapshot.createdAt
+                    highlight.updatedAt = snapshot.updatedAt
+                    highlight.book = book
+                    highlights[snapshot.id] = highlight
+                    updatedHighlights += 1
+                }
+            }
+
+            let annotationsByBook = Dictionary(grouping: notes?.annotations ?? [], by: \.bookChecksum)
+            for (checksum, snapshots) in annotationsByBook {
+                guard let book = bookMap[checksum] else { continue }
+                let existing = book.annotations as? Set<Annotation> ?? []
+                var annotations = Dictionary(existing.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+                for snapshot in snapshots {
+                    let annotation = annotations[snapshot.id] ?? Annotation(context: context)
+                    annotation.id = snapshot.id
+                    annotation.content = snapshot.content
+                    annotation.position = snapshot.position
+                    annotation.chapter = snapshot.chapter
+                    annotation.pageNumber = snapshot.pageNumber
+                    annotation.associatedText = snapshot.associatedText
+                    annotation.createdAt = snapshot.createdAt
+                    annotation.updatedAt = snapshot.updatedAt
+                    annotation.book = book
+                    annotations[snapshot.id] = annotation
+                    updatedAnnotations += 1
+                }
+            }
+
             if context.hasChanges {
                 try context.save()
             }
             
+            for item in backup.books {
+                if let chapter = item.lastVisitedSkimmingChapter, let book = bookMap[item.checksum] {
+                    SkimmingModeService.shared.storeLastVisitedChapterIndex(chapter, for: book)
+                }
+            }
+
             let result = ReadingDataImportResult(
                 totalBooks: backup.books.count,
                 matchedBooks: matchedBooks,
                 skippedBooks: backup.books.count - matchedBooks,
                 updatedProgress: updatedProgress,
-                updatedBookmarks: updatedBookmarks
+                updatedBookmarks: updatedBookmarks,
+                updatedHighlights: updatedHighlights,
+                updatedAnnotations: updatedAnnotations
             )
             DebugLogger.success("DataBackupService: 导入完成 - 匹配\(matchedBooks)/\(backup.books.count)本书")
             return result
@@ -168,6 +225,7 @@ final class DataBackupService {
                 checksum: book.checksum,
                 title: book.title,
                 author: book.author,
+                lastVisitedSkimmingChapter: SkimmingModeService.shared.lastVisitedChapterIndex(for: book),
                 readingProgress: book.readingProgress.map { ReadingProgressSnapshot(from: $0) },
                 libraryItem: book.libraryItem.map { LibraryItemSnapshot(from: $0) },
                 bookmarks: (book.bookmarks as? Set<Bookmark> ?? [])
@@ -183,11 +241,11 @@ final class DataBackupService {
         )
     }
 
-    private func decodeReadingDataBackup(from data: Data) throws -> ReadingDataBackup {
+    private func decodeReadingDataBackup(from data: Data) throws -> (ReadingDataBackup, NotesBackup?) {
         if let combined = try? Self.decoder.decode(CombinedDataBackup.self, from: data) {
-            return combined.readingData
+            return (combined.readingData, combined.notes)
         }
-        return try Self.decoder.decode(ReadingDataBackup.self, from: data)
+        return (try Self.decoder.decode(ReadingDataBackup.self, from: data), nil)
     }
     
     private static var encoder: JSONEncoder {
@@ -225,6 +283,8 @@ struct ReadingDataImportResult {
     let skippedBooks: Int
     let updatedProgress: Int
     let updatedBookmarks: Int
+    let updatedHighlights: Int
+    let updatedAnnotations: Int
 }
 
 // MARK: - Export payloads
@@ -246,6 +306,7 @@ private struct BookReadingData: Codable {
     let checksum: String
     let title: String
     let author: String?
+    let lastVisitedSkimmingChapter: Int?
     let readingProgress: ReadingProgressSnapshot?
     let libraryItem: LibraryItemSnapshot?
     let bookmarks: [BookmarkSnapshot]
@@ -259,6 +320,7 @@ private struct ReadingProgressSnapshot: Codable {
     let progressPercentage: Double
     let lastReadAt: Date
     let totalReadingTime: Int64
+    let dailyReadingTimes: Data?
     let detailedReadingTime: Int64?
     let skimmingReadingTime: Int64?
     let createdAt: Date
@@ -272,6 +334,7 @@ private struct ReadingProgressSnapshot: Codable {
         progressPercentage = progress.progressPercentage
         lastReadAt = progress.lastReadAt
         totalReadingTime = progress.totalReadingTime
+        dailyReadingTimes = progress.dailyReadingTimes
         detailedReadingTime = progress.effectiveDetailedReadingTime
         skimmingReadingTime = progress.skimmingReadingTime
         createdAt = progress.createdAt

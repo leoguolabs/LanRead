@@ -1,0 +1,37 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "第二卷第 14 章 · 给磁场寻找矢势",
+    "keywords": ["矢势", "规范自由", "螺线管", "磁偶极子"],
+    "inspectionQuestions": ["为什么在矢势上加一个适当的梯度，不一定改变它描述的磁场？", "理想长螺线管外的磁场为零，环绕它的矢势环流为什么仍值得注意？"],
+    "keySentences": ["用矢势的旋度表示磁场，可以满足磁场散度为零的要求。", "不同的矢势表达可以描述同一个磁场，这种选择具有规范自由。", "远离小电流环时，它的磁场近似表现为磁偶极场。"],
+    "aiNarrative": "面对稳恒电流产生的磁场，费曼引入另一个量：矢势。把它的旋度作为磁场，就能满足磁场散度为零的条件。矢势并不是只有一种写法；加上合适的梯度，磁场仍然不变。这种选择余地叫作规范自由。\n\n想象一根理想的长螺线管。管外的局部磁场可以为零，但沿着绕住螺线管的闭合路径计算矢势环流，仍会遇到穿过路径的磁通。不要把这件事误读成管外局部磁场必定不为零；路径围住什么，在这里很重要。\n\n章节还把小电流环带到远处观察。距离足够远时，磁偶极子的描述很有用；另一条路线是用毕奥–萨伐尔积分直接从稳恒电流求磁场。选哪种方法，取决于问题的几何形状、边界和你需要的近似。"
+  },
+  "en": {
+    "chapterTitle": "Volume II, Chapter 14 · Finding a vector potential for the magnetic field",
+    "keywords": ["vector potential", "gauge freedom", "solenoid", "magnetic dipole"],
+    "inspectionQuestions": ["Why can adding a suitable gradient to a vector potential leave the magnetic field unchanged?", "Outside an ideal long solenoid the magnetic field is zero. Why can circulation of the vector potential around it still matter?"],
+    "keySentences": ["Writing the magnetic field as the curl of a vector potential satisfies the zero-divergence condition.", "Different vector potentials can describe the same magnetic field, a freedom called gauge freedom.", "Far from a small current loop, its magnetic field is approximately a dipole field."],
+    "aiNarrative": "To describe the magnetic field of steady currents, Feynman introduces another quantity: the vector potential. Taking its curl gives a magnetic field with zero divergence. The potential does not have only one possible form; add a suitable gradient and the magnetic field remains unchanged. That choice is called gauge freedom.\n\nImagine an ideal long solenoid. The local magnetic field outside can be zero, yet the circulation of the vector potential around a closed path enclosing the solenoid still relates to the enclosed magnetic flux. Do not read this as a claim that the local field outside must be nonzero. What the path encloses matters.\n\nThe chapter also looks at a small current loop from far away. At sufficient distance, a magnetic dipole is a useful approximation. Another route is to calculate the field directly from steady currents with the Biot–Savart integral. The useful choice depends on the geometry, boundaries and approximation the problem calls for."
+  },
+  "ja": {
+    "chapterTitle": "第 II 巻 第 14 章 · 磁場のためのベクトルポテンシャル",
+    "keywords": ["ベクトルポテンシャル", "ゲージ自由度", "ソレノイド", "磁気双極子"],
+    "inspectionQuestions": ["ベクトルポテンシャルに適切な勾配を加えても、それが表す磁場が変わらないのはなぜだろう？", "理想的な長いソレノイドの外で磁場がゼロでも、それを囲むベクトルポテンシャルの循環が重要なのはなぜだろう？"],
+    "keySentences": ["磁場をベクトルポテンシャルの回転で表すと、磁場の発散がゼロという条件を満たせる。", "異なるベクトルポテンシャルが同じ磁場を表せることをゲージ自由度という。", "小さな電流ループから十分遠くでは、その磁場を磁気双極子で近似できる。"],
+    "aiNarrative": "定常電流の磁場を表すため、ファインマンはベクトルポテンシャルを導入する。その回転を磁場とすれば、磁場の発散がゼロという条件を満たせる。ベクトルポテンシャルの書き方は一つではない。適切な勾配を加えても磁場は変わらず、この選択の余地をゲージ自由度という。\n\n理想的な長いソレノイドを考えよう。外側の局所的な磁場はゼロでも、それを囲む閉経路に沿ったベクトルポテンシャルの循環は、内側の磁束と関係する。これは外側の局所磁場が必ずゼロでないという意味ではない。経路が何を囲むかが重要だ。\n\n章では小さな電流ループも遠くから眺める。十分遠ければ磁気双極子による近似が役立つ。定常電流からビオ・サバールの積分で直接磁場を求める道もある。どちらを使うかは、形状、境界、必要な近似に応じて選ぶ。"
+  },
+  "ko": {
+    "chapterTitle": "제2권 14장 · 자기장을 위한 벡터 퍼텐셜",
+    "keywords": ["벡터 퍼텐셜", "게이지 자유도", "솔레노이드", "자기 쌍극자"],
+    "inspectionQuestions": ["벡터 퍼텐셜에 적절한 기울기를 더해도 그것이 나타내는 자기장이 변하지 않을 수 있는 이유는 무엇일까?", "이상적으로 긴 솔레노이드 밖에서 자기장이 0이어도 그것을 둘러싼 벡터 퍼텐셜의 순환이 중요한 이유는 무엇일까?"],
+    "keySentences": ["자기장을 벡터 퍼텐셜의 회전으로 나타내면 자기장의 발산이 0이라는 조건을 만족한다.", "서로 다른 벡터 퍼텐셜이 같은 자기장을 나타낼 수 있는 선택의 여지를 게이지 자유도라고 한다.", "작은 전류 고리에서 충분히 멀리 떨어진 곳의 자기장은 자기 쌍극자장으로 근사할 수 있다."],
+    "aiNarrative": "정상 전류의 자기장을 설명하기 위해 파인만은 벡터 퍼텐셜을 도입한다. 그 회전을 자기장으로 놓으면 자기장의 발산이 0이라는 조건을 만족한다. 벡터 퍼텐셜의 형태는 하나로 정해지지 않는다. 적절한 기울기를 더해도 자기장은 변하지 않으며, 이런 선택의 여지를 게이지 자유도라고 한다.\n\n이상적으로 긴 솔레노이드를 생각해 보자. 바깥의 국소 자기장이 0이어도 솔레노이드를 둘러싼 닫힌 경로에서 벡터 퍼텐셜의 순환은 그 안을 지나는 자기 선속과 관계가 있다. 이것을 바깥의 국소 자기장이 반드시 0이 아니라는 뜻으로 읽어서는 안 된다. 경로가 무엇을 둘러싸는지가 중요하다.\n\n작은 전류 고리를 멀리서 보는 예도 나온다. 충분히 멀리서는 자기 쌍극자 근사가 유용하다. 정상 전류에서 비오-사바르 적분으로 자기장을 직접 구하는 길도 있다. 어느 방법이 좋은지는 문제의 모양과 경계, 필요한 근사에 따라 달라진다."
+  },
+  "hi": {
+    "chapterTitle": "खंड II, अध्याय 14 · चुंबकीय क्षेत्र के लिए सदिश विभव",
+    "keywords": ["सदिश विभव", "गेज स्वतंत्रता", "सोलनॉइड", "चुंबकीय द्विध्रुव"],
+    "inspectionQuestions": ["सदिश विभव में उपयुक्त प्रवणता जोड़ने पर भी उससे बताया गया चुंबकीय क्षेत्र क्यों नहीं बदल सकता?", "आदर्श लंबे सोलनॉइड के बाहर चुंबकीय क्षेत्र शून्य हो, तब भी उसके चारों ओर सदिश विभव का परिसंचरण क्यों महत्वपूर्ण है?"],
+    "keySentences": ["चुंबकीय क्षेत्र को सदिश विभव का कर्ल लिखने से क्षेत्र का अपसरण शून्य होने की शर्त पूरी होती है।", "अलग सदिश विभव एक ही चुंबकीय क्षेत्र बता सकते हैं; इस चुनाव को गेज स्वतंत्रता कहते हैं।", "छोटे धारा लूप से काफी दूर उसका क्षेत्र लगभग चुंबकीय द्विध्रुव जैसा होता है।"],
+    "aiNarrative": "स्थिर धाराओं के चुंबकीय क्षेत्र का वर्णन करने के लिए फाइनमैन सदिश विभव नाम की एक और राशि लाते हैं। उसका कर्ल चुंबकीय क्षेत्र मानने पर क्षेत्र का अपसरण शून्य होने की शर्त पूरी होती है। सदिश विभव का केवल एक रूप नहीं होता। उपयुक्त प्रवणता जोड़ने पर भी चुंबकीय क्षेत्र वही रहता है; इस चुनाव की गुंजाइश गेज स्वतंत्रता कहलाती है।\n\nएक आदर्श लंबे सोलनॉइड की कल्पना करें। बाहर स्थानीय चुंबकीय क्षेत्र शून्य हो सकता है, फिर भी उसे घेरने वाले बंद पथ पर सदिश विभव का परिसंचरण भीतर के चुंबकीय फ्लक्स से जुड़ा रहता है। इसका अर्थ यह नहीं कि बाहर का स्थानीय क्षेत्र अवश्य अशून्य है। पथ किसे घेरता है, यह महत्वपूर्ण है।\n\nअध्याय छोटे धारा लूप को दूर से भी देखता है। पर्याप्त दूरी पर चुंबकीय द्विध्रुव का सन्निकटन उपयोगी है। स्थिर धाराओं से बायो-सावार समाकलन द्वारा सीधे चुंबकीय क्षेत्र निकालना दूसरा रास्ता है। कौन-सा तरीका चुनें, यह आकृति, सीमाओं और आवश्यक सन्निकटन पर निर्भर करता है।"
+  }
+}

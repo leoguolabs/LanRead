@@ -42,6 +42,7 @@ struct SettingsView: View {
                             }
                         }
                     }
+                    .accessibilityIdentifier("settings.profile")
                 }
 
                 // Language
@@ -182,14 +183,13 @@ struct SettingsView: View {
                 
                 // Notifications
                 Section(NSLocalizedString("settings.notifications", comment: "")) {
-                    HStack {
+                    Toggle(isOn: $appSettings.isReadingReminderEnabled) {
                         settingsRowLabel(
                             NSLocalizedString("reading_reminder.daily", comment: ""),
                             systemImage: "bell"
                         )
-                        Spacer()
-                        Toggle("", isOn: $appSettings.isReadingReminderEnabled)
                     }
+                    .accessibilityIdentifier("settings.reminder.toggle")
                     
                     if appSettings.isReadingReminderEnabled {
                         HStack {
@@ -201,6 +201,7 @@ struct SettingsView: View {
                                 displayedComponents: [.hourAndMinute]
                             )
                             .labelsHidden()
+                            .accessibilityIdentifier("settings.reminder.time")
                         }
                     }
 
@@ -229,7 +230,8 @@ struct SettingsView: View {
                             systemImage: "number"
                         )
                         Spacer()
-                        Text("1.0")
+                        Text(verbatim: AppUpdatePromptCoordinator.currentAppVersion())
+                            .accessibilityIdentifier("settings.version")
                             .foregroundColor(.secondary)
                     }
                 }
@@ -896,6 +898,8 @@ struct DataManagementView: View {
                     result.matchedBooks,
                     result.updatedProgress,
                     result.updatedBookmarks,
+                    result.updatedHighlights,
+                    result.updatedAnnotations,
                     result.skippedBooks
                 )
                 
@@ -1151,7 +1155,8 @@ struct AboutView: View {
                         .font(.title)
                         .fontWeight(.bold)
                     
-                    Text("\(NSLocalizedString("app.version", comment: "")) 1.0")
+                    Text("\(NSLocalizedString("app.version", comment: "")) \(AppUpdatePromptCoordinator.currentAppVersion())")
+                        .accessibilityIdentifier("about.version")
                         .font(.subheadline)
                         .foregroundColor(.secondary)
                 }

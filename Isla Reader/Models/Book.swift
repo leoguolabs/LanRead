@@ -34,7 +34,7 @@ extension Book {
     @NSManaged public var updatedAt: Date
     @NSManaged public var metadata: String? // JSON string for additional metadata
     @NSManaged public var aiSummary: String?
-    @NSManaged public var aiKeyPoints: String? // JSON string for key points array
+    @NSManaged public var aiKeyPoints: String? // Versioned guide metadata (legacy stores contain a key points array)
     @NSManaged public var aiSummaryGeneratedAt: Date?
     @NSManaged public var skimmingSummaries: String? // JSON string for skimming mode summaries
     @NSManaged public var notionPageId: String?

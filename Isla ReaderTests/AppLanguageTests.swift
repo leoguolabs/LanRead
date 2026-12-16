@@ -74,7 +74,7 @@ struct AppLanguageTests {
 
         let chapter = Chapter(title: "सूरज", content: "पहली किरण से पहाड़ की चोटी पर उजाला फैलता है।",
                               htmlContent: "", order: 0)
-        let prompt = service.bookSummaryPrompt(for: book, chapters: [chapter], language: .hi)
+        let prompt = try service.bookSummaryPrompt(for: book, chapters: [chapter], language: .hi)
         #expect(prompt.contains(chapter.content))
         #expect(prompt.contains("कृपया हिन्दी में जवाब दें।"))
     }

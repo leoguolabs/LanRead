@@ -9,7 +9,7 @@ import Foundation
 import CoreData
 import CryptoKit
 
-class BookImportService: ObservableObject {
+final class BookImportService: ObservableObject {
     static let shared = BookImportService()
     
     @Published var isImporting = false
@@ -57,9 +57,8 @@ class BookImportService: ObservableObject {
             // 3. 检查是否已导入
             DebugLogger.info("BookImportService: 步骤3 - 检查是否已导入")
             await updateProgress(0.3)
-            if let existingBook = try findExistingBook(with: checksum, context: context) {
-                DebugLogger.warning("BookImportService: 书籍已存在: \(existingBook.displayTitle)")
-                throw BookImportError.bookAlreadyExists(existingBook.displayTitle)
+            try await context.perform {
+                try Self.checkForDuplicate(checksum: checksum, context: context)
             }
             DebugLogger.info("BookImportService: 书籍未重复，可以导入")
             
@@ -70,6 +69,15 @@ class BookImportService: ObservableObject {
             DebugLogger.info("BookImportService: 解析成功 - 标题: \(metadata.title), 作者: \(metadata.author ?? "未知")")
             DebugLogger.info("BookImportService: 章节数量: \(metadata.chapters.count), 总页数: \(metadata.totalPages)")
             
+            let chaptersData = try JSONEncoder().encode(metadata.chapters.map { chapter in
+                [
+                    "title": chapter.title,
+                    "content": chapter.content,
+                    "order": String(chapter.order)
+                ]
+            })
+            let chapterJSON = String(decoding: chaptersData, as: UTF8.self)
+
             // 5. 创建应用文档目录中的存储路径
             DebugLogger.info("BookImportService: 步骤5 - 创建存储路径")
             await updateProgress(0.6)
@@ -87,88 +95,27 @@ class BookImportService: ObservableObject {
             DebugLogger.success("BookImportService: 文件复制成功")
             DebugLogger.info("BookImportService: 存储相对路径: \(bookFileName)")
             
-            // 6. 创建Book实体
-            DebugLogger.info("BookImportService: 步骤6 - 创建Book实体")
             await updateProgress(0.8)
-            let book = Book(context: context)
-            book.id = UUID()
-            book.title = metadata.title
-            book.author = metadata.author
-            book.language = metadata.language
-            book.coverImageData = metadata.coverImageData
-            book.filePath = bookFileName
-            book.fileFormat = "epub"
-            book.fileSize = Int64(fileData.count)
-            book.checksum = checksum
-            book.totalPages = Int32(metadata.totalPages)
-            book.createdAt = Date()
-            book.updatedAt = Date()
-            DebugLogger.info("BookImportService: Book实体创建完成")
-            
-            // 7. 创建LibraryItem
-            DebugLogger.info("BookImportService: 步骤7 - 创建LibraryItem")
-            let libraryItem = LibraryItem(context: context)
-            libraryItem.id = UUID()
-            libraryItem.book = book
-            libraryItem.status = .wantToRead
-            libraryItem.addedAt = Date()
-            libraryItem.lastAccessedAt = Date()
-            // 设置必需字段的默认值
-            libraryItem.isFavorite = false
-            libraryItem.rating = 0
-            libraryItem.sortOrder = Int32(Date().timeIntervalSince1970) // 使用时间戳作为排序顺序
-            DebugLogger.info("BookImportService: LibraryItem创建完成")
-            
-            // 8. 创建ReadingProgress
-            DebugLogger.info("BookImportService: 步骤8 - 创建ReadingProgress")
-            let readingProgress = ReadingProgress(context: context)
-            readingProgress.id = UUID()
-            readingProgress.book = book
-            readingProgress.currentPage = 0
-            let initialPosition: [String: Any] = [
-                "chapterIndex": 0,
-                "pageIndex": 0,
-                "totalPages": 1,
-                "globalPage": 1,
-                "bookTotalPages": max(metadata.totalPages, 1)
-            ]
-            if let positionData = try? JSONSerialization.data(withJSONObject: initialPosition),
-               let positionString = String(data: positionData, encoding: .utf8) {
-                readingProgress.currentPosition = positionString
+            let book: Book
+            do {
+                book = try await context.perform {
+                    try Self.checkForDuplicate(checksum: checksum, context: context)
+                    return try Self.insertBook(
+                        metadata: metadata,
+                        chapterJSON: chapterJSON,
+                        fileName: bookFileName,
+                        fileSize: Int64(fileData.count),
+                        checksum: checksum,
+                        context: context
+                    )
+                }
+            } catch {
+                try? FileManager.default.removeItem(at: destinationURL)
+                throw error
             }
-            readingProgress.progressPercentage = 0.0
-            readingProgress.lastReadAt = Date()
-            readingProgress.totalReadingTime = 0
-            readingProgress.detailedReadingTime = 0
-            readingProgress.skimmingReadingTime = 0
-            readingProgress.createdAt = Date()
-            readingProgress.updatedAt = Date()
-            // 显式设置反向关系
-            book.readingProgress = readingProgress
-            DebugLogger.info("BookImportService: ReadingProgress创建完成，进度=\(readingProgress.progressPercentage)")
-            
-            // 9. 保存章节信息到metadata
-            DebugLogger.info("BookImportService: 步骤9 - 保存章节信息")
-            let chaptersData = try JSONEncoder().encode(metadata.chapters.map { chapter in
-                [
-                    "title": chapter.title,
-                    "content": chapter.content,
-                    "order": String(chapter.order)
-                ]
-            })
-            book.metadata = String(data: chaptersData, encoding: .utf8)
-            DebugLogger.info("BookImportService: 章节信息保存完成")
-            
-            // 10. 保存到Core Data
-            DebugLogger.info("BookImportService: 步骤10 - 保存到Core Data")
-            await updateProgress(0.9)
-            try context.save()
-            DebugLogger.success("BookImportService: Core Data保存成功")
-            
             await updateProgress(1.0)
-            DebugLogger.success("BookImportService: 书籍导入完成: \(book.displayTitle)")
+            DebugLogger.success("BookImportService: 书籍导入完成: \(metadata.title)")
             return book
-            
         } catch {
             let userMessage = BookImportError.message(for: error)
             DebugLogger.error("BookImportService: 导入失败: \(userMessage)")
@@ -180,13 +127,82 @@ class BookImportService: ObservableObject {
         }
     }
     
-    private func findExistingBook(with checksum: String, context: NSManagedObjectContext) throws -> Book? {
+    static func insertBook(
+        metadata: EPubMetadata,
+        chapterJSON: String,
+        fileName: String,
+        fileSize: Int64,
+        checksum: String,
+        context: NSManagedObjectContext,
+        configure: (Book) -> Void = { _ in }
+    ) throws -> Book {
+        let book = Book(context: context)
+        book.id = UUID()
+        book.title = metadata.title
+        book.author = metadata.author
+        book.language = metadata.language
+        book.coverImageData = metadata.coverImageData
+        book.filePath = fileName
+        book.fileFormat = "epub"
+        book.fileSize = fileSize
+        book.checksum = checksum
+        book.totalPages = Int32(metadata.totalPages)
+        book.createdAt = Date()
+        book.updatedAt = Date()
+
+        let libraryItem = LibraryItem(context: context)
+        libraryItem.id = UUID()
+        libraryItem.book = book
+        libraryItem.status = .wantToRead
+        libraryItem.addedAt = Date()
+        libraryItem.lastAccessedAt = Date()
+        libraryItem.isFavorite = false
+        libraryItem.rating = 0
+        libraryItem.sortOrder = Int32(Date().timeIntervalSince1970) // 使用时间戳作为排序顺序
+
+        let readingProgress = ReadingProgress(context: context)
+        readingProgress.id = UUID()
+        readingProgress.book = book
+        readingProgress.currentPage = 0
+        let initialPosition: [String: Any] = [
+            "chapterIndex": 0,
+            "pageIndex": 0,
+            "totalPages": 1,
+            "globalPage": 1,
+            "bookTotalPages": max(metadata.totalPages, 1)
+        ]
+        if let positionData = try? JSONSerialization.data(withJSONObject: initialPosition),
+           let positionString = String(data: positionData, encoding: .utf8) {
+            readingProgress.currentPosition = positionString
+        }
+        readingProgress.progressPercentage = 0.0
+        readingProgress.lastReadAt = Date()
+        readingProgress.totalReadingTime = 0
+        readingProgress.detailedReadingTime = 0
+        readingProgress.skimmingReadingTime = 0
+        readingProgress.createdAt = Date()
+        readingProgress.updatedAt = Date()
+        book.readingProgress = readingProgress
+        book.metadata = chapterJSON
+        configure(book)
+
+        do {
+            try context.save()
+        } catch {
+            context.delete(book)
+            throw error
+        }
+        return book
+    }
+
+    private static func checkForDuplicate(checksum: String, context: NSManagedObjectContext) throws {
         let request: NSFetchRequest<Book> = Book.fetchRequest()
         request.predicate = NSPredicate(format: "checksum == %@", checksum)
         request.fetchLimit = 1
         
-        let results = try context.fetch(request)
-        return results.first
+        if let existing = try context.fetch(request).first {
+            throw BookImportError.bookAlreadyExists(existing.displayTitle)
+        }
     }
     
     @MainActor

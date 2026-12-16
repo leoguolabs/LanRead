@@ -118,13 +118,22 @@ struct LibraryView: View {
                             .frame(width: 38, height: 38)
                     }
                     .lanReadGlassSurface(cornerRadius: 12, interactive: true)
+                    .accessibilityLabel(Text("library.filter.title"))
+                    .accessibilityIdentifier("library.filter")
                 }
                 .padding(.horizontal)
                 .padding(.top, 8)
                 
                 // Content
                 if filteredBooks.isEmpty {
-                    EmptyLibraryView(onImportTap: handleAddBookTapped)
+                    if libraryItems.isEmpty {
+                        EmptyLibraryView(onAction: handleAddBookTapped)
+                    } else {
+                        EmptyLibraryView(isFiltered: true) {
+                            searchText = ""
+                            selectedFilter = .all
+                        }
+                    }
                 } else {
                     ScrollView {
                         LazyVGrid(columns: columns, spacing: 20) {
@@ -192,6 +201,8 @@ struct LibraryView: View {
                             .font(.title2)
                     }
                     .lanReadGlassButtonStyle()
+                    .accessibilityLabel(Text("library.import.title"))
+                    .accessibilityIdentifier("library.import")
                 }
                 #else
                 ToolbarItem(placement: .primaryAction) {
@@ -200,8 +211,6 @@ struct LibraryView: View {
                             .font(.title2)
                     }
                     .lanReadGlassButtonStyle()
-                    .accessibilityLabel(Text("library.import.title"))
-                    .accessibilityIdentifier("library.import")
                 }
                 #endif
             }
@@ -222,27 +231,11 @@ struct LibraryView: View {
                 FilterSheetView(selectedFilter: $selectedFilter)
             }
             .fullScreenCover(item: $bookToShowAISummary) { book in
-                NavigationStack {
-                    AISummaryView(book: book)
-                        .navigationTitle(book.displayTitle)
-                        #if os(iOS)
-                        .navigationBarTitleDisplayMode(.inline)
-                        #endif
-                        .toolbar {
-                            ToolbarItem(placement: .navigationBarLeading) {
-                                Button(action: {
-                                    DebugLogger.info("LibraryView: 关闭按钮点击，关闭AI摘要界面")
-                                    bookToShowAISummary = nil
-                                    // 关闭时刷新数据
-                                    refreshData()
-                                }) {
-                                    Image(systemName: "xmark.circle.fill")
-                                        .font(.title2)
-                                        .foregroundColor(.secondary)
-                                }
-                                .accessibilityIdentifier("ai.summary.close")
-                            }
-                        }
+                SummarySkimmingContainer(book: book) {
+                    DebugLogger.info("LibraryView: 关闭按钮点击，关闭AI摘要界面")
+                    bookToShowAISummary = nil
+                    // 关闭时刷新数据
+                    refreshData()
                 }
                 .environment(\.managedObjectContext, viewContext)
                 .onAppear {
@@ -553,6 +546,7 @@ struct BookCardView: View {
                     .frame(width: cardWidth, height: cardHeight)
                     .clipped()
                     .cornerRadius(12)
+                    .accessibilityLabel(Text(verbatim: libraryItem.book.displayTitle))
             } else {
                 VStack {
                     Image(systemName: "book.closed")
@@ -1531,6 +1525,7 @@ struct HighlightListSheet: View {
             }
         }
         .buttonStyle(.bordered)
+        .accessibilityLabel(Text(noteActionTitle(for: highlight)))
         .controlSize(.small)
         .fixedSize(horizontal: true, vertical: false)
     }
@@ -1547,6 +1542,7 @@ struct HighlightListSheet: View {
             }
         }
         .buttonStyle(.bordered)
+        .accessibilityLabel(Text("highlight.list.share_note"))
         .controlSize(.small)
         .fixedSize(horizontal: true, vertical: false)
         .disabled(generatingShareHighlightObjectID != nil)
@@ -2019,31 +2015,34 @@ private struct HighlightListActivityShareSheet: UIViewControllerRepresentable {
 }
 
 struct EmptyLibraryView: View {
-    var onImportTap: (() -> Void)? = nil
+    var isFiltered = false
+    let onAction: () -> Void
     
     var body: some View {
         VStack(spacing: 24) {
             Spacer()
             
-            Image(systemName: "books.vertical")
+            Image(systemName: isFiltered ? "magnifyingglass" : "books.vertical")
                 .font(.system(size: 80))
                 .foregroundColor(.secondary)
             
             VStack(spacing: 8) {
-                Text(NSLocalizedString("library.empty.title", comment: ""))
+                Text(isFiltered ? LocalizedStringKey("library.no_matches") : LocalizedStringKey("library.empty.title"))
                     .font(.title2)
                     .fontWeight(.medium)
                 
-                Text(NSLocalizedString("library.empty.subtitle", comment: ""))
-                    .font(.body)
-                    .foregroundColor(.secondary)
-                    .multilineTextAlignment(.center)
+                if !isFiltered {
+                    Text(NSLocalizedString("library.empty.subtitle", comment: ""))
+                        .font(.body)
+                        .foregroundColor(.secondary)
+                        .multilineTextAlignment(.center)
+                }
             }
             
-            Button(action: { onImportTap?() }) {
+            Button(action: onAction) {
                 HStack {
-                    Image(systemName: "plus")
-                    Text(NSLocalizedString("library.import.title", comment: ""))
+                    Image(systemName: isFiltered ? "xmark" : "plus")
+                    Text(isFiltered ? LocalizedStringKey("library.clear_filters") : LocalizedStringKey("library.import.title"))
                 }
                 .font(.headline)
                 .foregroundColor(.white)

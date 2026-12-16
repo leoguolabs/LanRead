@@ -7,6 +7,7 @@ import Foundation
 import Testing
 @testable import LanRead
 
+@Suite(.serialized)
 struct NotionAPIClientTests {
     @Test
     func queryDatabaseBuildsExpectedRequest() async throws {
@@ -121,12 +122,41 @@ struct NotionAPIClientTests {
 
         let requestBody = try #require(extractBodyData(from: capturedRequest))
         let payload = try JSONDecoder().decode(Object.self, from: requestBody)
+        #expect(payload["after"] == nil)
         let payloadChildren = try #require(payload["children"])
         guard case .array(let items) = payloadChildren else {
             Issue.record("children should be an array")
             return
         }
         #expect(items.count == 1)
+    }
+
+    @Test
+    func appendsAfterQuoteAndUpdatesOnlyTheNoteRichText() async throws {
+        let appendRequest = RequestCapture()
+        let updateRequest = RequestCapture()
+        let requests = ["/v1/blocks/page/children": appendRequest, "/v1/blocks/note": updateRequest]
+        defer { MockURLProtocol.removeAllHandlers() }
+        for (path, capture) in requests {
+            MockURLProtocol.registerHandler(for: path) { request in
+                capture.set(request)
+                return (HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, Data("{}".utf8))
+            }
+        }
+        let client = NotionAPIClient(session: makeMockSession(), tokenProvider: StubTokenProvider(token: "test_token"))
+        let note = BlockBuilder.calloutBlock(content: "My note")
+        let richText = try #require(note["callout"]?.objectValue?["rich_text"])
+        _ = try await client.appendBlockChildren(blockId: "page", children: [note], after: "quote")
+        _ = try await client.updateBlockText(blockId: "note", type: "callout", richText: richText)
+
+        let append = try #require(appendRequest.get())
+        let update = try #require(updateRequest.get())
+        let appendBody = try #require(extractBodyData(from: append))
+        let updateBody = try #require(extractBodyData(from: update))
+        #expect(append.httpMethod == "PATCH")
+        #expect(update.httpMethod == "PATCH")
+        #expect(try JSONDecoder().decode(Object.self, from: appendBody) == ["after": .string("quote"), "children": .array([.object(note)])])
+        #expect(try JSONDecoder().decode(Object.self, from: updateBody) == ["callout": .object(["rich_text": richText])])
     }
 
     @Test

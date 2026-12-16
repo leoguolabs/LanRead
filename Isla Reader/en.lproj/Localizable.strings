@@ -1,6 +1,6 @@
 "tab.library" = "Library";
 "tab.progress" = "Progress";
-"tab.settings" = "Setting";
+"tab.settings" = "Settings";
 "reading.settings.title" = "Reading Settings";
 "settings.data_and_sync" = "Data & Sync";
 "settings.ai_privacy.section" = "AI Data & Privacy";
@@ -150,13 +150,15 @@
 "library.remove.failure.title" = "Remove Failed";
 "library.remove.failure.not_found" = "The selected book was not found. Please refresh and try again.";
 "library.empty.title" = "Your library is empty";
+"library.no_matches" = "No matching books";
+"library.clear_filters" = "Clear search and filters";
 "library.empty.subtitle" = "Import your first eBook to start reading";
 "library.import.title" = "Import Books";
 "library.filter.reading_status" = "Reading Status";
 "common.all" = "All";
 "library.filter.title" = "Filter";
 "library.import.sheet.title" = "Import eBooks";
-"library.import.sheet.description" = "Supports ePub, TXT, etc.\nImport from Files app or other apps";
+"library.import.sheet.description" = "Import EPUB books from Files or another app.";
 "library.import.source.files_app" = "Choose from Files app";
 "library.import.blocked.summary_in_progress.title" = "Summary in Progress";
 "library.import.blocked.summary_in_progress.message" = "Please wait until the current book summary is complete before importing a new book.";
@@ -225,7 +227,7 @@
 "settings.highlight_sort.by_chapter" = "By Chapter";
 "settings.highlight_sort.by_modified_time" = "By Modified Time";
 "settings.highlight_sort.subtitle_format" = "Current: %@";
-"settings.highlight_sort.sync_note" = "This order is also used when syncing Highlights & Notes to Notion.";
+"settings.highlight_sort.sync_note" = "New highlights and notes are added to Notion in this order.";
 "settings.profile.section" = "Profile";
 "settings.profile.title" = "Profile";
 "settings.profile.display_name" = "Display Name";
@@ -279,13 +281,15 @@
 "settings.import.reading_data" = "Import Reading Data";
 "settings.import.failed" = "Import Failed";
 "import.reading_data.in_progress" = "Importing reading data...";
-"import.reading_data.result_format" = "Matched %d books, updated %d progress entries and %d bookmarks. Skipped %d books without matches.";
+"import.reading_data.result_format" = "Matched %d books. Updated %d progress entries, %d bookmarks, %d highlights and %d annotations. Skipped %d unmatched books.";
 
 // Format keys used in code
 "progress.completed.format" = "%.0f%% Complete";
 "progress.daily_goal.minutes_format" = "Daily %d minutes";
 "reader.page.number_format" = "Page %d";
 "bookmark.list.title" = "Bookmarks";
+"bookmark.add" = "Add bookmark";
+"bookmark.remove" = "Remove bookmark";
 "bookmark.list.empty" = "No bookmarks yet";
 "bookmark.list.change_color" = "Change Color";
 "bookmark.chapter_format" = "Chapter %d";
@@ -305,11 +309,12 @@
 "ai.summary.book.prompt.book_info" = "Book Information:";
 "ai.summary.book.prompt.content_excerpt" = "Book Content Excerpt:";
 "ai.summary.book.prompt.requirements" = "Please generate:";
-"ai.summary.book.prompt.requirement1" = "1. A 100-150 word book summary including main content, core ideas, and reading value";
+"ai.summary.book.prompt.source_policy" = "Summarize only the supplied excerpts from this edition. Use the title and contents for orientation only. Omit claims that the excerpts do not support, even if you recognize the title. If the excerpts are limited, describe only what they reveal.";
+"ai.summary.book.prompt.requirement1" = "1. Write 3–5 substantive guide paragraphs grounded in the excerpts, introducing the central questions, concrete content and ways into the book. If evidence is limited, say only what it supports and do not pad.";
 "ai.summary.book.prompt.requirement2" = "2. 3-5 key points";
-"ai.summary.book.prompt.requirement3" = "3. Clear and concise, suitable for quickly understanding the book content";
+"ai.summary.book.prompt.requirement3" = "3. Write vividly and naturally, like a thoughtful person, using specific scenes, examples or arguments from the excerpts. Avoid generic praise, templates and forced metaphors. Do not mention ebook sources, PDF page counts, page numbers or directions to turn pages.";
 "ai.summary.book.prompt.format" = "Format requirements:";
-"ai.summary.book.prompt.format1" = "- Summary part in natural paragraph form";
+"ai.summary.book.prompt.format1" = "- Write the guide in natural paragraphs separated by blank lines.";
 "ai.summary.book.prompt.format2" = "- Key points in list form starting with •";
 "ai.summary.book.prompt.language" = "Please respond in English.";
 
@@ -317,9 +322,9 @@
 "ai.summary.chapter.prompt.chapter_title" = "Chapter Title:";
 "ai.summary.chapter.prompt.chapter_content" = "Chapter Content:";
 "ai.summary.chapter.prompt.requirements" = "Please generate:";
-"ai.summary.chapter.prompt.requirement1" = "1. A 100-150 word chapter summary";
-"ai.summary.chapter.prompt.requirement2" = "2. 2-3 key points";
-"ai.summary.chapter.prompt.format" = "Keep the format clear and concise.";
+"ai.summary.chapter.prompt.requirement1" = "1. Based on the supplied chapter text, write 2–3 substantive paragraphs about its specific scenes, ideas or arguments. When evidence is limited, do not invent or pad.";
+"ai.summary.chapter.prompt.requirement2" = "2. Give 2–3 distinct key points, each beginning with •.";
+"ai.summary.chapter.prompt.format" = "Write vividly and naturally, avoiding formulaic praise. Do not mention ebook sources, PDF page counts, page numbers or directions to turn pages. Separate paragraphs with blank lines.";
 "ai.summary.chapter.prompt.language" = "Please respond in English.";
 
 "ai.summary.book_name" = "Title:";
@@ -348,10 +353,10 @@
 "skimming.time_estimate" = "Skim in about %d min";
 "skimming.goal" = "Reading Goal";
 "skimming.structure" = "Chapter Skeleton";
-"skimming.key_sentences" = "Key Sentences";
+"skimming.key_sentences" = "Key Points";
 "skimming.keywords" = "Keywords";
-"skimming.questions" = "Inspection Questions";
-"skimming.narrative" = "AI Skimming Narrative";
+"skimming.questions" = "Questions to Consider";
+"skimming.narrative" = "Chapter Overview";
 "skimming.switch_to_full" = "Continue reading";
 "skimming.start_chapter_reading" = "Read this chapter";
 "skimming.error.metadata_missing" = "Cannot find chapter metadata.";
@@ -395,6 +400,7 @@
 "library.import.error.no_space" = "Not enough storage space to complete import.";
 "library.import.error.epub.invalid_container" = "Invalid ePub container file.";
 "library.import.error.epub.invalid_opf" = "Invalid OPF file.";
+"library.import.error.epub.no_readable_chapters" = "This EPUB has no readable chapters. Check the original file.";
 "library.import.error.epub.file_not_found" = "File not found.";
 "library.import.error.epub.unsupported_format" = "Unsupported file format.";
 "common.confirm" = "OK";
@@ -444,6 +450,7 @@
 "ads.slot_not_configured" = "Ad slot is not configured.";
 "ai.generating" = "AI is generating...";
 "common.no_content" = "No content yet.";
+"ai.error.invalid_book" = "The book contains no readable chapter data.";
 "ai.error.endpoint" = "AI endpoint is invalid.";
 "ai.error.network" = "Network error when contacting AI.";
 "ai.error.parse" = "Unable to parse AI response.";
@@ -542,3 +549,30 @@
 "notion.page.error.invalid_page_id" = "Invalid Notion page ID.";
 "notion.page.error.missing_page_id" = "Notion page creation failed: response missing page ID.";
 "notion.sync.error.database_not_initialized" = "Notion database is not initialized. Please initialize it in Settings first.";
+
+/* Recommended books and locally published reading guides */
+"recommendations.booklists" = "LanRead Booklists";
+"recommendations.layout.shelf" = "Bookshelf view";
+"recommendations.layout.list" = "List view";
+"recommendations.search_results" = "Search results";
+"recommendations.clear_search" = "Clear search";
+"tab.recommendations" = "Discover";
+"recommendations.filter" = "Books to show";
+"recommendations.all" = "All books";
+"recommendations.ready" = "Guides to read";
+"recommendations.ranking" = "Most recommended on Hacker News";
+"recommendations.search" = "Title or author";
+"recommendations.ready_badge" = "Read chapter guide";
+"recommendations.has_guide" = "Includes a chapter guide";
+"recommendations.counts" = "%d recommended · %d mentioned";
+"recommendations.pending_detail" = "A reading guide for this book hasn’t been published yet.";
+"recommendations.guide.title" = "%@ · Reading Guide";
+"recommendations.overview" = "Quick guide";
+"recommendations.more" = "Show more books";
+"recommendations.empty" = "No matching books.";
+"recommendations.offline" = "Couldn’t load book data. Tap to retry.";
+"recommendations.open_error" = "Couldn’t load the guide. Check the connection and try again.";
+"recommendations.not_found" = "This book could not be found in the catalog.";
+"recommendations.basis.source" = "Prepared from the local book text";
+"recommendations.basis.contents" = "Prepared from the supplied contents and the local model’s knowledge";
+"recommendations.basis.model" = "Prepared from the local model’s knowledge of this edition";

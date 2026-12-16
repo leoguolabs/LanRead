@@ -1,0 +1,481 @@
+{
+  "workID": "OL6030812W",
+  "title": "Design Patterns",
+  "author": "Erich Gamma",
+  "rank": 47,
+  "weeklyRank": null,
+  "week": "2026-12-07",
+  "edition": "Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides. Design Patterns. Addison-Wesley, copyright 1995, 37th printing March 2009. ISBN 0-201-63361-2. English scan, 417 pages.",
+  "editionReference": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780321770462",
+  "source": "https://cs.gonzaga.edu/faculty/crandall/misc/GoF.pdf",
+  "sourceNote": "English PDF. The host’s distribution rights have not been independently confirmed. Reference for editorial review only.",
+  "sha256": "d5315985d958dfa74e5cca10c3f640d9246e4ef06e0eb8981f52fe9672dfa75c",
+  "bytes": 19196026,
+  "pages": 417,
+  "readingCoverage": {
+    "complete": true,
+    "method": "一名智能体连续通读英文 PDF 全部物理页 1–417，含卷首卷末，另看图片，笔记按物理页编号。其他智能体参与复核与编辑。",
+    "sections": [
+      {
+        "pages": [
+          1,
+          10
+        ],
+        "title": "卷首之一，封面、按意图速查、版次与书评",
+        "notes": "封面黑白鸟的埃舍尔画，上有四位作者和 Grady Booch 作序等字样。2–3页把23个模式的意图压在两页，创建型五个，结构型七个，行为型十一个。Abstract Factory 让一族相关对象一起造，Builder 让同一套过程得到不同表示，Factory Method 把实例化的决定交给子类。Adapter 转换接口，Facade 向上提供一套更简单的入口，Proxy 控制对另一对象的访问。行为里 Memento 在不暴露内部表示的条件下保存状态，Strategy 可替换算法，Template Method 让各子类填某些步骤。4页特标留白，5页半扉，6页专业计算机系列书目连本书与光盘分列，7页扉页。8页注明承授权引 Christopher Alexander 的建筑模式材料，版权1995年，ISBN 0-201-63361-2，2009年3月第37次印刷。9页依次四份献辞，10页六则书评重例子、精选23种、设计经验可供查阅。",
+        "cautions": "全段文字与页面对照，1页只有封面图。版权年与编目或封面艺术使用的1994及印次分清，不能称2009新版。速查括号中的数字是正文印刷页，换为物理页须加20。"
+      },
+      {
+        "pages": [
+          11,
+          20
+        ],
+        "title": "卷首之二，目录、前言、Booch序及读者指南",
+        "notes": "11–13页完整目录，导论和文档编辑器案例后有模式目录，再到结语、术语、图示、基础类、书目和索引。14页留白。15–16页四人前言署于1994年8月。预期读者有一种面向对象语言和设计经验，听到类型、多态、接口继承与实现继承不必忙着翻字典。许多办法由反复设计、重写代码而来，可能比临时办法费些事。第一次读不全懂也不要紧，作者第一遍写也没全懂。写书跨四国，经历三桩婚事与两位新生儿。感谢评审、出版社与网上交流者，征求未收实例和模式。17页 Grady Booch 说判断系统时看反复出现的对象协作，联系 Alexander 建筑的模式语言。18页留白。19页指南建议顺读、挑一章比较近亲、沿印刷页12图1.1找关系、从第1.6节印刷24页的问题反查。给经验少者的八项是 Abstract Factory、Adapter、Composite、Decorator、Factory Method、Observer、Strategy、Template Method。20页留白。",
+        "cautions": "按物理页图文核。前言15页图中 recoding，文字层 receding。1.6节印刷第11页已开始，指南所说24页是其中一部分。历史联络方式不当现用。"
+      },
+      {
+        "pages": [
+          21,
+          32
+        ],
+        "title": "第1章开头至1.6开头，给协作起名并画出关系",
+        "notes": "印刷1–12页。设计似曾相识却想不起怎么改过，作者以麦克白、哈姆雷特都可用有致命弱点的主人公来讲情节为比方。收录多系统反复用过的面向对象经验，未涉专门的并发、分布式、实时或特定领域。四要素是名字、带语境的问题、抽象描述角色分工与关系的解法和代价（时间空间、可移植、易改）。示例依C++、Smalltalk常有的能力，CLOS 多方法会降低对Visitor的需求。Smalltalk-80 MVC图在PDF25页，表格、柱图、饼图都依赖同个模型，模型 a=50%、b=30%、c=20%，与表里 y 行相符。模型通知、视图自己取值更新是Observer。含子按钮的CompositeView可当普通View，是Composite。控制器封装响应方式可换成忽略输入的，是Strategy。默认控制器和附加滚动还涉及 Factory Method、Decorator。仅画类图看不见决策，条目从意图、别名、动机、适用到结构、参与者、协作、后果、实现、示例、已知用途和近亲，可横读。1.4按字母列，表1.1按创建、结构、行为与类、对象交叉，Adapter两格，类侧另见Factory Method、Interpreter和Template Method。1.6提醒只拿现实的名词还不够，设计中会生出抽象。图1.1见PDF32页，Composite 到 Iterator 是枚举子项，从Iterator到Memento是存进度。Abstract Factory能用 Factory Method实现或由Prototype动态配置。",
+        "cautions": "1.6在31页已起。图中Adapter、Bridge、Proxy几处在这张关系图未连线，并不表示模式绝对没有关联。图符是相关条目指引。Smalltalk MVC图省去控制器，勿称所有单元格同取三数，图取表y行。"
+      },
+      {
+        "pages": [
+          33,
+          43
+        ],
+        "title": "第1章1.6，对象选择、接口、委托与运行时结构",
+        "notes": "印刷13–23页。策略和状态这类对象常在修改方案时才出现。Facade覆盖子系统，Flyweight照顾大量细粒度对象。操作签名的集合构成接口，类型给接口起名字，对象可有多种类型。动态绑定在运行时按请求与接收对象选实现。Memento给旁人只留持有复制的窄接口，原对象有权读写。Visitor要照顾所有能访问的类。35–36页图核，虚箭指被实例化的类，空三角指父类，斜体为抽象，折角框伪代码，Mixin用多继承加入现有类。类继承能借实现，子类型关乎可替代。C++公开继承纯抽象类与私有继承的意图不同。变量尽量指向接口，具体类的选择归创建型模式。继承复用方便，也会依赖父类细节。组合可在运行时替换，但对象增多，理解路径变长。PDF40图Window保有Rectangle引用，把Area交给它，只有后者用宽乘高。若两者共用所需类型，可把矩形换成圆。真正需要原接收者上下文时再把自身交给代理者。比较排序的三种办法是子类填步骤、传策略对象、把比较函数作为模板参数。继承和模板选择固定，策略可换。类层次之于运行时对象网络如物种分类表之于生态。图43菱形一端为负责部分的整体，普通箭头只表示知道另一个对象。",
+        "cautions": "语言行为依书中Smalltalk及当时C++语境。鼓励组合也承认继承可造新组件。聚合及所有者同寿命是本书记号，不直接套用其他图例。仅凭指针分不出拥有与相识。"
+      },
+      {
+        "pages": [
+          44,
+          52
+        ],
+        "title": "第1章1.6末至1.8，先想清哪一种变化最要紧",
+        "notes": "印刷24–31页及其后留白页。八类返工牵涉写死创建的类、操作、平台、表示、算法、紧耦合、为每个扩展派生子类和不便改动原类。譬如商业类库没有源代码或有成群子类，要看想改哪方面，再去找Adapter、Decorator或Visitor。对应用程序关心内部复用、维护和扩展。列表、栈、C++流一类工具包由应用调用，客户场景未知，应少作假设。图形编辑框架却把美术、作曲、机械制图中可共用的主干都写好了，应用须写特定名字的操作供框架调用，这种控制反转省事也限制自由，框架改接口后影响尤大。一个框架能直接执行、常纳入多个模式、服务特定领域，模式更抽象，需按场景实现，还讲明意图和得失。1.7给六种选择入口，可顺着意图、同类比较、关系图、设计问题、返工原因或想独立改变的部分来查。PDF50表1.2核图，Strategy可换整套算法，Template Method改步骤，责任链决定谁处理，Command可变时机和方式。1.8建议先读适用性及后果，细看协作和示例后按场景命名如TeXLayoutStrategy，再定类与接口、操作的名字和实现。",
+        "cautions": "PDF52页为有意留白。多一层间接会使设计复杂或付出性能代价，七步使用法和六种入口皆为建议，没需要就别套。"
+      },
+      {
+        "pages": [
+          53,
+          62
+        ],
+        "title": "第2章2.1至2.3，Lexi的行、栏和排版算法",
+        "notes": "印刷33–42页。以Calder的Doc为本，七项设计难题用八个模式来讲。图2.1中Lexi文档图文混排，样式菜单展开，底有页码图标。第二栏第五行第十项也许是单个字母，也许是一幅图，排版只管尺寸和绘制，查拼写却不能给多边形断词。图2.2和2.3，G、小写g、空格、汽车图片同一行，行合成栏，叶子和不直接可见的中间结构都作Glyph，这是Composite。图2.4与表2.1，Draw向Window画自己，Bounds给最小外接矩形两对角点，Intersects判断点击落点。行可插入和移除子项，用Child间接访问，底层从数组改链表不必重写Draw，但整数下标对链表不划算。有父项则可由引用返回。格式在例里特指分行。Composition起初只有可见内容，插入后请Compositor按算法添行和栏等对象。SetComposition提供工作对象，Compose启动排版。图2.5可见Array、Simple和TeX三种Compositor，Simple重快速一遍处理，TeX顾及文字与空白是否均匀，花时更长。添加SetCompositor可以运行时换算法。",
+        "cautions": "PDF57图2.2图注重影、图形清楚。本例简化为严格层次，未显式存章句结构，作者提醒一字一对象的成本，Flyweight共享留作习题。排版所需字符码获取待2.8再解。"
+      },
+      {
+        "pages": [
+          63,
+          70
+        ],
+        "title": "第2章2.3末至2.5，边框、滚动和成套控件",
+        "notes": "印刷43–50页。图2.6深灰的栏和行是排版器新建的。Composition给出通用子项操作，Compositor各实现用这些操作排版，后者即Strategy。若每种装饰组合派生一类，会冒出BorderedScrollableComposition一类长名字，且难以临时重排。把一个Glyph装进Border，就不用让原Glyph知道边框。图2.7，MonoGlyph也是Glyph，默认转给唯一子项，Border先请父类转绘，再画边框。Scroller按两根滚动条的位置绘图，裁去界外部分。图2.8由外往内是Border、Scroller、Composition，次序倒过来边框会随文字滚。Decorator能给对象添职责，多个对象的编排仍交给行或栏。2.5把界面风格看成成套产品，按钮、滚动条、菜单等有抽象类，具体类按Motif、PM和Mac等区分。漏改一处构造调用，Mac界面就会冒出Motif菜单。图2.9与2.10中一个GUIFactory子类按一种风格生产全套，客户只调用CreateScrollBar等。风格已知、首次创建控件前初始化工厂，局部变量或静态成员均可，Singleton也是选项。",
+        "cautions": "PDF67小标题和70图2.9图注见轻微叠字，可据正文定位。每个装饰包装一个直接子项，子项可以本身是组合。避免把更换工厂误作已生成界面自动改变。"
+      },
+      {
+        "pages": [
+          71,
+          77
+        ],
+        "title": "第2章2.5末和2.6，同一个矩形交给两种窗口系统",
+        "notes": "印刷51–57页。启动时可读偏好选工厂，或用风格名查注册表，免把所有实现链接进来。换厂后要重建界面。Abstract Factory在产品类别稳定、不同族各有实现时合适。现存厂商窗口接口互不兼容，光选工厂无法让它们有共同产品接口。Window提供Lexi要用的常见能力，避免取各平台交集太弱、并集庞大易变。表2.3列重绘、升降、图标化和几种画图。PDF74图中应用、图标、对话框都是Window，窗口重绘会请Glyph来画，对话框Lower示意通知所属窗口。PDF75图中另一支WindowImp封装Mac、X、PM等实现，每个Window持有对应实现对象，免为每个窗口和平台的排列组合造类。矩形把两对角坐标给窗口DrawRect，再转给实现的DeviceRect。X示例算出一角坐标、宽和高再调用系统，PM示例列四顶点成路径描边。到了需要给Window配具体实现时，已有统一接口，又可请WindowSystemFactory造出配套的窗口、颜色和字体实现。",
+        "cautions": "示例按书中年代的C++及平台接口说明，不把原文对X坐标方位或PM能力的叙述当成通用API结论。界面控件风格和底层窗口系统分两层。"
+      },
+      {
+        "pages": [
+          78,
+          84
+        ],
+        "title": "第2章2.6末至2.8开头，窗口两侧的顾客和命令历史",
+        "notes": "印刷58–64页。Window给应用用，WindowImp可贴近系统提供的原语，独立演进的两支靠Bridge协作，基类构造时可请工厂配实现。用户可直接点选文档，也可用按钮、菜单、键盘发请求。翻到末页无论点底部页图标或菜单都一样，如果固定在控件子类，子类数目逼近控件种类乘请求种类。只让MenuItem带个函数，状态、复用、撤销都待解决。图2.11、2.12，菜单项点击时统一调Command的Execute，粘贴带缓冲区，换字带新字体，退出遇已改文档会调用保存命令。命令可全做也可委派。FontCommand执行时先记受影响的文字范围和原来可能有多种的字体，Unexecute凭此恢复。若本来就是选定字体，连点几次都不应挡住上一次有效撤销，Reversible需据实判断，保存和退出也不该卷入。PDF82–84四个圆，现在线从最右经两次撤销到中间，重做再执行右邻第三个，线到第三和第四之间。2.8提出拼写与断词，多种算法也多种分析任务，不想每多一种便动所有Glyph。",
+        "cautions": "撤销层数受留存的历史长度限制。书未要求对保存退出做反操作。关于传函数的限制只就书中方案而言。"
+      },
+      {
+        "pages": [
+          85,
+          91
+        ],
+        "title": "第2章2.8上半，走到下一个字符还有谁记得路",
+        "notes": "印刷65–71页。信息散在不同分支，子项可能是链表或数组，反向搜索、代数表达式和顺序查找各有合适次序。在Glyph里为每种次序设置枚举值和移动操作可免偏袒数组下标，可若要前序但跳过非文本就得再改声明，还会让两个遍历共用一处当前位置。图2.13，Iterator把进度放在自己的实例中，各Glyph响应CreateIterator，行用链表便给ListIterator，无子项者取默认NullIterator，IsDone始终真。First、Next、IsDone和CurrentItem统一取用。前序迭代器由根取子项迭代器，逐层压栈取最上面当前项，深入其下，走尽则弹出直到找到可继续的层或结束。独立进度可同时走一结构，还可用模板推广。前序用于拼写、断词、向前查找和计词，分析留给另一个对象。查错字主要收字符，分色关心所有可见对象，若为各分析都添Glyph方法就会淹没绘制成形等原本接口。图91分析者走过a与下划线，下一步是辨别类型。",
+        "cautions": "PDF89图文示例中弹出最后一个迭代器后紧接取栈顶，未显式检查弹完已空，不能原样当成完备实现。独立进度不保证遍历期间修改安全。"
+      },
+      {
+        "pages": [
+          92,
+          98
+        ],
+        "title": "第2章2.8下半与2.9，alloy里的可选连字符",
+        "notes": "印刷72–77页及留白。避免在拼写器里一长串向下转型。先令每个Glyph子类实现CheckMe，再按自身类型回调检查者。只有Character提供字符码，检查者收到字母就积攒，遇下划线之类非字母才检查刚收的词，必要时记下错词并清空缓冲。PDF94交互图先a后下划线，两次回问字符，末尾阴影才在查词。推广后Glyph只留Accept收Visitor，后者有VisitCharacter、VisitRow、VisitImage等。断词访问者亦收齐单词，算出可能断开处并插入Discretionary。PDF96图中aluminum alloy的alloy两枚l之间有该对象。排版器视作空白候选位置。画图或算边界时问父Row，落在末项才显作短横，整词放得下便看不见。Visitor可跨层次、集合、表及有向无环图，新增分析方便，若多一种Glyph却要改相应访问接口。小结回看Lexi八模式，另举Composite组合账户和子组合、Strategy选择编译器寄存器分配方案。",
+        "cautions": "PDF93代码取值叫GetCharCode，94图作GetCharacter，统一说取字符码即可。仅演示拼写机制，无完整分词查词法。Visitor适合元素类型稳定、操作常加。PDF98有意留白。"
+      },
+      {
+        "pages": [
+          99,
+          106
+        ],
+        "title": "目录部隔页与第3章创建型模式，普通房间与魔法门",
+        "notes": "印刷79–85页与留白。第3章用迷宫串五种创建方式，屏蔽具体类、创建和组装细节。类模式凭继承改变实例的类，对象模式可委派他人代建，配置能在编译或运行时决定。Prototype有时能代替Abstract Factory，Builder也能请其他模式建部件。PDF102图，MapSite定义Enter，Room、Wall和Door各自实现。向东走就请东侧对象响应，门开便进入下一间，门关就碰鼻子。房间有编号和四方，门知道两房和开闭状态，Maze根据编号找房，至于数组或散列表不影响本题。PDF104原始建法中1号东侧和2号西侧同一扇门，另外六面各起墙。让房间默认四面起墙能把代码搬家，未解布局和部件类写死。若布局照旧，房里添魔法钥匙，门要念咒才开，可让游戏子类重定义造门等虚函数、传造整套部件的工厂、请构造者逐步建成迷宫，或传样本去复制。另有Singleton约束一局只有一座并给出访问点。",
+        "cautions": "PDF99为模式目录部标题，100及106有意留白。例题只论建造，不设计玩法。几种模式侧重变更具体部件，未都解决任意布局重排，更不承诺代码变短。"
+      },
+      {
+        "pages": [
+          107,
+          116
+        ],
+        "title": "第3章Abstract Factory，成套替换与加一种产品",
+        "notes": "印刷87–95页及留白。别名Kit。PDF107–108图，Client只见WidgetFactory、Window、ScrollBar。第一座具体工厂造A1、B1，另一座造A2、B2，配套关系由统一来源维持。用另一厂重建界面，就能把Motif控件换成PM。若想多一类控件，固定的分项创建操作却牵动工厂接口和子类。常以一组Factory Method实现，一族一个实例可用Singleton。族太多可换一套要复制的原型，Smalltalk的partCatalog按名称取原型复制，亦可存类再实例化。单一带参数的Make方便扩充类别，在此C++方案中统一返回类型会遮住子类特有操作，向下转型也会失败。PDF112–115，将MazeFactory传给CreateMaze，它仍按原布局安排四面，魔法工厂只改造房与门的两项，普通墙照用。基类本身能造普通迷宫，兼任抽象和具体工厂角色，Smalltalk版本可按符号换字典中房和门对应的类。InterViews的WidgetKit、DialogKit及按横纵方向配布局的LayoutKit，ET++的系统资源工厂皆是实例。",
+        "cautions": "PDF116有意留白。PDF110段落有一句写ConcreteProduct子类负责创建产品，与结构图、参与者栏及实例的具体工厂角色有出入，依后三处。字典键按代码为部件名符号。"
+      },
+      {
+        "pages": [
+          117,
+          126
+        ],
+        "title": "第3章Builder，同样的步骤交出一座迷宫或两个数",
+        "notes": "印刷97–106页。PDF117–119图中RTFReader扮Director，识别普通字符、字体变化、段落标志便逐项通知TextConverter。ASCII转换者只理纯文本，TeX保留样式，还可交给能显示编辑的控件版本。SGML读取器若发同样通知也能复用转换者。交互图由客户创建并配置指挥者，后者按序发A、B、C构造要求，客户最后向具体Builder取成品。构造操作可留空默认，只覆盖关心的项，结果差别很大，无须共同父类。有的只需追加，有的须回头找旧部件，如自下而上拼解析树。PDF122建迷宫步骤只提造迷宫、1和2号房、两房间的门，完全不见墙。StandardMazeBuilder记住当前迷宫，若房号未用就建房四面围墙，再找两房公共墙方向，把共用的门设在两边。CountingMazeBuilder根本不建迷宫，只数建房和建门请求，GetCounts给本例两间房一道门。ET++转RTF、Smalltalk-80解析树、ClassBuilder和ByteCodeStream例，Composite常作产物。与Abstract Factory逐次返回同族产品不同，这里分步最后才取结果。",
+        "cautions": "计数器计调用，若发重复房号不能推断等于去重后的房间数。PDF119交互图由客户取产品，另例可由指挥者取后交客户。PDF126只续完末段。"
+      },
+      {
+        "pages": [
+          127,
+          136
+        ],
+        "title": "第3章Factory Method，框架知道何时新建，却不认识具体文档",
+        "notes": "印刷107–116页。别名Virtual Constructor，类创建型。PDF127–128图，框架Application管理多个Document，NewDocument调用CreateDocument，添入集合再打开。图形程序的子类选绘图文档，基类只依赖抽象产品。也可给打开文件对话框默认实现，需要才换。PDF130图，拉伸线段可移端点，拉伸文字可变行距，Figure的CreateManipulator把临时交互状态交给各自操作器。能共享默认实现时两支只须部分平行。代价是可能为造一件东西单独派生Creator。带标识的变体如Unidraw先从磁盘读类标识，创建后再请对象读回其余数据，子类可调换两种标识的产品、加一种，剩余交还父类。Smalltalk可返回类对象，MVC真正待覆盖的是defaultControllerClass。C++在父构造阶段调不到派生覆写，书举按需首次访问时才创建，另举模板免手写派生类。PDF134–135迷宫把MakeRoom和MakeDoor放进MazeGame本身，魔法游戏子类覆盖这两项。Abstract Factory可由多项工厂方法实现，NewDocument则是调用它的Template Method。",
+        "cautions": "图中名称MyApplication、MyDocument为通用代称。虚拟构造器系别称，勿把C++构造函数说成虚函数。Smalltalk的类对象方式、C++模板及延迟创建分清适用语境。"
+      },
+      {
+        "pages": [
+          137,
+          146
+        ],
+        "title": "第3章Prototype，在谱表上再添一个音符",
+        "notes": "印刷117–126页。乐谱编辑器取材于Unidraw工具，点四分音符工具添加，移动已有音符可改音高。通用GraphicTool认得Clone即可，无须为五线谱、各音符另派工具类。PDF138–139图，复制后随鼠标位置绘制再插入，初画的全音符和二分音符两个类还可合为一个MusicalNote，位图和时值由两份原型给出。既能改值，也能改结构，如把用户编好的子电路登记为可深复制的组合对象。原型管理器以键存取，可运行时增撤，ET++利用装入时登记的样本创建原先没链接的类实例。代价在每个子类须会复制。C++逐成员复制若只复制指针就仍指同一对象，何处共享要拿主意，遇环更难。也可借已有存取操作把对象写入内存再读回。PDF142–145中工厂接收迷宫、墙、房间和门样本，墙可直接交副本，门复制后还得用Initialize把两端指向这次建的两房，免让不同参数破坏统一Clone。Smalltalk字典按符号取样复制。ThingLab把用户组合对象收进复用库，Mode Composer可登记交互技巧。",
+        "cautions": "PDF143第二个工厂例的引文把特殊墙写成特殊门，实际参数是普通门，聚焦普通示例。Self、Smalltalk等语言各有机制，别宣称所有复制都是深复制或原型总胜过类对象。"
+      },
+      {
+        "pages": [
+          147,
+          156
+        ],
+        "title": "第3章Singleton和创建型比较，公用入口和唯一实例",
+        "notes": "印刷127–136页。举多台打印机共用一个打印假脱机管理器的设计。把变量设成全局方便找到，却不能阻止另造。图147及149书中C++例，构造受保护，静态Instance检查私有静态指针，初次才建普通对象，往后可取同一个，也可安排子类。预先创建全部全局实例会遇到后来才有的配置、跨编译单元次序和闲置成本。Smalltalk例让new拒绝而由default取实例。选子类可链接时决定，或按环境偏好分支，或按名字注册再查。若构造时自登记，所有候选须先创建才登记得上。PDF152–153按迷宫风格选择的单例是MazeFactory，魔法等选项写死在入口，增子类还得改它。InterViews的Session甚至可管理多个显示器，WidgetKit依偏好配置。PDF155–156比较，画图工具初用Factory Method省事，久之众多小工具子类，换成各造一种图形的工厂未必减少数量，除非已有可用的工厂层次。这里作者倾向Prototype，Clone还可供Duplicate菜单。若产品从不换或本来就可覆盖初始化，连工厂方法都可能不必加。",
+        "cautions": "区分第3章开篇假设一局一个迷宫与此处具体实现一座工厂。C++示例只说明访问和惰性创建，未给多线程并发或者拷贝限制保证。打印等是示例所设需求，不是通用系统规则。"
+      },
+      {
+        "pages": [
+          157,
+          163
+        ],
+        "title": "第4章结构型概述和Adapter前半，两种接口之间",
+        "notes": "印刷137–143页。类结构模式用继承组合接口或实现，对象结构模式能在运行时换组合。Composite组织基本项和组合项，Proxy代对象出面，Flyweight把随场景变的数据移出去换取共享，Facade为一组对象提供入口，Bridge分开抽象和实现，Decorator递归包装。Adapter兼跨类和对象两格，别名Wrapper。画图编辑器中线段与多边形较易处理，文本还要维护缓冲和屏幕更新，工具包已有TextView却不符合Shape，也没有理由为这一款程序改通用类。PDF160图，TextShape适配边界框请求，另靠CreateManipulator给出TextManipulator补足拖动。PDF161类适配器继承目标接口和被适配方实现，能改写行为、少一次指针间接，但固定于具体类。对象适配器持有TextView，可以统一接纳子类，要改写内部行为则较难。可插拔的TreeDisplay面对目录要取子目录，面对继承树要取子类，不能硬逼都继承Tree。PDF163图双向适配器把Unidraw与QOCA两种变量接口接在一起。",
+        "cautions": "OCR常误将Adapter或Adaptee读成Adapted或Adaptec，图中可辨。类适配的私有继承与双向例需同时符合两边接口不可混为一谈。"
+      },
+      {
+        "pages": [
+          164,
+          170
+        ],
+        "title": "第4章Adapter后半，转交、转换和补做",
+        "notes": "印刷144–150页。可插拔方案先找最窄接口，树形控件只须问如何取子节点、如何把节点画出来。PDF164–165图，DirectoryTreeDisplay子类可实现两个抽象操作，或由DirectoryBrowser做代理，按TreeAccessorDelegate的窄接口回答。Smalltalk可各传一段代码块。PDF166–168 TextShape的C++例同做三件事。IsEmpty原样转交，BoundingBox读取原点和宽高转成两对角点，CreateManipulator自行创建操作器，后者是Factory Method。类版本公开继承Shape、私有继承TextView，借实现而不对外成为TextView子类型。对象版本仍继承Shape，构造时由客户传TextView指针，可接其子类实例。例源ET++Draw。InterViews中GraphicBlock让图形进入对话框等部件结构，PDF169图PluggableAdaptor把读写宽度等操作接到ValueModel通用读写上，TableAdaptor把一组对象逐行呈现。Bridge关注两侧独立演变，Decorator在同接口添职责可层层套，Proxy维持接口作代表，Adapter则改变既有接口。",
+        "cautions": "PDF166原点参数名按x和y，167–168例用bottom、left顺序，避免照抄坐标顺序作通用公式。对象适配增加了一层转交，不能由此推断任何设计都应优先类适配。"
+      },
+      {
+        "pages": [
+          171,
+          182
+        ],
+        "title": "第4章Bridge，图标窗口到底要写几份",
+        "notes": "印刷151–161页及留白。别名Handle/Body。PDF171先有XWindow和PMWindow，再给图标派生XIconWindow、PMIconWindow，每加一平台就得为各类窗口再写一遍，创建时还有平台名。图172–173分成两支，应用侧的Window、IconWindow、TransientWindow持有WindowImp的实现对象。两接口未必逐项对应，图里一次画矩形拆成四次画线。若仅一个实现，仍可把C++细节藏在私有头文件，便于仅重链接。多个实现可按参数、运行中超过阈值或由工厂选择，如小集合用链表，大些换散列表。多个句柄也可共享计数的表示体。PDF176–179代码中应用窗口请视图绘制，图标按位图名画在原点，画矩形把两点转四坐标交DeviceRect，各平台再换算或列四点路径，首次取实现时请单例工厂配好。ET++的WindowPort还会反向报告输入、尺寸变化。NeXT AppKit的NXImage能持多种图像表示，按当前设备色彩和分辨率挑选，必要时转换。",
+        "cautions": "PDF182有意留白。图172按四条线、示例代码按DeviceRect，是不同示意。以C++静态多继承把某具体实现永久接上，得不到这里主张的独立变化。Adapter多对接已存在的接口，Bridge多是事先安排。"
+      },
+      {
+        "pages": [
+          183,
+          194
+        ],
+        "title": "第4章Composite，询价与添加子件的分别",
+        "notes": "印刷163–173页及留白。图183–185，Graphic分作Line、Rectangle、Text等叶子和Picture组合。外图含内图、线、矩形，内图又含文字、线、矩形，发一次Draw逐层传给子项。新叶或新组合易添，限制只能含哪些项反须检查。若存父引用宜只在增删时同步维护，便于向上查找或让父缓存失效，比如边界框可让整组在窗口外时跳过，移动后必须重算。共享后单一父引用有困难。作者偏向在共同接口声明子项操作，问叶子有哪些孩子能答空，要求给叶子加孩子就可能是程序错误，应考虑明确报错。只让组合声明Add在C++等可阻止误用，代价是须先认出组合。GetComposite可让叶子返空、组合返自身。防为空叶浪费存储，还考虑子项顺序和无垃圾回收时释放归属。PDF190–192设备例，机柜装机箱，机箱装MCA总线和3.5英寸软驱，总线上有令牌环卡。默认NetPrice沿迭代器汇总子件净价，末行问的是机箱。Known Uses有Smalltalk视图、编译器解析树和赋值组合、投资组合、宏命令。",
+        "cautions": "PDF192原图为3.5in，OCR错认。未列出各设备价格和具体Chassis覆盖实现，不编数值。单一接口换透明性须付出错加叶子不一定能在编译期发现的代价。PDF194有意留白。"
+      },
+      {
+        "pages": [
+          195,
+          204
+        ],
+        "title": "第4章Decorator，两道边框与写文件前的两道处理",
+        "notes": "印刷175–184页。别名Wrapper。PDF195–197分层图、对象图和类图对照，TextView原可无滚动条，外套ScrollDecorator再套BorderDecorator，窗口照用VisualComponent。Decorator默认转发Draw和Resize，边框先让内部绘制再按宽度补画。要双边可套两重，无须为每种组合派生一类，能给个别对象按需加减。但嵌套后外层与原件身份不同，调用TextView特有功能或比对身份应留直接引用，许多相像小对象让排错较难。只添一种职责可省抽象装饰类。PDF200两种图，组件基类太重时，MacApp和Bedrock让视图维护一列只会画边框等动作的对象，Strategy可用专门的小接口，但视图须知道扩展。InterViews的DebuggingGlyph在转发排版请求前后印出调试信息。PDF203–204流例，外层CompressingStream、中层ASCII7Stream、内层文件流，照常写入整数12和字符串，缓冲满处理时先压缩，再把压缩后的数据转七位ASCII才送文件。",
+        "cautions": "两个Wrapper中Adapter改接口，Decorator保持兼容添职责，虽像单子项组合，目的也与聚合不同。勿说两次写入就一定使缓冲满。"
+      },
+      {
+        "pages": [
+          205,
+          214
+        ],
+        "title": "第4章Facade，只想编译一次要认识多少类",
+        "notes": "印刷185–193页及留白。PDF205–207图，子系统内部的交叉连线还在，外面的应用多只需通过门面。以ObjectWorks的Smalltalk编译系统为灵感，调用Compiler的Compile给出输入和字节码输出流即可。Scanner从字符读记号，Parser回调ProgramNodeBuilder逐步拼出变量、赋值、返回、条件等节点，ProgramNode树按Composite组织。ExpressionNode先请CodeGenerator访问自己，再逐个递归走子项，生成器是Visitor。PDF211示例固定RISC，另可有栈式机版本。若目标不止一种，可把生成器作参数，但连扫描器、构造者都要用户自配就失去常用入口的方便。Scanner和Parser也可作为公共接口单用。门面知道怎么委派，内部类无需持有门面，可按层减弱依赖和缩小重编范围。ET++可选对象浏览工具，没装时请求为空操作。PDF212图Choices系统的Domain代表地址空间，缺页时找到相应对象并转交关联缓存，策略可换。Mediator则要同事对象主动向中介通信。",
+        "cautions": "PDF214有意留白。Facade通常只需一个实例，非强制单例。它不禁止直用公开的子系统类，也不承诺排除内部依赖。"
+      },
+      {
+        "pages": [
+          215,
+          226
+        ],
+        "title": "第4章Flyweight，同一个p和两种保存字体的办法",
+        "notes": "印刷195–206页。PDF215–218文档放大图、逻辑树、共享池与类、对象图，apparent相邻两个p指向同一个Character。Glyph用参数接收外部状态，Row传位置，Character只存字符码，行列可不共享。客户找工厂按码取得享元，能计算或另用紧凑结构存储的外部状态划算，还要考虑查找和传参的时间、回收及不能靠对象身份辨认两个位置，复用的叶子也不能存单一父指针。PDF221–225示例GlyphContext随遍历更新位置，BTree用分段长度定位字体。102起expect六字符斜体改周围的12点Times正体，原100、6、194三段合为300。原位插入斜体don't加尾空格，共六字符，500变506，中段300变306。字体频繁变化会减益。GlyphFactory的128格数组只按需分配字符，行列每次新造。PDF226另举Doc编辑器按字符码加样式索引共享，只有位置外置，据报一份18万字符文档仅分配480个字符对象。ET++不同Look抽象工厂提供各控件的共享Layout策略。",
+        "cautions": "示例字体外置与Doc把样式索引内置不同，别把480说成整个文档或128格示例的对象总数，也别把基于ASCII的数量估计当通例。"
+      },
+      {
+        "pages": [
+          227,
+          233
+        ],
+        "title": "第4章Proxy，文档已经排版，大图片还在磁盘",
+        "notes": "印刷207–213页。ET++引出的编辑器，假设图在单独文件。PDF227图，文档与ImageProxy在内存，凭文件名指向磁盘图。228类图假定已有宽高，图尚未实例化时GetExtent本地回答，Draw才读入并转发。两者都履行Graphic接口。虚拟代理缓建，远程代理作异地代表，保护代理管许可，智能引用可数引用、首用载入。另示写时复制，拷代理时先加计数，真要写入另存副本，旧计数减一，降到零可释放。PDF231–232的ImagePtr重载C++成员访问与解引用，能按首次访问装入，无法仅靠它区分询问大小和真的绘制。Smalltalk借未理解消息钩子转发，身份操作可能直接由虚拟机处理，代理身份不同于原件。一般代理未必需要知道具体类，自己创建实物的代理得知道。",
+        "cautions": "别写一问大小总能避免加载，后面的C++实现以宽高缓存是否已知为条件，代理本身也会有代价。"
+      },
+      {
+        "pages": [
+          234,
+          240
+        ],
+        "title": "第4章Proxy代码和结构型比较，一条连线几种用途",
+        "notes": "印刷214–220页。PDF234–235新建ImageProxy只存文件名，尺寸为未知的零点，GetExtent无缓存会调GetImage，Draw和HandleMouse也会要求实图。Save、Load可写回和恢复尺寸与文件名，TextDocument用Graphic接纳代理。Smalltalk钩子可代转参数，代理本身也要会报错，免得报错时又兜圈。NEXTSTEP例的远程对象只经间接标识，图的虚拟代理从文件名过渡到直接引用。PDF239–240章末把结构相似的设计按意图分开。Adapter让已成形的两个接口合作，Bridge预见抽象和实现各自变化，Facade另给子系统新接口。Composite递归地把一组当作一个，Decorator递归地添加职责，合用时组合件能供装饰，装饰件在组合树一侧又可当叶子。Proxy与Decorator都能拿一个同接口对象转发，前者关心能否、何时接触实际对象，后者可能叠好几层才拼全行为。",
+        "cautions": "PDF238有意留白。小节末设想复合代理与装饰，没有给实有案例。Adapter常在事后用并不逊于Bridge，选择要看已知条件。"
+      },
+      {
+        "pages": [
+          241,
+          252
+        ],
+        "title": "第5章开篇与Chain of Responsibility，按钮有没有自己的帮助主题",
+        "notes": "印刷221–232页。行为型考察算法、职责和通信，Template Method与Interpreter借继承，其余对象模式有关注伙伴怎样联系的，也有将请求、遍历、策略、状态等独立成对象的。PDF243–245对象图和时序图，在打印按钮上求助，按钮和打印对话框都没回答，转到应用程序，它也可以忽略。候选人都实现HelpHandler，默认往后传，发起者不指定最终收件人。可借用现成父引用或另设后继，运行中可改。固定操作调用方便，编码请求较灵活，参数难核，可另用Request及子类打包，以类型区分，让子类只增预览处理。PDF249–252代码特意换个条件，Widget以父控件作后继，对话框可接任何处理者，包括非控件的应用。后者可列主题，对话框有打印，但按钮自己有纸张方向主题，此次当场作答。Unidraw沿父部件传命令，ET++让待更新矩形经过滚动、缩放容器，窗口拿到正确坐标。",
+        "cautions": "别把时序图和后面代码说成同次执行。此处传到第一个愿接手的对象即停，不宜讲成必达、广播或必须沿着组合树走。"
+      },
+      {
+        "pages": [
+          253,
+          262
+        ],
+        "title": "第5章Command，按两次删除，历史里该留几个对象",
+        "notes": "印刷233–242页。PDF253–257菜单类图和交互图，应用把具体命令给MenuItem，菜单项只知Execute。粘贴交给已有文档，打开则问文件名，若给了名字才建文档，交应用登记后打开。菜单与按钮能共用命令，按原尺寸居中可交MacroCommand，子命令各有接收者。请求可排队、存历史或记持久日志后重放。可只绑定接收者和动作，也可运行时找对象或自己做完。PDF258–259撤销得存接收者、参数、原值等。若同一菜单命令每次删除不同选区，执行后得分别存副本，状态不会变才可仅记引用。历史长度限制回退层数，反复做逆操作积累误差时可用Memento。PDF259–262的SimpleCommand模板限于无需参数、无需撤销，宏顺次执行，若支持撤销按反序退。THINK称Task，Unidraw接收者可依运行时沿父级找。",
+        "cautions": "Command能提供撤销所需的记录位置，但单有Execute并不能撤销。保留引用只适合该命令状态不随调用变化的情形。"
+      },
+      {
+        "pages": [
+          263,
+          269
+        ],
+        "title": "第5章Interpreter，重复的a要读到哪里",
+        "notes": "印刷243–249页。PDF264类图及抽象语法树，raining接dogs、cats的选择并可重复。规则用类表示，字面量为终端，顺序、选择、重复递归调用子表达式。客户端取得树并给上下文。简单文法易扩展，很多规则则类成群，宜考虑生成工具。性能敏感可先转状态机。模式没规定怎样解析成树。多加解释操作可用Visitor，同一终端用上下文给位置则可共享。Smalltalk不能用星号后缀，写repeat，例dog dog cat weather。当前匹配状态保留多条可能的输入流，顺序前后衔接，选择合并分支，重复保留多个停点。PDF269在aabc中让a可重复，后接abc，吞完两个a只剩bc，恰好停在一个a之后才留出完整abc。",
+        "cautions": "原文着重比较已匹配一和二个a的两条路径，代码先拷贝初始集合，包含尚未消费的状态，不能说总共只可能有两个停点。"
+      },
+      {
+        "pages": [
+          270,
+          276
+        ],
+        "title": "第5章Interpreter，从逐字匹配到改写布尔表达式",
+        "notes": "印刷250–255页及留白。Smalltalk的字面量在流的副本上推进，别的备选看见的仍是同一出发点，String和正则类定义组合操作，借Smalltalk编译器造树。第二个C++例子以变量、常量和与或非表示语言，建树者负责优先级。变量向Context按名查值，替换命中则拷贝替代表达式，否则拷贝自身。与节点按子项递归复制、替换。PDF274的(真且X)或(Y且非X)，X假Y真时为真，换Context可不动树。把Y替成非Z另造新树，Z真、X仍假，可推得新值为假。Evaluate返回布尔，Replace的上下文是名字与替代项，结果是新表达式，Copy可看作空上下文的解释。汽车零件也有树，但通常不会把重量计算叫解释器，关键在是否当成语言。",
+        "cautions": "PDF276有意留白。后一个求值结果是依示例推算，书没另印输出。对树操作的称谓以表达语言规则为条件。"
+      },
+      {
+        "pages": [
+          277,
+          284
+        ],
+        "title": "第5章Iterator，容器的内容与遍历走到哪一步",
+        "notes": "印刷257–264页。PDF277–279类图，列表不必收进所有走法，各游标保留各自的进度，过滤、不同顺序都可换。AbstractList之下List与SkipList可各用CreateIterator工厂方法挑对应迭代器。外部迭代由客户推进，容易两表并排比对。内部迭代接收操作自己走。另一区别是算法放在哪，集合可负责Next而游标只存位置。边走边增删可能漏读或重读，稳健实现可登记游标及时修正。多态迭代器有分配和回收问题，栈上代理可负责回收。要用私有细节可考虑友元或受保护操作。树上外部迭代可能要存路径，内部递归可借调用栈，叶子给IsDone永远为真的NullIterator。PDF283–284普通List用Count和Get就够，正向自索引0起，到长度为止，再取当前项会报越界。",
+        "cautions": "书中C++局限针对成书时环境。各自保存进度不保证修改集合时安全，稳健性是另需设计的事。"
+      },
+      {
+        "pages": [
+          285,
+          292
+        ],
+        "title": "第5章Iterator，正印倒印同一份员工名单",
+        "notes": "印刷265–271页及留白。PrintEmployees接迭代器，倒序First放末项，Next向前，换成跳表须存更多状态，打印循环仍不改。再由AbstractList工厂选具体类型。IteratorPtr以栈对象代理堆上迭代器，离开作用域析构，禁拷贝和赋值以防多次释放。PDF287–289内部遍历ListTraverser又用外部迭代器，每步调用子类的ProcessItem。打印前十个，计数后输出，第十人也印了，才返回假停止。换成外部版本由调用者写循环和跳出。过滤版先TestItem再ProcessItem，Traverse本身是Template Method。Booch有界无界队列可用共同接口实现迭代，无需分别用工厂。Smalltalk的do与ReadStream分属内、外部，Memento可存进度。",
+        "cautions": "PDF289–290原页FilteringListTraverser的Traverse声明bool，定义却写void还返回result，属示意代码，不当作能直接编译。PDF292有意留白。"
+      },
+      {
+        "pages": [
+          293,
+          302
+        ],
+        "title": "第5章Mediator，字体在列表选中，谁填输入框",
+        "notes": "印刷273–282页。PDF293截图，new century schoolbook在Family栏和列表各显示一次，34 pt，粗体、斜体选中，demibold与oblique显灰。PDF294–296对象、时序、类图，列表只报变化，FontDialogDirector回问选择项，把文字设进输入框，视情形可启用相关按钮。换一套联动规矩不用让每个控件另派生子类。一对多替代多对多，具体中介知道同事，同事间不直接通信。可订阅各控件，也可像C++例子由控件把自己交给WidgetChanged。PDF300–301中介建确定、取消、列表、输入框四控件，按来源分别写入文字、应用更改后关窗或只关窗。越多关联分支越容易把中介写成难改的庞然大物。Smalltalk/V的ViewManager监听窗格事件。ChangeManager协调冗余更新，Unidraw的CSolver协调连接位置。",
+        "cautions": "截图和概念性步骤比示例代码丰富，勿说选中这款字体时灰色的两个选项一定变亮。与Facade的单向委派相比，控件会主动向Mediator报变化。"
+      },
+      {
+        "pages": [
+          303,
+          312
+        ],
+        "title": "第5章Memento，矩形回到原处，连线却挪到右边",
+        "notes": "印刷283–291页及留白。PDF303–304两张示意图合读，初始连线接上下矩形中部，灰块向右拖线变斜，当连接点可滑动，灰块倒退原距离，线仍直却在两块右缘。求解器记着方程、变量，移动距离未涵盖这些。PDF305–306类图与交互图，Originator自己决定保存多少，Caretaker负责保管、归还或清理，无须也不该查看。窄接口只许保管，宽接口才读写，C++用友元。留存频繁或很大时保管者难估开销。PDF308–309依Unidraw所作示例，MoveCommand移动前向单例ConstraintSolver取备忘，移动后求解，撤销先把图形移回，再交还状态，最后重算。Dylan集合用不透明迭代状态，可留多个位置。QOCA只留上次以来改变的约束变量，要回到更早的解须依次恢复中间记录。",
+        "cautions": "PDF312有意留白。示意图未说每次反向移动都错。增量记录节省空间的条件是恢复顺序可预知，不应许诺能独立跳到任一历史状态。"
+      },
+      {
+        "pages": [
+          313,
+          324
+        ],
+        "title": "第5章Observer，先改数据的那张表也要等通知",
+        "notes": "印刷293–303页及留白。PDF313三窗图，表格y行与图用50%、30%、20%，实线由被观察对象发通知，虚线查询或修改。PDF314–315类型和时序图，发起改动的观察者自己也等更新通知后回取结果。主题按统一接口维护订阅，广播不要求知道具体观察者。需防意外级联。可用外置查找表，监视多源时传入来源，删除前妥善清去引用。状态设置者逐次通知可能频繁，客户合并后发又易忘。子类没改完父类先发通知会读到半成品，Text的Cut让子类做完替换才通知。推送细节会预设接收者所需，少量通知回查则可能费时，还可登记关心的变化。PDF319–320的ChangeManager作中介，DAG版先标记后更新，可少做重复工作。PDF321–323一个ClockTimer每秒先更新时间，再逐个通知。数字钟构造时登记，更新时确认来源后查询时分，析构时退出。指针钟也读同一时源。",
+        "cautions": "PDF324有意留白。主题知道登记的观察者接口，未必知道具体类。通知不保证每次总由主题主动触发，也没有承诺多源订阅天然去重。"
+      },
+      {
+        "pages": [
+          325,
+          334
+        ],
+        "title": "第5章State，同一个编辑器，换支工具再拖一次",
+        "notes": "印刷305–313页及留白。PDF325–326两类图，Context握有当前State引用，客户仍找Context，后者可把自己随请求交给状态对象。每个操作都重复几个状态分支时，按状态聚拢行为可换掉多组条件，新增类也确实占篇幅。转移条件固定可由Context决定，分给子类则子类得认识下家。表格易改迁移关系，附带动作要另想办法。少见又大可按需创建，切换频繁可预留，不含实例数据的状态能共享。PDF329–332刻意简化的TCPConnection示例，各TCPState子类无局部数据，可各留一个共享实例。PDF333的HotDraw类图，DrawingController把鼠标、键盘请求交给currentTool。选画线工具时拖出一道新线，选取工具则选中现有形状。换的是当前工具引用，编辑器看起来像变了类。Unidraw对应Viewer、Tool。",
+        "cautions": "PDF334有意留白。PDF326文中假设由已建立到关闭，PDF332已建立类的Close示例改指向TCPListen，不能照此推断完整协议。用绘图工具作主例，切忌泛化无状态共享和原子性。"
+      },
+      {
+        "pages": [
+          335,
+          344
+        ],
+        "title": "第5章Strategy，给整段排字和给图标分行要准备同样的资料吗",
+        "notes": "印刷315–323页及留白。PDF335–336两个类图，Composition持有客户选定的Compositor，Repair不再按枚举分支，交策略算断行。选的人得了解差异。共用接口须容纳不同算法，若每个变体都得改接口，连旧策略也要变。PDF340–342取材InterViews，Repair整理各组件自然大小、可伸、可缩三数组，另给组件数、行宽、待填断行位置，策略返回断点数，仍由Composition摆放。Simple逐行看自然宽度，TeX全用这些尺寸信息，整段求疏密均匀，Array给图标定数分行，示例间隔100，用不上这些尺寸。可改让策略向上下文按需索取，但会增加耦合。不跨调用留状态时可共享。编译时已知且无需运行时换可作模板参数，如Booch分配策略。有默认行为时可选提供策略，如ObjectWindows输入校验器。另有RTL、RApp等例。",
+        "cautions": "PDF344有意留白。区分第2章与这里的接口。间隔100为项数，TeX的全局指一段。不要望文把段落色泽读作改字体颜色。"
+      },
+      {
+        "pages": [
+          345,
+          350
+        ],
+        "title": "第5章Template Method，子类只画画，谁收拾绘图现场",
+        "notes": "印刷325–330页。PDF345–347文档框架类图，OpenDocument先让应用子类判断能否打开，不能就停，能则调用工厂方法DoCreateDocument，造好后加入集合，发即将打开通知，再开再读。DoRead由文档子类落实。表格程序和绘图程序共用顺序，把不同部分提成小操作即可。控制倒过来，父类流程回调子类，避免扩展时漏调本应执行的父类操作。抽象步骤必须补，钩子可留默认，常默认为空。书中建议C++用非虚函数安排步骤，减少必须重写的操作，可统一命名。PDF349源自AppKit，客户只找View的Display，先SetFocus准备颜色字体，再交DoDisplay画，最后ResetFocus清理，父类钩子本可为空。与Strategy的差异是靠继承改步骤或委派整套算法。",
+        "cautions": "这里的焦点与绘图状态有关。示例只给正常调用顺序，不推断抛异常仍保证清理。不要把模板方法误当成语言的泛型模板。"
+      },
+      {
+        "pages": [
+          351,
+          357
+        ],
+        "title": "第5章Visitor，给语法树加一项分析，给语言加一种节点",
+        "notes": "印刷331–337页。PDF351节点图，类型检查、代码生成、格式化原本在每个赋值、变量引用等节点上各一套。PDF352–355拆为Node和NodeVisitor两个体系。树接待TypeCheckingVisitor时，赋值节点的Accept回调访问者的VisitAssignment并递上自己，变量引用节点回调自己的那一项。访问者可保存累积结果，不必给遍历额外传参，几种无关的工作也分开了。元素种类稳定时再加一项度量写新访问者即可。若常扩文法，加入新具体节点就得扩访问者接口并逐个补实现，除非默认行为够用。可跨无继承关系的类型访问，但要拿够资料可能迫使节点暴露私有状态。",
+        "cautions": "适于元素品种稳定、工作常添。勿把新增节点实例说成要改接口，触发修改的是新的元素类。别把文中给定模板Iterator的限制推广到一切迭代技术。"
+      },
+      {
+        "pages": [
+          358,
+          364
+        ],
+        "title": "第5章Visitor，机箱的计价和清点、正则表达式由谁遍历",
+        "notes": "印刷338–344页。双分派让具体元素选回调，具体访问者实现该类的处理，C++借两次分派办到，有多分派的语言另论。结构自己递归、另找迭代器、由访问者决定路线都可能。PDF360–362沿用Composite的设备树，先访问内部部件才轮到机箱。PricingVisitor为简单部件如软盘取净价，组合设备如机箱用折扣价。InventoryVisitor按类型累计数量。作者说明例子小到未必值得专用模式。PDF362–364的Smalltalk匹配器，重复节点可能多次走同一子树，访问者REMatchingVisitor接手控制遍历，输入状态存自己，选择分支前还原原状态。Smalltalk-80的实例主要用于分析源代码。IRIS Inventor以行列分别代表访问者和节点类的二维表查函数，Fresco规格里Mark Linton用了Visitor之名。",
+        "cautions": "按图意解释计价规则，未给真实单价或折扣，别代算总价或擅称每个访问者只访问每节点一次。"
+      },
+      {
+        "pages": [
+          365,
+          370
+        ],
+        "title": "第5章行为型比较，三条更新箭头和三次转交",
+        "notes": "印刷345–349页及留白。策略、状态、协调办法、遍历路径可分别抽成对象。职责链可用已有对象，Visitor作为Accept参数流动。Command和Memento都可传递待用，前者能多态执行，后者保管方几乎只能传递。Observer把联动关系分散开，构件易复用，连接却可能早在别处设好。Mediator在一处说明联动，理解容易，换场景复用整个中介未必方便。PDF367–368四个交互图并读，命令把执行请求变成接收者的动作。观察者图三支Update都从主题出发。中介图同事既收又发。帮助链三条HandleHelp从相邻对象逐站传下。若临时给各式请求加编码，中介和链都可能失去类型保障。链上也可传命令，用模板方法决定是否受理和下一站。组合结构可配访问者、循父级取属性，或用装饰局部改属性。",
+        "cautions": "PDF370有意留白。图中三者仅示例数，职责链并非每个都答。作者比较语言偏好属当时经验，模式互补不意味着系统必得先套齐名称。"
+      },
+      {
+        "pages": [
+          371,
+          378
+        ],
+        "title": "第6章一篇九十页的稿子和写给谁看的模式",
+        "notes": "印刷351–358页。开头自问没发明新算法或严格设计法还剩什么。给既有经验取名，讨论、教学与记录决定时能少让别人从代码猜原意。分析到实现之间常得添对象，适用条件与代价补足图里没有的缘由。PDF374据Foote画原型、扩张、整合，需求越多，各领域的操作越挤在一起，拆通用和专用成分、挪操作、理接口，多转向组合。模式也可在事后提供重构方向。PDF375约半数源于Gamma博士论文，1991–92四人陆续加入，自觉九十页不宜投ECOOP 93，改投概要获收。Walker改Visitor，Glue改Facade，Solitaire改Singleton，Wrapper改Decorator。初稿熟手才能读懂，加入动机、代码、权衡，平均每项从不足两页增到十页以上，更费心说明该解决的问题。与Alexander建筑模式同重观察、实例与缘由，书不规定套用顺序也没许诺生成完整程序。回顾1991工作坊到1994年8月首届模式语言会及其他作者，邀读者试用、质疑、记录并互评。结尾借建筑谈重叠配合。",
+        "cautions": "注意是觉得90页难被接收而送概要，未说先被退稿。模式条目是平均篇幅变动，勿把软件演化阶段当成必须执行一次的线性流程。"
+      },
+      {
+        "pages": [
+          379,
+          388
+        ],
+        "title": "附录A和B，灰色客户、圆角框和一条折回来的箭头",
+        "notes": "印刷359–367页及留白。A从抽象类、抽象耦合到白箱复用，区分类型与类、接口和实现继承、聚合和一般相识、请求和收到请求后执行的操作、框架与工具包。接口给可响应操作的签名集合，协议还规定请求可按何种顺序发。B按书内改写的OMT、Objectory及Booch法讲三种图。PDF385图B.1斜体抽象，灰色客户帮助辨关系，无正式职责（Proxy），实色是参与者（Flyweight）。Drawing以菱形开头、箭头末实心圆表示聚合多个Shape。LineShape三角接Shape，普通箭头指共享可能的Color，虚箭从CreationTool指向所建LineShape，折角旁注为伪代码。PDF386 B.2圆角框是实例快照，一幅图引用线与圆。B.3按时间向下读，线的生命线创建前为虚线，横向虚箭头创建，接着工具请求把线加入画，画折回请求自身Refresh，再请线Draw。",
+        "cautions": "PDF385图B.1总图注有重影，四个子图和说明可辨。PDF388有意留白。圆角框里的实例编号与生命线分属不同图，别混成本书没采用的其他制图规范。"
+      },
+      {
+        "pages": [
+          389,
+          394
+        ],
+        "title": "附录C，两个First和描述一个矩形的两对坐标",
+        "notes": "印刷369–374页。书中C++示意代码共用的五个小类。List按值存有序项，可存整数，也能存Glyph指针从而容纳不同派生类。构造的size是提示。析构释放容器内部结构，不代删指针所指对象，类无意供派生。可取首末、按索引取、前插、后接、删除，按值Remove依赖相等比较。Top、Push、Pop供作栈时使用。PDF391–393注意First在List返回首项引用，在Iterator只定位，再用IsDone判定有无当前项，用CurrentItem取得，用Next前进，ListIterator接受列表。Point用浮点Coord表示二维点，可作简易运算。Rect平行坐标轴，给原点和尺寸，第二个Point里的数表示宽高，可绝对或相对移动。零矩形是原点和尺寸都为零。",
+        "cautions": "区别第二参数是尺寸而非对角点。PDF389若编译器没有bool的补法仅说明当时情况，勿当今天的C++建议。"
+      },
+      {
+        "pages": [
+          395,
+          402
+        ],
+        "title": "参考书目，字形的出处和同年两本类库手册",
+        "notes": "印刷375–381页及留白。各书目代号逐项核。PDF395从NEXTSTEP手册、Alexander等1977年的建筑模式到ThingLab。PDF396 Calder和Linton先在1990年谈轻量字形，再于1992年谈文档编辑器，对应Flyweight的CL90与CL92。PDF397列Foote的生命周期论文、Gamma的苏黎世博士论文与次年德文书、图形约束HHMV92。PDF398的Knu73指前三卷，Knu84指TeX，另列ET++稳健迭代器和InterViews 3.1手册。PDF399 Lieberman的85、86两篇分别讲菜单和原型，Opdyke、Johnson两篇重构。PDF400从Smalltalk指南和跳表到C++与三维图形。PDF401把1963的Sketchpad博士论文、1987年的Self、1990年的Unidraw与1988年ET++列入出处。Sym93a和b分别指Bedrock及THINK。",
+        "cautions": "PDF402有意留白。此处核读的是本书的书目条目，未据此宣称查阅了各原始论文，代号年代不要当了正文页码。"
+      },
+      {
+        "pages": [
+          403,
+          409
+        ],
+        "title": "索引 A–I，查迷宫的各个写法",
+        "notes": "印刷383–389页。小型大写字母标模式，黑体数字指术语定义，斜体数字指图，c、i、o分别标类图、交互图和对象图，88co示范一页两图。可查Adapter分模式、参加者和一般名词三个入口。PDF404–405的Application和Client都跨多种模式，挨着查出Composite与Interpreter、Iterator、Visitor的组合。PDF406的CreateMaze能串起印刷84原版、92与94两种语言的Abstract Factory、102 Builder、114 Factory Method、123和125的Prototype相关用例。PDF407–408可沿encapsulation按封装对象找模式，按ET++查各模式的已知应用，按Glyph查不同阶段接口和实现。PDF409的interaction diagram另列多种交互图，包括Lexi的Visitor在74页。",
+        "cautions": "注意原书索引也会出错。PDF409 Iterator与Composite配合列印刷362，与PDF405 Composite反查Iterator所列262不符，前者已经在术语表里，应优先按正文。PDF406的ConcreteDecorator列277c也当与前页Component交叉复核177c。文字层2440等为图号244o，须依版面。"
+      },
+      {
+        "pages": [
+          410,
+          417
+        ],
+        "title": "索引I–X与两张尾图，看懂箭头和未连线的方框",
+        "notes": "印刷390–395及无印刷页号的卷末两张图。PDF410–411沿Lexi、Maze、MacApp、MVC追多种模式。PDF412查Policy转至Strategy，Publish-Subscribe至Observer，QOCA三个应用。PDF413可按reuse复习多种复用。PDF414在TextView下查Adapter与Decorator两种用途，PDF415的Wrapper同时指向二者，undo/redo从用户界面串到保存状态，末项XWindowImp。PDF416从上至下分别为类图、对象图、交互图，菱形识聚合，表示实例的框带圆角，最下图从创建、调用读到自身调用。PDF417文字层空白，原图清楚。23个模式间有注明理由的箭头，如Composite经Iterator到Memento，对应遍历孩子、保存迭代状态。Command也连至Memento却关乎避免反复撤销重做积累偏差。图右上角Adapter、Proxy、Bridge虽各自无连线，正文却比较它们。",
+        "cautions": "图例中类图标题有重影。已回核印刷177的Decorator类图与262的组合遍历，确认索引277c和362两处有误。关系图挑例连线，不宜当顺序、依赖清单或穷尽的搭配。全417页文字层结合原图读完，首尾和有意留白已核。"
+      }
+    ]
+  },
+  "status": "published-locally-and-verified",
+  "sourceRetained": false,
+  "deletedAt": "2026-12-14T03:04:18+08:00",
+  "supplementaryChecks": [
+    {
+      "url": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780321770462",
+      "note": "另核版权页、目录及第 78–83、253–255、371–372 页文字，第 8、81–84、256、292–294、378、416–417 页图像。第 37 次印刷。正文印刷页码加 20 为 PDF 物理页码，卷末两张图按原图阅读。另一个扫描本第 253–260 页有损，已删除，未用该本代替这次通读。",
+      "sourceRetained": false
+    }
+  ],
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 38,
+  "guideHashes": {
+    "zh-Hans": "ddebe1972ac4c8eb5706e1e9d13e3f9070797dfebe6a47a60f3659f8edd34da8",
+    "en": "b8aad63671028236f0881292390dd13ab2f101dba59cc5de3bcffc7be4316800",
+    "ja": "eb7db65affe17102d1a72737a04dc8c409deb78238811d9999b0a08b966d707e",
+    "ko": "c0e4438275aa475644d68ed37823e2098c70e04aa202397a367ccdc065491cfe",
+    "hi": "b699ff365b95d936e918c124e6fca8e0f01f538044659d00622bb9834ad1f7bf"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 190 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-15: Recast several version-specific page references in five languages; index section remains to review. Local only.",
+    "2026-12-15: Rewrote index and relationship-chart discussion in five languages; preserved source and Memento examples. Local only.",
+    "2026-12-15: Removed relative page-turn language from five-language Bridge and responsibility-chain examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Replaced source-edition page-count key point with content. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Recast source manuscript page counts as the evolution of pattern explanations in five languages. Local only.",
+    "2026-12-15: Reframed chapter titles around their content rather than page counts or page navigation. Local only.",
+    "2026-12-15: Replaced bibliography and index end matter with five-language Flyweight and Memento examples from the reading record. Local only."
+  ]
+}

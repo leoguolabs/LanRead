@@ -1,0 +1,107 @@
+{
+  "workID": "OL19550033W",
+  "weeklyRank": 29,
+  "title": "The Elements of Computing Systems: Building a Modern Computer from First Principles",
+  "authors": [
+    "Noam Nisan",
+    "Shimon Schocken"
+  ],
+  "edition": "Second edition, MIT Press, 2021",
+  "sourceURL": "https://github.com/ranpin/Nand2tetris/blob/main/The%20Elements%20of%20Computing%20Systems%2C%20second%20edition%20Building%20a%20Modern%20Computer%20from%20First%20Principles%20%28Noam%20Nisan%2C%20Shimon%20Schocken%29%20%28z-lib.org%29.pdf",
+  "sourceProvenance": "Public GitHub file, retrieved through Ego Lite using the page’s Download raw file control. Another publicly visible text edition was located at https://pubhtml5.com/dtiq/ekxc/basic/ .",
+  "sourceRetained": "temporary source and rendered page images deleted after complete reading",
+  "temporarySource": "/tmp/lanread-elements-of-computing-systems-source.pdf",
+  "sourceSHA256": "f422245b98a126ac3b64a0805a9961432f5628a9da90f074d97b12c303b6e3c6",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": true,
+    "pdfPages": 427,
+    "completed": [
+      "Preface, PDF pages 14–23: scope, 12 projects, hardware/software division, tools, simplifications, second-edition changes and acknowledgments.",
+      "Contents, PDF pages 5–6: 13 numbered chapters (the first 12 mapped to projects), six appendices, index and list of figures.",
+      "Part I introduction, PDF pages 24–32: Hello World in Jack, the hardware/software hierarchy, abstractions versus implementations, the Hack and Jack learning systems, and the twelve-project roadmap. The program and Figure I.1 were visually inspected.",
+      "Chapter 1, Boolean Logic, PDF pages 33–58: Boolean functions and truth tables, Nand universality, composite logic and interfaces, HDL, exhaustive Xor tests, multiplexing and demultiplexing, buses and multiway gates, built-in behavioral chips, and project 1. All image-containing pages were visually inspected.",
+      "Chapter 2, Boolean Arithmetic, PDF pages 59–76: binary positional notation, finite word sizes, two’s-complement representation, half/full and 16-bit adders, incrementer, Hack ALU control bits and zero/negative flags, hardware/software division of labor, project 2 and footnotes. Every image-containing page was visually inspected.",
+      "Chapter 3, Memory, PDF pages 77–95: time, tick/tock, DFF semantics, a stateful Bit and Register using mux feedback, RAM addressing via mux/demux, hierarchical RAM, the program counter, simulator built-ins, and project 3. All image-containing pages were visually inspected.",
+      "Chapter 4, Machine Language, PDF pages 96–123: general machine language, Hack A- and C-instructions, registers and addresses, assembly symbols and jumps, memory-mapped screen/keyboard, pointer-based arrays, emulator and projects Mult.asm and Fill.asm. All image-containing pages and code examples were visually inspected.",
+      "Chapter 5, Computer Architecture, PDF pages 124–147: stored programs and fetch/execute, CPU/control and PC, instruction and data memory, mapped I/O, the actual Hack CPU wiring, Computer implementation, project 5, and comparisons with real systems. All image-containing pages and the diagram caption page were visually inspected.",
+      "Chapter 6, Assembler, PDF pages 148–165: symbolic and binary instructions, symbol table and predefined addresses, two-pass label and variable resolution, parser and code modules, project 6 and emulator/output comparison. Every image-containing page was visually inspected.",
+      "Part II introduction, PDF pages 166–174: Jack Hello World and Point objects, constructors/methods/functions, standard-library services, memory allocation, bootstrapping and the Jack → VM → Hack assembly → binary translation hierarchy. All image-containing pages were visually inspected.",
+      "Chapter 7, Virtual Machine I: Processing, PDF pages 175–204: intermediate-code portability, stack push/pop and operand order, arithmetic and logic, eight virtual memory segments, Hack RAM mapping, parser/code writer, emulator and project 7. Every image-containing page was visually inspected.",
+      "Chapter 8, Virtual Machine II: Control, PDF pages 205–234: branching, functions, global stack and call frames, recursion, call/return restoration, function-scoped labels, multi-file translation, bootstrap code and project 8. Every image-containing page was visually inspected.",
+      "Chapter 9, High-Level Language, PDF pages 235–258: Jack examples (arrays, Fraction, linked lists), standard library, tokens and classes, variable kinds and scope, statements, expressions and evaluation order, object lifecycle, and project 9. Every image-containing page was visually inspected.",
+      "Chapter 10, Compiler I: Syntax Analysis, PDF pages 259–284: tokenization, grammar and parse trees, recursive descent and lookahead, the Jack grammar, XML representation, analyzer modules and staged project 10 tests. Every image-containing page was visually inspected.",
+      "Chapter 11, Compiler II: Code Generation, PDF pages 285–326: symbol tables and scoping, postfix expression code, strings, branching, constructors, methods, array assignment hazards, standard mappings, compiler architecture and project 11. Every image-containing page was visually inspected.",
+      "Chapter 12, Operating System, PDF pages 327–362: multiplication, division and integer square root; integer/string conversion; heap allocation and fragmentation; pixels, lines, circles and fonts; keyboard input; eight OS classes, startup and project 12. Every image-containing page was visually inspected.",
+      "Chapter 13, More Fun to Go, PDF pages 363–366: suggested extensions including FPGA implementations, program loading and permanent storage, language changes, VM optimization and communications.",
+      "Front matter, PDF pages 1–4 and 7–13, and appendices 1–6 and index, PDF pages 367–427: text and image-bearing pages, including HDL wiring, simulator and test examples, chip interfaces and character table, visually inspected."
+    ],
+    "partial": "None: all 427 PDF pages were read, including image-only figures and reference tables.",
+    "next": "Continue the remaining weekly-list books and top 2,000 overall; this book is complete.",
+    "notes": [
+      "The book contains 427 PDF pages and many essential figures, formulae and code blocks. pypdf text extraction omits mathematical symbols and image-only content; visual inspection is required before asserting full reading.",
+      "No pdftotext executable or PyMuPDF in system python. pypdf and pdfplumber are installed; investigate native PDFKit or another available renderer to review figures.",
+      "The book intentionally simplifies its educational machine, often ignoring optimization and permitting assumed error-free input; avoid presenting those simplifications as modern production-computer guarantees.",
+      "The book and online educational resources have distinct rights and terms. The preface notes nonprofit restrictions for the teaching resources; do not assume a blanket commercial license.",
+      "The computer hierarchy is a teaching abstraction; not every real computer has this exact compiler/VM/assembler pipeline or architectural organization.",
+      "Chapter 1, PDF page 52, lists DMux4Way and DMux8Way selected outputs as constant 1, regardless of input. This conflicts with the demultiplexer definition and Figure 1.10 on PDF page 48, which route the input value. Follow the latter and the project specification, not the erroneous examples on page 52.",
+      "For a selector choosing m inputs, the printed k = log2(m) expression assumes the power-of-two choices used in the examples; avoid presenting it without qualification for arbitrary m.",
+      "Poppler pdftoppm is available. Used 140–160 dpi rendering to visually inspect every image-bearing page in Chapter 1; the temporary PNGs were deleted.",
+      "Chapter 2 describes carry out as overflow; for signed two’s-complement arithmetic, distinguish carry-out from signed overflow. The examples describe modulo-2^n results and ignore the final carry.",
+      "The six Hack ALU control bits have 64 settings, but settings can produce duplicate functions; do not repeat the claim that this means 64 distinct functions.",
+      "Chapter 2 footnote 1 asserts that 16-bit arithmetic is four times faster than 64-bit arithmetic and advises always using the smallest type. This is not a general performance rule; actual behavior depends on architecture, operations and workload.",
+      "Chapter 2 footnote 2 claims carry lookahead requires cyclic pin connections; do not generalize that statement, since carry-lookahead logic can be implemented as acyclic combinational logic.",
+      "Chapter 3 uses an idealized time model and calls RAM access nearly instantaneous and independent of its size. Physical hardware has propagation, address decoding and memory-system delays and uses diverse memory technologies; distinguish the simulator abstraction from physical timing.",
+      "The book’s PC figure requests that at most one of load, increment and reset be asserted; its displayed pseudocode also orders reset, load, then increment. Use the stated project contract rather than assuming a broader hardware guarantee.",
+      "Chapter 4 Figure 4.2 explicitly presents a conceptual memory model that differs from the actual wiring introduced in Chapter 5. Do not assert that the A register directly selects the currently fetched ROM instruction; in the real Hack design the PC supplies the instruction address and A supplies a jump target.",
+      "Chapter 4 suggests translating symbolic addresses alone makes a binary relocatable. Symbols improve source-level relocation, but once absolute addresses are baked into binary, relocation generally needs appropriate addressing or relocation handling. Do not generalize the book’s claim.",
+      "Chapter 5 explicitly confirms that the Hack PC output feeds the instruction-memory address, whereas the A register supplies a possible next jump destination. Hack has separate instruction and data memories; its Harvard-style organization is an educational design, not a universal statement about modern CPUs.",
+      "Chapter 6 says the first-pass instruction counter starts at 0 and increments after each actual instruction, yet also says to bind a label to the counter plus one. Taken literally those rules conflict. Bind each label to the address of the next real instruction, as specified elsewhere and shown in Figure 6.1; for a counter of instructions already encountered, that is the counter itself.",
+      "Part II Figure II.1’s Main code calls p1.distance(p2) while its diagram and expected result 5 describe p1.distance(p3): p1=(1,2), p2=(3,4), p3=(4,6), so the two distances differ. Do not repeat the inconsistent example without correction. The getPointCount call also appears unqualified despite being defined on Point.",
+      "Chapter 7 claims two-tier compilation is inherently slower and produces more verbose code. Performance depends on implementation, runtime optimizations and workload; avoid treating this as a universal result.",
+      "Chapter 7’s p-code history includes doubtful claims about IBM PC and Apple II dates, Apple II processor architecture and distribution via the Internet. Avoid repeating the historical account without independent verification.",
+      "Chapter 8 Figure 8.1 uses neg after lt to express logical negation, but the VM specifies neg as arithmetic negation and not as bitwise negation. For Boolean -1/0, use not to invert the condition; neg does not produce the illustrated loop condition. The prose also calls it ng, which is not a VM command.",
+      "Chapter 9 PDF page 247 gives character code 33 as A; in the Hack character set A is 65. Verify appendix 5 before using the example.",
+      "Chapter 9 says local variables are uninitialized, whereas the VM function contract in chapter 8 initializes local slots to zero. Distinguish the language’s conservative programming advice from this VM implementation behavior.",
+      "Chapter 11 page 305 prints dy = y - other.x in its Java-style distance example; the correct y difference uses other.y, as the Jack implementation elsewhere shows.",
+      "The chapter says every method in every inheritance-supporting object-oriented language must be dynamically dispatched. That is too broad; language dispatch rules differ and compilers can use static dispatch or devirtualization.",
+      "Chapter 12’s O(n) descriptions count word-level operations or iterations; the final perspective explicitly distinguishes these from bit complexity. In particular, do not assert the shown square-root pseudocode is O(n) in bit operations without accounting for the cost of the square in each iteration.",
+      "Appendix 5 confirms A=65 and !=33, correcting the Chapter 9 typo."
+    ]
+  },
+  "publication": {
+    "scope": "local BookList data only; no live deployment",
+    "languages": [
+      "zh-Hans",
+      "en",
+      "ja",
+      "ko",
+      "hi"
+    ],
+    "chaptersPerLanguage": 13,
+    "guides": {
+      "zh-Hans": "recommendations/guides/elements-of-computing-systems-second-edition.zh-Hans.json",
+      "en": "recommendations/guides/elements-of-computing-systems-second-edition.en.json",
+      "ja": "recommendations/guides/elements-of-computing-systems-second-edition.ja.json",
+      "ko": "recommendations/guides/elements-of-computing-systems-second-edition.ko.json",
+      "hi": "recommendations/guides/elements-of-computing-systems-second-edition.hi.json"
+    },
+    "verification": "Schema validation; local book detail, static and native guide APIs, content hashes, five overview pages and all 65 chapter pages; empty structure and required keyword, question and key sentence counts."
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 13,
+  "guideHashes": {
+    "zh-Hans": "58bd33a9d5e00ad9399b7044a5634c21237b032af8c145b1a93fdbdb89a9f83a",
+    "en": "73650c681b87817896352482a56e4dc1c15601731d80c94dbc5bdf1bfa23707f",
+    "ja": "d0999c0973080adbd7f6e6ab12bdfa5dd64c6c3e6ba0492a95da0146e4a03b19",
+    "ko": "007f09713b9a9161b915702896a0bf70afdd1bcbe49f2f11d12c5002edc495bf",
+    "hi": "30b05e16362b794c12c873bd4864b4f28791e04486864ea7e5de264da93bba88"
+  },
+  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 65 chapter pages, web and app API content and SHA-256. No remote deployment."
+}

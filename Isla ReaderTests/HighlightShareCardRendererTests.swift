@@ -96,7 +96,7 @@ struct HighlightShareCardRendererTests {
     }
 
     @Test
-    func denseContentKeepsCoverNearTop() async throws {
+    func denseContentKeepsSmallCoverAtTrailingEdge() async throws {
         let longHighlight = Array(repeating: "High leverage comes from clarity and repetition.", count: 18)
             .joined(separator: " ")
         let longNote = Array(repeating: "Write one actionable experiment and review it nightly.", count: 14)
@@ -114,10 +114,14 @@ struct HighlightShareCardRendererTests {
         )
 
         let image = try await HighlightShareCardRenderer.renderImage(payload: payload)
+        #if compiler(>=6.2)
+        Attachment.record(try #require(image.pngData()), named: "dense-highlight.png")
+        #endif
         let normalizedBounds = Self.normalizedRedBounds(in: image)
         #expect(normalizedBounds != nil)
         guard let normalizedBounds else { return }
-        #expect(normalizedBounds.midY < 0.45)
+        #expect(normalizedBounds.midX > 0.8)
+        #expect((0.10...0.13).contains(normalizedBounds.width))
     }
 
     @Test
@@ -139,8 +143,11 @@ struct HighlightShareCardRendererTests {
         )
 
         let image = try await HighlightShareCardRenderer.renderImage(payload: payload)
+        #if compiler(>=6.2)
+        Attachment.record(try #require(image.pngData()), named: "truncated-highlight.png")
+        #endif
         #expect(image.size.width == 1080)
-        #expect(image.size.height == 1440)
+        #expect(image.size.height == 1080)
     }
 
     private static func solidCoverImageData() -> Data? {

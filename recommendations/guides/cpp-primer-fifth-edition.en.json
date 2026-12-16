@@ -1,0 +1,919 @@
+{
+  "version": 1,
+  "workID": "OL1836494W",
+  "title": "C++ Primer, Fifth Edition",
+  "edition": "Stanley B. Lippman, Josée Lajoie and Barbara E. Moo. Addison-Wesley, first printing, August 2012. C++11. Page references follow the printed English edition.",
+  "language": "en",
+  "basis": "source",
+  "summary": "Two receipts left at closing time. Same book, three copies at $20 apiece on one slip, two at $25 on the other. What was the average selling price? If you just wrote down $22.50, you’ve credited the shop with an extra $2.50.\n\nDivide $110 by five and you get $22. Hang on to those receipts. Slip a sale of a different book between them and run the first chapter’s program again. Every copy is accounted for. So is every cent. Why does the same ISBN get two lines in the report?\n\nThe authors do something rather kind here. Just as you get comfortable using somebody else’s program to total the day’s sales, they give you a turn behind the counter. You decide what it means to add two sales. Who should object when the books differ? And how much help is a message that says the numbers don’t match?\n\nIf the going gets slow in this C++11 edition, leave a bookmark and peek at Chapter 18. By then the program can tell you exactly which two ISBNs it objects to. Go back to the start and see what job it’s been quietly leaving to you.",
+  "keyPoints": [
+    "Shuffle the receipts once. At what point does the program decide it has seen the last sale of a book?",
+    "Put a cursor on each of two screens. Did your change reach the original or a copy?",
+    "A word occurs twice on one line. Check the container of line numbers before predicting the count.",
+    "After a move, look back at the old object. What makes it safe to destroy?"
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Preface · Why range for turns up twice",
+      "keySentences": [
+        "The authors expect some experience writing and compiling programs, but no prior knowledge of C.",
+        "A magnifying glass in the margin flags a tricky idea worth a closer look.",
+        "The book gives readers practice using library classes before asking them to design their own."
+      ],
+      "keywords": [
+        "C++11",
+        "standard library",
+        "range for",
+        "cross-references",
+        "abstract data types"
+      ],
+      "inspectionQuestions": [
+        "How much of the language do you need to count punctuation marks?",
+        "Where would you look to find out why appending to a vector can spoil a loop?"
+      ],
+      "aiNarrative": "Look up the range for statement in the fifth edition’s list of new C++11 features. It has two entries. Follow the first to section 3.2.3 and you’ll find a greeting with three exclamation marks. Visit each character in turn and add one to a counter for each punctuation mark. You can already put the loop to work.\n\nThe second entry, section 5.4.3, takes the loop apart. Out come two iterators, one for the beginning and one marking the end. The loop saves that end position before it starts.\n\nNow a warning from two chapters earlier makes sense. Append an element to a vector you’re walking through with a range for and the saved end iterator becomes invalid. The authors give you a working vocabulary early. When a restriction starts to puzzle you, the references show where to pick up the story.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1a · Does a zero stop the sum?",
+      "keySentences": [
+        "The status returned by main goes to the system.",
+        "Input operations can be chained because each returns the stream.",
+        "A successful extraction gets the current number into the sum exactly once."
+      ],
+      "keywords": [
+        "main",
+        "input stream",
+        "output stream",
+        "while",
+        "end of file"
+      ],
+      "inspectionQuestions": [
+        "Why might the program still be waiting after you type 6 and press Enter?",
+        "Which numbers count if a letter takes the place of the third integer?"
+      ],
+      "aiNarrative": "The first program runs to completion without printing a thing. Its zero goes back to the operating system to signal success. The next program sends its answer to cout. Type 3 and 7 and you can see the sum, 10, on the screen.\n\nThe bookstore won’t know in advance how many sales to expect. Try that problem with integers first. Start the sum at zero and let the while condition read one number from cin. Feed it the book’s 3, 4, 5 and 6. A newline alone leaves room for more. End the input and the program prints 18.\n\nTry a variation. Slip a zero after the 4. The read succeeds and the loop continues. Replace the original 5 with x instead, and the read fails there. The 6 never gets a turn. The sum is 7.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1b · Why five books average $22",
+      "keySentences": [
+        "Sales_item defines how to read, write and combine transactions.",
+        "The isbn member function supplies the number used to check for a match.",
+        "A single report line per ISBN depends on keeping sales of the same book together."
+      ],
+      "keywords": [
+        "Sales_item",
+        "ISBN",
+        "member function",
+        "revenue",
+        "weighted average"
+      ],
+      "inspectionQuestions": [
+        "How can prices of $20 and $25 average less than $22.50?",
+        "What triggers the report if the file contains just these two sales?"
+      ],
+      "aiNarrative": "A bookstore sells three copies of a book at $20 apiece and two more at $25 apiece. Split the difference between the two prices and you get $22.50. Multiply that by five, though, and the cash drawer comes up $2.50 short.\n\nThe plus sign between two Sales_item objects combines the copy counts and the revenues. The first sale brought in $60 and the second $50. That makes $110 for five copies, or $22 a copy.\n\nFor a whole file, the program reads the first sale into total and each subsequent sale into trans. A matching ISBN means more revenue for the same book. A new one means it’s time to print the old total and start fresh. What if the file ends after those two sales? No new ISBN comes along. One last print after the loop gives that book its line.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2a · Counting down past zero",
+      "keySentences": [
+        "The type sets the range of values available to a counter.",
+        "Unsigned arithmetic wraps modulo the number of representable values.",
+        "Moving the decrement changes which value the loop tests next."
+      ],
+      "keywords": [
+        "integer types",
+        "unsigned",
+        "modular arithmetic",
+        "decrement",
+        "loop condition"
+      ],
+      "inspectionQuestions": [
+        "If every number printed is nonnegative, why would the counter need a negative value?",
+        "How can a counter starting at 11 print 10 first?"
+      ],
+      "aiNarrative": "The exercise asks for the numbers from 10 down to 0. Every number on the page will be nonnegative. Why not make the counter unsigned? Consider the version that tests whether the counter is at least zero, prints it, then subtracts one.\n\nWith an int, the most important number in the countdown never appears on the page. It’s −1. That’s the value that finally fails the test. With an unsigned counter, subtracting one from zero takes you back to the largest representable value. With 32 value bits, the next line reads 4294967295. The test can’t fail.\n\nThe authors give the counter a head start at 11. While it’s strictly positive, subtract one first and then print. On the final trip in, the counter is 1. Out comes 0. The next test stops the loop without ever needing a negative number.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2b · The parentheses say b. Why does a change?",
+      "keySentences": [
+        "Assigning through a reference changes the object it names.",
+        "For an unparenthesized variable name, decltype gives the declared type.",
+        "Plain auto by value makes a separate integer when initialized from a reference to an int."
+      ],
+      "keywords": [
+        "reference",
+        "alias",
+        "lvalue",
+        "decltype",
+        "auto"
+      ],
+      "inspectionQuestions": [
+        "What do the extra parentheses tell decltype about b?",
+        "If all four names end up showing 4, where could you pause to tell a copy from an alias?"
+      ],
+      "aiNarrative": "Two integers start out a single step apart. In exercise 2.36, a holds 3 and b holds 4. Two more names enter the picture, c and d, both initialized from a. The type of c comes from decltype(a). For d, the book uses decltype((b)). Increment c and d once each and all four names show 4.\n\nPause after incrementing just c. It has reached 4 on its own. It started with a copy of the number in a, which still holds 3. Increment d and now a changes too.\n\nThe extra parentheses make the compiler consider b as an expression. It’s an lvalue, so the type deduced here is a reference to an int. Which int? The initializer settles that question. It binds d to a. All the compiler needed from b was information about its type and value category.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3a · Where does a perfect score go?",
+      "keySentences": [
+        "A vector type specifies the type of its elements.",
+        "Braces around two suitable integer values supply two elements for an integer vector.",
+        "A subscript accesses an existing element, while push_back adds a new one at the end."
+      ],
+      "keywords": [
+        "vector",
+        "list initialization",
+        "subscript",
+        "integer division",
+        "push_back"
+      ],
+      "inspectionQuestions": [
+        "Why do groups of ten call for eleven counters?",
+        "How many elements do you get if you put braces around 11 and 0 instead of parentheses?"
+      ],
+      "aiNarrative": "The first few grades look easy to file. Divide 42 by 10 and the integer quotient is 4. Add one to counter 4. A 65 goes to counter 6 and a 95 to counter 9. Ten counters sound about right.\n\nThen someone earns 100. Its index is 10, and counting from zero makes that the eleventh slot. The book sets up a vector of eleven unsigned integers, all initially zero. Each time the program reads an unsigned grade, it checks that the value is at most 100 before counting it.\n\nNow try a small edit. In the original parentheses, 11 gives the count and 0 the starting value. Put those numbers in braces and they become the entire contents of the vector. Check size before tallying anything. There’s no longer even a slot for that first 42.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3b · Four numbers in a single step",
+      "keySentences": [
+        "Each element of the outer array is an array in its own right.",
+        "Deducing the row variable by value converts the row to a pointer to its first integer.",
+        "A pointer returned by end marks a boundary and cannot be dereferenced."
+      ],
+      "keywords": [
+        "built-in array",
+        "reference to an array",
+        "range for",
+        "pointer arithmetic",
+        "past-the-end pointer"
+      ],
+      "inspectionQuestions": [
+        "Which pointer moves from the first row to the next in one step?",
+        "Why can’t the inner range for find the end of a row given just an int pointer?"
+      ],
+      "aiNarrative": "Fill an array with the numbers 0 through 11 in three rows of four. Point at the first row and advance that pointer by one. The new row starts at 4. Point at the first integer and advance by one instead, and you land on 1.\n\nThe two nested range for loops follow the same pattern. The outer loop takes a row at a time. The inner one visits the integers in that row. To write the numbers into the array, the inner loop needs a reference to each integer.\n\nOnce the job is just to print them, the outer loop still takes a reference. Try taking the row by value with auto. The compiler deduces a pointer to the first integer. The inner loop has lost its stopping point. Keep the reference and the row’s length, four, is still part of its type.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4a · The last character of an empty string",
+      "keySentences": [
+        "Built-in logical OR skips its right operand when its left operand is true.",
+        "Precedence and associativity determine how operators and operands group together.",
+        "Separate statements can put two calls in a definite order."
+      ],
+      "keywords": [
+        "short-circuit evaluation",
+        "logical OR",
+        "precedence",
+        "associativity",
+        "evaluation order"
+      ],
+      "inspectionQuestions": [
+        "How does the printer handle a string that has no last character?",
+        "If two functions supply the factors of a product, which one runs first?"
+      ],
+      "aiNarrative": "A little typesetting problem calls for a line break after each empty string and after each string that ends in a period. Everything else gets a space. To find the period, the program needs the character at the string’s length minus one. What about a length of zero?\n\nThe order of the questions matters. Ask whether the string is empty on the left of a logical OR. A yes settles the line break immediately. The program never even calculates the index. Reverse the questions and an empty string sends the program looking outside its bounds.\n\nThat guarantee belongs to the operator. Elsewhere in the chapter two functions supply numbers to multiply. Both results must be ready for the multiplication, but either function can run first. Put parentheses around each call and you still haven’t given either one priority.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4b · A change of grade for student 27",
+      "keySentences": [
+        "Bit 27 requires at least 28 bits when numbering begins at zero.",
+        "A zero in an OR mask preserves the corresponding bit of the record.",
+        "Any nonzero integer converts to true."
+      ],
+      "keywords": [
+        "unsigned long",
+        "left shift",
+        "bit mask",
+        "bitwise OR",
+        "bitwise AND"
+      ],
+      "inspectionQuestions": [
+        "How can the teacher record a pass for student 27 without disturbing anyone else’s grade?",
+        "Why would checking for exactly 1 miss the pass?"
+      ],
+      "aiNarrative": "Thirty students take a weekly quiz. All the teacher needs for each student is a pass or a fail. The whole class fits in one unsigned long, initially zero. Next comes a pass for student 27.\n\nNumber the bits from zero at the low end. Start with an unsigned long of value 1 and shift it left 27 places. Only bit 27 is set in this mask. Combine it with the record using bitwise OR and save the result. Then the teacher checks the paper again. It was a fail. Invert the mask and use bitwise AND to clear just that bit.\n\nFor a quick check, take the bitwise AND of the record and the original mask. Before the correction you get the shifted number, much bigger than 1. Afterward you get zero. Neither check changes the record.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5a · One e, four vowels",
+      "keySentences": [
+        "A matching case label determines where execution begins.",
+        "Here break leaves the switch and the surrounding while can read another character.",
+        "A default label gives unmatched characters somewhere to go."
+      ],
+      "keywords": [
+        "switch",
+        "case label",
+        "break",
+        "fallthrough",
+        "default"
+      ],
+      "inspectionQuestions": [
+        "How can i, o and u get credit for an e?",
+        "How many increments does the program need if all you want is the total vowel count?"
+      ],
+      "aiNarrative": "Give the vowel counter a single lowercase e. The program has five counters in the order a, e, i, o, u, all starting at zero. Try the book’s deliberately faulty version with every break removed. Only the counter for a stays at zero.\n\nThe program jumps straight to the label for e and adds one to its counter. Coming to the next label doesn’t make it check the input letter again. It carries on through the increments for i, o and u before running out of statements.\n\nNow suppose the only thing you want to know is how many vowels appeared altogether. The authors put all five labels together, with nothing between them, followed by one increment of a shared counter. Feed in the same e. Execution still passes the other labels. This time there’s only one addition along the way.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5b · Can the bookstore try again?",
+      "keySentences": [
+        "Throwing an exception interrupts normal processing.",
+        "The search for a matching handler can travel back through the calling functions.",
+        "The surrounding loop supplies the retry."
+      ],
+      "keywords": [
+        "throw",
+        "runtime_error",
+        "try block",
+        "catch",
+        "what"
+      ],
+      "inspectionQuestions": [
+        "Why is a different ISBN routine in the full report but a problem for a pair of sales?",
+        "After a reply of y, where does the program pick up again?"
+      ],
+      "aiNarrative": "A change of ISBN is perfectly ordinary in the bookstore’s daily report. It’s time to print a total and start another. But ask the program to combine two sales of the same book and a different ISBN on the second slip makes the job impossible.\n\nThe first version prints a complaint and quits. In Chapter 5, the part that spots the mismatch throws a runtime_error with a short explanation. The addition never happens. A catch clause in the user interface calls the exception’s what function to retrieve the message and asks whether to try again.\n\nA reply of n or a failed attempt to read the reply breaks out of the loop. Say y and those two slips still disagree. Execution goes back to the while condition to read a fresh pair. Only two successful reads will get the program to the next ISBN check.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6a · Two answers about the letter o",
+      "keySentences": [
+        "The return value marks the first match or the end of the string.",
+        "A reference to const can bind to a temporary string made from a literal.",
+        "The count needs a writable variable of the right type."
+      ],
+      "keywords": [
+        "find_char",
+        "pass by value",
+        "reference to const",
+        "output parameter",
+        "string::size_type"
+      ],
+      "inspectionQuestions": [
+        "Why does the search continue past position 4 in Hello World!?",
+        "What happens to the old count if the next search turns up nothing?"
+      ],
+      "aiNarrative": "Number the characters in Hello World! from zero. The first lowercase o turns up at 4. At that point find_char already knows which number to return. It keeps looking anyway, finds another o at 7, and leaves the caller with a count of 2.\n\nKeep that same counter and try searching for a period. The 2 disappears as soon as the function gets to work. Nothing along the way bumps the count up from zero. This time the function returns 12, one position past the exclamation mark.\n\nExercise 6.15 asks you to account for three different choices in a single parameter list. The function can inspect the entire string by reference without copying it. A single character is cheap to copy. And only the counter needs a reference that lets the function change something back in the caller.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6b · A question mark makes the screen 63 rows tall",
+      "keySentences": [
+        "A call can omit arguments at the right end of the list.",
+        "A character can supply an integer height through conversion.",
+        "Names in a default argument are looked up where that default is declared."
+      ],
+      "keywords": [
+        "default arguments",
+        "parameter order",
+        "character conversion",
+        "name lookup",
+        "scope"
+      ],
+      "inspectionQuestions": [
+        "Which parameter gets the question mark when it is the only argument?",
+        "Why does a new local wd set to 100 leave the width at 80?"
+      ],
+      "aiNarrative": "You want a screen full of question marks. Pass a single question mark character to screen and the authors get 63 rows of blank spaces, 80 across. The compiler has every reason to accept the call.\n\nLook at the declaration. Height comes first, then width, then the background character. On this system a question mark has the numeric value 63. It supplies the height, leaving the width and background to their defaults. To keep the usual dimensions, put 24 and 80 ahead of the question mark.\n\nA later version uses variables in its defaults. Change the global def to an asterisk before making the call and the new background shows up. Now try declaring a local wd with a value of 100. The width stays at 80. The declaration picked out the global wd long ago, even though the function call uses its current value.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7a · The missing number sign",
+      "keySentences": [
+        "Screen stores all its rows in one string.",
+        "Returning a reference to the current object lets the next call work on it.",
+        "A copy returned by move carries the updated cursor position."
+      ],
+      "keywords": [
+        "Screen",
+        "this",
+        "lvalue reference",
+        "return by value",
+        "chained calls"
+      ],
+      "inspectionQuestions": [
+        "How many Xs precede the first character of row 4 when rows start at zero?",
+        "When move returns a copy, where does the original cursor end up?"
+      ],
+      "aiNarrative": "Exercises 7.27 through 7.29 have you write one number sign and display the screen twice. Fill a five-by-five Screen with Xs. Chain move, set and display to visit coordinates (4, 0), write a # and see the result. Start a fresh line and display the original screen again.\n\nBoth coordinates start at zero. Four full rows take up 20 characters, and display prints one continuous string. With all three calls returning references to the object they worked on, each line shows 20 Xs, a # and four more Xs.\n\nNow make all three return by value. The first line looks fine. The second has 25 Xs. Check the cursor on the original screen and it really has moved to position 20. By the time set gets to write anything, though, move has handed it a copy.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7b · Who read the next sale?",
+      "keySentences": [
+        "A delegating constructor waits for its target to finish before running its own body.",
+        "A temporary record can bind to the reference to const that combine expects.",
+        "An explicit constructor still works in direct initialization."
+      ],
+      "keywords": [
+        "Sales_data",
+        "delegating constructor",
+        "implicit conversion",
+        "temporary object",
+        "explicit"
+      ],
+      "inspectionQuestions": [
+        "Which constructor body runs first when you build a record from a stream?",
+        "How can you still use cin to prepare a sale after adding explicit?"
+      ],
+      "aiNarrative": "Pass cin straight to an existing record’s combine member and the program can stop to wait for a sale. Yet combine takes a Sales_data record. Assume you type a valid transaction for the same ISBN. Which function actually reads it?\n\nTry Exercise 7.41 with the delegating constructors. Have each body announce itself. The stream constructor delegates to the default constructor, which passes an empty book number and two zeros to the constructor with three parameters. The messages come out in reverse order. The three-parameter body runs first, then the default body, and finally the stream constructor calls read.\n\nAs long as the stream constructor allows implicit conversion, all this can happen to make a temporary record before combine even starts. Mark that constructor explicit and the original call fails to compile. You can still initialize a record directly from cin and pass that record along.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8a · The B that won’t budge",
+      "keySentences": [
+        "A failed extraction makes the stream test false in a condition.",
+        "Calling clear with no arguments resets the flags on cin.",
+        "Reading a final number successfully can set eofbit alone and still pass the test."
+      ],
+      "keywords": [
+        "cin",
+        "failbit",
+        "clear",
+        "formatted input",
+        "stream state"
+      ],
+      "inspectionQuestions": [
+        "Which character is waiting after an attempt to read Boo as a decimal integer?",
+        "Why can a loop that calls clear on every failure get stuck?"
+      ],
+      "aiNarrative": "The program expects a decimal integer. You type Boo, just as in the book. The very first character, B, can’t begin a decimal number. The attempt sets failbit on cin, and a loop testing that extraction stops.\n\nTry giving the program a little more to work with. Type Boo followed by a space and 42 on the same line. After the failure, call clear and try reading an integer again. You might expect 42. The very first character the number reader sees is still B, however many times you repeat those steps.\n\nThis time, after clearing the state, read a string. It takes Boo off the stream and the next integer extraction gets 42. It helps to keep two notes on paper. Is the stream ready for another attempt? What character comes next? Only the first answer changes when you call clear.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8b · If the third number fails, who gets the first two?",
+      "keySentences": [
+        "The outer getline sets the boundary of one record.",
+        "Exhausting a stream made from one line leaves the main input stream alone.",
+        "Separate output buffers let the program make one decision for the entire record."
+      ],
+      "keywords": [
+        "getline",
+        "istringstream",
+        "ostringstream",
+        "phone validation",
+        "cerr"
+      ],
+      "inspectionQuestions": [
+        "What stops the program from picking up lee as another number for drew?",
+        "If only the third number for lee fails, what appears on each output stream?"
+      ],
+      "aiNarrative": "The address book gives morgan two phone numbers, drew one and lee three. Read straight through the whitespace and the next thing after the number for drew is lee. How can the program tell when to start a new person?\n\nThe outer loop gives the inner one a single line at a time. An istringstream made from that line supplies a name followed by as many numbers as it can extract as strings. When it runs out of numbers for drew, the next line is still waiting for getline.\n\nThe authors leave the rules for a valid number up to someone else. Suppose only the third number for lee fails. Two nicely formatted numbers are already sitting in an ostringstream. Neither gets printed. The whole entry drops out of the regular output, and cerr gets the name and the one offending number.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9a · Who owns the fourth string after a swap?",
+      "keySentences": [
+        "The vectors can trade ownership of their storage without copying each string.",
+        "An iterator to a vector element still follows that element after the swap.",
+        "An array swaps values at corresponding positions."
+      ],
+      "keywords": [
+        "swap",
+        "element iterator",
+        "vector",
+        "array",
+        "past-the-end iterator"
+      ],
+      "inspectionQuestions": [
+        "Where does a write through the saved iterator show up after the vectors swap?",
+        "Why do two arrays of the same type give a different answer?"
+      ],
+      "aiNarrative": "One vector holds 10 empty strings and another holds 24. Save an iterator to the string at index 3 in the first vector. Now swap the vectors. The first has 24 strings and the second has 10. All that empty space makes it hard to see what happened.\n\nTry adding a signature to the book’s experiment. After the swap, write Anna through the iterator you saved. Count four places into the second vector and there she is. The iterator still reaches its original string, now a member of the other vector. We picked an actual element here. A past-the-end iterator gets no such guarantee.\n\nRepeat the trick with two std::array objects of the same type and length. They trade values one position at a time. Write the name after the swap and this time Anna turns up in the fourth slot of the first array.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9b · Can you read the eight spare slots?",
+      "keySentences": [
+        "The last valid index in a nonempty vector is one less than its size.",
+        "Reserving space creates no extra integers.",
+        "Reallocation invalidates iterators to the old elements."
+      ],
+      "keywords": [
+        "size",
+        "capacity",
+        "reserve",
+        "push_back",
+        "reallocation"
+      ],
+      "inspectionQuestions": [
+        "With 24 integers in a vector of capacity 32, can you inspect index 24?",
+        "How can you tell when to stop adding zeros after a request for 50 slots?"
+      ],
+      "aiNarrative": "Start with an empty vector and append the integers from 0 through 23. The picture in the book shows 32 slots, with eight tantalizing blanks on the right. Resist the urge to look inside slot 24 using a subscript. The last integer you can read sits at index 23.\n\nNext the authors use reserve to ask for room for 50 integers. The original 24 are all still there, and on this run the capacity comes out to exactly 50. Add zeros one at a time until size and capacity agree. It takes the authors 26 zeros.\n\nIn goes a final 42. That makes 51 elements and a reported capacity of 100. Circle each change of capacity on your own plot. Your numbers may well differ. A request for 50 promises at least that much room, and a full vector has no obligation to double its capacity when it grows.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10a · Two question marks behind a turtle",
+      "keySentences": [
+        "The generic unique algorithm collapses adjacent runs of equal values.",
+        "The strings from the new logical end onward still exist with unspecified values.",
+        "A stable sort preserves the relative order of words that tie under its comparison."
+      ],
+      "keywords": [
+        "sort",
+        "unique",
+        "erase",
+        "stable_sort",
+        "find_if"
+      ],
+      "inspectionQuestions": [
+        "Why bring the two occurrences of red together before calling unique?",
+        "If the next comparison looks only at length, what keeps jumps ahead of quick?"
+      ],
+      "aiNarrative": "The little story about a fox jumping over a turtle has ten words. Both red and the occur twice. Alphabetizing the words puts the duplicates side by side. Run unique and the diagram shows eight recognizable words, with two question marks trailing turtle.\n\nCould those last two slots be hiding red and the? You can still count ten string objects in the vector, but you can’t count on the values of the last two. Pass the position returned by unique and the vector’s end to erase. Only now does the size drop to eight.\n\nSort the remaining words by increasing length with stable_sort. Use find_if to locate the first word with at least five letters, then read to the end. You get jumps, quick and turtle. The first two are tied at five letters. The earlier alphabetical ordering has settled that tie for you.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10b · Right comma, wrong word",
+      "keySentences": [
+        "Incrementing a reverse iterator takes it toward the start of the string.",
+        "Reversing both boundaries keeps the same set of characters in the range.",
+        "The two iterators used to construct the result must travel in the same direction."
+      ],
+      "keywords": [
+        "reverse iterator",
+        "crbegin",
+        "crend",
+        "base",
+        "half-open range"
+      ],
+      "inspectionQuestions": [
+        "What does the ordinary iterator corresponding to the last comma point to?",
+        "If you remove both commas, what will the same search and forward read produce?"
+      ],
+      "aiNarrative": "Write FIRST,MIDDLE,LAST on a scrap of paper. To get the final field, start at the right and work back to the first comma you meet. You’ve found the right comma. Copy the characters along that same path into a string and somehow you get TSAL.\n\nFollow Figure 10.2 and mark the stopping point of the reverse search below the comma. Above the line, mark the ordinary iterator you get from its base member. That arrow lands one place to the right, on L. Read forward from there to the end and you have LAST.\n\nBoth ranges take their first character and leave out the far boundary. Going backward, the comma was precisely the boundary you had to exclude. Try erasing both commas. The search now reaches crend, whose base takes you back to the beginning. The whole line counts as the last field.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11a · How many words is one example?",
+      "keySentences": [
+        "A set can answer a membership question, while a map can keep a count for each key.",
+        "Looking up a new word by subscript starts its integer count at zero.",
+        "The program decides which differences in spelling reach the container."
+      ],
+      "keywords": [
+        "map",
+        "set",
+        "key–value pair",
+        "exclusion set",
+        "word count"
+      ],
+      "inspectionQuestions": [
+        "How many counters does the original program create for the three spellings of example?",
+        "When should you strip the comma after The for the exclusion set to catch the word?"
+      ],
+      "aiNarrative": "Exercise 11.4 gives you the same word three ways. Put a period after example, put a comma after the next one and give the last one a capital E with no punctuation. The original program duly reports three separate words, each appearing once.\n\nReading up to whitespace leaves the punctuation attached. Use each string as a map key and every new spelling earns its own counter. Try stripping those punctuation marks and converting the English letters to lowercase first. Now the program looks up example three times. The entire report fits on one line.\n\nAdd the word The followed by a comma. The book’s exclusion set has room for both The and the, but neither entry includes a comma. To skip this one too, clean up the spelling before you even ask the set whether the word belongs there.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11b · Two rules for pic",
+      "keySentences": [
+        "The first word of a rule supplies its key.",
+        "Assigning through a subscript overwrites the previous phrase for that key.",
+        "The input text determines which word the program looks up next."
+      ],
+      "keywords": [
+        "buildMap",
+        "subscript assignment",
+        "insert",
+        "find",
+        "unordered_map"
+      ],
+      "inspectionQuestions": [
+        "How much of a rule must you read after brb to capture its entire expansion?",
+        "Which replacement for pic survives if you switch to individual insert calls?"
+      ],
+      "aiNarrative": "The text message in the book asks for a pic. Its rule expands pic to picture. Try adding one more line at the end of the rules file, this time pairing pic with photo. Run the program again and the message asks for a photo.\n\nAfter reading a key, buildMap takes the rest of the line and drops one leading separator. That way brb gets all three words of be right back. When the second pic turns up, assignment through the subscript replaces the old entry. Switch to one insert per rule as in Exercise 11.35 and the original picture survives.\n\nFor the message itself, find looks up each word and a miss leaves the word alone. Even switching to unordered_map won’t scramble the message. The program is working its way through the incoming text, with no need to visit the rules in any particular order.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12a · Who added a fourth word to b1?",
+      "keySentences": [
+        "Copying a shared pointer gives another owner a share in the same object.",
+        "A raw pointer can go out of scope while the object it points to remains allocated.",
+        "A unique_ptr can transfer ownership through a move."
+      ],
+      "keywords": [
+        "StrBlob",
+        "shared ownership",
+        "scope",
+        "weak pointer",
+        "object lifetime"
+      ],
+      "inspectionQuestions": [
+        "What happens to the empty vector that only b1 owned before the assignment?",
+        "Could a weak pointer alone keep the four words available after both owners leave?"
+      ],
+      "aiNarrative": "Start with an empty b1 in the outer block of Exercise 12.1. Inside a second block, give b2 the three articles “a”, “an” and “the”. Assign b2 to b1. Now ask only b2 to append the word “about”. Once the inner block ends, what word comes last in b1?\n\nWith ordinary vectors of strings, the answer would be “the”. But each StrBlob holds a shared pointer to a vector. At the assignment, b1 gives up its original empty vector and joins b2 in owning the one with the articles. Either owner can see edits made through the other.\n\nSo b1 still has four words, including “about”. Try keeping a StrBlobPtr to that last position. Its weak pointer can find the vector while b1 owns it. Once the last owner goes away, lock returns an empty shared pointer.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12b · Three words, two hits",
+      "keySentences": [
+        "Calling release on an array unique_ptr leaves the caller responsible for the array.",
+        "Unsuccessful searches can share an empty set of line numbers.",
+        "The printer adds one to each stored index for display."
+      ],
+      "keywords": [
+        "TextQuery",
+        "tokenization",
+        "line numbers",
+        "QueryResult",
+        "shared pointers"
+      ],
+      "inspectionQuestions": [
+        "How many entries does the first line contribute if element appears twice on it?",
+        "What would a map subscript do to the index if someone searched for a word missing from the file?"
+      ],
+      "aiNarrative": "Make a tiny test file using the book’s search term, element. Put it twice on the first line, with a space in between. Leave the second line blank and write element once on the third. You can point to three occurrences. The program reports two.\n\nTextQuery saves every line in a vector, including the blank one. It splits each line on whitespace and registers its index in a set for each word. Both copies on the first line report zero. A set keeps that zero just once. The other index is two, so the reader sees lines one and three.\n\nPut a comma after the last occurrence and rebuild the index. Only line one matches now. You can still print that line after the TextQuery object is gone. The QueryResult shares ownership of both the matching set and the file contents.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 13a · Would numbers one to three please call out?",
+      "keySentences": [
+        "A synthesized copy constructor copies members individually.",
+        "Passing a named object by value can give the parameter an identity of its own.",
+        "Assigning to a live object invokes an assignment operator."
+      ],
+      "keywords": [
+        "copy constructor",
+        "pass by value",
+        "const reference",
+        "copy assignment",
+        "synthesized operations"
+      ],
+      "inspectionQuestions": [
+        "What numbers would b and c receive if the compiler simply copied every member of a?",
+        "If c already exists, which operation decides whether assigning b to it changes its serial number?"
+      ],
+      "aiNarrative": "Ask three objects to announce their serial numbers in order. You expect one, two, three. The printer says four, five, six. The little puzzle in Exercises 13.14 through 13.17 turns on who actually gets to speak.\n\nSuppose each run starts at one and every construction, including a copy, takes the next number. There are no other objects of this class. Default construct a, copy a into a new b, then copy b into a new c. Pass those three variables individually, in order, to a printer that takes its argument by value. Each call creates a fresh parameter. Those are the three numbers you hear.\n\nRun the test again with a printer that takes a const reference. Now you hear one, two, three. Switch back to a compiler-generated copy constructor and the serial number itself gets copied. Either printer now says one three times.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 13b · Where does the sixth string go?",
+      "keySentences": [
+        "Size counts constructed elements while capacity measures available slots.",
+        "A call to std::move supplies a cast that lets the next operation choose what to transfer.",
+        "The move constructor for this StrVec leaves the source with three null pointers."
+      ],
+      "keywords": [
+        "StrVec",
+        "capacity",
+        "uninitialized storage",
+        "move construction",
+        "reallocation"
+      ],
+      "inspectionQuestions": [
+        "Why can there be space for a sixth string without a sixth string to read?",
+        "Which of the original container’s pointers change when you append to an independent copy?"
+      ],
+      "aiNarrative": "Five strings sit at the left of Figure 13.2 with space to spare on the right. One arrow marks the beginning. Another sits just past the fifth string. The last marks the end of the allocation. To see what those spare slots buy you, make a copy.\n\nThe book’s StrVec copy constructor asks for exactly five slots. Try appending a new word to the copy. Even with room to spare in the original, the copy has to grow. It allocates ten slots, moves the five strings into the new space one by one, destroys the old strings and returns their storage. Now the sixth string can go in.\n\nMove the whole original into a new StrVec instead and the five strings stay put. Only three pointers have to change hands. Doubling capacity is a choice the authors made for StrVec. A standard vector can grow differently.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 14a · The ISBN is still in the stream",
+      "keySentences": [
+        "Sales_data uses nonmember input and output operators so the stream can appear on the left.",
+        "Failed extraction restores the record to its default state.",
+        "Addition for matching ISBNs can copy the left operand and use compound assignment."
+      ],
+      "keywords": [
+        "stream extraction",
+        "Sales_data",
+        "operator overloading",
+        "stream state",
+        "compound assignment"
+      ],
+      "inspectionQuestions": [
+        "Where does extraction of the unsigned quantity stop in 24.95?",
+        "If reading the price fails, who handles the stream’s error state after the record is reset?"
+      ],
+      "aiNarrative": "A sale normally starts with the ISBN, then the quantity 10 and the price 24.95. The second input in Exercise 14.10 puts 10 first, followed by 24.95 and finally the ISBN. By the time the program has read all three fields, the actual ISBN is still waiting in the stream.\n\nTry it with spaces between fields, ordinary decimal input and a period for the decimal point. A string accepts 10 as a perfectly good book number. Extraction of an unsigned integer takes 24 and stops just short of the period. That leaves .95, a perfectly readable price.\n\nThe record now says 24 copies at 0.95 each. This version checks whether the extractions succeeded and takes the ISBN on trust. To catch the mistake, look at the next word in the stream. The next sale is about to inherit the previous one’s book number.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 14b · Five keys for ten and five",
+      "keySentences": [
+        "A function object can keep state in its data members between calls.",
+        "A captureless C++11 lambda can convert to a matching function pointer.",
+        "Conversions in both directions can make built-in and overloaded addition compete."
+      ],
+      "keywords": [
+        "call signature",
+        "function object",
+        "lambda expression",
+        "std::function",
+        "overload resolution"
+      ],
+      "inspectionQuestions": [
+        "What signature lets the multiplication lambda take the division object’s place?",
+        "If add also combines sales records, how can the table pick the integer version?"
+      ],
+      "aiNarrative": "Use 10 and 5, in that order, for each calculation. Press the keys for addition, subtraction, division, multiplication and remainder. Your tape should read 15, 5, 2, 50, 0. Now look behind the keys. The five operations came from quite different places.\n\nAn ordinary function adds. The library supplies a subtraction object. The authors wrote their own object with a call operator for division. One lambda handles multiplication right in the table, while the remainder lambda already has a name. What lets std::function hold any of them here? All five accept two integers and return an integer.\n\nNow give the bookstore’s operation for combining sales records the same name, add. The name alone leaves the table with a choice it cannot resolve. Select the integer overload with a suitably typed function pointer, or supply a lambda that calls add with two integers.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 15a · Ten copies and a difference of 95",
+      "keySentences": [
+        "Construction starts with the base subobject.",
+        "C++11 lets override catch a signature that accidentally misses its target.",
+        "Disc_quote leaves pricing pure virtual because a quantity and a rate still allow several policies."
+      ],
+      "keywords": [
+        "public inheritance",
+        "virtual function",
+        "dynamic binding",
+        "slicing",
+        "abstract base class"
+      ],
+      "inspectionQuestions": [
+        "At exactly five copies, how many get the discount?",
+        "Why can a Quote reference get a discounted total but fail to find the discount_policy member?"
+      ],
+      "aiNarrative": "Same ISBN, same list price of 50, same order for ten copies. The bookstore runs print_total twice. One receipt comes to 500 and the other to 405. Follow the argument into the function to find the missing 95.\n\nThe first receipt uses a plain Quote. The second uses a Bulk_quote that takes 19 percent off every copy once you buy at least five. The printer takes a const reference to the base class. Both orders use the same operation to fetch the ISBN. When the printer calls the virtual net_price, the actual object determines how to calculate the bill.\n\nAssign the bulk offer to an existing plain Quote and try ten copies again. You’re back at 500. The book number and price survived the assignment. The destination had nowhere to put the threshold or the discount. Checking the ISBN alone would never reveal the slicing.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 15b · The bird with a comma on its tail",
+      "keySentences": [
+        "Query delegates through a shared pointer to the object that represents the operation.",
+        "Only a word query consults the index directly.",
+        "Negation considers every line of the file, including blank ones."
+      ],
+      "keywords": [
+        "query tree",
+        "composition",
+        "virtual call",
+        "intersection",
+        "union"
+      ],
+      "inspectionQuestions": [
+        "Which lines would the root return if wind disappeared from the story?",
+        "Which leaf loses line five when punctuation stays attached to each word?"
+      ],
+      "aiNarrative": "In a story ten lines long, a father compares his daughter’s red hair to a bird in flight. The authors want every line containing both fiery and bird, plus any line containing wind. The second condition can bring in a line with no bird at all.\n\nDraw the tree from Figure 15.3. For this first pass, strip punctuation from the edges of words before indexing them. The left branch takes the intersection for the first two words, lines four and five. The right branch finds wind on line two. The root takes the union, yielding 2, 4, 5 in order without duplicates.\n\nNow try the same story with the whitespace splitting from Chapter 12. One bird vanishes. On line five, a comma clings to bird and files it under a different spelling. You can recover the missing line by changing the index without touching the query tree.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 16a · How two letters take three places",
+      "keySentences": [
+        "An array reference preserves the bound as part of the type.",
+        "Testing less-than in both directions avoids requiring a greater-than operator.",
+        "A function template specialization supplies an implementation without adding a candidate to overload resolution."
+      ],
+      "keywords": [
+        "function template",
+        "nontype parameter",
+        "argument deduction",
+        "instantiation",
+        "full specialization"
+      ],
+      "inspectionQuestions": [
+        "Why can’t one length parameter stand for both literal arrays here?",
+        "Which compare template can still take the arguments once they are pointers?"
+      ],
+      "aiNarrative": "Ask the compiler to measure hi and mom. You can see two letters and three, yet the book’s compare template picks up three and four. Each ordinary string literal needs one more array element for its invisible terminating null character.\n\nThe overload for literals takes both character arrays by reference and gives each bound its own nontype template parameter. Three and four can coexist happily, and strcmp compares the contents. Try using only the original template with two const references to the same type. The different array bounds prevent deduction of a single type.\n\nNow put the address of each first character in a pointer to const char. Pass those pointers to compare and the array overload drops out. The authors give the general template a full specialization for those pointers that again uses strcmp. With ASCII characters, both routes put hi first.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 16b · The screen says one. Did the variable change?",
+      "keySentences": [
+        "For a deduced T&& parameter, a mutable int lvalue makes T an lvalue reference to int.",
+        "std::move casts to an rvalue even when the original argument was an lvalue.",
+        "A pack expansion can forward each constructor argument with its own deduced type."
+      ],
+      "keywords": [
+        "reference collapsing",
+        "forwarding reference",
+        "std::forward",
+        "value category",
+        "parameter pack"
+      ],
+      "inspectionQuestions": [
+        "Why can flip1 print a new value for a copy while j stays at zero?",
+        "Why can a parameter accept 42 yet fail to pass it by name to g?"
+      ],
+      "aiNarrative": "Try the book’s argument reverser twice, setting the integer j to zero before each run. Give it j followed by 42. It calls f in reverse order. That function prints its first argument, then increments the second by reference and prints it. Both runs show 42 and 1. Wait until the call returns to check j.\n\nThe first wrapper, flip1, takes its arguments by value. The reference in f reaches a copy, leaving j at zero. With forwarding references in flip2, reference collapsing lets the increment reach the original j. Now it holds one.\n\nSwitch to g, which requires an rvalue reference to an integer in first place. The second wrapper fails to compile. Although 42 came in as an rvalue, the parameter’s name is an lvalue expression. The final version uses std::forward with each deduced type. It passes 42 along as an rvalue and j as an lvalue.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 17a · What did being do wrong?",
+      "keySentences": [
+        "A pair of iterators can mark a run of sales in a file sorted by ISBN.",
+        "One bit per student is enough to record who passed a quiz.",
+        "An iterator can find successive matches even when the spelling rule itself is shaky."
+      ],
+      "keywords": [
+        "tuple",
+        "equal range",
+        "bitset",
+        "regex iterator",
+        "match context"
+      ],
+      "inspectionQuestions": [
+        "A branch sold a book in three transactions. Could you check the original entries from the total alone?",
+        "Put freind theif being on one line. What do all three have in common?"
+      ],
+      "aiNarrative": "The spelling checker catches freind and quits. Hang on. There’s a theif a few words further along. Give the job to a regex iterator and out comes the second misspelling. So does being, which was minding its own business.\n\nLook at the test. An ei preceded by a letter other than c looks suspicious. The b in being qualifies nicely. The authors print up to forty characters on either side of each hit so a human being can have a say.\n\nNow go back to the bookstore. For each shop with matching sales, a tuple tells you which shop, where to start reading and where to stop, just past the last sale. Someone can go back and check the arithmetic. To record whether student 27 passed a quiz, a single bit will do. How much of the trail will your next reader need?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 17b · Ten letters, fourteen bytes",
+      "keySentences": [
+        "Rebuilding the engine and distribution in the same initial states can replay an entire sequence.",
+        "A stream keeps its hexadecimal setting for subsequent integer output.",
+        "Save the original end position before adding anything to a file you’re scanning."
+      ],
+      "keywords": [
+        "random number engine",
+        "uniform distribution",
+        "number base",
+        "file position",
+        "newline"
+      ],
+      "inspectionQuestions": [
+        "Two runs agree on every one of a hundred random digits. Where did each run start?",
+        "As you append numbers to the file you’re reading, what keeps you from reading the numbers too?"
+      ],
+      "aiNarrative": "Imagine a colleague bringing you two lists of a hundred random digits, each between 0 and 9. Hold the sheets up to the light. Even the last digits line up. The giveaway is near the top of the function. Each call starts the engine all over again.\n\nSometimes you wish the machine would forget. Print 20 in hexadecimal and you get 14. Print 20 again and you still get 14. You owe the stream a switch back to decimal.\n\nA different 14 turns up at the end of the chapter. Four lines contain four, three, two and one letters. Allow a byte per letter and one more for each newline. Counting from zero, the next lines start at 5, 9, 12 and 14. Each time, the program nips off to the end to write a number and comes back. After the fourth trip, the next line is its own handiwork.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 18a · Which two receipts?",
+      "keySentences": [
+        "Checking first keeps the running total intact on a mismatch.",
+        "Unwinding destroys fully constructed automatic objects in the scopes it leaves.",
+        "An exception escaping a nonthrowing function calls terminate."
+      ],
+      "keywords": [
+        "ISBN mismatch",
+        "exception object",
+        "stack unwinding",
+        "catch by reference",
+        "noexcept"
+      ],
+      "inspectionQuestions": [
+        "What happens to the running total if you check the ISBNs only after adding the quantities?",
+        "If the first handler catches std::exception by const reference, when does the handler for isbn_mismatch get a turn?"
+      ],
+      "aiNarrative": "“ISBNs don’t match.” The clerk takes one look at the message and starts spreading receipts across the counter again. The two pieces of information that might have saved all that trouble are missing.\n\nThe authors give the bookstore an exception of its own, with room for both the left and the right ISBN. The code that adds up sales has both numbers right there. It can check them and throw the exception before it touches the figures. The loop further out knows where to print the bad pair and whether to read another.\n\nSwap two catch clauses. Put the handler for the general base class first and it’ll catch this exception quite happily. The more specific handler, the one that knows about those extra fields, will wait in vain. Catch isbn_mismatch by const reference before the base class handler to print both numbers.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 18b · How many names does one panda need?",
+      "keySentences": [
+        "A qualified name identifies the library even if its namespace spans several files.",
+        "An argument’s type can bring more candidates into an unqualified function call.",
+        "When you build a complete Panda, its constructor initializes the shared virtual base."
+      ],
+      "keywords": [
+        "namespace",
+        "argument-dependent lookup",
+        "multiple inheritance",
+        "virtual base",
+        "construction order"
+      ],
+      "inspectionQuestions": [
+        "Two libraries both supply a Query class. How can one program use both?",
+        "Which two classes have to say virtual if the bear and raccoon paths are to share one animal record?"
+      ],
+      "aiNarrative": "Two teams call their search class Query. Ask each team to put its library name in front and you can tell them apart. Down at the zoo, knowing exactly where each name came from still leaves you with a problem.\n\nFor the sake of Figure 18.3, the authors let a panda be both a bear and a raccoon. Trace either branch upwards and you get to ZooAnimal. With ordinary inheritance, the panda would have two animal records. Now try changing its name. Which one do you change?\n\nTo keep just one record, Bear and Raccoon must each inherit virtually from ZooAnimal. By the time you draw Panda at the bottom, it’s too late to make that choice. Build a bear on its own and Bear fills in the record. Build a panda and Panda gets to fill it in first, and just once.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 19a · The difference an asterisk makes",
+      "keySentences": [
+        "You can obtain storage and construct an object in it in separate steps.",
+        "Applying typeid to a polymorphic lvalue reveals the object’s dynamic type.",
+        "A failed runtime downcast returns a null pointer or throws bad_cast for a reference."
+      ],
+      "keywords": [
+        "storage allocation",
+        "object lifetime",
+        "polymorphism",
+        "typeid",
+        "dynamic_cast"
+      ],
+      "inspectionQuestions": [
+        "You have enough room for a string, properly aligned. At what point do you actually have a string?",
+        "Why can’t typeid(p) tell that the animal at the other end is a panda?"
+      ],
+      "aiNarrative": "Borrow the panda in Figure 18.3. Both branches inherit publicly and virtually from ZooAnimal. Give that shared base a virtual destructor and aim a ZooAnimal pointer p at our panda. Ask typeid(p) what you’ve got. An animal pointer, quite correctly. Ask typeid(*p) and at last somebody spots the panda.\n\nPoint p at an ordinary bear instead. Try a dynamic cast to a panda pointer and you get a null pointer back. Now try casting *p to a panda reference. There’s no null reference to hand back, so this time you have a bad_cast exception to catch.\n\nAnother pair of questions comes up at the start of the chapter. Got room for a string? Yes, the allocation function saw to that. Got a string? Only once you’ve constructed it there with placement new. Call its destructor explicitly and the string is gone. The space it occupied is still there.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 19b · Teaching a zero to say hello",
+      "keySentences": [
+        "A member function pointer picks an action that still needs an object to act on.",
+        "A nested result object still needs to be given the data it will use from the query.",
+        "Token keeps a tag outside the union to identify the active member."
+      ],
+      "keywords": [
+        "enumeration",
+        "member function pointer",
+        "nested class",
+        "union",
+        "active member"
+      ],
+      "inspectionQuestions": [
+        "Two screens share one table of directions. Whose cursor moves when you choose DOWN?",
+        "Starting with the integer 0, you write “hello” and then “good night”. How do those two writes differ?"
+      ],
+      "aiNarrative": "A newborn Token holds the integer 0. Let’s teach it to say “hello”. There’s room for a string, certainly. But there isn’t even an empty string in there yet. What would you assign the greeting to?\n\nThe first time round, construct the string on the spot and update the tag alongside it. Come evening, “good night” is easy. The string is already there, ready for assignment. Suppose tomorrow you want to keep the integer 7 instead. Give the string its turn to clean up first by calling its destructor.\n\nIn another example, the screen has a little table of its own. A direction picks out a function. Which cursor moves depends on the screen that asked. At the end of the chapter, try drawing a set of bit-fields in a tidy row. Take that drawing to another machine and the bits may have other ideas.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix A · Saving a place for a missing 5",
+      "keySentences": [
+        "In ascending order, the lower bound points to the first element at least as large as the target, or to the end.",
+        "The upper bound skips equal values, so you can count the matches between the two positions.",
+        "Look in the numeric header for the running total and its inverse."
+      ],
+      "keywords": [
+        "headers",
+        "lower_bound",
+        "upper_bound",
+        "partial sums",
+        "adjacent differences"
+      ],
+      "inspectionQuestions": [
+        "When you look for 5 in 2, 4, 4, 7, why do both fingers end up on 7?",
+        "Can you recover the byte counts of four lines from the offsets 5, 9, 12, 14?"
+      ],
+      "aiNarrative": "Write 2, 4, 4, 7 on a scrap of paper. Look for 4. Put your left finger on the first 4 and your right on 7. Count from the left, stopping just short of the right. Two hits. Now look for 5. Both fingers land on 7. You’ve found no fives and you know exactly where to put one.\n\nBorrow the file from Chapter 17. Including newlines, the lines take up 5, 4, 3 and 2 bytes. Keep a running total and you get 5, 9, 12, 14. Keep the first number and subtract each original number from its successor. There are your line lengths again.\n\nIf you remember only a function’s name, try Table A.1. The searches live in algorithm, the last two operations in numeric. For dice, turn to A.3. You’ll want integers from one to six, with six in the running too.",
+      "estimatedMinutes": 9,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Index · Open the bookstore again",
+      "keySentences": [
+        "The index connects familiar program names to examples across chapters.",
+        "The shop program evolves as classes and algorithms are introduced.",
+        "An exception handler can report both mismatched ISBNs."
+      ],
+      "keywords": [
+        "program index",
+        "Sales_item",
+        "Sales_data",
+        "ISBN",
+        "phone numbers"
+      ],
+      "inspectionQuestions": [
+        "What work do library algorithms take over in the shop program?",
+        "What terms could help find the telephone-number example?"
+      ],
+      "aiNarrative": "Sometimes the term is the one thing you cannot remember. Recall a program that tidied telephone numbers? Entries such as program and phone number connect examples of splitting lines, recognizing numbers, checking formats and printing them again.\n\nThe bookshop program changes too: first it borrows a ready-made sales class, then opens that class up, and later gives some work to library algorithms. Compare the versions to see what each new tool buys.\n\nThere is also a stray receipt. In the Chapter 18 program, adding it to its neighbor throws an exception if the ISBNs differ. The isbn_mismatch handler prints both numbers; someone still has to group receipts for the same book.",
+      "estimatedMinutes": 6,
+      "structure": []
+    }
+  ]
+}

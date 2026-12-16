@@ -1,0 +1,747 @@
+{
+  "generatedAt": "2026-12-15",
+  "description": "Heuristic page-turn candidates requiring contextual review; includes false positives.",
+  "pattern": "(?:몇|한|두|세|\\d+)\\s*(?:쪽|장).{0,8}(?:넘|뒤|앞|후)|(?:쪽|장).{0,5}넘",
+  "count": 123,
+  "books": 84,
+  "candidates": [
+    {
+      "file": "a-fire-upon-the-deep.ko.json",
+      "field": "summary",
+      "match": "장으로 넘",
+      "context": " 알면서 장단을 맞춰 준다는 것도. 땅이 가까워진다. 자그마한 점들이 달아나는 게 보인다. 늑대다!\n\n다음 장으로 넘어가면 나그네 셋이 골짜기를 따라 내려온다. 하나가 골짜기 양쪽을 뛰어다니더니 두세 마리씩 모여 재주를 부려 일행을 웃긴다. 가만, 나그네가 몇"
+    },
+    {
+      "file": "a-mathematicians-apology.ko.json",
+      "field": "chapters[3].aiNarrative",
+      "match": "몇 장 넘",
+      "context": "\n\n바로 그때 러셀이 악몽을 들고 나타난다. 세상에 한 질 남은 《수학 원리》. 도서관 직원이 한 권을 빼 몇 장 넘겨 보고 덮어서 무게를 가늠한다. 곁에는 버릴 책을 담는 양동이가 놓여 있다. 안전한 투자치고는 어째 손가락 끝에서 눈을 뗄 수가 없다."
+    },
+    {
+      "file": "a-scanner-darkly.ko.json",
+      "field": "chapters[7].keySentences[1]",
+      "match": "장 넘",
+      "context": "러크먼 말로는 편지 한 통 안 쓰는 도나가 우표를 1만 8천 장 넘게 손에 넣었다고 한다."
+    },
+    {
+      "file": "aima-third-edition.ko.json",
+      "field": "chapters[24].inspectionQuestions[1]",
+      "match": "한쪽 면에 닿은 뒤",
+      "context": "로봇이 핀을 구멍에 넣을 때 먼저 한쪽 면에 닿은 뒤 표면을 따라 움직이면 어떤 이점이 있을까?"
+    },
+    {
+      "file": "algorithms-sedgewick-wayne.ko.json",
+      "field": "summary",
+      "match": "두 장씩만 짝지어 앞",
+      "context": "터 끝까지. 종이가 산더미처럼 쌓이겠지만 사전 순서로 늘어놓으면 첫머리가 같은 쪽지가 한데 모인다. 이웃한 두 장씩만 짝지어 앞에서 몇 글자나 일치하는지 세면 된다. 한 장을 통째로 들여 배운 정렬 덕에 비교할 일이 이렇게나 줄었다.\n\n다른 예를 보자. 작은 원판 두 개"
+    },
+    {
+      "file": "algorithms-sedgewick-wayne.ko.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "쪽 끝을 넘",
+      "context": "이 흐려진다. 이어서 54를 보고, 끝으로 48을 본다. 더 큰 수를 찾으려 왼쪽 끝을 한 칸 옮겼더니 오른쪽 끝을 넘어섰다. 50이 있다면 계속 두 끝 사이에 남아 있어야 했다. 이제는 남은 자리가 없다.\n\n이 탐색을 가져다 쓰는 짤막한 프로그램은 입력받은 수"
+    },
+    {
+      "file": "ancillary-justice.ko.json",
+      "field": "chapters[2].keySentences[2]",
+      "match": "한쪽은 뒤",
+      "context": "한쪽은 뒤따라오는 소리에 신경을 쓰고 다른 한쪽은 아는 곡조를 알아듣는다."
+    },
+    {
+      "file": "art-of-war.ko.json",
+      "field": "chapters[10].aiNarrative",
+      "match": "한 장면 뒤",
+      "context": "니가 울었다는 이야기가 있습니다. 남편처럼 아들도 장수의 은혜에 보답하려다 죽을까 두려웠기 때문입니다. 따뜻한 장면 뒤에 가족의 대가가 보입니다.\n\n아군의 준비와 상대의 약점을 알아도 지형이 적합하지 않으면 판단은 아직 불완전하다고 말합니다. 양쪽뿐 아니라 그들"
+    },
+    {
+      "file": "cathedral-and-bazaar.ko.json",
+      "field": "chapters[4].aiNarrative",
+      "match": "한쪽에, 앞",
+      "context": "신이 나서 Linux와 Windows, 보통 사람들의 책상 위에 펼쳐질 미래를 그려 본다. 직접 겪은 일은 한쪽에, 앞날을 내다본 말은 다른 쪽에 적어 두면 예측까지 지난 일로 읽을 염려가 없다."
+    },
+    {
+      "file": "cathedral-and-bazaar.ko.json",
+      "field": "chapters[7].aiNarrative",
+      "match": "두 장을 보고 앞",
+      "context": "게 정리하면 그만큼 부풀어 보일 수 있다. 실제 몇 명이 떠났는지는 레이먼드도 어림잡았을 뿐이다. 이 그림 두 장을 보고 앞의 북적이는 시장 이야기를 다시 읽으면 느낌이 사뭇 다르다."
+    },
+    {
+      "file": "clean-code.ko.json",
+      "field": "chapters[20].aiNarrative",
+      "match": "쪽에 넘",
+      "context": "쳐야 한다.\n\n더 놓치기 쉬운 건 목록 17-1이다. 근무 기록을 모으는 쪽은 55줄이 찰 때마다 편집하는 쪽에 넘긴다. 다음 편집기도 55줄을 소화할까? G22에서는 한 쪽에 몇 줄까지 들어가느냐고 직접 묻는다. 55에 멋진 이름만 붙여 줘서는 누가 정하는"
+    },
+    {
+      "file": "compilers-second-edition.ko.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "쪽은 을을 넘",
+      "context": "받은 객체를 그대로 돌려주는 함수를 떠올려 보세요. 한쪽은 갑을, 다른 쪽은 을을 넘겼습니다. 두 호출을 합쳐서 분석하면 반환값 후보에는 갑과 을이 모두 듭니다. 첫 번째 호출자도 을을 받을 수 있는 것처럼 보이죠. 문맥을 나눠"
+    },
+    {
+      "file": "countdown-to-zero-day.ko.json",
+      "field": "chapters[17].aiNarrative",
+      "match": "장을 넘",
+      "context": "직원은 예전 통계의 전제를 믿기 어렵게 됐다고 말한다. 이 한 줄을 건너뛰면 참 말끔한 설명 하나를 안고 책장을 넘길 뻔했다."
+    },
+    {
+      "file": "cpp-primer-fifth-edition.ko.json",
+      "field": "chapters[16].aiNarrative",
+      "match": "쪽에 넘",
+      "context": ". 프로그램은 어디서 다음 사람으로 넘어갈지 어떻게 알까?\n\n바깥 반복문에서 getline으로 한 줄씩만 안쪽에 넘긴다. 그 한 줄로 만든 istringstream에서 먼저 이름을 읽고 나머지 번호는 하나씩 문자열로 꺼낸다. drew의 줄에서 번호를 더 읽을"
+    },
+    {
+      "file": "cpp-primer-fifth-edition.ko.json",
+      "field": "chapters[25].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "1, 2, 3이 나온다. 끝으로 번호를 주던 복사 생성자를 빼고 컴파일러에 맡기면 번호까지 복사된다. 어느 쪽으로 넘겨도 1이 세 번 찍힌다."
+    },
+    {
+      "file": "cracking-the-coding-interview.ko.json",
+      "field": "chapters[15].aiNarrative",
+      "match": "두 쪽을 넘",
+      "context": " 보자. ‘책’ 밑에 ‘현재 쪽수’를 쓰려다가 잠깐 멈춘다. 나도 당신도 같은 책을 읽고 있다. 나는 이제 두 쪽을 넘겼고 당신은 벌써 절반을 읽었다. 누구 쪽수를 적을까?\n\n7.5번 힌트는 어떤 기능까지 맡을지 먼저 밝히라고 한다. 풀이에서는 한 번에 한 사람"
+    },
+    {
+      "file": "cracking-the-coding-interview.ko.json",
+      "field": "chapters[15].inspectionQuestions[0]",
+      "match": "장을 넘",
+      "context": "책 하나에 쪽수를 하나만 저장한다면 두 번째 독자가 책장을 넘길 때 누가 읽던 자리를 잃을까?"
+    },
+    {
+      "file": "crafting-interpreters.ko.json",
+      "field": "chapters[22].aiNarrative",
+      "match": "장 먼저 넘",
+      "context": "마이너스가 맨 앞에 나섰다. 스캐너가 가장 먼저 넘겨주고 컴파일러도 당장 알아봤다. 그렇다고 가상 머신에 지금 당장 부호를 바꾸라는 명령을 내릴 수는 없다. 실행 순서가 여기까지 왔을 때는 부호"
+    },
+    {
+      "file": "cryptonomicon.ko.json",
+      "field": "chapters[11].aiNarrative",
+      "match": "장씩 넘",
+      "context": "한 목소리가 들린다. 영화배우 로널드 레이건이 침대 옆에 있다. 가로 5인치, 세로 3인치짜리 카드를 스무 장씩 넘겨 가며 아직도 기운을 북돋울 말 한마디를 찾는다.\n\n잘 찍었다고 칭찬하는 사람은 보비와 눈을 맞추지 않는다. 시카고행 기차에선 승객들이 사진 "
+    },
+    {
+      "file": "cryptonomicon.ko.json",
+      "field": "chapters[11].inspectionQuestions[0]",
+      "match": "장씩 넘",
+      "context": "레이건은 카드를 한 번에 스무 장씩 넘기며 보비가 무슨 말을 해 주길 기다렸을까?"
+    },
+    {
+      "file": "cryptonomicon.ko.json",
+      "field": "chapters[29].keySentences[2]",
+      "match": "두 장 앞",
+      "context": "두 장 앞에서 강변에 남은 물건이 진흙은 묻힌 채 나라를 바꿨다."
+    },
+    {
+      "file": "cryptonomicon.ko.json",
+      "field": "chapters[89].aiNarrative",
+      "match": "한 장을 꺼낸다. 앞",
+      "context": "벽은 아직 뜨겁다. 나무장은 타고 제 그림자만 남은 듯하다. 로런스가 안에서 지폐 한 장을 꺼낸다. 앞면엔 도조의 초상, 뒷면엔 영어로 10파운드. 작은 글씨로 발행지는 마닐라라고 적혀 있다. 이게 호주에서 쓰려고 준비한 돈이란 말인가.\n\n얼마나"
+    },
+    {
+      "file": "demon-haunted-world-1997.ko.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "한 장면을 본다. 이후",
+      "context": "나타난다. 화려한 경력 자료와 공연 영상이 있고, 방송에서는 진행자와 충돌한다. 관객은 그의 맥박이 멈춘 듯한 장면을 본다. 이후 호세 알바레스와 마술사 제임스 랜디 등이 꾸민 가짜 인물이었다는 사실이 밝혀진다.\n\n그럴듯한 이력서에 적힌 출연 경력은 당사자들에게 연락해 볼"
+    },
+    {
+      "file": "design-patterns.ko.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "쪽 넘",
+      "context": "의 작은 아이콘에 마우스를 갖다 대 보자. 마지막 쪽으로 가는 길은 메뉴에도 있다. 이번에도 화면 부품마다 쪽 넘기는 일을 새로 써야 할까? 두 입구에 같은 일을 해 줄 명령 객체를 주면 된다. 붙여넣기라면 옮길 내용을 담은 버퍼도 명령과 함께 다닐 수 있"
+    },
+    {
+      "file": "design-patterns.ko.json",
+      "field": "chapters[6].inspectionQuestions[1]",
+      "match": "쪽을 넘",
+      "context": "메뉴에서도 아이콘에서도 맨 끝 쪽으로 갈 수 있다면 쪽을 넘기는 일은 어디에 둘까?"
+    },
+    {
+      "file": "design-patterns.ko.json",
+      "field": "chapters[34].aiNarrative",
+      "match": "쪽을 넘",
+      "context": "적 없는 사람에게는 무엇이 힘든지 설명하고 코드를 보여 주고 채택한 뒤 감수할 일도 적어야 했다. 평균 열 쪽을 넘겼다.\n\n프로그램을 다 짜고 나서도 이 수고가 고맙다. 요구가 하나씩 늘면 여러 용도로 쓸 만했던 자리에 특정한 일에만 쓰는 연산이 가득해진다."
+    },
+    {
+      "file": "dune.ko.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "옆방 아이가 그렇게나 잘 자더니 그럴 만도 하다. 폴 쪽으로 넘어오니 내내 자는 척하는 중이다. 어른들은 새집에서 터지는 문제를 돌보느라 바쁘고 폴에게는 제법 그럴듯한 논리가 있다. 가서 여쭙지 않으면 누구"
+    },
+    {
+      "file": "dune.ko.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "장 교재가 넘",
+      "context": "메마르기로 소문난 별인데 침대 머리판엔 물결이 일렁이고 물고기가 펄쩍펄쩍 뛴다. 머릿속에서는 예전 식물 시험장 교재가 넘어간다. 꽃과 풀, 조그만 여우, 뜀쥐. 풀 한 포기 없는 황무지와는 하나같이 어울리지 않는다.\n\n아찔한 순간이 지나고 메이프스는 폴이 자길 구"
+    },
+    {
+      "file": "dungeon-crawler-carl.ko.json",
+      "field": "chapters[49].keySentences[2]",
+      "match": "47장 뒤",
+      "context": "차례에는 47장 뒤로 에필로그와 감사의 글, 용어집이 보인다. 로리의 이름은 차례에 없다."
+    },
+    {
+      "file": "east-of-eden.ko.json",
+      "field": "chapters[11].aiNarrative",
+      "match": "장 넘",
+      "context": "고 재촉한다.\n\n전쟁을 하고 땅을 빼앗고 노예를 부릴 구실을 찾던 일들. 이 셈을 치를 차례가 되자 다들 책장 넘기듯 다음 장으로 가고 싶다. 카드를 거둬 싹 다시 섞든가. 새 세기에 감히 사기를 치는 자는 엄벌하겠다고 맹세하는데 어디선가 또 옛날 딸기 타"
+    },
+    {
+      "file": "east-of-eden.ko.json",
+      "field": "chapters[11].keySentences[2]",
+      "match": "장 한 장 넘",
+      "context": "책장 한 장 넘기고 깨끗한 손을 갖고 싶어 하는 조급함에서 묵은 빚이 얼마나 큰지 짐작이 간다."
+    },
+    {
+      "file": "elements-of-computing-systems-second-edition.ko.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "쪽에서 넘",
+      "context": " 이진수로는 1에 1만 더해도 왼쪽 자리 차례가 온다. 반가산기는 두 비트를 더한다. 한 자리 왼쪽에선 오른쪽에서 넘어온 올림도 받아야 한다. 전가산기에 세 번째 입력이 있는 까닭이다.\n\n열여섯 칸을 전부 1로 채우고 1을 더하자. 올림은 왼쪽 끝으로 빠져나가"
+    },
+    {
+      "file": "eloquent-javascript.ko.json",
+      "field": "chapters[32].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "창을 두 개 나란히 열자. 왼쪽에서 한마디 쓰다가 중간에 오른쪽으로 넘어가 같은 발표에 댓글을 달아 보자. 돌아와 보니 반가운 소식은 새 댓글이 벌써 도착했다는 거다. 달갑지 않은 소식은 쓰다 만 반 줄이 날아갔다"
+    },
+    {
+      "file": "enders-game.ko.json",
+      "field": "chapters[15].aiNarrative",
+      "match": "한 장. 십 분 뒤",
+      "context": "프가 묻는다. 지쳤어도 그렇다고 안 할걸요. 공부는 영 틀렸고 두 주는 쉬어야겠다고 했다. 그러자 또 종이 한 장. 십 분 뒤 정오에 본소와 경기. 오늘 두 번째다.\n\n밤이 되면 슬그머니 빈의 눈으로 이야기를 보게 된다. 다섯 살에 유클리드를 읽었어도 내일 시간 안에 "
+    },
+    {
+      "file": "extreme-ownership.ko.json",
+      "field": "chapters[7].aiNarrative",
+      "match": "한 장씩 넘",
+      "context": "교육에 웹사이트 개편도 기다린다. 오랫동안 흑자였던 제약 회사가 적자로 돌아선 참이다. 사장이 발표 자료를 한 장씩 넘길 때마다 미룰 수 없는 일이 하나씩 더 나온다.\n\n지금 제일 중요한 게 뭡니까? 윌링크가 묻자 답이 곧장 나왔다. 영업 직원들이 고객을 직접 "
+    },
+    {
+      "file": "extreme-ownership.ko.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "장이 넘",
+      "context": "누군가 파워포인트에 바친 삼천 시간을 기념해 배지를 만들었다. 바빈은 그 농담을 이해했다. 일흔 장이 넘는 발표 양식은 준비 시간을 96시간으로 잡았는데 정작 손에 쥔 시간은 몇 시간뿐이었다. 윌링크는 뒷자리 상사들의 항의는 자기가 맡을 테니 내용"
+    },
+    {
+      "file": "fahrenheit-451.ko.json",
+      "field": "chapters[6].keySentences[2]",
+      "match": "장을 넘",
+      "context": "어릴 적 체를 가득 채우려고 애쓴 손으로 이제 책장을 넘긴다."
+    },
+    {
+      "file": "four-thousand-weeks.ko.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "몇 장이나 넘",
+      "context": "지 색으로 나눠 돌아가며 쉬게 했다. 기계 옆엔 늘 지켜볼 사람이 있었다. 부부가 서로 다른 색이면 달력을 몇 장이나 넘겨도 함께 쉬는 날이 없었다. 스웨덴 동료들이 커피 마실 시각을 하나로 맞추는 건 그 반대다.\n\n버크먼은 식료품 협동조합에서 동료들과 당근과 브"
+    },
+    {
+      "file": "freedom-tm.ko.json",
+      "field": "chapters[21].aiNarrative",
+      "match": "두 장 앞",
+      "context": "가 직접 게임 밖으로 풀어 준 뵈르너였다. 목숨은 건졌지만 다친 몸으로 예전처럼 움직이기는 어렵다.\n\n불과 두 장 앞에서 로키는 그 힘으로 낯선 사람을 벌했다. 뵈르너가 한시라도 빨리 로키 곁에 도착하길 바라면서도 그때 기댈 데가 없던 그 사람이 떠오른다."
+    },
+    {
+      "file": "getting-things-done.ko.json",
+      "field": "chapters[13].aiNarrative",
+      "match": "한 장에 ‘문 뒤",
+      "context": "있다. 언제고 걸 자리를 찾아야겠다고 벼른 지 오래다. 저걸 작은 수집함에 어떻게 넣을까. 앨런이라면 종이 한 장에 ‘문 뒤의 그림’이라고 쓰고 날짜를 넣는다. 그림 대신 줄을 설 물건이 생겼다.\n\n책상 한쪽부터 명함과 영수증을 모으고 서랍, 수납장 위, 책꽂이를 거"
+    },
+    {
+      "file": "getting-things-done.ko.json",
+      "field": "chapters[14].aiNarrative",
+      "match": "쪽을 넘",
+      "context": "을 것도 있고 이미 끝났지만 함께 되짚어 볼 것도 있다. 그 결정을 아직 모르는 사람은 누굴까. 개인 생활 쪽을 넘기면 감사 카드, 졸업식, 자전거, 세탁소가 이어진다. 끝에는 기다리는 것만 따로 모았다. 빌려준 물건이며 초대장에 대한 답까지 들어간다.\n\n이"
+    },
+    {
+      "file": "good-calories-bad-calories.ko.json",
+      "field": "chapters[15].aiNarrative",
+      "match": "50쪽을 넘",
+      "context": "고 꿈에도 음식이 나왔다. 요리법을 모으기도 했다. 참가자들의 하소연과 행동을 다룬 대목만 해도 보고서에서 50쪽을 넘겼다.\n\n회복기에 들어가자 한 입도 더 못 먹겠다면서도 여전히 배가 고프다는 사람이 있었다. 책에서 다룬 관찰 기간이 끝날 무렵 몸무게는 처음보"
+    },
+    {
+      "file": "good-to-great.ko.json",
+      "field": "chapters[18].inspectionQuestions[0]",
+      "match": "쪽 칸으로 넘",
+      "context": "전환 연도를 몇 해 뒤로 옮기면 표에서 어느 거래가 반대쪽 칸으로 넘어갈까?"
+    },
+    {
+      "file": "guns-germs-and-steel.ko.json",
+      "field": "chapters[29].keySentences[2]",
+      "match": "19장 뒤",
+      "context": "이 판본에서는 19장 뒤에 에필로그 서목이 이어지며 20장 항목이 따로 없다."
+    },
+    {
+      "file": "hackers-and-painters.ko.json",
+      "field": "chapters[0].keySentences[1]",
+      "match": "10장과 책 뒤",
+      "context": "앞에서 모르는 말이 나와도 10장과 책 뒤의 용어 풀이를 먼저 펼칠 수 있다."
+    },
+    {
+      "file": "hackers-delight.ko.json",
+      "field": "chapters[2].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "리킨다면 어떨까요? 첫 줄에서 원래 값이 사라집니다. 한 워드에 여러 값을 넣을 때는 오른쪽 칸의 올림이 왼쪽으로 넘어오지 않는지도 봐야 합니다."
+    },
+    {
+      "file": "heart-of-darkness.ko.json",
+      "field": "chapters[8].keySentences[2]",
+      "match": "한 장 넘",
+      "context": "편지 한 장 넘길 손끝의 힘도 없는 환자의 입에서 쩌렁쩌렁한 목소리가 난다."
+    },
+    {
+      "file": "homage-to-catalonia.ko.json",
+      "field": "summary",
+      "match": "쪽으로 넘",
+      "context": "골짜기 건너편에 있는 배고픈 병사에게 무슨 말을 해야 이쪽으로 넘어올까? 아라곤 전선에서 누군가 확성기에 대고 소리친다. 이쪽에선 버터 바른 토스트를 먹고 있다고. 곁에 있는 동료들은 그런 빵을 구경도 못 했"
+    },
+    {
+      "file": "homage-to-catalonia.ko.json",
+      "field": "chapters[3].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "몬테 오스쿠로의 영국인 지원병들한테 옮겨 와도 여전히 춥고 잠이 안 온다. 확성기로 골짜기 건너에 이쪽으로 넘어오라고 권하던 목소리가 아침밥 얘기까지 꺼낸다. 우리는 버터 바른 토스트를 먹고 있다고. 이쪽에서 듣는 동료들은 몇 달째 구경도 못 한 음식이"
+    },
+    {
+      "file": "how-to-design-programs-second-edition.ko.json",
+      "field": "chapters[39].aiNarrative",
+      "match": "한 장 전체다. 앞",
+      "context": "못하고 살펴볼 상태도 끝없이 나온다면 멈춘다고 장담할 수 없다.\n\n프랙털을 그릴 때 다음에 건네는 건 그림 한 장 전체다. 앞선 호출에서 그려 놓은 그림을 다음 호출이 넘겨받아야 아까 그린 선을 남겨 두고 그 위에 덧그릴 수 있다."
+    },
+    {
+      "file": "how-to-lie-with-statistics-1954.ko.json",
+      "field": "chapters[4].aiNarrative",
+      "match": "장을 넘",
+      "context": "국민소득이 10% 늘었다. 허프가 처음 그린 선은 무심코 책장을 넘길 만큼 완만하다. 그런데 세로축 아래를 뭉텅 잘라 내고 남은 구간을 그림 가득 채우면 선이 기세 좋게 치솟는다.\n\n더 가파르게 만들고 싶다면 "
+    },
+    {
+      "file": "how-to-win-friends-and-influence-people.ko.json",
+      "field": "chapters[3].aiNarrative",
+      "match": "장을 넘",
+      "context": "셨습니다. 끝에 가면 짐도 빨리 내리고 당일에 발송할 수 있다고 하지만 읽는 사람은 벌써 기분이 상했다.\n\n장을 넘기면 카네기가 책임자를 대신해 편지를 써 본다. 십사 년 단골인 데 대한 고마움을 전하고 곧장 상대방 트럭 얘기를 꺼낸다. 다른 차들도 오후에 "
+    },
+    {
+      "file": "introduction-to-algorithms.ko.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "한쪽은 23일이 넘",
+      "context": "다. 초당 천만 개를 처리하는 B가 병합 정렬로 약 1,163초 만에 일을 끝낸다. 개수를 열 배로 늘리면 한쪽은 23일이 넘고 다른 쪽은 네 시간도 안 걸린다. 처음 종이에 적힌 여섯 개만 놓고 보면 어떨까?"
+    },
+    {
+      "file": "introduction-to-algorithms.ko.json",
+      "field": "chapters[7].aiNarrative",
+      "match": "한 장을 넘",
+      "context": "넘는다. 사진을 센다면 어느 두 사람이든 함께 찍힐 확률은 1/365다. 사진 수의 기댓값은 28명이 돼야 한 장을 넘는다.\n\n하루를 상자 하나로, 생일을 그 안에 던지는 공으로 바꿔 보자. 겹치는 건 금방이어도 다 채우려면 한참 걸린다. 빈 상자가 딱 하나 남"
+    },
+    {
+      "file": "introduction-to-algorithms.ko.json",
+      "field": "chapters[23].aiNarrative",
+      "match": "한 장을 넘",
+      "context": "다. 다음 페이지에 Q, T, X가 있다. R은 Q와 T 사이니 한 장만 더 읽는다. 과연 S 옆에 있다. 한 장을 넘기면 이정표가 몇 개씩 보인다. 디스크를 읽는 횟수와 글자를 비교하는 횟수는 따로 세야 한다.\n\n한 페이지에 키가 천 개라면 양 끝까지 쳐서 갈"
+    },
+    {
+      "file": "land-of-lisp.ko.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "한쪽에는 앞",
+      "context": "왔던 장면이 기억나는가? 이번에는 대문자 A 하나만 써 보자. 대화창을 보면 A가 두 개 보일 때가 있다. 한쪽에는 앞에 우물 정 자와 백슬래시까지 붙었다. 출력할 곳을 파일로 바꾸면 어느 쪽이 화면에 남을까?\n\n파일을 열면 아무것도 안 붙은 A 하나가 들어 있"
+    },
+    {
+      "file": "learn-python-the-hard-way.ko.json",
+      "field": "chapters[31].aiNarrative",
+      "match": "쪽을 넘",
+      "context": " 내렸든 다음 묶음이 나서겠다는 걸 막을 수 없다.\n\n이제 앞 문제에서 미뤘던 설명이 나온다. 선택에 따라 쪽을 넘기는 옛날 모험 책처럼 갈 곳이 정해지면 안으로 들어간 줄들을 따라 읽는다. 같은 묶음 안의 elif에는 그 앞에서 아무도 손들지 않아야 차례가"
+    },
+    {
+      "file": "learn-you-a-haskell.ko.json",
+      "field": "chapters[22].keySentences[1]",
+      "match": "쪽으로 넘",
+      "context": "비교 결과를 합칠 때 왼쪽이 EQ라야 오른쪽으로 넘어간다."
+    },
+    {
+      "file": "learn-you-a-haskell.ko.json",
+      "field": "chapters[23].keySentences[1]",
+      "match": "장대를 넘",
+      "context": "바인드는 성공했을 때 장대를 넘겨주고 실패하면 거기서 멈춘다."
+    },
+    {
+      "file": "lisp-in-small-pieces.ko.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "이 녀석은 어느 쪽으로 갈지 번번이 맞히면서도 조건을 따지는 동안 써 놓은 값은 죄다 잊어버린다. 골라 둔 쪽으로 넘기는 저장소를 살펴보면 이유가 보인다. 조건을 따지기 직전의 것을 건넸다."
+    },
+    {
+      "file": "lisp-in-small-pieces.ko.json",
+      "field": "chapters[8].keySentences[1]",
+      "match": "장소가 넘",
+      "context": "조건을 따지는 동안 바뀐 값을 보려면 컨티뉴에이션에 갱신된 저장소가 넘어가야 한다."
+    },
+    {
+      "file": "lisp-in-small-pieces.ko.json",
+      "field": "chapters[18].keySentences[0]",
+      "match": "한 쪽에서 넘",
+      "context": "임시 변수에 겹칠 일 없는 이름을 붙이면 호출한 쪽에서 넘긴 변수를 가리지 않는다."
+    },
+    {
+      "file": "managing-humans.ko.json",
+      "field": "chapters[21].aiNarrative",
+      "match": "장은 넘",
+      "context": " 세 번째로 던진 질문에 준비가 덜 된 게 들통났다. 남은 시간은 일주일. 지난번과 똑 닮은 걸 내놓으면 당장은 넘어갈 수 있다. 그때 동료 하나가 이건 아니다 싶다고 나선다면 모자 쓴 사람은 빵 냄새 한번 깊이 들이마시고 조금 더 들어 볼 일이다."
+    },
+    {
+      "file": "managing-humans.ko.json",
+      "field": "chapters[53].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "먼저 긱을 찾아보자. 랜즈가 너드를 찾아보란다. 그쪽으로 넘어가면 너드가 다시 긱을 찾아가라고 한다. 이 작은 원을 한 바퀴 돌고 나면 마지막 항목들을 어떤 기분으로 읽어야 할지 감이 온다. 회의 중에 "
+    },
+    {
+      "file": "masters-of-doom.ko.json",
+      "field": "chapters[13].aiNarrative",
+      "match": "한쪽에서 앞",
+      "context": "멈춰 서서 생각하게 만들 때를 안다.\n\n핼러윈에서 두 주쯤 지나자 카맥의 사무실에 컴퓨터 두 대가 놓인다. 한쪽에서 앞으로 걸으면 다른 쪽에 그 사람이 달려 지나가는 게 보인다. 다들 돌아가며 해 보고 종이에 점수를 적는다. 밖에서 기다리는 이들 중엔 꿈에도 픽"
+    },
+    {
+      "file": "masters-of-doom.ko.json",
+      "field": "chapters[31].aiNarrative",
+      "match": "장을 넘",
+      "context": ". 정말 있다. 이름 옆에 꼼꼼하게도 고양이라고 밝혀 놓고 찾아갈 곳을 여덟 군데나 적었다. 번호를 따라 책장을 넘기면 얼마나 단출하게 살든 카맥 곁에 고양이는 있었다. 비가 와서 물이 불어난 날에는 모니터 위에 누워 화면 색까지 이상하게 만들어 놓는다.\n\n"
+    },
+    {
+      "file": "moby-dick.ko.json",
+      "field": "chapters[10].aiNarrative",
+      "match": "장을 넘",
+      "context": " 사람이 저런 등잔 밑에서 하룻밤을 어떻게 보낼까.\n\n물고기 뱃속에서 요나가 뉘우친 얘기를 마치자 신부가 책장을 넘기고 눈을 감는다. 설교단 위 사람에게 남겨 둔 가르침이 하나 더 있다. 이윽고 모두를 축복하고 나서도 그 우렁찬 목소리의 주인은 얼굴을 가리고"
+    },
+    {
+      "file": "moby-dick.ko.json",
+      "field": "chapters[11].aiNarrative",
+      "match": "한 장 두 장 넘",
+      "context": "관에 돌아오니 퀴퀘그가 콧노래를 부르며 작은 나무 인형의 코를 손질한다. 그러더니 큰 책을 한 권 끌어안고 한 장 두 장 넘기다가 멈춰서 감탄하듯 휘파람을 분다. 또 쉰까지 세었나 보다. 이슈메일은 창밖에 눈보라가 치는 걸 보고 있다. 적어도 퀴퀘그가 그렇게 알아주길"
+    },
+    {
+      "file": "moby-dick.ko.json",
+      "field": "chapters[27].keySentences[0]",
+      "match": "두 장 중 앞",
+      "context": "제목이 같은 두 장 중 앞 장을 일등 항해사 혼자 차지한다."
+    },
+    {
+      "file": "moby-dick.ko.json",
+      "field": "chapters[33].aiNarrative",
+      "match": "장을 넘",
+      "context": "으로. 다음은 팔절판, 작은 건 십이절판이다. 넘기다 보면 물 위로 해시계가 불쑥 솟고 외뿔고래가 소책자 책장을 넘겨 준다. 팔절판 끝의 두 손님은 목차에서 본문으로 가는 사이 슬쩍 자리를 맞바꿨다.\n\n이름만 아는 고래도 남았다. 쾰른 대성당 탑에 후세 사람"
+    },
+    {
+      "file": "moby-dick.ko.json",
+      "field": "chapters[116].aiNarrative",
+      "match": "한쪽은 앞",
+      "context": "러 넣고 보란 듯이 으스대려면 말이다.\n\n두 선장이 저마다 제 배 고물에 섰다. 한쪽은 지난 일을 자축하고 한쪽은 앞일이 걱정이다. 흰 고래라니? 말은 들었어도 영 미덥지 않은데. 집에 가는 배 주인이 병과 잔을 들고 청한다. 에이해브는 우린 빈 배로 이제 떠"
+    },
+    {
+      "file": "neuromancer.ko.json",
+      "field": "chapters[2].keySentences[2]",
+      "match": "장 넘",
+      "context": "기계는 당장 넘겨줘도 수술의 효력을 빌미로 케이스를 붙들 수 있다."
+    },
+    {
+      "file": "nineteen-eighty-four.ko.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "검은 머리 여자가 하필 다친 팔 쪽으로 넘어졌다. 윈스턴도 덩달아 아픈 듯했다. 머리로는 아직 적이라고 여기는데 벌써 일으켜 주려고 손이 나갔다. 손을 놓고 보니 손바닥에 네모나게 접은"
+    },
+    {
+      "file": "no-more-mr-nice-guy.ko.json",
+      "field": "chapters[3].aiNarrative",
+      "match": "두 쪽이나 적어 온 뒤",
+      "context": "가 보기엔 딸에게 입힐 원피스를 고를 때부터 벌써 좋은 아빠로 비칠 순간을 기다리고 있다. 캘은 그런 일을 두 쪽이나 적어 온 뒤 자동차로 실험을 해 본다.\n\n한 달 동안 세차를 안 한다. 차 안에 청소기도 돌리지 않는다. 비가 잦은 시애틀 근교라 차체에는 금세 잿빛 때가"
+    },
+    {
+      "file": "on-food-and-cooking.ko.json",
+      "field": "chapters[39].aiNarrative",
+      "match": "장을 넘",
+      "context": " 본 우유가 생각나는가? 거기에서도 작은 지방 방울이 빛을 흩뜨렸다. 우유에서는 카세인 입자도 거들었다.\n\n장을 넘기면 코가 먼저 반응한다. 식초 냄새가 코를 톡 쏘고 나서야 혀에 신맛이 돈다. 나란히 그려진 아세트산 그림을 보면 이 두 감각을 따로 설명할 "
+    },
+    {
+      "file": "on-writing-king.ko.json",
+      "field": "chapters[0].aiNarrative",
+      "match": "장을 넘",
+      "context": " 썼다. 두 번째에선 스트렁크와 화이트의 얇은 책을 칭찬하며 군더더기를 빼라는 조언에 크게 동의한다. 다음 장을 넘겨 세 번째 머리말이 얼마나 짧은지 보면 웃음이 난다."
+    },
+    {
+      "file": "on-writing-king.ko.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "쪽 넘",
+      "context": "니도 숨을 고르고 듣는 쪽도 고쳐 앉을 만하다.\n\n한 문단은 얼마나 길어야 할까? 한 낱말로 끝날 수도 열 쪽 넘게 갈 수도 있다. 첫 문단이 살아 움직일 때는 프랑켄슈타인이 만든 괴물이 눈을 뜨듯 짜릿하다. 그다음부터는 목수처럼 옆에 한 문단씩 더 끼워 "
+    },
+    {
+      "file": "on-writing-king.ko.json",
+      "field": "chapters[13].keySentences[2]",
+      "match": "쪽 넘",
+      "context": "오백 쪽 넘게 쓰다 막혀서야 킹은 그동안 이 소설에 얼마나 많은 사람을 들여놨는지 헤아렸다."
+    },
+    {
+      "file": "peopleware.ko.json",
+      "field": "chapters[12].keySentences[0]",
+      "match": "쪽에 넘",
+      "context": "벨이 울리면 언제 말을 걸지 정할 권한이 전화를 건 쪽에 넘어간다."
+    },
+    {
+      "file": "player-piano.ko.json",
+      "field": "chapters[35].keySentences[0]",
+      "match": "쪽 넘",
+      "context": "햇살 아래 흩어진 부속품 이름이 알파벳 순으로 반쪽 넘게 이어지는 사이 거리에 누운 사람들 틈에서 코 고는 소리가 난다."
+    },
+    {
+      "file": "pragmatic-programmer.ko.json",
+      "field": "summary",
+      "match": "한 장 앞",
+      "context": "일이다. 3장 여기까지 오면 진작 옆에 가서 어떻게 그리나 좀 보지 그랬느냐고 한마디 하고 싶어진다. 그럼 한 장 앞으로 돌아가 보자. 운전기사 샐리가 아파서 오늘 쉰다. 트럭 장부에도 운행 노선 장부에도 샐리 이름이 있다. 어디부터 고칠까? 오늘 한 번 대신"
+    },
+    {
+      "file": "pragmatic-programmer.ko.json",
+      "field": "chapters[0].keySentences[0]",
+      "match": "장을 서로 넘",
+      "context": "영어 초판은 여덟 장을 서로 넘나들며 읽을 수 있는 마흔여섯 가지 주제로 나눴다."
+    },
+    {
+      "file": "ready-player-one.ko.json",
+      "field": "chapters[0].aiNarrative",
+      "match": "쪽이 넘",
+      "context": "가 다시 아이가 된다. 게임 속 비밀의 방에서 만든 이의 서명을 발견한 얘기를 하고 싶어서다.\n\n처음엔 천 쪽이 넘는 연감을 앞다퉈 읽었다. 몇 년이 지나니 달걀을 찾는다는 말만 해도 웃음거리가 됐다. 그러다 오클라호마시티 외곽에 사는 열여덟 살 소년이 구리"
+    },
+    {
+      "file": "ready-player-one.ko.json",
+      "field": "chapters[29].keySentences[1]",
+      "match": "쪽이 넘",
+      "context": "육백 쪽이 넘는 계약서가 순식간에 끝까지 내려간다."
+    },
+    {
+      "file": "rich-dad-poor-dad.ko.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "장으로 넘",
+      "context": "은 매달 최소 금액만 우선 낸다. 월급에서 지출로 가던 선이 아래층 부채 칸을 한 바퀴 돈다. 그런데 다음 장으로 넘어가 부잣집 그림의 부채 칸을 보자. 여기에도 주택 대출이 있다. 다른 칸을 가리면 어디가 누군지 맞힐 수 있을까.\n\n열여섯 살쯤 되면 로버트는"
+    },
+    {
+      "file": "rust-programming-language.ko.json",
+      "field": "chapters[41].aiNarrative",
+      "match": "15장에서 상자 앞",
+      "context": " 펼칠 때는 보고 있던 코드를 한 토막 옮겨 적어 두면 좋다. 두 수 사이에 별표가 있으면 대개 곱셈이다. 15장에서 상자 앞에 별표를 붙일 때 보고 싶었던 건 안에 든 값이었다. 표 B-1에는 둘이 각각 어떤 트레이트와 관계가 있는지까지 나와 있다.\n\n점이 두 개 나"
+    },
+    {
+      "file": "sicp.ko.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "몇 장일까? 맨 앞",
+      "context": " 한데 묶어 3, 4 옆에 놓는다. 이 리스트의 길이는 얼마일까? 겉에서 가로로 세면 셋이다. 트리의 잎은 몇 장일까? 맨 앞 꾸러미를 풀어 1과 2를 따로 세면 넷이다. 그림에서 화살표는 하나도 옮기지 않았다. 질문을 바꾸니 따라갈 길이 달라졌다.\n\n이 트리 전체를 "
+    },
+    {
+      "file": "skunk-works.ko.json",
+      "field": "chapters[2].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "켈리하고 내기를 해서 리치가 그동안 잃은 돈은 어림잡아 10달러다. 이번에는 웬일로 25센트 동전 하나가 이쪽으로 넘어왔다. 처음에 켈리는 제안서를 구겨 버렸다. 고참 중에는 아이디어를 낸 데니스보다 나이가 많은 계산자를 쓰는 이도 있었다. 이들의 마음을 돌려"
+    },
+    {
+      "file": "snow-crash.ko.json",
+      "field": "chapters[39].aiNarrative",
+      "match": "장으로 넘",
+      "context": "픈데 자기가 여기서 죽을 확률까지 눈에 들어온다. 됐다, 그만. 뒤이어 도로에서 벌어진 추격은 소설이 한 문장으로 넘긴다."
+    },
+    {
+      "file": "software-estimation.ko.json",
+      "field": "chapters[4].aiNarrative",
+      "match": "몇 장 넘",
+      "context": ". 제품의 범위와 요구 사항, 화면을 일찍 결정하면 일찌감치 앞이 보인다. 아무 결정도 내리지 않고 달력만 몇 장 넘긴다고 두 선이 저절로 가까워지지는 않는다."
+    },
+    {
+      "file": "software-estimation.ko.json",
+      "field": "chapters[21].aiNarrative",
+      "match": "몇 장을 넘",
+      "context": "받고 오후엔 교육에 간다. 따로 맡은 일도 하나 더 있다. 한 달 꼬박 이 일에 매달린 만큼 일하려면 달력 몇 장을 넘겨야 할까?\n\n8만 줄짜리 업무 시스템을 보자. 아키텍처 설계와 구현, 시스템 테스트에 80인월을 다 썼다. 요구 사항은 누가 정할까? 관리는 "
+    },
+    {
+      "file": "starting-strength.ko.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "세 장과 앞",
+      "context": "첫머리에는 쟁쟁한 선수들이 등장하고 대회 마지막 종목에서 역전할 기회도 나온다. 카메라는 바닥에 놓인 원판 세 장과 앞에 댄 자도 비춘다. 새겨진 무게는 제각각인데 지름은 모두 45센티미터다. 가벼운 것으로 바꿔도 봉은 여전히 같은 높이에서 출발한다.\n\n다음에 "
+    },
+    {
+      "file": "starting-strength.ko.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "장을 넘",
+      "context": "처음엔 벤치에 누워 있던 산타가 책장을 넘기니 굴뚝에 끼었다. 한쪽 벽에 등을 대고 맞은편 벽을 손과 장화로 민다. 벽돌은 양쪽 다 꼼짝 않는다. 그림 5-20에 이만한 모델도 드물겠다"
+    },
+    {
+      "file": "surveillance-capitalism.ko.json",
+      "field": "chapters[4].keySentences[1]",
+      "match": "한 장비와 앞",
+      "context": "합의 발표에는 이미 가동을 멈추거나 철거한 장비와 앞으로의 약속이 따로 나옵니다."
+    },
+    {
+      "file": "surveillance-capitalism.ko.json",
+      "field": "chapters[16].aiNarrative",
+      "match": "장을 넘",
+      "context": "능으로는 그 내역을 줄 수 없다고 적혀 있었습니다. 6장의 ‘그림자 텍스트’가 답장을 보내온 셈입니다.\n\n책장을 넘기면 탁상거울에 선명한 주황색 글씨가 보입니다. 예술가 애덤 하비는 오늘 찍은 셀카가 내일 나를 알아보는 자료가 될 수 있다고 일러 줍니다. 거"
+    },
+    {
+      "file": "the-algorithm-design-manual.ko.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "장으로 넘",
+      "context": "각형으로 된 가죽을 입었다. 한 장을 그래픽 장치에 보내려면 꼭짓점 셋을 알려 줘야 한다. 띠를 따라 다음 장으로 넘어가면 앞 장과 변 하나를 공유하니 새 꼭짓점은 하나면 된다. 띠가 길수록 세 점을 처음부터 다시 불러 줄 일이 줄어든다.\n\n그때그때 가장 긴 "
+    },
+    {
+      "file": "the-algorithm-design-manual.ko.json",
+      "field": "chapters[26].aiNarrative",
+      "match": "한 장을 뽑아 맨 앞",
+      "context": "서로 다른 카드 석 장을 펼친다. 어느 것이나 같은 확률로 한 장을 뽑아 맨 앞에 놓는다. 남은 두 장에서 또 똑같이 뽑아 가운데 놓는다. 마지막 장은 갈 곳이 정해졌다. 확률이 같은 여섯 갈래 길이 하나도 겹치지 않는 여"
+    },
+    {
+      "file": "the-c-programming-language-1978.ko.json",
+      "field": "chapters[0].aiNarrative",
+      "match": "장을 넘",
+      "context": " 컴퓨터도 읽을 수 있었다. 머리말에 따르면 책에 나온 프로그램은 전부 그 원고에서 바로 꺼내 시험했다. 앞장을 넘겨 보니 사진 식자기 기종까지 적혀 있다. 둘이 PDP-11/70에서 유닉스를 돌려 직접 조판했다. 조판 소프트웨어도 C로 썼다.\n\n독자에게도 "
+    },
+    {
+      "file": "the-checklist-manifesto.ko.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "몇 쪽을 넘",
+      "context": "가완디는 보잉에서 본 비행 절차서의 두께에 먼저 놀란다. 몇 쪽을 넘겨 보니 궁금한 게 달라진다. 정말 눈코 뜰 새 없이 바쁜 순간에 조종사가 읽어야 하는 건 그중 몇 줄일까?\n\n대니얼 부어먼이 두 가지 쓰임을 "
+    },
+    {
+      "file": "the-diamond-age.ko.json",
+      "field": "summary",
+      "match": "몇 장 넘",
+      "context": "다. 오빠 하브는 옆에서 기다리다 애가 탄다. 얼른 열어 봐. 어떻게? 넬이 보기엔 제법 묵직한 상자다.\n\n몇 장 넘겨 왼손 엄지로 누르고 있는데 종이가 밑에서 불쑥 솟아오른다. 더 세게 눌러 본다. 손가락 밑에서 쏙 빠져나가 파라락 맨 앞으로 돌아간다. 여자"
+    },
+    {
+      "file": "the-diamond-age.ko.json",
+      "field": "chapters[6].aiNarrative",
+      "match": "장벽을 넘",
+      "context": "지팡이로 삼는다.\n\n바다를 건넌 기술자에게는 대놓고 말하기 어려운 볼일이 있다. 닥터 X의 가게에서 언어의 장벽을 넘게 해 준 건 딸아이 머리에서 떼어 냈던 도꼬마리 열매 이야기였다."
+    },
+    {
+      "file": "the-dip.ko.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "한 장을 꺼내 앞",
+      "context": "학을 떠나 글쓰기로 향했습니다. 의학 공부에 쏟아부은 햇수를 세다 보면 아깝다는 생각부터 듭니다. 새 종이 한 장을 꺼내 앞으로 일 년을 어떻게 보내고 싶은지, 생활비는 어디서 마련할지, 집에서 누가 나를 의지하는지 적어 보세요. 그 종이도 고쳐 쓸 수 있습니다. 지"
+    },
+    {
+      "file": "the-go-programming-language.ko.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "장을 넘",
+      "context": "배로 키우면 거리는 10이 된다. 여기까지는 종이에 연필로 풀어 본 답과 프로그램이 내놓은 답이 같다.\n\n책장을 넘기자 저자들이 슬쩍 손을 썼다. 색은 여전히 제각각인데 파란 점도 좌표는 빨간 점과 같은 곳에서 읽어 오게 했다. 빨간 점에만 좌표를 두 배로 "
+    },
+    {
+      "file": "the-goal.ko.json",
+      "field": "chapters[20].aiNarrative",
+      "match": "장 오래 넘",
+      "context": "러를 2,188달러로 낮춘다. 검사는 앞으로 옮기고 휴게 시간은 노조와 얘기한다. 두 병목에서는 납기일을 가장 오래 넘긴 주문에 모자라는 부품부터 만든다.\n\n로고는 전화를 못 기다리고 차를 몰고 간다. 차에서 45분을 기다리니 줄리가 나와 3미터 앞에 멈춘다. "
+    },
+    {
+      "file": "the-goal.ko.json",
+      "field": "chapters[24].aiNarrative",
+      "match": "쪽도 웃고 넘",
+      "context": "장면만 봤다. 월요일에 스테이시가 직접 전화해서 사정을 설명한다. 로고에게도 따로 알려 줄 소식이 있다. 이쪽도 웃고 넘어가긴 글렀다.\n\nDBD50은 이백 대, 한 대에 들어가는 부품은 172개다. 모자라던 열일곱 가지 중 빨간 표는 하나뿐인데 금요일에 벌써 왔다"
+    },
+    {
+      "file": "the-intelligent-investor.ko.json",
+      "field": "chapters[2].aiNarrative",
+      "match": "장 쉽게 넘",
+      "context": "팔고 나중에 값이 떨어지면 싸게 되사려는 사람까지 신문에서는 어엿한 투자자가 된다. 그레이엄은 이 호칭에 가장 쉽게 넘어갈 사람이 바로 그 이름으로 불리는 당사자라는 데 신경을 쓴다.\n\n자기 옛 글도 그냥 넘어가지 않는다. 1964년에 주식이 너무 비쌀 수 있다"
+    },
+    {
+      "file": "the-left-hand-of-darkness.ko.json",
+      "field": "chapters[12].aiNarrative",
+      "match": "몇 장 뒤",
+      "context": " 두는 게 좋다고 했다. 메셰가 서 있는 시간의 중심에서는 아무리 둘러봐도 빛이 닿지 않는 구석이 없다.\n\n몇 장 뒤면 두 사람이 새하얀 빙원에 서게 된다. 어느 쪽을 봐도 빛뿐이고 그림자 하나 안 보일 때, 모든 걸 보았다는 그 눈을 다시 떠올려 보자."
+    },
+    {
+      "file": "the-little-schemer.ko.json",
+      "field": "chapters[0].aiNarrative",
+      "match": "장이 술술 넘",
+      "context": "괄호가 있었다.\n\n저자들은 적어도 세 번에 나눠 읽으라고 권한다. 왼쪽 물음과 오른쪽 답을 눈으로 훑으면 책장이 술술 넘어간다. 그 속도라면 피아노 연습곡집도 하룻밤에 떼겠다. 이쯤이야 싶은 질문 하나를 골라 오른쪽을 가리고 함수를 써 보자. 정답이 달랑 네 줄이"
+    },
+    {
+      "file": "the-mom-test-fulltext-2013.ko.json",
+      "field": "chapters[9].aiNarrative",
+      "match": "장을 넘",
+      "context": "난번에 돈 주고 산 요리책이 뭐야? 그중에서 몇 가지나 해 봤어? 그 정도야 아들 눈치 안 보고 부엌에서 책장을 넘겨 가며 대답할 수 있다.\n\n상대가 말할 틈을 주는 법으로 책 한 권을 쓴 피츠패트릭도 아직 가끔은 제품 설명에 열을 올린다고 털어놓는다. 돌아"
+    },
+    {
+      "file": "the-mythical-man-month.ko.json",
+      "field": "chapters[6].inspectionQuestions[0]",
+      "match": "장 넘",
+      "context": "백 장 넘는 종이를 제자리에 끼우는 일이 사라지자 관리자는 왜 오히려 소식을 놓칠까 봐 걱정했을까?"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.ko.json",
+      "field": "chapters[33].aiNarrative",
+      "match": "쪽으로 넘",
+      "context": "도 방정식을 쓸 수 있을까? 보존 법칙의 꼴로 쓰고 매끄러운 시험함수를 곱해 부분적분한다. 미분은 시험함수 쪽으로 넘어간다. 이제 u가 불연속이어도 등식을 확인할 수 있다. 어떤 불연속을 허용할지가 다음 문제다."
+    },
+    {
+      "file": "the-soul-of-a-new-machine.ko.json",
+      "field": "chapters[4].aiNarrative",
+      "match": "한 장 앞",
+      "context": "트로와 얘기해 보니 회사에서 정말로 호환성 있는 32비트 기계를 원하고 있었다. 월락은 일을 맡는다. 백지 한 장 앞에 놓고 시작하고 싶어도 그 종이는 벌써 빼곡하다. 고객의 프로그램이 아직 쓰고 있는 명령어들이다.\n\n그런데 메모리를 어떻게 보호할까 궁리하다 "
+    },
+    {
+      "file": "the-victorian-internet.ko.json",
+      "field": "summary",
+      "match": "두 장 뒤",
+      "context": " 기가 막힐 노릇이다. 종이가 저기 고리에 버젓이 걸려 있는데 뭘 보냈다는 건가. 그 종이를 기억해 두자. 두 장 뒤에 나오는 파리에서 다시 찾아볼 참이다.\n\n파리에서는 파란 용지에 사연을 적어 전차 뒤에 달린 통에 넣을 수 있었다. 종점에서 누가 통을 비우면"
+    },
+    {
+      "file": "the-victorian-internet.ko.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "한쪽은 흰 널판을 뒤",
+      "context": "숫자를 읽는다. 번호를 매긴 사전을 뒤지면 숫자가 말이 된다. 바람 탓에 소리가 멀리 안 가면 한쪽은 검고 한쪽은 흰 널판을 뒤집어 망원경으로 보게 했다.\n\n나중엔 탑 위에 짧은 팔 두 개가 달려 시계마저 필요 없어졌다. 한 번은 쪽수, 다음은 그쪽의 항목을 가리킨다. "
+    },
+    {
+      "file": "the-victorian-internet.ko.json",
+      "field": "chapters[14].aiNarrative",
+      "match": "장을 더 넘",
+      "context": "쓰기 쉽게 해 주리라고 내다봤다. 개인용 컴퓨터도 없이 인터넷을 처음 쓰는 사람이 많아지리라는 얘기다.\n\n책장을 더 넘기면 모스의 편지와 일기, 쿡과 휘트스톤이 서로 반박한 소책자가 문헌 목록에 보인다. 감사의 글에는 케이블 앤드 와이어리스 기록 보관소에서 도와"
+    },
+    {
+      "file": "thinking-in-systems.ko.json",
+      "field": "chapters[13].aiNarrative",
+      "match": "두 장을 더 넘",
+      "context": "기까지만 세고 퇴근해도 된다. 하지만 시내에 아직 몇 대나 되는 낡은 차가 돌아다니는지 궁금하다면?\n\n그림 두 장을 더 넘기자. 구름 밑엔 집이 여러 채 있고 집 앞에 세워 둔 차가 있다. 더 나아가 폐차될 때 갈 곳도 찾아 줘야 한다. 공장 쪽 구름을 들추니 차를"
+    },
+    {
+      "file": "three-body-problem.ko.json",
+      "field": "summary",
+      "match": "두 장 뒤",
+      "context": "왕먀오는 여섯 살 난 아들에게도 찍어 보라고 한다. 이제 아내 사진이 왜 그렇게 반가웠는지 짐작이 간다.\n\n두 장 뒤에 왕먀오는 어느 침실에서 다른 숫자들을 발견한다. 훗날 물리학자가 될 양둥이 세 살 때 자작나무 껍질로 만든 공책에 이리저리 선을 그어 놓았다"
+    },
+    {
+      "file": "three-body-problem.ko.json",
+      "field": "chapters[39].aiNarrative",
+      "match": "장을 넘",
+      "context": "어떨까.\n\n예원제가 손을 들어 위를 가리킨다. 저물어 가는 하늘에 별들이 막 떠올라 눈동자가 생긴 듯하다. 장을 넘기니 벌써 도서 목록과 색색의 뒤표지다. 여기에 실린 건 조엘 마르틴센이 영어로 옮긴 『암흑의 숲』 서장의 짧은 한 대목뿐이다. 대화의 나머지는"
+    },
+    {
+      "file": "to-kill-a-mockingbird.ko.json",
+      "field": "chapters[22].aiNarrative",
+      "match": "몇 장 넘",
+      "context": "새 미식축구 잡지를 몇 장 넘기다 휙 던져 버린 젬을 보고야 아버지는 아이들이 유얼을 얼마나 겁내는지 안다. 톰에겐 아직 항소할 희망이 있다. 몇 시간이나 걸린 평의에서 처"
+    },
+    {
+      "file": "traction-weinberg-mares.ko.json",
+      "field": "summary",
+      "match": "장을 넘",
+      "context": " 셈을 해 보니 그때 덕덕고에 필요했던 새 방문자는 하루 오천 명쯤이었다.\n\n두 숫자를 종이에 적어 두고 책장을 넘겨 보자. 가계부 서비스 민트는 블로거들을 찾아갔다. 헌책을 팔던 하프닷컴이 손을 내민 곳은 미국 오리건주의 작은 마을이었다. 어느 쪽이 더 기"
+    },
+    {
+      "file": "traction-weinberg-mares.ko.json",
+      "field": "chapters[25].aiNarrative",
+      "match": "장을 넘",
+      "context": "마지막 장을 넘기니 다시 과녁 가운데 고리다. 오늘 오후만 쓸 수 있다고 해 보자. 가계 관리 블로거에게 독자들이 무얼 써 볼 수 있는지 적어 보낸다. 아니면"
+    },
+    {
+      "file": "why-we-sleep.ko.json",
+      "field": "chapters[31].aiNarrative",
+      "match": "한 장 더 넘",
+      "context": "진 밑 약력엔 버클리와 하버드와 라디오와 텔레비전 출연 경력이 나온다. 이 책이 첫 저서라는 말로 끝난다. 한 장 더 넘기면 출판사가 또 이메일을 받아 보지 않겠느냐고 묻는다."
+    },
+    {
+      "file": "zero-to-one.ko.json",
+      "field": "chapters[1].aiNarrative",
+      "match": "장을 넘",
+      "context": " 선을 긋는다. 타자기 한 대를 본떠 백 대를 만들면 오른쪽으로 간다. 워드프로세서를 발명하면 위로 간다. 장을 넘기면 가로축엔 세계화, 세로축엔 기술이라고 적혀 있다. 두 방향으로 한꺼번에 갈 수도 있다.\n\n지금처럼 자원을 쓰는 법을 온 세상에 퍼뜨렸다간 "
+    }
+  ]
+}

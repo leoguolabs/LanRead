@@ -157,20 +157,14 @@ final class ReadingAIService {
                 throw ReadingAIError.api(message)
             }
 
-            guard let jsonResponse = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let choices = jsonResponse["choices"] as? [[String: Any]],
-                  let firstChoice = choices.first,
-                  let message = firstChoice["message"] as? [String: Any],
-                  let content = message["content"] as? String else {
+            guard let completion = AIChatCompletion(data: data) else {
                 DebugLogger.error("ReadingAIService: 解析AI响应失败")
                 throw ReadingAIError.parse
             }
-            if let usage = jsonResponse["usage"] as? [String: Any] {
-                tokensUsed = usage["total_tokens"] as? Int ?? usage["completion_tokens"] as? Int
-            }
+            tokensUsed = completion.tokens
 
             DebugLogger.success("ReadingAIService: 收到AI响应")
-            return content
+            return completion.content
         } catch let error as ReadingAIError {
             errorReason = error.localizedDescription
             throw error
@@ -180,4 +174,5 @@ final class ReadingAIService {
             throw ReadingAIError.network
         }
     }
+
 }

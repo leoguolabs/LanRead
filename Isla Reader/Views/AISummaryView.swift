@@ -8,21 +8,31 @@
 import SwiftUI
 
 struct AISummaryView: View {
-    let book: Book
+    @ObservedObject var book: Book
+    let onOpenSkimmingMode: (() -> Void)?
     @StateObject private var summaryService = AISummaryService.shared
     @StateObject private var appSettings = AppSettings.shared
     @State private var showingSummary = false
     @State private var isFirstOpen = true
     @State private var navigateToSkimmingMode = false
+    @State private var publication: PublishedReadingGuide?
     @Environment(\.managedObjectContext) private var viewContext
     
-    private var isSummaryReadyForSkimming: Bool {
-        !summaryService.isGenerating && !summaryService.currentSummary.isEmpty
+    private var savedGuide: BookSummary? {
+        summaryService.cachedSummary(for: book, includingOutdated: true)
+    }
+
+    init(
+        book: Book,
+        onOpenSkimmingMode: (() -> Void)? = nil
+    ) {
+        self.book = book
+        self.onOpenSkimmingMode = onOpenSkimmingMode
     }
     
     var body: some View {
         VStack(spacing: 0) {
-            if showingSummary {
+            if showingSummary || savedGuide != nil {
                 summaryContent
                     .transition(.opacity.combined(with: .move(edge: .top)))
             } else {
@@ -30,9 +40,8 @@ struct AISummaryView: View {
                     .foregroundColor(.secondary)
             }
         }
-        .simultaneousGesture(skimmingSwipeGesture)
         .safeAreaInset(edge: .bottom) {
-            if isSummaryReadyForSkimming {
+            if savedGuide != nil {
                 skimmingModeEntry
             }
         }
@@ -54,6 +63,12 @@ struct AISummaryView: View {
                 isFirstOpen = false
             } else {
                 DebugLogger.info("AISummaryView: 非首次打开，跳过")
+            }
+        }
+        .task(id: book.checksum) {
+            if book.fileFormat == PublishedReadingGuide.fileFormat,
+               let file = BookFileLocator.resolveFileURL(from: book.filePath)?.url {
+                publication = try? PublishedReadingGuide.read(from: file)
             }
         }
         .onDisappear {
@@ -104,18 +119,6 @@ struct AISummaryView: View {
         .background(.ultraThinMaterial)
     }
     
-    private var skimmingSwipeGesture: some Gesture {
-        DragGesture(minimumDistance: 24)
-            .onEnded { value in
-                let horizontal = value.translation.width
-                let vertical = value.translation.height
-                guard isSummaryReadyForSkimming else { return }
-                guard horizontal < -100 else { return }
-                guard abs(horizontal) > abs(vertical) else { return }
-                openSkimmingMode()
-            }
-    }
-    
     private var summaryContent: some View {
         VStack(spacing: 0) {
             // 摘要头部
@@ -131,6 +134,15 @@ struct AISummaryView: View {
             // 摘要内容
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if let publication {
+                        VStack(alignment: .leading, spacing: 4) {
+                            if let basis = publication.basis, ["source", "contents", "model"].contains(basis) {
+                                Text(LocalizedStringKey("recommendations.basis." + basis))
+                            }
+                        }
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    }
                     contentBodyView
                 }
                 .padding()
@@ -142,18 +154,15 @@ struct AISummaryView: View {
         .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
         .padding()
     }
-    
+
     @ViewBuilder
     private var contentBodyView: some View {
-        if summaryService.isGenerating {
+        if let savedGuide {
+            summaryTextView(text: savedGuide.summary, keyPoints: savedGuide.keyPoints)
+        } else if summaryService.isGenerating {
             generatingView
                 .onAppear {
                     DebugLogger.info("AISummaryView: 显示生成中视图")
-                }
-        } else if !summaryService.currentSummary.isEmpty {
-            summaryTextView
-                .onAppear {
-                    DebugLogger.info("AISummaryView: 显示摘要文本视图")
                 }
         } else if let error = summaryService.error {
             errorView(error)
@@ -177,7 +186,7 @@ struct AISummaryView: View {
                         .foregroundColor(.blue)
                         .font(.title2)
                     
-                    Text(NSLocalizedString("ai.summary.title", comment: "AI Reading Guide"))
+                    Text(NSLocalizedString(book.fileFormat == PublishedReadingGuide.fileFormat ? "recommendations.overview" : "ai.summary.title", comment: "Reading guide"))
                         .font(.headline)
                         .fontWeight(.semibold)
                 }
@@ -193,7 +202,7 @@ struct AISummaryView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "book.fill")
                         .font(.subheadline)
-                    Text(NSLocalizedString("ai.summary.start_reading", comment: "Start Reading"))
+                    Text(NSLocalizedString(book.fileFormat == PublishedReadingGuide.fileFormat ? "recommendations.ready_badge" : "ai.summary.start_reading", comment: "Start reading"))
                         .font(.subheadline)
                         .fontWeight(.semibold)
                 }
@@ -260,7 +269,7 @@ struct AISummaryView: View {
         }
     }
     
-    private var summaryTextView: some View {
+    private func summaryTextView(text: String, keyPoints: [String]) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             // 主要摘要
             VStack(alignment: .leading, spacing: 8) {
@@ -272,12 +281,11 @@ struct AISummaryView: View {
                         .fontWeight(.medium)
                 }
                 
-                MarkdownText(summaryService.currentSummary, lineSpacing: 6)
+                MarkdownText(text, lineSpacing: 6)
             }
             
             // 关键要点
-            if let keyPoints = summaryService.cachedSummary(for: book, includingOutdated: true)?.keyPoints,
-               !keyPoints.isEmpty {
+            if !keyPoints.isEmpty {
                 
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
@@ -321,7 +329,7 @@ struct AISummaryView: View {
                 Spacer()
                 
                 // 生成时间
-                if let generatedAt = book.aiSummaryGeneratedAt {
+                if book.fileFormat != PublishedReadingGuide.fileFormat, let generatedAt = book.aiSummaryGeneratedAt {
                     Text("\(NSLocalizedString("ai.summary.generated_at", comment: "Generated on")) \(formatDate(generatedAt))")
                         .font(.caption2)
                         .foregroundColor(.secondary)
@@ -367,18 +375,14 @@ struct AISummaryView: View {
         // 刷新 Book 对象以确保获取最新数据
         viewContext.refresh(book, mergeChanges: true)
         
-        summaryService.error = nil
-        if let savedSummary = summaryService.cachedSummary(for: book, includingOutdated: true) {
-            summaryService.currentSummary = savedSummary.summary
-            DebugLogger.info("AISummaryView: 摘要内容长度 = \(summaryService.currentSummary.count)")
-            
-            withAnimation(.easeInOut(duration: 0.5).delay(1.0)) {
-                DebugLogger.info("AISummaryView: 设置 showingSummary = true")
-                showingSummary = true
+        if savedGuide != nil {
+            showingSummary = true
+            Task {
+                await summaryService.refreshSavedGuideIfNeeded(for: book)
             }
         } else {
+            summaryService.error = nil
             summaryService.currentSummary = ""
-            // 首次打开，生成摘要
             DebugLogger.info("AISummaryView: 书籍没有摘要，准备生成")
             generateSummaryWithStream()
         }
@@ -408,37 +412,21 @@ struct AISummaryView: View {
     }
     
     private func refreshSummary() {
-        DebugLogger.info("AISummaryView: refreshSummary 触发")
-        
-        // 清除当前摘要
-        summaryService.currentSummary = ""
-        book.aiSummary = nil
-        book.aiKeyPoints = nil
-        book.aiSummaryGeneratedAt = nil
-        
-        // 保存清除操作到 Core Data
-        do {
-            if viewContext.hasChanges {
-                try viewContext.save()
-                DebugLogger.info("AISummaryView: 已清除旧摘要并保存到Core Data")
-            }
-        } catch {
-            DebugLogger.error("AISummaryView: 保存清除操作失败 - \(error.localizedDescription)")
-        }
-        
-        DebugLogger.info("AISummaryView: 准备重新生成")
-        
-        // 重新生成
+        summaryService.error = nil
         generateSummaryWithStream()
     }
     
     private func openSkimmingMode() {
-        guard isSummaryReadyForSkimming else {
+        guard savedGuide != nil else {
             DebugLogger.info("AISummaryView: 摘要未完成，忽略进入Skimming Mode")
             return
         }
         DebugLogger.info("AISummaryView: 进入Skimming Mode - \(book.displayTitle)")
-        navigateToSkimmingMode = true
+        if let onOpenSkimmingMode {
+            onOpenSkimmingMode()
+        } else {
+            navigateToSkimmingMode = true
+        }
     }
     
     private func formatDate(_ date: Date) -> String {

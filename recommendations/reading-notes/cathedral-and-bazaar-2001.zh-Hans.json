@@ -1,0 +1,54 @@
+{
+  "workID": "OL6036025W",
+  "title": "The Cathedral and the Bazaar",
+  "edition": "Eric S. Raymond, The Cathedral and the Bazaar: Musings on Linux and Open Source by an Accidental Revolutionary, Revised Edition, O’Reilly, January 2001",
+  "sourceURL": "https://monoskop.org/images/e/e0/Raymond_Eric_S_The_Cathedral_and_the_Bazaar_rev_ed.pdf",
+  "sourceSHA256": "7792be4e1c7f9aaea480759f28ee2c1fcab53e3aac76a2b619ed9b2e4eab83e9",
+  "sourcePages": 250,
+  "scope": "全书正文、前言、后记、两篇附录、注释和书目；核看附录 B 的图表。以下是自行概括的阅读笔记，不含原文。",
+  "editorialContext": "本书是 2001 年时点的论说和预测；经验、企业案例、市场份额和关于动机、历史或经济学的概括应注明作者立场及其年代，不应当作当前事实或经过独立验证的定律。作者对开源与自由软件的价值分歧有自己的立场。",
+  "forewordAndPreface": "Bob Young 将开源与用户对技术的掌控联系起来。Raymond 表明文章集的核心是开放开发与分散审阅，也说文章会随读者反馈持续修订；2001 版增补了调试机制、截止期限、分叉、经济分析和 fetchmail 统计等内容。",
+  "sections": [
+    {
+      "title": "A Brief History of Hackerdom",
+      "pdfPages": "15–31",
+      "notes": "作者从批处理时代的程序员讲到 MIT 的 PDP-1、PDP-10 和 ITS，以及 ARPAnet 如何连接原本分散的技术文化；随后叙述 Unix、C、可移植性、UUCP 和 Usenet。ITS 的衰落、自由软件基金会及 GNU、商业 Unix 的分裂，与个人电脑性能和网络普及共同构成转折。作者认为 Linux 的快速发布和联网协作改变了局面；他把个人参与的经历与历史叙事交织。"
+    },
+    {
+      "title": "The Cathedral and the Bazaar",
+      "pdfPages": "32–76",
+      "notes": "作者以集中开发与公开迭代的比喻提出问题，再用自己的 fetchmail 经历说明：邮件投递需求促使他从现有程序出发，接手 popclient、建立测试者名单，并在用户建议下改用 SMTP 转发，删去部分复杂投递方式。作者将频繁发布、用户参与及不同视角的并行调试联系起来；后来补充核心维护者与外围贡献者的沟通结构、可运行的初始成果、识别他人好主意和协调能力等前提。管理一节反驳封闭组织一定更可持续的观点；Netscape/Mozilla 后记承认开放代码本身不能解决目标不清、构建困难或管理不善。相关经验是作者的解释，不是适用于所有项目的保证。"
+    },
+    {
+      "title": "Homesteading the Noosphere",
+      "pdfPages": "77–123",
+      "notes": "文章从许可允许修改分发与社区对分叉、未经协调的补丁及抹去贡献记录的约束之间的张力出发，区分成立项目、前任交接和接管无人维护项目等习俗。作者用土地占有的类比解释项目边界，并以礼物文化、同行声誉和工艺满足分析贡献动机；他也讨论项目维护者、子系统责任、共同维护和冲突调解。结尾建议以自愿采纳的规则和仲裁使习俗更明确，并承认大型委员会式项目仍需研究。其人类学和动机解释是争议性模型，而非已证明的普遍规律。"
+    },
+    {
+      "title": "The Magic Cauldron",
+      "pdfPages": "124–177",
+      "notes": "作者区分软件的使用价值与出售价值，质疑只靠一次售卖解释开发和维护的工厂模型。反向公地一节认为软件使用不像草场放牧那样耗损，并讨论提交补丁的成本、共享维护和搭便车问题；Apache 共担成本、Cisco 分散维护风险是使用价值融资的例子。后文列举搭售、硬件配套、服务、配件、延迟开放以及品牌或内容等模式，并以可靠性、可验证性、业务关键性、基础设施网络效应和技术独特性分析开放与封闭的取舍；Doom 用来说明取舍可能随时间变化。企业竞争、赞助、任务市场和闭源驱动案例说明作者的 1999–2001 年经济判断与预测。"
+    },
+    {
+      "title": "Revenge of the Hackers",
+      "pdfPages": "178–202",
+      "notes": "这是作者对自身参与开源运动的回顾：Linux 促使他重新理解协作，文章和会议演讲影响 Netscape 的源码开放讨论；1998 年的开源命名与传播策略面向企业决策者、媒体和开发者。作者讲述开放源码定义、认证标记尝试、商业厂商支持和 Mozilla 的困难，再给出当时对 Linux、Windows 及桌面易用性的预测。应明确区分他当时的预测与后来发生的事实，不把乐观或错误的预测直接当作现状。"
+    },
+    {
+      "title": "Afterword: Beyond Software?",
+      "pdfPages": "203–204",
+      "notes": "作者承认开放协作可能与音乐、图书、硬件及政治相关，但认为这些领域与需要调试和维护的软件不同，反对不加区分地推广；他选择把当时的论证集中于软件。"
+    },
+    {
+      "title": "Appendix A: How to Become a Hacker",
+      "pdfPages": "205–223",
+      "notes": "作者将黑客描述为热衷解决问题并参与协作的技术文化成员，强调兴趣、实践、阅读与编写代码、学习多种语言、使用开放系统，以及测试、文档和基础设施维护等贡献方式。书中具体语言、系统和硬件推荐来自 2001 年；其问答包含可能破坏数据的历史性戏谑建议，导读不应把它当成今日操作指导。"
+    },
+    {
+      "title": "Appendix B: Statistical Trends in the Fetchmail Project’s Growth",
+      "pdfPages": "224–226",
+      "notes": "图以 1996 年开始统计后的天数为横轴，将两份邮件列表参与人数与代码行数分别绘制，并标记发布和列表拆分。作者说总人数大致线性增长，4.3.0 后开发者列表大致稳定而公告列表继续增长；代码规模增长趋缓。他提醒早期地址清理不及时可能造成峰值假象，也承认人员流失率仅为估计。图表展示相关趋势，不能单凭它证明开放开发导致项目成功。"
+    }
+  ],
+  "notesAndBibliography": "书后注释讨论稳定版与实验版、最后期限、EGCS 与 GCC 的比较、分叉的细分、声誉与创新的替代解释及经济模型边界。"
+}

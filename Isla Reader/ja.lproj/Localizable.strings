@@ -150,13 +150,15 @@
 "library.remove.failure.title" = "削除に失敗しました";
 "library.remove.failure.not_found" = "削除対象の本が見つかりません。更新してから再試行してください。";
 "library.empty.title" = "ライブラリが空です";
+"library.no_matches" = "該当する本がありません";
+"library.clear_filters" = "検索と絞り込みを解除";
 "library.empty.subtitle" = "最初の電子書籍をインポートして読書を始めましょう";
 "library.import.title" = "本をインポート";
 "library.filter.reading_status" = "読書ステータス";
 "common.all" = "すべて";
 "library.filter.title" = "フィルター";
 "library.import.sheet.title" = "電子書籍をインポート";
-"library.import.sheet.description" = "ePub、TXT などに対応\nファイルAppまたは他のアプリからインポート";
+"library.import.sheet.description" = "ファイルアプリやほかのアプリから EPUB 形式の本を読み込めます。";
 "library.import.source.files_app" = "ファイルAppから選択";
 "library.import.blocked.summary_in_progress.title" = "要約を生成中";
 "library.import.blocked.summary_in_progress.message" = "現在の本の AI 要約が完了するまで、新しい本は追加できません。";
@@ -225,7 +227,7 @@
 "settings.highlight_sort.by_chapter" = "章順";
 "settings.highlight_sort.by_modified_time" = "更新日時順";
 "settings.highlight_sort.subtitle_format" = "現在: %@";
-"settings.highlight_sort.sync_note" = "この順序は「ハイライトとノート」を Notion に同期するときにも使われます。";
+"settings.highlight_sort.sync_note" = "Notion に新しく追加するハイライトとノートは、この順序で並びます。";
 "reader.page_turn.reached_start" = "この章の先頭です";
 "reader.page_turn.reached_end" = "この章の末尾です";
 
@@ -266,13 +268,15 @@
 "settings.import.reading_data" = "読書データをインポート";
 "settings.import.failed" = "インポートに失敗しました";
 "import.reading_data.in_progress" = "読書データをインポートしています...";
-"import.reading_data.result_format" = "%d 冊の本を一致させ、%d 件の進捗と %d 件のブックマークを更新しました。一致しなかった本は %d 冊です。";
+"import.reading_data.result_format" = "%d 冊の本が一致しました。進捗 %d 件、ブックマーク %d 件、ハイライト %d 件、注釈 %d 件を更新しました。一致しなかった本は %d 冊です。";
 
 // Format keys used in code
 "progress.completed.format" = "%.0f%% 完了";
 "progress.daily_goal.minutes_format" = "毎日 %d 分";
 "reader.page.number_format" = "%d ページ";
 "bookmark.list.title" = "ブックマーク";
+"bookmark.add" = "ブックマークを追加";
+"bookmark.remove" = "ブックマークを削除";
 "bookmark.list.empty" = "ブックマークがまだありません";
 "bookmark.list.change_color" = "色を変更";
 "bookmark.chapter_format" = "第%d章";
@@ -292,11 +296,12 @@
 "ai.summary.book.prompt.book_info" = "書籍情報：";
 "ai.summary.book.prompt.content_excerpt" = "書籍内容抜粋：";
 "ai.summary.book.prompt.requirements" = "次を生成してください：";
-"ai.summary.book.prompt.requirement1" = "1. 主な内容、核心概念、読書価値を含む100-150文字の全書要約";
+"ai.summary.book.prompt.source_policy" = "この版の本文の抜粋だけを要約してください。書名と目次は位置づけの参考に限ります。知っている書名でも、抜粋で裏付けられない内容は省いてください。抜粋が少ない場合は、そこから読み取れる範囲だけを説明してください。";
+"ai.summary.book.prompt.requirement1" = "1. 抜粋に基づき、中心となる問い、具体的な内容、読み始める手がかりを実質のある 3〜5 段落で書いてください。根拠が少ない場合は確認できる範囲にとどめ、水増ししないでください。";
 "ai.summary.book.prompt.requirement2" = "2. 3-5個のキーポイント";
-"ai.summary.book.prompt.requirement3" = "3. 簡潔明瞭で、書籍内容を素早く理解するのに適している";
+"ai.summary.book.prompt.requirement3" = "3. 抜粋の具体的な場面、例、議論を使い、人が語るように生き生きと自然に書いてください。空疎な賛辞、定型句、無理な比喩を避けてください。電子書籍の出典、PDF のページ数、ページ番号やページをめくる指示は書かないでください。";
 "ai.summary.book.prompt.format" = "フォーマット要件：";
-"ai.summary.book.prompt.format1" = "- 要約部分は自然な段落形式";
+"ai.summary.book.prompt.format1" = "- 導入は自然な段落で書き、段落の間に空行を入れてください。";
 "ai.summary.book.prompt.format2" = "- キーポイントは • で始まるリスト形式";
 "ai.summary.book.prompt.language" = "日本語で回答してください。";
 
@@ -304,9 +309,9 @@
 "ai.summary.chapter.prompt.chapter_title" = "章タイトル：";
 "ai.summary.chapter.prompt.chapter_content" = "章の内容：";
 "ai.summary.chapter.prompt.requirements" = "次を生成してください：";
-"ai.summary.chapter.prompt.requirement1" = "1. 100-150文字の章要約";
-"ai.summary.chapter.prompt.requirement2" = "2. 2-3個のキーポイント";
-"ai.summary.chapter.prompt.format" = "フォーマットは簡潔明瞭にしてください。";
+"ai.summary.chapter.prompt.requirement1" = "1. 提供された章の本文に基づき、具体的な場面、考え、論旨を実質のある 2〜3 段落で書いてください。根拠が少ない場合は創作や水増しをしないでください。";
+"ai.summary.chapter.prompt.requirement2" = "2. 異なる要点を 2〜3 個、それぞれ • で始めてください。";
+"ai.summary.chapter.prompt.format" = "人が語るように生き生きと自然に書き、定型的な賛辞を避けてください。電子書籍の出典、PDF のページ数、ページ番号やページをめくる指示は書かず、段落の間に空行を入れてください。";
 "ai.summary.chapter.prompt.language" = "日本語で回答してください。";
 
 "ai.summary.book_name" = "書名：";
@@ -342,10 +347,10 @@
 "skimming.time_estimate" = "約%d分で略読";
 "skimming.goal" = "読書目標";
 "skimming.structure" = "章の骨格";
-"skimming.key_sentences" = "キーセンテンス";
+"skimming.key_sentences" = "要点";
 "skimming.keywords" = "キーワード";
-"skimming.questions" = "点検質問";
-"skimming.narrative" = "AI略読ナラティブ";
+"skimming.questions" = "問いを持って読む";
+"skimming.narrative" = "章の概要";
 "skimming.switch_to_full" = "続きから読む";
 "skimming.start_chapter_reading" = "この章を読む";
 "skimming.error.metadata_missing" = "章のメタデータが見つかりません。";
@@ -383,6 +388,7 @@
 "library.import.error.no_space" = "ストレージ容量が不足しているため、インポートを完了できません。";
 "library.import.error.epub.invalid_container" = "無効なePubコンテナファイルです。";
 "library.import.error.epub.invalid_opf" = "無効なOPFファイルです。";
+"library.import.error.epub.no_readable_chapters" = "この EPUB に読み込める章がありません。元のファイルを確認してください。";
 "library.import.error.epub.file_not_found" = "ファイルが見つかりません。";
 "library.import.error.epub.unsupported_format" = "未対応のファイル形式です。";
 "common.confirm" = "OK";
@@ -431,6 +437,7 @@
 "ads.slot_not_configured" = "広告枠が設定されていません。";
 "ai.generating" = "AI が生成中です...";
 "common.no_content" = "表示できる内容がありません。";
+"ai.error.invalid_book" = "この本には読み取れる章のデータがありません。";
 "ai.error.endpoint" = "AI エンドポイントが無効です。";
 "ai.error.network" = "AI サービスへの接続に失敗しました。";
 "ai.error.parse" = "AI レスポンスを解析できませんでした。";
@@ -542,3 +549,30 @@
 "settings.profile.avatar.load_failed.title" = "アバターの更新に失敗しました";
 "settings.profile.avatar.load_failed.message" = "この写真を読み込めませんでした。別の画像でお試しください。";
 "settings.profile.preview_hint" = "このプロフィールは共有画像内のノートコメントに表示されます。";
+
+/* Recommended books and locally published reading guides */
+"recommendations.booklists" = "LanRead 読書リスト";
+"recommendations.layout.shelf" = "本棚表示";
+"recommendations.layout.list" = "リスト表示";
+"recommendations.search_results" = "検索結果";
+"recommendations.clear_search" = "検索をクリア";
+"tab.recommendations" = "おすすめ";
+"recommendations.filter" = "表示する本";
+"recommendations.all" = "すべての本";
+"recommendations.ready" = "読めるガイド";
+"recommendations.ranking" = "Hacker News のおすすめ順";
+"recommendations.search" = "書名・著者で検索";
+"recommendations.ready_badge" = "章別ガイドを読む";
+"recommendations.has_guide" = "章別ガイド付き";
+"recommendations.counts" = "推奨 %d 人 · 言及 %d 人";
+"recommendations.pending_detail" = "この本の読書ガイドはまだ公開されていません。";
+"recommendations.guide.title" = "%@ · 読書ガイド";
+"recommendations.overview" = "読書ガイド";
+"recommendations.more" = "さらに表示";
+"recommendations.empty" = "該当する本はありません。";
+"recommendations.offline" = "書籍情報を取得できません。タップして再試行。";
+"recommendations.open_error" = "ガイドを読み込めません。接続を確認して再度お試しください。";
+"recommendations.not_found" = "この本は一覧にありません。";
+"recommendations.basis.source" = "ローカルの書籍本文をもとに作成";
+"recommendations.basis.contents" = "指定の目次とローカルモデルの知識をもとに作成";
+"recommendations.basis.model" = "この版に関するローカルモデルの知識をもとに作成";

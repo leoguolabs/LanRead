@@ -1,0 +1,22 @@
+# Clojure for the Brave and True 在线阅读记录
+
+- 理事总榜 #301，OL20008176W；Daniel Higginbotham。官网 https://www.braveclojure.com/clojure-for-the-brave-and-true/ 明示 Read Free Online 并列出前言、致谢、导论、13章、附录 A/B、后记。官网 © Daniel Higginbotham；免费阅读不等于放弃版权或允许转载。网页不保证与纸版逐字相同，代码、版本均具历史背景；未下载原书。
+- 前言 Alan Dipert 评价 Clojure、Lisp 历史和幽默教学，致谢列出 Jess 插图及技术审校等。导论以工具、语言、产物、思维四个迷宫组织学习；目录与正文页对章名略有差异，强调使用 REPL 实验并提示代码可另从出版社获取。
+- 第一章全文在线正文已读：区分 Clojure 语言和 JVM 上的 clojure.jar 实现，JVM 执行字节码；使用 Leiningen 创建 app 骨架，说明 project.clj、src、test、resources，运行 lein run、lein uberjar 和 java -jar，再用 lein repl、前缀表达式与 -main 解释读求值打印循环。原文以 Clojure 1.9、Java 1.6 等为当时示例，不应当作现行安装建议。代码已阅读，未执行；图示未逐幅视觉核验。
+- 第二章全文在线文字已读：Emacs buffers、minibuffer、命令和键绑定、主/次模式、文件与窗口，point/mark/region、kill ring；CIDER jack-in、求值/编译、错误堆栈，Paredit 包裹/slurp/barf。书中安装及版本是历史示例；作者建议删除现有配置，实际使用不得把它作为无备份的操作建议。代码未运行，图像未逐幅查看。
+- 第三章全文文字与习题已读：form、前缀调用、if/do/when，只有 nil 和 false 为假，or/and 返回值；def 与持久不可变集合（映射、keyword、vector/list、set），conj 在向量尾而在列表头，contains? 对 nil 成员判断；函数参数、arity/解构/匿名函数/闭包。以霍比特身体部位 map 建模，正则替换左右部位，用 set 去重，let 局部绑定，loop/recur 与 reduce 构建新集合，按部位 size 加权随机命中；练习涉及 mapset 与多重对称。示例与习题仅阅读未实际执行/解答，图 3-1 未独立视觉核验。注意网页代码输出有疑似多余右括号，未逐项核证，不能保证原样可运行。
+- 第四章全文文字与练习已读：以 first/rest/cons 和 JS 链表/数组解释序列抽象及间接层，map、reduce、take/drop、filter/some、sort/concat；惰性序列延迟求值，吸血鬼数据库示例说明分块可能提前实现 32 项，不可一概说每次只计算一个。into/conj 区别，以及 apply、partial、complement；CSV 玩具解析以逗号和换行 split 并过滤 glitter-index，并非通用 CSV 解析器。习题与代码未执行，图未逐幅目视；网页关于 drop-while 的一处文字表述与其自身示例不一致，示例是在谓词首次为假处停止丢弃。
+- 第五章全文文字与练习已读：纯函数讨论引用透明与副作用，强调不变数据、递归/recur、组合与 memoize；终端跳棋 Peg Thing 将棋盘位置与合法跳跃映射为不可变 map，用三角数构建连接，valid-moves 与 make-move 生成新棋盘，显示/输入置于有副作用的交互层，游戏无可走步后结束。正文关于 not-empty 的一句说明把返回值说反：代码用途为非空返回集合、空返回 nil（未运行，待核）。源码示例、练习未执行，棋盘图未逐幅视觉核验；memoize 网络请求例子不能保证可缓存变化或副作用。
+- 第六章全文文字已读：图书馆目录比喻 namespace、symbol、var 与 def intern；in-ns、refer（only/exclude/rename）、alias、require/use 与 ns；文件路径对应命名空间点号与连字符/下划线约定。芝士盗窃地图将经纬度平移、缩放、变换坐标输出 SVG，以两个命名空间组织代码。网页有个别 require/refer 示例可疑，尚未执行，不应承诺照抄可运行；SVG 图片未逐幅核验。
+- 第七章全文文字与练习已读：read-string 将文本读成数据；reader macro（引号、@、匿名函数）与普通宏不同；解析符号、函数参数求值与 if/quote 等 special form；宏收到未求值代码并变换，由 macroexpand 查看，infix、ignore-last-operand、-> 演示句法抽象。网页对“非 list/symbol 均自求值”的概括不宜照搬到包含需求值表达式的复合字面量；图片未目视、例子和练习未运行。
+- 第八章全文文字与练习已读：when 展开为 if/do；构造宏时区别 symbol 和值，quote、syntax quote、unquote 和 unquote splicing；gensym 避免变量捕获，let 绑定避免带副作用的表达式求值两次，宏展开期无法取得运行期变量导致组合限制。药水网店示例先用字段校验函数归集错误，再以 if-valid 宏引入错误绑定并控制成功/失败分支。网页概述验证流程有 success/failure 顺序笔误，代码与上下文应为无错误执行成功分支。练习未做，代码未跑。
+- 第九章全文文字和练习已读：区分并发交错与并行，同时说明分布式不在本书范围；线程争用共享引用、互斥和餐桌矮人死锁。future 立即异步运行、deref 可阻塞/超时；delay 首次强制时执行并缓存；promise 一次 deliver、未完成解引用可一直等待。牦牛黄油例并发查找首个合格结果，enqueue 把并行计算与按序输出分开。书中一次性 delay 并非通用互斥锁；其 CPU 时钟功耗等说法属写作时背景，未验证。代码、练习未运行，图表未目视。
+- 第十章全文文字及练习已读：将状态视为身份在时间点上的不可变值；atom 的 swap! CAS 可能重试函数、reset!，watch 和 validator；ref 的 dosync/alter 与袜子转移、commute 可重算但依其他 ref 快照派生的更新不安全；动态 var 的 binding、线程绑定传播、alter-var-root 和 with-redefs；pmap 示例指出任务太小会被并发开销吞没，partition-all 批处理可改变粒度。注意源文“动态变量必须星号命名”属惯例而非应机械当规则；commute/STM 的边界应依据实际文档核验，示例和练习未执行，图未逐项查看。
+- 第十一章全文文字已读：core.async 通道 put/take、缓冲及关闭后取空 nil，go 内 parking 与线程 blocking、thread 返回 channel；热狗机以输入输出 channel 建模状态，alts!! 选先完成操作并可配 timeout；队列串行写文件，管道做大写/倒序/打印。网页固定旧版依赖；正文自身在 go 内 sleep 和阻塞 I/O 示例与其避免阻塞 go 线程池的原则不一致；dropping buffer 按通常语义应丢弃新值，网页比喻不够准确，均待正式文档/运行验证。代码未执行、无练习解答。
+- 第十二章全文文字已读：JVM 字节码、Java 包、classpath、JAR manifest 主类、clojure.jar 和 gen-class/:main；Clojure Java interop 实例/静态调用、构造器、doto、import；Java Stack 可变，System/Date、slurp/spit、with-open 和 line-seq。JDK 1.6、Clojure 1.9 和 clj-time 均属旧文示例而非现行建议；JVM 执行的讲解简化且非所有路径均 JIT，图与代码未独立核验或运行。
+- 第十三章全文文字和练习已读：defmulti 以分派函数任意返回值选 defmethod（可多参数、默认和层级），protocol 将方法组合并按首参类型分派，通过 extend-type/extend-protocol 扩展现有类型；defrecord 声明字段、生成构造函数、可实现 protocol，删除声明字段可能返回普通 map。注意源文称“使用 protocol 必须创建 record”与它自己扩展 String/Object 的例子不一致；类型层级与协议边界、代码未运行，练习未完成。
+- 附录 A 全文已读：Maven group/artifact/version、SNAPSHOT、project.clj 依赖、Clojars、Leiningen 插件和 Eastwood。附录 B 全文已读：Boot deftask 命令选项、REPL、middleware factory 与 fileset 的不可变构建上下文；以 2015 年为背景，网页 Rake 命令存在渲染损坏，未运行。后记全文已读，作者推荐生态与继续学习资源。
+- 完整覆盖范围：作者网站前言、致谢、导论、正文 1–13、附录 A/B 与后记均已连续阅读网页文字及页面中出现的示例和习题题目；未逐项运行代码、未完成练习、未逐张视觉检查插图/截图/图表；未对纸质版、网页链接中的外部仓库和勘误表做逐行比对，不能声称两版一致或代码已验证。网站允许免费在线阅读，内容仍有版权，未获取再分发许可；未下载保留电子书。
+- 目录去重：扫描 server/app/static/discover/data/books.json 共 15719 项，按不区分大小写的书名子串检索只命中 OL20008176W、作者 Daniel Higginbotham；未发现同名同作者的另一条。该检查不排除拼写完全不同或数据库外记录。
+
+- 五语导读及 13 章、两附录略读已写入本地书单数据，5 份导读和 75 个章节下载接口的 SHA-256 校验通过。内容由撰稿人对照逐章记录自审，另有抽查；日语、韩语、印地语尚未由独立母语审校者审校。尚未部署至线上。

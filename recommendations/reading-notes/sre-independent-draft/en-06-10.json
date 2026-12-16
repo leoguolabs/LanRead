@@ -1,0 +1,42 @@
+[
+  {
+    "chapterTitle": "Chapter 6 · Monitoring Distributed Systems",
+    "keywords": ["golden signals", "black-box monitoring", "actionable alerts"],
+    "inspectionQuestions": ["What user-visible failures can internal metrics miss?", "What should an alert establish before it wakes someone?"],
+    "keySentences": ["Latency, traffic, errors and saturation offer four ways to observe a service.", "Black-box checks reveal symptoms while internal measurements help explain them.", "An urgent alert should call for a timely human action."],
+    "aiNarrative": "A request fails quickly with a 500 error, and the average response time improves. That attractive number tells the wrong story. The chapter asks teams to distinguish successful and failed requests and to consider whether a nominally successful response contains the right result.\n\nLatency, traffic, errors and saturation provide four useful starting points. A black-box probe can show whether a user-facing path works. Internal metrics can reveal retries, resource pressure and other warning signs before a complete failure.\n\nAn engineer needs a different signal at 3 a.m. from a graph useful during an investigation. Alerts that repeatedly demand attention without offering an action exhaust the people receiving them. The book describes teams reducing noise while reserving time to repair its underlying causes.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 7 · The Evolution of Automation at Google",
+    "keywords": ["automation", "idempotence", "failure amplification"],
+    "inspectionQuestions": ["How can automation built for reliability make an incident larger?", "What happens if system state changes between a check and a repair?"],
+    "keySentences": ["Automation can speed routine work and reproduce mistakes at scale.", "Checks and repairs can act on different states when time passes between them.", "Validation, rate limits and idempotent operations can limit unintended effects."],
+    "aiNarrative": "A database failover that takes many minutes by hand can happen much faster with automation. The historical Decider example shows that gain, but the client also has to handle the failover. One tool cannot make the whole service resilient on its own.\n\nAnother system checked dependencies before attempting repairs. Its designers learned that the world could change between the check and the action. A repair that behaves differently when repeated can make recovery harder rather than easier.\n\nThe Diskerase incident exposed a sharper danger: an empty selection was interpreted as all targets, and automation erased disks across many nodes. Spare capacity limited the user impact. The response included stronger checks and rate limits, reminders that automation needs carefully designed boundaries.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 8 · Release Engineering",
+    "keywords": ["reproducible builds", "canaries", "staged rollout"],
+    "inspectionQuestions": ["Why retest a release branch after a fix has been picked from the main branch?", "Why should configuration changes be managed as carefully as code changes?"],
+    "keySentences": ["Release engineering connects source, builds, tests, deployment and rollback.", "Fixed tools and dependencies help reproduce a build.", "The actual release combination needs testing before its rollout expands."],
+    "aiNarrative": "Finished code still has a journey ahead. It must be built, tested, packaged and deployed, with a way back if the release goes wrong. Release engineering makes that path repeatable and traceable.\n\nA team may create a release branch and later pick a fix from the main branch. The resulting combination may never have existed on the main branch, so earlier test results do not automatically cover it. The authors recommend testing the final combination and recording the tools and dependencies used to build it.\n\nThe chapter describes Rapid and Sisyphus as Google used them at the time. Their examples raise questions any team can ask: who approved the change, who encounters it first, and how quickly can it be rolled back? Configuration deserves the same scrutiny as binaries.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 9 · Simplicity",
+    "keywords": ["complexity", "interfaces", "small changes"],
+    "inspectionQuestions": ["Which complexity belongs to the problem, and which comes from the implementation?", "How do clear interfaces help components change independently?"],
+    "keySentences": ["Production software must remain understandable as it changes.", "Removing dead code and narrowing interfaces can reduce unnecessary complexity.", "Small releases make the effects of a change easier to isolate."],
+    "aiNarrative": "An old branch is permanently disabled, commented-out code remains in place, and an interface has gathered unrelated responsibilities. Nobody is sure what can safely be removed. Each new change begins with another round of investigation.\n\nSome complexity belongs to the problem itself. Other complexity comes from the implementation and can be reduced. The authors discuss removing dead code, giving interfaces clear responsibilities and using compatible formats and versions to help components evolve independently.\n\nSmall releases can make a problem easier to trace. Exploratory code that will never reach production can have different testing needs, but that does not make production tests optional. The goal is software people can understand and change safely, not simply fewer lines.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 10 · Practical Alerting from Time-Series Data",
+    "keywords": ["time series", "error ratio", "alert routing"],
+    "inspectionQuestions": ["Why calculate a rate per instance before adding the results?", "Why might the example alert remain silent even when the error ratio is high?"],
+    "keySentences": ["Labels allow time-series data to be selected and aggregated by instance or location.", "The example alert considers error ratio, absolute error rate and duration.", "External probes can detect failures that prevent requests from reaching the service."],
+    "aiNarrative": "An error ratio rises and an on-call engineer needs to know where it happened and whether to act. Using the historical Borgmon system, this chapter follows metrics from individual tasks through labeled time series, aggregation rules and alert routing.\n\nA counter can reset when an instance restarts. The example calculates a rate for each instance before adding the results, then compares errors with total requests. Its alert also requires a minimum absolute error rate and a sustained duration, guarding against a misleading percentage at low traffic.\n\nA DNS failure may stop a request before it reaches the service, leaving internal metrics looking normal. An external probe can cover that path. The tools and rule syntax belong to the book's period; the reasoning is more useful than copying the configuration unchanged.",
+    "structure": []
+  }
+]

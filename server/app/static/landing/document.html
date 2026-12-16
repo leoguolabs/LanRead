@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/discover/site-footer.css?v=1" />
   <link rel="stylesheet" href="/assets/document.css" />
   <script type="application/ld+json">{{ json_ld|safe }}</script>
   {% if analytics_tags %}{{ analytics_tags|safe }}{% endif %}
@@ -86,15 +87,7 @@
       </article>
     </div>
   </main>
-  <footer>
-    <div class="wrap fgrid">
-      {{ brand() }}
-      <nav class="flinks">
-        {{ page_links() }}
-        <a href="https://github.com/leoguolabs/LanRead" data-cta="github" data-cta-label="doc_footer_ios">GitHub</a>
-      </nav>
-      <span class="mono">© {{ year }} LanRead</span>
-    </div>
-  </footer>
+  {% set footer_source = "doc" %}
+  {% include "site_footer.html" %}
 </body>
 </html>

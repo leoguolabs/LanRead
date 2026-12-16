@@ -33,6 +33,7 @@ struct ReadingProgressView: View {
     private struct RecentlyReadEntry: Identifiable {
         let progress: ReadingProgress
         let book: Book
+        let time: ReadingProgress.TimeTotals
 
         var id: NSManagedObjectID { progress.objectID }
     }
@@ -55,53 +56,21 @@ struct ReadingProgressView: View {
     }
     
     private var recentlyReadEntries: [RecentlyReadEntry] {
-        let calendar = Calendar.current
-        let now = Date()
+        let component: Calendar.Component
+        switch selectedTimeRange {
+        case .week: component = .weekOfYear
+        case .month: component = .month
+        case .year: component = .year
+        }
+        guard let interval = Calendar.current.dateInterval(of: component, for: Date()) else { return [] }
 
         return readingProgresses.compactMap { progress in
-            guard let book = resolvedBook(for: progress) else {
-                return nil
-            }
-
-            switch selectedTimeRange {
-            case .week:
-                guard calendar.isDate(progress.lastReadAt, equalTo: now, toGranularity: .weekOfYear) else {
-                    return nil
-                }
-            case .month:
-                guard calendar.isDate(progress.lastReadAt, equalTo: now, toGranularity: .month) else {
-                    return nil
-                }
-            case .year:
-                guard calendar.isDate(progress.lastReadAt, equalTo: now, toGranularity: .year) else {
-                    return nil
-                }
-            }
-
-            return RecentlyReadEntry(progress: progress, book: book)
+            guard let book = resolvedBook(for: progress), progress.hasReadingActivity else { return nil }
+            let time = progress.timeRead(in: interval)
+            let lastReadInRange = interval.start <= progress.lastReadAt && progress.lastReadAt < interval.end
+            guard lastReadInRange || time.detailed > 0 || time.skimming > 0 else { return nil }
+            return RecentlyReadEntry(progress: progress, book: book, time: time)
         }
-    }
-    
-    private var totalReadingTime: Int64 {
-        totalDetailedReadingTime + totalSkimmingReadingTime
-    }
-
-    private var totalDetailedReadingTime: Int64 {
-        recentlyReadEntries.reduce(0) { $0 + $1.progress.effectiveDetailedReadingTime }
-    }
-
-    private var totalSkimmingReadingTime: Int64 {
-        recentlyReadEntries.reduce(0) { $0 + $1.progress.skimmingReadingTime }
-    }
-    
-    private var averageProgress: Double {
-        guard !recentlyReadEntries.isEmpty else { return 0 }
-        let total = recentlyReadEntries.reduce(0.0) { $0 + $1.progress.progressPercentage }
-        return total / Double(recentlyReadEntries.count)
-    }
-
-    private var completedBooksCount: Int {
-        recentlyReadEntries.filter { isCompleted($0) }.count
     }
 
     private var achievementMetrics: AchievementMetrics {
@@ -114,6 +83,13 @@ struct ReadingProgressView: View {
     }
     
     var body: some View {
+        let entries = recentlyReadEntries
+        let detailedSeconds = entries.reduce(Int64(0)) { $0 + $1.time.detailed }
+        let skimmingSeconds = entries.reduce(Int64(0)) { $0 + $1.time.skimming }
+        let totalMinutes = Int((detailedSeconds + skimmingSeconds) / 60)
+        let progressSum = entries.reduce(0.0) { $0 + $1.progress.progressPercentage }
+        let averageProgress = entries.isEmpty ? 0 : progressSum / Double(entries.count)
+
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
@@ -133,14 +109,14 @@ struct ReadingProgressView: View {
                     ], spacing: 16) {
                         StatCard(
                             title: "progress.detailed_reading_time",
-                            value: formatReadingTime(totalDetailedReadingTime),
+                            value: formatReadingTime(detailedSeconds),
                             icon: "clock",
                             color: .blue
                         )
 
                         StatCard(
                             title: "progress.skimming_reading_time",
-                            value: formatReadingTime(totalSkimmingReadingTime),
+                            value: formatReadingTime(skimmingSeconds),
                             icon: "bolt.horizontal.circle",
                             color: .teal
                         )
@@ -154,21 +130,21 @@ struct ReadingProgressView: View {
                         
                         StatCard(
                             title: "progress.books_read",
-                            value: "\(recentlyReadEntries.count)",
+                            value: "\(entries.count)",
                             icon: "books.vertical",
                             color: .orange
                         )
 
                         StatCard(
                             title: "progress.completed_books",
-                            value: "\(completedBooksCount)",
+                            value: "\(entries.filter(isCompleted).count)",
                             icon: "checkmark.seal",
                             color: .indigo
                         )
                         
                         StatCard(
                             title: "progress.goal_achievement",
-                            value: goalAchievementText,
+                            value: goalAchievementText(totalMinutes: totalMinutes),
                             icon: "target",
                             color: .purple
                         )
@@ -178,7 +154,7 @@ struct ReadingProgressView: View {
                     // Reading Goal Section
                     ReadingGoalCard(
                         dailyGoal: appSettings.dailyReadingGoal,
-                        currentProgress: Int(totalReadingTime / 60), // Convert to minutes
+                        currentProgress: totalMinutes,
                         timeRange: selectedTimeRange
                     )
                     .padding(.horizontal)
@@ -190,7 +166,7 @@ struct ReadingProgressView: View {
                     .padding(.horizontal)
                     
                     // Recent Reading Activity
-                    if !recentlyReadEntries.isEmpty {
+                    if !entries.isEmpty {
                         VStack(alignment: .leading, spacing: 16) {
                             HStack {
                                 Text(NSLocalizedString("progress.recent_reads", comment: ""))
@@ -200,7 +176,7 @@ struct ReadingProgressView: View {
                             }
                             .padding(.horizontal)
                             
-                            ForEach(recentlyReadEntries.prefix(5)) { entry in
+                            ForEach(entries.prefix(5)) { entry in
                                 RecentReadingCard(
                                     progress: entry.progress,
                                     book: entry.book,
@@ -235,8 +211,7 @@ struct ReadingProgressView: View {
         }
     }
     
-    private var goalAchievementText: String {
-        let totalMinutes = Int(totalReadingTime / 60)
+    private func goalAchievementText(totalMinutes: Int) -> String {
         let daysInRange = daysInCurrentRange()
         let targetMinutes = appSettings.dailyReadingGoal * daysInRange
         

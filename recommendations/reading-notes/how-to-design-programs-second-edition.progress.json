@@ -1,0 +1,184 @@
+{
+  "workID": "OL15106070W",
+  "weeklyRank": 119,
+  "title": "How to Design Programs, Second Edition",
+  "authors": [
+    "Matthias Felleisen",
+    "Robert Bruce Findler",
+    "Matthew Flatt",
+    "Shriram Krishnamurthi"
+  ],
+  "sourceURL": "https://htdp.org/2024-11-6/Book/",
+  "sourceProvenance": "Author/publisher authorized second edition website. Website identifies 1 August 2014 MIT Press copyright, CC BY-NC-ND, and release 6 November 2024. Review licensing and do not copy extensive text.",
+  "sourceRetained": "No book file downloaded. Temporary screenshots of figures deleted after inspection.",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": true,
+    "sections": [
+      {
+        "title": "Preface",
+        "url": "https://htdp.org/2024-11-6/Book/part_preface.html",
+        "complete": true
+      },
+      {
+        "title": "Prologue: How to Program",
+        "url": "https://htdp.org/2024-11-6/Book/part_prologue.html",
+        "complete": true
+      },
+      {
+        "title": "I: Fixed-Size Data",
+        "url": "https://htdp.org/2024-11-6/Book/part_one.html",
+        "complete": true
+      },
+      {
+        "title": "Intermezzo 1: Beginning Student Language",
+        "url": "https://htdp.org/2024-11-6/Book/i1-2.html",
+        "complete": true
+      },
+      {
+        "title": "II: Arbitrarily Large Data",
+        "url": "https://htdp.org/2024-11-6/Book/part_two.html",
+        "complete": true
+      },
+      {
+        "title": "Intermezzo 2: Quote, Unquote",
+        "url": "https://htdp.org/2024-11-6/Book/i2-3.html",
+        "complete": true
+      },
+      {
+        "title": "III: Abstraction",
+        "url": "https://htdp.org/2024-11-6/Book/part_three.html",
+        "complete": true
+      },
+      {
+        "title": "Intermezzo 3: Scope and Abstraction",
+        "url": "https://htdp.org/2024-11-6/Book/i3-4.html",
+        "complete": true
+      },
+      {
+        "title": "IV: Intertwined Data",
+        "url": "https://htdp.org/2024-11-6/Book/part_four.html",
+        "complete": true
+      },
+      {
+        "title": "Intermezzo 4: The Nature of Numbers",
+        "url": "https://htdp.org/2024-11-6/Book/i4-5.html",
+        "complete": true
+      },
+      {
+        "title": "V: Generative Recursion",
+        "url": "https://htdp.org/2024-11-6/Book/part_five.html",
+        "complete": true
+      },
+      {
+        "title": "Intermezzo 5: The Cost of Computation",
+        "url": "https://htdp.org/2024-11-6/Book/i5-6.html",
+        "complete": true
+      },
+      {
+        "title": "VI: Accumulators",
+        "url": "https://htdp.org/2024-11-6/Book/part_six.html",
+        "complete": true
+      },
+      {
+        "title": "Epilogue: Moving On",
+        "url": "https://htdp.org/2024-11-6/Book/part_epilogue.html",
+        "complete": true
+      }
+    ],
+    "completed": [
+      "Preface including all acknowledgments, six-step design recipe, second-edition differences, instructor notes, and dependency-graph figure read. The recipe identifies information/data, signature/purpose/header, worked examples, template, definition, and tests; iterative refinement adds complexity gradually. DrRacket teaching languages are implemented in Racket but the book does not teach Racket itself. Transfer and comparisons to other education methods are author views.",
+      "Prologue complete: all text, code and 27 distinct illustrations inspected. BSL expressions and image arithmetic progress to a rocket animation. The authors improve the landing condition using half the rocket height, name repeated constants, distinguish elapsed ticks from distance, and add constant velocity. The ending contrasts language mechanics with systematic, readable program design.",
+      "Part I, chapter 1 Arithmetic complete: all text, exercises 1–10, examples and eight unique images inspected. BSL evaluates prefix expressions; exact and inexact numbers, strings, images, booleans, conditionals and predicates each have their operations. Exercises include distance to origin, string insertion/deletion, image composition and categorizing data. Treat 0-based indexing, division by zero and exactness carefully.",
+      "Part I, chapter 2 Functions and Programs complete: all text, exercises 11–32, code and ten distinct images inspected. Definitions give named functions parameters; applications evaluate arguments before substitution, which the DrRacket stepper makes visible. Compose one small function per task: movie attendance, revenue, cost and profit can be changed independently, and constants make assumptions explicit. Batch programs compose file input, conversion and output; interactive big-bang programs keep state, call event handlers in order, render the resulting state and check termination. The shrinking red square resets on a key press; a moving dot demonstrates the distinction between state and its picture.",
+      "Part I, chapter 3 How to Design Programs complete: all text, exercises 33–47, code and 13 distinct images inspected. Interpret domain information as data; define relevant data, signature, purpose and stub; derive examples, template, implementation and tests. Revisit wrong expected values as well as buggy code. check-expect makes examples repeatable. A wish list coordinates smaller functions. For a moving car, distinguish changing world state from rendering, test event handlers, use constants as a single point of control, and resolve whether position means the center or an edge. A mouse-click handler teleports the car without changing its view; later exercises introduce an animated cat and happiness gauge.",
+      "Part I, chapter 4 Intervals, Enumerations, and Itemizations complete: all text, exercises 48–62, code and 13 distinct images inspected. cond chooses the first true case. Enumerations list discrete values, intervals specify numeric boundaries, and itemizations can mix types and values. Design cases and tests from the data definition, including interior and boundary values. The UFO status example exposes overlaps and branch order; a rocket uses resting/countdown/flight states, with negative countdown encoding described as brittle. Sales-tax thresholds expose ambiguous specifications: the book makes an illustrative assumption and says real developers should consult domain experts. Traffic lights and an automatic door model finite-state transitions; symbolic names reduce dependence on particular representations.",
+      "Part I, chapter 5 Adding Structure complete: all text, exercises 63–93, code and 18 distinct images inspected. A structure keeps related fields together; define-struct creates a constructor, field selectors and a predicate, while a data definition restricts which instances make sense. Position, velocity, nested ball and contact examples show why names and interpretations matter. Templates list selectors; one helper per level of nesting keeps complexity manageable. The UFO movement example adds velocity to position, and a one-line editor compares two representations: text split at the cursor versus a string plus index. Virtual pets combine motion and happiness in one world state.",
+      "Part I, chapter 6 Itemizations and Structures complete: all text, exercises 94–115, code and nine distinct images inspected. A space-invader game represents pre-launch and post-launch states as two structures, or uses one structure with an optional missile. The data definition guides branches and field selectors; nested data invites helpers. Separate randomness from deterministic movement to make tests predictable. Finite-state exercises recognize a(b|c)*d. Checked functions and custom predicates reject improper input, and big-bang check-with checks each state transition; #false and #true are not interchangeable. Use key=? and mouse=? for their actual event domains.",
+      "Part I introduction and chapter 7 Summary complete. Data representations and program operations are both constructed from simpler parts; design has a process dimension and a data-organization dimension. Batch main functions compose helpers, while world programs connect initial state, rendering and event handlers.",
+      "Intermezzo 1 Beginning Student Language complete, including all exercises 116–128 and error-message examples; no image assets. Distinguish vocabulary and grammar from meaning, apply beta-value substitution and ordered cond evaluation, and understand stuck expressions and runtime errors. Unchosen branches are not evaluated; and/or short-circuit. Constant initializers can use only preceding definitions, whereas define-struct extends values with constructors, selectors and predicates. Test forms include exact equality, tolerance, range, expected error, controlled randomness and predicate satisfaction.",
+      "Part II introduction and chapter 8 Lists complete: all text, exercises 129–136, code and seven distinct images inspected. Arbitrary finite size requires a self-referential definition with a base case. BSL empty list and checked cons construct lists; first and rest select pieces. Searching a list compares the first item and recursively searches the rest, with or short-circuiting on a match. A data definition states the meaning and allowed contents; a fixed-length record may be better represented as a structure.",
+      "Part II, chapter 9 Designing with Self-Referential Data Definitions complete: all text, exercises 137–160, code and six distinct images inspected. Derive a natural recursion for each self-reference and a base case from a nonrecursive clause; combine the first item with the recursive result guided by examples and a table. Average is undefined for an empty list, so either reject it explicitly or define the input as nonempty; composition of sum/count is clearer than a direct recursive average. Natural numbers and nested dolls illustrate the same structural recursion. An interactive world tracks arbitrarily many shots, including offscreen cleanup. Lists retain order and duplicates, unlike sets; a property test of removal alone does not prove that all other set members survive.",
+      "Part II, chapter 10 More on Lists complete: all text, exercises 161–180, code and one image inspected. Transform lists of hours into wages and then records into checks by separating one-record processing from list recursion. Different file representations retain or discard lines and whitespace; nested lists need separate helpers. Matrix transpose is introduced with assumptions about equal-length rows and helpers for columns. Revisiting a one-line editor shows how reversing the text before the cursor simplifies insertion, but rendering must reverse it back; tests reveal that oversight. BSL exact decimal behavior is not universal across languages.",
+      "Part II, chapter 11 Design by Composition complete: all text, exercises 181–194, code and three images inspected. BSL+ list abbreviates cons chains. Use helpers for distinct tasks, distinct data definitions, additional recursive processing or useful generalization. Insertion sort recursively sorts the tail then inserts the first value; sortedness alone is not a complete sorting specification because values and multiplicities must also be preserved. A failed polygon renderer closes the wrong trailing triangle; a generalized connect-dots helper plus a final closing edge solves the original problem.",
+      "Part II, chapter 12 Projects: Lists complete: all text, exercises 195–230, code and six distinct images inspected. Dictionary and iTunes exercises show testing on small examples before processing real collections, and compare structured with semi-structured representations. An anagram finder composes permutation generation, conversion and dictionary filtering; the empty word has one arrangement, and repeated letters can yield duplicates. Iterative projects build Snake, simplified Tetris and space war in stages. A color-based FSM interpreter initially ignores actual keys; later exercises introduce keyed transitions and final states. The examples testing presence of expected words alone do not exclude extra results.",
+      "Part II, chapter 13 Summary complete: self-references drive recursion and cross-references drive helper functions; complex tasks require compatible intermediate data and purposeful composition. The same design ideas extend beyond lists to files and databases.",
+      "Intermezzo 2 Quote, Unquote complete: all text, exercises 231–234, code and two images inspected. Quotation makes symbols and nested list data rather than evaluating variable names or expressions. Quasiquote with unquote evaluates selected expressions, while unquote-splicing inserts list elements into the enclosing list; the examples construct HTML-like pages, rows and rankings. These are teaching examples rather than a claim about all contemporary web development.",
+      "Part III introduction and chapter 14 Similarities Everywhere complete: all text, exercises 235–249 and code inspected; no images. Repeated code can be abstracted by replacing differences with parameters, including function-valued comparisons. Parametric data definitions express lists and pairs of different element types. ISL treats functions as values, allowing them as arguments. Test original behavior after abstraction; repeated recursive calls in the extrema example can be inefficient, and agreement at a few inputs does not establish equality of functions everywhere.",
+      "Part III, chapter 15 Designing Abstractions complete: all text, exercises 250–255, code and four images inspected. Compare similar definitions, pair differences, turn corresponding values into parameters, carry them through recursive calls, and retest original examples via wrappers. Parametric signatures describe relationships among input, output and function parameters; mapping and a fold-like reduce illustrate distinct input and output types. A shared abstraction gives one place to maintain common behavior, though the matching behavior still needs validation.",
+      "Part III, chapter 16 Using Abstractions complete: all text, exercises 256–278, code and nine image assets inspected. Select map, filter, sort, build-list, andmap/ormap or folds by both signature and purpose; fold direction matters for non-associative operations. Local definitions name intermediate results, scope helpers and capture unchanging parameters. Naming one recursive result avoids recomputation only when it was actually evaluated repeatedly. The FSM example captures a fixed transition table instead of storing it as changing world state. Existing projects are refactored incrementally with tests.",
+      "Part III, chapter 17 Nameless Functions complete: all text, exercises 279–299, code and six images inspected. lambda creates functions as values and supports concise callbacks, while named local functions can improve readability. A predicate factory checks sorting, but merely testing mutual membership still misses duplicate multiplicity; random tests are evidence rather than proof. Shapes and infinite sets can be represented by membership predicates, with union expressed by or. Circle membership includes its boundary in the code.",
+      "Part III, chapter 18 Summary complete: both creating and using abstractions matter; signatures, purposes and examples support reuse. Functions can themselves represent information.",
+      "Intermezzo 3 Scope and Abstraction complete: all text, exercises 300–309, code and eleven distinct diagrams inspected. Lexical scope determines which binding each occurrence uses; inner bindings can shadow outer ones. for/list traverses sequences in parallel and stops at the shortest, while for*/list nests traversals and later clauses see earlier bindings. Pattern matching combines tests and deconstruction, with variables local to each clause. The example checking only Cartesian-product length is not a complete correctness test.",
+      "Part IV introduction and chapter 19 The Poetry of S-expressions complete: all text, exercises 310–328, code and five images inspected. Family trees require base cases and two recursive calls; overlapping family trees can count one person more than once. Mutually referential S-expression, list and atom definitions give corresponding mutually referring templates. Binary-search trees add an ordering invariant that permits pruning a branch, with performance dependent on tree shape. Once definitions stabilize, tests support simplification by map, equal? and inlining.",
+      "Part IV, chapter 20 Iterative Refinement complete: all text, exercises 329–344, code and one directory-tree image inspected. The file-system model grows from lists of filenames to named directories and then structured files with size and contents plus separate directory/file lists. Each change to data definitions calls for corresponding function changes and renewed tests. Exercises count files, calculate storage, search names and return one or all paths; combining search and path production can avoid repeated traversals.",
+      "Part IV, chapter 21 Refining Interpreters complete: all text, exercises 345–362 and code inspected; no image assets. An evaluator represents numeric syntax as data, parses S-expressions into checked expression trees, then interprets them. Successive refinements add variables, association-list environments or substitution, one-argument functions and mixed definitions. Evaluating recursive user functions can introduce nontermination; the exercise interpreter is a deliberately limited subset, not a complete DrRacket implementation.",
+      "Part IV, chapter 22 Project: The Commerce of XML complete: all text, exercises 363–386, code and three illustrations inspected. XML elements, attributes and nested content are modeled with X-expressions and selector helpers. Rendering grows from flat to recursively nested enumerations. A small XML DSL configures the previously designed finite-state simulator. File and web reads can change results across calls, unlike pure computations. The book itself says its historical live stock-quote service example no longer works; it should be described as an outdated illustration, not a working integration.",
+      "Part IV, chapter 23 Simultaneous Processing complete: all text, exercises 387–411, code and six formula images inspected. Two complex inputs may require treating one as atomic, synchronized traversal when shapes agree, or a full case table. List indexing combines a shrinking list and counter; systematic simplification must respect the natural-number precondition. Database exercises check schema and row lengths/types, project and select columns, union and join; a precomputed column mask avoids repeated membership work. Function-valued predicates complicate schema equality.",
+      "Part IV, chapter 24 Summary complete: mutually recursive definitions guide mutually recursive templates; multiple complex inputs may be handled by a dominant input, synchronized traversal or exhaustive case analysis.",
+      "Intermezzo 4 The Nature of Numbers complete: all text, exercises 412–420, code and 26 image assets inspected. A toy fixed-digit mantissa/exponent shows gaps, rounding, overflow and underflow. Teaching-language exact integers/rationals differ from inexact arithmetic; numerical errors can accumulate and addition order matters. Sorting summands by size is not a universal cure. Converting an already inexact number to an exact rational preserves its represented value, not lost original precision.",
+      "Chapter 25 Non-standard Recursion complete: all text, code, exercises 421–430 and quicksort diagram inspected. Chunking illustrates take/drop on generated subproblems and needs a positive chunk size to progress. Quicksort partitions around a pivot and recombines results; the initial version assumes distinct values and drops duplicates, explicitly repaired in exercise 428. Recognize structural versus generative recursion, and the need for termination arguments.",
+      "Chapter 26 Designing Algorithms complete: text, code and exercises 431–444. Adapt recipe with four questions about trivial cases, generated subproblems and combination; explicitly justify termination or identify failing cases. A pivot accidentally included in its own recursive subproblem can loop. Euclid reduces gcd(101135853,45014640) to 177 with nine zero tests and eight remainder operations versus tens of millions of trial divisions. Structural design may be simpler and faster on small inputs; generative recursion is not automatically superior.",
+      "Chapter 27 Variations on the Theme complete: text, all code, exercises 445–454 and eight illustrations inspected. Sierpinski builds a triangle from a shared half-sized image until a positive threshold. Bisection keeps a sign-changing interval for a continuous function and stops at a specified positive tolerance; both assumptions matter. Binary search adapts interval halving to integer indices. Parsing splits a character list at newline, explicitly treating empty input and consecutive newlines, and demonstrates only an introduction to real parsing.",
+      "Chapter 28 Mathematical Examples complete: full text, code, exercises 455–470 and 39 mathematical illustrations. Newton iteration can encounter zero slope, costly exact rational arithmetic, infinities and non-termination. Integration compares trapezoids, midpoint rectangles and adaptive subdivision without claiming universal accuracy. Gaussian elimination represents equations as coefficient lists, triangulates by scaled subtraction, rotates rows for a nonzero pivot, detects an all-zero leading column, then back-substitutes; the teaching algorithm does not cover all linear-system cases.",
+      "Chapters 29–30 complete: all text, code, exercises 471–483 and nine graph/chess diagrams. Graph traversal tries a neighbor, backtracks on failure and distinguishes no path with false; the introductory algorithm may loop on a cyclic graph, fixed later with remembered visited nodes. The n-queens exercise keeps trying safe squares, backs up when stuck, uses property tests instead of listing equivalent answers, and separates the search from board representation. Part V summary revisits the four design questions and termination.",
+      "Intermezzo 5 The Cost of Computation complete: all text, exercises 484–488, 36 illustrations/formulas. Timings and tests cover only selected inputs; identify input size and best, worst or average case. Big-O gives an asymptotic upper bound up to a constant beyond a threshold, not a promise of lower real-world time at every size. Recomputing the same recursive result causes exponential behavior; binding it once avoids that. Repeated list length can turn a linear scan quadratic in this teaching language, but representation and language implementation matter.",
+      "Chapter 31 The Loss of Knowledge complete: text, code, exercises 489–492 and 11 illustrations. A running distance converts relative distances to absolute positions in one pass instead of repeatedly adjusting a recursive result; initial accumulator zero and its invariant matter. In a one-neighbor cyclic graph, retaining visited nodes changes a nonterminating reachability function into one that can report no path. Accumulators are useful, not a universal speed cure.",
+      "Chapter 32 Designing Accumulator-Style Functions complete: text, code, exercises 493–510 and six illustrations. Define the invariant relating accumulated knowledge to original and remaining input; derive initial value, update and base case. Examples include reverse, sum, factorial, tree height, foldl and mouse cursor positioning. Changing arithmetic order may affect inexact results; accumulator versions are not automatically faster, and usability of mouse placement needs experimentation beyond tests.",
+      "Chapters 33–34 complete: all text, code, exercises 511–528 and 25 diagrams. A syntax-tree walk carries enclosing lambda declarations to detect free variables; cached list lengths exchange space and construction work for constant-time access; puzzle states can carry a path history. The breadth-first example needs suitable finiteness/goal assumptions to guarantee termination and is not universally terminating. Fractal drawing threads each updated image into the next recursive call. Summary stresses an explicit invariant and its initial value, maintenance and use.",
+      "Epilogue Moving On complete, including the closing exercise. Computing represents information as data; systematic program design communicates purpose across teams, develops examples and regression tests, revises through user feedback, and seeks abstractions only after inspecting repetition. Future study includes full languages, components, performance, hardware and networks; design thinking extends to other professions."
+    ],
+    "next": "Completed this work; continue weekly list and top-2000 books."
+  },
+  "publication": {
+    "complete": true,
+    "scope": "local BookList data only",
+    "languages": [
+      "zh-Hans",
+      "en",
+      "ja",
+      "ko",
+      "hi"
+    ],
+    "sectionsPerLanguage": 42,
+    "verification": "Each source matches the local guide download API; all 210 chapter pages rendered and displayed their title and first paragraph. All sections have three narrative paragraphs, five keywords, two reading questions, and empty structure."
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 42,
+  "guideHashes": {
+    "zh-Hans": "ac5672713d6902da2746b1e8348b6b07cbbc1ec4a3f6511ad695c1316e18d482",
+    "en": "1a832afdba778590cd9fbd5bf2694b32ad9b75801290de9b4514b34acdec14cc",
+    "ja": "27260e4344f58554634cf282652edc85a4dab63e8dcf0f57f51949fa47f64566",
+    "ko": "2ea3dfa2dc8e990c1debac7de5193623d754e65f8e0a7e59b1cea87ab338334b",
+    "hi": "8cd4b232c068f9426846e1a1d27957708ba17729894e475bd48af2e07c8675cd"
+  },
+  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 210 chapter pages, web and app API content and SHA-256. No remote deployment. All five languages reviewed against earlier drafts and existing reading records. Original titles and reading times preserved. This is an editorial revision, not a fresh full-text read.",
+  "algorithmCheck": {
+    "chapter": 26,
+    "source": "https://htdp.org/2024-11-6/Book/part_five.html",
+    "figure": 155,
+    "inputs": [
+      101135853,
+      45014640
+    ],
+    "remainders": [
+      11106573,
+      588348,
+      516309,
+      72039,
+      12036,
+      11859,
+      177,
+      0
+    ],
+    "zeroTests": 9,
+    "result": 177,
+    "note": "Recomputed from Figure 155 with the larger number first. The final call tests the second argument, zero, and returns 177 without another division."
+  }
+}

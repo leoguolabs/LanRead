@@ -111,6 +111,26 @@ def test_ssr_multilingual_homepages_include_seo_tags_and_schema(
     assert expected_snippet in response.text
 
 
+@pytest.mark.parametrize(("home", "interface"), [
+    ("/", "en"), ("/zh/", "zh-Hans"), ("/ja/", "ja"), ("/ko/", "ko"), ("/hi/", "hi"),
+])
+def test_official_site_and_booklists_link_to_each_other_in_the_current_language(home, interface):
+    with TestClient(app) as client:
+        discover = f"/discover/?ui={interface}"
+        for path in (home, home + "tools/", home + "privacy"):
+            footer = client.get(path).text.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
+            assert f'href="{discover}"' in footer
+
+        response = client.get(discover)
+        assert f'class="btn ghost booklists-cta" href="{discover}"' in client.get(home).text
+        assert response.status_code == 200
+        assert response.headers["Content-Language"] == interface
+        assert f'href="{home}" data-lanread-path="/"' in response.text
+        assert f'href="{home}tools/" data-lanread-path="/tools/"' in response.text
+        assert f'href="?ui={interface}&amp;view=about"' in response.text
+        assert client.get("/discover/site-footer.css?v=1").headers["content-type"].startswith("text/css")
+
+
 @pytest.mark.parametrize("lang", ["zh", "ja", "ko", "hi"])
 def test_non_trailing_slash_language_home_redirects_301(lang):
     with TestClient(app) as client:
@@ -298,3 +318,110 @@ def test_admin_pages_offer_hindi_without_changing_authentication(path, heading):
     assert f"<h1>{heading}</h1>" in hindi.text
     assert english.headers["Content-Language"] == "en"
     assert protected_api.status_code == 401
+
+
+def test_unified_sitemap_index_and_discover_tiered_sitemaps():
+    with TestClient(app) as client:
+        robots = client.get("/robots.txt")
+        assert "Sitemap: https://isla-reader.top/sitemap-index.xml" in robots.text
+        assert "Sitemap: https://isla-reader.top/discover/sitemap.xml" in robots.text
+        assert "Disallow: /discover/api/" in robots.text
+
+        sm_index = client.get("/sitemap-index.xml")
+        assert sm_index.status_code == 200
+        assert client.head("/sitemap-index.xml").status_code == 200
+        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        root = ET.fromstring(sm_index.text)
+        children = {el.text for el in root.findall("sm:sitemap/sm:loc", ns)}
+        assert children == {
+            "https://isla-reader.top/sitemap.xml",
+            "https://isla-reader.top/discover/sitemap-guides.xml",
+            "https://isla-reader.top/discover/sitemap-hubs.xml",
+            "https://isla-reader.top/discover/sitemap-books.xml",
+        }
+
+        guides_sm = client.get("/discover/sitemap-guides.xml")
+        assert guides_sm.status_code == 200
+        guide_locs = [el.text for el in ET.fromstring(guides_sm.text).findall("sm:url/sm:loc", ns)]
+        assert any("book=OL3267304W" in loc and "read=1" in loc for loc in guide_locs)
+        assert any("ui=en" in loc and "book=OL3267304W" in loc for loc in guide_locs)
+
+        hubs_sm = client.get("/discover/sitemap-hubs.xml")
+        assert hubs_sm.status_code == 200
+        hub_locs = [el.text for el in ET.fromstring(hubs_sm.text).findall("sm:url/sm:loc", ns)]
+        assert any("topic=programming" in loc for loc in hub_locs)
+
+        books_sm = client.get("/discover/sitemap-books.xml")
+        assert books_sm.status_code == 200
+        book_locs = [el.text for el in ET.fromstring(books_sm.text).findall("sm:url/sm:loc", ns)]
+        assert 100 <= len(book_locs) <= 4000
+
+
+def test_discover_book_and_listing_pages_render_full_ssr_seo_signals_and_tiered_robots():
+    with TestClient(app) as client:
+        book_resp = client.get("/discover/?ui=en&book=OL3267304W")
+        assert book_resp.status_code == 200
+        assert book_resp.headers["Cache-Control"].startswith("public, max-age=3600")
+        assert '<link rel="canonical" href="https://isla-reader.top/discover/?ui=en&amp;book=OL3267304W">' in book_resp.text
+        assert '<link rel="alternate" hreflang="x-default" href="https://isla-reader.top/discover/?ui=en&amp;book=OL3267304W">' in book_resp.text
+        assert '<link rel="alternate" hreflang="zh-Hans" href="https://isla-reader.top/discover/?ui=zh-Hans&amp;book=OL3267304W">' in book_resp.text
+        assert '<meta name="robots" content="index, follow, max-image-preview:large">' in book_resp.text
+        assert "Summary, Chapter Guide" in book_resp.text
+        assert "Find books recommended by Hacker News readers." not in book_resp.text
+        assert 'class="hn-excerpts"' in book_resp.text
+        assert 'class="related-books"' in book_resp.text
+        assert 'class="guide-keypoints"' in book_resp.text
+        assert 'class="seo-app-cta"' in book_resp.text
+        assert '"@type": "Book"' in book_resp.text
+        assert '"@type": "FAQPage"' in book_resp.text
+        assert '"@type": "BreadcrumbList"' in book_resp.text
+
+        # Listing & topic pages must render SSR books instead of blank loading shell
+        home_resp = client.get("/discover/?ui=en")
+        assert home_resp.status_code == 200
+        assert 'class="loading"' not in home_resp.text
+        assert 'class="ssr-guides"' in home_resp.text
+        assert 'class="ssr-book-list"' in home_resp.text
+        assert 'class="ssr-topics"' in home_resp.text
+        assert '"@type": "CollectionPage"' in home_resp.text
+
+        topic_resp = client.get("/discover/?ui=en&topic=programming")
+        assert topic_resp.status_code == 200
+        assert '<link rel="canonical" href="https://isla-reader.top/discover/?ui=en&amp;topic=programming">' in topic_resp.text
+        assert 'class="ssr-book-list"' in topic_resp.text
+
+        # Search and personal shelf pages must be noindex, follow
+        search_resp = client.get("/discover/?ui=en&q=python")
+        assert '<meta name="robots" content="noindex, follow">' in search_resp.text
+        shelf_resp = client.get("/discover/?ui=en&view=shelf")
+        assert '<meta name="robots" content="noindex, follow">' in shelf_resp.text
+
+
+def test_discover_pages_are_tracked_in_first_party_seo_analytics():
+    with TestClient(app) as client:
+        r_human = client.get(
+            "/discover/?ui=en&book=OL3267304W",
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)",
+                "Referer": "https://www.google.com/",
+            },
+        )
+        assert r_human.status_code == 200
+
+        r_bot = client.get(
+            "/discover/?ui=zh-Hans&topic=programming",
+            headers={"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"},
+        )
+        assert r_bot.status_code == 200
+
+        login = client.post("/admin/metrics/login", json={"username": "admin", "password": "secret"})
+        assert login.status_code == 200
+
+        summary = client.get("/v1/seo/summary", params={"days": 30})
+        assert summary.status_code == 200
+        data = summary.json()
+        assert data["totals"]["google_organic_visits"] >= 1
+        assert data["totals"]["bot_crawls"] >= 1
+        assert data["by_section"]["discover"] >= 1
+        assert "/discover/book/OL3267304W" in data["top_pages"]
+        assert data["by_bot"]["Googlebot"] >= 1

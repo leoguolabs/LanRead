@@ -1,0 +1,3116 @@
+{
+  "date": "2026-12-15",
+  "scope": "导读正文、章节概览、关键词、问题和要点。正则仅给候选，书内故事中的页数和一般翻书动作须逐条判断。未扫描阅读目标及 edition。",
+  "patterns": {
+    "zh-Hans": "PDF|第\\s*\\d+\\s*页|翻到|翻开.{0,8}页|页码",
+    "en": "\\bPDF\\b|\\bpages?\\s+\\d+|turn to page",
+    "ja": "PDF|\\d+\\s*(?:ページ|頁)|ページを開",
+    "ko": "PDF|\\d+\\s*쪽|페이지를",
+    "hi": "पीडीएफ़?|PDF|पृष्ठ\\s*\\d+|पन्न(?:ा|े|ों)?\\s*\\d+"
+  },
+  "counts": {
+    "zh-Hans": 388,
+    "ko": 84,
+    "ja": 34,
+    "hi": 5,
+    "en": 5
+  },
+  "candidates": [
+    {
+      "file": "a-fire-upon-the-deep.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "a-fire-upon-the-deep.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "a-mathematicians-apology.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[14].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "a-philosophy-of-software-design.ko.json",
+      "language": "ko",
+      "field": "chapters[2].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "a-philosophy-of-software-design.ko.json",
+      "language": "ko",
+      "field": "chapters[2].keySentences[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "a-philosophy-of-software-design.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "a-philosophy-of-software-design.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "a-random-walk-down-wall-street.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "a-scanner-darkly.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].keySentences[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "a-tour-of-cpp-first-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "accelerando.ko.json",
+      "language": "ko",
+      "field": "chapters[1].aiNarrative",
+      "match": "16쪽"
+    },
+    {
+      "file": "accelerando.ko.json",
+      "language": "ko",
+      "field": "chapters[1].keywords[2]",
+      "match": "16쪽"
+    },
+    {
+      "file": "accelerando.ko.json",
+      "language": "ko",
+      "field": "chapters[10].aiNarrative",
+      "match": "16쪽"
+    },
+    {
+      "file": "accelerando.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "accelerated-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "accelerated-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "accelerated-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "accelerated-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "accelerated-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[19].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "aima-third-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[9].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "aima-third-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "aima-third-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[12].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "aima-third-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[14].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "aima-third-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "aima-third-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[27].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "algorithms-sedgewick-wayne.ja.json",
+      "language": "ja",
+      "field": "chapters[26].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "algorithms-sedgewick-wayne.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "algorithms-sedgewick-wayne.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[31].inspectionQuestions[1]",
+      "match": "翻到"
+    },
+    {
+      "file": "alices-adventures-in-wonderland.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[7].inspectionQuestions[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "amusing-ourselves-to-death.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[19].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "amusing-ourselves-to-death.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "amusing-ourselves-to-death.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].keySentences[0]",
+      "match": "页码"
+    },
+    {
+      "file": "antifragile.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "antifragile.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[19].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "antifragile.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "aosa-volume1.ko.json",
+      "language": "ko",
+      "field": "chapters[3].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "aosa-volume1.ko.json",
+      "language": "ko",
+      "field": "chapters[17].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "atlas-shrugged.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[42].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "atomic-habits.ja.json",
+      "language": "ja",
+      "field": "chapters[15].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "atomic-habits.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "atomic-habits.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "atomic-habits.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[19].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "atomic-habits.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[26].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "atomic-habits.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "awk-1988.ko.json",
+      "language": "ko",
+      "field": "chapters[4].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "awk-1988.ko.json",
+      "language": "ko",
+      "field": "chapters[7].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "awk-1988.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "awk-1988.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "页码"
+    },
+    {
+      "file": "bad-pharma.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "bad-pharma.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "blindsight.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[27].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "bullshit-jobs.ja.json",
+      "language": "ja",
+      "field": "chapters[5].aiNarrative",
+      "match": "2ページ"
+    },
+    {
+      "file": "bullshit-jobs.ja.json",
+      "language": "ja",
+      "field": "chapters[15].aiNarrative",
+      "match": "60ページ"
+    },
+    {
+      "file": "bullshit-jobs.ko.json",
+      "language": "ko",
+      "field": "chapters[1].aiNarrative",
+      "match": "15쪽"
+    },
+    {
+      "file": "bullshit-jobs.ko.json",
+      "language": "ko",
+      "field": "chapters[15].aiNarrative",
+      "match": "60쪽"
+    },
+    {
+      "file": "bullshit-jobs.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cadillac-desert.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "cadillac-desert.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "careless-people.ko.json",
+      "language": "ko",
+      "field": "chapters[3].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "careless-people.ko.json",
+      "language": "ko",
+      "field": "chapters[20].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "careless-people.ko.json",
+      "language": "ko",
+      "field": "chapters[43].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "careless-people.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[42].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "category-theory-for-programmers.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[24].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cathedral-and-bazaar.ko.json",
+      "language": "ko",
+      "field": "chapters[6].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "cathedral-and-bazaar.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "cats-cradle.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cats-cradle.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "页码"
+    },
+    {
+      "file": "chaos-making-a-new-science.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "chaos-making-a-new-science.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[7].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "chaos-making-a-new-science.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "clean-code.ko.json",
+      "language": "ko",
+      "field": "chapters[3].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "clean-code.ko.json",
+      "language": "ko",
+      "field": "chapters[3].keySentences[1]",
+      "match": "페이지를"
+    },
+    {
+      "file": "clean-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "clean-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "clean-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[19].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "clean-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "clean-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[21].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "clean-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[24].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "code-complete.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "code-complete.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "code-complete.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "code-complete.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[42].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "code-complete.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[43].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "communist-manifesto.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "compilers-second-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "compilers-second-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "convex-optimization.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "convex-optimization.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "countdown-to-zero-day.ko.json",
+      "language": "ko",
+      "field": "chapters[14].aiNarrative",
+      "match": "60쪽"
+    },
+    {
+      "file": "countdown-to-zero-day.ko.json",
+      "language": "ko",
+      "field": "chapters[14].keySentences[0]",
+      "match": "60쪽"
+    },
+    {
+      "file": "countdown-to-zero-day.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "countdown-to-zero-day.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cpp-primer-fifth-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cpp-primer-fifth-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].inspectionQuestions[1]",
+      "match": "翻到"
+    },
+    {
+      "file": "cpp-primer-fifth-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[38].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cpp-primer-fifth-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[39].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cracking-the-coding-interview.ja.json",
+      "language": "ja",
+      "field": "chapters[15].aiNarrative",
+      "match": "2ページ"
+    },
+    {
+      "file": "cracking-the-coding-interview.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cracking-the-coding-interview.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[14].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cracking-the-coding-interview.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "页码"
+    },
+    {
+      "file": "cracking-the-coding-interview.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].inspectionQuestions[0]",
+      "match": "页码"
+    },
+    {
+      "file": "cracking-the-coding-interview.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[16].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cracking-the-coding-interview.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cracking-the-coding-interview.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].inspectionQuestions[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "crafting-interpreters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "crafting-interpreters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[23].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "crafting-interpreters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[26].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "crafting-interpreters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[33].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "crafting-interpreters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[40].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "crafting-interpreters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[43].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "crime-and-punishment.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "cryptonomicon.ko.json",
+      "language": "ko",
+      "field": "chapters[41].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "cryptonomicon.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].keySentences[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "cryptonomicon.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "daemon.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "daemon.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "ddia.ko.json",
+      "language": "ko",
+      "field": "summary",
+      "match": "페이지를"
+    },
+    {
+      "file": "ddia.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "ddia.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[9].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "debt-the-first-5000-years.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "debt-the-first-5000-years.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].inspectionQuestions[1]",
+      "match": "翻到"
+    },
+    {
+      "file": "debt-the-first-5000-years.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "debt-the-first-5000-years.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[38].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "debt-the-first-5000-years.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[38].inspectionQuestions[0]",
+      "match": "页码"
+    },
+    {
+      "file": "deep-work-fulltext-2016.ko.json",
+      "language": "ko",
+      "field": "chapters[1].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "design-patterns.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "design-patterns.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].keySentences[2]",
+      "match": "翻到"
+    },
+    {
+      "file": "design-patterns.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].inspectionQuestions[1]",
+      "match": "页码"
+    },
+    {
+      "file": "design-patterns.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "design-patterns.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[21].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "design-patterns.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[36].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "dont-make-me-think-revisited.ko.json",
+      "language": "ko",
+      "field": "chapters[7].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "dont-make-me-think-revisited.ko.json",
+      "language": "ko",
+      "field": "chapters[8].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "dont-make-me-think-revisited.ko.json",
+      "language": "ko",
+      "field": "chapters[9].inspectionQuestions[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "dune.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[52].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "dungeon-crawler-carl.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[46].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "east-of-eden.ko.json",
+      "language": "ko",
+      "field": "chapters[16].keySentences[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "east-of-eden.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[51].aiNarrative",
+      "match": "翻开夹在第一页"
+    },
+    {
+      "file": "economics-in-one-lesson-1946.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "economics-in-one-lesson-1946.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "effective-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "effective-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "effective-cpp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "elements-of-style-1920.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "elements-of-style-1920.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "elements-of-style-1920.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "elements-of-style-1920.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "eloquent-javascript.ja.json",
+      "language": "ja",
+      "field": "chapters[27].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "eloquent-javascript.ja.json",
+      "language": "ja",
+      "field": "chapters[31].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "eloquent-javascript.ko.json",
+      "language": "ko",
+      "field": "chapters[19].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "eloquent-javascript.ko.json",
+      "language": "ko",
+      "field": "chapters[20].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "eloquent-javascript.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "eloquent-javascript.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "emperors-new-mind-1999.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "enders-game.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "enders-game.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[25].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "extreme-ownership.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "extreme-ownership.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "fahrenheit-451.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "fluent-python.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "fluent-python.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "fluent-python.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[21].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "fooled-by-randomness.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "fooled-by-randomness.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "getting-things-done.ko.json",
+      "language": "ko",
+      "field": "chapters[17].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "getting-things-done.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "getting-things-done.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[14].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "getting-things-done.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "getting-things-done.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].keySentences[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "getting-things-done.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[31].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "godel-escher-bach.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[33].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "godel-escher-bach.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[36].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "good-calories-bad-calories.ja.json",
+      "language": "ja",
+      "field": "summary",
+      "match": "16ページ"
+    },
+    {
+      "file": "good-calories-bad-calories.ko.json",
+      "language": "ko",
+      "field": "chapters[15].aiNarrative",
+      "match": "50쪽"
+    },
+    {
+      "file": "good-calories-bad-calories.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "good-calories-bad-calories.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "good-to-great.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "good-to-great.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[12].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "guns-germs-and-steel.hi.json",
+      "language": "hi",
+      "field": "chapters[0].aiNarrative",
+      "match": "पन्ना 3000"
+    },
+    {
+      "file": "guns-germs-and-steel.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "guns-germs-and-steel.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "guns-germs-and-steel.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-and-painters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].keySentences[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-and-painters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-and-painters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[7].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-and-painters.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-delight.ko.json",
+      "language": "ko",
+      "field": "chapters[10].aiNarrative",
+      "match": "0 쪽"
+    },
+    {
+      "file": "hackers-delight.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-delight.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-delight.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[7].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-delight.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "hackers-delight.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "high-performance-browser-networking.ja.json",
+      "language": "ja",
+      "field": "chapters[15].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "high-performance-browser-networking.ko.json",
+      "language": "ko",
+      "field": "chapters[14].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "high-performance-browser-networking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "high-performance-browser-networking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "homage-to-catalonia.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "how-not-to-die.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "how-not-to-die.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "how-not-to-die.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[27].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "how-not-to-die.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[30].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "how-not-to-die.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[32].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "how-to-change-your-mind.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "how-to-change-your-mind.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "how-to-solve-it.ja.json",
+      "language": "ja",
+      "field": "chapters[13].aiNarrative",
+      "match": "99ページ"
+    },
+    {
+      "file": "how-to-solve-it.ko.json",
+      "language": "ko",
+      "field": "chapters[13].aiNarrative",
+      "match": "99쪽"
+    },
+    {
+      "file": "how-to-solve-it.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "how-to-solve-it.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "how-to-solve-it.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].keywords[2]",
+      "match": "页码"
+    },
+    {
+      "file": "how-to-win-friends-and-influence-people.ja.json",
+      "language": "ja",
+      "field": "chapters[20].keySentences[0]",
+      "match": "307ページ"
+    },
+    {
+      "file": "how-to-win-friends-and-influence-people.ko.json",
+      "language": "ko",
+      "field": "chapters[20].keySentences[0]",
+      "match": "307쪽"
+    },
+    {
+      "file": "hyperion.ko.json",
+      "language": "ko",
+      "field": "chapters[15].aiNarrative",
+      "match": "299쪽"
+    },
+    {
+      "file": "hyperion.ko.json",
+      "language": "ko",
+      "field": "chapters[15].inspectionQuestions[1]",
+      "match": "300쪽"
+    },
+    {
+      "file": "hyperion.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "i-am-a-strange-loop.ja.json",
+      "language": "ja",
+      "field": "chapters[3].aiNarrative",
+      "match": "1ページ"
+    },
+    {
+      "file": "influence.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "influence.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[9].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "introduction-to-algorithms.en.json",
+      "language": "en",
+      "field": "chapters[0].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.en.json",
+      "language": "en",
+      "field": "chapters[0].inspectionQuestions[0]",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.hi.json",
+      "language": "hi",
+      "field": "chapters[0].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.ja.json",
+      "language": "ja",
+      "field": "chapters[0].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.ja.json",
+      "language": "ja",
+      "field": "chapters[0].inspectionQuestions[0]",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.ja.json",
+      "language": "ja",
+      "field": "chapters[23].aiNarrative",
+      "match": "1ページ"
+    },
+    {
+      "file": "introduction-to-algorithms.ja.json",
+      "language": "ja",
+      "field": "chapters[23].inspectionQuestions[0]",
+      "match": "1ページ"
+    },
+    {
+      "file": "introduction-to-algorithms.ko.json",
+      "language": "ko",
+      "field": "chapters[0].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.ko.json",
+      "language": "ko",
+      "field": "chapters[0].inspectionQuestions[0]",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "introduction-to-algorithms.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "introduction-to-algorithms.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "introduction-to-algorithms.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[25].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "land-of-lisp.ko.json",
+      "language": "ko",
+      "field": "chapters[13].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "learn-python-the-hard-way.ko.json",
+      "language": "ko",
+      "field": "chapters[51].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[31].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[36].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[42].inspectionQuestions[1]",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[43].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[44].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[53].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-you-a-haskell.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-you-a-haskell.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-you-a-haskell.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-you-a-haskell.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[12].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "learn-you-a-haskell.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "lisp-in-small-pieces.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "lisp-in-small-pieces.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "lisp-in-small-pieces.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[12].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "lisp-in-small-pieces.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "lord-of-light.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "managing-humans.ja.json",
+      "language": "ja",
+      "field": "chapters[2].inspectionQuestions[1]",
+      "match": "ページを開"
+    },
+    {
+      "file": "managing-humans.ja.json",
+      "language": "ja",
+      "field": "chapters[24].inspectionQuestions[0]",
+      "match": "ページを開"
+    },
+    {
+      "file": "managing-humans.ko.json",
+      "language": "ko",
+      "field": "chapters[2].inspectionQuestions[1]",
+      "match": "페이지를"
+    },
+    {
+      "file": "managing-humans.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "managing-humans.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "managing-humans.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[27].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "managing-humans.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[46].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "manufacturing-consent.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "manufacturing-consent.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "manufacturing-consent.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "manufacturing-consent.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[12].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "masters-of-doom.ko.json",
+      "language": "ko",
+      "field": "chapters[7].keywords[1]",
+      "match": "50쪽"
+    },
+    {
+      "file": "masters-of-doom.ko.json",
+      "language": "ko",
+      "field": "chapters[7].keySentences[0]",
+      "match": "50쪽"
+    },
+    {
+      "file": "masters-of-doom.ko.json",
+      "language": "ko",
+      "field": "chapters[22].aiNarrative",
+      "match": "400쪽"
+    },
+    {
+      "file": "masters-of-doom.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "masters-of-doom.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "masters-of-doom.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[29].aiNarrative",
+      "match": "页码"
+    },
+    {
+      "file": "meditations.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "meditations.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "meditations.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "moby-dick.ko.json",
+      "language": "ko",
+      "field": "chapters[64].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "moby-dick.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "moby-dick.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "moby-dick.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[19].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "moby-dick.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[46].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "moby-dick.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[84].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "moby-dick.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[96].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "neuromancer.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[24].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "never-split-the-difference.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "never-split-the-difference.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "nineteen-eighty-four.ja.json",
+      "language": "ja",
+      "field": "chapters[1].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "nineteen-eighty-four.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "no-more-mr-nice-guy.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "on-food-and-cooking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "on-food-and-cooking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-food-and-cooking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-food-and-cooking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-food-and-cooking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[24].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-food-and-cooking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[38].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-food-and-cooking.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[42].inspectionQuestions[1]",
+      "match": "翻到"
+    },
+    {
+      "file": "on-lisp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "on-lisp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-writing-king.ja.json",
+      "language": "ja",
+      "field": "chapters[18].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "on-writing-king.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-writing-king.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "on-writing-well.ja.json",
+      "language": "ja",
+      "field": "chapters[26].aiNarrative",
+      "match": "350ページ"
+    },
+    {
+      "file": "on-writing-well.ja.json",
+      "language": "ja",
+      "field": "chapters[26].keySentences[2]",
+      "match": "350ページ"
+    },
+    {
+      "file": "on-writing-well.ja.json",
+      "language": "ja",
+      "field": "chapters[29].aiNarrative",
+      "match": "24ページ"
+    },
+    {
+      "file": "on-writing-well.ko.json",
+      "language": "ko",
+      "field": "chapters[26].aiNarrative",
+      "match": "350쪽"
+    },
+    {
+      "file": "on-writing-well.ko.json",
+      "language": "ko",
+      "field": "chapters[26].keySentences[2]",
+      "match": "350쪽"
+    },
+    {
+      "file": "on-writing-well.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "outliers.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "pattern-recognition-and-machine-learning.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "philosophical-investigations.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "philosophical-investigations.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "player-piano.ko.json",
+      "language": "ko",
+      "field": "chapters[15].aiNarrative",
+      "match": "896쪽"
+    },
+    {
+      "file": "player-piano.ko.json",
+      "language": "ko",
+      "field": "chapters[24].aiNarrative",
+      "match": "27쪽"
+    },
+    {
+      "file": "player-piano.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].inspectionQuestions[1]",
+      "match": "翻到"
+    },
+    {
+      "file": "poetics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "practical-common-lisp.ko.json",
+      "language": "ko",
+      "field": "chapters[12].aiNarrative",
+      "match": "0 쪽"
+    },
+    {
+      "file": "practical-common-lisp.ko.json",
+      "language": "ko",
+      "field": "chapters[37].keySentences[2]",
+      "match": "페이지를"
+    },
+    {
+      "file": "practical-common-lisp.ko.json",
+      "language": "ko",
+      "field": "chapters[42].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "practical-common-lisp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "practical-common-lisp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[26].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "practical-common-lisp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[33].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "pragmatic-programmer.ko.json",
+      "language": "ko",
+      "field": "chapters[16].aiNarrative",
+      "match": "200쪽"
+    },
+    {
+      "file": "pragmatic-programmer.ko.json",
+      "language": "ko",
+      "field": "chapters[16].inspectionQuestions[1]",
+      "match": "200쪽"
+    },
+    {
+      "file": "pragmatic-programmer.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "pragmatic-programmer.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "predictably-irrational.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[9].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "predictably-irrational.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[23].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "progress-and-poverty.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rainbows-end.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "ready-player-one.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "real-world-ocaml-second-edition.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[14].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rich-dad-poor-dad.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rust-programming-language.ja.json",
+      "language": "ja",
+      "field": "chapters[37].inspectionQuestions[0]",
+      "match": "ページを開"
+    },
+    {
+      "file": "rust-programming-language.ko.json",
+      "language": "ko",
+      "field": "chapters[37].inspectionQuestions[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[21].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[40].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[42].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "secrets-javascript-ninja.ko.json",
+      "language": "ko",
+      "field": "chapters[0].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "secrets-javascript-ninja.ko.json",
+      "language": "ko",
+      "field": "chapters[13].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "security-engineering-v3.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "seeing-like-a-state.ja.json",
+      "language": "ja",
+      "field": "chapters[16].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "seeing-like-a-state.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "seeing-like-a-state.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "seeing-like-a-state.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[24].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "seeing-like-a-state.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[33].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "sicm.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "sicp.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "skunk-works.ja.json",
+      "language": "ja",
+      "field": "chapters[16].aiNarrative",
+      "match": "3ページ"
+    },
+    {
+      "file": "skunk-works.ko.json",
+      "language": "ko",
+      "field": "chapters[16].aiNarrative",
+      "match": "185쪽"
+    },
+    {
+      "file": "skunk-works.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "skunk-works.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "snow-crash.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "snow-crash.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].keySentences[2]",
+      "match": "翻开活页"
+    },
+    {
+      "file": "snow-crash.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "so-good-they-cant-ignore-you.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "software-estimation.ja.json",
+      "language": "ja",
+      "field": "chapters[15].aiNarrative",
+      "match": "300 ページ"
+    },
+    {
+      "file": "software-estimation.ja.json",
+      "language": "ja",
+      "field": "chapters[15].inspectionQuestions[0]",
+      "match": "802 ページ"
+    },
+    {
+      "file": "software-estimation.ko.json",
+      "language": "ko",
+      "field": "chapters[7].aiNarrative",
+      "match": "900쪽"
+    },
+    {
+      "file": "software-estimation.ko.json",
+      "language": "ko",
+      "field": "chapters[11].inspectionQuestions[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "software-estimation.ko.json",
+      "language": "ko",
+      "field": "chapters[15].aiNarrative",
+      "match": "250쪽"
+    },
+    {
+      "file": "software-estimation.ko.json",
+      "language": "ko",
+      "field": "chapters[15].inspectionQuestions[0]",
+      "match": "802쪽"
+    },
+    {
+      "file": "software-estimation.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "software-estimation.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "software-estimation.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "software-estimation.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "software-estimation.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[26].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "starting-strength.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "starting-strength.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[14].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "starting-strength.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[9].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "statistical-rethinking-2e.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[16].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "surveillance-capitalism.ko.json",
+      "language": "ko",
+      "field": "chapters[16].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "surveillance-capitalism.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "surveillance-capitalism.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "surveillance-capitalism.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "surveillance-capitalism.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[11].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-algorithm-design-manual.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-algorithm-design-manual.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-algorithm-design-manual.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-algorithm-design-manual.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-algorithm-design-manual.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[29].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-algorithm-design-manual.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[33].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-algorithm-design-manual.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[35].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-big-short.ja.json",
+      "language": "ja",
+      "field": "chapters[3].aiNarrative",
+      "match": "42ページ"
+    },
+    {
+      "file": "the-big-short.ko.json",
+      "language": "ko",
+      "field": "chapters[3].aiNarrative",
+      "match": "42쪽"
+    },
+    {
+      "file": "the-black-swan.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-blank-slate.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-c-programming-language-1978.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-c-programming-language-1978.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-c-programming-language-1978.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].keySentences[2]",
+      "match": "页码"
+    },
+    {
+      "file": "the-c-programming-language-1978.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-c-programming-language-1978.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[21].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-catcher-in-the-rye.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-diamond-age.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-diamond-age.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[40].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-dip.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-dip.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-enchiridion.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-go-programming-language.ko.json",
+      "language": "ko",
+      "field": "chapters[1].keySentences[2]",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-go-programming-language.ko.json",
+      "language": "ko",
+      "field": "chapters[6].inspectionQuestions[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-go-programming-language.ko.json",
+      "language": "ko",
+      "field": "chapters[14].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-go-programming-language.ko.json",
+      "language": "ko",
+      "field": "chapters[14].inspectionQuestions[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-go-programming-language.ko.json",
+      "language": "ko",
+      "field": "chapters[14].keySentences[1]",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-go-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-go-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-go-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-go-programming-language.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-goal.en.json",
+      "language": "en",
+      "field": "chapters[45].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.en.json",
+      "language": "en",
+      "field": "chapters[45].keywords[4]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.en.json",
+      "language": "en",
+      "field": "chapters[45].inspectionQuestions[1]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.hi.json",
+      "language": "hi",
+      "field": "chapters[45].aiNarrative",
+      "match": "पीडीएफ़"
+    },
+    {
+      "file": "the-goal.hi.json",
+      "language": "hi",
+      "field": "chapters[45].keywords[4]",
+      "match": "पीडीएफ़"
+    },
+    {
+      "file": "the-goal.hi.json",
+      "language": "hi",
+      "field": "chapters[45].inspectionQuestions[1]",
+      "match": "पीडीएफ़"
+    },
+    {
+      "file": "the-goal.ja.json",
+      "language": "ja",
+      "field": "chapters[45].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.ja.json",
+      "language": "ja",
+      "field": "chapters[45].keywords[4]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.ja.json",
+      "language": "ja",
+      "field": "chapters[45].inspectionQuestions[1]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.ko.json",
+      "language": "ko",
+      "field": "chapters[34].aiNarrative",
+      "match": "200쪽"
+    },
+    {
+      "file": "the-goal.ko.json",
+      "language": "ko",
+      "field": "chapters[45].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.ko.json",
+      "language": "ko",
+      "field": "chapters[45].keywords[4]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.ko.json",
+      "language": "ko",
+      "field": "chapters[45].inspectionQuestions[1]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[45].aiNarrative",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[45].keywords[4]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[45].inspectionQuestions[1]",
+      "match": "PDF"
+    },
+    {
+      "file": "the-goal.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[48].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-great-gatsby.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].keySentences[1]",
+      "match": "翻到"
+    },
+    {
+      "file": "the-great-gatsby.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-hard-thing-about-hard-things.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-hard-thing-about-hard-things.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[19].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-hard-thing-about-hard-things.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[25].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-hitchhikers-guide-to-the-galaxy.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-hitchhikers-guide-to-the-galaxy.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[14].keySentences[0]",
+      "match": "页码"
+    },
+    {
+      "file": "the-hitchhikers-guide-to-the-galaxy.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-hitchhikers-guide-to-the-galaxy.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[34].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-intelligent-investor.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-intelligent-investor.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-intelligent-investor.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-intelligent-investor.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-intelligent-investor.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-lean-startup.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-left-hand-of-darkness.ja.json",
+      "language": "ja",
+      "field": "chapters[7].aiNarrative",
+      "match": "ページを開"
+    },
+    {
+      "file": "the-little-schemer.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-little-schemer.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[23].aiNarrative",
+      "match": "页码"
+    },
+    {
+      "file": "the-martian.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-martian.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-mind-illuminated.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-mind-illuminated.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[12].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-mom-test-fulltext-2013.ja.json",
+      "language": "ja",
+      "field": "chapters[6].inspectionQuestions[0]",
+      "match": "ページを開"
+    },
+    {
+      "file": "the-mom-test-fulltext-2013.ko.json",
+      "language": "ko",
+      "field": "chapters[6].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-mom-test-fulltext-2013.ko.json",
+      "language": "ko",
+      "field": "chapters[6].inspectionQuestions[0]",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-mom-test-fulltext-2013.ko.json",
+      "language": "ko",
+      "field": "chapters[6].keySentences[1]",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-mythical-man-month.ko.json",
+      "language": "ko",
+      "field": "chapters[6].aiNarrative",
+      "match": "150쪽"
+    },
+    {
+      "file": "the-mythical-man-month.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[5].keySentences[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "the-mythical-man-month.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[7].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-mythical-man-month.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-power-of-habit.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-prince.ko.json",
+      "language": "ko",
+      "field": "chapters[13].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].inspectionQuestions[0]",
+      "match": "翻到"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[61].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[62].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-princeton-companion-to-mathematics.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[75].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[2].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[24].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[26].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[36].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[38].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[41].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[43].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-road-to-reality.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[47].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-structure-of-scientific-revolutions.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "the-structure-of-scientific-revolutions.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[6].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-structure-of-scientific-revolutions.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-structure-of-scientific-revolutions.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[17].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "the-victorian-internet.ko.json",
+      "language": "ko",
+      "field": "chapters[1].aiNarrative",
+      "match": "92쪽"
+    },
+    {
+      "file": "the-victorian-internet.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "页码"
+    },
+    {
+      "file": "the-water-knife.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[47].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-fast-and-slow.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-fast-and-slow.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[10].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-fast-and-slow.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-fast-and-slow.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[42].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-in-systems.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-in-systems.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[4].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-in-systems.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[23].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "thinking-in-systems.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "three-body-problem.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "three-body-problem.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "three-body-problem.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[39].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "traction-weinberg-mares.ko.json",
+      "language": "ko",
+      "field": "chapters[4].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "traction-weinberg-mares.ko.json",
+      "language": "ko",
+      "field": "chapters[9].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "traction-weinberg-mares.ko.json",
+      "language": "ko",
+      "field": "chapters[12].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "traction-weinberg-mares.ko.json",
+      "language": "ko",
+      "field": "chapters[13].aiNarrative",
+      "match": "페이지를"
+    },
+    {
+      "file": "traction-weinberg-mares.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[25].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "venture-deals.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "venture-deals.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "visual-complex-analysis.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[18].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "wealth-of-nations.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "wealth-of-nations.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "why-we-sleep.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[31].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "working-effectively-with-legacy-code.ko.json",
+      "language": "ko",
+      "field": "summary",
+      "match": "페이지를"
+    },
+    {
+      "file": "working-effectively-with-legacy-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "working-effectively-with-legacy-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[1].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "working-effectively-with-legacy-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[12].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "working-effectively-with-legacy-code.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[24].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "zen-and-the-art-of-motorcycle-maintenance.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "summary",
+      "match": "翻到"
+    },
+    {
+      "file": "zen-and-the-art-of-motorcycle-maintenance.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[0].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "zero-to-one.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[13].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "zero-to-one.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[15].aiNarrative",
+      "match": "翻到"
+    },
+    {
+      "file": "zero-to-one.zh-Hans.json",
+      "language": "zh-Hans",
+      "field": "chapters[20].aiNarrative",
+      "match": "翻到"
+    }
+  ]
+}

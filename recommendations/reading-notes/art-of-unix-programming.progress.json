@@ -1,0 +1,48 @@
+{
+  "workID": "OL6036022W",
+  "title": "The Art of Unix Programming",
+  "author": "Eric S. Raymond",
+  "sourceURL": "https://linuxclass.heinz.cmu.edu/doc/The-Art-of-Unix-Programming.html",
+  "edition": "Revision 1.1, Martin Tournoij reformat 15 January 2019, based on Eric S. Raymond revision 1.0 dated 19 September 2003",
+  "textSha256": "7e439c8553a3b7c601b6fcb9eb2731e9de2600604fadbdcc1d0e2876950363bf",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": false,
+    "textCharactersRead": [
+      0,
+      1165185
+    ],
+    "totalTextCharacters": 1165185,
+    "imagesRead": 18,
+    "imageCount": 18,
+    "method": "Read the whole visible text including preface, 20 chapters, footnotes, appendices A–D and revision history. Examined all 18 embedded illustrations in contact sheets; fine labels in the timesharing history diagram were not independently transcribed, so visual coverage remains limited. Reformatted mirror states text unchanged; exact equivalence to printed book not independently verified.",
+    "sourceDeleted": true
+  },
+  "notes": "Read preface and chapter 1, began chapter 2. Temporary source file /tmp/unix-book.json must be deleted after reading. Browser task 245 remains open for image examination.",
+  "publicationStatus": "local-published-and-validated",
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 20,
+  "guideHashes": {
+    "zh-Hans": "57f2c27ff0ada4d361fd79da531948375e5460c9d3ce1e6e4954b63cfec9bb46",
+    "en": "7ae2c032c951a5a0f19f619a3439c0bdaf48e0744b022ee3d80a3e3499d618ff",
+    "ja": "568eadcfe438a69b8a735af088c048f9db7ba29e67e5a7b65f2abb336f72e2ee",
+    "ko": "4a0520215cfffbbd91f121d5336c0f0960261e51da3e159d032f518971b1efcc",
+    "hi": "258cf5eaaf3fcb919692c6a359b5abd765bc92c82cda66f6285a95d4f31764be"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 100 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "validation": "Five overviews, 100 chapter pages, APIs and SHA-256 verified using localcheck.py; schema validation passed.",
+  "editorialUpdates": [
+    "2026-12-15: Expanded five-language chapter 1 with source-checked pipes, silence and clear failure examples. Local only.",
+    "2026-12-15: Expanded the history and modularity chapters in five languages with source-checked examples. Local only.",
+    "2026-12-15: Corrected Korean punctuation in expanded chapter 2. Local only.",
+    "2026-12-15: Expanded chapter 3 in five languages with the source’s record-structure and byte-stream comparison. Local only.",
+    "2026-12-15: Removed edition provenance from reader-facing guide while retaining necessary technical-era context. Local only.",
+    "2026-12-15: Expanded chapters 5–20 in five languages using concrete source-reading notes; retained historical and visual-verification qualifications. Local only."
+  ]
+}

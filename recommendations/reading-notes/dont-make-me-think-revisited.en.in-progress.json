@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "workID": "OL8578577W",
+  "language": "en",
+  "title": "Don't Make Me Think, Revisited",
+  "edition": "Steve Krug, Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability, third edition, New Riders, 2014, ISBN 9780321965516.",
+  "basis": "source",
+  "summary": "You type “New York” into a flight search and are told the destination is invalid. The system may expect an airport code, but the form has not made that clear. Steve Krug starts with moments like this: small pauses in which a person has to guess what an interface means.\n\nBased on the 2014 third edition, this guide follows his examples from a shop’s chainsaw aisle to an imagined usability test where Janice wants to build a deck but cannot understand the choices. His remedy is to watch people attempt real tasks, then use what happens to improve the design.\n\nThe book’s websites, phones and recording equipment belong to their time. A small qualitative test can uncover obstacles, not establish how everyone behaves; accessibility also calls for disabled people’s participation and assessment against current standards.",
+  "keyPoints": [
+    "Make location, available actions and next steps clear.",
+    "Observe real tasks rather than treating team preferences as universal.",
+    "Test early and repeatedly, then fix serious observed problems.",
+    "Consider mobile space, speed and the discoverability of controls.",
+    "Answer people honestly and include accessibility and freedom from manipulation in design."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Preface: About This Edition",
+      "readingGoal": "Place the third edition and its examples in context.",
+      "aiNarrative": "A campaign website shown in its 1999 and later forms looks like a small history of the Web. Krug returns for a third edition as websites and phones are changing around his earlier books.\n\nHe acknowledges that the screenshots will date. Their usefulness lies in the problems they expose, not in preserving a particular visual style.\n\nThis guide follows the 2014 third edition. Treat each old interface as a photograph from its time, then ask whether the underlying difficulty still appears today.",
+      "keySentences": [
+        "The third edition discusses mobile use.",
+        "Examples belong to a particular period.",
+        "The problem matters more than copying an old layout."
+      ],
+      "keywords": [
+        "third edition",
+        "history",
+        "mobile",
+        "examples"
+      ],
+      "inspectionQuestions": [
+        "Which interface habits have changed since 2014?",
+        "Which underlying difficulties remain?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Introduction: Read Me First",
+      "readingGoal": "Understand the author’s perspective and the limits of rules.",
+      "aiNarrative": "Krug works as a usability consultant, watching people try to accomplish things and listening to their thoughts. The product is being examined, not the person using it.\n\nHis conversational book combines brief examples and jokes with practical advice. He also acknowledges that context makes rigid rules unreliable.\n\nHis experience is a starting point for observation, not a description of every user. Keep your own audience and tasks in view as you read.",
+      "keySentences": [
+        "Usability concerns whether people can accomplish tasks.",
+        "Context affects design decisions.",
+        "Experience should lead to observation, not replace it."
+      ],
+      "keywords": [
+        "usability",
+        "observation",
+        "context",
+        "consulting"
+      ],
+      "inspectionQuestions": [
+        "What are people trying to accomplish in your product?",
+        "Who might approach it differently from your team?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1: Don’t Make Me Think",
+      "readingGoal": "Notice questions an interface needlessly creates.",
+      "aiNarrative": "“Jobs” gives a visitor a clear clue; the author’s invented “Job-o-Rama” invites a pause. Those little question marks may not make someone leave immediately, but they take attention away from the task.\n\nIn one flight form, Boston becomes BOS and a New York abbreviation is rejected only after submission. Another design offers recognizable city and airport choices while the person types.\n\nThe title is not a ban on thoughtful decisions. The aim is to remove guessing that clear labels, visible controls and timely feedback could prevent.",
+      "keySentences": [
+        "Ambiguous names and controls create uncertainty.",
+        "Timely feedback helps people confirm an input.",
+        "Necessary decisions still deserve thought."
+      ],
+      "keywords": [
+        "labels",
+        "clickability",
+        "feedback",
+        "unnecessary effort"
+      ],
+      "inspectionQuestions": [
+        "Which label on your page asks people to guess?",
+        "Which decisions require thought, and which questions could be removed?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2: How We Really Use the Web",
+      "readingGoal": "Explore scanning, satisficing and muddling through.",
+      "aiNarrative": "A team may expect visitors to read an entire page. Someone trying to book a trip may instead scan for a promising link, click it and backtrack if necessary.\n\nKrug borrows the idea of satisficing: under constraints, people may try the first plausible option. He also sees people use the Web successfully without understanding the distinction between a browser and a search engine.\n\nThis is not a claim that nobody reads or compares. A long article or consequential purchase may invite careful attention; design for the actual situation rather than blaming people for taking another route.",
+      "keySentences": [
+        "People scan or read according to the task.",
+        "A plausible first choice can save effort.",
+        "Muddling through is not a lack of intelligence."
+      ],
+      "keywords": [
+        "scanning",
+        "satisficing",
+        "muddling through",
+        "context"
+      ],
+      "inspectionQuestions": [
+        "When would your users compare carefully?",
+        "How might they work around your intended path?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3: Billboard Design 101",
+      "readingGoal": "Use conventions and hierarchy to make content easier to find.",
+      "aiNarrative": "Even without reading Japanese, a visitor can often identify navigation and search on the Japanese news page Krug shows. Familiar conventions save people from relearning the interface.\n\nHe also enjoys a Harlem jazz site that lets visitors explore a group photograph, while providing conventional lists by musician, instrument and style. Creativity comes with another way in.\n\nHeadings, spacing and grouping can reveal relationships; when everything shouts, nothing stands out. Conventions are useful, but an innovation can be worthwhile when its value and operation are clear.",
+      "keySentences": [
+        "Conventions reduce the effort of learning.",
+        "Visual hierarchy should reflect relationships.",
+        "An inventive interaction still needs to be understandable."
+      ],
+      "keywords": [
+        "conventions",
+        "visual hierarchy",
+        "clickability",
+        "scannable text"
+      ],
+      "inspectionQuestions": [
+        "Does the most important information stand out?",
+        "Is there an understandable alternative to your novel interaction?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4: Animal, Vegetable, or Mineral?",
+      "readingGoal": "Compare the number of clicks with the uncertainty of each choice.",
+      "aiNarrative": "Buying office equipment, Krug is asked to choose “Home” or “Office”—although he works at home. The buttons are easy to press; knowing which one applies is harder.\n\nHe argues that several clear choices can be easier than one ambiguous choice. The “scent” of information is the reassurance that each link is taking a person closer to the goal.\n\nHis example of timely help is London’s “LOOK RIGHT” marking at the curb. Repetition, slow loading and costly actions can change the tradeoff, so click count is not irrelevant either.",
+      "keySentences": [
+        "Clear choices reduce uncertainty.",
+        "Brief help works best where it is needed.",
+        "Repeated actions and loading time affect the cost of clicks."
+      ],
+      "keywords": [
+        "information scent",
+        "choices",
+        "timely help",
+        "interaction cost"
+      ],
+      "inspectionQuestions": [
+        "Which choice makes people unsure where they belong?",
+        "What delay or repetition does an extra step introduce?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5: Omit Needless Words",
+      "readingGoal": "Remove filler while keeping useful information.",
+      "aiNarrative": "A survey introduces itself at length, burying two useful facts: it takes only a few minutes, and people needing a response should contact customer service. Krug edits away what does not help.\n\nHis dramatic suggestion to halve the words and halve them again is a provocation, not a fixed quota. He criticizes self-congratulatory welcomes and unnecessary instructions, not the length of every news article.\n\nAn explanation may be essential when a decision is complicated or its consequences matter. Before deleting, ask who needs the sentence and what it helps them do.",
+      "keySentences": [
+        "Remove words that do no useful work.",
+        "The halving slogan is not a mandatory quota.",
+        "Keep necessary context and help."
+      ],
+      "keywords": [
+        "concise writing",
+        "filler",
+        "survey",
+        "instructions"
+      ],
+      "inspectionQuestions": [
+        "Which sentence repeats what the page already shows?",
+        "Who might lose important information if it disappeared?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6: Street Signs and Breadcrumbs",
+      "readingGoal": "Help people find things and understand where they are.",
+      "aiNarrative": "Imagine looking for a chainsaw in a department store: you scan department signs, inspect an aisle and perhaps ask a clerk. On a website, categories and search serve similar roles, but links can drop you into a place without the cues of physical space.\n\nKrug looks at site identity, search, page names, local navigation and the current-location indicator. His “trunk test” imagines being deposited on a deep page and trying to identify where you are and what you can do.\n\nBreadcrumbs can show a hierarchy, but they do not repair confusing navigation by themselves. A link and its destination should also use closely matching names so the visitor recognizes the arrival.",
+      "keySentences": [
+        "Navigation reveals content as well as routes.",
+        "Deep pages need orientation too.",
+        "Link names should match their destinations."
+      ],
+      "keywords": [
+        "navigation",
+        "page name",
+        "breadcrumbs",
+        "trunk test"
+      ],
+      "inspectionQuestions": [
+        "Can a person arriving from search tell where they are?",
+        "Which link name differs confusingly from the page it opens?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7: The Big Bang Theory of Web Design",
+      "readingGoal": "Make the site’s purpose clear to a first-time visitor.",
+      "aiNarrative": "The home page is contested territory: departments want promotions, while visitors may be looking for a telephone number or parking details. A university-site cartoon shows how little those priorities can overlap.\n\nKrug worries that a busy page may fail to answer what the site is, what it offers and why someone should stay. He points to the Kickstarter site of the time, where an unfamiliar model gets space for an explanation.\n\nMany people enter through search or a shared article rather than the home page, so deeper pages also need identity and context. Explain enough to orient people without treating a particular word count as a rule.",
+      "keySentences": [
+        "A home page should convey the site’s purpose.",
+        "Internal promotions can crowd out user tasks.",
+        "Deep entry points need context too."
+      ],
+      "keywords": [
+        "home page",
+        "purpose",
+        "entry point",
+        "priorities"
+      ],
+      "inspectionQuestions": [
+        "Can a newcomer explain what this site offers?",
+        "Which promotion displaces an important user task?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8: The Farmer and the Cowman Should Be Friends",
+      "readingGoal": "Turn preference battles into questions about a specific task.",
+      "aiNarrative": "One colleague hates pull-down menus; another likes the space they save. The imaginary average user is invoked, but the meeting is no closer to a decision.\n\nDesigners, developers and business colleagues may bring different concerns, though a job title never determines a person’s preferences. A better question asks whether this particular menu helps these people do this task.\n\nPut a sketch or working version in front of participants and watch. Testing does not end every disagreement, but it gives the team something that happened to discuss together.",
+      "keySentences": [
+        "Personal preferences do not represent everyone.",
+        "Evaluate a design in its actual context.",
+        "Shared observation can ground a team discussion."
+      ],
+      "keywords": [
+        "team debate",
+        "average user",
+        "task",
+        "observation"
+      ],
+      "inspectionQuestions": [
+        "Which recent argument was mainly about preference?",
+        "What task could help the team investigate it?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9: Usability Testing on 10 Cents a Day",
+      "readingGoal": "Run small qualitative tests and understand their limits.",
+      "aiNarrative": "A focus group discusses opinions; a usability test watches someone attempt a task. In Krug’s imagined session, Janice wants to find someone to build a deck but cannot tell “RFP” from “fixed price,” which does not mean what she assumes.\n\nThe facilitator invites her to think aloud without immediately supplying hints. Afterwards observers compare serious problems they actually saw and agree what to fix and who will do it.\n\nThree participants per round and one morning a month are his practical suggestions, not guarantees. Domain expertise, disability and other differences affect what is found; obtain recording consent and do not treat a small sample as a population statistic.",
+      "keySentences": [
+        "Usability tests observe tasks; focus groups discuss opinions.",
+        "Facilitators should avoid leading and make participants comfortable.",
+        "Small tests uncover problems but cannot establish prevalence."
+      ],
+      "keywords": [
+        "qualitative testing",
+        "think aloud",
+        "participants",
+        "prioritization"
+      ],
+      "inspectionQuestions": [
+        "What realistic task can you give without suggesting the answer?",
+        "Whose experience is missing, and what can this sample not prove?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10: Mobile",
+      "readingGoal": "Balance small screens, speed and discoverable controls.",
+      "aiNarrative": "On his phone, Krug reads two paragraphs of a story, waits for another page and scrolls past the same photo again. Saving screen space has shifted the cost onto the reader.\n\nHe demonstrates the list app Clear: even after a polished tutorial, a volunteer in his demonstrations struggles to navigate its levels and create a trip list. An elegant gesture can still be hard to discover or remember.\n\nThe book’s 2014 devices and recording constraints have changed. The lasting questions are whether people can reach needed content, recognize actions and complete tasks under different network and accessibility conditions.",
+      "keySentences": [
+        "Small screens require prioritization without arbitrary loss of access.",
+        "Gestures need to be discoverable, learnable and memorable.",
+        "The technical examples reflect 2014."
+      ],
+      "keywords": [
+        "mobile",
+        "tradeoffs",
+        "gestures",
+        "performance"
+      ],
+      "inspectionQuestions": [
+        "How often must someone wait or search to finish a common task?",
+        "What alternative exists for someone who cannot use a gesture?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11: Usability as Common Courtesy",
+      "readingGoal": "Consider how a service earns or spends goodwill.",
+      "aiNarrative": "With an airline strike possible, Krug visits the carrier’s website looking for information about his flight. He finds ordinary promotions instead. He does not know why the company is silent, but his urgent question remains unanswered.\n\nHe imagines a reservoir of goodwill: hidden charges, unnecessary personal questions and unrecoverable errors can drain it; candor, saved steps and clear recovery can replenish it.\n\nThe reservoir is a metaphor, not an instrument measuring everyone’s feelings. People bring different circumstances and may have no alternative service, which makes honest, timely information especially valuable.",
+      "keySentences": [
+        "Transparency and recovery can affect trust.",
+        "The same obstacle affects people differently.",
+        "The goodwill reservoir is a metaphor."
+      ],
+      "keywords": [
+        "trust",
+        "transparency",
+        "recovery",
+        "circumstances"
+      ],
+      "inspectionQuestions": [
+        "What does someone in a hurry most need to know?",
+        "After an error, can they understand and recover?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12: Accessibility and You",
+      "readingGoal": "See accessibility as whether people can actually use the product.",
+      "aiNarrative": "Krug notices a Chicago taxi notice with Braille embossed on a transparent overlay above printed text. The arrangement gives both sets of characters space and suggests a more thoughtful design than assuming one audience must lose.\n\nHe describes how screen-reader users can move quickly through headings and links, and lists fundamentals such as appropriate alternative text, form labels, keyboard access and contrast. Automated checkers find some issues, not the whole experience.\n\nTesting with a general audience does not replace participation by disabled people, and a short checklist does not establish compliance with current standards. Evaluate the actual product with relevant assistive technologies and users.",
+      "keySentences": [
+        "Accessibility affects equal access to content and actions.",
+        "Automated checks cannot find every issue.",
+        "Include disabled people and evaluate against current standards."
+      ],
+      "keywords": [
+        "accessibility",
+        "screen reader",
+        "keyboard",
+        "alternative text"
+      ],
+      "inspectionQuestions": [
+        "Can someone complete the same task without a mouse?",
+        "Who participated in accessibility testing, and what remains unchecked?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 13: Guide for the Perplexed",
+      "readingGoal": "Build support for usability and resist manipulative design.",
+      "aiNarrative": "If an organization does not yet value usability, Krug suggests inviting decision-makers to observe a test or showing a brief clip with the participant’s permission. Seeing an actual obstacle can give a team a shared starting point.\n\nHe distinguishes helping someone decide from deceiving them. On an illustrated download page, several prominent “download” buttons lead away from the intended file and may install unwanted software.\n\nHis final reminders include legible contrast and form labels that remain available. He also leaves room to bend a rule for a reason: understand the person’s goal and the consequences, then test the choice.",
+      "keySentences": [
+        "Observation can build shared support.",
+        "Persuasion and deceptive manipulation are different.",
+        "Evaluate rules in context and test the consequences."
+      ],
+      "keywords": [
+        "organizational support",
+        "advocacy",
+        "deceptive design",
+        "judgment"
+      ],
+      "inspectionQuestions": [
+        "How can your team see a real user struggle?",
+        "Could any design choice lead someone into an action they did not intend?"
+      ],
+      "estimatedMinutes": 12,
+      "structure": []
+    }
+  ]
+}

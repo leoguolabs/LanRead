@@ -1,0 +1,43 @@
+{
+  "workID": "OL5857527W",
+  "title": "Dive Into Python",
+  "author": "Mark Pilgrim",
+  "edition": "Dive Into Python 5.4 draft, May 20 2004, prepublication PDF",
+  "sourceURL": "https://gawron.sdsu.edu/compling/tools/diveintopython-5.4/diveintopython.pdf",
+  "sourceSha256": "39ac57bdefc1135048ba5afed7b3acaebef9f8542389dad51f48490e920cdbbc",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": false,
+    "method": "Read extracted text of 2004-05-20 draft 5.4 in full, including contents, 18 chapters, footnotes and appendices A–H. Inspected all 12 distinct embedded numbered/note icons and visually checked five sample pages; pypdf reports duplicate resource keys and code layout / icon-to-code mapping was not visually checked page by page. This early draft is not a verified Apress final edition.",
+    "sourceDeleted": true
+  },
+  "readingNotesFile": "recommendations/reading-notes/dive-into-python.notes.md",
+  "publicationStatus": "local-published-and-validated",
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 18,
+  "guideHashes": {
+    "zh-Hans": "38af3b82a5306ee14872d9bee80380a18a939fa0019df6fd015c6631a613b4d0",
+    "en": "822f8cd0aece6b6d7b5d3209181cde4198cb56d6513ab50ab72484f575647194",
+    "ja": "4eb3fa6b35635ca1b23cbe27f9523dd03b1629cb34e85ee4318173899ab028e6",
+    "ko": "c2814c3e2833f17789a2ad1e95c37a6155dcc443e257508e17071bb1b93a7492",
+    "hi": "d1814914cf10a4c7380f6a4ddac1b596e872fb80a6d8f6536d212947f11ef49f"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 90 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "validation": "5 overviews, 90 chapter pages, API responses and SHA-256 verified using localcheck.py; publish_batch.py schema validation passed.",
+  "editorialUpdates": [
+    "2026-12-15: Expanded testing chapters in five languages using retained full-reading notes; separated independent examples from round trips and preserved historical performance limits. Local only.",
+    "2026-12-15: Corrected Korean punctuation. Local only.",
+    "2026-12-15: Removed repeated round-trip explanation after expansion, retaining independent test examples. Local only.",
+    "2026-12-15: Reworked the opening in five languages around interpreter selection and interactive experiments, avoiding edition-position detail. Local only.",
+    "2026-12-15: Expanded chapter 2 in five languages with the source’s direct-run versus import example. Local only.",
+    "2026-12-15: Removed redundant introductory explanation after expansion. Local only.",
+    "2026-12-15: Removed edition provenance from reader-facing guide while retaining necessary technical-era context. Local only.",
+    "2026-12-15: Expanded fourteen short chapters in five languages with concrete behaviors from the reading record; retained Python 2 and incomplete visual verification qualifications. Local only."
+  ]
+}

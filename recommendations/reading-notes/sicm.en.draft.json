@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "workID": "OL16797774W",
+  "language": "en",
+  "title": "Structure and Interpretation of Classical Mechanics",
+  "edition": "Gerald Jay Sussman and Jack Wisdom with Meinhard E. Mayer, MIT Press, first edition, 2001. Based on the authors’ online first edition.",
+  "basis": "source",
+  "summary": "Can programming help us understand classical mechanics more clearly? Gerald Jay Sussman and Jack Wisdom begin with a juggler’s pin, a tumbling book and a driven pendulum. They build Lagrangian and Hamiltonian mechanics, then use computation to explore resonance, chaos and perturbation. Scheme programs make the mathematical constructions explicit and let readers investigate particular trajectories.\n\nThis is a book for readers willing to work through the mathematics. Calculus, linear algebra and some mechanics help, as does programming experience. The first edition has six main chapters and two appendices on Scheme and notation. This guide follows that edition. Its numerical plots and approximate models are most useful when read with their assumptions in view.",
+  "keyPoints": [
+    "Action, constraints and symmetry allow motion to be described in coordinates suited to the problem.",
+    "Hamiltonian mechanics places trajectories in phase space, where conservation, resonance and chaos can be studied.",
+    "Computation supports derivation and exploration, while numerical plots need careful interpretation.",
+    "Canonical transformations and perturbation methods can simplify a problem within their domains of validity."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "1. A juggler’s pin and the action",
+      "readingGoal": "See how paths, constraints and symmetry lead to Lagrange’s equations.",
+      "keySentences": [
+        "A physical path makes the action stationary under the permitted small variations.",
+        "A suitable coordinate choice can account for constraints.",
+        "Symmetry can reveal conserved quantities."
+      ],
+      "keywords": [
+        "action",
+        "Lagrangian",
+        "Euler–Lagrange equation",
+        "constraints",
+        "symmetry"
+      ],
+      "inspectionQuestions": [
+        "How does treating a juggling pin as one constrained body simplify the problem?",
+        "What would you vary to check whether a path makes the action stationary?"
+      ],
+      "aiNarrative": "A juggling pin flies through the air. Every piece of it moves, but the pieces cannot drift apart. Instead of tracking each particle and repeatedly enforcing that restriction, the authors describe the configuration of the whole pin with a small set of coordinates.\n\nThey then compare paths joining fixed endpoints. Integrating the Lagrangian along a path gives its action. On a physical path, the first change in action vanishes for the allowed variations. Stationary does not always mean minimum. From this condition the authors derive the Euler–Lagrange equations and implement the operation in Scheme.\n\nFree particles, double pendulums and a moving pivot show how the choice of coordinates shapes a calculation. Lagrange multipliers can also recover forces that maintain constraints. The chapter closes by connecting continuous symmetry with conserved quantities and asking readers to compare different numerical approaches to a pendulum.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2. The tumbling book and the Moon",
+      "readingGoal": "Study rigid rotation, stability and spin–orbit coupling.",
+      "keySentences": [
+        "The inertia tensor describes how mass distribution affects rotation.",
+        "Rotation about the intermediate principal axis is unstable to small disturbances in the ideal model.",
+        "The nearly synchronous Moon also librates."
+      ],
+      "keywords": [
+        "inertia tensor",
+        "principal axes",
+        "Euler angles",
+        "angular momentum",
+        "libration"
+      ],
+      "inspectionQuestions": [
+        "Why can a book flip when tossed about its intermediate principal axis?",
+        "If the Moon turns approximately once per orbit, why does its visible face still appear to shift slightly?"
+      ],
+      "aiNarrative": "Toss a book while making it spin. In the ideal rigid-body model, rotation about an axis of largest or smallest principal inertia can be stable. A small disturbance to rotation about the intermediate axis can instead make the book tumble. The authors use this familiar experiment to open a study of rigid bodies.\n\nThey separate motion of the center of mass from rotation around it, then introduce the inertia tensor. Angular momentum and angular velocity need not point in the same direction. With no external torque, the body-frame motion can be studied through intersections of an energy ellipsoid and an angular-momentum sphere. A spinning top brings precession and nutation into view.\n\nThe chapter then follows gravity’s torque on an extended body. The Moon’s rotation is close to synchronous, yet optical and physical librations change what we see. A simplified spin–orbit model also illustrates motion like that of Hyperion. Euler angles, rotation vectors and quaternions offer different ways to describe orientation.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3. Watching motion in phase space",
+      "readingGoal": "Use Hamilton’s equations and sections to study regular and chaotic motion.",
+      "keySentences": [
+        "A locally invertible momentum–velocity relation permits the Legendre transform used here.",
+        "The pendulum’s phase portrait separates oscillation from rotation.",
+        "Finite numerical plots suggest behavior but do not alone prove its long-term character."
+      ],
+      "keywords": [
+        "Hamiltonian",
+        "conjugate momentum",
+        "Poisson bracket",
+        "Poincaré section",
+        "Lyapunov exponent"
+      ],
+      "inspectionQuestions": [
+        "Why can recording a driven pendulum once per drive period reveal islands and scattered points?",
+        "How can you investigate whether nearby trajectories separate because of the dynamics?"
+      ],
+      "aiNarrative": "A pendulum can be described with angle and velocity, or with angle and conjugate momentum. When the momentum–velocity relation can be inverted locally, a Legendre transform gives a Hamiltonian description. The authors also introduce the Poisson bracket as a way to calculate how phase-space quantities change.\n\nFor an undriven pendulum, contours of constant energy separate swinging from full rotation. Add periodic driving and record the state once per drive cycle. Regular curves, resonance islands and scattered regions can now share a single section. The Hénon–Heiles model extends the investigation to a system with two degrees of freedom.\n\nThe authors compare nearby trajectories and use tangent vectors and Lyapunov exponents to study separation. A cloud of initial states can stretch and shear while Hamiltonian flow preserves its phase-space volume. The numerical plots are invitations to investigate, not proofs of what every trajectory does forever.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4. At the edge of regular motion",
+      "readingGoal": "Follow fixed points and invariant curves as a system is perturbed.",
+      "keySentences": [
+        "Linearization describes local behavior near a fixed point, with limits for nonlinear stability.",
+        "Stable and unstable manifolds can intersect in a homoclinic tangle.",
+        "Under suitable conditions, some invariant curves survive a small perturbation."
+      ],
+      "keywords": [
+        "fixed point",
+        "stable manifold",
+        "resonance island",
+        "invariant curve",
+        "KAM theory"
+      ],
+      "inspectionQuestions": [
+        "What can happen to a family of resonant orbits when periodic driving is added?",
+        "What can the order in which points visit a section tell you about a curve’s breakup?"
+      ],
+      "aiNarrative": "Photograph an undriven pendulum at regular intervals. Some trajectories leave a finite set of repeating points. Others gradually fill a curve. Add a weak periodic drive and the picture changes: islands appear near resonances, while a thin chaotic region may form near the old separatrix.\n\nThe authors linearize near fixed points and then follow their stable and unstable manifolds. In the driven example, the manifolds can cross repeatedly and form a homoclinic tangle. The two families have distinct meanings: one approaches the fixed point forward in time, the other backward.\n\nSome regular motion survives. KAM theory describes the survival of certain invariant curves under sufficiently small perturbations and appropriate conditions. Using the standard map, the authors examine a curve associated with the golden number and follow changes in the order of its points. Their numerical breakup value belongs to that example, not every dynamical system.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5. Changing the coordinates",
+      "readingGoal": "Learn how canonical transformations simplify a problem while preserving its dynamics.",
+      "keySentences": [
+        "A canonical change of coordinates requires the corresponding Hamiltonian to transform appropriately.",
+        "Hamiltonian time evolution gives a family of symplectic maps.",
+        "Generating functions and Hamilton–Jacobi solutions can have local or branch limitations."
+      ],
+      "keywords": [
+        "canonical transformation",
+        "symplectic structure",
+        "generating function",
+        "action–angle variables",
+        "Hamilton–Jacobi equation"
+      ],
+      "inspectionQuestions": [
+        "Which conserved quantity becomes easier to see when a central-force problem is written in polar coordinates?",
+        "Why must a rotating coordinate system also change the Hamiltonian?"
+      ],
+      "aiNarrative": "The same motion can look difficult in one coordinate system and simple in another. In a central-force problem, polar coordinates make an angle absent from the Hamiltonian. Its conjugate momentum, angular momentum, is then visibly conserved. Canonical transformations formalize such changes while retaining Hamilton’s equations.\n\nThe authors examine Poisson brackets, phase-space volume and symplectic structure. A rotating frame shows why a time-dependent transformation also needs a Hamiltonian correction. Generating functions provide one way to construct transformations. For the oscillator, suitable action–angle variables make the action constant and the angle advance uniformly.\n\nHamilton–Jacobi theory seeks a generating function that simplifies the motion further. In the book’s bound Kepler example, the chosen variables leave just one angle advancing. Lie transforms and Lie series prepare the ground for perturbation theory. Singular charts, branch choices and equations without explicit solutions limit what a particular construction can do.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6. When a small perturbation matters",
+      "readingGoal": "Explore canonical perturbation theory through pendulums and resonances.",
+      "keySentences": [
+        "Perturbation theory relates a problem to a nearby solvable system.",
+        "Small denominators can spoil an approximation near resonance.",
+        "Resonance overlap gives an estimate of large-scale chaos, not a universal exact threshold."
+      ],
+      "keywords": [
+        "perturbation theory",
+        "secular terms",
+        "small denominators",
+        "nonlinear resonance",
+        "resonance overlap"
+      ],
+      "inspectionQuestions": [
+        "Why can a rotor be a useful approximation to a fast pendulum but a poor one for a swinging pendulum?",
+        "Why does an approximate stability boundary for an inverted pendulum have a limited range?"
+      ],
+      "aiNarrative": "Imagine a rotor that spins freely, then add gravity. Can the easy rotor solution approximate a pendulum? In the book’s examples it works for circulation sufficiently far from the separatrix. Inside the swinging region the character of the orbit has changed, and the same approximation fails.\n\nA good short-term answer can also drift over time. The authors adjust the frequency to remove a secular term in their example. With several degrees of freedom, combinations of frequencies introduce small denominators near resonance. The authors retain the slow resonant term and construct a local model that often resembles a pendulum.\n\nComparisons with driven-pendulum sections show both the main islands captured by the approximation and the secondary islands and chaos it misses. The resonance-overlap criterion estimates when large chaotic regions may connect. Finally, a rapidly vibrating support can make the inverted pendulum linearly stable in a suitable range, while the book’s approximate boundary misses another instability at high amplitude.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix: Scheme",
+      "readingGoal": "Read the language used for the book’s calculations.",
+      "keySentences": [
+        "Scheme builds calculations from expressions and procedures.",
+        "A procedure can accept or return another procedure.",
+        "Lists, vectors and quotation help represent data and expressions."
+      ],
+      "keywords": [
+        "Scheme",
+        "procedure",
+        "lambda",
+        "recursion",
+        "list"
+      ],
+      "inspectionQuestions": [
+        "How does a procedure that returns a procedure express function composition?",
+        "Why quote an expression when you want to inspect its form rather than evaluate it?"
+      ],
+      "aiNarrative": "The formulas throughout the book often sit beside rows of parentheses. This appendix starts with procedure calls, then introduces lambda, definitions, conditionals, recursion and local bindings. Procedures can accept and return other procedures, so function composition has a direct expression in code.\n\nThe authors also introduce lists, vectors and quoted symbols. The appendix gives readers a starting point for following the examples. Running the book’s programs also requires understanding the Scmutils environment used by the authors.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix: the authors’ notation",
+      "readingGoal": "Learn the function, tuple and derivative notation used throughout the book.",
+      "keySentences": [
+        "A function and its value at an argument are distinct objects.",
+        "The structure of up and down tuples determines the operations defined on them.",
+        "Derivatives of structured inputs and outputs have their own structure."
+      ],
+      "keywords": [
+        "function composition",
+        "up tuple",
+        "down tuple",
+        "contraction",
+        "structured derivative"
+      ],
+      "inspectionQuestions": [
+        "How does the distinction between up and down tuples affect multiplication?",
+        "In Df(x), which symbol names a function and which expression gives a value?"
+      ],
+      "aiNarrative": "Some of the book’s equations look unfamiliar because of their notation. The authors distinguish a function f from its value f(x), explain function composition and arithmetic, and connect each idea to Scheme.\n\nUp and down tuples represent coordinates, momenta and nested structures. Compatible tuples can contract, but parentheses matter in general tuple multiplication. The appendix finishes with derivatives of functions with multiple or structured arguments, a helix and chain-rule exercises. It is a useful place to return when a symbol in the main text becomes hard to parse.",
+      "estimatedMinutes": 6,
+      "structure": []
+    }
+  ]
+}

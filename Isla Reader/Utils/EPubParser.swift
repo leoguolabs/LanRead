@@ -1646,7 +1646,7 @@ class EPubParser {
     
     // MARK: - 章节解析
     
-    private static func parseChapters(spineItems: [String], manifestMap: [String: String], baseURL: URL, tocEntries: [TOCEntry], coverId: String?) throws -> (chapters: [Chapter], hrefToChapterIndex: [String: Int]) {
+    private static func parseChapters(spineItems: [String], manifestMap: [String: String], baseURL: URL, tocEntries: [TOCEntry], coverId: String?, skipCovers: Bool = true) throws -> (chapters: [Chapter], hrefToChapterIndex: [String: Int]) {
         DebugLogger.info("EPubParser: 开始解析章节")
         DebugLogger.info("EPubParser: Spine中有 \(spineItems.count) 个项目")
         DebugLogger.info("EPubParser: Manifest中有 \(manifestMap.count) 个项目")
@@ -1667,6 +1667,7 @@ class EPubParser {
         
         var chapters: [Chapter] = []
         var hrefToChapterIndex: [String: Int] = [:]
+        var skippedCoverCount = 0
         
         for idref in spineItems {
             guard let href = manifestMap[idref] else {
@@ -1698,7 +1699,8 @@ class EPubParser {
                 }
             }
             
-            if shouldSkipChapter(title: chapterTitle, href: normalizedHref, idref: idref, coverId: coverId) {
+            if skipCovers && shouldSkipChapter(title: chapterTitle, href: normalizedHref, idref: idref, coverId: coverId) {
+                skippedCoverCount += 1
                 DebugLogger.info("EPubParser: 跳过封面类章节 - \(chapterTitle ?? fileName)")
                 continue
             }
@@ -1707,6 +1709,7 @@ class EPubParser {
             
             do {
                 let htmlContent = try String(contentsOf: chapterURL, encoding: .utf8)
+                guard !htmlContent.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { continue }
                 let chapterContent = cleanHTML(htmlContent)
                 
                 // 如果TOC中没有找到，尝试从HTML提取
@@ -1717,7 +1720,8 @@ class EPubParser {
                 // 如果还是没有，使用默认标题
                 let finalTitle = chapterTitle ?? "Chapter \(chapters.count + 1)"
                 
-                if shouldSkipChapter(title: finalTitle, href: normalizedHref, idref: idref, coverId: coverId) {
+                if skipCovers && shouldSkipChapter(title: finalTitle, href: normalizedHref, idref: idref, coverId: coverId) {
+                    skippedCoverCount += 1
                     DebugLogger.info("EPubParser: 解析后跳过封面类章节 - \(finalTitle)")
                     continue
                 }
@@ -1749,6 +1753,11 @@ class EPubParser {
             }
         }
         
+        if skippedCoverCount > 0 && skippedCoverCount == spineItems.count {
+            return try parseChapters(spineItems: spineItems, manifestMap: manifestMap, baseURL: baseURL,
+                                     tocEntries: tocEntries, coverId: coverId, skipCovers: false)
+        }
+        guard !chapters.isEmpty else { throw EPubParseError.noReadableChapters }
         return (chapters, hrefToChapterIndex)
     }
     
@@ -2111,6 +2120,7 @@ class EPubParser {
 enum EPubParseError: Error, LocalizedError {
     case invalidContainer
     case invalidOPF
+    case noReadableChapters
     case fileNotFound
     case unsupportedFormat
     
@@ -2120,6 +2130,8 @@ enum EPubParseError: Error, LocalizedError {
             return NSLocalizedString("library.import.error.epub.invalid_container", comment: "")
         case .invalidOPF:
             return NSLocalizedString("library.import.error.epub.invalid_opf", comment: "")
+        case .noReadableChapters:
+            return NSLocalizedString("library.import.error.epub.no_readable_chapters", comment: "")
         case .fileNotFound:
             return NSLocalizedString("library.import.error.epub.file_not_found", comment: "")
         case .unsupportedFormat:

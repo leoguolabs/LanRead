@@ -1,0 +1,37 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "第二卷第 7 章 · 电场里的网格和盐水",
+    "keywords": ["边界值问题", "复变函数", "等离子体振荡", "德拜屏蔽"],
+    "inspectionQuestions": ["带电粒子会响应电势，粒子的重新分布又会改变电势，怎样让两者互相一致？", "为什么周期性金属网格造成的电场起伏，离网格远一些会减弱？"],
+    "keySentences": ["导体上的电荷分布未知时，电场往往需要结合边界条件求解。", "简单等离子体中的电子位移与恢复力可以产生集体振荡。", "电解质中的离子重新分布能在一定距离尺度上屏蔽电荷的作用。"],
+    "aiNarrative": "导体表面会出现多少感应电荷，往往正是我们要找的答案。费曼把静电问题转成边界值问题：先问电势在边界上必须满足什么，再寻找符合条件的解。二维问题里，复变函数还可以帮忙生成相互垂直的等势线和场线。\n\n换到等离子体，让较轻的电子整体偏离原位，电场会把它们拉回来。电子可能越过平衡位置，于是出现集体振荡。这里的推论建立在简化模型上，不能直接覆盖所有实际等离子体。\n\n再把带电物体放进电解质。附近离子受电势影响而重新分布，新的分布又会改变电势；两边必须彼此一致。在小电势近似下，影响会在德拜长度的尺度上减弱。书中还考察周期性金属网格：离开网格，细密的空间起伏逐渐衰减，屏蔽因而变得可以理解。"
+  },
+  "en": {
+    "chapterTitle": "Volume II, Chapter 7 · Grids and salt water in an electric field",
+    "keywords": ["boundary-value problem", "complex functions", "plasma oscillation", "Debye screening"],
+    "inspectionQuestions": ["Charged particles respond to potential, while their redistribution changes that potential. How can the two be made consistent?", "Why do field variations created by a periodic metal grid weaken farther away from it?"],
+    "keySentences": ["When induced surface charge is unknown, electric fields often require a boundary-value solution.", "In a simple plasma, electron displacement and a restoring electric force can produce collective oscillations.", "Redistribution of ions in an electrolyte can screen a charge over a characteristic distance."],
+    "aiNarrative": "How much charge appears on a conductor’s surface may be exactly what we are trying to find. Feynman turns the electrostatic problem into a boundary-value problem: first ask what the potential must do at the boundary, then find a solution that fits. In two dimensions, complex functions can also generate families of equipotential and field lines that meet at right angles.\n\nMove to a plasma and displace its lighter electrons together. The electric field pulls them back; they can overshoot equilibrium and produce a collective oscillation. The prediction rests on a simplified model, not a complete description of every plasma.\n\nNow put a charged object in an electrolyte. Nearby ions redistribute in response to its potential, and that redistribution changes the potential in turn; the two must fit together. In the small-potential approximation, the influence decreases over a Debye length. The chapter also examines a periodic metal grid: move away from it and fine spatial variations fade, making the shielding easier to understand."
+  },
+  "ja": {
+    "chapterTitle": "第 II 巻 第 7 章 · 電場の中の金網と塩水",
+    "keywords": ["境界値問題", "複素関数", "プラズマ振動", "デバイ遮蔽"],
+    "inspectionQuestions": ["荷電粒子は電位に応答し、その再分布が電位を変える。両者をどう整合させるのだろう？", "周期的な金網による電場の細かな変化は、網から離れるとどうして弱まるのだろう？"],
+    "keySentences": ["導体表面の誘導電荷が未知なら、境界条件とともに電場を求める必要がある。", "単純なプラズマでは、電子の変位と電気的な復元力が集団振動を生みうる。", "電解質中のイオンの再分布は、ある距離尺度で電荷の作用を遮蔽できる。"],
+    "aiNarrative": "導体の表面にどれだけ誘導電荷が現れるかは、まさに求めたい答えかもしれない。ファインマンは静電気の問題を境界値問題にする。境界で電位が満たすべき条件を考え、それに合う解を探すのだ。二次元では複素関数を使って、直交する等電位線と電場線を作ることもできる。\n\n次にプラズマで、軽い電子をまとめて元の位置からずらしてみる。電場が電子を引き戻し、行き過ぎれば集団振動が起きる。この予測は単純化した模型に基づき、すべてのプラズマを完全に表すものではない。\n\n帯電した物体を電解質に入れると、近くのイオンは電位に応じて再分布し、その分布がまた電位を変える。両者は整合しなければならない。小さい電位の近似では、その影響はデバイ長の尺度で弱まる。周期的な金網から離れると細かな空間変化が減衰する例も、遮蔽を考える手がかりになる。"
+  },
+  "ko": {
+    "chapterTitle": "제2권 7장 · 전기장 속 금속 격자와 소금물",
+    "keywords": ["경계값 문제", "복소 함수", "플라스마 진동", "디바이 차폐"],
+    "inspectionQuestions": ["하전 입자는 전위에 반응하고 그 재분포는 다시 전위를 바꾼다. 두 가지를 어떻게 서로 일치시킬까?", "주기적인 금속 격자가 만드는 전기장 변화는 왜 격자에서 멀어질수록 약해질까?"],
+    "keySentences": ["도체 표면의 유도 전하를 모를 때 전기장은 경계 조건과 함께 풀어야 하는 경우가 많다.", "단순한 플라스마에서는 전자의 변위와 전기적 복원력이 집단 진동을 만들 수 있다.", "전해질의 이온 재분포는 특성 거리에서 전하의 영향을 차폐할 수 있다."],
+    "aiNarrative": "도체 표면에 유도 전하가 얼마나 생기는지는 바로 우리가 구하려는 답일 수 있다. 파인만은 정전기 문제를 경계값 문제로 바꾼다. 경계에서 전위가 어떤 조건을 만족해야 하는지 먼저 묻고, 거기에 맞는 해를 찾는 것이다. 2차원에서는 복소 함수로 서로 직각인 등전위선과 전기력선 무리를 만들 수도 있다.\n\n이번에는 플라스마에서 가벼운 전자들을 한꺼번에 원래 위치에서 밀어 보자. 전기장이 전자들을 다시 끌어당기고, 전자들이 평형점을 지나치면 집단 진동이 생길 수 있다. 이 예측은 단순화한 모형에 기초하며 모든 실제 플라스마를 완전히 설명하지는 않는다.\n\n전해질에 대전된 물체를 넣으면 주변 이온이 전위에 반응해 재분포하고, 그 분포는 다시 전위를 바꾼다. 두 결과가 서로 맞아야 한다. 작은 전위 근사에서는 영향이 디바이 길이의 척도로 약해진다. 책의 주기적 금속 격자 예에서도 멀어질수록 세밀한 공간 변화가 줄어들어 차폐를 이해할 수 있다."
+  },
+  "hi": {
+    "chapterTitle": "खंड II, अध्याय 7 · विद्युत क्षेत्र में जाली और नमक का पानी",
+    "keywords": ["सीमांत मान समस्या", "सम्मिश्र फलन", "प्लाज्मा दोलन", "डेबाई परिरक्षण"],
+    "inspectionQuestions": ["आवेशित कण विभव पर प्रतिक्रिया करते हैं और उनका पुनर्वितरण विभव बदलता है। दोनों को सुसंगत कैसे बनाया जाए?", "आवर्ती धातु जाली से पैदा क्षेत्र के बारीक बदलाव उससे दूर जाने पर कमजोर क्यों होते हैं?"],
+    "keySentences": ["जब चालक की सतह का प्रेरित आवेश अज्ञात हो, तो अक्सर सीमा शर्तों के साथ क्षेत्र निकालना पड़ता है।", "सरल प्लाज्मा में इलेक्ट्रॉनों का विस्थापन और विद्युत पुनर्स्थापन बल सामूहिक दोलन पैदा कर सकते हैं।", "विद्युत अपघट्य में आयनों का पुनर्वितरण एक विशेष दूरी पर आवेश के प्रभाव को परिरक्षित कर सकता है।"],
+    "aiNarrative": "चालक की सतह पर कितना प्रेरित आवेश आएगा, वही तो अक्सर निकालना होता है। फाइनमैन स्थिर विद्युत प्रश्न को सीमांत मान समस्या बनाते हैं: पहले पूछें कि सीमा पर विभव को कौन-सी शर्त पूरी करनी है, फिर उसके अनुकूल हल खोजें। दो आयामों में सम्मिश्र फलन एक-दूसरे से समकोण पर मिलने वाली समविभव और क्षेत्र रेखाएं बनाने में भी मदद करते हैं।\n\nअब प्लाज्मा के हल्के इलेक्ट्रॉनों को एक साथ मूल स्थिति से हटाइए। विद्युत क्षेत्र उन्हें वापस खींचता है; वे संतुलन से आगे निकलें तो सामूहिक दोलन हो सकता है। यह निष्कर्ष सरल मॉडल पर आधारित है, हर वास्तविक प्लाज्मा का पूरा वर्णन नहीं।\n\nआवेशित वस्तु को विद्युत अपघट्य में रखें। पास के आयन विभव से प्रभावित होकर फिर बंटते हैं और नया वितरण विभव को बदलता है; दोनों परिणाम सुसंगत होने चाहिए। छोटे विभव के सन्निकटन में प्रभाव डेबाई लंबाई के पैमाने पर घटता है। पुस्तक की आवर्ती धातु जाली में भी दूर जाने पर बारीक स्थानिक बदलाव घटते हैं, जिससे परिरक्षण को समझना आसान होता है।"
+  }
+}

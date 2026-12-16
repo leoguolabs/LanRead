@@ -150,6 +150,8 @@
 "library.remove.failure.title" = "हटाने में विफल";
 "library.remove.failure.not_found" = "चयनित पुस्तक नहीं मिली। कृपया ताज़ा करें और फिर से प्रयास करें।";
 "library.empty.title" = "आपकी लाइब्रेरी खाली है";
+"library.no_matches" = "कोई मिलती-जुलती किताब नहीं मिली";
+"library.clear_filters" = "खोज और फ़िल्टर हटाएँ";
 "library.empty.subtitle" = "पढ़ना शुरू करने के लिए अपनी पहली ई - बुक आयात करें";
 "library.import.title" = "किताबें आयात करें";
 "library.filter.reading_status" = "पढ़ने की स्थिति";
@@ -225,7 +227,7 @@
 "settings.highlight_sort.by_chapter" = "अध्याय के अनुसार";
 "settings.highlight_sort.by_modified_time" = "संशोधित समय के अनुसार";
 "settings.highlight_sort.subtitle_format" = "वर्तमान:%@";
-"settings.highlight_sort.sync_note" = "इस क्रम का उपयोग हाइलाइट एंड नोट टू Notion को सिंक करते समय भी किया जाता है।";
+"settings.highlight_sort.sync_note" = "Notion में नए हाइलाइट और नोट इसी क्रम में जोड़े जाते हैं।";
 "settings.profile.section" = "प्रोफ़ाइल";
 "settings.profile.title" = "प्रोफ़ाइल";
 "settings.profile.display_name" = "प्रदर्शन नाम";
@@ -279,13 +281,15 @@
 "settings.import.reading_data" = "पढ़ने की जानकारी आयात करें";
 "settings.import.failed" = "आयात नहीं हो सका";
 "import.reading_data.in_progress" = "पढ़ने का डेटा आयात किया जा रहा है।";
-"import.reading_data.result_format" = "%1$d किताबें मिलीं, %2$d पठन प्रगति और %3$d बुकमार्क अपडेट हुए। %4$d किताबें मेल नहीं खाईं।";
+"import.reading_data.result_format" = "%d किताबें मिलीं।%d प्रगति रिकॉर्ड,%d बुकमार्क,%d हाइलाइट और%d टिप्पणियाँ अपडेट हुईं। मेल नहीं खाने वाली%d किताबें छोड़ दी गईं।";
 
 // Format keys used in code
 "progress.completed.format" = "%.0f%% पूरा";
 "progress.daily_goal.minutes_format" = "रोज़%d मिनट";
 "reader.page.number_format" = "पन्ना%d";
 "bookmark.list.title" = "बुकमार्क";
+"bookmark.add" = "बुकमार्क जोड़ें";
+"bookmark.remove" = "बुकमार्क हटाएँ";
 "bookmark.list.empty" = "अभी तक कोई बुकमार्क नहीं";
 "bookmark.list.change_color" = "रंग बदलें";
 "bookmark.chapter_format" = "अध्याय%d";
@@ -305,11 +309,12 @@
 "ai.summary.book.prompt.book_info" = "किताब की जानकारी:";
 "ai.summary.book.prompt.content_excerpt" = "किताब का अंश:";
 "ai.summary.book.prompt.requirements" = "ये चीज़ें दें:";
-"ai.summary.book.prompt.requirement1" = "1. 100–150 शब्दों में किताब का सार दें। इसमें मुख्य विषय, केंद्रीय विचार और इसे पढ़ने का महत्व शामिल करें";
+"ai.summary.book.prompt.source_policy" = "इसी संस्करण के दिए गए अंशों का ही सार दें। शीर्षक और विषय-सूची का उपयोग सिर्फ़ संदर्भ समझने के लिए करें। किताब परिचित हो तब भी ऐसी कोई बात न जोड़ें जिसका आधार दिए गए अंशों में न हो। अंश कम हों तो केवल वही बताएँ जो उनसे पता चलता है।";
+"ai.summary.book.prompt.requirement1" = "1. दिए गए अंशों के आधार पर केंद्रीय सवाल, ठोस सामग्री और पढ़ने के रास्ते समझाते हुए 3–5 अर्थपूर्ण अनुच्छेद लिखें। आधार कम हो तो केवल पुष्ट बातें लिखें; लंबाई पूरी करने के लिए न बढ़ाएँ।";
 "ai.summary.book.prompt.requirement2" = "2. 3–5 मुख्य बिंदु दें";
-"ai.summary.book.prompt.requirement3" = "3. भाषा स्पष्ट और संक्षिप्त रखें ताकि किताब का विषय जल्दी समझ आए";
+"ai.summary.book.prompt.requirement3" = "3. अंशों के विशिष्ट दृश्य, उदाहरण या तर्क लेकर सजीव और स्वाभाविक इंसानी भाषा में लिखें। खोखली तारीफ़, घिसे ढाँचे और ज़बरदस्ती की उपमाएँ छोड़ें। ई-बुक का स्रोत, PDF के पन्नों की संख्या, पृष्ठ संख्या या पन्ना पलटने का निर्देश न दें।";
 "ai.summary.book.prompt.format" = "प्रारूप:";
-"ai.summary.book.prompt.format1" = "- सारांश स्वाभाविक अनुच्छेदों में लिखें";
+"ai.summary.book.prompt.format1" = "- मार्गदर्शिका स्वाभाविक अनुच्छेदों में लिखें और उनके बीच खाली पंक्ति रखें।";
 "ai.summary.book.prompt.format2" = "- हर मुख्य बिंदु एक अलग पंक्ति में • से शुरू करें";
 "ai.summary.book.prompt.language" = "कृपया हिन्दी में जवाब दें।";
 
@@ -317,9 +322,9 @@
 "ai.summary.chapter.prompt.chapter_title" = "अध्याय का शीर्षक:";
 "ai.summary.chapter.prompt.chapter_content" = "अध्याय का पाठ:";
 "ai.summary.chapter.prompt.requirements" = "ये चीज़ें दें:";
-"ai.summary.chapter.prompt.requirement1" = "1. अध्याय का 100–150 शब्दों में सार दें";
-"ai.summary.chapter.prompt.requirement2" = "2. 2–3 मुख्य बिंदु दें";
-"ai.summary.chapter.prompt.format" = "प्रारूप स्पष्ट और संक्षिप्त रखें।";
+"ai.summary.chapter.prompt.requirement1" = "1. दिए गए अध्याय के आधार पर उसके विशिष्ट दृश्य, विचार या तर्क 2–3 अर्थपूर्ण अनुच्छेदों में लिखें। आधार कम हो तो गढ़ें नहीं और लंबाई न बढ़ाएँ।";
+"ai.summary.chapter.prompt.requirement2" = "2. 2–3 अलग मुख्य बिंदु दें, हर एक को • से शुरू करें।";
+"ai.summary.chapter.prompt.format" = "सजीव और स्वाभाविक इंसानी भाषा में लिखें; घिसी-पिटी तारीफ़ छोड़ें। ई-बुक का स्रोत, PDF की पृष्ठ संख्या, पृष्ठ नंबर या पन्ना पलटने का निर्देश न दें। अनुच्छेदों के बीच खाली पंक्ति रखें।";
 "ai.summary.chapter.prompt.language" = "कृपया हिन्दी में जवाब दें।";
 
 "ai.summary.book_name" = "शीर्षक:";
@@ -348,10 +353,10 @@
 "skimming.time_estimate" = "लगभग%d मिनट में सरसरी पठन";
 "skimming.goal" = "पढ़ने का लक्ष्य";
 "skimming.structure" = "अध्याय की संरचना";
-"skimming.key_sentences" = "मुख्य वाक्य";
+"skimming.key_sentences" = "मुख्य बिंदु";
 "skimming.keywords" = "मुख्य शब्द";
-"skimming.questions" = "निरीक्षण संबंधी प्रश्न";
-"skimming.narrative" = "AI सरसरी पठन कथा";
+"skimming.questions" = "सवाल साथ लेकर पढ़ें";
+"skimming.narrative" = "अध्याय का अवलोकन";
 "skimming.switch_to_full" = "पढ़ना जारी रखें";
 "skimming.start_chapter_reading" = "इस अध्याय को पढ़ें";
 "skimming.error.metadata_missing" = "अध्याय मेटाडेटा नहीं मिल रहा है।";
@@ -395,6 +400,7 @@
 "library.import.error.no_space" = "आयात पूरा करने के लिए पर्याप्त भंडारण स्थान नहीं है।";
 "library.import.error.epub.invalid_container" = "अमान्य EPUB कंटेनर फ़ाइल।";
 "library.import.error.epub.invalid_opf" = "अमान्य OPF फाइल।";
+"library.import.error.epub.no_readable_chapters" = "इस EPUB में कोई पठनीय अध्याय नहीं है। मूल फ़ाइल की जाँच करें।";
 "library.import.error.epub.file_not_found" = "फाइल नहीं मिली।";
 "library.import.error.epub.unsupported_format" = "असमर्थित फ़ाइल प्रारूप।";
 "common.confirm" = "ठीक है";
@@ -444,6 +450,7 @@
 "ads.slot_not_configured" = "विज्ञापन स्लॉट कॉन्फ़िगर नहीं है।";
 "ai.generating" = "AI उत्पन्न कर रहा है।";
 "common.no_content" = "अभी तक कोई सामग्री नहीं है।";
+"ai.error.invalid_book" = "पुस्तक में कोई पठनीय अध्याय डेटा नहीं है।";
 "ai.error.endpoint" = "AI अंतिम बिंदु अमान्य है।";
 "ai.error.network" = "AI से संपर्क करते समय नेटवर्क त्रुटि।";
 "ai.error.parse" = "AI प्रतिक्रिया का विश्लेषण करने में असमर्थ।";
@@ -542,3 +549,30 @@
 "notion.page.error.invalid_page_id" = "अमान्य Notion पृष्ठ आईडी।";
 "notion.page.error.missing_page_id" = "Notion पृष्ठ निर्माण विफल: प्रतिक्रिया गायब पृष्ठ आईडी।";
 "notion.sync.error.database_not_initialized" = "Notion डेटाबेस आरंभ नहीं किया गया है। कृपया इसे पहले सेटिंग्स में आरंभ करें।";
+
+/* Recommended books and locally published reading guides */
+"recommendations.booklists" = "LanRead पुस्तक सूची";
+"recommendations.layout.shelf" = "शेल्फ़ दृश्य";
+"recommendations.layout.list" = "सूची दृश्य";
+"recommendations.search_results" = "खोज परिणाम";
+"recommendations.clear_search" = "खोज साफ़ करें";
+"tab.recommendations" = "सुझाव";
+"recommendations.filter" = "दिखाई जाने वाली पुस्तकें";
+"recommendations.all" = "सभी पुस्तकें";
+"recommendations.ready" = "उपलब्ध पठन मार्गदर्शिकाएँ";
+"recommendations.ranking" = "Hacker News पर सर्वाधिक अनुशंसित";
+"recommendations.search" = "शीर्षक या लेखक खोजें";
+"recommendations.ready_badge" = "अध्याय मार्गदर्शिका पढ़ें";
+"recommendations.has_guide" = "अध्याय मार्गदर्शिका उपलब्ध";
+"recommendations.counts" = "%d ने सुझाया · %d ने उल्लेख किया";
+"recommendations.pending_detail" = "इस किताब की पठन मार्गदर्शिका अभी प्रकाशित नहीं हुई है।";
+"recommendations.guide.title" = "%@ · पठन मार्गदर्शिका";
+"recommendations.overview" = "त्वरित मार्गदर्शिका";
+"recommendations.more" = "और पुस्तकें दिखाएँ";
+"recommendations.empty" = "कोई पुस्तक नहीं मिली।";
+"recommendations.offline" = "पुस्तक की जानकारी लोड नहीं हुई। फिर कोशिश करने के लिए टैप करें।";
+"recommendations.open_error" = "मार्गदर्शिका नहीं खुल सकी। कनेक्शन जाँचकर फिर प्रयास करें।";
+"recommendations.not_found" = "यह पुस्तक सूची में नहीं मिली।";
+"recommendations.basis.source" = "स्थानीय पुस्तक के पाठ के आधार पर तैयार";
+"recommendations.basis.contents" = "दी गई विषय-सूची और स्थानीय मॉडल की जानकारी के आधार पर तैयार";
+"recommendations.basis.model" = "इस संस्करण के बारे में स्थानीय मॉडल की जानकारी के आधार पर तैयार";

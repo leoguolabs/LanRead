@@ -1,0 +1,700 @@
+{
+  "version": 1,
+  "workID": "OL23987566W",
+  "language": "en",
+  "title": "Category Theory for Programmers",
+  "edition": "By Bartosz Milewski. Based on the author’s publicly available preface and all 31 chapters.",
+  "basis": "source",
+  "summary": "Yesterday one function turned good morning into capital letters and another split the result into two words. Today you gave the first function a log to keep. It hands back the words and a little note about what it did. The program won’t compile.\n\nThe second function takes a string. Do we have to teach every function in the building to read a log? Bartosz Milewski suggests a small change where the two functions meet. Sixteen chapters later, when you get to monads, you’ll recognize that slip of paper.\n\nThere’s Haskell here, and C++, and a great many diagrams. Put a finger of each hand on the same dot and take two different routes out. When your fingers meet again, compare answers.\n\nIf you like to make trouble, try replacing “take the first number” with “take the smallest number” in the experiment in chapter ten. Then change the sign of every number and see if you can still get the two answers to agree.",
+  "keyPoints": [
+    "Check the output of the first function against the input of the next before composing them.",
+    "Try taking the first element of a list before and after mapping a function over it.",
+    "Compare the way Writer keeps a log with the way Maybe stops a calculation early.",
+    "Fold a list down to one number, then see how an unfold can grow a stream from a seed.",
+    "Look for the paths that have to agree in the diagrams for Yoneda and Kan extensions."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Category: The Essence of Composition",
+      "keySentences": [
+        "Arrows fit together when the first ends where the second begins.",
+        "Each object supplies an arrow you can insert at that point without changing the composite.",
+        "Associativity gives you a choice of brackets, not a choice of order."
+      ],
+      "keywords": [
+        "category",
+        "morphism",
+        "composition",
+        "identity",
+        "associativity"
+      ],
+      "inspectionQuestions": [
+        "If one function hands back a list of words, can the next still expect a string?",
+        "How much freedom does moving the parentheses give you when you divide up the work?"
+      ],
+      "aiNarrative": "One programmer splits a sentence into words. A second counts them. A third prints the count as a line of text. The middle programmer has called in sick. Who can take over?\n\nThe first could deliver a word count. The last could accept a list and do the counting before printing. We expect the two arrangements to agree. That’s associativity at work. Try moving the count ahead of the split and even the types get in the way.\n\nMilewski has left a few arrows out of his first picture. Give each dot a loop that passes its input straight through. You can slip that identity into a job on either side of the right connection without anyone noticing.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Types and Functions",
+      "keySentences": [
+        "A type signature can reject a bad connection and still admit a buggy implementation.",
+        "A pure function lets you reuse a previous answer for the same argument.",
+        "A picture of types as sets of ordinary values misses computations that never return."
+      ],
+      "keywords": [
+        "types",
+        "pure functions",
+        "partiality",
+        "bottom",
+        "memoization"
+      ],
+      "inspectionQuestions": [
+        "What would happen if a clock remembered the answer to yesterday’s request for the time?",
+        "If a function promises a Boolean, can you be sure you’ll ever get an answer?"
+      ],
+      "aiNarrative": "Ask for the square of 17 and put 289 in a notebook. The next time someone asks, the notebook will do. Now give the same excellent memory to a clock.\n\nTwo calls can look identical on paper while the clock has another source of information. A pure function makes a much better candidate for memoization. The answer depends on the argument, and skipping the work won’t skip a trip to the printer or a change to somebody’s account.\n\nCount the ordinary values of Void, the unit type and Bool. Then let a program run forever without delivering any of them. Haskell’s bottom gives that possibility a place in the discussion. A picture of types as simple sets leaves something out.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Categories Great and Small",
+      "keySentences": [
+        "In a preorder, there is an arrow from a to b precisely when a ≤ b.",
+        "Keep just one object and every pair of arrows can compose. Those arrows form a monoid.",
+        "The empty string plays the identity role when the operation is concatenation."
+      ],
+      "keywords": [
+        "preorder",
+        "partial order",
+        "monoid",
+        "one-object category",
+        "associativity"
+      ],
+      "inspectionQuestions": [
+        "Does the detour through 3 give the preorder a second arrow from 2 to 5?",
+        "With just one dot on the page, how can you still distinguish ab from ba?"
+      ],
+      "aiNarrative": "Draw dots for 2, 3 and 5. Give each a loop and draw arrows from smaller to larger. There are two ways of getting from 2 to 5 on your page. If the arrows mean “less than or equal to,” both ways say exactly the same thing.\n\nKeep one dot. Label its loops with strings. Follow a and then b to get ab. Go the other way round and you’ve got ba. The entire journey takes place at a single dot, and already there are more trips than we can list.\n\nThe empty string makes a fine identity. Add associativity and you have a monoid. When Milewski constructs a free category from a graph, look back at the detour through 3. What gave us permission to identify those paths?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Kleisli Categories",
+      "keySentences": [
+        "The second Writer step gets the first value while the composition rule looks after both logs.",
+        "An empty record lets a step pass its input through without adding to the history.",
+        "With optional results, a missing value leaves the next function with nothing to act on."
+      ],
+      "keywords": [
+        "Writer",
+        "log",
+        "Kleisli arrow",
+        "composition",
+        "empty log"
+      ],
+      "inspectionQuestions": [
+        "Who can take charge of the first log if the word splitter accepts only text?",
+        "How much should a step that leaves everything alone contribute to the log?"
+      ],
+      "aiNarrative": "Turn good morning into GOOD MORNING. Split it at the space. Now ask each function for a note about its work. The first delivers a pair. Pass the whole thing to the word splitter and the compiler has every right to complain.\n\nWith Writer, the code at the join puts the first note aside and passes the string along. When the second note arrives, it appends it to the first. An identity step must contribute an empty string. Even a space would be giving the game away.\n\nMilewski tries the same idea on a different problem. What if the first step comes back empty-handed? This time the code at the join can call the whole thing off. The second function never hears about the failure.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Products and Coproducts",
+      "keySentences": [
+        "Two arrows out of the same source determine a unique arrow into the product with the required projections.",
+        "To map out of a coproduct, give one handler for each alternative.",
+        "The uniqueness test can rule out a proposed representation even when both projections work."
+      ],
+      "keywords": [
+        "product",
+        "coproduct",
+        "projection",
+        "injection",
+        "universal property"
+      ],
+      "inspectionQuestions": [
+        "Can both projections still work if there’s a hidden checkbox on the back of the form?",
+        "If the left and right alternatives can both deliver a 7, how do you tell them apart?"
+      ],
+      "aiNarrative": "A directory can supply a name and a postal code for each entry. Copy those two pieces onto a little card. You must be able to retrieve both exactly as you found them. There’s just one way to fill in the card.\n\nNow put a checkbox on the back. Tick it or leave it blank. Both projections still work, yet you can fill in two different cards for the same entry. That tiny extra choice ruins the universal property of the product.\n\nReverse the arrows and meet the coproduct. Both sides might send you a 7. The tag on an Either tells you which side sent it. Supply a way to handle each alternative and you’ve specified the entire way out.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Simple Algebraic Data Types",
+      "keySentences": [
+        "A street and a postal code belong together in a record. Cash and card occupy different branches of a choice.",
+        "The nonempty branch of a list carries a head and another list.",
+        "If two conversions undo each other in both directions, the types are isomorphic."
+      ],
+      "keywords": [
+        "product types",
+        "sum types",
+        "Maybe",
+        "recursive lists",
+        "type isomorphism"
+      ],
+      "inspectionQuestions": [
+        "With three pickup locations and two payment methods, how many orders can you enter?",
+        "What makes it possible to finish filling out a recursive list?"
+      ],
+      "aiNarrative": "One order form asks you to choose a pickup location and then pay by cash or card. Another sends you to the cash or card section first. Both sections ask where you’ll collect the goods. Can you copy an order across and back without losing anything?\n\nWith three locations, one form gives you three times two possibilities. The other gives you three plus three. The round trip says more than a count of six on each side. You’ve built the type isomorphism behind distributivity.\n\nMaybe offers one extra choice, absence. The form for a list is more ambitious. Pick the nonempty branch and you owe it an item followed by another copy of the same form. Thank goodness for the empty branch.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Functors",
+      "keySentences": [
+        "Mapping over an absent reading leaves it absent, and mapping over a list preserves its shape.",
+        "The functor laws let you fuse two successive maps into one map of the composite.",
+        "Reader turns mapping into postcomposition, even though there is no box to open."
+      ],
+      "keywords": [
+        "functor",
+        "fmap",
+        "Maybe",
+        "list",
+        "Reader"
+      ],
+      "inspectionQuestions": [
+        "If the instrument was off on Tuesday, what does adding one degree do to Tuesday’s reading?",
+        "How do you check that calibration and conversion to Fahrenheit can share a trip down the list?"
+      ],
+      "aiNarrative": "A thermometer reads one degree low. Yesterday’s 18 becomes 19. But the power was off on Tuesday. Treat that blank as zero and the correction will give you a reading of 1 that nobody ever took.\n\nWith Maybe, fmap applies the correction only if there’s a reading. A list gets the correction at every position. Convert to Fahrenheit as well. Two passes should agree with a single pass using the functions in succession. Mapping the identity should leave the record alone.\n\nNow try Reader. You don’t even have a sheet of readings. You have a function that takes a date and returns a temperature. Attach the correction to its output and you’ve mapped the very same function again.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Functoriality",
+      "keySentences": [
+        "With bimap on a pair, acting on the left and then the right must agree with the reverse order.",
+        "To change what a function accepts, supply a conversion from the new input to the old one.",
+        "A profunctor lets the first argument vary contravariantly and the second covariantly."
+      ],
+      "keywords": [
+        "bifunctor",
+        "bimap",
+        "contravariance",
+        "profunctor",
+        "hom functor"
+      ],
+      "inspectionQuestions": [
+        "To accept Fahrenheit where the old code expects Celsius, which way must the conversion run?",
+        "What should happen if the left and right operations on a pair trade places?"
+      ],
+      "aiNarrative": "An old function takes degrees Celsius and says whether it’s freezing. The new thermometer reports Fahrenheit. The new display accepts words. A short piece of code at each end will keep the old function in business.\n\nTurn Fahrenheit into Celsius first. Afterwards, turn the Boolean into text. Notice the first move. To change the input interface from Celsius to Fahrenheit, you needed a conversion running from Fahrenheit to Celsius. That reversal is contravariance.\n\nCompare a pair of ordinary values. Use bimap to work on both sides. Both arrows run forward and working on either side first must give the same pair. The arrangement with one arrow running backwards and one forwards has a name of its own, a profunctor.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Function Types",
+      "keySentences": [
+        "A curried function takes its first argument and hands back the work still to do.",
+        "The evaluation arrow turns a function object paired with an argument into a result.",
+        "Treating programs as proofs requires a type theory that accounts for exceptions and computations that run forever."
+      ],
+      "keywords": [
+        "exponential",
+        "evaluation",
+        "currying",
+        "cartesian closure",
+        "Curry–Howard"
+      ],
+      "inspectionQuestions": [
+        "How many different ways can a Boolean function answer both possible inputs?",
+        "After a curried function takes the first argument, what can it hand you straight away?"
+      ],
+      "aiNarrative": "An answer sheet has two rows. What should we return when the input is true? What about false? Each row offers two boxes to tick. Every completed sheet defines a function from Booleans to Booleans. Can you name all four?\n\nThat little count of 2² helps explain the name exponential object. Evaluation has a pleasantly ordinary job. Hand it a completed sheet and an input and it reads the answer off the right row.\n\nNow give a two-argument function enough information to fill out such a sheet, saving the final input for later. You’ve just curried it. In the discussion of Curry–Howard, watch what evaluation becomes in logic. Before using a program as a proof, ask what happens if it never finishes.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Natural Transformations",
+      "keySentences": [
+        "On an empty list, either route through the safe-head example gives Nothing.",
+        "A natural transformation has to keep both routes in agreement for every arrow between input objects.",
+        "Taking functors as objects makes natural transformations the arrows between them."
+      ],
+      "keywords": [
+        "natural transformation",
+        "naturality",
+        "safe head",
+        "functor category",
+        "composition"
+      ],
+      "inspectionQuestions": [
+        "On [2, 5], does it matter whether you change signs before or after taking the first entry?",
+        "With the minimum in place of the first entry, which route gives −5 and which gives −2?"
+      ],
+      "aiNarrative": "Write [2, 5]. Change both signs and take the first entry. You have −2. Go back, pick the first entry and change its sign. Still −2. Start with an empty list and the safe version of the operation gives Nothing both ways.\n\nQuietly replace “first” with “smallest.” Now one hand holds −5 and the other holds −2. At what point did the order on the numbers start to matter?\n\nA natural transformation supplies a conversion at each type. Change the elements along any map and the two routes round the square still have to agree. Taking the first entry gets by on position alone. From another viewpoint, the dots themselves are functors and these transformations are the arrows.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Declarative Programming",
+      "keySentences": [
+        "Specifying which paths a spacecraft may take leaves room to choose how to compute one.",
+        "Projections and unique factorization specify a product without prescribing storage.",
+        "Stationary action need not be a minimum, and a path integral yields an amplitude before we work out probabilities."
+      ],
+      "keywords": [
+        "declarative",
+        "imperative",
+        "universal construction",
+        "reactive programming",
+        "physics analogy"
+      ],
+      "inspectionQuestions": [
+        "If a programmer cuts the time step in half, what parts of your specification can stay as they are?",
+        "How do rival candidates help you decide whether you’ve actually built a product?"
+      ],
+      "aiNarrative": "Where will a spacecraft be a second from now? You could give a programmer a recipe for updating the position and velocity. If the programmer prefers steps of half a second, some of your instructions will need a rewrite.\n\nYou could also specify the relations that any acceptable path has to satisfy. Two people using quite different methods now have a common test. Think of the product from a few chapters back. How much of the storage layout did those two projections and the uniqueness requirement dictate?\n\nMilewski draws on his life in physics to put local and global descriptions side by side. Mind two details on the way through. A stationary action can fail to be a minimum. Adding up contributions from quantum paths gives an amplitude before you calculate a probability.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Limits and Colimits",
+      "keySentences": [
+        "The legs of a cone must agree with every connection in its diagram.",
+        "Every cone over the diagram admits exactly one compatible arrow to the limiting cone.",
+        "An equalizer selects inputs on which two maps agree. A pullback pairs inputs that lead to a common output."
+      ],
+      "keywords": [
+        "diagram and cone",
+        "colimit",
+        "limit",
+        "equalizer",
+        "pullback"
+      ],
+      "inspectionQuestions": [
+        "One order has two invoices and three shipping slips. How many pairs have matching order numbers?",
+        "If two calculations start from the very same input, which construction picks out the inputs where they agree?"
+      ],
+      "aiNarrative": "Invoices on the left, shipping slips on the right. Both carry order numbers. Lay out every pair that agrees on the number. An order with two invoices and three slips accounts for six pairs all by itself. The set of matching pairs is a pullback.\n\nA colleague brings in a report. Each row points to an invoice and a slip. Follow both pointers to the order numbers. If the numbers always agree, there’s exactly one way to send each row to its place among the pairs. That’s the test for a limiting cone.\n\nChange the picture. Run two calculations on each row and keep the rows where the answers agree. Now you’ve met an equalizer. Reverse all the arrows in a limit problem and its dual, a colimit, comes into view.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Free Monoids",
+      "keySentences": [
+        "The words ab and ba stay distinct in the free monoid, and the empty word acts as its unit.",
+        "Choose an image for each letter and there is just one monoid homomorphism extending that choice.",
+        "The list model here uses finite words, so an infinite lazy list needs a different argument."
+      ],
+      "keywords": [
+        "generators",
+        "free monoid",
+        "list",
+        "homomorphism",
+        "forgetful functor"
+      ],
+      "inspectionQuestions": [
+        "If a scores 2 and b scores 3 under addition, what must aba and the empty word score?",
+        "If ab and ba tie, does that make them the same word in the free monoid?"
+      ],
+      "aiNarrative": "Take two rubber stamps, a and b, and a blank strip of paper. Leave it blank or stamp it as many times as you please. Stamp a and then b. Try going the other way round on a second strip. You can see the difference.\n\nGive a two points and b three. Joining strips adds the scores. How much freedom do you have to decide the score of aba? Even that untouched strip has a compulsory score of zero.\n\nThe free monoid keeps every finite word. Scoring can send two different words to the same number. Pick a different target monoid and tell me where the letters go. Once again there’s exactly one homomorphism that does the job.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Representable Functors",
+      "keySentences": [
+        "Indexing a tabulated function at a key should give the same result as applying the function to that key.",
+        "Representability asks for a natural isomorphism with Hom(r, −) for some fixed r.",
+        "A negative index sends the stream lookup in the example farther from its stopping case."
+      ],
+      "keywords": [
+        "hom functor",
+        "representable functor",
+        "Reader",
+        "tabulate",
+        "index"
+      ],
+      "inspectionQuestions": [
+        "If the only possible keys are true and false, how many calls will fill the table?",
+        "In the stream example, what happens when the first index you try is −1?"
+      ],
+      "aiNarrative": "A function accepts just two inputs, true and false. Call it twice and file the answers in two boxes. Anyone coming along later can use the input to open the right box. Hand me two filled boxes and I can give you a function in return.\n\nThe trips in either direction have names, tabulate and index. For a representable functor, a fixed set of keys works whatever type the answers have. Converting the answers before you build the table has to agree with converting the entries afterwards.\n\nMilewski goes on to an endless table. Look up entry 3 and then try −1. The sample takes an Integer, so the call gets through. But how long will you be counting down from −1 before you reach zero?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "The Yoneda Lemma",
+      "keySentences": [
+        "To study a transformation from Hom(a, −) to F, ask where it sends the identity on a.",
+        "If the answer is x, naturality forces the value at any arrow f out of a to be F(f)(x).",
+        "With no elements in F(a), there are no such natural transformations."
+      ],
+      "keywords": [
+        "Yoneda lemma",
+        "natural transformation",
+        "identity arrow",
+        "Reader",
+        "continuation"
+      ],
+      "inspectionQuestions": [
+        "If the identity earns you [2, 5], what list will the squaring function get you?",
+        "If F(a) is empty, which question has no possible answer?"
+      ],
+      "aiNarrative": "Here’s a peculiar service. Send it a function whose input is an integer. It sends back a list of results. You’re promised that this family of conversions is natural. You try the identity function and receive [2, 5]. Now try squaring. How much choice does the service have?\n\nSquaring after the identity is just squaring. On the other side of the square, you have to take the list you already received and square every entry. Both routes must agree. You can predict the reply, [4, 25].\n\nYoneda plays that trick with any set-valued functor F. Get an element x of F(a) from the identity on a. Every arrow f out of a now has its answer, F(f)(x). If F(a) is empty, you’re stuck on the very first request.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Yoneda Embedding",
+      "keySentences": [
+        "The presheaf represented by a records the arrows into a from every source.",
+        "Full faithfulness gives one natural transformation between the images for each original arrow, and vice versa.",
+        "Preserving all those arrows still leaves room for presheaves outside the image."
+      ],
+      "keywords": [
+        "Yoneda embedding",
+        "fully faithful",
+        "preorder",
+        "hom functor",
+        "natural isomorphism"
+      ],
+      "inspectionQuestions": [
+        "If everything below or equal to a is below or equal to b, which single entry proves a ≤ b?",
+        "To turn a journey out of b into one out of a, where would you attach an arrow from a to b?"
+      ],
+      "aiNarrative": "On one slip list the positive integers up to 3. On another list them up to 5. Every entry on the first appears on the second. Supposing you knew only that inclusion, how could you compare the original upper bounds?\n\nTake the first upper bound itself. It must appear on the other slip. In a general category we keep every arrow arriving at a. Append a particular arrow from a to b to each arrival and you have a family of routes to b.\n\nKeep departures instead and the direction flips. Every route out of b can start one stop earlier, at a. The Yoneda embedding is fully faithful. Look between two represented objects and you’ll find exactly the transformations accounted for by the original arrows.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "It’s All About Morphisms",
+      "keySentences": [
+        "A diagram commutes when the paths being compared compose to the same arrow.",
+        "A bijection of hom-sets must also work with surrounding compositions to qualify as natural.",
+        "A preorder can have a route from a to b with no way back."
+      ],
+      "keywords": [
+        "morphism",
+        "commuting diagram",
+        "natural isomorphism",
+        "hom-set",
+        "direction"
+      ],
+      "inspectionQuestions": [
+        "Why might reversing the order of one list ruin a comparison without changing either count?",
+        "After extending an arrow by one step, how do you tell whether its old partner came along?"
+      ],
+      "aiNarrative": "Number two sets of arrows. Pair the first with the first, the second with the second. You’ve run out of arrows on both sides at the same time. So far so good. What if a colleague working on the next diagram numbered one list the other way round?\n\nStart on the left. Find your partner, then extend that arrow by a step. Go back, extend your original arrow first, then use your colleague’s pairing. If you wind up with two different partners, those bijections aren’t natural.\n\nMilewski pauses over these squares on the way to adjunctions. A preorder makes a good check on direction. There’s a way from 3 to 5, and a slip of the pen can leave you trying to go back.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Adjunctions",
+      "keySentences": [
+        "An adjunction gives a natural bijection between arrows L(d) → c and d → R(c).",
+        "The triangle identities say what happens when you combine the unit with the counit on either side.",
+        "Currying exhibits the adjunction between pairing with a fixed object and taking a function object."
+      ],
+      "keywords": [
+        "adjunction",
+        "unit",
+        "counit",
+        "triangle identities",
+        "currying"
+      ],
+      "inspectionQuestions": [
+        "If you supply the extra argument along with the completed sheet, what does evaluation recover?",
+        "Whose identity arrow should you get by following the two long sides of each triangle?"
+      ],
+      "aiNarrative": "One clerk wants your details and an extra argument together and gives you the answer on the spot. A second takes your details alone and hands you a completed answer sheet to consult when you have the extra argument. Can each clerk do the other’s job?\n\nCall the extra argument’s type a. On the left, L pairs d with a. On the right, R turns an answer type c into the type of functions from a to c. Arrows L(d) → c now pair up with arrows d → R(c), naturally in both variables.\n\nWrite that agreement in terms of the unit and counit. The triangle identities say exactly which trips leave an arrow undisturbed. Taking an arbitrary object round both functors is a different matter. It may come home changed.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Free/Forgetful Adjunctions",
+      "keySentences": [
+        "Holding on to [2, 3] lets you choose later between a sum of 5 and a product of 6.",
+        "The free functor adds monoid structure while its right adjoint keeps only the underlying set.",
+        "Two generators can have the same image and still determine a unique extension to a monoid homomorphism."
+      ],
+      "keywords": [
+        "free functor",
+        "forgetful functor",
+        "generators",
+        "homomorphism",
+        "expression"
+      ],
+      "inspectionQuestions": [
+        "What should an empty list contribute to a sum and to a product?",
+        "If every letter is worth one, what do you learn from adding up a word?"
+      ],
+      "aiNarrative": "A 2 and a 3 appear on the screen. Somebody presses the plus key. Now you want their product. You have a 5 and precious little chance of learning which two numbers produced it. Keeping [2, 3] on the screen would have saved the day.\n\nRead that list by addition and get 5. Read it by multiplication and get 6. Even the empty list has two different readings. The free functor builds finite words. Its partner lets you look at the available elements in a monoid before worrying about the operation.\n\nGive every letter the value 1 under addition. Many letters have the same destination, yet their assignment still extends to exactly one homomorphism. This one tells you the length of a word.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Monads: Programmer’s Definition",
+      "keySentences": [
+        "Bind hands a result to a function that produces another computation in the same context.",
+        "Mapping a step and then using join to collapse one layer gives the action of bind.",
+        "A do block can name each intermediate result while Writer still determines how the logs combine."
+      ],
+      "keywords": [
+        "monad",
+        "Kleisli composition",
+        "bind",
+        "join",
+        "do notation"
+      ],
+      "inspectionQuestions": [
+        "If the second step also keeps a log, how many layers of Writer will fmap leave behind?",
+        "If you never wrote a line that appends strings, where did the combined log come from?"
+      ],
+      "aiNarrative": "Go back to good morning. The capitalizer delivers a string and a note. The word splitter writes a note too. Apply the second function inside the first result with fmap. Unwrap it once and you’ve still got a Writer inside.\n\nThe outer layer has the first entry. The inner one has the second. Join collapses the two layers and puts the entries in order. Combine that join with the preceding fmap and you’ve built bind. For a step that passes the value through, return has an empty log ready.\n\nRead the neat little block of do notation now. Each line can name an intermediate value. It’s easy to forget the log altogether until you expand one of those lines and see who takes charge of the next step.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Monads and Effects",
+      "keySentences": [
+        "Reader shares an environment across steps, whereas State passes along the latest update.",
+        "Maybe can cut a chain short. A list can keep many answers, though a lazy search may never reach some of them.",
+        "An IO action describes work the runtime can do, so having the action need not mean having the input yet."
+      ],
+      "keywords": [
+        "Reader",
+        "Writer",
+        "State",
+        "Maybe",
+        "IO"
+      ],
+      "inspectionQuestions": [
+        "If two customers ask for tickets, how does the second one get the new number?",
+        "Why can’t you count the letters in an IO action that reads a line?"
+      ],
+      "aiNarrative": "The sign at the counter says 17. Two people ask what it says. Reader shows both of them the same sign. Now suppose they want tickets. The first takes 17 and the second needs 18. State passes on the updated number.\n\nTo keep a record of the visitors, try Writer. Let Maybe call things off if there’s no number available. A list can keep several possible answers, though anyone waiting behind an endless first branch may have a long wait indeed.\n\nAnother option is to pass along the work still to come as a function, a continuation. And watch what you have when someone hands you an IO action that reads a line. The runtime still has work to do before there’s a line to read.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Monads Categorically",
+      "keySentences": [
+        "Substituting expressions for variables gives a concrete picture of how to flatten nested syntax.",
+        "Start with one layer. Add a second with η on the outside or fmap η on the inside. Either way, flattening with μ must give you back what you started with.",
+        "With composition as the tensor on endofunctors, the monoid laws become the monad laws."
+      ],
+      "keywords": [
+        "substitution",
+        "natural transformation",
+        "join",
+        "monoidal category",
+        "adjunction"
+      ],
+      "inspectionQuestions": [
+        "Do you need a value for y to replace x with y + 1 in a formula?",
+        "With three layers of syntax, what should happen if you flatten the inside first?"
+      ],
+      "aiNarrative": "Write x times x. Cut out two slips saying y + 1 and paste one over each x. Remember the parentheses. You’ve finished a job on the expression without ever asking what y is worth.\n\nFor a moment each slip sits where a single variable used to be. That’s an expression inside an expression. The multiplication μ flattens one layer. The unit η makes a variable into the simplest possible expression. Start three layers deep and the order of flattening should leave you with the same tree.\n\nEndofunctors stack by composition. With that choice of tensor, the two operations and their laws make a monad a monoid. An old acquaintance appears at the close. Pairing with a fixed object and its Reader adjoint put together give you State.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Comonads",
+      "keySentences": [
+        "A rule for one cell in the Game of Life can consult the entire neighborhood.",
+        "Extract reads the focus, while duplicate makes it possible to inspect the context from other positions.",
+        "Extend spreads a local rule across positions. A moving average needs a window of positive size."
+      ],
+      "keywords": [
+        "comonad",
+        "context",
+        "extract",
+        "extend",
+        "Store"
+      ],
+      "inspectionQuestions": [
+        "For a stream starting 3, 6, 9, 15, what are the first two averages of three consecutive terms?",
+        "How much of the stream do you lose sight of if all you take away is its first value?"
+      ],
+      "aiNarrative": "Pull a strip of paper past a window wide enough to show three numbers. You see 3, 6, 9. Their average is 6. Move one place along and the numbers are 6, 9, 15. Now the average is 10. Same calculation, different view.\n\nFor a stream, extract reads the current item. Duplicate offers a whole stream of views, each starting one place farther on. Extend puts your averaging function to work at each of those positions. The window had better have positive width or you’ll be dividing by zero.\n\nHow much would a single cell need to see in the Game of Life? Look at the way Store pairs a position with a lookup function. You know where you are and you can still look around.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "F-Algebras",
+      "keySentences": [
+        "Length and sum walk the same list with different instructions for handling one layer.",
+        "An unfold can produce a stream one seed at a time, leaving the next seed with each output.",
+        "Lambek’s theorem gives an isomorphism once the initial algebra or final coalgebra exists."
+      ],
+      "keywords": [
+        "F-algebra",
+        "initial algebra",
+        "fold",
+        "coalgebra",
+        "unfold"
+      ],
+      "inspectionQuestions": [
+        "When each reader reaches a 7, how much does each add to the answer so far?",
+        "If you start at 1, report it and double it, what seed do you pass on?"
+      ],
+      "aiNarrative": "Two people work backwards through a list. Both start with zero at the empty end. At the entry for 7, one adds seven and the other adds one. When they meet at the front, you have the sum and the length.\n\nGive instructions for dealing with one layer and you’ve described an F-algebra. Folding carries those instructions through the list. Now set off the other way. Start with 1, report what you have and hand on twice as much. An unfold grows a stream from that seed.\n\nInitial algebras and final coalgebras explain the uniqueness of the corresponding walks. Read the first line of Lambek’s theorem carefully. It gives you an isomorphism once the relevant object exists. You still have to find one.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Algebras for Monads",
+      "keySentences": [
+        "A T-algebra gives a way to evaluate that agrees with the monad’s unit and multiplication.",
+        "Kleisli and Eilenberg–Moore adjunctions can produce the very same monad.",
+        "A lawful lens leaves the whole unchanged when you write back what you read, and the last of two writes wins."
+      ],
+      "keywords": [
+        "T-algebra",
+        "Eilenberg–Moore",
+        "Kleisli",
+        "coalgebra",
+        "lens"
+      ],
+      "inspectionQuestions": [
+        "Why does averaging the two averages for [2, 4] and [9] give a different result from averaging all three entries?",
+        "If you read a postal code and put it straight back, is the house number allowed to change?"
+      ],
+      "aiNarrative": "One receipt lists 2 and 4. The other lists 9. Add up everything in one go and get 15. Total each receipt and add the subtotals. Still 15. Try averages and you get 5 one way and 6 the other.\n\nA law for an algebra of the list monad compares precisely those two routes. Check a receipt with just one entry too. You should get that number back. Milewski then takes two routes, via Kleisli and Eilenberg–Moore, to recover one monad from different adjunctions.\n\nTurn to lenses with an address book in hand. Put back the postal code you just read and the entry should stay intact. Write a new one and read it back. Change it twice and the first edit shouldn’t leave a trace in any other field.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Ends and Coends",
+      "keySentences": [
+        "An end ties the choices on the diagonal together through the arrows of the indexing category.",
+        "A coend identifies equivalent presentations, allowing two profunctors to compose across an intermediate object.",
+        "Denominators must be nonzero in the fraction example, and hiding a type alone does not construct a quotient."
+      ],
+      "keywords": [
+        "profunctor",
+        "dinaturality",
+        "end",
+        "coend",
+        "Yoneda"
+      ],
+      "inspectionQuestions": [
+        "Given an arrow from a to b, how can both diagonal entries reach P(a,b)?",
+        "What lets 1/2 and 2/4 stand for the same thing, and what goes wrong with a zero denominator?"
+      ],
+      "aiNarrative": "Draw a square table with the objects written down both edges. Pick an entry in P(a,a) and another in P(b,b). You have an arrow from a to b. Change the second argument in the first cell and the first argument in the second cell. With one action reversed, both land in P(a,b).\n\nSharing a cell won’t do. The two values must agree there. To calculate an end in sets, start with all the possible diagonal choices and weed out the families that fail any of these meetings.\n\nFor a coend, collect the candidates and identify the presentations the rules tell you to equate. Think of 1/2 and 2/4, keeping zero out of the denominator. Composing profunctors calls for just such a reckoning with different accounts of the middle step.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Kan Extensions",
+      "keySentences": [
+        "The universal property tells us how a proposed Kan extension compares with every rival.",
+        "Along the unique functor to the terminal category, a right Kan extension computes a limit when it exists.",
+        "The corresponding left extension computes a colimit. Obtaining an adjoint from an extension takes extra preservation conditions."
+      ],
+      "keywords": [
+        "right Kan extension",
+        "left Kan extension",
+        "universal property",
+        "adjunction",
+        "free functor"
+      ],
+      "inspectionQuestions": [
+        "Why do you still need a family of arrows after you’ve reduced the whole index to a point?",
+        "What does reversing the comparison do to the limit problem?"
+      ],
+      "aiNarrative": "Send every dot in the index to one point and every arrow to its identity. That was easy. Now pick a single object in the target category to speak for all the objects in the original diagram. Who gets the job?\n\nGive a candidate arrows to all parts of the diagram and check that they agree along its edges. You’ve just drawn a cone. If every rival can deliver its own arrows in exactly one way through this candidate, you have the limit. It’s the right Kan extension along that trip to a point.\n\nTurn the comparison round for a left Kan extension and get the colimit. Replace the point by a general category and you can still ask the question. The existence of an answer, and the conditions for deriving an adjunction from it, take separate work.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Enriched Categories",
+      "keySentences": [
+        "Enrichment lets an object of the chosen monoidal category describe each connection.",
+        "With truth values we get preorders. With distances, composition asks us to check the triangle inequality.",
+        "A generalized distance may be finite one way and infinite on the return trip."
+      ],
+      "keywords": [
+        "enriched category",
+        "monoidal category",
+        "hom object",
+        "preorder",
+        "distance"
+      ],
+      "inspectionQuestions": [
+        "If the shortest trips from A to B and from B to C are two and three miles, how far away can C be from A?",
+        "What distance should the timetable give for a trip home that nobody can make?"
+      ],
+      "aiNarrative": "The board at the dock tells you which ports you can reach, transfers allowed. A can reach B and B can reach C, so A can reach C. Let everyone stay put as well and you have a preorder. Now ask the clerk for the shortest sailing distances.\n\nTwo miles to B and three more to C give you a five-mile trip. Whatever other routes are available, the shortest distance from A to C can’t exceed five. Composition has turned into the triangle inequality.\n\nEnrichment lets another kind of object take the place of each set of arrows. With Lawvere’s distances the return journey needn’t cost the same. If no boat ever goes back, you can enter infinity.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Topoi",
+      "keySentences": [
+        "Pulling back truth along the evenness test recovers the subset of even numbers.",
+        "A subobject classifier takes that construction beyond sets, alongside finite limits and exponentials in a topos.",
+        "Internal logic in a topos can leave excluded middle unproved, so two truth values are too restrictive in general."
+      ],
+      "keywords": [
+        "monomorphism",
+        "subobject",
+        "subobject classifier",
+        "pullback",
+        "intuitionistic logic"
+      ],
+      "inspectionQuestions": [
+        "If everyone holding a true slip steps forward, which subset have you recovered?",
+        "What property must a classifier keep once you leave the category of sets?"
+      ],
+      "aiNarrative": "Hand out the numbers 1 to 6 and give each holder a slip saying whether the number is even. Take away your list of even numbers. Ask everyone with a true slip to step forward. There they are again, 2, 4 and 6.\n\nOne arrow gives each number its answer. Another singles out true. Their pullback recovers the subset. A subobject classifier has to let you recover each subobject this way from a unique characteristic arrow.\n\nAdd finite limits and exponentials and you have an elementary topos. Excluded middle needn’t hold throughout its internal logic. Want a test for a Boolean topos? Look at the canonical arrow 1 + 1 → Ω given by true and false. It’s an isomorphism exactly in the Boolean case.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Lawvere Theories",
+      "keySentences": [
+        "Number addition and string concatenation give different meanings to the same monoid operations and laws.",
+        "A functor to sets interprets the theory as a model by preserving finite products.",
+        "In the failure example, a constant can signal an exception while the task of handling it remains open."
+      ],
+      "keywords": [
+        "finite-arity operation",
+        "model",
+        "product-preserving functor",
+        "monad",
+        "exception"
+      ],
+      "inspectionQuestions": [
+        "What takes the place of zero when the class switches from addition to joining strings?",
+        "If a constant can signal failure, where are the instructions for recovering from it?"
+      ],
+      "aiNarrative": "There are two symbols on the board. One operation takes two inputs, the other takes none. The morning class works with natural numbers and reads the symbols as addition and zero. The afternoon class joins strings and puts the empty string in zero’s old seat.\n\nWrite the associative and identity laws underneath. Both classes pass. Add commutativity and you’ll hear protests in the afternoon. A Lawvere theory records operations with finitely many inputs and the equations they must obey. A model interprets them in sets while preserving finite products.\n\nFor a separate example, wipe the board clean and keep just one constant. A set with a distinguished point gives you a way to signal failure. The free construction gives Maybe. Nobody has yet written the recovery routine.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Monads, Monoids, and Categories",
+      "keySentences": [
+        "A pullback keeps the pairs whose first arrow ends where the next begins.",
+        "For a monad in spans, the unit picks identities and the multiplication composes matching arrows.",
+        "In the bicategory of spans of sets, the monad laws give precisely the identity and associativity laws of a small category."
+      ],
+      "keywords": [
+        "bicategory",
+        "span",
+        "pullback",
+        "monad",
+        "small category"
+      ],
+      "inspectionQuestions": [
+        "Which two fields on a pair of tickets must agree for the journeys to connect?",
+        "Once you have the matching pairs, who picks the single arrow that represents the whole trip?"
+      ],
+      "aiNarrative": "Every ticket carries a departure station and an arrival station. Put the tickets in the middle of the page and a copy of the station list on either side. From each ticket point left to its departure and right to its arrival. You have a span.\n\nCompose that span with itself. A pullback picks out the pairs of tickets that connect. There are still two tickets on the table. The multiplication of a monad must tell you which single arrow will stand for the trip. Its unit supplies a stay-at-home ticket at every station.\n\nJoin three trips. The first pair you combine shouldn’t matter. Slip in the right stay-at-home ticket and the journey should be unchanged. Turn back to chapter one. A monad in the bicategory of spans of sets has just given you a small category.",
+      "estimatedMinutes": 12,
+      "structure": []
+    }
+  ]
+}

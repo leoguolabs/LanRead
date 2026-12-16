@@ -1,0 +1,942 @@
+{
+  "version": 1,
+  "workID": "OL15106070W",
+  "language": "en",
+  "title": "How to Design Programs, Second Edition",
+  "edition": "By Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, and Shriram Krishnamurthi; based on the complete authors’ online second edition dated November 6, 2024.",
+  "basis": "source",
+  "summary": "Suppose you ask the program to stop a car at coordinate 100. You say the front bumper is way past the mark. Your teammate points to the center of the car, exactly where the program was told to stop. You both have a good case. What did you forget to agree on?\n\nHow to Design Programs keeps coming back to moments like this. Sketch the car, decide what its position means and give an example of what a click should do. Once you can explain that to someone else, you’ve already worked out much of what your functions and tests need.\n\nSoon the car gives way to a payroll, a directory tree and a chessboard. Using teaching languages built in Racket, you’ll work all the way up to interpreters and backtracking. Try the empty list, the repeated number and the value right on a boundary. The old stock quote service is gone, but its example still has something to teach about reading outside data.",
+  "keyPoints": [
+    "Represent information as data before designing the functions that process it.",
+    "Use examples and tests to expose boundaries, duplicates, and assumptions.",
+    "When a roster contains a name and another roster, that second roster tells you where the recursive call belongs.",
+    "If an algorithm invents its own subproblems, explain how it puts their answers together and why it stops.",
+    "Say what an accumulator remembers at every step. Time the program before claiming a speedup."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Preface: Design, not just code",
+      "keySentences": [
+        "Before writing a function, give a teammate one example of what a correct answer would look like.",
+        "A signature says which kinds of data go in and come out. A purpose statement says what the function does with them.",
+        "Start with a version small enough to check, then let the next requirement stretch it."
+      ],
+      "keywords": [
+        "design recipe",
+        "data definitions",
+        "examples",
+        "tests",
+        "refinement"
+      ],
+      "inspectionQuestions": [
+        "A signature says a number goes in and a number comes out. What else would you need to predict an answer?",
+        "Which part of the design recipe would you still use if you left DrRacket tomorrow?"
+      ],
+      "aiNarrative": "Hand a friend a function signature that promises a number in return for a number. Can they tell whether 20 is the right answer for 10? Try adding a line about what the numbers measure and a sentence about the job the function should do.\n\nThat little conversation takes you through the opening steps of the design recipe. Agree on a data definition, signature, purpose and function header. Work out examples on paper. Let the definition suggest a template, fill in the body and run those examples as tests.\n\nDrRacket introduces the tools in stages. With a harder problem you can do the same thing, building a small version you can check together before adding the next complication.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Prologue: A rocket in motion",
+      "keySentences": [
+        "A function can take a picture of a rocket and return another picture.",
+        "Wait for the center to reach the ground and half the rocket will be underground.",
+        "Give speed and elapsed ticks separate names so you can change the pace without rewriting the animation."
+      ],
+      "keywords": [
+        "expressions",
+        "images",
+        "animation",
+        "constants",
+        "stopping condition"
+      ],
+      "inspectionQuestions": [
+        "Why does a landing test need the rocket’s height?",
+        "If you double the speed, which part of the drawing should stay exactly where it was?"
+      ],
+      "aiNarrative": "Try a calculation in the interactions window and you get a number. Try combining two images and another image appears. Now imagine asking for a picture at each tick of a clock. Put the pictures together and you have an animation.\n\nLook closely at the frame where the descent should end. The drawing operation places an image by its center. The viewer judges contact by the bottom edge. Half the height of the picture separates those two points.\n\nCounting ticks happens to give the right distance when each tick covers one unit. Change the speed and that coincidence disappears. Giving the dimensions and speed names makes it easy to try a different pace and check the last frame again.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "1. Arithmetic",
+      "keySentences": [
+        "In (+ 1 2), the first symbol inside the parentheses tells you what to do with the numbers.",
+        "String positions start at zero, but even position zero has no character in an empty string.",
+        "Two numbers that look alike on the screen may differ in whether the calculation was exact."
+      ],
+      "keywords": [
+        "prefix notation",
+        "numbers",
+        "strings",
+        "images",
+        "booleans"
+      ],
+      "inspectionQuestions": [
+        "Where could you insert a letter in a three-letter string but never delete one?",
+        "What happens if you replace the number 2 in (+ 1 2) with the string \"2\"?"
+      ],
+      "aiNarrative": "Read (+ 1 2) aloud as an instruction to add two numbers. The operation comes first in the Beginning Student Language, or BSL. Text and pictures also have operations that join them, each with its own rules for what can go inside the parentheses.\n\nA three-letter string has characters at positions 0, 1 and 2. You can add a fourth letter after the last one. Try deleting a character at that same spot in the original string. What would there be to take out?\n\nEven a picture can answer a question. Comparing its height and width yields a boolean you can use to classify its shape. For numbers, ask whether the answer is exact and, before dividing, what happens when the divisor is zero.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2. Functions and Programs",
+      "keySentences": [
+        "The effect of a ticket price on profit gets easier to follow once attendance, receipts and costs each have a function.",
+        "Use the DrRacket stepper to see when argument values take the place of parameters.",
+        "To move a dot, change its position in the world state. The drawing function can take it from there."
+      ],
+      "keywords": [
+        "functions",
+        "parameters",
+        "substitution",
+        "composition",
+        "big-bang"
+      ],
+      "inspectionQuestions": [
+        "Which parts of a movie-profit calculation should change independently?",
+        "When you press a key halfway through the square’s shrinking act, who resets its size and who draws it?"
+      ],
+      "aiNarrative": "A cinema puts up its ticket price. More money per ticket sounds good until you count the people who stay home. Give attendance its own function and the theater can revise its estimate without touching the rule for calculating costs.\n\nPick a price and follow it through the DrRacket stepper. An argument gets evaluated before its value goes into the body of the function. A file program can string several computations together, reading, transforming and finally writing the result.\n\nThe red square presents a different problem. It shrinks with the clock and resets on a keypress. With big-bang you supply handlers for those events and let the drawing function show the state they produce, whichever event happens next.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3. How to Design Programs",
+      "keySentences": [
+        "When the car reaches coordinate 100, which part of the car should be there?",
+        "A mouse click can move the car without changing the function that draws it.",
+        "When check-expect fails, work through the expected answer by hand as well as checking the code."
+      ],
+      "keywords": [
+        "data definitions",
+        "signature",
+        "template",
+        "tests",
+        "wish list"
+      ],
+      "inspectionQuestions": [
+        "If a click places the bumper at the pointer, what coordinate does the drawing function need for the center?",
+        "How would you test a click without running the animation?"
+      ],
+      "aiNarrative": "Sketch a car and draw a line down to the road from the point you call its position. Ask a friend to do the same. A signature mentioning only numbers could easily hide a difference of half a car length.\n\nPut the agreement in the data definition. Now you can write down where a click should put the car and add a handler to your wish list. Give it a purpose and examples before you fill in its template.\n\nKeep the click as a check-expect test. If the resulting position is right but the picture looks wrong, inspect the drawing function. If the test fails, double-check where you drew that line in the first place.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4. Intervals, Enumerations, and Itemizations",
+      "keySentences": [
+        "You can list every traffic light color, but taxable amounts call for ranges.",
+        "If two conditions hold at once, cond takes the one it encounters first.",
+        "Try an amount right on a tax threshold to find out what the specification forgot to say."
+      ],
+      "keywords": [
+        "enumerations",
+        "intervals",
+        "cond",
+        "boundaries",
+        "state machines"
+      ],
+      "inspectionQuestions": [
+        "Could exchanging two branches change the answer for a value exactly on the boundary?",
+        "Who should settle an ambiguous tax threshold?"
+      ],
+      "aiNarrative": "You can write down every color a traffic light can show. For a sales tax exercise you need intervals instead. Pick an amount exactly on a threshold and the wording suddenly leaves room for doubt. The authors make an assumption to keep the exercise moving. On a real job they’d ask someone who knows the rules.\n\nA boundary can also belong to two intervals at once. Try swapping the branches in cond. A different answer exposes the overlap.\n\nThe countdown example mixes named states with numbers. A negative number does duty as a countdown signal, a convention anyone reading the code has to remember. Compare that with the named states of an automatic door.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5. Adding Structure",
+      "keySentences": [
+        "A ball’s position and velocity belong together if you want to work out where it goes next.",
+        "A constructor can assemble fields even when their values make little sense together. The data definition spells out the limits.",
+        "Keep separate strings on each side of the cursor and moving it becomes a matter of transferring characters."
+      ],
+      "keywords": [
+        "define-struct",
+        "constructors",
+        "selectors",
+        "nested data",
+        "world state"
+      ],
+      "inspectionQuestions": [
+        "When position and velocity are both pairs of numbers, how can a reader tell which quantities to add?",
+        "Which editor needs to move a character when the cursor moves one place to the right?"
+      ],
+      "aiNarrative": "A ball’s position and velocity might each be a pair of numbers. Lay all four out in a row and it’s easy to add the wrong two. Put position and velocity in separate fields and a helper can look after each pair.\n\nWith define-struct you get a constructor, a selector for each field and a predicate that recognizes the structure. You still owe the reader an explanation of what counts as a sensible value in each field.\n\nMove a cursor one place to the right. In an editor that stores a string and an index, you may only need to change the index. In a two-string editor, the first character on the right has to join the string on the left.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6. Itemizations and Structures",
+      "keySentences": [
+        "A game can use different structures for two stages or one structure with an optional field.",
+        "Moving an object is easier to test when another function makes the random choices.",
+        "Check the world after each keypress to catch the first step that produces an invalid state."
+      ],
+      "keywords": [
+        "mixed data",
+        "game state",
+        "randomness",
+        "check-with",
+        "finite states"
+      ],
+      "inspectionQuestions": [
+        "What should the drawing function check before looking up the position of an optional object?",
+        "Can you test the movement rule with pencil and paper if a separate function chooses the starting position?"
+      ],
+      "aiNarrative": "Sometimes an object in the game has no position because it hasn’t appeared yet. You could define one structure for each stage. Or you could keep a single structure and put either the object’s data or #false in one field.\n\nWith two structures, first find out which kind you’ve got. With one, look at the field before trying to read a coordinate. Both #true and #false are booleans, yet only one of them fits the agreement here.\n\nKeep the random choice of a position separate and you can predict a move from a known starting point. Give big-bang a predicate through check-with and it can flag the first event that takes the world outside its definition.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7. Summary of Part I",
+      "keySentences": [
+        "A car and a text editor both need a decision about what to remember until the next event.",
+        "A batch program can feed one function’s output straight into the next.",
+        "An interactive program also needs rules for what a keystroke or clock tick can change."
+      ],
+      "keywords": [
+        "data representation",
+        "composition",
+        "world programs",
+        "events",
+        "event handlers"
+      ],
+      "inspectionQuestions": [
+        "What can a batch program decide about the order of work before it starts that an editor has to leave open?",
+        "If two editors display the same letters, could the same keystroke still produce different text?"
+      ],
+      "aiNarrative": "You draw the wheels of a moving car in every frame. Does that mean you need to remember their diameter after every tick? A constant will do for the wheels. The next tick does need the latest position.\n\nAn editor might display exactly the same letters in two different states. Put the cursor in a different place and a keystroke changes the text in a different spot. What you need to save depends on what happens next.\n\nWith a file you can plan the whole trip from reading to writing. With big-bang you supply an initial state, event handlers, a drawing function and a stopping rule. The user and the clock set the pace.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Intermezzo 1: Beginning Student Language",
+      "keySentences": [
+        "An expression can obey the grammar and still fail during evaluation.",
+        "In an expression with and, evaluation stops at the first false value. With or, it stops at the first true value.",
+        "Expecting an error, checking a property and comparing rounded results call for different tests."
+      ],
+      "keywords": [
+        "syntax",
+        "evaluation",
+        "substitution",
+        "short-circuiting",
+        "tests"
+      ],
+      "inspectionQuestions": [
+        "When can a division by zero sit in a program without causing a run-time error?",
+        "How would you write a test if the right response to a particular input is an error?"
+      ],
+      "aiNarrative": "All the parentheses in a division by zero can be in exactly the right places. Whether the program ever tries to divide depends on where the expression sits. In a later branch of cond it may never get its turn.\n\nTry giving or a true first argument and putting a faulty calculation later. Now reverse the order. Following the evaluation rules explains how the same two pieces can give you an answer in one order and an error in the other.\n\nBSL even lets you write a test that expects an error. Other forms check a numerical tolerance, a range of acceptable answers, a property or a result involving controlled randomness. What do you actually know about the answer?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8. Lists",
+      "keySentences": [
+        "A roster of three and a roster of three hundred can share one definition.",
+        "Take the first name away and what remains is another roster.",
+        "A successful search can stop at the first match. An unsuccessful one has to reach the empty list."
+      ],
+      "keywords": [
+        "lists",
+        "empty",
+        "cons",
+        "first",
+        "rest"
+      ],
+      "inspectionQuestions": [
+        "When can a search stop without examining the rest?",
+        "If the third item in a contact record is a phone number, what could a named field tell a reader that the number 3 can’t?"
+      ],
+      "aiNarrative": "Suppose you’ve given a class roster three fields and a fourth student turns up. Do you change the definition? Start instead with the empty list. Each use of cons puts one new name in front of a roster you already have.\n\nGoing the other way, first picks out a name and rest gives you the remaining list. Check for the empty list before using either operation. Even a class with one student has an empty roster left once that name comes off.\n\nSearching follows the same pattern. Compare the first name with the one you want. A match lets or finish early. Otherwise hand the remaining roster back to the search function. The very case that got construction started tells you when to give up.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "9. Designing with Self-Referential Data Definitions",
+      "keySentences": [
+        "The reference to a list inside its own definition tells you where the recursive call goes.",
+        "Before computing an average, decide what your function owes someone who gives it no numbers.",
+        "A broken deletion function that wipes out every entry can still pass a test for the absence of one name."
+      ],
+      "keywords": [
+        "recursion",
+        "base cases",
+        "templates",
+        "nonempty lists",
+        "properties"
+      ],
+      "inspectionQuestions": [
+        "Why can’t you just average the first number with the average of the rest?",
+        "Does removing the requested item prove no other items were lost?"
+      ],
+      "aiNarrative": "Try averaging 2, 4 and 6 by asking for the average of the last two. That gives 5. Average it with 2 and you get 3.5. The first number just got half the vote, which explains why you missed the correct answer of 4.\n\nSum and count are easier. Both have a clear answer for the empty list and both can combine the first item’s contribution with the answer for the rest. Before dividing, either reject an empty input or agree to accept only nonempty lists.\n\nNow design a deliberately bad set operation. Delete everything, then test whether the requested item disappeared. The test passes. What would you add to protect every other member?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10. More on Lists",
+      "keySentences": [
+        "Work out one employee’s pay before worrying about the rest of the payroll.",
+        "Split a file into words and you may lose the original line breaks.",
+        "Storing the text left of the cursor backward makes insertion cheap, but the display needs it back in reading order."
+      ],
+      "keywords": [
+        "list processing",
+        "nested lists",
+        "files",
+        "matrix transpose",
+        "editors"
+      ],
+      "inspectionQuestions": [
+        "How can a payroll program separate one record from a whole list?",
+        "What must rendering do when text before the cursor is stored backward?"
+      ],
+      "aiNarrative": "Start by turning hours into wages. Now replace each number of hours with an employee record and ask for a paycheck in return. The helper that deals with one employee has a new job. The function that works through the list can keep its familiar shape.\n\nSplit a file into words and try to put the line breaks back. A list of lines would have kept those boundaries. A matrix is another list of lists. To collect a column, take the first item of every row, keeping in mind the assumption that the rows have equal lengths.\n\nThen an old editor test fails. New letters are easy to add at the front of a reversed list, but the drawing function has to reverse the left side again before anyone can read it.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11. Design by Composition",
+      "keySentences": [
+        "Insertion sort makes a place for the first number in the already sorted remainder.",
+        "A result can be in perfect order and still be missing a duplicate.",
+        "Drawing a polygon takes one last connection after you’ve joined each point to its neighbor."
+      ],
+      "keywords": [
+        "composition",
+        "helpers",
+        "insertion sort",
+        "polygons",
+        "correctness"
+      ],
+      "inspectionQuestions": [
+        "Why is an ordered output not necessarily a correct sort?",
+        "If you close a triangle on the last three vertices of a square, which extra line will appear?"
+      ],
+      "aiNarrative": "Sort 3, 1, 3. Would you accept 1, 3? The numbers are in order, yet one 3 is missing. Insertion sort sorts the last two items first and asks a helper to make room for the leading 3. A good test counts how many of each number come back.\n\nTry drawing a four-sided polygon by asking the same function to draw a polygon on the last three vertices. The little triangle closes itself, leaving a diagonal across your picture.\n\nGive the helper a slightly more general job. It can connect consecutive dots and leave the ends alone. The original function knows which point came first, so let it draw the closing edge.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12. Projects: Lists",
+      "keySentences": [
+        "An anagram search rearranges letters, then asks a dictionary which results are words.",
+        "An empty word has one arrangement, and repeated letters can produce the same arrangement several times.",
+        "Checking for every expected word won’t catch an extra answer that slipped into the list."
+      ],
+      "keywords": [
+        "dictionaries",
+        "anagrams",
+        "music data",
+        "finite-state machines",
+        "iteration"
+      ],
+      "inspectionQuestions": [
+        "What happens to permutations when a word has repeated letters?",
+        "If a game changes color on every keypress, how could you tell whether it reads the key you pressed?"
+      ],
+      "aiNarrative": "Take every letter away from a word. How many arrangements are left? The answer the anagram program needs is one. Keep a single empty arrangement and you have somewhere to insert the first letter when you start putting them back.\n\nConvert each arrangement into a string and look it up in a dictionary. Try a dictionary only a few lines long. Now you can spot unwanted extras as well as missing words. A handful of tracks does a similar job for an iTunes collection.\n\nBuild the games a feature at a time. In one exercise the first state machine changes color whatever key you press. A later version needs a transition for the particular key and a way to recognize a final state.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "13. Summary of Part II",
+      "keySentences": [
+        "Each step down a list leaves a shorter instance of the same problem.",
+        "When the list contains employee records, a separate function can handle the details of one employee.",
+        "Before connecting two steps, check whether the first hands back the kind of value the second expects."
+      ],
+      "keywords": [
+        "self-reference",
+        "recursion",
+        "helpers",
+        "composition",
+        "data flow"
+      ],
+      "inspectionQuestions": [
+        "In a list of employee records, which part calls for a helper and which calls for recursion?",
+        "Why can’t the anagram generator hand its arrangements straight to a dictionary that expects strings?"
+      ],
+      "aiNarrative": "Read a payroll definition slowly. One part tells you that the first item is an employee record. Another tells you that the rest is a payroll list. Those two references give you the beginnings of two quite different function calls.\n\nThe record calls for a helper that knows how to work out one person’s pay. The rest calls for exactly the job you started with, this time with one fewer person to pay.\n\nGo back to the anagrams. The generator produces lists of letters, but the dictionary expects words as strings. The little conversion in between is what lets the two work together. Look for the same sort of agreement when a file or database supplies the input.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Intermezzo 2: Quote, Unquote",
+      "keySentences": [
+        "With quote you can keep an expression around to examine instead of evaluating it.",
+        "In a table built with quasiquote, unquote marks the places where a calculation should supply the value.",
+        "Splicing inserts the individual entries of a list without adding another layer of nesting."
+      ],
+      "keywords": [
+        "symbols",
+        "quote",
+        "quasiquote",
+        "unquote",
+        "splicing"
+      ],
+      "inspectionQuestions": [
+        "What is the first item of the list you get by quoting (+ 1 2)?",
+        "If you produce three rows for a table at once, which kind of unquote puts them alongside the existing rows?"
+      ],
+      "aiNarrative": "Evaluate (+ 1 2) and you get 3. Put the expression inside quote and you have a three-item list. You can even ask for its first item and get back the symbol +.\n\nNow build a page of rankings. Most of the table has a fixed shape, while names and places have to be calculated. Write the page with quasiquote and mark the few spots where you want an expression evaluated with unquote.\n\nSuppose one calculation produces several rows. Plain unquote puts the whole list of rows into a single slot. Try unquote-splicing and inspect the parentheses. The rows now sit beside the ones already in the table.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "14. Similarities Everywhere",
+      "keySentences": [
+        "If two functions differ only in how they compare values, try passing the comparison itself as an argument.",
+        "A signature can describe a list operation that works for several kinds of elements.",
+        "A short function for finding an extreme value can be slow if it keeps computing the same recursive result."
+      ],
+      "keywords": [
+        "abstraction",
+        "parameters",
+        "polymorphism",
+        "function values",
+        "recomputation"
+      ],
+      "inspectionQuestions": [
+        "If you covered up the comparison signs, could you still tell which sorting function puts the largest number first?",
+        "Do matching outputs for a few inputs prove two functions equal?"
+      ],
+      "aiNarrative": "Print two sorting functions side by side, one for ascending order and one for descending order. Cover the places where they disagree. In the Intermediate Student Language, ISL, even a comparison function is a value you can pass in to fill a gap.\n\nA data definition can leave room for a choice too. The same list definition can take a parameter that tells you what sort of item goes in it. Run the old examples again to check both uses.\n\nSome repetition is harder to see on paper. A function may find the largest item in the rest of a list to make a comparison and then do the entire search again to return the winner.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "15. Designing Abstractions",
+      "keySentences": [
+        "Lay two similar functions side by side and circle the parts that vary.",
+        "A mapping returns a list of transformed entries. A reduction can bring a whole list down to one answer.",
+        "Run the old examples through wrappers around the shared function to see if either use has changed."
+      ],
+      "keywords": [
+        "abstraction",
+        "parameters",
+        "map",
+        "reduce",
+        "regression tests"
+      ],
+      "inspectionQuestions": [
+        "When the comparison rule becomes a parameter, what goes wrong at the first recursive call if you edit only the function header?",
+        "How do map and reduce relate their input and output types?"
+      ],
+      "aiNarrative": "Circle the differences between two definitions. If the same choice appears in three places, one new parameter might cover all three. Follow it into the recursive call. Does the tail of the list get the same treatment you chose for the first item?\n\nTry reading a signature with payroll in mind. Map can turn each employee record into a paycheck. The list stays the same length while the type of its items changes. Reduce can combine all the amounts into a single number.\n\nKeep the old function names and have each one supply the appropriate arguments to the shared definition. Now you can run the original tests unchanged whenever you revise the common code.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "16. Using Abstractions",
+      "keySentences": [
+        "Use map to transform entries and filter to keep only those that pass a test.",
+        "Give a recursive result a local name when you need it twice but want to compute it once.",
+        "A state machine can keep its fixed transition table outside the changing world state."
+      ],
+      "keywords": [
+        "map",
+        "filter",
+        "fold",
+        "local definitions",
+        "refactoring"
+      ],
+      "inspectionQuestions": [
+        "Why can left and right folds disagree for subtraction?",
+        "When does naming a recursive result actually save work?"
+      ],
+      "aiNarrative": "Turn every employee record into a check with map. For a list of everyone who worked overtime, use filter. What if you only want to know whether anyone did? With ormap you can stop at the first yes.\n\nEven when you know you need a fold, the direction matters. Write out the parentheses for two items and a starting value. Try subtraction as the combining function. Why might a test using addition have hidden the difference?\n\nIn a state machine the transition table stays put while the current state changes. Define a handler locally where it can see that table. The world you pass from event to event can now carry just the changing state.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "17. Nameless Functions",
+      "keySentences": [
+        "A comparison you need only once can live inside a lambda at the point of use.",
+        "A function can represent a disk by deciding whether a given point lies inside it or on its edge.",
+        "Two lists can contain all the same names and still disagree about how often each name occurs."
+      ],
+      "keywords": [
+        "lambda",
+        "callbacks",
+        "predicates",
+        "sets",
+        "random tests"
+      ],
+      "inspectionQuestions": [
+        "When is a named helper clearer than a lambda?",
+        "The lists 1, 1, 2 and 1, 2, 2 have the same length. Could one be a correct sorting of the other?"
+      ],
+      "aiNarrative": "Try listing all the points in a disk. A much easier way to describe it is to accept a point and say whether it belongs. That predicate represents the whole shape, including the boundary in the book’s example.\n\nFor the union of two shapes, make a function that asks both predicates and accepts either yes. A short lambda can do the job right where you need it. Give a more involved rule a name and a reader can see what it’s for.\n\nA predicate can check a proposed sorting too. Two lists might both contain 1 and 2 but disagree about how many copies of each there are. Random tests can easily miss just that case.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "18. Summary of Part III",
+      "keySentences": [
+        "Sometimes you have to extract the pattern from two programs. Sometimes the library already has it.",
+        "Use the signature to check what you can pass in and examples to decide what should come back.",
+        "A function that answers a membership question can stand for a set too large to list."
+      ],
+      "keywords": [
+        "higher-order functions",
+        "function values",
+        "signatures",
+        "reuse",
+        "examples"
+      ],
+      "inspectionQuestions": [
+        "Which operation promises one answer per employee, making paychecks or picking out overtime workers?",
+        "How could you use the function that represents a disk to find the points inside it?"
+      ],
+      "aiNarrative": "After a few passes through employee lists, you start recognizing the same lines of code. Deal with the empty case. Transform one record and attach the result to the transformed tail. Leave the transformation itself open and you’ve almost written map.\n\nOnce map and filter are on the shelf, the challenge changes. Both take a function and a list. Pick three employee records and write down what you want back. Should anyone drop out?\n\nA function that describes a disk has a second job waiting for it. Hand it to filter along with a list of points. You already have exactly the test you need to keep the ones in the disk.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Intermezzo 3: Scope and Abstraction",
+      "keySentences": [
+        "Look outward from the nearest enclosing definition to see which binding a name refers to.",
+        "The shortest sequence limits for/list. With for*/list, each earlier choice gets a fresh pass through the later choices.",
+        "A test that counts the pairs in a Cartesian product can pass even if the pairs themselves are wrong."
+      ],
+      "keywords": [
+        "lexical scope",
+        "shadowing",
+        "for/list",
+        "matching",
+        "for*/list"
+      ],
+      "inspectionQuestions": [
+        "Once a local definition of x ends, what happens to the x that was visible outside it?",
+        "How many pairs can two names and three colors produce with for/list? How about for*/list?"
+      ],
+      "aiNarrative": "Pair two names with three colors. With for/list you’ll use up the names after two pairs and leave the last color untouched. With for*/list each name gets a turn with every color, so there are six pairs.\n\nIn a nested traversal a later clause can even use the value introduced by an earlier one. To see which x an expression uses, look outward from where it appears. An inner binding may hide the outer one for a while.\n\nPattern matching takes a value apart as it recognizes a case. The names it introduces belong to that clause. Back at the six pairs, imagine copying the very first pair six times. Would your test notice?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "19. The Poetry of S-expressions",
+      "keySentences": [
+        "An ancestor who appears on both sides of a family tree can get counted twice.",
+        "One function can walk an S-expression while a second walks lists of them, each calling the other.",
+        "The ordering rule in a binary search tree justifies skipping an entire branch."
+      ],
+      "keywords": [
+        "family trees",
+        "S-expressions",
+        "mutual recursion",
+        "search trees",
+        "invariants"
+      ],
+      "inspectionQuestions": [
+        "If the same ancestor appears on both sides of a family tree, are you counting people or appearances?",
+        "What ordering lets a search tree discard a branch?"
+      ],
+      "aiNarrative": "Trace a family tree back through one parent and then the other. Each side can open out again or come to a stop where the records run out. Follow those branches into the template and you’ll find two places for recursive calls.\n\nAn S-expression can be an atom or a list of S-expressions. Write a function for the expression and one for the list. On finding a list the first function calls the second. At the first item the second hands the job back.\n\nA binary search tree lets you discard one branch at each comparison. But if most of the nodes lie on one side, the branch you save yourself searching may be empty every time.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "20. Iterative Refinement",
+      "keySentences": [
+        "A directory of filenames alone can’t tell you how much disk space you need.",
+        "Once directories can contain directories, a successful search may have several paths to report.",
+        "Build the path as the search returns and you may spare yourself another walk through the tree."
+      ],
+      "keywords": [
+        "iterative refinement",
+        "directory trees",
+        "files",
+        "paths",
+        "models"
+      ],
+      "inspectionQuestions": [
+        "What changes when a file gains size and content fields?",
+        "When two subdirectories have files of the same name, what would you want the search to return?"
+      ],
+      "aiNarrative": "How many files are in this folder? A list of names might answer that. How much room do they take up? Already you need more information. Now imagine two files with the same name in different folders. A search that says yes leaves you wondering where to look.\n\nGive each directory a name and a list of subdirectories. Give the files sizes and contents. The old counting function now needs to look inside each subdirectory, and even the test for an empty folder needs a new input.\n\nAs a successful search returns, attach the name of each directory it passes through. You’ve built a path without searching twice. To report every match, keep going after that first success.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "21. Refining Interpreters",
+      "keySentences": [
+        "An interpreter takes another program as its input.",
+        "Turning arithmetic into a checked tree first helps separate errors in syntax from mistakes in evaluation.",
+        "Once users can write functions that call themselves, their programs may keep the interpreter busy forever."
+      ],
+      "keywords": [
+        "interpreters",
+        "parsing",
+        "expression trees",
+        "environments",
+        "substitution"
+      ],
+      "inspectionQuestions": [
+        "In (+ x 2), when do you need to know that x is a legal name and when do you need its value?",
+        "Why can user-defined recursion fail to terminate?"
+      ],
+      "aiNarrative": "Remember the unevaluated list you got by quoting (+ 1 2)? This time you’re writing the program that turns it into 3. A parser checks the operation and number of arguments and builds an expression tree. The evaluator follows the tree to do the addition.\n\nReplace 1 with x and the interpreter needs a way to find a value. The book tries substituting it directly and keeping a table of names and values for later lookup. A function of one argument introduces a name that needs a value at each call.\n\nThis little language covers only a fraction of DrRacket’s features. It already has room for a perfectly well-formed function that calls itself with the same argument forever.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "22. Project: The Commerce of XML",
+      "keySentences": [
+        "Separate accessors for attributes and children keep the rest of the program independent of their exact positions.",
+        "The same kind of nested data can hold page entries or the rules for a state machine.",
+        "The original quote service has shut down. The stock example still shows how to interpret outside data."
+      ],
+      "keywords": [
+        "XML",
+        "X-expressions",
+        "attributes",
+        "nesting",
+        "external data"
+      ],
+      "inspectionQuestions": [
+        "If a single entry can contain an entire list, where does the renderer need to call itself?",
+        "Why might two reads from the same web service differ?"
+      ],
+      "aiNarrative": "Start with a flat list of entries to display. Now one entry has its own little list tucked inside. To draw that part, go back to the procedure for displaying a whole list. X-expressions represent the XML elements and selectors pick out their attributes and contents.\n\nGive the same kind of reader a different file and it can supply rules to the finite-state simulator from an earlier project. A change to the file gives the machine a new way to behave.\n\nReading the same file twice can yield two answers if someone changes it in between. A web service can disappear altogether. The authors flag exactly that problem with the old stock project. You can still practice extracting a field from a saved example.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "23. Simultaneous Processing",
+      "keySentences": [
+        "To retrieve a list entry by position, lower the index by one for each item you skip.",
+        "Check row widths and column types before combining two tables.",
+        "When every row needs the same few columns, decide which positions to keep once for the whole table."
+      ],
+      "keywords": [
+        "simultaneous processing",
+        "case analysis",
+        "indices",
+        "databases",
+        "schemas"
+      ],
+      "inspectionQuestions": [
+        "What should the indexing function do if the list runs out while the index is still positive?",
+        "Which projection decisions can be made before processing each row?"
+      ],
+      "aiNarrative": "Look for the item at index 2. Skip the first entry and the one you want now sits at index 1 in the remaining list. Each step shortens the list and lowers the index. Start with a nonnegative integer. It must also be smaller than the length of the list, or you’ll run out of items.\n\nSometimes you can carry a second input along untouched. When either of two lists could run out first, try a table of every pairing of empty and nonempty cases.\n\nThe database exercises check row widths and column types before selection, projection, union and joins. For a projection, read the column names once and mark each position to keep or skip. Every row can use the same marks.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "24. Summary of Part IV",
+      "keySentences": [
+        "A directory can hold another directory, and an expression can contain another expression. Their functions need to know when to hand work back.",
+        "Sometimes two inputs shrink in step. Sometimes one stays intact while the other drives the recursion.",
+        "List the combinations you allow before deciding whether your template covers every case."
+      ],
+      "keywords": [
+        "mutual recursion",
+        "cross-references",
+        "synchronization",
+        "constraints",
+        "templates"
+      ],
+      "inspectionQuestions": [
+        "Why might a function for a whole directory and one for a list of directories call each other?",
+        "Which boxes in a table of empty and nonempty lists can you cross out if both lists have the same length?"
+      ],
+      "aiNarrative": "Open a directory and you’ll find files and a list of subdirectories. Take the first item off that list and you’re looking at a directory again. That little round trip in the definitions explains why the two processing functions need to call each other.\n\nA search also takes a filename, yet you can carry it through the whole tree in one piece. Contrast that with a list index, which changes each time the list gets shorter.\n\nWith two lists you might need four cases. Both empty, neither empty, or either one empty before its partner. A promise of equal lengths rules out the last two. Who made that promise, and where is it written down?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Intermezzo 4: The Nature of Numbers",
+      "keySentences": [
+        "With only so many digits available, neighboring machine numbers leave gaps on the real line.",
+        "Adding the same inexact numbers in a different order can change the last digits.",
+        "An exact fraction made from a rounded value records the rounding too. The lost digits stay lost."
+      ],
+      "keywords": [
+        "inexact numbers",
+        "rounding",
+        "overflow",
+        "rationals",
+        "underflow"
+      ],
+      "inspectionQuestions": [
+        "Can converting an inexact value to an exact rational recover lost precision?",
+        "Why can changing addition order change a result?"
+      ],
+      "aiNarrative": "On paper you can always squeeze another number between two marks by taking their midpoint. Try that on the toy machine in this chapter. It has room for only a few digits in the mantissa and exponent. Eventually your midpoint lands in a gap between adjacent representable numbers.\n\nValues can overflow at the large end or underflow close to zero. Even within range a small contribution to a sum can vanish in rounding. Adding small terms first sometimes helps. Try changing the signs before counting on that trick.\n\nThe teaching language also offers exact integers and rationals. Convert an inexact value to a fraction and you’ll learn precisely what the machine has kept. The digits it discarded are another matter.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "25. Non-standard Recursion",
+      "keySentences": [
+        "When you pack characters in groups of three, the next call gets whatever remains after the entire first group.",
+        "With a chunk size of zero, the same nonempty input comes straight back.",
+        "A quicksort that keeps only smaller and larger values can quietly drop extra copies of its pivot."
+      ],
+      "keywords": [
+        "generative recursion",
+        "chunks",
+        "quicksort",
+        "pivot",
+        "duplicates"
+      ],
+      "inspectionQuestions": [
+        "What happens when the chunk size is zero?",
+        "What does the first quicksort version do with duplicate pivot values?"
+      ],
+      "aiNarrative": "Pack seven characters into groups of three. Take three and skip three to find the remaining four. Another round leaves one. With a group size of zero, what would you hand to the next call? All seven, again and again.\n\nQuicksort also has to manufacture its next inputs. Try 3, 1, 3, 5 with the first 3 as pivot. Only 1 is smaller and only 5 is larger. Put those answers on either side of the pivot. How many numbers came back?\n\nThe first version assumes distinct inputs. Exercise 428 asks you to give those extra copies a place to go. Once they’re accounted for, make sure each recursive call still gets less work than its parent.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "26. Designing Algorithms",
+      "keySentences": [
+        "Identify the problems you can answer immediately before deciding how to split up the rest.",
+        "Leaving the pivot in its own group can send quicksort the very input it started with.",
+        "In Euclid’s algorithm the remainder gives the next step a smaller divisor until the remainder is zero."
+      ],
+      "keywords": [
+        "algorithm design",
+        "base case",
+        "subproblems",
+        "termination",
+        "Euclid’s algorithm"
+      ],
+      "inspectionQuestions": [
+        "What happens if the pivot is the largest value and quicksort leaves it in the group of smaller or equal values?",
+        "Would you expect the shortest running time and the simplest definition to go together on very small inputs?"
+      ],
+      "aiNarrative": "The greatest common divisor of 101135853 and 45014640 is 177. Counting down from the smaller number could cost tens of millions of trial divisions. Euclid’s first remainder is just 11106573. Count the checks in Figure 155. You get nine checks but only eight remainders because the final check finds zero and returns the answer.\n\nIf the smaller number is zero, return the other one. Otherwise try the divisor and the remainder as your next pair. The remainder is smaller than the divisor. A decreasing sequence of nonnegative integers has to stop, and the new problem’s answer already solves the old one.\n\nWhich inputs are easy? What answers do they get? How do you generate easier problems and combine their answers? Ask all four again for quicksort. Then check separately that a misplaced pivot can’t reproduce the entire input.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "27. Variations on the Theme",
+      "keySentences": [
+        "Halving the sides of a triangle needs a positive cutoff to tell the drawing process when to stop.",
+        "With a continuous function, opposite signs at the endpoints guarantee at least one root in between.",
+        "Two consecutive newlines make a useful test for a program that splits a file into lines."
+      ],
+      "keywords": [
+        "fractals",
+        "bisection",
+        "continuity",
+        "parsing",
+        "termination"
+      ],
+      "inspectionQuestions": [
+        "If the midpoint isn’t a root, what tells you which half of the interval to keep?",
+        "How should empty files and consecutive newlines be represented?"
+      ],
+      "aiNarrative": "Draw one Sierpinski triangle at half the size and use that picture in three places. How small is small enough to stop? If you wait for a positive length to become exactly zero by repeated halving, the drawing will never be ready.\n\nBisection keeps an interval whose endpoint values have opposite signs. With continuity that puts a root somewhere inside. Stop when the interval is narrow enough for a chosen positive tolerance. Binary search on integer indices adds a question about rounding the midpoint.\n\nTo split a file into lines, the next cut comes at a newline. Try an empty file, two consecutive newlines and a file ending in a newline. How many lines do you expect in each?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "28. Mathematical Examples",
+      "keySentences": [
+        "Newton’s method uses a tangent to choose its next guess and runs into trouble when the slope is zero.",
+        "Adaptive integration uses local estimates to decide where to subdivide again. Accuracy still needs checking.",
+        "If the pivot is zero, look for a row to swap in. The teaching algorithm should report failure if it finds none."
+      ],
+      "keywords": [
+        "Newton’s method",
+        "integration",
+        "Gaussian elimination",
+        "approximation",
+        "pivoting"
+      ],
+      "inspectionQuestions": [
+        "What can a zero slope do to Newton’s next guess?",
+        "If no row supplies a usable pivot, can this program tell you whether the equations have a solution?"
+      ],
+      "aiNarrative": "Guess where a curve crosses the horizontal axis. Draw the tangent at your guess and use its crossing as the next guess. A horizontal tangent spoils the plan. Even with a usable slope, exact fractions can grow costly, inexact calculations can overflow and the guesses may never converge.\n\nFor area under a curve, try trapezoids and then rectangles with heights measured at the midpoints. Adaptive subdivision adds another decision. Which intervals deserve a closer look?\n\nGaussian elimination subtracts scaled rows of coefficients to produce a triangle and solves backward. Swap rows for a nonzero pivot when you can. Failure to find one tells you this teaching procedure is stuck. It doesn’t settle whether a solution exists.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "29. Algorithms that Backtrack",
+      "keySentences": [
+        "A dead end sends the search back to a junction where another neighbor may lead somewhere.",
+        "On a graph with cycles, the first version can keep revisiting the same place.",
+        "On a valid eight-queens board, count eight queens and check every pair for a shared row, column or diagonal."
+      ],
+      "keywords": [
+        "graphs",
+        "paths",
+        "backtracking",
+        "cycles",
+        "queens"
+      ],
+      "inspectionQuestions": [
+        "How does a search remember alternatives after a dead end?",
+        "What would a test comparing the answer to just one correct chessboard reject by mistake?"
+      ],
+      "aiNarrative": "Try the first neighbor. If it supplies a path, put the starting point in front. If it returns #false, the waiting call still has the remaining neighbors to try. Only after the last one fails does it report failure in turn.\n\nThat first neighbor might never answer. A cycle lets the search walk back to a point it has already visited. A later chapter gives it a memory of where it’s been.\n\nOn a chessboard, a promising position can leave the last queen nowhere to go. Back up and try another square. Put the job of finding legal squares behind a separate function and you can change how you store a board while keeping the search.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "30. Summary of Part V",
+      "keySentences": [
+        "In generative recursion the program often has to construct its own smaller problems.",
+        "Knowing how to put the answers together still leaves you to explain why the calls eventually stop.",
+        "A mathematician may know how to break up a problem even when the split is hard to see in the data."
+      ],
+      "keywords": [
+        "generative recursion",
+        "algorithms",
+        "subproblems",
+        "combination",
+        "termination"
+      ],
+      "inspectionQuestions": [
+        "If bisection always cuts the interval in half, why insist on a positive tolerance?",
+        "What should a reader know about inputs that may not terminate?"
+      ],
+      "aiNarrative": "Quicksort can count the elements it passes to each branch. Lose at least one on every descent and the numbers eventually run out. Bisection can halve an interval forever if you insist that its endpoints coincide. What counts as progress depends on the stopping rule.\n\nThe two algorithms also need different ways to collect their answers. Quicksort needs both results and the pivot between them. When you can locate a root in one half of an interval, that half can supply the whole answer.\n\nDecide which cases you can solve outright and what to return. Then work out how to generate the next questions and use the results. To justify a choice like keeping half an interval, you may need help from someone who knows the mathematics.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Intermezzo 5: The Cost of Computation",
+      "keySentences": [
+        "The faster algorithm on one input may lose when you give it ten times as much data.",
+        "Big O gives an upper bound on growth for sufficiently large inputs, up to a constant factor.",
+        "With the book’s lists, recounting the remaining items at every step can turn a linear search into quadratic work."
+      ],
+      "keywords": [
+        "complexity",
+        "big O",
+        "worst case",
+        "recomputation",
+        "representation"
+      ],
+      "inspectionQuestions": [
+        "Can the faster program on small inputs become slower on large ones?",
+        "If a list starts with four items and you recount what remains at every step, how many items do you visit just to get the lengths?"
+      ],
+      "aiNarrative": "Count the cost of asking for a list’s length on every pass through the book’s search. Four visits, then three, then two, then one. On a longer list that extra counting alone can make the work grow as the square of the length.\n\nAnother innocent-looking repetition costs even more. Compute a recursive answer once to compare it and again to return it, at every level, and the work can grow exponentially. Name the first result so both uses can share it.\n\nBig O describes an upper bound on growth beyond some size, allowing a constant factor. For a stopwatch comparison specify the input size and the best, worst or average case. Try a container with a stored length and redo the first calculation.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "31. The Loss of Knowledge",
+      "keySentences": [
+        "The road segments still ahead don’t tell you how far you’ve traveled.",
+        "Carry a running total from zero to give every stop its distance from the start in a single pass.",
+        "A record of visited nodes lets a graph search recognize a place it has already tried."
+      ],
+      "keywords": [
+        "accumulators",
+        "context",
+        "distance",
+        "visited nodes",
+        "cycles"
+      ],
+      "inspectionQuestions": [
+        "What must a distance conversion remember as it moves forward?",
+        "If every node has just one neighbor, what can you conclude when you reach a familiar node before the goal?"
+      ],
+      "aiNarrative": "Suppose the next three stretches of road are 3, 5 and 2 miles long. The signs should read 3, 8 and 10 miles from the start. Give a recursive call just the last two stretches and it reports 5 and 7. Now you owe every entry an extra 3.\n\nCarry one more number, the distance covered before the next stretch. Start at zero, add 3 and write down 3. Add 5 and write down 8. Each sign is ready as you pass it.\n\nOn a graph with only one way out of each node, keep a record of places visited. Reach a familiar spot before your goal and you know exactly where the next turn would take you. You can report failure.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "32. Designing Accumulator-Style Functions",
+      "keySentences": [
+        "Before adding an accumulator, say how it relates the original input to the part still waiting.",
+        "For reversal, the accumulator holds the items already seen in reverse order. When the input runs out, you’re done.",
+        "The new version can change the order of inexact additions, and it’s worth measuring whether it saves any time."
+      ],
+      "keywords": [
+        "invariants",
+        "initial values",
+        "updates",
+        "list reversal",
+        "interaction"
+      ],
+      "inspectionQuestions": [
+        "While reversing A, B, C, what belongs in the accumulator just after you take B?",
+        "In the editor exercise, what could watching a person click tell you that your tests can’t?"
+      ],
+      "aiNarrative": "Pause halfway through reversing A, B, C. You’ve taken A and B, so the accumulator should hold B, A and the remaining input should be C. Wherever you pause, the record is the reverse of the part you’ve taken. That sentence is your invariant.\n\nAt the start you’ve taken nothing, so the record is empty. Put each new item at the front to keep the sentence true. When the input runs out, it tells you why the record is the answer.\n\nTry finding the corresponding sentence for a sum, a factorial or a tree’s height. Then check the costs. Inexact sums can change when the order changes, and a speedup is something to measure.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "33. More Uses of Accumulation",
+      "keySentences": [
+        "Carry the names introduced by enclosing lambdas to check whether a variable has a binding.",
+        "Storing the length in each list node makes lookup cheap at a cost in space and construction time.",
+        "In the river puzzle, a state that remembers the route can supply the whole solution on reaching the goal."
+      ],
+      "keywords": [
+        "scope",
+        "syntax trees",
+        "cached length",
+        "search history",
+        "fractal drawing"
+      ],
+      "inspectionQuestions": [
+        "When you reach an x in a syntax tree, which lambda parameters should you look back through?",
+        "What does a cached list length cost?"
+      ],
+      "aiNarrative": "Stare at an x at the bottom of a syntax tree and you can’t tell whether it’s free. Carry the parameters of the enclosing lambdas down the tree and you can look up x the moment you reach it.\n\nA stored list length gives immediate answers for a price paid when each node is built. In a river-crossing puzzle, attaching a route to each state gives you the solution at the goal. Breadth-first search still needs some prospect of reaching a goal or exhausting the search space before you can promise it will stop.\n\nA fractal drawing passes on a whole picture. Give the next recursive call the image the previous call returned, so its work survives.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "34. Summary of Part VI",
+      "keySentences": [
+        "Distance traveled and nodes visited are both facts that disappear if you look only at what’s left.",
+        "Write down the relationship that must stay true to work out how to start and update the accumulator.",
+        "A loop raises the same question. What will the next pass need to remember?"
+      ],
+      "keywords": [
+        "accumulators",
+        "invariants",
+        "initialization",
+        "state",
+        "functional design"
+      ],
+      "inspectionQuestions": [
+        "What would happen to the first few lines of a drawing if every call started with the original canvas?",
+        "How does the invariant for reversing a list tell you where to put the next item?"
+      ],
+      "aiNarrative": "Cover up the accumulator and look at the road still ahead. Can you tell how many miles you’ve already covered? Try the same experiment with a half-finished drawing or a graph with a cycle. What does the next call need to know?\n\nStop in the middle and describe exactly how the record relates to the original input and the part still waiting. Read that sentence at the start to get the initial value, after one step to check the update and at the end to explain the answer.\n\nWhen you later write a loop, try saying the same sentence at the top of each pass. The invariant still has a job even when assignment takes the place of a recursive call.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Epilogue: Moving On",
+      "keySentences": [
+        "Turn a user’s failure into a small example that you can rerun after each change.",
+        "Once the program works, look for functions that still duplicate each other’s effort.",
+        "Explaining the data and the expected result can help a team even after you switch languages or change professions."
+      ],
+      "keywords": [
+        "information and data",
+        "collaboration",
+        "regression tests",
+        "abstraction",
+        "practice"
+      ],
+      "inspectionQuestions": [
+        "What must a future maintainer understand from the code?",
+        "A user says the car landed in the wrong place after a click. What would you save to reproduce it?"
+      ],
+      "aiNarrative": "Months from now someone inherits your car program. A user clicks here and the car lands over there. If the data definition says whether position means the front bumper or the center, the new maintainer can turn the click into an example and check the handler separately from the drawing.\n\nKeep that example as a test. The next time someone changes speed or swaps in a new image, it can catch a familiar mistake. Once the tests pass, look for places where the same job keeps cropping up under different names.\n\nThere are full languages, components, performance, hardware and networks ahead. Even in another profession, it helps to be able to show a colleague how a real event became data and what the answer means.",
+      "estimatedMinutes": 12,
+      "structure": []
+    }
+  ]
+}

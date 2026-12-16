@@ -413,6 +413,7 @@ private struct AchievementCelebrationHostModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            .accessibilityHidden(store.currentUnlockEvent != nil && store.activePresenterID == presenterID)
             .overlay {
                 if let event = store.currentUnlockEvent,
                    store.activePresenterID == presenterID {

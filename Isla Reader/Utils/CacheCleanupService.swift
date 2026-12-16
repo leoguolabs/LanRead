@@ -51,7 +51,6 @@ final class CacheCleanupService {
         DebugLogger.info("CacheCleanupService: 清理了 Core Data 缓存 ai=\(clearedCoreData.aiBytes) bytes, skimming=\(clearedCoreData.skimmingBytes) bytes")
         
         skimmingService.clearInMemoryCache()
-        skimmingService.clearStoredProgress(for: clearedCoreData.bookIds)
         
         let usage = await currentUsage(context: context)
         DebugLogger.success("CacheCleanupService: 清理完成，剩余 \(usage.totalBytes) bytes")
@@ -120,6 +119,7 @@ final class CacheCleanupService {
     private func coreDataUsage(context: NSManagedObjectContext) async -> (aiBytes: Int64, skimmingBytes: Int64) {
         await context.perform {
             let request: NSFetchRequest<Book> = Book.fetchRequest()
+            request.predicate = NSPredicate(format: "fileFormat != %@ OR fileFormat == nil", PublishedReadingGuide.fileFormat)
             let books = (try? context.fetch(request)) ?? []
             var aiBytes: Int64 = 0
             var skimmingBytes: Int64 = 0
@@ -134,17 +134,16 @@ final class CacheCleanupService {
         }
     }
     
-    private func clearCoreDataCaches(context: NSManagedObjectContext) async throws -> (aiBytes: Int64, skimmingBytes: Int64, bookIds: [UUID]) {
+    private func clearCoreDataCaches(context: NSManagedObjectContext) async throws -> (aiBytes: Int64, skimmingBytes: Int64) {
         try await context.perform {
             let request: NSFetchRequest<Book> = Book.fetchRequest()
+            // For downloaded editions the overview and chapters are the book's published content.
+            request.predicate = NSPredicate(format: "fileFormat != %@ OR fileFormat == nil", PublishedReadingGuide.fileFormat)
             let books = try context.fetch(request)
             var aiBytes: Int64 = 0
             var skimmingBytes: Int64 = 0
-            var bookIds: [UUID] = []
             
             for book in books {
-                bookIds.append(book.id)
-                
                 if let summary = book.aiSummary {
                     aiBytes += Int64(summary.lengthOfBytes(using: .utf8))
                     book.aiSummary = nil
@@ -169,7 +168,7 @@ final class CacheCleanupService {
                 try context.save()
             }
             
-            return (aiBytes, skimmingBytes, bookIds)
+            return (aiBytes, skimmingBytes)
         }
     }
 }

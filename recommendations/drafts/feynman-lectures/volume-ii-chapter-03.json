@@ -1,0 +1,37 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "第二卷第 3 章 · 小格子的边界为何会消失",
+    "keywords": ["线积分", "通量", "高斯定理", "斯托克斯定理"],
+    "inspectionQuestions": ["把一个体积分成许多小块，各块交界面上的通量为什么会互相抵消？", "沿闭合边界计算环流，为什么能够与穿过内部曲面的旋度联系起来？"],
+    "keySentences": ["沿路径积分梯度得到标量在终点与起点的差。", "高斯定理把封闭曲面的通量与内部散度联系起来。", "斯托克斯定理把边界环流与曲面上的旋度联系起来。"],
+    "aiNarrative": "把一块区域切成许多小格子。相邻两格共用一条边：对一格来说流出去的部分，对另一格正好是流进来。把所有小格子的账加起来，内部边界便成对抵消，只剩外面的边界。费曼用这个画面搭起局部变化和整体通量之间的桥。\n\n高斯定理把封闭表面的总通量与内部散度的积分联系起来；斯托克斯定理则让曲面内的旋度与边界上的环流相遇。两者都要把方向约定好，否则相加时符号就会出错。\n\n这些不只是整理符号的技巧。把局部的热量守恒与热传导结合，可以得到热扩散方程。沿路径积分梯度则得到起点和终点的差；若反过来根据局部条件判断整个区域的路径是否无关，还要留心区域的形状，例如是否有洞。"
+  },
+  "en": {
+    "chapterTitle": "Volume II, Chapter 3 · Why the boundaries of little cells disappear",
+    "keywords": ["line integral", "flux", "Gauss’s theorem", "Stokes’ theorem"],
+    "inspectionQuestions": ["When a volume is divided into small cells, why do fluxes across shared faces cancel?", "How can circulation along a closed boundary be related to curl over the surface inside it?"],
+    "keySentences": ["Integrating a gradient along a path gives the scalar’s difference between the endpoints.", "Gauss’s theorem relates flux through a closed surface to divergence inside it.", "Stokes’ theorem relates circulation around a boundary to curl over its surface."],
+    "aiNarrative": "Divide a region into many little cells. Two neighbors share a face: what flows outward from one flows inward to the other. Add all their accounts and the internal faces cancel in pairs, leaving the outer boundary. Feynman uses this picture to bridge local change and total flux.\n\nGauss’s theorem relates the total flux through a closed surface to the integral of divergence inside. Stokes’ theorem brings the curl over a surface together with circulation around its boundary. Both require consistent choices of orientation; otherwise the signs will not add correctly.\n\nThese are more than tricks for rearranging symbols. Combine local conservation of heat with a conduction law and a heat-diffusion equation follows. Integrating a gradient along a path gives the endpoint difference; working backward from a local condition to path independence across a whole region also requires care about its shape, including possible holes."
+  },
+  "ja": {
+    "chapterTitle": "第 II 巻 第 3 章 · 小さな区画の境界はなぜ消えるか",
+    "keywords": ["線積分", "流束", "ガウスの定理", "ストークスの定理"],
+    "inspectionQuestions": ["体積を小さな区画に分けたとき、共有する面を通る流束はなぜ打ち消し合うのだろう？", "閉じた境界に沿う循環と、その内側の曲面の回転をどう結びつけられるだろう？"],
+    "keySentences": ["勾配を経路に沿って積分すると、終点と始点のスカラーの差になる。", "ガウスの定理は閉曲面を通る流束と内部の発散を結びつける。", "ストークスの定理は境界の循環と曲面上の回転を結びつける。"],
+    "aiNarrative": "領域をたくさんの小区画に分けてみよう。隣り合う二つの区画は面を共有する。一方から出る流れは、他方にとって入る流れだ。すべてを足すと内部の面は対になって消え、外側の境界が残る。ファインマンはこの絵で局所的な変化と全体の流束をつなぐ。\n\nガウスの定理は閉曲面の総流束を内部の発散の積分に結びつける。ストークスの定理は曲面上の回転と、その境界に沿う循環を結びつける。どちらも向きの約束をそろえないと、符号が正しく足し合わされない。\n\nこれは記号を並べ替えるだけの技法ではない。局所的な熱の保存と熱伝導の法則を合わせると、熱拡散方程式が得られる。勾配の線積分は両端の差を与えるが、局所条件から領域全体で経路に依存しないと逆に推論するには、穴の有無など領域の形にも注意が必要だ。"
+  },
+  "ko": {
+    "chapterTitle": "제2권 3장 · 작은 칸의 경계가 사라지는 이유",
+    "keywords": ["선적분", "플럭스", "가우스 정리", "스토크스 정리"],
+    "inspectionQuestions": ["부피를 작은 칸으로 나눌 때 이웃한 칸이 공유하는 면의 플럭스는 왜 서로 상쇄될까?", "닫힌 경계를 따라 계산한 순환을 그 안쪽 곡면의 회전과 어떻게 연결할 수 있을까?"],
+    "keySentences": ["기울기를 경로를 따라 적분하면 끝점과 시작점의 스칼라 값 차이가 나온다.", "가우스 정리는 닫힌 면의 플럭스와 내부 발산을 연결한다.", "스토크스 정리는 경계의 순환과 곡면 위의 회전을 연결한다."],
+    "aiNarrative": "한 영역을 작은 칸들로 나누어 보자. 이웃한 두 칸은 한 면을 공유한다. 한쪽에서 밖으로 나간 흐름은 다른 쪽으로 들어온 흐름이다. 모든 칸의 장부를 더하면 내부 면들은 짝지어 상쇄되고 바깥 경계만 남는다. 파인만은 이 그림으로 국소 변화와 전체 플럭스 사이에 다리를 놓는다.\n\n가우스 정리는 닫힌 면을 통과하는 총플럭스와 내부 발산의 적분을 연결한다. 스토크스 정리는 곡면의 회전과 그 경계를 도는 순환을 연결한다. 두 경우 모두 방향을 일관되게 정해야 부호가 올바르게 더해진다.\n\n이것은 기호를 재배열하는 요령만은 아니다. 국소적인 열 보존과 열전도 법칙을 합치면 열확산 방정식을 얻는다. 기울기의 선적분은 양 끝 값의 차이를 주지만, 국소 조건에서 영역 전체의 경로 독립성을 거꾸로 추론하려면 구멍이 있는지 같은 영역의 형태도 살펴야 한다."
+  },
+  "hi": {
+    "chapterTitle": "खंड II, अध्याय 3 · छोटी कोठरियों की सीमाएं क्यों मिटती हैं",
+    "keywords": ["रेखा समाकलन", "फ्लक्स", "गाउस प्रमेय", "स्टोक्स प्रमेय"],
+    "inspectionQuestions": ["आयतन को छोटी कोठरियों में बांटने पर साझा सतहों के फ्लक्स एक-दूसरे को क्यों काट देते हैं?", "बंद सीमा पर परिसंचरण को भीतर की सतह पर कर्ल से कैसे जोड़ा जा सकता है?"],
+    "keySentences": ["किसी पथ पर प्रवणता का समाकलन अंतिम और आरंभिक बिंदु के अदिश मानों का अंतर देता है।", "गाउस प्रमेय बंद सतह के फ्लक्स को उसके भीतर के अपसरण से जोड़ता है।", "स्टोक्स प्रमेय सीमा के परिसंचरण को सतह पर कर्ल से जोड़ता है।"],
+    "aiNarrative": "किसी क्षेत्र को बहुत-सी छोटी कोठरियों में बांटिए। पड़ोसी कोठरियों की एक सतह साझा होती है: एक से बाहर जाने वाला प्रवाह दूसरी में प्रवेश करता है। सबका हिसाब जोड़ें तो भीतरी सतहें जोड़ों में कट जाती हैं और बाहरी सीमा बचती है। फाइनमैन इसी चित्र से स्थानीय बदलाव और कुल फ्लक्स के बीच पुल बनाते हैं।\n\nगाउस प्रमेय बंद सतह से गुजरने वाले कुल फ्लक्स को भीतर के अपसरण के समाकलन से जोड़ता है। स्टोक्स प्रमेय सतह पर कर्ल को उसकी सीमा के परिसंचरण से जोड़ता है। दोनों में दिशाओं का चुनाव सुसंगत होना चाहिए, वरना चिह्न सही नहीं जुड़ेंगे।\n\nये सिर्फ चिह्नों को इधर-उधर करने की तरकीबें नहीं हैं। स्थानीय ऊष्मा संरक्षण को चालन के नियम से जोड़ने पर ऊष्मा-विसरण समीकरण मिलता है। पथ पर प्रवणता का समाकलन सिरों के मानों का अंतर देता है; लेकिन स्थानीय शर्त से पूरे क्षेत्र में पथ-स्वतंत्रता निकालते समय क्षेत्र के आकार और उसमें छेद होने जैसी बातों का ध्यान रखना होगा।"
+  }
+}

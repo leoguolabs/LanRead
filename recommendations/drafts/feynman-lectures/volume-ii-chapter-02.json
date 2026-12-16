@@ -1,0 +1,37 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "第二卷第 2 章 · 用微积分观察场",
+    "keywords": ["标量场", "矢量场", "梯度", "散度与旋度"],
+    "inspectionQuestions": ["一张温度地图的梯度指向哪里，热流又朝哪个方向？", "知道一个场在一点的变化，怎样用散度和旋度描述它附近的行为？"],
+    "keySentences": ["温度可以是标量场，热流则是有方向的矢量场。", "梯度、散度和旋度分别描述场的不同局部变化。", "这些运算把麦克斯韦方程写成空间各点的局部关系。"],
+    "aiNarrative": "把房间里每一点的温度标在地图上，你得到一个标量场；再画出热流的方向和大小，就有了矢量场。温度升得最快的方向是梯度的方向，热却通常由高温流向低温。两支方向相反的箭头，先帮我们分清这两个量。\n\n费曼接着介绍散度和旋度。前者帮助描述场在一点附近的流出情况，后者描述局部环流的倾向。把这些工具用到电场和磁场上，麦克斯韦方程就能写成关于空间中每一点的关系。\n\n这些符号看起来像新语言，但它们服务于具体问题：给出一个场，能否看出附近会发生什么？书中有些从局部性质推断整体性质的说法，需要留意空间区域是否有洞等条件。不要只记公式，也看看它适用于怎样的区域。"
+  },
+  "en": {
+    "chapterTitle": "Volume II, Chapter 2 · Looking at fields with calculus",
+    "keywords": ["scalar field", "vector field", "gradient", "divergence and curl"],
+    "inspectionQuestions": ["Which way does the gradient point on a temperature map, and which way does heat flow?", "How do divergence and curl describe a field’s behavior near a point?"],
+    "keySentences": ["Temperature can be a scalar field, while heat flow is a directional vector field.", "Gradient, divergence and curl describe different local changes in fields.", "These operations express Maxwell’s equations as local relationships throughout space."],
+    "aiNarrative": "Mark the temperature at every point in a room and you have a scalar field; draw the direction and strength of heat flow and you have a vector field. The gradient points in the direction of the steepest temperature increase, while heat ordinarily flows downhill. Two arrows pointing in opposite directions help keep the quantities distinct.\n\nFeynman next introduces divergence and curl. The first describes a local tendency for flow outward; the second describes local circulation. Apply these tools to electric and magnetic fields and Maxwell’s equations can be written as relationships at each point in space.\n\nThe symbols may look like a new language, but they serve a concrete question: given a field, what can we say about its behavior nearby? Some claims that move from local properties to global ones require attention to the shape of the region, including holes. Do not just memorize the formula; notice where it applies."
+  },
+  "ja": {
+    "chapterTitle": "第 II 巻 第 2 章 · 微積分で場を見る",
+    "keywords": ["スカラー場", "ベクトル場", "勾配", "発散と回転"],
+    "inspectionQuestions": ["温度の地図で勾配はどちらを向き、熱はどちらへ流れるだろう？", "一点付近での場の振る舞いを、発散と回転はどう表すだろう？"],
+    "keySentences": ["温度はスカラー場で表せ、熱流は向きを持つベクトル場で表せる。", "勾配、発散、回転は場の異なる局所的な変化を表す。", "これらの演算により、マクスウェル方程式を空間各点の局所的な関係として書ける。"],
+    "aiNarrative": "部屋の各点に温度を書き込むとスカラー場ができる。熱流の向きと大きさを描けばベクトル場になる。温度が最も急に上がる向きが勾配の向きだが、熱は普通、高温から低温へ流れる。反対向きの二本の矢印で、まずこの二つを区別しよう。\n\n次にファインマンは発散と回転を紹介する。発散は一点付近から外へ流れ出す傾向を、回転は局所的な循環を表すのに役立つ。電場と磁場にこれらを使うと、マクスウェル方程式を空間の各点で成り立つ関係として書ける。\n\n記号は新しい言葉のようだが、狙いは具体的だ。場がわかれば、その近くで何が起こると言えるか。局所的な性質から領域全体の性質を推論する際は、領域に穴があるかなどの条件にも注意が必要になる。公式だけでなく、どこに使えるかも見ておこう。"
+  },
+  "ko": {
+    "chapterTitle": "제2권 2장 · 미적분으로 장 살펴보기",
+    "keywords": ["스칼라장", "벡터장", "기울기", "발산과 회전"],
+    "inspectionQuestions": ["온도 지도에서 기울기는 어느 쪽을 가리키고 열은 어느 쪽으로 흐를까?", "한 점 근처에서 장이 어떻게 움직이는지 발산과 회전으로 어떻게 나타낼까?"],
+    "keySentences": ["온도는 스칼라장으로, 열의 흐름은 방향을 가진 벡터장으로 나타낼 수 있다.", "기울기와 발산, 회전은 장의 서로 다른 국소적 변화를 나타낸다.", "이 연산을 쓰면 맥스웰 방정식을 공간 각 지점의 국소적 관계로 쓸 수 있다."],
+    "aiNarrative": "방 안의 각 지점에 온도를 적으면 스칼라장이 된다. 열이 흐르는 방향과 크기를 그리면 벡터장이 된다. 온도가 가장 가파르게 올라가는 쪽이 기울기의 방향이지만 열은 보통 높은 온도에서 낮은 온도로 흐른다. 서로 반대인 두 화살표로 먼저 이 양들을 구분해 보자.\n\n파인만은 이어 발산과 회전을 소개한다. 발산은 한 점 근처에서 바깥으로 나가는 흐름을, 회전은 국소적인 순환 경향을 설명하는 데 도움이 된다. 이를 전기장과 자기장에 적용하면 맥스웰 방정식을 공간의 각 지점에서 성립하는 관계로 쓸 수 있다.\n\n기호는 새로운 언어처럼 보이지만 구체적인 질문을 위한 도구다. 장이 주어졌을 때 그 근처에서 무엇을 말할 수 있을까? 국소적 성질에서 전체 영역의 성질을 추론할 때는 영역에 구멍이 있는지 같은 조건도 살펴야 한다. 공식을 외우는 것과 함께 어디에 적용되는지도 확인하자."
+  },
+  "hi": {
+    "chapterTitle": "खंड II, अध्याय 2 · कलन से क्षेत्रों को देखना",
+    "keywords": ["अदिश क्षेत्र", "सदिश क्षेत्र", "प्रवणता", "अपसरण और कर्ल"],
+    "inspectionQuestions": ["तापमान के नक्शे में प्रवणता किस ओर होती है और ऊष्मा किस ओर बहती है?", "किसी बिंदु के पास क्षेत्र का व्यवहार अपसरण और कर्ल से कैसे बताया जाता है?"],
+    "keySentences": ["तापमान अदिश क्षेत्र हो सकता है, जबकि ऊष्मा प्रवाह दिशा वाला सदिश क्षेत्र है।", "प्रवणता, अपसरण और कर्ल क्षेत्र के अलग स्थानीय बदलाव बताते हैं।", "इन संक्रियाओं से मैक्सवेल समीकरण अंतरिक्ष के हर बिंदु के स्थानीय संबंधों के रूप में लिखे जाते हैं।"],
+    "aiNarrative": "कमरे के हर बिंदु पर तापमान लिखें तो अदिश क्षेत्र मिलता है; ऊष्मा के प्रवाह की दिशा और मात्रा बनाएं तो सदिश क्षेत्र। तापमान सबसे तेजी से जिस ओर बढ़ता है, प्रवणता उसी ओर है, जबकि ऊष्मा सामान्यतः गर्म से ठंडी ओर बहती है। विपरीत दिशाओं के दो तीर इन दोनों राशियों का फर्क समझाते हैं।\n\nफाइनमैन इसके बाद अपसरण और कर्ल लाते हैं। पहला किसी बिंदु के पास बाहर की ओर प्रवाह का वर्णन करने में मदद करता है; दूसरा स्थानीय परिसंचरण की प्रवृत्ति बताता है। इन्हें विद्युत और चुंबकीय क्षेत्रों पर लगाएं तो मैक्सवेल समीकरण अंतरिक्ष के हर बिंदु के संबंधों के रूप में लिखे जा सकते हैं।\n\nचिह्न नई भाषा जैसे लग सकते हैं, पर उनका लक्ष्य ठोस है: कोई क्षेत्र दिया हो तो उसके आसपास क्या कहा जा सकता है? स्थानीय गुण से पूरे क्षेत्र का निष्कर्ष निकालते समय यह भी देखना पड़ता है कि क्षेत्र में छेद जैसी स्थितियां हैं या नहीं। सूत्र याद करने के साथ उसकी लागू होने की जगह भी देखें।"
+  }
+}

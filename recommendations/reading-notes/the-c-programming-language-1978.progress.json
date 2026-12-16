@@ -1,0 +1,327 @@
+{
+  "workID": "OL4617640W",
+  "title": "The C Programming Language",
+  "author": "Brian W. Kernighan",
+  "rank": 35,
+  "weeklyRank": null,
+  "week": "2026-12-07",
+  "edition": "Brian W. Kernighan and Dennis M. Ritchie. The C Programming Language. Prentice-Hall, 1978, ISBN 0-13-110163-3. First edition, pre-ANSI. 236 PDF pages, including the half-title, copyright, contents v–viii, preface ix–x and numbered pages 1–228. No separate full title leaf with the authors' names in this scan.",
+  "editionReference": "https://opac.mut.ac.ke/bib/3169",
+  "source": "https://archive.org/download/the-c-programming-language-kernighan-ritchie/The%20C%20Programming%20Language%20(Kernighan-Ritchie%2C%201978).pdf",
+  "sourceNote": "English PDF. The host’s distribution rights have not been independently confirmed. Reference for editorial review only.",
+  "sha256": "3cde4355a8ad908537c33ebf4094b7d898d80368980c732fc4e9ed9e73cc28ae",
+  "bytes": 10396985,
+  "pages": 236,
+  "readingCoverage": {
+    "complete": true,
+    "method": "依物理页通读 236 页扫描图，含目录、序、第 0–8 章、附录 A 和索引。扫描从简题名页直接到版权页，没有单列作者的完整扉页。第 10 页页首局部淡损，部分页有手写标记。读过例程和习题，未编译运行或逐题求解。",
+    "sections": [
+      {
+        "pages": [
+          1,
+          8
+        ],
+        "title": "书名、版权、目录和序",
+        "notes": "贝尔电话实验室1978年，ISBN 0-13-110163-3。作者自己用PDP-11/70上的UNIX带动排字机，正文字体Times Roman与Courier 12，排本书的软件也用C，序称从机器可读的原稿直接测试例子。希望读者边读边改，假设读者知道循环和赋值。有熟悉的人在旁更好。目录第0章开头到第8章，加附录A与索引。",
+        "cautions": "此扫描从简题名页接版权页，再到v起的目录，未见单列作者姓名的完整扉页。序末有两人署名。按现有文件通读，勿等同第二版。"
+      },
+      {
+        "pages": [
+          9,
+          12
+        ],
+        "title": "第0章 把打印交给谁",
+        "notes": "C贴近机器的字、数、地址，字符串比较、读写和动态存储让函数去做。UNIX约13000行中最底层约800行用汇编，PDP-11与Interdata 8/32间有较大共用部分。BCPL经B带来早期影响。传的是值，传地址可改所指对象。lint另挑类型不合、未用变量等，标准库接口和UNIX实现在后两章分别写。",
+        "cautions": "第10页第一行上角局部淡损，约共用比例不引。年份、机器规模与类型检查均为当年语境。附录A和具体编译器在当时帮助断疑。"
+      },
+      {
+        "pages": [
+          13,
+          21
+        ],
+        "title": "第1章 1.1–1.4 编译没动静，气温都归零",
+        "notes": "打印hello, world要会存源文件、编译、执行、找输出。cc安静生成a.out。习题1-1偏让删一点看诊断，换行可交给第三次printf。华氏0到300每20一步，0对应负17.8，300为148.9。5/9先按整数算成零，不能等赋给浮点变量补救。while写完改for，改打印格式与变量，1-5逆序，最后给界限与步长起名。",
+        "cautions": "物理21页中间进入1.5。第一版省略main返回类型等早期写法，非照抄作业。"
+      },
+      {
+        "pages": [
+          22,
+          27
+        ],
+        "title": "第1章 1.5 一个字，还是一次比较的结果",
+        "notes": "从复制到计数字、行和词。用int接getchar，早年EOF值举了两套。少一层括号会把读到的东西变成0或1。空输入该计零。行数实际数换行符，词数则在从空白进入单词的那一下加一。三个计数器从右到左赋零，短路省掉无须测试的条件。1-9问边界，1-11想给字母、数字和撇号另定规则。",
+        "cautions": "书中EOF还可能手动约成0，读作历史约定，勿用在现代示例里。"
+      },
+      {
+        "pages": [
+          28,
+          31
+        ],
+        "title": "第1章 1.6–1.7 数字各进一格，两个i",
+        "notes": "十个数字各一格，加空白和其他共十二类。字符转下标靠数字字符连续，先判范围。练习1-12把词长画成横条再挑战竖条。power(2,i)和power(-3,i)同句使用，主程序i与函数内部i各管各的，形参类型另列一行。",
+        "cautions": "注释写n大于0但主程序从0开始，此实现乘积初值为1，零次循环也给1。不推广到负幂。"
+      },
+      {
+        "pages": [
+          32,
+          40
+        ],
+        "title": "第1章 1.8–1.11 最长行换了一种写法",
+        "notes": "power把形参n倒数到零，调用者的指数保持原样。数组交出首地址，函数能写回元素。最长行程序靠getline给长度、copy另存纪录，只有更长才替换。只有换行的一行也算长度1，0才报结束。图中hello加换行与结尾零占7格。第二版例程改全局，参数没了，函数也认死了数组名。1-14让处理任意长行，1-18质疑读满缓冲区时的选择，末尾练去注释但别误伤引号。",
+        "cautions": "第34页右侧求值行末贴边，交叉对照第37、46页同类条件。第40页空白。函数名同名不等于后来的库函数。"
+      },
+      {
+        "pages": [
+          41,
+          46
+        ],
+        "title": "第2章 2.1–2.6 哪一个零",
+        "notes": "当时内部名只前8字符有意义。表上PDP-11的int占16位，Honeywell 6000为36位、char有9位。数字字符零在ASCII下48，IBM的EBCDIC下240。空串仍有末尾零，strlen不数它。局部自动变量和外部/静态变量初始化时机不同。闰年的世纪条件与按行读前先查容量，后者需要短路求值。",
+        "cautions": "机器表是当年实测口径，不将早期版本的限制推及当代。区分数字0、字符零和尾符。"
+      },
+      {
+        "pages": [
+          47,
+          50
+        ],
+        "title": "第2章 2.7–2.8 跨机器的字符",
+        "notes": "atoi依字符数字连续来累乘。ASCII大小写的整段区间换到EBCDIC未必成立。getchar需给字符之外的EOF留位置。以char存储可能丢失区别，符号扩展只是碰见问题的一种情形。关系式值0或1。sqrt前临时换成double，原整数不变。",
+        "cautions": "书里运算和参数的类型提升规则属第一版。"
+      },
+      {
+        "pages": [
+          51,
+          58
+        ],
+        "title": "第2章 2.8–2.12 两个加号在前还是在后",
+        "notes": "n从5起前后两种都到6，赋给x分别为6和5。squeeze读写下标速度不同，strcat连末尾零一起搬。按位与和逻辑与拿1、2试，分别0、1。取位和计位，复合赋值只算一次左边。每十个数换行，尾行未满也要换。优先级表只管结合，读到printf混用自增与power时应拆开。",
+        "cautions": "把书中带副作用的反例当反例，不把未定次序简化成某个可预测结果。"
+      },
+      {
+        "pages": [
+          59,
+          65
+        ],
+        "title": "第3章 3.1–3.5 站错队的else",
+        "notes": "缩进像在判断n是否为正，else却归内层第一个尚未配对的if，反而在数组里碰到非正数时报n为零。二分查找的三种结果。第1章计数器改switch，空格制表符换行共用动作，末组也建议留break给后来者。带符号atoi先吃空白。",
+        "cautions": "for改while的简写要留意后文continue的去处。"
+      },
+      {
+        "pages": [
+          66,
+          72
+        ],
+        "title": "第3章 3.5–3.9 先做一次的理由",
+        "notes": "希尔排序间隔折半，reverse用两个下标向中间走，逗号表达式和实参分隔不同。itoa先取个位，倒过来写，输入为0仍需一次，3-3追问最小负数。行尾空白从后往前删，全空也要试。continue跳过负数。找二维表中首个负数，goto与标志法离开时坐标差一。",
+        "cautions": "第69页图上有手写涂记，按下段和说明核条件。第72页空白。"
+      },
+      {
+        "pages": [
+          73,
+          79
+        ],
+        "title": "第4章 4.1–4.3 为什么the也能找出their",
+        "notes": "四行样文找the，末行their也命中。已有getline、printf，只需补index，0是开头命中，负一才落空。可分三个源文件编译。改读小数的atof时，双方要说好double，单独编译尤其容易漏。普通实参是值的副本，数组可经地址改元素，printf靠格式知道要哪些值。",
+        "cautions": "函数隐含返回整数、可变参数说明读作早期环境，示范atof并非完整转换器。"
+      },
+      {
+        "pages": [
+          80,
+          87
+        ],
+        "title": "第4章 4.4–4.5 等号不拿走答案",
+        "notes": "逆波兰例1 2减、4 5加、乘、等号。先弹出的是右边，减法先保存。等号取栈顶又压回，清空只重置栈位置。主程序不用知道数组。一个文件定义，别处声明。getop多读一个非数字，getch和ungetch合用缓冲。",
+        "cautions": "放大复核印刷第73页，差与乘数均为负一，积为负九。第87页容量条件只判大于，等于上限也没有空位。4-6提醒退回EOF的可移植性。"
+      },
+      {
+        "pages": [
+          88,
+          92
+        ],
+        "title": "第4章 4.6–4.10 藏在文件里的名字",
+        "notes": "静态在函数内能跨调用记住值，在文件级能把两函数共用的缓冲藏住。register提示具体效果看机器。内层同名对象可以遮住外层。外部与静态默认置零，局部自动量另论。the三个字母由编译器多留一个结束位。",
+        "cautions": "当年对自动数组初始化的说法不可当作现行通则。"
+      },
+      {
+        "pages": [
+          93,
+          96
+        ],
+        "title": "第4章 4.10–4.11 先看见3，先印出1",
+        "notes": "printd(123)保留末位，递归依次给12和1，回来时才印2和3。简明未必省空间。共用头文件变动要重编依赖。引号里的YES不替换。max的被选分支可能再求一次，square的z+1展开丢括号。",
+        "cautions": "第96页空白。只选中的分支会在比较后再参与求值，不能说两个实参都一定重复执行。"
+      },
+      {
+        "pages": [
+          97,
+          103
+        ],
+        "title": "第5章 5.1–5.3 地址也传一份副本",
+        "notes": "声明模仿用法。给所指整数加一和把指针挪一格要看括号。swap第一版交换两个局部副本，第二版拿到地址的副本，能改回原处。getint把值填进指定位置，另回报状态。下标与偏移在元素范围内等效。传从第三项开始的部分数组，内部改指针副本不改调用者地址。",
+        "cautions": "第101页getint要注意数字紧挨文件尾时返回的c，别把教学例子许成完备输入器。"
+      },
+      {
+        "pages": [
+          104,
+          112
+        ],
+        "title": "第5章 5.4–5.7 同一个加一跨多远",
+        "notes": "简易alloc从千格字符块顺取、逆序还，NULL代表不足。PDP-11的char、int、double步长区别。strlen用同一数组中两指针之差。赋message只给地址，strcpy各次改写都得搬结尾零，strcmp看首个不同处。strsave要多一格并声明返回指针。1977年第60天即3月1日，月份表两行13列，开头插零使月份从1起。",
+        "cautions": "只讨论同一数组内的距离。课本示例的free只适合本章顺序，不能当通用库。"
+      },
+      {
+        "pages": [
+          113,
+          120
+        ],
+        "title": "第5章 5.7–5.11 行留在原地",
+        "notes": "二维表按整行13个走，括号分清指向整行的指针与13个指针。文字排序只换行首地址，Shell仍可用。readlines按换行结尾设计，讨论空输入和空间。month_name第0项给非法月份，指针数组可指长短不同的行。echo三写法，find的-x配-n筛出唯一没有the的第二行。",
+        "cautions": "上限、结尾换行都是示例的前提。命令名只是书内程序。"
+      },
+      {
+        "pages": [
+          121,
+          126
+        ],
+        "title": "第5章 5.11–5.12 哪个10排在2前",
+        "notes": "find合并选项，逐个移过参数，再按字符判断。排序拆比较、交换和算法，把函数作为参数交给sort，数值比较传numcmp，字面传strcmp。函数指针与返回指针的函数差一对括号。5-14给本书索引揭底，词条按-df，页码按-n。",
+        "cautions": "126空白。find的-n是行号，sort的-n是数值，勿误解为同一件事。"
+      },
+      {
+        "pages": [
+          127,
+          137
+        ],
+        "title": "第6章 6.1–6.4 工资表里有两份日期",
+        "notes": "date把日、月、年、年内次序、月份名装一起，1776年7月4日第186天，Jul需四格。雇员有生日与雇用日，分量取值用点，经指针用箭头。统计关键词把词和次数并一行，sizeof整表除单行得到项数，先排序再二分，getword回退多读的字符，6-3问引号里面算不算。指针版中点靠低端加半段距离，不能相加两个地址。",
+        "cautions": "书中限制不能直接复制、传递、返回结构是早期C规则，作者预告要改，不可套到今天。"
+      },
+      {
+        "pages": [
+          138,
+          144
+        ],
+        "title": "第6章 6.5–6.6 词表预先不知道时",
+        "notes": "记录间可能有对齐空隙。任意词按次序放入二叉树，每项存词的指针、次数和左右两条指针，不会无限套自身。新词在缺孩子的位置长出，左根右打印有序。输入本身已排好序就会退化。宏名查表靠简单字符和模100，撞到同一格再沿链核全名。install插新条目或释放旧释义。",
+        "cautions": "插入节点示例省略分配失败处理，不能拿第5章后进先出的分配器直接包办。"
+      },
+      {
+        "pages": [
+          145,
+          150
+        ],
+        "title": "第6章 6.7–6.9 把几面小旗写成名字",
+        "notes": "符号表的关键字、外部、静态标志可用掩码也可用位段，位序看机器。联合体给整数、浮点或字符指针共用一块空间，另记当下类型。typedef能给树节点与节点指针取名，也能表示返回整数的函数指针，换机器可集中修改，不产生新类型。",
+        "cautions": "位段和联合体描述按1978年口径。第150页空白。"
+      },
+      {
+        "pages": [
+          151,
+          158
+        ],
+        "title": "第7章 7.1–7.5 让空格露面",
+        "notes": "lower只接收一串字符，接键盘或前一个程序取决于环境。printf把hello, world放在一对冒号里，宽度十放不下十二个字符就扩到十二，精度十才截尾。scanf读56789得到56和789.0，略过0123，把45装进name，下一个a还在。匹配失败返回零与EOF分开。sprintf、sscanf对字符串工作。",
+        "cautions": "旧编译选项、头文件和宏的归属限于当年。上例首项限两位、尾项限两字符。"
+      },
+      {
+        "pages": [
+          159,
+          166
+        ],
+        "title": "第7章 7.5–7.9 别把报错印进别人的文章",
+        "notes": "temp和数字可以拆合。cat不指定文件名就读标准输入，指定则各按名打开，传给同一filecopy。打不开第二个文件时第一稿把报错也拼进正文。新稿让人读stderr，让调用进程看退出值。fgets留一位结束符，能读到换行就留下。练习7-4问匹配后要不要报文件名。ungetc当时只说一个，calloc所得可乱序释放。",
+        "cautions": "印刷页155例程旁注上限宽泛，按代码与正文为n减一。cfree等照当时语境。166无正文。"
+      },
+      {
+        "pages": [
+          167,
+          176
+        ],
+        "title": "第8章 8.1–8.5 索要512字节，可能只拿到几字节",
+        "notes": "UNIX命令解释器预先接好0、1、2号。复制程序按实得字节写，末尾读短了还要再读。直读一字节与整批读入逐一交还做对比。open交出整数，fopen另管缓冲、位置和标志，第一次读取才分配，申请不到大块就退回一字符。seek和lseek用位移量的宽度不同。",
+        "cautions": "512和掩码0377都与书中机器有关。例程对读失败与短写的处理不全。"
+      },
+      {
+        "pages": [
+          177,
+          186
+        ],
+        "title": "第8章 8.5–8.7 借一块还一块",
+        "notes": "fsize看目录项中的名字与编号，stat问大小，遇子目录先进后出，略过空位、点和双点，后还原路径。文件大小各列，未把目录下各项累加。空闲块按地址连环，块头记大小及下一块。索取分配过大的块切尾，归还看此处挨不挨两边。morecore把新得整块先交给free，借用同一段插入合并逻辑。",
+        "cautions": "旧UNIX目录项名长14，示例morecore以128个块头单位的倍数取，非通则。练习8-7提醒分配器相信大小信息。186无正文。"
+      },
+      {
+        "pages": [
+          187,
+          196
+        ],
+        "title": "附录A 1–7.4 四列机器",
+        "notes": "切词取尽可能长的一段，注释不嵌套，外部名字能保留几位、分不分大小写因机而异。Honeywell的char九位、int三十六位，IBM用EBCDIC，PDP的int十六位。存储类与类型是两个问题。左值指到对象。调用按值，实参求值先后没约定，sizeof按声明取大小。",
+        "cautions": "entry为保留未实现。常量写法、提升、溢出、负数除法、旧声明规则照本手册当时口径。"
+      },
+      {
+        "pages": [
+          197,
+          206
+        ],
+        "title": "附录A 7.4–8.6 逗号有两份差事",
+        "notes": "同数组两指针差计元素。a<b<c先把前一次比较化成零或一。&&与||会短路，条件表达式只取一边，复合赋值左端求一次。f(a,(t=3,t+2),c)是三个实参，第二个为五。声明从名字读，*fip()与(*pfi)()分别返回指针和经指针调用。三维数组层层取，结构留对齐空间，位段无独立地址。",
+        "cautions": "结构标签与成员名、函数返回、聚合初始化限制属于当时实现。"
+      },
+      {
+        "pages": [
+          207,
+          217
+        ],
+        "title": "附录A 8.6–14.2 一列四个数",
+        "notes": "四行三列分四对花括号各给一个数，仅第一列有值，剩下补零。MILES是int的别名。块、条件、循环、空语句、跳转及函数定义。distance外层为类型名，内层用int把它当变量，脚注笑说冰太薄。外部对象声明与定义分工。宏重扫、文件引入、条件和行号控制不按块定作用域。",
+        "cautions": "结构体赋值仍列未来计划。旧式缺省声明切勿照搬。"
+      },
+      {
+        "pages": [
+          218,
+          228
+        ],
+        "title": "附录A 14.3–18 行距与结合方向",
+        "notes": "三行五列中x前进一格跨五个整数。四台机器上的地址和对齐、常量表达式的不同限制、求值顺序和字节序。旧式等号在前的复合赋值容易把负一写成减一。18概括表达式、声明、语句、外部定义、预处理。",
+        "cautions": "原图对照，印刷215页18.1将条件运算符混列为左结合，与49页表和191页7.13相抵触，按后二处读作右结合。228空白。"
+      },
+      {
+        "pages": [
+          229,
+          236
+        ],
+        "title": "索引 八页，两种排序",
+        "notes": "从加号到末项省写与零的比较。221页&既是取址也是按位与。222页calculator program和226页program, calculator都指70、72、75、150。224页getchar有宏、无缓冲、带缓冲等不同索引。227页还单列squirrel。索引自身给了习题5-14按字段排序的样品。",
+        "cautions": "索引号为纸书页，文中用物理页找须加八。复核习题在印刷117页。"
+      }
+    ]
+  },
+  "status": "published-locally-and-verified",
+  "sourceRetained": false,
+  "deletedAt": "2026-12-14T01:57:55+08:00",
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 24,
+  "guideHashes": {
+    "zh-Hans": "d3d9d513adb5540ec3af87233d10dbc76b3e87c78957116e904e2eb37b1aebd0",
+    "en": "03afe5d4d404558cccbf107dac33b55793845ee19ca2925f9f53ef60e1e64475",
+    "ja": "3878edf024cbbdd289468726b481d21c08d57a5b07ed3455ba2d8f1771ff72e7",
+    "ko": "0f1c61e6cc984cbac315b81f0182214195e41eb9e86b978b3ad747ff6499dd4f",
+    "hi": "936a4da6bdb6c4c27711448fe87bf1ab065500f66f8199e0313026b1a4f696b8"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 120 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-15: Recast five-language overview, conditional-operator and index discussions without edition page directions; retained numerical examples and discrepancy. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Replaced edition-only opening keywords with program verification and removed legacy page-based reading goals in five languages. Local only."
+  ]
+}

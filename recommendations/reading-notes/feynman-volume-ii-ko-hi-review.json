@@ -1,0 +1,167 @@
+{
+  "status": "review-suggestions-only",
+  "scope": "Volume II chapters 1–42, ko and hi; independent suggested edits only, chapter files unchanged",
+  "limitations": "Compared against existing reading notes; reviewer did not independently read the complete original or check all figures, tables and derivations. No independent native-speaker review.",
+  "edits": [
+    {
+      "chapter": 6,
+      "language": "ko",
+      "field": "aiNarrative",
+      "find": "양전하를 접지된 금속판에 가까이 가져가면",
+      "replace": "양전하를 접지된 이상적인 무한 평면 도체에 가까이 가져가면",
+      "reason": "단일 영상 전하로 정확히 대체하는 평면의 조건을 명시한다."
+    },
+    {
+      "chapter": 6,
+      "language": "ko",
+      "field": "inspectionQuestions[0]",
+      "find": "접지된 금속판 바깥의 전기장을 계산할 때",
+      "replace": "접지된 이상적인 무한 평면 도체 바깥의 전기장을 계산할 때",
+      "reason": "질문도 같은 적용 조건을 유지한다."
+    },
+    {
+      "chapter": 6,
+      "language": "hi",
+      "field": "aiNarrative",
+      "find": "धन आवेश को अर्थ की हुई धातु प्लेट के पास लाने पर",
+      "replace": "धन आवेश को धरती से जुड़ी आदर्श अनंत समतल चालक प्लेट के पास लाने पर",
+      "reason": "अर्थ की हुई 자연스럽지 않은 표현을 접지로 명확히 하고 무한 평면 조건을 밝힌다."
+    },
+    {
+      "chapter": 6,
+      "language": "hi",
+      "field": "inspectionQuestions[0]",
+      "find": "अर्थ किए हुए धातु तल के बाहर का क्षेत्र निकालते समय",
+      "replace": "धरती से जुड़ी आदर्श अनंत समतल चालक प्लेट के बाहर का क्षेत्र निकालते समय",
+      "reason": "접지를 자연스럽게 표현하고 해당 해법의 기하 조건을 밝힌다."
+    },
+    {
+      "chapter": 9,
+      "language": "hi",
+      "field": "keySentences[0]",
+      "find": "अर्थ किया चालक आसपास का विद्युत क्षेत्र बदलता है",
+      "replace": "धरती से जुड़ा चालक आसपास का विद्युत क्षेत्र बदलता है",
+      "reason": "접지된 도체를 명확한 힌디어로 바꾼다."
+    },
+    {
+      "chapter": 28,
+      "language": "ko",
+      "field": "keywords[1]",
+      "find": "자기 에너지",
+      "replace": "자체 에너지",
+      "reason": "자기는 magnetic 또는 self로 혼동되어 정전기 자체 에너지를 잘못 읽을 수 있다."
+    },
+    {
+      "chapter": 28,
+      "language": "ko",
+      "field": "inspectionQuestions[0]",
+      "find": "고전적 정전기 자기 에너지",
+      "replace": "고전적 정전기 자체 에너지",
+      "reason": "정전기장의 자기장 에너지라는 오독을 피한다."
+    },
+    {
+      "chapter": 28,
+      "language": "ko",
+      "field": "keySentences[0]",
+      "find": "고전적인 대전 구의 자기 에너지",
+      "replace": "고전적인 대전 구의 정전기 자체 에너지",
+      "reason": "논의 대상이 정전기 자체 에너지임을 명확히 한다."
+    },
+    {
+      "chapter": 28,
+      "language": "ko",
+      "field": "keySentences[2]",
+      "find": "모든 자기 상호작용",
+      "replace": "모든 자체 상호작용",
+      "reason": "self-interaction을 자기적 상호작용으로 오독하지 않게 한다."
+    },
+    {
+      "chapter": 28,
+      "language": "ko",
+      "field": "aiNarrative",
+      "find": "고전적으로 계산한 정전기 자기 에너지",
+      "replace": "고전적으로 계산한 정전기 자체 에너지",
+      "reason": "정전기 자체 에너지임을 명확히 한다."
+    },
+    {
+      "chapter": 28,
+      "language": "ko",
+      "field": "aiNarrative",
+      "find": "자기 상호작용을 전부 지우면",
+      "replace": "자체 상호작용을 전부 지우면",
+      "reason": "self-interaction의 뜻을 명확히 한다."
+    },
+    {
+      "chapter": 31,
+      "language": "hi",
+      "field": "aiNarrative",
+      "find": "कोणीय संवेग और वेग समानांतर होना जरूरी नहीं",
+      "replace": "कोणीय संवेग और कोणीय वेग समानांतर होना जरूरी नहीं",
+      "reason": "강체 회전의 대응량은 선속도가 아니라 각속도다."
+    },
+    {
+      "chapter": 31,
+      "language": "hi",
+      "field": "aiNarrative",
+      "find": "अंतरिक्ष-समय का प्रतिबल-ऊर्जा ऊर्जा और संवेग के प्रवाह को जोड़ता है",
+      "replace": "अंतरिक्ष-समय का ऊर्जा-संवेग टेन्सर ऊर्जा और संवेग के घनत्व तथा प्रवाह को एक रूप में दर्ज करता है",
+      "reason": "명사구를 완성하고 에너지-운동량 텐서를 정확하게 명명한다."
+    },
+    {
+      "chapter": 31,
+      "language": "ko",
+      "field": "aiNarrative",
+      "find": "시공간의 응력 에너지는 에너지 흐름과 운동량 흐름을 연결한다",
+      "replace": "시공간의 에너지-운동량 텐서는 에너지와 운동량의 밀도 및 흐름을 하나의 틀에 기록한다",
+      "reason": "텐서 명칭과 포함하는 물리량을 명시한다."
+    },
+    {
+      "chapter": 35,
+      "language": "ko",
+      "field": "keySentences[2]",
+      "find": "소자 냉각과 핵자기공명은",
+      "replace": "단열 소자 냉각과 핵자기공명은",
+      "reason": "냉각의 단열 조건을 밝히고 소자를 전자부품으로 읽는 모호성을 줄인다."
+    },
+    {
+      "chapter": 35,
+      "language": "ko",
+      "field": "aiNarrative",
+      "find": "천천히 소자하면 이를 냉각에 이용할 수 있다.",
+      "replace": "물질을 열적으로 고립한 뒤 자기장을 서서히 줄이는 단열 소자는 냉각에 이용할 수 있다.",
+      "reason": "단순히 천천히 소자한다는 것만으로는 냉각 조건이 충분하지 않다."
+    },
+    {
+      "chapter": 35,
+      "language": "hi",
+      "field": "keySentences[2]",
+      "find": "विचुंबकन शीतलन और नाभिकीय चुंबकीय अनुनाद",
+      "replace": "रुद्धोष्म विचुंबकन शीतलन और नाभिकीय चुंबकीय अनुनाद",
+      "reason": "단열 조건을 명시한다."
+    },
+    {
+      "chapter": 35,
+      "language": "hi",
+      "field": "aiNarrative",
+      "find": "धीरे विचुंबकित करके इस व्यवहार से शीतलन किया जा सकता है।",
+      "replace": "पदार्थ को ऊष्मीय रूप से अलग रखने के बाद चुंबकीय क्षेत्र धीरे घटाकर रुद्धोष्म विचुंबकन से शीतलन किया जा सकता है।",
+      "reason": "단순 감자가 아닌 열적 고립 조건을 명시한다."
+    },
+    {
+      "chapter": 6,
+      "language": "ko",
+      "field": "aiNarrative",
+      "find": "장에서는 평행판 축전기와 뾰족한 도체도 다룬다.",
+      "replace": "이 장에서는 평행판 축전기와 뾰족한 도체도 다룬다.",
+      "reason": "문장의 주어가 빠진 어색한 표현을 고친다."
+    },
+    {
+      "chapter": 35,
+      "language": "hi",
+      "field": "aiNarrative",
+      "find": "दोलित चुंबकीय क्षेत्र का क्षेत्र जोड़ा जाता है",
+      "replace": "दोलित चुंबकीय क्षेत्र वाला एक भाग जोड़ा जाता है",
+      "reason": "क्षेत्र का क्षेत्र의 중복을 없애면서 장치의 영역을 명확히 표현한다."
+    }
+  ]
+}

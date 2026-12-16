@@ -169,12 +169,12 @@ enum SkimmingModeError: LocalizedError {
 final class SkimmingModeService {
     static let shared = SkimmingModeService()
     
-    private enum SkimmingPromptStrategy: String {
+    enum SkimmingPromptStrategy: String {
         case knownByModel = "known_by_model"
         case fullChapterFallback = "full_chapter_fallback"
     }
 
-    private struct SkimmingPromptContext {
+    struct SkimmingPromptContext {
         let strategy: SkimmingPromptStrategy
         let chapterContent: String
         let decisionReason: String
@@ -192,6 +192,7 @@ final class SkimmingModeService {
     private init() {}
     
     func chapters(from book: Book) throws -> [SkimmingChapterMetadata] {
+        if book.fileFormat == PublishedReadingGuide.fileFormat { return try decodeChaptersFromMetadata(book) }
         if let enriched = try? buildChaptersFromFile(book: book), !enriched.isEmpty {
             return enriched
         }
@@ -283,7 +284,15 @@ final class SkimmingModeService {
         return skimmingChapters
     }
     
+    func publishedSummaries(for book: Book) -> [Int: SkimmingChapterSummary] {
+        guard let json = book.skimmingSummaries else { return [:] }
+        return (try? JSONDecoder().decode([Int: SkimmingChapterSummary].self, from: Data(json.utf8))) ?? [:]
+    }
+
     func cachedSummary(for book: Book, chapter: SkimmingChapterMetadata) -> SkimmingChapterSummary? {
+        if book.fileFormat == PublishedReadingGuide.fileFormat {
+            return publishedSummaries(for: book)[chapter.order]
+        }
         cacheLock.lock(); defer { cacheLock.unlock() }
         
         // 首先检查内存缓存
@@ -381,6 +390,8 @@ final class SkimmingModeService {
             "SkimmingModeService: 略读流程[开始] book=\(book.displayTitle), author=\(book.displayAuthor), chapter=\(chapter.title), order=\(chapter.order), 原始章节长度=\(chapter.content.count) 字符"
         )
         
+        guard book.fileFormat != PublishedReadingGuide.fileFormat else { throw SkimmingModeError.metadataCorrupted }
+
         let modelKnowsChapter: Bool
         do {
             DebugLogger.info("SkimmingModeService: 略读流程[步骤1] 开始章节知识探测")
@@ -418,33 +429,43 @@ final class SkimmingModeService {
         return summary
     }
     
-    private func parseSummary(from response: String, fallbackTitle: String) throws -> SkimmingChapterSummary {
+    func parseSummary(from response: String, fallbackTitle: String) throws -> SkimmingChapterSummary {
         let trimmed = response.trimmingCharacters(in: .whitespacesAndNewlines)
         if let data = trimmed.data(using: .utf8),
            let summary = try? decoder.decode(SkimmingChapterSummary.self, from: data) {
-            return summary
+            return cleanedGeneratedSummary(summary)
         }
         
         if let jsonRange = trimmed.range(of: #"\{[\s\S]*\}"#, options: .regularExpression) {
             let jsonString = String(trimmed[jsonRange])
             if let data = jsonString.data(using: .utf8),
                let summary = try? decoder.decode(SkimmingChapterSummary.self, from: data) {
-                return summary
+                return cleanedGeneratedSummary(summary)
             }
         }
         
-        let fallbackStructure = [
-            SkimmingStructurePoint(label: NSLocalizedString("skimming.fallback.structure_title", comment: ""), insight: fallbackTitle)
-        ]
         return SkimmingChapterSummary(
             chapterTitle: fallbackTitle,
-            readingGoal: NSLocalizedString("skimming.fallback.goal", comment: ""),
-            structure: fallbackStructure,
-            keySentences: [NSLocalizedString("skimming.fallback.key_sentence", comment: "")],
-            keywords: [NSLocalizedString("skimming.fallback.keyword", comment: "")],
-            inspectionQuestions: [NSLocalizedString("skimming.fallback.question", comment: "")],
+            readingGoal: "",
+            structure: [],
+            keySentences: [],
+            keywords: [],
+            inspectionQuestions: [],
             aiNarrative: response,
             estimatedMinutes: 3
+        )
+    }
+
+    private func cleanedGeneratedSummary(_ summary: SkimmingChapterSummary) -> SkimmingChapterSummary {
+        SkimmingChapterSummary(
+            chapterTitle: summary.chapterTitle,
+            readingGoal: "",
+            structure: [],
+            keySentences: summary.keySentences,
+            keywords: summary.keywords,
+            inspectionQuestions: summary.inspectionQuestions,
+            aiNarrative: summary.aiNarrative,
+            estimatedMinutes: summary.estimatedMinutes
         )
     }
     
@@ -477,7 +498,7 @@ final class SkimmingModeService {
         NO
         
         Rules:
-        - Reply YES only if your training knowledge is sufficient to produce a reliable structure-first skimming summary for this chapter without chapter text.
+        - Reply YES only if your training knowledge is sufficient to produce a reliable, chapter-specific reading overview and questions without chapter text.
         - If uncertain, reply NO.
         - Do not output anything else.
         """
@@ -555,7 +576,7 @@ final class SkimmingModeService {
         )
     }
 
-    private func buildPrompt(book: Book, chapter: SkimmingChapterMetadata, context: SkimmingPromptContext) -> String {
+    func buildPrompt(book: Book, chapter: SkimmingChapterMetadata, context: SkimmingPromptContext) -> String {
         let language = AppSettings.shared.language.aiOutputLanguageName()
         
         let contextPolicy: String
@@ -589,14 +610,12 @@ final class SkimmingModeService {
         }
         
         return """
-        You are IslaBooks' inspectional reading coach.
-        Follow Mortimer J. Adler's "How to Read a Book" skimming method to help readers quickly grasp the structure, turning points, and key questions of a chapter without diving into full detail.
+        You are LanRead's reading companion. Help readers enter this particular chapter with lively, natural prose and concrete details supported by the available source.
         
         TASK CONTEXT:
         - Book Title: \(book.title)
         - Chapter Title: \(chapter.title)
         - Chapter Order: \(chapter.order)
-        - Reading Goal: expose architecture, thesis, transitions, and entry questions for deeper study.
         
         CONTEXT POLICY:
         \(contextPolicy)
@@ -604,22 +623,21 @@ final class SkimmingModeService {
         OUTPUT FORMAT: respond ONLY with valid JSON matching this schema:
         {
           "chapterTitle": string,
-          "readingGoal": string,
-          "structure": [{"label": string, "insight": string} x3-5],
           "keySentences": [string x3],
-          "keywords": [string x5 with conceptual importance],
+          "keywords": [string x3-5],
           "inspectionQuestions": [string x2-3],
-          "aiNarrative": "markdown paragraphs summarizing chapter skeleton, transitions, and quick takeaways",
-          "estimatedMinutes": integer between 2 and 6
+          "aiNarrative": "a chapter overview in natural markdown paragraphs",
+          "estimatedMinutes": positive integer
         }
         
         RENDERING RULES:
         - Use \(language).
-        - structure entries should surface chapter spine: opening hook, argumentative peaks, closing signal.
-        - keySentences must be original sentences extracted or paraphrased from the chapter to illustrate turning points.
-        - aiNarrative must stay concise (<220 words) but vivid, referencing keywords inline.
-        - Align tone with LanRead docs/reading_interaction_design.md guidance on "略读模式".
-        - Respect How to Read a Book inspectional reading mindset: emphasize skeleton first, questions second, details last.
+        - Do not output a reading goal or a separate chapter-structure section.
+        - Give three distinct, substantive key points in your own words; do not invent or attribute quotations.
+        - Choose specific keywords and two or three genuinely useful questions about this chapter.
+        - Write a vivid, fluent overview in three or more meaningful paragraphs when the material supports it. Use concrete scenes, examples, arguments or changes in the chapter, and explain their significance. Match the chapter's genre; do not pad short chapters or repeat the same point.
+        - Sound like a thoughtful person speaking naturally, not a template or a promotional blurb. Vary sentence rhythm and avoid generic praise, empty transitions and forced metaphors.
+        - Never mention PDF page counts, page numbers, instructions to turn to a page, or ebook source and edition details in the reader-facing text.
         
         \(chapterContentSection)
         """
@@ -737,7 +755,7 @@ final class SkimmingModeService {
         prompt: String,
         source: UsageMetricsSource = .skimming,
         temperature: Double = 0.4,
-        maxTokens: Int = 1200
+        maxTokens: Int = 2400
     ) async throws -> String {
         guard AIConsentManager.shared.hasExplicitPermission() else {
             DebugLogger.warning("SkimmingModeService: 用户未授权，已阻止 AI 请求")
@@ -806,17 +824,11 @@ final class SkimmingModeService {
                 errorReason = message
                 throw SkimmingModeError.apiError("HTTP \(httpResponse.statusCode): \(message)")
             }
-            guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let choices = json["choices"] as? [[String: Any]],
-                  let first = choices.first,
-                  let message = first["message"] as? [String: Any],
-                  let content = message["content"] as? String else {
+            guard let completion = AIChatCompletion(data: data) else {
                 throw SkimmingModeError.parseError
             }
-            if let usage = json["usage"] as? [String: Any] {
-                tokensUsed = usage["total_tokens"] as? Int ?? usage["completion_tokens"] as? Int
-            }
-            return content
+            tokensUsed = completion.tokens
+            return completion.content
         } catch let error as SkimmingModeError {
             errorReason = error.localizedDescription
             throw error

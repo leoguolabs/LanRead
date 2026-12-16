@@ -1,0 +1,42 @@
+[
+  {
+    "chapterTitle": "Chapter 16 · Tracking Outages",
+    "keywords": ["incident records", "alert grouping", "historical analysis"],
+    "inspectionQuestions": ["Why might ten notifications represent only one incident?", "Why does the most frequent alert not necessarily describe the most serious problem?"],
+    "keySentences": ["Grouping related notifications can make the real incident load easier to see.", "Historical records support handoffs and reveal recurring problems across teams.", "Alert frequency can reflect a sensitive threshold as well as actual failures."],
+    "aiNarrative": "One underlying failure can send alerts from several services at once. If the record treats every notification as a separate problem, the next engineer may miss the connection. The tools described here let responders group notifications, add notes and link follow-up work.\n\nHistory is useful beyond the current shift. Teams can find earlier responses and notice small problems that recur across services. Labels help organize that information, though inconsistent spelling or vague categories can distort an analysis.\n\nThe most frequent alert is not automatically the most damaging. It may indicate a recurring defect, an overly sensitive monitor or both. Frequency is a prompt for investigation, not a substitute for understanding user impact and repair cost.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 17 · Testing for Reliability",
+    "keywords": ["test layers", "canaries", "fault injection"],
+    "inspectionQuestions": ["Why can a canary using real traffic not replace every other test?", "Why might a saved random seed fail to reproduce a concurrent failure exactly?"],
+    "keySentences": ["Unit, integration, system and production tests expose different risks.", "A canary observes a change with limited real traffic but cannot cover every known scenario.", "Random tests need records of their actions and an awareness of timing differences."],
+    "aiNarrative": "All the tests pass, yet production can still surprise the team. Clients, servers and configuration may be released independently, creating combinations that never appeared together in a test environment. Passing tests reduce uncertainty; they do not prove the absence of failure.\n\nA canary gives a small amount of real traffic to a change before wider rollout. It complements tests that deliberately exercise known cases. For a project with little coverage, the authors suggest starting with critical behavior, external interfaces and regressions from past incidents.\n\nRandom fault testing can reveal unexpected interactions. Save the seed and the actions taken, while recognizing that concurrent timing may still differ on a repeat run. Even an emergency exception to a release gate should preserve test results and make the exception visible.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 18 · Software Engineering in SRE",
+    "keywords": ["engineering projects", "capacity planning", "Auxon"],
+    "inspectionQuestions": ["Why does a tool built by SREs still need users, documentation and maintenance?", "Why is counting machines in one cluster insufficient for capacity planning?"],
+    "keySentences": ["SRE projects need protected engineering time and contact with production.", "The Auxon example models demand, reliability requirements and resource constraints.", "A useful tool starts with real users and leaves room to evolve."],
+    "aiNarrative": "On-call engineers know which operations hurt, so they are well placed to build tools. Once a tool exists, it still needs users, documentation, tests and someone to maintain it. The chapter treats that work as product development with a close connection to production.\n\nThe historical Auxon capacity-planning example looks beyond the number of machines in a cluster. Regional demand, dependencies, network distance, resource prices and reliability constraints all affect where capacity belongs. A solver proposes allocations and identifies constraints it cannot satisfy.\n\nThe first solver used a heuristic rather than guaranteeing an optimum. A stable interface allowed the team to replace it later. The example illustrates modeling and design choices; its specific scale and capabilities describe the period covered by the book.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 19 · Load Balancing at the Frontend",
+    "keywords": ["DNS", "consistent hashing", "regional traffic"],
+    "inspectionQuestions": ["Why might a DNS resolver's location differ from a user's location?", "How can consistent hashing reduce disruption when backends change?"],
+    "keySentences": ["Regional routing weighs latency, throughput and available capacity.", "DNS caching and resolver location affect traffic steering.", "Consistent hashing can reduce remapping when the backend set changes."],
+    "aiNarrative": "Sending every user to the nearest data center sounds simple. Search may favor low latency, while a large upload may depend more on throughput. The nearest location also needs enough capacity to serve the request.\n\nA DNS authority generally sees the recursive resolver rather than the user's device. Cached answers continue to influence traffic after a decision changes, so a switch is not instantaneous. The chapter describes the DNS and network techniques available in Google's environment at the time.\n\nOnce traffic reaches an entry point, a load balancer chooses a backend. Simple modulo hashing can remap many connections when the backend count changes. Consistent hashing reduces that disturbance. The authors also discuss packet forwarding and the size overhead introduced by encapsulation.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 20 · Load Balancing in the Datacenter",
+    "keywords": ["backend selection", "connection subsets", "load feedback"],
+    "inspectionQuestions": ["Why can round-robin allocation still produce uneven work?", "What happens if a failing backend returns errors quickly and appears to have few active requests?"],
+    "keySentences": ["Backend subsets must balance connection cost, even distribution and failure spreading.", "Request cost, machine differences and warm-up can make round-robin uneven.", "Error rates and resource use can inform load feedback."],
+    "aiNarrative": "Round robin gives backends turns, but requests do not all cost the same. Machines differ too, and a freshly restarted node may need time to warm up. Equal request counts can therefore produce unequal pressure.\n\nKeeping a connection from every client to every backend is expensive. Choosing only a subset reduces that cost but risks uneven distribution. The book describes a deterministic selection approach intended to spread connections and redistribute load when nodes fail. The algorithm is an example from the book’s historical setting.\n\nA least-active-request policy has its own trap: a broken node that fails immediately may look perpetually available. Accounting for recent errors and resource use can improve the signal. The right policy still depends on testing the behavior of the actual service.",
+    "structure": []
+  }
+]

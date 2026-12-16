@@ -1,0 +1,37 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "第二卷第 23 章 · 电路怎样变成谐振腔",
+    "keywords": ["寄生参数", "谐振腔", "电磁模式", "阻尼"],
+    "inspectionQuestions": ["为什么一个设计用作电阻的元件，在足够高的频率下可能不再表现得像理想电阻？", "测量谐振腔时出现额外峰值，为什么不能简单地把它们全当成同一种振动的高次结果？"],
+    "keySentences": ["实际电路元件的寄生电感和电容会影响高频行为。", "导体边界可以选择特定的电磁场振动，形成谐振腔。", "谐振腔可能支持多个不同的场模式，真实腔壁还会造成损耗。"],
+    "aiNarrative": "电阻不只有电阻，线圈也不只有电感。导线和元件的形状会带来额外的电感或电容，在频率提高以后，这些原先可以忽略的细节可能改变电路的表现。费曼让我们沿着从集中元件到分布电磁场的路，一步步走向谐振腔。\n\n想象圆形电容器极板之间有交变电场，随之变化的磁场又会修正电场。把合适位置围上导电圆筒，边界就能支持特定的场分布，使装置成为一个谐振腔。真实的腔壁有电阻，振动会损耗；小耦合环则可以把能量送进去，也可以用来探测响应。\n\n测量时，如果除了预期的峰值又出现别的峰，不必急着把它们归为同一场型的高次振动。腔体还可能支持其他空间分布，也就是不同的模式。这个例子让电路图上的一个个元件，逐渐变成充满电场和磁场的空间。"
+  },
+  "en": {
+    "chapterTitle": "Volume II, Chapter 23 · How a circuit becomes a resonant cavity",
+    "keywords": ["parasitic elements", "resonant cavity", "electromagnetic modes", "damping"],
+    "inspectionQuestions": ["Why can a component designed as a resistor stop behaving like an ideal resistor at sufficiently high frequency?", "When extra resonance peaks appear in a cavity measurement, why might they represent different field patterns?"],
+    "keySentences": ["Parasitic inductance and capacitance affect real components at high frequencies.", "Conducting boundaries can select electromagnetic field oscillations and form a resonant cavity.", "A cavity can support several field modes, while real walls cause losses."],
+    "aiNarrative": "A resistor has more than resistance, and a coil has more than inductance. Their geometry also brings stray inductance or capacitance. At higher frequencies, details once negligible can change how the circuit behaves. Feynman follows a path from lumped components toward electromagnetic fields distributed through space.\n\nImagine an alternating electric field between circular capacitor plates. Its changing magnetic field in turn modifies the electric field. Enclose a suitable region with a conducting cylinder and the boundary can support particular field patterns, making a resonant cavity. Real walls have resistance and damp the oscillation; a small coupling loop can supply energy or detect the response.\n\nIf extra peaks appear in a measurement, do not assume they are merely higher versions of the first pattern. The cavity can support other spatial field distributions, or modes. Components that began as symbols on a circuit diagram have gradually become a space filled with electric and magnetic fields."
+  },
+  "ja": {
+    "chapterTitle": "第 II 巻 第 23 章 · 回路が共振空洞になるまで",
+    "keywords": ["寄生要素", "共振空洞", "電磁モード", "減衰"],
+    "inspectionQuestions": ["抵抗として設計された部品が、高い周波数では理想抵抗のように振る舞わなくなるのはなぜだろう？", "空洞の測定で余分な共振ピークが現れたとき、それが異なる場の形を表す可能性があるのはなぜだろう？"],
+    "keySentences": ["実際の部品の寄生インダクタンスと寄生容量は高周波の振る舞いに影響する。", "導体の境界は特定の電磁場の振動を選び、共振空洞を作れる。", "空洞には複数の場のモードがあり、実際の壁は損失を生む。"],
+    "aiNarrative": "抵抗には抵抗だけがあるわけではなく、コイルにもインダクタンスだけがあるわけではない。形状によって余分なインダクタンスや容量が生じる。周波数が高くなると、それまで無視できた細部が回路の振る舞いを変えうる。ファインマンは集中定数の部品から、空間に分布する電磁場へと進む。\n\n円形のコンデンサー極板の間に交番電場があると考えよう。変化する磁場が、今度は電場を修正する。適切な場所を導電性の円筒で囲むと、境界が特定の場の分布を支え、共振空洞になる。実際の壁には抵抗があって振動は減衰する。小さな結合ループはエネルギーを供給し、応答を検出できる。\n\n測定で予想以外のピークが出ても、最初の場の形の高次版だけとは限らない。空洞は別の空間分布、つまり別のモードも支えうる。回路図の記号だった部品が、電場と磁場で満たされた空間へと少しずつ変わっていく。"
+  },
+  "ko": {
+    "chapterTitle": "제2권 23장 · 회로가 공진 공동이 되기까지",
+    "keywords": ["기생 요소", "공진 공동", "전자기 모드", "감쇠"],
+    "inspectionQuestions": ["저항으로 설계된 부품이 충분히 높은 주파수에서 이상적인 저항처럼 작동하지 않을 수 있는 이유는 무엇일까?", "공동 측정에서 추가 공진 봉우리가 나타나면 왜 서로 다른 장의 모양일 수 있을까?"],
+    "keySentences": ["실제 부품의 기생 인덕턴스와 정전 용량은 고주파 동작에 영향을 준다.", "도체 경계는 특정 전자기장 진동을 선택해 공진 공동을 만들 수 있다.", "공동은 여러 장의 모드를 지원하며 실제 벽은 손실을 일으킨다."],
+    "aiNarrative": "저항에는 저항만 있고 코일에는 인덕턴스만 있는 것이 아니다. 부품의 모양은 추가 인덕턴스나 정전 용량도 만든다. 주파수가 높아지면 이전에 무시할 수 있던 세부 사항이 회로의 동작을 바꿀 수 있다. 파인만은 집중 소자에서 공간에 분포한 전자기장으로 한 걸음씩 나아간다.\n\n원형 축전기 극판 사이에 교번 전기장이 있다고 상상해 보자. 이에 따라 변하는 자기장은 다시 전기장을 수정한다. 알맞은 영역을 도체 원통으로 둘러싸면 경계가 특정 장의 분포를 지지해 공진 공동이 된다. 실제 벽에는 저항이 있어 진동이 감쇠한다. 작은 결합 고리는 에너지를 공급하거나 응답을 검출할 수 있다.\n\n측정에서 예상 밖의 봉우리가 나와도 모두 처음 장 모양의 고차 결과라고 단정할 수 없다. 공동은 다른 공간 분포, 곧 다른 모드도 지지할 수 있다. 회로도의 기호였던 부품들이 전기장과 자기장으로 채워진 공간으로 서서히 바뀐다."
+  },
+  "hi": {
+    "chapterTitle": "खंड II, अध्याय 23 · परिपथ अनुनादी गुहा कैसे बनता है",
+    "keywords": ["परजीवी अवयव", "अनुनादी गुहा", "विद्युतचुंबकीय विधाएं", "अवमंदन"],
+    "inspectionQuestions": ["प्रतिरोधक के रूप में बना अवयव पर्याप्त ऊंची आवृत्ति पर आदर्श प्रतिरोध जैसा व्यवहार क्यों छोड़ सकता है?", "गुहा के मापन में अतिरिक्त अनुनाद शिखर अलग क्षेत्र आकृतियां क्यों दर्शा सकते हैं?"],
+    "keySentences": ["वास्तविक अवयवों के परजीवी प्रेरकत्व और धारिता ऊंची आवृत्तियों पर व्यवहार बदलते हैं।", "चालक सीमाएं खास विद्युतचुंबकीय क्षेत्र दोलनों को चुनकर अनुनादी गुहा बना सकती हैं।", "गुहा कई क्षेत्र विधाएं रख सकती है और वास्तविक दीवारें हानि पैदा करती हैं।"],
+    "aiNarrative": "प्रतिरोधक में सिर्फ प्रतिरोध नहीं और कुंडली में सिर्फ प्रेरकत्व नहीं होता। उनकी आकृति अतिरिक्त प्रेरकत्व या धारिता भी लाती है। ऊंची आवृत्ति पर पहले नगण्य लगने वाली बातें परिपथ का व्यवहार बदल सकती हैं। फाइनमैन केंद्रित अवयवों से अंतरिक्ष में फैले विद्युतचुंबकीय क्षेत्रों तक कदम बढ़ाते हैं।\n\nवृत्ताकार संधारित्र प्लेटों के बीच प्रत्यावर्ती विद्युत क्षेत्र सोचिए। उससे बदलता चुंबकीय क्षेत्र फिर विद्युत क्षेत्र को बदलता है। उचित हिस्से को चालक बेलन से घेरें तो सीमा कुछ विशेष क्षेत्र आकृतियों को सहारा देकर अनुनादी गुहा बनाती है। वास्तविक दीवारों का प्रतिरोध दोलन घटाता है। छोटा युग्मन लूप ऊर्जा दे सकता है या प्रतिक्रिया पहचान सकता है।\n\nमापन में अतिरिक्त शिखर दिखें तो उन्हें पहली आकृति के केवल ऊंचे क्रम न मानें। गुहा दूसरी स्थानिक क्षेत्र आकृतियां, यानी अलग विधाएं भी रख सकती है। परिपथ चित्र में बने अवयव धीरे-धीरे विद्युत और चुंबकीय क्षेत्रों से भरी जगह में बदल जाते हैं।"
+  }
+}

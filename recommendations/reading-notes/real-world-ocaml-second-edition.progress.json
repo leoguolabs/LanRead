@@ -1,0 +1,119 @@
+{
+  "workID": "OL16811357W",
+  "weeklyRank": 43,
+  "title": "Real World OCaml",
+  "edition": "Second edition, October 2022, by Anil Madhavapeddy and Yaron Minsky. Jason Hickey was a co-author of the first edition and contributed to this revised edition.",
+  "sourceURL": "https://dev.realworldocaml.org/",
+  "sourceProvenance": "Authors' freely accessible online edition. The site states its HTML text is licensed CC BY-NC-ND 3.0 US; review applicable permissions for any planned reuse or derivative publication. The site describes its code examples separately as available under a public-domain-like license.",
+  "sourceRetained": false,
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": true,
+    "completed": [
+      "Prologue: authors' rationale, history, Base and Core, intended audience and three-part organization, installation assumptions and contributor credits.",
+      "Chapter 1, A Guided Tour: complete web page, including calculator syntax, let and functions, type inference, tuples/lists/options, pattern exhaustiveness and recursion, records and variants, mutation, arrays and refs, loops, the complete sum program and dune build example.",
+      "Chapter 2, Variables and Functions: complete webpage, including lexical shadowing versus mutation, destructuring, closures and currying, recursion, operators and pipelines, labels, optional arguments, and erasure with partial application.",
+      "Chapter 3, Lists and Patterns: complete webpage, including persistent list sharing, accidental binding in patterns, exhaustiveness and guards, map/fold table construction, string concatenation costs, tail recursion, and pitfalls of polymorphic comparison.",
+      "Chapter 4, Files, Modules, and Programs: complete webpage, including a frequency counter refactored behind an abstract module interface, changing list representation to a map, bytecode versus native code, nested modules, open versus include, module errors and interface design.",
+      "Chapter 5, Records: complete webpage, including service-file parsing, incomplete record-pattern warning, field punning and type ambiguity, functional updates that can hide newly added fields, mutable fields, and generated first-class field accessors.",
+      "Chapter 6, Variants: complete webpage, including terminal colors, constructor versus tuple allocation, exhaustiveness and catch-all risks, shared message records, recursive Boolean expressions, and polymorphic variant bounds and typo risks.",
+      "Chapter 7, Error Handling: complete webpage, including Option, Result and Or_error, bind, exceptions, resource cleanup, narrow exception scopes, stack traces, and choosing explicit error returns for foreseeable failures.",
+      "Chapter 8, Imperative Programming: complete webpage, including fixed-bucket toy dictionary, mutable arrays/bytes/refs, fragile doubly linked list invariants, lazy values, recursive memoization and cache lifetime, buffered I/O and cleanup, evaluation order, and the relaxed value restriction.",
+      "Chapter 9, GADTs: complete webpage, including the typed expression evaluator, phantom type pitfalls, locally abstract types and polymorphic recursion, return types depending on a mode, existential packaging, typed pipelines, completed/incomplete request states, and limits of or-patterns and derived deserialization.",
+      "Chapter 10, Functors: complete webpage, including the interval library, abstraction and invariants, sharing constraints versus destructive substitution, safe deserialization, and deriving container operations from fold.",
+      "Chapter 11, First-Class Modules: complete webpage, including packaging and unpacking, abstract type exposure, locally abstract types, a query-handler dispatch table, dynamic handler loading/unloading, and the closure-based alternative.",
+      "Chapter 12, Objects: complete webpage, including object types independent of classes, row polymorphism, immutable objects, width/depth subtyping, variance, the invariant mutable stack, narrowing and the difference between coercion and row polymorphism.",
+      "Chapter 13, Classes: complete webpage, including class and object types, polymorphic methods, inheritance, open recursion over document trees, private/binary/virtual methods, initializers, multiple-inheritance resolution and graphical mixins.",
+      "Chapter 14, Maps and Hash Tables: complete webpage, including ordered persistent maps, sets, comparator witnesses, equality and hash pitfalls, bounded polymorphic hashing, and contrasting benchmarks for repeated updates versus keeping snapshots.",
+      "Chapter 15, Command-Line Parsing: complete webpage, including declarative positional arguments and flags, validation, optional and sequence arguments, grouped subcommands, interactive prompts, shell completion, and alternative parsers.",
+      "Chapter 16, Concurrent Programming with Async: complete webpage, including deferred bind/map, ivars, an echo server with pushback, pipelines, concurrent HTTP requests, monitors, exception handling, timeouts and cancellation, and interaction with system threads.",
+      "Chapter 17, Testing: complete webpage, including inline and expect tests, exploratory web scraping, a rate-limiter regression, an echo-server readiness race, property-test generators, integer-boundary counterexamples, and coverage-guided fuzzing.",
+      "Chapter 18, Handling JSON Data: complete webpage, including Yojson parsing and combinators, polymorphic variant types, extended JSON representations, ATD schema/code generation, and a GitHub organization API example.",
+      "Chapter 19, Parsing with OCamllex and Menhir: complete webpage, including JSON tokenization versus grammar, left-recursive sequences, ocamllex longest-match rules, string escapes, Unicode limitations and error positions. Jason Hickey contributed.",
+      "Chapter 20, Data Serialization with S-Expressions: complete webpage, including nested atoms and lists, generated converters, syntax extensions, preserving invariants during deserialization, position-aware errors, opaque/list/optional attributes and defaults.",
+      "Chapter 21, The OCaml Platform: complete webpage, including opam switches, compiler selection, dune project structure, IDE and LSP, documentation and formatting, package metadata, CI, release workflows and dependency lock files.",
+      "Chapter 22, Foreign Function Interface: complete webpage, including ctypes terminal bindings, dynamic linking versus generated stubs, pointers, structures, callbacks, ownership and memory lifetime; Jeremy Yallop contributed.",
+      "Chapter 23, Memory Representation of Values: complete webpage and four diagrams, covering tagged immediates, headers and blocks, tuple and array representation, variants, strings, unsafe Obj and Bigarray.",
+      "Chapter 24, Understanding the Garbage Collector: complete webpage and minor-heap diagram, including generational collection, 4.x major-heap algorithms, compaction, remembered sets, write barriers, benchmarking, and finalizers.",
+      "Chapter 25, The Compiler Frontend: complete webpage and pipeline diagram, including parsing, PPX, type inference, annotations, signatures, separate compilation, wrapped modules and typed syntax trees.",
+      "Chapter 26, The Compiler Backend: complete webpage, including lambda intermediate code, match compilation, bytecode and native backends, linking, assembly, profiling and embedded runtimes."
+    ],
+    "next": "Select the next book from the weekly list or top 2,000; find a full accessible edition before creating source-based guides.",
+    "totalNumberedChapters": 26,
+    "notes": [
+      "The book uses Base, not only OCaml's bundled standard library. Its examples assume OCaml 4.13.1 and particular library versions; check current version details before presenting instructions as current.",
+      "The first chapter explicitly warns that its running variance calculation can suffer numerical cancellation; retain that caveat in any discussion of the example.",
+      "The book distinguishes an exhaustive pattern match from a partial match that may raise at runtime, and shows the importance of short-circuiting for bounds safety.",
+      "Do not publish a guide as full-text-based until all remaining chapters have actually been read.",
+      "Chapter 8 credits Jason Hickey for contributions. Its toy dictionary has a fixed bucket count, and its doubly linked list can be corrupted by repeated or foreign-node removal; do not present these examples as production-ready.",
+      "Chapter 8 shows that memoizing only the outer recursive function does not speed its first call; moving memoization into recursive calls does. Its per-call memoization table has a different lifetime from a cache retained by a returned closure.",
+      "In chapter 9, the prose around polymorphic recursion says the If expression must be bool, but its GADT definition shows that the condition is bool and both branches share the result type. Follow the type definition, not the mistaken sentence.",
+      "Chapter 12 and Chapter 13 credit Leo White and Jason Hickey as their authors.",
+      "The chapter 3 linked-list diagram and chapter 8 edit-distance call diagrams were visually inspected in addition to reading the text.",
+      "Chapter 14 benchmark figures describe the stated test environment and workload, not a universal performance ratio. Hash-table constant-time performance is amortized and depends on hashing and collisions.",
+      "Chapter 15 marks the -s flag optional in its code but subsequently describes it as required; follow the code and flag the discrepancy if relevant. The chapter uses MD5 to teach command-line parsing, not as a recommendation for modern collision-resistant security. Verify shell and package-version details before suggesting present-day setup.",
+      "Chapter 16 describes multicore OCaml as forthcoming in 2022; OCaml 5.0 was released on 16 December 2022 with shared-memory parallelism. Domains are the unit of parallelism, and the details of system threads should not be generalized from this 4.x-era text: https://ocaml.org/releases/5.0.0 and https://ocaml.org/manual/5.1/parallelism.html.",
+      "The chapter explicitly distinguishes a timeout from cancelling the underlying HTTP request: Deferred.any alone does not stop the losing request. The example uses an interrupt to clean up the connection.",
+      "The historical example uses plain HTTP for a public API; do not present that choice as a current secure networking recommendation.",
+      "The chapter 17 property-test example finds Int.min_value, whose negation wraps back to itself. The adjacent prose contains a typo comparing Int.max_value with itself; its printed bounds establish the intended asymmetry. Its retry loop for server readiness lacks a deadline, so do not recommend it unmodified.",
+      "Chapter 18 describes Yojson extensions with tuple and variant notation, then claims the output always remains standard JSON; these statements conflict. Do not imply nonstandard extended notation is interoperable JSON. Its -j-std option converts extensions for standard JSON; check current documentation before relying on version-specific behavior.",
+      "Chapter 19 is a teaching lexer/parser, not a complete standards-compliant JSON implementation: its examples accept numeric forms such as .5 and 3., and it explicitly leaves Unicode details unimplemented.",
+      "Chapter 21 suggests git clean -dxf during release preparation; the command removes untracked files. Do not present it as a routine safe step. Tool version and platform details are historical.",
+      "All 26 numbered chapters and the prologue in the author-hosted second-edition table of contents have now been read in full; the six figures in chapters 23–25 were visually inspected.",
+      "The chapter 22 terminal bindings are instructional and may not match every ncurses ABI signature; confirm current C headers and ownership rules before use.",
+      "Memory layouts, GC algorithms, compiler flags and microbenchmarks in chapters 23–26 are tied to the described 4.13-era implementations, architectures and workloads; do not generalize their details to all OCaml versions.",
+      "Chapter 26 prose claims its small ordinary-variant benchmark is fastest, but the shown table assigns the lowest time to the large ordinary-variant benchmark. Quote neither as an established ranking."
+    ]
+  },
+  "published": {
+    "zh-Hans": {
+      "guide": "recommendations/guides/real-world-ocaml-second-edition.zh-Hans.json",
+      "sha256": "32252d6be32b1e2c518fa5b51612b88b5f00d679fe865495b879e25209829b5e",
+      "chapters": 26,
+      "verified": "local API and all 26 chapter pages"
+    },
+    "en": {
+      "guide": "recommendations/guides/real-world-ocaml-second-edition.en.json",
+      "sha256": "89ee3de8719d9a297432e73ad1b89f9264827af82ed0af4304e9cd55a81d9d03",
+      "chapters": 26,
+      "verified": "local API and all 26 chapter pages"
+    },
+    "ja": {
+      "guide": "recommendations/guides/real-world-ocaml-second-edition.ja.json",
+      "sha256": "0cb245a6b88953948bedec3e9545533533cbb36c6ea4d090de87ca616e3a69ab",
+      "chapters": 26,
+      "verified": "local API and all 26 chapter pages"
+    },
+    "ko": {
+      "guide": "recommendations/guides/real-world-ocaml-second-edition.ko.json",
+      "sha256": "b2d88386fc4843d386143d89b2db3638ebb979d93ecc465f3a0a8913d29f6f85",
+      "chapters": 26,
+      "verified": "local API and all 26 chapter pages"
+    },
+    "hi": {
+      "guide": "recommendations/guides/real-world-ocaml-second-edition.hi.json",
+      "sha256": "ebdab23c75d29255cda27319b5a76e20f2ecbd811105d730b3ec20d980f70aca",
+      "chapters": 26,
+      "verified": "local API and all 26 chapter pages"
+    }
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 26,
+  "guideHashes": {
+    "zh-Hans": "e6e3f56b9325cb5fb847f3f6fb2909c3fbff3b04a09dcdd7c9f78de43ef2c11e",
+    "en": "e7800acec5d8acc019249cc9669d95437f45ef4a8ccdccff760e1c53d4be5ba4",
+    "ja": "72b99b3d17c6cbcf5258aa981911fb0fe7aa1abd82a6d8b97ab2e680dcd7c604",
+    "ko": "53009c791b796d70b68ab7f32da8d60608b38e72275346feb0669e18b35eb852",
+    "hi": "419da53180a7ec1dc72116f113ad2c301fd26e61cdc94e47fbc3b1ff4c3a1b43"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 130 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-15: Rephrased source-page cues while preserving the surrounding examples. Local only."
+  ]
+}

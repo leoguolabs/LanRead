@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "workID": "OL2975846W",
+  "language": "en",
+  "title": "How to Lie with Statistics",
+  "edition": "By Darrell Huff, illustrated by Irving Geis. This guide is based on the complete ten-chapter 1954 English text in a publicly accessible school scan.",
+  "basis": "source",
+  "summary": "A father has just moved house. After a run of crime stories in the local paper he begins to worry about the neighborhood. Suppose the editor cut the space for crime news in half next week. How much safer would that make his street? You could count the stories over breakfast. Where would you go for a count of the crimes?\n\nDarrell Huff has a knack for catching you halfway to a conclusion. A property salesman boasts about how rich his neighbors are until someone proposes a tax increase. Irving Geis joins in with a drawing of two moneybags. The pay has doubled. How did the bigger bag get so enormous?\n\nHuff wrote in 1954, and some of his social and medical examples show their age. Mark two places to come back to. Just after a toothpaste ad, Huff comes up with a reassuring 99%. Later he divides a group of newborns in half. By the time you get there, he’s taught you enough to catch him out.",
+  "keyPoints": [
+    "How far would the Yale income figure move if every graduate wrote back?",
+    "Pick an average to sell the house, then pick one to fight a tax increase.",
+    "Try drawing the same 10% rise on a much narrower sheet of paper.",
+    "What goes below the line when you want to know how risky a trip is or how profitable an investment was?",
+    "Try Huff’s five questions on an advertisement and then on Huff."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Chapter 1: The sample with the built-in bias",
+      "keySentences": [
+        "A letter that never arrives and one that goes unanswered leave different gaps in a survey.",
+        "If high earners are more likely to reply, the average in the returns can run high.",
+        "Even a correctly delivered and duly returned form still has somebody’s own account of their income on it."
+      ],
+      "keywords": [
+        "sample",
+        "coverage bias",
+        "nonresponse",
+        "interviewer effect",
+        "representativeness"
+      ],
+      "inspectionQuestions": [
+        "Sort the missing replies into two piles, mail that never arrived and mail that went unanswered. Which pile might a reminder shrink?",
+        "Suppose you hear from alumni in every income bracket. Why might you still want the response rate for each?"
+      ],
+      "aiNarrative": "The average annual income of one Yale class, a report tells us, was $25,111. That last dollar sounds wonderfully exact. Huff would like a look at the mailing list.\n\nFirst cross off the graduates no one can find. Then set aside the people who get the envelope and never write back. The rest have to be willing to tell the truth. Perhaps prosperous alumni are easier to trace and happier to talk about their pay. That gives us a good place to look for bias. How many dollars should we knock off the $25,111 on the strength of that suspicion?\n\nIn 1936 the Literary Digest collected a mountain of replies and still called the presidential election wrong. Even if you divide people into groups and get the right number of replies from each, it matters who replies within each group. Go out and ask in person and something else starts to matter. How much would you tell this particular interviewer about a private habit?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2: The well-chosen average",
+      "keySentences": [
+        "Multiply mean household income by the number of households and you get the neighborhood total. Try that with the median and you could be way off.",
+        "The most common income can be the mode even if fewer than half the neighbors earn it.",
+        "A bigger weekly paycheck can mean more hours at the same hourly rate."
+      ],
+      "keywords": [
+        "mean",
+        "median",
+        "mode",
+        "income distribution",
+        "working hours"
+      ],
+      "inspectionQuestions": [
+        "Double the highest income on the list. Whose place in line changed? Which average had to go up?",
+        "What two columns of figures would you want before taking a bigger weekly paycheck as evidence of a raise in hourly pay?"
+      ],
+      "aiNarrative": "In Huff’s little real estate comedy, a salesman shows you a house in a neighborhood where residents average $15,000 a year. Come tax time he pleads poverty on their behalf. The average is a mere $3,500. Nobody has moved.\n\nTo sell the house he adds up the incomes and divides by the number on his list. A handful of fortunes lift the mean. To fight the tax increase he puts the figures in order and points to the middle, the median. To find the income that appears most often you’d need a third figure, the mode.\n\nSay you’re thinking of taking a job. The company’s average salary looks excellent. Try setting the owner’s salary aside and doing the sum again. Then divide this year’s weekly pay and last year’s by the hours worked each week. How many evenings might that extra money cost you? Even two tables marked “family income” may count different people as a family.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3: The little figures that are not there",
+      "keySentences": [
+        "In a group of twelve, a few unusual results can swing the figure for everybody.",
+        "It takes the run of ordinary trials to show just how lucky the advertised one might have been.",
+        "An average of 3.6 people per household still leaves a builder guessing how many small apartments to put up."
+      ],
+      "keywords": [
+        "sample size",
+        "selective reporting",
+        "control group",
+        "variation",
+        "statistical significance"
+      ],
+      "inspectionQuestions": [
+        "The twelve had 23% fewer cavities than whom? If you could ask the company for one more table, what would you want on it?",
+        "A builder needs a count of one-person households. Can you divide 36 people among ten homes two ways, once with somebody living alone and once without?"
+      ],
+      "aiNarrative": "Huff invents a toothpaste called Doakes and gives it a fine selling point, 23% fewer cavities. Down in the small print we discover just twelve people took part. How much might that number move with a different dozen? How did people who kept brushing as usual fare?\n\nImagine a company running trial after trial and buying space for the winner alone. Every digit in the ad could be accurate. To see how often you’d get an answer like that, you’d want the whole run. You’d probably ask for more figures if you were moving to a town with a lovely average temperature. What are the winters like? How hot does it get in summer?\n\nHuff takes significance at the 1% level to mean a 99% chance the effect is real. Turn the question around. Suppose the toothpaste has no extra effect and the assumptions of the test hold. How likely is a result at least as extreme as this one? That’s the question the p-value addresses here, as the American Statistical Association’s explanation makes clear. We still have no probability to put on the claim that the toothpaste works.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4: Much ado about practically nothing",
+      "keySentences": [
+        "A narrow lead can fall within the ordinary variation in test scores.",
+        "A test samples particular abilities and leaves others untouched.",
+        "“We’d win again” and “we won by enough to matter” call for different evidence."
+      ],
+      "keywords": [
+        "measurement error",
+        "retesting",
+        "IQ scores",
+        "rank",
+        "practical significance"
+      ],
+      "inspectionQuestions": [
+        "If a child’s score often moves several points on a second sitting, how sure are you of predicting the winner from 98 and 101?",
+        "Replace “first place” with the actual gap between first and second. Would that make much of a sales pitch?"
+      ],
+      "aiNarrative": "Peter scores 98 and Linda scores 101. It takes a second to put those numbers in order. Now imagine a parent deciding on that evidence which child is brighter. That puts quite a load on three points.\n\nCover up the names. From 98 and 101 alone, could you tell two children apart from one child tested twice? You’d want to know how much scores generally move on a second sitting. And what abilities did the test leave out altogether? Huff’s intelligence test and his estimates of its error belong to his 1954 example. They supply no clinical guidance for assessing a child today.\n\nA cigarette maker spots the lowest reading in a laboratory comparison and claims first place in an ad. Lay out the figures for all the brands and there’s barely daylight between them. Even if the lab could reproduce the result exactly, would that sliver of a lead make any practical difference?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5: The gee-whiz graph",
+      "keySentences": [
+        "A step of one tick up the scale can represent several times as many dollars on one chart as it does on another.",
+        "Squeeze a graph sideways and its line gets steeper without a single observation changing.",
+        "To find the relative increase, divide the gain by the starting value."
+      ],
+      "keywords": [
+        "axis",
+        "truncation",
+        "scale",
+        "turning point",
+        "aspect ratio"
+      ],
+      "inspectionQuestions": [
+        "Put 110 at the top of both graphs. With zero at the bottom of one and 90 at the bottom of the other, how much of the height does the rise from 100 to 110 take up?",
+        "Would you use the same scale to show when a recovery began and to show whether income doubled?"
+      ],
+      "aiNarrative": "National income rises 10%. The first time Huff plots it, the line slopes up so gently you might barely notice. Then he trims a chunk off the bottom of the vertical axis and lets the remaining range fill the graph. Up shoots the line.\n\nWant it steeper still? Squeeze the graph in from the sides. Now try your own version. Let income start at 100 and finish at 110. Put 110 at the top of the graph. With zero along the bottom, the gain takes up less than a tenth of the height. Move the baseline up to 90 and the same gain fills half the graph.\n\nThat close view might be exactly what you want if you’re looking for the year a recovery began. If the headline gives you the impression that incomes doubled, check the years and the values at either end. The gain of 10 divided by the starting value of 100 works out to the same 10% in all three drawings.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6: The one-dimensional picture",
+      "keySentences": [
+        "Equal-width bars starting at zero let you compare pay by height.",
+        "Double both dimensions of a drawing and it covers four times the paper.",
+        "A key that gives the number of cattle per little cow lets the reader count the herd."
+      ],
+      "keywords": [
+        "pictograph",
+        "length",
+        "area",
+        "volume",
+        "proportion"
+      ],
+      "inspectionQuestions": [
+        "Suppose you’re allowed to use only the little $30 bag. How would you show $60 without making it look like four times as much?",
+        "How would you draw twice as many cows without making the cows look better fed?"
+      ],
+      "aiNarrative": "One worker earns $30 a week, another $60. Draw two bars the same width from a common zero and the second stands twice as tall. Replace the bars with pictures of moneybags, keep that height ratio and suddenly the second worker looks much richer.\n\nThe artist has doubled the width as well. Two times two gives four times the area. Imagine real bags bulging toward you, with the depth doubled too, and the larger one could hold eight times as much. The pay slip still says twice.\n\nThen Huff brings on an enormous cow. The farmer meant to say he had more cattle. The picture suggests he’s grown a monster. Go back and give the $60 worker two identical little bags. Which cow would you keep on hand for a second drawing of the farm?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7: The semiattached figure",
+      "keySentences": [
+        "The extra 26% in a juicer ad needs a rival machine and a measure of how much fruit went into each.",
+        "A short drive and a cross-country journey each count as one trip.",
+        "Divide profit by sales to get a margin or by money invested to get a return on investment."
+      ],
+      "keywords": [
+        "measurement",
+        "denominator",
+        "trips",
+        "comparability",
+        "proxy"
+      ],
+      "inspectionQuestions": [
+        "A juicer claims 26% more juice. Compared with which machine, using how much fruit?",
+        "Evening accidents and trips both double. What happens to accidents per trip? Can you tell what happens per mile?"
+      ],
+      "aiNarrative": "A solution kills thousands of germs in a test tube. It’s tempting to finish the ad’s argument for it. Perhaps this stuff will get me over my cold sooner. The experiment counted germs. Nobody has told us how long the patients took to get well.\n\nHuff calls this a semiattached figure. Try it on a report of more accidents in the evening. You’re about to drive home. How risky is one trip? Double both the accidents and the trips, divide one by the other and the rate hasn’t budged. Ask about accidents per mile and you’re still a figure short. How far did all those cars travel?\n\nNow open a company’s books. What did it keep from each dollar of sales? What did it earn on each dollar invested? The very same profit figure goes above the line in both calculations. Look below the line to see which question the answer belongs to.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8: Post hoc rides again",
+      "keySentences": [
+        "Later smoking couldn’t have caused an earlier gap. A case for low grades leading to smoking would need evidence of its own.",
+        "Family circumstances can affect both access to college and earnings later in life.",
+        "A comparison of young and old people today also compares people born in different eras."
+      ],
+      "keywords": [
+        "correlation",
+        "causation",
+        "confounding",
+        "reverse causation",
+        "birth cohort"
+      ],
+      "inspectionQuestions": [
+        "If the gap in grades opened before the students lit their first cigarettes, which explanation would you have to revise?",
+        "What would you want to match about two young people before comparing college attendance and later pay?"
+      ],
+      "aiNarrative": "A survey finds lower grades among students who smoke. To turn that into a story about smoking pulling grades down, it would help to open some earlier report cards. When did the gap first appear? Had the students started smoking yet?\n\nIf the grades slid first, would that show that poor marks drove students to smoke? The dates may have ruled out one explanation. There’s still the possibility of something influencing both. Take the earnings advantage of college graduates. Family circumstances could help someone get into college and later find a well-paid job. Plausible as that sounds, it needs testing too.\n\nConsider Huff’s example of cancer and age. Compare young and old people this year and you’ve also changed their years of birth. To see what happens when today’s young people reach that age, follow them over time and compare their experience with other generations. We get firmer grounds for judging cause when studies approaching the question in different ways agree.",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9: How to statisticulate",
+      "keySentences": [
+        "Put a dollar figure on “half” each time it turns up and a change of base is hard to miss.",
+        "A rate moving from 10% to 15% has risen five percentage points, a 50% relative increase.",
+        "When two indexes disagree, check what each includes and how much weight each item carries."
+      ],
+      "keywords": [
+        "percentage",
+        "percentage points",
+        "base",
+        "map",
+        "false precision"
+      ],
+      "inspectionQuestions": [
+        "For each 50% on your pay slips, circle the amount it applies to. After the cut and the raise, how much are you still owed to get back to your old pay?",
+        "If a different set of states represents the same dollar total, why might the shaded area shrink?"
+      ],
+      "aiNarrative": "To make a sum of federal spending look enormous, shade a collection of sprawling, sparsely populated western states. Choose densely populated states with a similar combined income and the shadow shrinks. Your eye has measured acres. The argument was about dollars.\n\nStart at 100. A 50% pay cut costs you 50. A 50% raise buys back just 25, leaving you at 75. Whatever happened to that other 25? Go back to the moment just after the cut. To get from 50 to 100 in one jump, you’d need a raise of 100%.\n\nSome figures are suspiciously precise. Follow all those decimal places back to the source and you find a rough guess. In another set of accounts, two perfectly good entries turn out to include the same money. You can check the addition down both columns to the last penny and forget to ask, didn’t I see that penny somewhere before?",
+      "estimatedMinutes": 12,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10: How to talk back to a statistic",
+      "keySentences": [
+        "A university may supply the figures while an advertiser supplies the conclusion.",
+        "Projecting a short burst of growth decades ahead assumes the conditions for growth will last.",
+        "Life expectancy at birth alone cannot tell us what fraction of people will live past that age."
+      ],
+      "keywords": [
+        "source",
+        "method",
+        "missing data",
+        "changed subject",
+        "extrapolation"
+      ],
+      "inspectionQuestions": [
+        "You’ve found the ad’s figure in the university report. Can you find the sentence that follows it?",
+        "Arrange a set of lifespans from shortest to longest and add a few years to the longest one. Which average moves? Which stays put?"
+      ],
+      "aiNarrative": "Who says so? How do they know? What’s missing? Has somebody changed the subject? Does it make sense? After nine chapters of coaching imaginary tricksters, Huff hands these five questions to the reader.\n\nAn ad cites a university study. Can you find the claim in the researchers’ own words? Now try that last question on a forecast. Extend the growth rate from the early days of television for decades and work out how many sets each household would own. Where would you put them?\n\nHuff suggests that about half of newborns will outlive their mean life expectancy. Remember our friend in real estate? Line up the lifespans and give the longest-lived person a few extra years. The mean rises. The person in the middle hasn’t moved. To divide the line in half, we need to borrow the median from Chapter 2.",
+      "estimatedMinutes": 12,
+      "structure": []
+    }
+  ]
+}

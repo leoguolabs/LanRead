@@ -1,0 +1,42 @@
+[
+  {
+    "chapterTitle": "Chapter 26 · Data Integrity",
+    "keywords": ["backups", "restore drills", "corruption"],
+    "inspectionQuestions": ["Why are replicas not a substitute for independent backups?", "Why does a successful backup job not prove that recovery will meet its deadline?"],
+    "keySentences": ["Replication can propagate deletion and corruption as well as valid updates.", "Recovery planning considers acceptable data loss, restoration time and delayed discovery.", "End-to-end drills verify the restored data and the time required."],
+    "aiNarrative": "Someone deletes a record by mistake, and the deletion quickly reaches every replica. Replication has done its job, but the user's data is still gone. Independent backups address a different class of failure.\n\nCorruption may go unnoticed for a long time, so the newest backup may already contain the problem. A recovery plan needs to consider how far back to retain data, which related datasets must be restored together and whether old formats remain readable.\n\nThe authors recount Gmail's tape recovery and a Google Music deletion-pipeline failure. In the latter case, teams stopped the faulty pipeline and recovered data from tape and other sources. A restore drill must actually retrieve and check the data, then measure how long the process takes.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 27 · Reliable Product Launches at Scale",
+    "keywords": ["launch coordination", "traffic spikes", "rollback"],
+    "inspectionQuestions": ["Why can a fixed-date public event create risks unlike ordinary traffic?", "What must a team consider about the reliability of a feature flag itself?"],
+    "keySentences": ["Launch preparation covers dependencies, capacity, failure modes and external providers.", "Canaries and feature flags can limit exposure but have their own failure modes.", "A launch checklist needs to reflect real risks and change with the service."],
+    "aiNarrative": "A holiday event draws a surge of users, and a map-imagery service feels the resulting load. Publicity, a fixed date and dependencies across teams make that launch different from a normal day. The historical example follows demand from the user experience into the supporting systems.\n\nLaunch coordinators examine capacity, redundancy, client retries, external providers and ownership of the rollout. Each checklist item should correspond to a real concern. A long checklist that never changes can be completed while a new risk goes unnoticed.\n\nCanaries and feature flags provide opportunities to observe, pause and roll back. Client versions may remain in circulation, however, and the flag mechanism can fail too. Long-term growth and operational burden still need engineering attention after launch day.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 28 · Accelerating SREs to On-Call and Beyond",
+    "keywords": ["mentoring", "shadow on-call", "controlled exercises"],
+    "inspectionQuestions": ["Why does working through tickets need to be complemented by structured learning?", "How does reverse shadowing change the learner's role?"],
+    "keySentences": ["Training combines system study, feedback, gradual access and practical projects.", "Controlled exercises prepare engineers for situations beyond a runbook.", "In reverse shadowing, the learner leads while an experienced engineer supports them."],
+    "aiNarrative": "A new engineer follows a runbook and closes a ticket, but may not yet know where the request came from or whom a failure affects. The chapter describes training that builds a picture of the service as well as familiarity with individual tasks.\n\nA learner can trace a request, discuss design questions with a mentor, complete a small project and gain access gradually. Controlled exercises provide practice with failures that a runbook did not anticipate. A newcomer's system diagram can also reveal assumptions that experienced engineers have stopped questioning.\n\nDuring shadow on-call, the learner observes an experienced responder. Reverse shadowing puts the learner in charge with support nearby. Joining the rotation is a milestone, not the end of learning: the system continues to change.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 29 · Dealing with Interrupts",
+    "keywords": ["tickets", "attention", "response rotation"],
+    "inspectionQuestions": ["Why can a short interruption disrupt a much longer piece of engineering work?", "How can a team prevent the same requests from returning every week?"],
+    "keySentences": ["Urgent pages, ordinary tickets and other operational requests need different response times.", "A rotation for interruptions can protect other engineers' focused time.", "Reviewing categories of requests helps reveal repeatable causes."],
+    "aiNarrative": "An engineer has just built a mental model of a difficult problem when a ticket arrives. After answering it, returning to the original work takes time too. Measuring only the minutes spent on the ticket misses the cost of switching attention.\n\nThe authors separate urgent pages from tickets and other operational requests. Their team experimented with concentrating interruptions into a rotation so colleagues could protect longer stretches for project work. The right schedule depends on team size and service needs.\n\nA handoff is also a chance to review what arrived. Which requests keep recurring? What information could a requester supply up front? Which steps can the team improve? Reducing interruptions still requires timely, helpful service and ownership of unresolved work.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 30 · Embedding an SRE to Recover from Operational Overload",
+    "keywords": ["embedded support", "knowledge transfer", "lasting fixes"],
+    "inspectionQuestions": ["Why should an embedded engineer observe the team before clearing its backlog?", "How does explaining a decision help after the engagement ends?"],
+    "keySentences": ["An embedded engineer first learns where alerts, knowledge gaps and missing goals create pressure.", "A few concrete, lasting repairs can teach more than temporarily clearing a queue.", "Explaining decisions and following up supports the team's independent judgment."],
+    "aiNarrative": "A team is fighting fires every day. An outsider may want to clear its ticket backlog immediately, but the queue will return if the sources of incidents remain. The author starts by observing shifts, meetings and reviews to understand where the pressure comes from.\n\nOne team may lack clear service objectives. Another may depend on knowledge held by only a few people, or receive alerts that nobody can act on. The embedded engineer can choose a few problems and demonstrate how a review leads to a durable code or documentation change.\n\nThe reasoning matters as much as the decision. If colleagues understand why a release is delayed or a procedure is unsafe, they can apply the principle later. An after-action report and continued reviews help the team carry the work forward.",
+    "structure": []
+  }
+]

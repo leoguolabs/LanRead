@@ -10,6 +10,47 @@ import zlib
 
 struct EPubParserEPUB3Tests {
     @Test
+    func rejectsMissingChaptersButPreservesImageOnlyCoverBook() throws {
+        let coverPage = ZIPEntry(
+            path: "OEBPS/cover.xhtml",
+            data: Data(#"<html><body><img src="page.png" alt="Illustration"/></body></html>"#.utf8)
+        )
+        let png = try #require(Data(base64Encoded:
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/t7sAAAAASUVORK5CYII="
+        ))
+        let files = [coverPage, ZIPEntry(path: "OEBPS/page.png", data: png)]
+        func package(spine: String) -> String {
+            """
+            <package xmlns="http://www.idpf.org/2007/opf" version="3.0">
+              <manifest>
+                <item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>
+                <item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/>
+                <item id="image" href="page.png" media-type="image/png"/>
+              </manifest>
+              <spine>\(spine)</spine>
+            </package>
+            """
+        }
+        let coverOnly = try makeEPUBFile(
+            contentOPF: package(spine: #"<itemref idref="cover"/>"#),
+            additionalEntries: files
+        )
+        defer { try? FileManager.default.removeItem(at: coverOnly) }
+        let book = try EPubParser.parseEPub(from: coverOnly)
+        #expect(book.chapters.count == 1)
+        #expect(book.chapters.first?.htmlContent.contains("data:image/png;base64,") == true)
+
+        let missingBody = try makeEPUBFile(
+            contentOPF: package(spine: #"<itemref idref="cover"/><itemref idref="chapter"/>"#),
+            additionalEntries: files
+        )
+        defer { try? FileManager.default.removeItem(at: missingBody) }
+        #expect(throws: EPubParseError.noReadableChapters) {
+            try EPubParser.parseEPub(from: missingBody)
+        }
+    }
+
+    @Test
     func parsesEPUB3NavOnlyWithoutSpineTOC() throws {
         let coverBytes = Data([0xFF, 0xD8, 0xFF, 0xD9])
         let epubURL = try makeEPUBFile(

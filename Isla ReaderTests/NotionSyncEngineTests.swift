@@ -9,6 +9,14 @@ import Testing
 
 struct NotionSyncEngineTests {
     @Test
+    func decodesPendingBookTasksFromBeforeIncrementalSync() throws {
+        let oldPayload = Data(#"{"bookID":"old-book","bookTitle":"Saved book","bookAuthor":"Author","eventDate":0}"#.utf8)
+        let decoded = try JSONDecoder().decode(NotionSyncPayload.self, from: oldPayload)
+        #expect(decoded.bookID == "old-book")
+        #expect(decoded.highlightChanges == nil)
+    }
+
+    @Test
     func processesTenPendingTasksWhenNotionAndNetworkReady() async throws {
         let store = InMemorySyncQueueStore()
         for index in 0..<10 {
@@ -23,19 +31,17 @@ struct NotionSyncEngineTests {
         }
 
         let appender = MockAppender()
-        let snapshotStore = MockHighlightSnapshotStore()
         let processor = NotionSyncQueueProcessor(
             queueStore: store,
             bookSyncer: MockBookSyncer(),
-            blockAppender: appender,
-            highlightSnapshotStore: snapshotStore
+            blockAppender: appender
         )
 
         await processor.setNetworkAvailable(true)
         await processor.setNotionReady(true)
 
         #expect(store.pendingCount() == 0)
-        #expect(await appender.replaceCallCount() == 10)
+        #expect(await appender.syncCallCount() == 10)
     }
 
     @Test
@@ -59,12 +65,10 @@ struct NotionSyncEngineTests {
         )
 
         let appender = MockAppender(mode: .rateLimited(retryAfter: 3))
-        let snapshotStore = MockHighlightSnapshotStore()
         let processor = NotionSyncQueueProcessor(
             queueStore: store,
             bookSyncer: MockBookSyncer(),
-            blockAppender: appender,
-            highlightSnapshotStore: snapshotStore
+            blockAppender: appender
         )
 
         await processor.setNetworkAvailable(true)
@@ -89,12 +93,10 @@ struct NotionSyncEngineTests {
         )
 
         let appender = MockAppender(mode: .networkFailure)
-        let snapshotStore = MockHighlightSnapshotStore()
         let processor = NotionSyncQueueProcessor(
             queueStore: store,
             bookSyncer: MockBookSyncer(),
-            blockAppender: appender,
-            highlightSnapshotStore: snapshotStore
+            blockAppender: appender
         )
 
         await processor.setNetworkAvailable(true)
@@ -124,14 +126,12 @@ struct NotionSyncEngineTests {
                 message: "Can't edit page on block with an archived ancestor."
             )
         )
-        let snapshotStore = MockHighlightSnapshotStore()
         let rebuildTracker = RebuildTracker()
 
         let processor = NotionSyncQueueProcessor(
             queueStore: store,
             bookSyncer: MockBookSyncer(),
             blockAppender: appender,
-            highlightSnapshotStore: snapshotStore,
             libraryRebuildRetryDelay: 60,
             libraryRebuildHandler: { reason in
                 await rebuildTracker.record(reason: reason)
@@ -261,19 +261,19 @@ private actor MockAppender: NotionContentAppending {
     }
 
     private let mode: Mode
-    private var replaceCalls = 0
+    private var syncCalls = 0
 
     init(mode: Mode = .success) {
         self.mode = mode
     }
 
-    func replaceHighlightsAndNotes(_ snapshots: [NotionHighlightSnapshot], to pageID: String) async throws {
-        replaceCalls += 1
+    func syncHighlightsAndNotes(for bookID: String, changes: [NotionHighlightChange]?, to pageID: String) async throws {
+        syncCalls += 1
         try throwIfNeeded()
     }
 
-    func replaceCallCount() -> Int {
-        replaceCalls
+    func syncCallCount() -> Int {
+        syncCalls
     }
 
     private func throwIfNeeded() throws {
@@ -299,22 +299,5 @@ private actor RebuildTracker {
 
     func count() -> Int {
         reasons.count
-    }
-}
-
-private final class MockHighlightSnapshotStore: NotionHighlightSnapshotStoring {
-    func fetchSnapshots(for bookID: String) throws -> [NotionHighlightSnapshot] {
-        [
-            NotionHighlightSnapshot(
-                highlightText: "highlight for \(bookID)",
-                noteText: "note for \(bookID)",
-                chapter: "Chapter 1",
-                createdAt: Date(timeIntervalSince1970: 1_700_000_000),
-                updatedAt: Date(timeIntervalSince1970: 1_700_000_100),
-                readingLocation: NotionHighlightReadingLocation(chapterIndex: 1, pageIndex: 0, textOffset: 12),
-                highlightDate: Date(timeIntervalSince1970: 1_700_000_000),
-                noteDate: Date(timeIntervalSince1970: 1_700_000_100)
-            )
-        ]
     }
 }

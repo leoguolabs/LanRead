@@ -1,0 +1,60 @@
+{
+  "workID": "OL16813319W",
+  "title": "A Tour of C++",
+  "author": "Bjarne Stroustrup",
+  "edition": "Addison-Wesley/Pearson, first printing September 2013, copyright 2014, ISBN 9780321958310",
+  "source": "https://elhacker.info/manuales/Lenguajes%20de%20Programacion/C++/A%20Tour%20of%20C++%20-%20Bjarne%20Stroustrup%20(Addison-Wesley,%202014)(193p).pdf",
+  "sourceAccess": "Public third-party PDF; authorization of this upload not established.",
+  "sourceSHA256": "837f3bda4fa188be42bd5d75eb1057436e5febdd50b5efc03aed6dfa504c769a",
+  "totalPages": 193,
+  "pagesReadThrough": 193,
+  "status": "published-locally-and-verified",
+  "notes": [
+    "Read the title, publishing details and table of contents so far. First edition covers C++11; check later-standard differences against authoritative current reference. No guide published.",
+    "Read pages 9–24: preface and chapter 1 through selection. Important: the two count_x examples on PDF pages 22–23 test pointer p rather than zero terminator *p; for a non-null string these loops may read beyond bounds. Verify against official errata/reference before including examples. C++11 constexpr restrictions have changed in later standards.",
+    "Author’s first-to-second-printing errata at https://www.stroustrup.com/Tour_printing2.html confirms an error in the page 11–12 counting example. The source text’s pointer-only loop condition does not stop at a zero character; later publisher preview explicitly uses while (*p). Check other listed errata against the same printing.",
+    "PDFKit extraction reorders some indented code: verified against rendered page 39. Switched to position-aware pdfplumber extraction; re-read code-bearing pages before advancing. Official errata confirms count_x defect.",
+    "Read position-aware pages 12–67, including all previously extracted code and new material through classes, RAII, ownership, virtual dispatch and copy/move. The diagram and exception example were visually checked. Treat first-edition performance estimates and move/copy claims as historical, including copy elision.",
+    "Read pages 68–83: templates, conceptual requirements, captures, variadic templates and library overview. C++11 had no language-level concepts; C++20 added concepts. The printed capture example [=x] appears invalid: verify and use [x] for value capture.",
+    "Read pp. 84–115: standard headers, strings/regex, streams and containers, including code and tables. Author errata correct sstream and stream fail-state examples. Verify the book’s list::erase(end()) claim (end is not dereferenceable), regex grouping syntax, and invalid lambda value capture before publishing.",
+    "Read pp. 116–163, algorithms, resource tools, numerics and concurrency. The first-printing condition-variable example has an invalid while(wait(...)) statement and lacks a visible queue predicate; use predicate wait in future explanation. Its packaged_task example shows joinable threads without join before scope exit; verify before recommending. The iota table appears off by one, and ordinary pseudorandom engines are not cryptographic-security guarantees.",
+    "Read pp. 164–180 history, standards, compatibility and bibliography; scanned index pp. 182–192 and checked final publisher page 193. Text for earlier code re-read with position-aware extraction; illustrative and diagram-heavy pages visually checked.",
+    "Checked against cppreference: make_unique since C++14, concepts since C++20, list::erase(end()) invalid, iota starts at its initial value, thread destructor terminates if still joinable, and condition_variable::wait can wake spuriously and must check a predicate. Clang C++11 rejects printed [=x] capture and accepts [x]. References: https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique.html , https://en.cppreference.com/w/cpp/language/constraints.html , https://en.cppreference.com/w/cpp/container/list/erase.html , https://en.cppreference.com/w/cpp/algorithm/iota.html , https://en.cppreference.com/w/cpp/thread/thread/~thread.html , https://en.cppreference.com/w/cpp/thread/condition_variable/wait.html .",
+    "Five source-based guides published locally: each has fifteen reading units, three narrative paragraphs, four keywords, two questions and empty chapter structure per unit. Five overview pages, 75 chapter pages, book/content APIs and SHA-256 verified. No remote deployment."
+  ],
+  "temporarySourceDeleted": true,
+  "previousPublishedDigests": {},
+  "publishedDigests": {
+    "zh-Hans": "64aa2db265a8db7d4d8d5a612f2de9dea5d8b30228842d4b74a1ef79a101a34f",
+    "en": "d2769619b0e728023e7a7035093e17769bad4d661a7002a33c5942018b0e0224",
+    "ja": "ef3ff9bcb27033a6678a22c91d964c299e65baed6548aee1c2d7c121dc523314",
+    "ko": "9bc56b0b5508c756833c01211e6b79035986932ba6544b3a1cc52d9e64bd7546",
+    "hi": "dec75b9204238790a09721f1abdade5b8fbbe64b9c033a4de10d7e8ddf35d39b"
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 15,
+  "guideHashes": {
+    "zh-Hans": "8850b3e5b60fa1a4ef980272bfa944eec2359cf7f9e1e405debb946f3ef48b45",
+    "en": "392969f8e088924752551ea8c2994ccbd21645d8637576dcb57a3115f6d37137",
+    "ja": "ffd228278f2b0d39d62659c6ac471a968a43f0cb3cc1c8d3438840c77954338f",
+    "ko": "85a1ab26e52c190640747a83e0bc7ce40cd7546578a6b4dd6d128f06c66660fb",
+    "hi": "baa2966e191baef8ff3f9713eebf4756c5a928874ccea10970309db173afd8f4"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 75 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "beforeEditorialReviewDigests": {
+    "zh-Hans": "042c61c2d144eba2dfa18757891f43dbdb01638e64a42a68c0a4fde7b28054d8",
+    "en": "ebaffc139ce4dc53bb200cf5bf3bd50e6eca628d76c5e3f7853b45bc959f993b",
+    "ja": "31b2edc5e27d6bf68092dc4e5ddf4b13bf29bd15ad48322654f6839fb018894e",
+    "ko": "bdd7e1b456435b91b876ba03ab1c7dcafaa3829b990a967381504b8c69f2d4b3",
+    "hi": "73b839018aa88428bc58ce79cf248bc5a7d88fb1e0c521f2fffafdd90b1cbac9"
+  },
+  "editorialUpdates": [
+    "2026-12-15: Removed source edition/location details from the guide while retaining technical and historical qualifications. Local only."
+  ]
+}

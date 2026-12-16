@@ -255,30 +255,6 @@ header{
 .mobile-nav-links a:last-child{border-bottom:0}
 .mobile-nav-links a[aria-current="page"]{color:var(--amber)}
 
-/* Footer */
-footer{
-  border-top:1px solid var(--line);
-  padding:48px 0 64px;
-  background:linear-gradient(180deg,transparent,rgba(6,9,15,.55));
-}
-.fgrid{
-  display:flex;
-  justify-content:space-between;
-  gap:28px;
-  flex-wrap:wrap;
-  align-items:center;
-}
-.flinks{
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
-  font-size:14px;
-  color:var(--mute);
-}
-.flinks a{transition:color .2s var(--ease)}
-.flinks a:hover{color:var(--text)}
-.flinks a[aria-current="page"]{color:var(--amber)}
-
 :focus-visible{
   outline:2px solid var(--amber);
   outline-offset:3px;

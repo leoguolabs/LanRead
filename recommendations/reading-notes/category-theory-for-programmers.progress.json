@@ -1,0 +1,291 @@
+{
+  "workID": "OL23987566W",
+  "weeklyRank": 81,
+  "title": "Category Theory for Programmers",
+  "author": "Bartosz Milewski",
+  "sourceURL": "https://bartoszmilewski.com/2014/10/28/category-theory-for-programmers-the-preface/",
+  "sourceProvenance": "Author-hosted web text, table of contents links to all 31 chapters; author also links a free PDF.",
+  "sourceRetained": "No book file downloaded. All temporary diagrams were deleted after inspection and the author-reading task space was closed.",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": true,
+    "completed": [
+      "Preface full text and both images: cartoon of frog near thermometer, and supports inside Beauvais cathedral. Author motivates composition, explains informal versus rigorous reasoning, and uses Haskell and C++ examples. Concurrency and paradigm claims are author perspectives and depend on context.",
+      "Chapter 1 complete: text, C and Haskell examples, exercises, and illustration inspected. A→B→C composes into A→C; identity arrows, associativity, types, composable interfaces and abstraction. The image deliberately omits identities and is not a full category.",
+      "Chapter 2 complete: entire article, code, six exercises, bibliography, and cartoon of monkey typing inspected. Types, composability, static checks vs tests, sets as intuition, bottom and partiality in Haskell, denotational vs operational semantics, pure functions, Void, unit, Bool and memoization. Claims about language paradigms and Hask≈Set are idealized and require stated limitations.",
+      "Chapter 3 complete: entire text, C++/Haskell code, challenges and both diagrams inspected. Empty and free categories, preorder and thin categories, partial/total orders, monoids as associative operation with identity, currying, one-object categories and hom-set correspondence. C++ concepts code is an early proposal, not a modern drop-in example; composition order for left and right appenders matters.",
+      "Chapter 4 complete: text, C++ and Haskell code, challenge and piggyback cartoon inspected. Writer pairs values with logs; Kleisli composition accumulates logs, identity adds empty string, monoid laws support association, and optional values model partial operations. C++ ctype calls require unsigned-char or EOF handling, and floating-point exceptional cases require care beyond the teaching example.",
+      "Chapter 5 complete: all text, code, exercises and nine diagrams inspected. Universal constructions, initial and terminal objects, opposite categories, uniqueness up to unique isomorphism, product projections and unique factorization, coproduct injections, Either and tagged unions, and Set asymmetry. In full programming languages bottom and effects make the Set analogy idealized; modern C++ includes std::variant.",
+      "Chapter 6 complete: text, Haskell and C++ examples, all exercises and pair illustration read. Product/record and sum/variant types, isomorphism not literal equality, unit and Void, Maybe, recursive lists, distributivity and Curry–Howard. C++ union restrictions and variants have changed since publication; full Haskell with bottom/laziness requires care with type cardinality and isomorphism claims.",
+      "Chapter 7 complete: full text, C++/Haskell examples, proofs, exercises and four diagrams inspected. Functors map objects and arrows while preserving identity and composition; Maybe, list, Reader, Const and nested functors illustrate different structures. The source models Hask approximately and its C++ implementation is educational; lazy infinite lists need not terminate when fully consumed, and effects complicate naive equational substitution.",
+      "Chapter 8 complete: full text, Haskell and C++ code, exercises and six illustrations inspected. Bifunctors act on pairs of objects and arrows, with jointly compatible actions; products, sums and algebraic data constructors give examples. Writer obtains fmap from Kleisli composition and return. Function inputs are contravariant and outputs covariant; profunctors and the hom-functor transform arrows by pre- and postcomposition. The author’s pedagogical C++ tree omits resource management, and free-theorem claims rely on the relevant parametricity and totality assumptions.",
+      "Chapter 9 complete: full text, Haskell/C++/Scala examples, bibliography and six diagrams inspected. Exponential objects use evaluation and unique factorization; currying relates functions on products to functions returning functions. Finite sets explain exponential cardinalities; cartesian closed categories and algebraic type identities lead to Curry–Howard and modus ponens. The source idealizes total pure functions and bottom, and its assumption that C++ char has 256 values is platform-specific rather than guaranteed.",
+      "Chapter 10 complete: full text, code, exercises and thirteen diagrams inspected. Natural transformations connect functors with components satisfying a commuting naturality square; safeHead and length illustrate uniform polymorphism, while Reader examples foreshadow Yoneda. Contravariant transformations, functor categories, vertical and horizontal composition and Cat as a 2-category conclude part I. Free-theorem claims need assumptions about parametricity, effects, strictness and bottom; a functor need not be an embedding in the strict mathematical sense.",
+      "Chapter 11 complete: full text, bibliography and five illustrations inspected. The author compares declarative and imperative descriptions, local differential equations with global variational principles, FRP streams, and universal properties as specifications. These are heuristic analogies, not equivalences: action is generally stationary rather than always minimal, and a quantum path integral yields amplitudes before probabilities.",
+      "Chapter 12 complete: all text, examples, exercises and eighteen illustrations inspected. A diagram is a functor, a cone is a natural transformation from a constant functor, and a limit is the terminal cone. Products, equalizers and pullbacks are limits; coproducts and pushouts are dual colimits; representable hom-functors preserve limits. The inheritance analogy does not justify arbitrary C++ casts; for a constant pullback, using a non-singleton domain retains an extra factor, so the source’s claim that its choice is irrelevant is too strong.",
+      "Chapter 13 complete: full text, code, exercises and three illustrations inspected. The free monoid on generators consists of finite lists with concatenation and empty list; its universal property extends any generator mapping uniquely to a homomorphism. Forgetful functor U connects monoids to underlying sets. The untyped-programming analogy is heuristic, infinite Haskell lists are deliberately excluded, and the modern Haskell Monoid hierarchy includes Semigroup.",
+      "Chapter 14 complete: full text, code, exercises, bibliography and both diagrams inspected. Hom-functors C(a,-) and C(-,a) act by post- and precomposition respectively; a representable functor is naturally isomorphic to a hom-functor. Tabulate and index connect functions with fixed-shape structures, with streams as a memoization illustration. The sample uses Integer even though negative indices diverge; non-negative indices are required. Parametricity and stream totality need assumptions, and the prose reverses pre/postcomposition terminology in one place.",
+      "Chapter 15 complete: full text, proofs, Haskell, challenges, bibliography and five diagrams inspected. Yoneda gives Nat(C(a,-),F) ≅ F(a): evaluate a transformation at identity, or build it from q by sending h to F(h)(q). The chapter relates this to Reader, continuation passing, and the contravariant form. Its wording that every F has a transformation from a fixed representable needs F(a) inhabited; empty F(a) gives an empty transformation set. Parametricity and totality qualify the Haskell analogy.",
+      "Chapter 16 complete: full text, Haskell, exercises and both diagrams inspected. Varying the represented object yields a fully faithful Yoneda embedding; its direction reverses for C(a,-), while C(-,a) embeds C in presheaves. A preorder makes this concrete through inclusion of lower sets, and the Yoneda bijection is natural in the object and functor. The presheaf functor category should be [Cᵒᵖ, Set] where the source text prints [C, Set].",
+      "Chapter 17 complete: full text, challenge and three illustrations inspected. Reviews morphisms, commuting diagrams, natural transformations and isomorphisms before adjunctions. A useful comparison of hom-sets must respect composition naturally, not merely equal cardinality. Preorders illustrate directional asymmetry, with general categories providing richer hom-sets.",
+      "Chapter 18 complete: full text, proofs, Haskell, exercises and nine diagrams inspected. An adjunction pairs functors with a natural hom-set bijection, equivalently unit and counit satisfying both triangle identities. Products are right adjoints to diagonals; exponentials are right adjoints to product with a fixed object, and evaluation is the counit. Do not omit triangle laws; Set/Haskell representability is a model-dependent approximation.",
+      "Chapter 19 complete: full text, Haskell, challenge and four diagrams inspected. The free monoid functor is left adjoint to the forgetful functor: functions from generators extend uniquely to homomorphisms. Lists preserve a sequence of inputs until an evaluation operation is chosen, allowing later transformations. These functions need not be injective despite the author calling them embeddings; Int including negative values is not isomorphic to finite unit lists.",
+      "Chapter 20 complete: full text and code read; article has no images. Monads compose Kleisli arrows with associative composition and identity; equivalent lawful bind/return and join/return views explain Writer, accumulated logs and do notation. Modern Haskell class hierarchy differs from pedagogical definitions. Writer alone does not promise safety for every surrounding program; coroutine/future comparisons are conceptual and not a blanket claim about std::future APIs.",
+      "Chapter 21 complete: full text and all Haskell examples read; no images. List models enumerated possibilities; Reader supplies shared environment, Writer accumulates a monoid, State threads changes, Maybe short-circuits failure, Cont composes continuations, and IO describes runtime actions. The quantum box and world-state accounts are teaching models, not literal claims about Haskell IO implementation. Infinite list search and nondeterminism have fairness and distribution limits; bottom is not an ordinary returned value.",
+      "Chapter 22 complete: full text, code and twelve illustrations inspected. Expression substitution motivates bind; a monad is endofunctor T with lawful multiplication μ and unit η, equivalently a monoid in the monoidal category of endofunctors under composition. An adjunction yields a monad via R ε L; the product–reader adjunction produces State. Associator/unit coherence and the distinction between formal expression structure and evaluation matter.",
+      "Chapter 23 complete: full text, code and challenge read; no images. Comonads dualize monads via extract and duplicate or extend, describing computations with context. Stream shifts focus to implement a moving average; Store pairs an indexed lookup with a current position and motivates lenses. The sample average requires n > 0 to avoid division by zero; focused containers are a helpful example, not an exhaustive characterization.",
+      "Chapter 24 complete: full text, code, exercises and eight diagrams inspected. An F-algebra is a carrier and F a→a; algebra homomorphisms preserve structure. Initial algebras give folds/catamorphisms, and final coalgebras give unfolds/anamorphisms; Lambek’s theorem says initial/final structure maps are isomorphisms when they exist. Iteration does not guarantee an initial algebra for every endofunctor, and initial algebra and final coalgebra do not generally coincide in Set; Haskell’s lazy/bottom semantics require care. The source stream declaration contains a type error.",
+      "Chapter 25 complete: full text, proofs, examples, exercises and six illustrations inspected. T-algebra evaluation respects monad unit and multiplication; list-monad algebras connect to monoids. Eilenberg–Moore and Kleisli adjunctions reconstruct the same monad in different ways. Dual comonad coalgebras explain three well-behaved lens laws: get–put, put–get and put–put.",
+      "Chapter 26 complete: full text, Haskell, challenge and six diagrams inspected. Profunctors are variance-aware relations; dinaturality leads to wedges and ends, and cowedges and coends are their duals. Ends can be equalizers of products; coends quotients of coproducts. Yoneda has end/coend forms and profunctors compose through a coend. Existential encodings need the relevant quotient/parametricity assumptions; rational fractions require nonzero denominators, omitted in the example.",
+      "Chapter 27 complete: full text, Haskell and fifteen diagrams inspected. Right and left Kan extensions generalize limits and colimits through universal factorization and are adjoints to precomposition when they exist. End/coend formulas and free-functor Haskell examples give concrete constructions. Existence and preservation assumptions are essential for deriving adjoints; the inverse/division and embedding pictures are intuition, not automatic equalities.",
+      "Chapter 28 complete: full text, formulas and nine diagrams inspected. Enrichment replaces hom-sets with objects of a monoidal category and expresses composition and identity using tensor and unit. Boolean enrichment recovers preorders; Lawvere’s extended asymmetric distances encode zero self-distance and triangle inequality. This yields generalized metric spaces; ordinary metrics additionally require symmetry and separation. Self-enrichment and Cat-enriched 2-categories conclude the chapter.",
+      "Chapter 29 complete: full text, challenge and five diagrams inspected. Subobjects are equivalence classes of monomorphisms. A subobject classifier gives the unique characteristic map whose pullback of truth represents a given subobject. An elementary topos has finite limits, exponentials and a classifier. Its internal logic is intuitionistic in general. Booleanity is equivalent to the canonical map [true, false] from 1 + 1 to Ω being an isomorphism. This concerns the internal truth object. Counting global truth values is a separate question.",
+      "Chapter 30 complete: full text, Haskell, exercises, bibliography and all five distinct illustrations inspected (one image appears twice). A Lawvere theory encodes finite-arity operations and equations using powers of one object; product-preserving Set-valued models give concrete algebras. The monoid theory has free-monoid hom-sets; finitary Set monads correspond to Lawvere theories, and the Maybe example encodes raising rather than handling. Mathematical skeletons select representatives rather than literally quotienting arbitrary morphisms; coproducts are associative up to isomorphism.",
+      "Chapter 31 complete: full text, exercises, bibliography and eleven diagrams inspected. Bicategories relax 1-cell composition laws up to coherent isomorphism. Spans compose by pullback and span maps are 2-cells. A monad in the bicategory of spans on sets gives precisely a small category: its unit chooses identities and multiplication composes composable arrows. Thus the book closes by connecting categories, monoids and monads."
+    ],
+    "chapters": [
+      {
+        "title": "Category: The Essence of Composition",
+        "url": "https://bartoszmilewski.com/2014/11/04/category-the-essence-of-composition/",
+        "index": 1,
+        "complete": true
+      },
+      {
+        "title": "Types and Functions",
+        "url": "https://bartoszmilewski.com/2014/11/24/types-and-functions/",
+        "index": 2,
+        "complete": true
+      },
+      {
+        "title": "Categories Great and Small",
+        "url": "https://bartoszmilewski.com/2014/12/05/categories-great-and-small/",
+        "index": 3,
+        "complete": true
+      },
+      {
+        "title": "Kleisli Categories",
+        "url": "https://bartoszmilewski.com/2014/12/23/kleisli-categories/",
+        "index": 4,
+        "complete": true
+      },
+      {
+        "title": "Products and Coproducts",
+        "url": "https://bartoszmilewski.com/2015/01/07/products-and-coproducts/",
+        "index": 5,
+        "complete": true
+      },
+      {
+        "title": "Simple Algebraic Data Types",
+        "url": "https://bartoszmilewski.com/2015/01/13/simple-algebraic-data-types/",
+        "index": 6,
+        "complete": true
+      },
+      {
+        "title": "Functors",
+        "url": "https://bartoszmilewski.com/2015/01/20/functors/",
+        "index": 7,
+        "complete": true
+      },
+      {
+        "title": "Functoriality",
+        "url": "https://bartoszmilewski.com/2015/02/03/functoriality/",
+        "index": 8,
+        "complete": true
+      },
+      {
+        "title": "Function Types",
+        "url": "https://bartoszmilewski.com/2015/03/13/function-types/",
+        "index": 9,
+        "complete": true
+      },
+      {
+        "title": "Natural Transformations",
+        "url": "https://bartoszmilewski.com/2015/04/07/natural-transformations/",
+        "index": 10,
+        "complete": true
+      },
+      {
+        "title": "Declarative Programming",
+        "url": "https://bartoszmilewski.com/2015/04/15/category-theory-and-declarative-programming/",
+        "index": 11,
+        "complete": true
+      },
+      {
+        "title": "Limits and Colimits",
+        "url": "https://bartoszmilewski.com/2015/04/15/limits-and-colimits/",
+        "index": 12,
+        "complete": true
+      },
+      {
+        "title": "Free Monoids",
+        "url": "https://bartoszmilewski.com/2015/07/21/free-monoids/",
+        "index": 13,
+        "complete": true
+      },
+      {
+        "title": "Representable Functors",
+        "url": "https://bartoszmilewski.com/2015/07/29/representable-functors/",
+        "index": 14,
+        "complete": true
+      },
+      {
+        "title": "The Yoneda Lemma",
+        "url": "https://bartoszmilewski.com/2015/09/01/the-yoneda-lemma/",
+        "index": 15,
+        "complete": true
+      },
+      {
+        "title": "Yoneda Embedding",
+        "url": "https://bartoszmilewski.com/2015/10/28/yoneda-embedding/",
+        "index": 16,
+        "complete": true
+      },
+      {
+        "title": "It’s All About Morphisms",
+        "url": "https://bartoszmilewski.com/2015/11/17/its-all-about-morphisms/",
+        "index": 17,
+        "complete": true
+      },
+      {
+        "title": "Adjunctions",
+        "url": "https://bartoszmilewski.com/2016/04/18/adjunctions/",
+        "index": 18,
+        "complete": true
+      },
+      {
+        "title": "Free/Forgetful Adjunctions",
+        "url": "https://bartoszmilewski.com/2016/06/15/freeforgetful-adjunctions/",
+        "index": 19,
+        "complete": true
+      },
+      {
+        "title": "Monads: Programmer’s Definition",
+        "url": "https://bartoszmilewski.com/2016/11/21/monads-programmers-definition/",
+        "index": 20,
+        "complete": true
+      },
+      {
+        "title": "Monads and Effects",
+        "url": "https://bartoszmilewski.com/2016/11/30/monads-and-effects/",
+        "index": 21,
+        "complete": true
+      },
+      {
+        "title": "Monads Categorically",
+        "url": "https://bartoszmilewski.com/2016/12/27/monads-categorically/",
+        "index": 22,
+        "complete": true
+      },
+      {
+        "title": "Comonads",
+        "url": "https://bartoszmilewski.com/2017/01/02/comonads/",
+        "index": 23,
+        "complete": true
+      },
+      {
+        "title": "F-Algebras",
+        "url": "https://bartoszmilewski.com/2017/02/28/f-algebras/",
+        "index": 24,
+        "complete": true
+      },
+      {
+        "title": "Algebras for Monads",
+        "url": "https://bartoszmilewski.com/2017/03/14/algebras-for-monads/",
+        "index": 25,
+        "complete": true
+      },
+      {
+        "title": "Ends and Coends",
+        "url": "https://bartoszmilewski.com/2017/03/29/ends-and-coends/",
+        "index": 26,
+        "complete": true
+      },
+      {
+        "title": "Kan Extensions",
+        "url": "https://bartoszmilewski.com/2017/04/17/kan-extensions/",
+        "index": 27,
+        "complete": true
+      },
+      {
+        "title": "Enriched Categories",
+        "url": "https://bartoszmilewski.com/2017/05/13/enriched-categories/",
+        "index": 28,
+        "complete": true
+      },
+      {
+        "title": "Topoi",
+        "url": "https://bartoszmilewski.com/2017/07/22/topoi/",
+        "index": 29,
+        "complete": true
+      },
+      {
+        "title": "Lawvere Theories",
+        "url": "https://bartoszmilewski.com/2017/08/26/lawvere-theories/",
+        "index": 30,
+        "complete": true
+      },
+      {
+        "title": "Monads, Monoids, and Categories",
+        "url": "https://bartoszmilewski.com/2017/09/06/monads-monoids-and-categories/",
+        "index": 31,
+        "complete": true
+      }
+    ],
+    "next": null
+  },
+  "publication": {
+    "complete": true,
+    "scope": "local BookList data only; no remote deployment",
+    "languages": [
+      "zh-Hans",
+      "en",
+      "ja",
+      "ko",
+      "hi"
+    ],
+    "chaptersPerLanguage": 31,
+    "hashes": {
+      "zh-Hans": "21ce96d6b9196c80062c078a0974bdf595fed37106a12f2d71ce0c0ddf466d14",
+      "en": "b1d8df3a56e5aa992eb29588d851cbc0e03673ceda9ebab393756777ae26a14d",
+      "ja": "abe72c5814d8ca9793a5f30db6efc2282c881df729880b57e4929e2c380cba3a",
+      "ko": "a87ed234196b1dc5271fa137ccfaee451e00ae2136d84413d8d44afb1c28cc84",
+      "hi": "6a511dea725723e356acdea32fbc6e21af2552b1486a69c01e205127d476659f"
+    },
+    "verification": "Schema validated; SHA-256 and byte equality of static and native guide endpoints checked; all 155 localized chapter pages returned 200 and contained their chapter title and first narrative paragraph.",
+    "writing": "STE80 humanizer principles applied to generated prose while preserving source details and qualifications."
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 31,
+  "guideHashes": {
+    "zh-Hans": "b186aedd3c61f47b870f09ec461b0ddd7c929646802729cfac3d487dda6ef584",
+    "en": "c45d25a4c63222c669ed066b17b0fd6fb87b32d5dd78f39d907c5c6d8f301e4c",
+    "ja": "abe72c5814d8ca9793a5f30db6efc2282c881df729880b57e4929e2c380cba3a",
+    "ko": "a87ed234196b1dc5271fa137ccfaee451e00ae2136d84413d8d44afb1c28cc84",
+    "hi": "6a511dea725723e356acdea32fbc6e21af2552b1486a69c01e205127d476659f"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 155 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "chapter29Check": {
+    "date": "2026-12-13",
+    "source": "https://bartoszmilewski.com/2017/07/22/topoi/",
+    "reference": "https://webspace.science.uu.nl/~ooste110/syllabi/topostheory23.pdf#page=112",
+    "location": "Section 5.7, Proposition 5.20 (i) and (iv), printed page 109, PDF page 112",
+    "correction": "Removed the unsupported extra-condition warning in the earlier note and in all five draft and published languages."
+  },
+  "beforeEditorialPublicationHashes": {
+    "zh-Hans": "087d9881e3ee48fb1e435d2e4e17f65703fe7ac51d0486ea0d10b9fb8e91cb79",
+    "en": "9b1830be5c2b72e60b90a5de847da931d940ae7c266c6b4543763583f2bd40bb",
+    "ja": "1eb8c181498bec393abaa71b1a9edfafa4854581b65ba3cac5e02f013e59661d",
+    "ko": "b836426373c976073c7c6e681c9c47b4ca33ffe9243de674ea090c8941eed718",
+    "hi": "fc09be75c01d1ca2d542793b44fe55c647f08f24dbc18e081e663d810e266ebe"
+  },
+  "editorialUpdates": [
+    "2026-12-15: Recast relative page navigation in natural transformation and category examples. Local only.",
+    "2026-12-15: Rephrased a closing-page cue while preserving the State adjunction. Local only."
+  ]
+}

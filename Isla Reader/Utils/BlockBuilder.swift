@@ -41,13 +41,13 @@ struct BlockBuilder {
 
     static func buildBlocks(for highlight: HighlightInput) -> [Block] {
         [
-            quoteBlock(content: normalizedContent(highlight.text))
+            quoteBlock(content: highlight.text)
         ]
     }
 
     static func buildBlocks(for note: NoteInput) -> [Block] {
         [
-            calloutBlock(content: normalizedContent(note.content))
+            calloutBlock(content: note.content)
         ]
     }
 
@@ -73,12 +73,12 @@ struct BlockBuilder {
         return buildBlocks(for: note)
     }
 
-    private static func quoteBlock(content: String) -> Block {
+    static func quoteBlock(content: String) -> Block {
         [
             "object": .string("block"),
             "type": .string("quote"),
             "quote": .object([
-                "rich_text": richTextArray(content: content),
+                "rich_text": richTextArray(content: normalizedContent(content)),
                 "color": .string("default")
             ])
         ]
@@ -95,12 +95,12 @@ struct BlockBuilder {
         ]
     }
 
-    private static func calloutBlock(content: String) -> Block {
+    static func calloutBlock(content: String) -> Block {
         [
             "object": .string("block"),
             "type": .string("callout"),
             "callout": .object([
-                "rich_text": richTextArray(content: content),
+                "rich_text": richTextArray(content: normalizedContent(content)),
                 "icon": .object([
                     "type": .string("emoji"),
                     "emoji": .string("💡")
@@ -129,7 +129,7 @@ struct BlockBuilder {
         ])
     }
 
-    private static func normalizedContent(_ raw: String) -> String {
+    static func normalizedContent(_ raw: String) -> String {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         let safe = trimmed.isEmpty ? "-" : trimmed
 

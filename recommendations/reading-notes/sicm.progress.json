@@ -1,0 +1,240 @@
+{
+  "workID": "OL16797774W",
+  "weeklyRank": 27,
+  "title": "Structure and Interpretation of Classical Mechanics",
+  "editionUnderReview": "MIT Press, first edition, 2001; Gerald Jay Sussman and Jack Wisdom with Meinhard E. Mayer",
+  "source": "https://groups.csail.mit.edu/mac/users/gjs/6946/sicm-html/book.html",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "fullyReadTextSections": [
+      "First-edition preface and acknowledgments",
+      "First-edition chapter 1 introduction, book-Z-H-6.html",
+      "First-edition chapter 1, sections 1.1–1.12, book-Z-H-7.html through book-Z-H-18.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 2 introduction and sections 2.1–2.15, book-Z-H-19.html through book-Z-H-34.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 3 introduction and sections 3.1–3.4, including subsections 3.1.1–3.1.3 and 3.4.1, book-Z-H-35.html through book-Z-H-39.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 3 sections 3.5–3.11, including subsections 3.5.1 and 3.6.1–3.6.5, book-Z-H-40.html through book-Z-H-46.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 4 introduction and sections 4.1–4.3, including subsections 4.2.1–4.2.3 and 4.3.1, book-Z-H-47.html through book-Z-H-50.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 4 sections 4.4–4.8, including subsections 4.5.1, 4.6.1 and 4.6.2, book-Z-H-51.html through book-Z-H-55.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 5 introduction and section 5.1, book-Z-H-56.html through book-Z-H-57.html: prose, code, exercise statement, notes, and equation images reviewed. The exercise was not solved and code was not run.",
+      "First-edition chapter 5 sections 5.2–5.5, including subsections 5.2.1–5.2.4 and 5.4.1, book-Z-H-58.html through book-Z-H-61.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 5 sections 5.6–5.7, including subsections 5.6.1–5.6.5 and 5.7.1–5.7.2, book-Z-H-62.html and book-Z-H-63.html: prose, code, exercise statements, notes, and equation/figure images reviewed. Exercises were not solved and code was not run.",
+      "First-edition chapter 5 sections 5.8–5.11, book-Z-H-64.html through book-Z-H-67.html: prose, displayed equations, code, figures, notes and exercise statements read. Exercises were not solved and code was not run.",
+      "First-edition chapter 5 sections 5.12–5.13, book-Z-H-68.html and book-Z-H-69.html: summary and project statements with displayed equations read. Projects were not solved or implemented.",
+      "First-edition chapter 6 introduction and sections 6.1–6.2 including 6.2.1–6.2.2, book-Z-H-70.html through book-Z-H-72.html: prose, displayed equations, figures, code and exercise statement read. Exercise not solved and code not run.",
+      "First-edition chapter 6 section 6.3 including 6.3.1, book-Z-H-73.html: prose, displayed equations and footnote read.",
+      "First-edition chapter 6 section 6.4 including 6.4.1–6.4.5, book-Z-H-74.html: prose, equations, figures, footnote and exercise statements read. Exercises were not solved or run.",
+      "First-edition chapter 6 sections 6.5–6.6 and Appendix: Scheme, book-Z-H-75.html through book-Z-H-77.html: summary, project statements, appendix prose, examples and footnotes read; projects were not solved and code was not run.",
+      "First-edition Appendix: Our Notation, book-Z-H-78.html: prose, 35 displayed equations, Scheme examples, footnote and exercise statements read. Exercises were not solved and code was not run."
+    ],
+    "partiallyReadSections": [],
+    "notes": [
+      "The preface presents computation as a means of clarifying mechanics and investigating motion, including nonlinear behavior; projects and exercises are central.",
+      "The opening contrasts Newtonian particle-by-particle formulation with a variational formulation through the example of a juggler’s pin.",
+      "Section 1.1 emphasizes stationary action, not necessarily minimum action, with fixed-endpoint variations in the stated class of systems; equation images were reviewed.",
+      "The first edition has six chapters; the distinct second edition has seven chapters and must not be treated as the same chapter structure.",
+      "1.1: A configuration path passes through configurations over time; the local tuple records time, configuration and derivatives. The action integrates the Lagrangian evaluated along the path. Fixed-endpoint variations give a stationary value, which need not always be a minimum.",
+      "1.2–1.3: Configuration-space dimension can be reduced by constraints; a rigid juggling pin has six configuration parameters. A planar double pendulum can be described with two angles or redundant rectangular coordinates plus constraints. A coordinate chart is local and several charts can be required; nonholonomic constraints complicate the relation between dimension and accessible degrees of freedom.",
+      "1.4: Free-particle action is computed from kinetic energy. With mass 3 and straight path (4t+7, 3t+5, 2t+1) from t=0 to 10, the example gives 435. A nearby path with fixed endpoints gives a larger value in the specific test. Interpolation and numerical minimization approximate the chosen harmonic-oscillator path; the cited small error is for that example, not a general bound.",
+      "1.5: Vary the path with fixed endpoints, use the chain rule and integration by parts, and derive the Euler–Lagrange equations. The book implements this operation as a reusable Scheme procedure, illustrating it with an oscillator and a central potential.",
+      "1.6: For point particles under forces from a velocity-independent potential, L=T−V reproduces Newton’s equations. Polar coordinates expose conserved angular momentum for a central potential. A driven pivot changes the pendulum equation; constraint-aware coordinate maps simplify the derivation. Adding the total derivative of F(t,q) changes fixed-endpoint action by a boundary term while leaving the equations unchanged.",
+      "1.7: Where acceleration can be solved from the Lagrange equations and appropriate regularity conditions hold, state (time, coordinates, velocities) evolves by a first-order system. The numerical driven-pendulum example compares nearly identical starts; its graphs separate after roughly 75 seconds. Numerical trajectories are approximations, not exact measurements.",
+      "1.8: If a coordinate is cyclic, its conjugate momentum is constant on a solution. Time independence of the Lagrangian yields a conserved energy function, but its equality with T+V has extra conditions. Rotational symmetry of a central potential yields angular momentum conservation through Noether’s theorem.",
+      "1.9: An osculating path shares the needed derivatives at an instant. Gamma-bar constructs a local-tuple function from an appropriate local path function, allowing coordinate transforms and the Euler–Lagrange operator to be written as reusable procedures.",
+      "1.10: For coordinate constraints, a multiplier can express the constraint and recover a pendulum equation while retaining the constraint force. Coupled spring–mass parts can be joined by a constraint. The no-slip hoop on an inclined plane gives half the frictionless sliding acceleration in the specific thin-hoop model. The authors distinguish integrable velocity constraints from nonholonomic ones, such as a ball returning to a position with a different orientation; they contrast d’Alembert-type equations with the equations obtained by directly augmenting the action.",
+      "1.11–1.12: The chapter closes with stationary action, Lagrangians, state and symmetry. Its projects ask the reader to compare action minimization, numerical integration and an energy integral for a pendulum, and to investigate how a tiny initial change affects a double pendulum. The project instructions are read, not executed.",
+      "Chapter 2 opening: A thrown book rotating about its middle principal axis may tumble when perturbed, unlike rotation about the extremal axes. A spinning top and the roughly synchronous Moon motivate rigid-body motion.",
+      "2.1–2.3: Center-of-mass coordinates split kinetic energy into translation and rotation; the cross term vanishes. The inertia tensor summarizes the second moments of the mass distribution for rotational kinetic energy. Rotations need not commute; instantaneous velocities relative to the center are omega cross r. The general potential can still couple orientation and position.",
+      "2.4–2.8: Distinguish an active rotation from a change of basis; the real symmetric inertia tensor has principal axes and moments, with nonunique axes when eigenvalues are degenerate. Euler angles describe orientation but are singular as coordinates at theta zero. Vector angular momentum splits into orbital and spin contributions, and spin angular momentum generally need not point along angular velocity.",
+      "2.9: For a torque-free rigid body, energy and spatial angular momentum are conserved. The body-frame momentum follows intersections of an energy ellipsoid and angular-momentum sphere. Extremal principal-axis spins are stable in the ideal model; intermediate-axis spin is unstable to small perturbations, though exact unperturbed spin remains a solution. Numerical conservation plots are checks, not proofs of exact trajectories.",
+      "2.10: For an ideal axisymmetric top fixed at a pivot in uniform gravity, the potential is Mgh at the center of mass. Two cyclic Euler angles yield conserved momenta, and energy reduces the tilt motion to a one-dimensional equation. The example shows precession and nutation; a kick changes the visible looping path.",
+      "2.11: Expand the gravity of an extended body at a distant mass in size divided by distance; the dipole term vanishes at the center of mass, while the quadrupole depends on inertia and orientation. A fixed-elliptic-orbit, perpendicular-spin toy model yields gravity-gradient torque and illustrates lunar optical, free and forced libration, as well as Hyperion-like chaotic behavior. The model is an approximation, not a complete description of Hyperion.",
+      "2.12: Euler equations evolve body-frame angular momentum or angular velocity; recovering spatial orientation requires additional kinematic equations. External torque modifies the dynamical equations. Euler-angle coordinate singularities do not imply a physical singularity.",
+      "2.13: An orientation vector encodes rotation axis and angle, with regular limits at zero and a representation switch to avoid the 2-pi singularity. Unit quaternions offer a compact way to compose rotations; signs q and -q describe the same spatial orientation.",
+      "2.14–2.15: The summary returns to rigid bodies as constrained Lagrangian systems, and the projects ask the reader to model free-body trajectories and Mercury’s spin-orbit resonance. Project statements were read, not executed.",
+      "Chapter 3 introduction: Hamiltonian mechanics uses coordinates and conjugate momenta to make conservation laws and the geometry of possible motion easier to study. The authors distinguish numerical experiments, which may suggest a phenomenon, from mathematical proof.",
+      "3.1: For a regular Lagrangian whose momentum-velocity relation can be locally inverted, a Legendre transformation replaces velocity by momentum. The resulting Hamiltonian yields q-dot as its momentum derivative and p-dot as minus its coordinate derivative. For the specific particle with kinetic energy quadratic in velocity and position-dependent potential, H is kinetic plus potential energy; that identification needs conditions. The book gives chain-rule, Legendre-transform and action-based derivations and a circuit-like diagram relating the formulations.",
+      "3.1.1–3.1.3: The Legendre transformation trades an active argument for its derivative while other arguments are passive; its illustrative area diagram and the book’s quadratic-function Scheme implementation make the abstraction concrete. A spinning cylinder with a helical track and a particle in a bowl appear as exercises. The examples and exercise statements were read; the programs and exercises were not executed.",
+      "3.2: The Poisson bracket expresses the rate of change of a phase-space function as its explicit time derivative plus its bracket with the Hamiltonian. The bracket is antisymmetric, bilinear, and satisfies the Jacobi identity. The text shows that the bracket of two time-independent conserved quantities is itself conserved.",
+      "3.3: For an autonomous system with one degree of freedom, phase-space trajectories lie on constant-H contours. The pendulum’s portrait separates oscillation from rotation; the boundary approaches the unstable upright equilibrium asymptotically. An equilibrium at the upright position is exact but unstable to perturbations.",
+      "3.4–3.4.1: A cyclic coordinate makes its conjugate momentum constant, allowing a two-dimensional reduction of the coupled Hamilton equations, after which the cyclic coordinate can be reconstructed by integration. A central potential and the axisymmetric top illustrate the method. In the ideal model, a fast upright top can remain near vertical; below a critical spin the vertical equilibrium becomes unstable. The Routhian provides a partial Legendre transform for reducing cyclic variables.",
+      "3.5: Numerical integration plots a periodically driven pendulum in phase space. Two Lagrangians differing by a total derivative describe the same motion but yield different conjugate momenta and phase-space pictures.",
+      "3.6: A Poincaré section retains successive crossings, or for a periodic drive samples at the same phase each cycle. The driven-pendulum examples reveal regular islands, chaotic regions, resonances, period doubling and, for suitable rapid vertical driving, an island around the inverted position. A finite numerical picture cannot alone settle the long-term nature of a trajectory.",
+      "3.6.3–3.6.5: The historical Hénon–Heiles investigation was motivated by stellar-velocity statistics. Its simplified two-degree-of-freedom potential resembles a distorted bowl; section plots at energies 1/12, 1/8 and 1/6 reveal different mixtures of regular curves and scattered points. The authors compare these with a non-axisymmetric top and show how to locate crossings numerically. Programs were read, not run.",
+      "3.7: The Hénon–Heiles example contrasts fast separation of nearby chaotic trajectories with slower separation for a regular example. The two-trajectory method saturates once separation is comparable to the accessible region; the linear variational equation and Lyapunov exponents offer another measure. Renormalizing the tangent vector avoids numerical overflow while tracking accumulated scale factors.",
+      "3.8: Hamiltonian flow preserves phase-space volume, even with explicit time dependence; a region can stretch and shear without changing its volume. Recurrence needs a finite invariant measure and an appropriate measure-preserving evolution and applies almost everywhere. A damped oscillator illustrates that canonical momentum may expand as physical position and velocity decay in a time-dependent Hamiltonian description.",
+      "3.9–3.11: The area-preserving standard map exhibits regular and chaotic regions and a large chaotic zone for the illustrated K=1.4. The closing projects ask for numerical investigations of driven-pendulum stability and spin-orbit resonances. Exercise and project statements were read, not executed.",
+      "Chapter 4 introduction asks why perturbing an integrable system may produce resonance islands and chaotic zones while other invariant curves persist. The authors compare the free and driven pendulum, axisymmetric and non-axisymmetric tops, and coupled oscillators.",
+      "4.1: For an undriven pendulum sampled at a fixed strobe period, a rational ratio of the pendulum and sampling periods yields finitely many section points, while an irrational ratio yields points dense on the corresponding regular contour. Weak periodic driving creates resonance islands and a thin chaotic region near the original separatrix; close to the upright position a small nudge can decide whether the pendulum swings back or turns over.",
+      "4.2: Linearize dynamics near an equilibrium or map fixed point and study eigenvalues of the derivative. In a two-dimensional area-preserving Hamiltonian map, multipliers occur as reciprocal real pairs or conjugate pairs on the unit circle, apart from degeneracies. A periodic point of period k is a fixed point of the kth iterate. Linear stability alone need not prove nonlinear stability.",
+      "4.3: The stable manifold consists of points approaching a hyperbolic fixed point forward in time; the unstable manifold approaches it backward in time. In the undriven pendulum their separatrix coincides; in the illustrated driven system they can intersect repeatedly, creating a homoclinic tangle. The book sketches a numerical construction by evolving points near the linear eigendirections and explicitly asks readers to investigate computational error. Code and exercises were read but not executed.",
+      "4.4: In a region with action-angle coordinates, the actions stay fixed and the angles advance uniformly. On a two-frequency surface of section a rational rotation number gives finitely many recurring points, while an irrational one yields a countable dense set on a line. A separatrix can bound the coordinate region and is not described by the same action-angle chart.",
+      "4.5: For a small perturbation of an integrable twist map, the authors illustrate how a continuous family of resonant periodic orbits typically gives way to isolated periodic points. They construct a curve of points whose angle returns after k iterations and intersect it with its image: area preservation and an appropriate barrier explain why fixed points occur. A driven rotor illustrates 1:1 and 1:3 resonances, stable islands and unstable points. The authors give a bisection method; it was read, not run.",
+      "4.6: KAM theory explains survival of some invariant curves under sufficiently small perturbations and suitable conditions, especially for sufficiently irrational rotation numbers. The text compares orbit ordering with a uniform circle map to search for a golden-number curve. In its standard-map example the visitation pattern becomes uneven and the curve approaches breakup near K=0.971635406; a surviving invariant set with infinitely many gaps is called a cantorus. This numerical value belongs to this example, not all systems.",
+      "4.7–4.8: The chapter brings fixed points, resonance islands, invariant curves and chaotic zones together; the projects ask readers to locate secondary-island fixed points and explore the breakup of a golden invariant curve. Project statements were read but not solved.",
+      "Chapter 5 introduction and 5.1: A canonical transformation changes phase-space coordinates together with the Hamiltonian while retaining the same physical evolution. The authors extend a configuration-space change to momenta, taking care with an additional Hamiltonian term when the transformation depends on time. For a central force, polar coordinates make the angle absent from the Hamiltonian and expose conserved angular momentum; this is a concrete example of choosing a representation that makes a property easier to see.",
+      "5.2: A transformation can be checked by comparing the equations of motion before and after it. For a time-independent symplectic transformation with a compositionally transformed Hamiltonian, the test can be stated without knowing the particular Hamiltonian. The spring oscillator illustrates the reward: in appropriate action-angle variables the action is constant and the angle advances uniformly. The specific polar-canonical chart is singular at zero action.",
+      "5.2.3–5.2.4: Explicitly time-dependent transformations need an appropriate Hamiltonian correction as well as a symplectic position-momentum part. The rotating-frame example has a correction proportional to minus rotation rate times angular momentum. Fundamental Poisson brackets give another way to express the symplectic condition.",
+      "5.3: Canonical transformations preserve Poisson brackets, phase-space volume, and the appropriate antisymmetric bilinear form. The authors connect the last to sums of oriented projected areas and Poincaré integral invariants; the product of momentum and velocity, by contrast, need not be invariant under a general canonical transformation.",
+      "5.4: Extended phase space puts time alongside the coordinates, with a conjugate momentum and a new independent parameter. For the planar circular restricted three-body example, rotating coordinates make the Hamiltonian autonomous and reveal a conserved quantity related to the Jacobi constant; the traditional constant is minus twice the rotating Hamiltonian in the convention stated in the book. The Poincaré–Cartan invariant incorporates the time-energy pair.",
+      "5.5: Reduction can use a suitable coordinate as an independent variable and recover the shape of a trajectory while leaving its timing aside. For central-force motion the authors use the radius locally and recover conic orbit geometry in an inverse-radius gravitational potential; selecting the coordinate is strategic, like thinking ahead in chess.",
+      "5.6: Generating functions specify canonical transformations through partial derivatives; different choices of mixed coordinates lead to different types, and an explicit time dependence produces an extra Hamiltonian term. The derivations require local invertibility and may have singular or topological limitations.",
+      "5.6.4: In the two-body example, choosing relative position and a suitable independent weighted coordinate separates relative motion from free collective motion. The familiar center of mass appears for a particular normalization; it need not be guessed in advance.",
+      "5.6.4: To study motion close to a circular orbit, the authors rotate with the reference orbit, shift the origin to it, and linearize. A nearby particle can appear to trace a small epicycle or drift through the rotating frame. The inverse-square and harmonic-oscillator examples have different frequency ratios, while another force law produces a rosette; these are approximation examples, not universal orbit shapes.",
+      "5.6.5: A classical gauge transformation adds a total time derivative to a Lagrangian without changing its equations of motion, while changing canonical momentum and the Hamiltonian. For a driven pendulum, a suitable generating function removes a term linear in momentum and recasts the pivot acceleration as a change in effective gravitational acceleration.",
+      "5.7: Advancing Hamiltonian trajectories by the same time interval produces a symplectic phase-space map, yielding another route to Liouville volume preservation. The book also argues via the Poincaré–Cartan invariant and the action principle, then shows area preservation for a suitably constructed equal-energy section of an autonomous two-degree-of-freedom system.",
+      "5.8: Hamilton–Jacobi theory seeks a generating function that simplifies the transformed Hamiltonian. In the oscillator example, action-angle variables make the action constant and the angle advance uniformly; the bound Kepler example separates in spherical coordinates, leaving mean anomaly to advance while the other canonical variables are constant. The authors relate the generating function to action along a solution and to time evolution.",
+      "5.9: A phase-space function generates a one-parameter canonical flow; its parameter need not be physical time. Angular momentum generates a rotation, and a quarter-turn in the appropriate variables separates coupled oscillators.",
+      "5.10–5.11: Repeated Poisson brackets give a formal Lie series for evolution. Oscillator and central-potential examples illustrate how successive terms arise. Compositions of Lie transforms bring in noncommuting operators, commutators and the Baker–Campbell–Hausdorff expansion.",
+      "5.12–5.13: The summary collects canonical representations, invariants and generating functions. Projects ask readers to separate center-of-mass motion with Jacobi coordinates and to build first- and second-order symplectic splitting maps for the Hénon–Heiles system, then investigate energy error and surfaces of section.",
+      "Chapter 6 opening and 6.1: Starting from a solvable Hamiltonian plus a small perturbation, a Lie-generated canonical change can remove selected lower-order terms while introducing higher-order ones. Approximate motion is obtained by transforming the initial state, evolving in the simplified coordinates and transforming back; convergence and range of validity remain questions.",
+      "6.2: Treating a pendulum as a rotor perturbed by gravity works well for the illustrated circulating trajectories away from the separatrix but fails inside the oscillation region, where the orbit has a different character. At second order a secular term causes growing error; retaining the angle-averaged correction in the solvable Hamiltonian changes the frequency and improves the example. The authors compare numerical phase portraits and give code, which was read but not run.",
+      "6.3: In several degrees of freedom, Fourier terms in the generating function can acquire small denominators near combinations of frequencies that nearly resonate. The authors keep the angle-independent contribution in the solvable Hamiltonian and illustrate three first-order troublesome regions in the driven pendulum, around rotor frequencies zero and plus or minus the drive frequency.",
+      "6.4: Near an isolated resonance the authors keep the slowly varying resonant term instead of eliminating it, then change to a slow angle. Under the stated nondegeneracy assumptions the local model resembles a pendulum; this predicts the location and approximate width of a resonance island. Their driven-pendulum examples compare these approximations with numerical sections and show secondary islands and chaotic zones missed at first order.",
+      "6.4.3–6.4.5: A resonance-overlap estimate compares neighboring island widths with their separation, but overestimates the threshold in the pictured example. Higher-order terms can reveal secondary islands. A rapidly driven pendulum can have a linearly stable inverted equilibrium within a suitable parameter region, but the approximate boundary misses another instability region at high amplitudes.",
+      "6.5–6.6: The chapter closes by revisiting perturbation, secular terms and resonance; its projects ask for a closer study of the driven pendulum and spin–orbit coupling, including comparison with numerical phase sections.",
+      "Appendix: Scheme introduces procedure calls, lambdas, definitions, conditionals, recursion, local bindings, lists, vectors and quoted symbols so that readers can follow the computational examples throughout the book.",
+      "Appendix: Our Notation distinguishes functions from their values, explains generic arithmetic, up and down tuples, contraction and structured derivatives, and connects each notation with Scheme. Its examples include coordinate rotation and a helix. Tuple contraction is not generally associative; compatible smooth scalar mixed partials should not be confused with the ordering of structured derivative objects.",
+      "Back matter inspected: bibliography (48 entries), exercise list and index. These are reference lists rather than additional chapters."
+    ],
+    "nextAction": "Continue with the remaining weekly-list books and the first 2,000 ranked books. This work is complete only for the first-edition SICM guides.",
+    "complete": true,
+    "cautions": [
+      "Section 1.7 says the velocity Hessian is symmetric and then takes its inverse. Symmetry by itself does not guarantee invertibility. In future guide text, state the required nondegeneracy and regularity rather than claiming that irredundant coordinates alone always guarantee a unique evolution.",
+      "Section 1.6 discusses normal constraint forces and no work; for moving constraints distinguish virtual work at fixed time from actual work along a time-dependent constraint before making a general claim.",
+      "The author-hosted first-edition HTML is the primary reading source. The separate 527-page PDF copy has a 2000 copyright page and differs in wording from the 2001 author-hosted HTML; it was inspected only for comparison, not treated as the authoritative first-edition text.",
+      "The chapter 2 opening simplifies the Moon as always showing the same face, but section 2.11 explicitly explains optical and physical libration; describe its near-synchronous orientation without claiming an exactly fixed face.",
+      "The section 2.4 footnote calls determinant +1 a property of orthogonal matrices generally; orthogonal matrices may have determinant +1 or -1, while proper rotations have determinant +1.",
+      "The text’s section 2.13 calls quaternions an algebraically closed field; under the standard commutative definition of a field they are not a field, since quaternion multiplication is noncommutative. Do not repeat that claim.",
+      "The first-edition text makes historical observational statements about chaotic satellite rotation; do not treat those as a verified present-day exhaustive census.",
+      "For torque-free motion with dissipation, energy minimization at fixed angular momentum favors the maximum-inertia axis; a blanket claim of convergence requires additional physical assumptions.",
+      "The local equivalence in section 3.1 assumes an invertible velocity-to-momentum map and suitable regularity. A singular Lagrangian cannot automatically be handled by this elementary inversion.",
+      "The phase-space action derivation in section 3.1 ties momentum variations to coordinate paths through the chosen Lagrangian. Do not generalize its footnote into a rejection of separately formulated phase-space variational principles with independent variables.",
+      "The phase-portrait statements in section 3.3 describe the standard smooth, nondegenerate examples. Degenerate equilibria, branch choices and coordinate singularities need separate care; avoid treating every conceivable level set as one of the pictured generic cases.",
+      "The threshold for the sleeping top is a conclusion of the stated ideal fixed-pivot, axisymmetric model; friction and contact in a real top introduce additional dynamics.",
+      "The book’s descriptions of exponential separation and linear separation are useful examples, not an unconditional classification of every trajectory. Finite-time estimates and plotted sections are numerical evidence, not proofs of asymptotic behavior.",
+      "Poincaré recurrence requires a finite invariant measure and an appropriate fixed measure-preserving map or flow; bounded coordinates alone do not guarantee recurrence for an arbitrary time-dependent Hamiltonian. Almost-everywhere recurrence does not mean every trajectory returns, nor does it provide a practical recurrence time.",
+      "In equation 3.152 the printed remainder o(epsilon squared) is too strong for a general matrix: det(I+epsilon A)=1+epsilon tr(A)+O(epsilon squared) in general. The first-order divergence argument needs only a remainder that is o(epsilon).",
+      "The Hénon–Heiles observations about stellar dispersions and the historical account of ergodicity are presented as historical motivation, not as a present-day complete galactic model.",
+      "Section 4.2 treats a generic distinct-eigenvalue case. Repeated unit multipliers need not always produce linear growth: a nontrivial Jordan block can, while the identity matrix does not. Do not equate all unit-circle spectra with bounded linear behavior without checking degeneracy.",
+      "Section 4.3 sketches why manifolds may cross in the driven-pendulum setting. Do not present its heuristic as proof that arbitrary perturbed systems must have homoclinic intersections; crossing, transversality and other assumptions matter.",
+      "The Poincaré–Birkhoff discussion describes a typical near-integrable area-preserving twist-map construction with stated assumptions; avoid presenting an alternating finite set as inevitable under every perturbation or treating its geometric sketch as a general proof for arbitrary systems.",
+      "KAM survival requires mathematical conditions beyond simply having an irrational frequency; neither every irrational curve nor a universal breakup parameter is guaranteed. The numerical standard-map value is an example and the text does not prove KAM.",
+      "The action-angle transform in section 5.2 is local and singular at I=0; do not describe it as a globally valid chart. A time-dependent symplectic position-momentum change also needs an appropriate Hamiltonian correction.",
+      "Section 5.3 concerns oriented sums of canonical projected areas, not necessarily each projection separately; its exercise 5.9 warns that a line-integral identity can fail globally when the relevant topology or domain assumptions fail.",
+      "Footnote 14 in section 5.4 says a strictly increasing differentiable f has nowhere-zero derivative; this is false (f(t)=t³ has derivative zero at t=0). Dividing by Df requires nonzero derivative at the points considered.",
+      "Section 5.5 reparameterization requires a locally invertible chosen coordinate and an appropriate momentum branch; radius is not a global clock through a turning point, and the reduced orbit description omits time-domain behavior.",
+      "In section 5.6.4 the statement that conservation of the linearized Hamiltonian rules out exponential growth or collapse is too broad: an inverted oscillator is a time-independent Hamiltonian system with exponential stretching and compensating contraction. The book itself later tabulates imaginary epicyclic frequencies. Stability requires conditions on the force law.",
+      "The epicyclic derivation is a local, small-deviation approximation. A rational ratio in the linearized approximation does not by itself establish that every exact nonlinear orbit is closed.",
+      "In planar polar coordinates p_theta = x p_y - y p_x is the signed angular-momentum component; its magnitude is |p_theta|, not necessarily p_theta as the section casually states.",
+      "The Hamilton–Jacobi equation is a partial differential equation; explicit solutions and globally valid canonical charts are not automatic. The examples use appropriate local branches and invertibility assumptions.",
+      "A Lie series is formal unless its convergence or an appropriate approximation is established; smoothness alone does not guarantee equality with its Taylor series. A finite truncation is not automatically an exactly canonical transformation.",
+      "The chapter 5 summary makes broad claims about generating functions; their standard coordinate representations can be local and require suitable nondegeneracy, and global existence can depend on topology. Symplectic integration preserves symplectic structure under the stated construction, not exact original energy for arbitrary steps and durations.",
+      "The small-perturbation pendulum example gives a scale estimate, not a universal exact boundary or proof of convergence. Adjusting the frequency removes the particular secular term shown, not all long-time error in arbitrary systems.",
+      "In section 6.2 the printed expression H-prime = H0 + o(epsilon squared) is inconsistent with the subsequent nonzero second-order term; generally the remainder after removing first order is O(epsilon squared).",
+      "The small-divisor discussion describes a perturbative construction and its assumptions; decay of Fourier coefficients alone does not prove that a full perturbation series converges or that all resonant regions are absent. The three excluded regions refer to the illustrated first-order driven-pendulum expansion.",
+      "Resonance overlap is a heuristic estimate, not a general proof or universal exact threshold for chaos. Pendulum normal forms require an isolated resonance and appropriate local nondegeneracy.",
+      "Section 6.4.4 displays cos(2 theta + omega t) for a negative-frequency resonance but subsequently prints a positive resonance center and a minus-sign slow angle; do not repeat the inconsistent signs without independently checking them.",
+      "Section 6.4.5 contains apparent sign/factor inconsistencies among its printed approximate Hamiltonian and stability inequalities. Use the qualitative result and the numerical comparison, not an unverified precise threshold."
+    ],
+    "chapter1Complete": true,
+    "chapter2Complete": true,
+    "chapter3Complete": true,
+    "chapter4Complete": true,
+    "chapter5Complete": true,
+    "chapter6Complete": true,
+    "appendicesComplete": true
+  },
+  "otherSourcesInvestigated": [
+    {
+      "url": "https://library.oapen.org/handle/20.500.12657/26048",
+      "note": "Second edition; landing page timed out twice in Ego Lite."
+    },
+    {
+      "url": "https://tgvaughan.github.io/sicm/toc.html",
+      "note": "Unofficial second-edition HTML; distinguish from first edition and check its provenance if used."
+    },
+    {
+      "url": "https://mitpress.mit.edu/sites/default/files/titles/content/sicm_edition_2/book.html",
+      "note": "Former publisher second-edition URL returned 404."
+    }
+  ],
+  "guidesPublished": true,
+  "publisherFirstEditionPage": "https://mitpress.mit.edu/9780262194556/structure-and-interpretation-of-classical-mechanics/",
+  "publisherFirstEditionOnline": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6509/sicm.zip/index.html",
+  "publisherSecondEditionPage": "https://mitpress.mit.edu/9780262028967/structure-and-interpretation-of-classical-mechanics/",
+  "publisherSecondEditionOnline": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/9579/sicm_edition_2.zip/book.html",
+  "comparisonPDF": {
+    "url": "https://www.fisica.net/mecanicaclassica/struture_and_interpretation_of_classical_mechanics_by_gerald_jay_sussman.pdf",
+    "sha256": "1a1f30b1ee38955c00fe15db5dda180e09886d49ad090638462671716321e800",
+    "note": "Temporary 2000-copyright 527-page comparison copy inspected on selected pages only; not used as authoritative edition and deleted."
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "pendingLanguages": [],
+  "publishedGuides": {
+    "zh-Hans": {
+      "file": "recommendations/guides/sicm.zh-Hans.json",
+      "sha256": "b2761c10f8c9d00aa07775489b92853cf911ff896917c59358083610f9beb3a9",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "local in-process and GCP preview book-detail and guide APIs; SHA-256; six chapters plus two appendices; five keywords, two questions, three key sentences and empty structure for each entry"
+    },
+    "en": {
+      "file": "recommendations/guides/sicm.en.json",
+      "sha256": "e46a9f7b87f53d91ae5d2df58c76df7b635365110e30830dcc03f3a02cca27dd",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "local in-process and GCP preview book-detail and guide APIs; SHA-256; six chapters plus two appendices; five keywords, two questions, three key sentences and empty structure for each entry"
+    },
+    "ja": {
+      "file": "recommendations/guides/sicm.ja.json",
+      "sha256": "cf3ae58983a1d2c0a5b9e058ba0478f3bcb7c1189a0a033c6be0763ac4e3e921",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "local in-process and GCP preview book-detail and guide APIs; SHA-256; six chapters plus two appendices; five keywords, two questions, three key sentences and empty structure for each entry"
+    },
+    "ko": {
+      "file": "recommendations/guides/sicm.ko.json",
+      "sha256": "14b2613c49ac75b4b094886e3b64a8b46999525496953b19eaa7793ab2220e40",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "local in-process and GCP preview book-detail and guide APIs; SHA-256; six chapters plus two appendices; five keywords, two questions, three key sentences and empty structure for each entry"
+    },
+    "hi": {
+      "file": "recommendations/guides/sicm.hi.json",
+      "sha256": "237797ad652179b50de62482a7220638a945448fa80541ca541b65f6e9d4dfe9",
+      "targets": [
+        "local BookList",
+        "GCP discover preview"
+      ],
+      "verified": "local in-process and GCP preview book-detail and guide APIs; SHA-256; six chapters plus two appendices; five keywords, two questions, three key sentences and empty structure for each entry"
+    }
+  },
+  "qualityReview": "Applied ste80-humanizer editing principles to avoid generic filler, retain concrete examples and preserve uncertainty. Reviewed all five language files against the reading notes; exercises were read, not solved, and code was not run.",
+  "readingUnits": 8,
+  "guideHashes": {
+    "zh-Hans": "982acb101fa35ebfd6e0ee1b5912821cec652a774261259187aa5c9c7e21c8fc",
+    "en": "fd6141feab5f90f9e5fbb8a37fe62ab2cfea8a99a94c55fae75a0dac2108122f",
+    "ja": "482a0844679155a9183584a173e867c8470fe31cda29aa7d671dbb641e42242a",
+    "ko": "3593b28ec32022f9953dd339f0632aeccff7e94da98263a7e9f835650c034db3",
+    "hi": "7cdb735e137114206335c1337f50d3b86a26ef80302dbc00d32a81aaef844949"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 40 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "publicationHistoryNote": "The publishedGuides entries preserve the earlier preview verification. guideHashes is the current local index. These edits have not been deployed.",
+  "editorialUpdates": [
+    "2026-12-15: Removed source edition/location details from the guide while retaining technical and historical qualifications. Local only."
+  ]
+}

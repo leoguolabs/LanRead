@@ -1,0 +1,85 @@
+{
+  "observed_date": "2026-10-13 Asia/Singapore",
+  "runtime_configuration": {
+    "endpoint": "https://dashscope-us.aliyuncs.com/compatible-mode/v1",
+    "model": "qwen3.5-flash",
+    "method": "Successful authenticated app configuration service response; credentials not retained in report"
+  },
+  "bailian": {
+    "input_cny_per_million": 0.2,
+    "output_cny_per_million": 2,
+    "tier": "0 < input <= 128K, Global deployment as shown in account bill",
+    "october_visible_flash_input_tokens_inferred": 489,
+    "october_visible_flash_output_tokens_inferred": 87,
+    "october_visible_flash_charge_cny": 0.0002718,
+    "warning": "Bill updates lag actual usage; historical model rows do not identify feature or app; qwen3.7-plus rows excluded."
+  },
+  "admob_7_days": {
+    "from": "2026-10-06",
+    "to": "2026-10-12",
+    "format": "Banner",
+    "requests": 14,
+    "impressions": 10,
+    "ecpm_hkd": 2.3
+  },
+  "admob_30_days": {
+    "from": "2026-09-13",
+    "to": "2026-10-12",
+    "banner": {
+      "requests": 59,
+      "matched": 59,
+      "impressions": 45,
+      "show_rate_pct": 76.27,
+      "ecpm_hkd": 1.63,
+      "estimated_earnings_display_hkd": 0.07
+    },
+    "interstitial": {
+      "requests": 3,
+      "matched": 3,
+      "impressions": 0
+    },
+    "rewarded": "no rows / no observed rewarded revenue"
+  },
+  "admob_rewarded_configuration": {
+    "format": "Rewarded interstitial",
+    "reward": "3 More skimming chapter count",
+    "ssv_callback": "No callback URL provided",
+    "frequency_capping": "Disabled"
+  },
+  "assumptions": {
+    "cny_per_hkd": 0.85,
+    "variable_budget_cny_per_credit": 0.0022,
+    "ad_revenue_reserve": 0.3
+  },
+  "api_replay": {
+    "attempts": 19,
+    "responses_200": 17,
+    "prompt_tokens": 29985,
+    "completion_tokens": 2836,
+    "catalog_cost_known_responses_cny": 0.011669,
+    "unknown_cost_calls": 2
+  },
+  "app_ui_validation": {
+    "book_summary": "Content Summary, Key Points, generated time visible",
+    "chapter_skimming": "chapter skeleton, key sentences, keywords, inspection questions and narrative visible",
+    "translation": "Chinese selection produced visible English translation",
+    "explanation": "selected excerpt explained with summary and bullet insights",
+    "question": "question answered based on selected excerpt"
+  },
+  "final_measurement_summary": {
+    "recorded_attempts": 35,
+    "responses_with_usage": 33,
+    "input_tokens": 36664,
+    "output_tokens": 5561,
+    "known_catalog_cost_cny": 0.0184548,
+    "unpriced_transport_failures": 2,
+    "pricing_tier": "Global qwen3.5-flash, input<=128K, CNY 0.2/M input + 2/M output",
+    "not_final_settled_bill": true
+  },
+  "preloading": {
+    "requested_chapters": 1,
+    "generated_chapters": 4,
+    "provider_calls": 8,
+    "source_constant": "preloadAheadChapterCount = 3"
+  }
+}

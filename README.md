@@ -214,6 +214,7 @@ Report bugs or request features in [GitHub Issues](https://github.com/leoguolabs
 
 ## Related Docs
 
+- [Book discovery, local model generation, and guide publication](recommendations/README.md). The iOS and iPadOS recommendation tab shares its catalog with the independently hostable discovery site. Set `LANREAD_DISCOVERY_SITE_URL` only when hosting it away from the default `/discover/` path. The optional `LANREAD_LOCAL_MODEL_KEY` authenticates the local guide generator.
 - iOS docs: [Isla Reader/docs/requirements.md](Isla%20Reader/docs/requirements.md)
 - Reading interaction design: [Isla Reader/docs/reading_interaction_design.md](Isla%20Reader/docs/reading_interaction_design.md)
 - Prompt strategy: [Isla Reader/docs/prompt_strategy.md](Isla%20Reader/docs/prompt_strategy.md)

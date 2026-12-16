@@ -1,0 +1,129 @@
+{
+  "workID": "OL19650342W",
+  "weeklyRank": 71,
+  "title": "Game Programming Patterns",
+  "author": "Robert Nystrom",
+  "sourceURL": "https://gameprogrammingpatterns.com/contents.html",
+  "sourceProvenance": "Author states the free web edition contains every chapter, illustration and aside from the paid editions. Read via Ego Lite.",
+  "sourceRetained": "No book file downloaded; temporary screenshots deleted after visual review.",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": true,
+    "completed": [
+      "Acknowledgements, complete text.",
+      "Introduction, complete text including all asides and code examples; book scope, history, format, intent and deliberately pre-modern C++ style.",
+      "Architecture, Performance, and Games: entire text and sole process-cycle illustration read; change, coupling, abstractions, runtime speed, prototype versus production and simplicity.",
+      "Design Patterns Revisited section introduction, complete text.",
+      "Command: complete text, code, asides and all four illustrations read; configurable input, actor decoupling, command stream, serialization, undo/redo, replay and closures.",
+      "Flyweight: complete text, all code, asides and three illustrations read; shared intrinsic state, per-instance state, GPU instancing, shared immutable terrain and profiling tradeoffs.",
+      "Observer: full text, code, asides and all four illustrations read; achievements example, synchronous dispatch, allocation, intrusive lists, lifetimes, lapsed listeners and dynamic coupling.",
+      "Prototype: full text, all code, asides and seven image appearances read; clone-based spawners, function/template alternatives, Self delegation, JavaScript prototypes and data-defined goblin inheritance.",
+      "Singleton: full text, code and asides read; no images. Single-instance versus global access, initialization, coupling and alternatives including injection, base access and locator.",
+      "State: full text, all code, asides and two figures read; mutually exclusive states, state objects, entry/exit actions, concurrent and hierarchical state machines, pushdown history.",
+      "Sequencing Patterns section introduction: complete text read; game loop, per-object updates and double buffering frame the flow of game time.",
+      "Double Buffer: full text, code, asides and four figures read; tearing, current/next state, swap timing, actor-order dependence, copy versus pointer swap and distributed granularity.",
+      "Game Loop: complete text, code, asides and all four illustrations read; input/update/render, fixed versus variable timesteps, accumulator, catch-up, rendering extrapolation, platform ownership and power.",
+      "Update Method: full text, code, asides and two diagrams read; per-frame entity behavior, state persistence, sequential ordering, collection mutation, active lists and component delegation.",
+      "Behavioral Patterns introduction: full text read; flexible large-scale behavior through bytecode, subclass sandbox and type objects.",
+      "Bytecode: full text, code, asides and all eight figures read; AST versus bytecode, stack machine, literal operands, spell expression, sandboxing, debugging and authoring tool design.",
+      "Subclass Sandbox: complete text, code and asides read; no images. Base-class primitives for powers, brittle-base risk, helper objects and constructor/two-stage/static/locator dependency choices.",
+      "Type Object: complete text, code, asides and four image appearances read; breed data, per-monster state, factories, dynamic inheritance versus copy-down and changing types.",
+      "Decoupling Patterns introduction: full text read; component, event queue and service locator address different coupling boundaries.",
+      "Component: full text, code, asides and one diagram read; splitting input, physics and graphics, composition, demo input, shared-state ordering and direct versus message communication.",
+      "Event Queue: full text, code, asides and five diagrams read; delayed audio requests, ring buffer, duplicate aggregation, thread boundary, stale state, ownership and broadcast versus work queues.",
+      "Service Locator: complete text, code and asides read; no figures. Abstract audio interface, provider registration, null object, logging decorator, lookup, failure policy and scope.",
+      "Optimization Patterns introduction: full text read; locality, dirty flags, object pools and spatial partitioning target distinct costs.",
+      "Data Locality: full text, code, asides and five diagrams read; cache lines, contiguous component arrays, packed active objects, hot/cold splitting and identity tradeoffs.",
+      "Dirty Flag: full text, code, asides and five figures read; cached scene-graph transforms, cascading invalidation, deferred work, saving and tracking granularity.",
+      "Object Pool: entire text, code, asides and one illustration read; fixed particle slots, fragmentation, overflow strategies, reinitialization, retained references and intrusive free lists.",
+      "Spatial Partition: full text, code, asides and six diagrams read; one-dimensional sorting, uniform grids, cell changes, neighbor checks, hierarchical indices and tradeoffs."
+    ],
+    "next": "No remaining work for this book; continue the weekly list and overall top 2,000.",
+    "notes": [
+      "The book is from 2009–2014 and examples intentionally avoid modern C++; do not present language or performance claims as universal current facts.",
+      "Command replay through inputs requires deterministic simulation or equivalent handling of random state and other nondeterminism; do not imply recording commands alone always suffices.",
+      "Patterns are context-dependent: evaluate problem, consequences and design choices, not prescribe a pattern everywhere.",
+      "Flyweight: pointer size is not generally the same as enum size; cache and memory savings depend on representation and workload. Shared state should be immutable or managed deliberately.",
+      "Observer: synchronous dispatch and allocation-free notification describe this implementation, not all event systems. Intrusive lists constrain membership; callbacks and teardown need safe ownership and mutation handling. Performance depends on workload.",
+      "Prototype section reflects author opinion and historical JavaScript idioms; distinguish prototype delegation from cloning, and account for shallow/deep copy semantics. Modern JavaScript offers additional copy mechanisms.",
+      "Singleton: the assertion example may be compiled out and is not a concurrency-safe enforcement. Private constructors and local-static initialization do not alone prove one process-wide instance in every environment; initialization safety does not make operations thread-safe. A pure function requires more than absence of global state.",
+      "State: separate machines reduce explicit product-state duplication only where dimensions are suitably independent; cross-machine coordination remains necessary. The sample omits production memory-management details.",
+      "Double Buffer sample leaves nextSlapped_ uninitialized, and the final alternating-array sketch omits clearing old state. Real concurrent swapping requires proper synchronization and lifetime management; swapping alone does not guarantee tear-free display without appropriate presentation timing.",
+      "Game Loop: variable timesteps do not automatically make every simulation nondeterministic; fixed timesteps alone do not ensure determinism. The render-ahead example is extrapolation and can mispredict collisions; interpolation with previous/current states is a distinct technique.",
+      "Update Method: iterating backwards does not generally prevent errors for arbitrary removals; deferral or carefully designed iteration is safer. The overshoot example needs extra handling if a time step crosses multiple patrol lengths.",
+      "Bytecode: sample VM is educational, not a secure sandbox: unchecked instruction boundaries, stack accesses guarded only by assertions, invalid opcodes and dangerous host calls need real validation and limits. Performance comparisons are workload-specific; not all VMs are stack machines.",
+      "Subclass Sandbox is an architectural boundary for trusted code, not a security sandbox. Constructor parameters alone do not guarantee a non-null dependency or correct lifetime; two-stage initialization can leave incomplete objects.",
+      "Type Object: zero as an inheritance sentinel prevents explicitly setting zero; copy-down values do not automatically follow later parent updates. Type lifetimes and validation must be managed.",
+      "Component separation alone does not ensure thread safety; component messages can be synchronous, and shared state remains an ordering and synchronization concern.",
+      "Event Queue: ring buffer reserves one slot, so capacity is MAX_PENDING−1. Sample is not thread-safe, asserts may be disabled, and a full queue needs an explicit policy; asynchronous requests can use responses or futures despite added complexity.",
+      "Service Locator: null service works only after initialization and can hide failed registration. Assertions may be disabled, and provider replacement requires ownership, lifetime and synchronization rules. A process-global service is not necessarily one-per-device.",
+      "Data Locality: pointer indirection does not inevitably cause cache misses; out-of-order execution can overlap some misses. The reported 50× result is one benchmark, not a general expectation. Packing can invalidate pointers; watch false sharing and profile target hardware.",
+      "Dirty Flag: all writes and dependency changes must invalidate derived values; asynchronous recomputation needs coordination to avoid losing concurrent updates. Delayed persistence trades write cost against data-loss exposure.",
+      "Object Pool: pooled objects can hold stale references and values; allocation failure needs a real policy. Intrusive union examples depend on language object lifetime rules; benchmark against the actual allocator rather than assume pooling is faster.",
+      "Spatial Partition: range queries must account for radius, boundaries and object sizes; clustered or identical positions can defeat a grid or force multiple quadtree subdivisions. Sorting alone does not make enumeration of all close pairs O(n log n) independent of output size. Sample lacks coordinate bounds checks and negative-coordinate floor handling."
+    ]
+  },
+  "publication": {
+    "languages": [
+      "zh-Hans",
+      "en",
+      "ja",
+      "ko",
+      "hi"
+    ],
+    "chaptersPerLanguage": 21,
+    "verification": "All five source files match static and native API bytes and SHA-256. All 105 chapter pages return and contain their title and opening paragraph.",
+    "deployment": "Local BookList data only; not deployed remotely.",
+    "writing": "STE80 humanizer applied; each chapter includes five keywords, two reading questions, three substantive paragraphs and no chapter structure."
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 21,
+  "guideHashes": {
+    "zh-Hans": "796073266dfa18b58384dda8fde902da57335f2e291b524442ef1983df30c39c",
+    "en": "7cb8e21400d29bfe198ee4ba08a9b165b1310fc48fc33920b50d5e6549d756f3",
+    "ja": "71448fa404b4094ae4f87a1c1caaa95a04d4289fb2a8698f64e6a9964ea6f20c",
+    "ko": "76c5708d6d8c8fd9bc5c1ff5dfabea8bf50ffca1fa2920eff4f4685677748fc0",
+    "hi": "73f56aa9cf1b7e4925c38058b02024316f6d6a2fe005a4c9e440218cbdf89883"
+  },
+  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 105 chapter pages, web and app API content and SHA-256. No remote deployment. All five languages reviewed against earlier drafts and existing reading records. Original titles and reading times preserved. This is an editorial revision, not a fresh full-text read.",
+  "editorialSourceChecks": [
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/introduction.html"
+    },
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/double-buffer.html"
+    },
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/dirty-flag.html"
+    },
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/data-locality.html"
+    },
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/update-method.html"
+    },
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/event-queue.html"
+    },
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/type-object.html"
+    },
+    {
+      "reason": "Rechecked the example in the author’s online edition.",
+      "url": "https://gameprogrammingpatterns.com/state.html"
+    }
+  ]
+}

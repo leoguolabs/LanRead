@@ -1,0 +1,42 @@
+[
+  {
+    "chapterTitle": "Chapter 11 · Being On-Call",
+    "keywords": ["rotation", "alert load", "rest"],
+    "inspectionQuestions": ["Why can a rotation that covers every hour still exhaust its engineers?", "How can a responder avoid assuming today's alert has yesterday's cause?"],
+    "keySentences": ["Sustainable on-call work depends on coverage, incident load and rest.", "Related alerts should be understood as incidents rather than counted in isolation.", "Practice, escalation paths and blameless reviews help teams manage pressure."],
+    "aiNarrative": "The pager sounds again. Last time this alert meant a full database, and the symptoms look familiar. Fatigue can make that explanation feel certain before anyone has checked whether it fits today.\n\nA rotation must cover time, but it must also leave people able to recover and do engineering work. Several notifications may describe one incident, so a page count alone does not show the workload. The book's staffing and incident estimates rely on specific assumptions and should be adapted to each team.\n\nClear escalation paths, rest and regular practice reduce pressure. When alerts overwhelm the rotation, the team can measure the load and work with developers to remove noise and fix recurring causes. Too little contact with production can also leave response skills rusty.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 12 · Effective Troubleshooting",
+    "keywords": ["hypotheses", "evidence", "mitigation"],
+    "inspectionQuestions": ["How can a team avoid confusing correlation with cause?", "What can responders do for users while the underlying cause remains uncertain?"],
+    "keySentences": ["Describe expected and actual behavior before testing hypotheses.", "Observation tools, test locations and common causes can complicate an investigation.", "Mitigation and root-cause investigation can proceed in parallel."],
+    "aiNarrative": "An application remains slow, and database activity appears to rise with latency. The team investigates an index, until slow static content shows that the theory cannot explain the whole problem. New evidence changes the direction of the investigation.\n\nWith a launch approaching, engineers add computing resources to ease the immediate pressure. Developers then add instrumentation and discover that a security scan triggered an old bug, creating many whitelist objects. Every request traversed them. Fixing the bug and removing the excess objects restored performance.\n\nThe authors recommend recording what should happen, what actually happens and how to reproduce it. Experience helps order possible explanations, but each explanation still needs a test. Recording failed tests helps the next person avoid repeating the same work.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 13 · Emergency Response",
+    "keywords": ["rollback", "recovery capacity", "drills"],
+    "inspectionQuestions": ["Why might an apparently reversible change resist rollback during an incident?", "What can slow recovery after destructive automation has stopped?"],
+    "keySentences": ["Emergency preparation includes testing permissions, communication and recovery paths.", "A configuration error or automation can affect many systems quickly.", "Networks and installation systems can become recovery bottlenecks."],
+    "aiNarrative": "A dependency test disables a database and the effect spreads farther than expected. The rollback permissions do not work as the team assumed. Engineers restore replica access and repair application code in parallel. A rollback plan matters only if its steps work under pressure.\n\nIn another incident, a global configuration change sends services into crash loops. The change is reverted quickly, yet other problems delay recovery for some services. Alert storms and impaired internal communication make coordination harder, exposing the need for alternate access and communication.\n\nAfter Diskerase damages many nodes, the team stops the automation and shifts traffic before rebuilding. Network priority, firmware retries and installation concurrency then slow recovery. The authors stress rehearsing the entire recovery path, not just writing a plan.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 14 · Managing Incidents",
+    "keywords": ["incident command", "roles", "handoff"],
+    "inspectionQuestions": ["Why do responders need a shared picture when several people can change a system?", "What makes a handoff between shifts explicit?"],
+    "keySentences": ["An incident commander maintains the overall picture and assigns responsibilities.", "Operations, communications and planning roles coordinate different parts of the response.", "A handoff requires an explicit transfer of responsibility and notice to participants."],
+    "aiNarrative": "The authors tell the same multi-data-center incident twice. In the first version, engineers make separate changes while managers repeatedly ask for updates. Everyone is working, yet no one has a reliable picture of the response.\n\nIn the second version, an incident commander coordinates the work. Operations, communications and planning roles handle distinct responsibilities. One person may fill several roles, but any role not delegated remains with the commander. A shared document keeps the current state and assignments visible.\n\nA handoff is more than sending a link. The incoming person must accept responsibility, and the rest of the responders need to know who is now in charge. The book offers example thresholds for declaring an incident; teams can choose criteria suited to their own services.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 15 · Postmortem Culture",
+    "keywords": ["postmortems", "contributing factors", "follow-up"],
+    "inspectionQuestions": ["Why does a blameless review still need an accurate account of people's actions?", "How can a completed postmortem help teams beyond the people involved?"],
+    "keySentences": ["A postmortem records impact, chronology, contributing factors and follow-up work.", "Blameless analysis considers the information and system conditions people faced at the time.", "Reviewing, sharing and tracking actions gives the lessons a chance to change the system."],
+    "aiNarrative": "After an incident, it is easy to write that someone made a mistake. But the interface, permissions and available information may have made that choice seem reasonable. A blameless review examines those conditions while still recording what happened.\n\nThe authors recommend describing the user impact, timeline, recovery and contributing factors, then assigning concrete follow-up work. Experienced reviewers can challenge an incomplete impact estimate or ask whether an action addresses the underlying problem.\n\nTeams can share lessons through reading groups and incident exercises. They should also watch whether the review process itself creates excessive repetitive work. When records are shared, identifying information about end users still needs protection.",
+    "structure": []
+  }
+]

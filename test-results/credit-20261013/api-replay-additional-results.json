@@ -1,0 +1,80 @@
+[
+  {
+    "case": "bundled_guide_english_full",
+    "feature": "translate",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 3793,
+    "max_tokens": 480,
+    "timestamp_utc": "2026-10-13T04:59:51Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 944,
+      "completion_tokens": 480,
+      "total_tokens": 1424,
+      "completion_tokens_details": {
+        "text_tokens": 480
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 944
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-27e72413-b1cf-43f0-a944-011d0affe9ea",
+    "finish_reason": "length",
+    "output": "LanRead 用户指南（英文版）\n3 分钟快速上手\n导入一本书 -> AI 概览 -> 略读模式 -> 高亮与笔记 -> 同步至 Notion -> 分享\n提示：此示例为交互式。您可以高亮文本、添加笔记，或选中一句话让 AI 进行解释/翻译。\n\n目录\n1. 欢迎使用 LanRead\n2. 第一步：从“书库”导入本地 EPUB\n3. 导入后的第一站：AI 总结\n4. 略读模式\n5. 阅读基础：书签 / 高亮 / 笔记\n6. 选中文本并请求 AI 解释或翻译\n7. 高亮与笔记：精美回顾与分享\n8. 连接 Notion 实现自动同步\n9. 主题与外观设置\n10. 结语：构建您的阅读知识库\n\n1. 欢迎使用 LanRead\nLanRead 不仅仅是一个 EPUB 翻页阅读器，它是一套由 AI 辅助的阅读与知识捕获工作流。\n导入后，AI 将为您提供书籍的结构化地图。\n“略读模式”可概括每一章，助您快速掌握全书大纲。\n阅读过程中，您可以高亮、写笔记，并请求 AI 解释或翻译选中的文本。\n高亮和笔记支持分享及同步至 Notion。\n本演示包含可直接操作的段落。请尝试选中一句话，让 AI 为您解释。\n\n2. 第一步：从“书库”导入本地 EPUB\n您的阅读之旅始于“书库”。\n在主屏幕打开“书库”。\n点击“导入”。\n从文件管理器中选择本地的 EPUB 文件。\n导入后，书籍将立即出现在书库中。\n您可以搜索、收藏并更新阅读状态。\n\n3. 导入后的第一站：AI 总结\n“总结”功能可让您快速预览书籍内容及其组织结构。\n将其作为阅读前的预告片。\n也可在阅读后再次使用，作为复习工具。\n\n4. 略读模式\n如果说“总结”是预告片，那么“略读模式”就是逐章扫描的概览线。\n通过按钮或手势从“总结”页面进入。\n查看结构要点、关键句、关键词及引导性问题。\n若某章节值得深读，可随时跳转回",
+    "cost_cny_catalog": 0.0011488,
+    "latency_seconds": 8.22
+  },
+  {
+    "case": "summary_unknown_probe_retry",
+    "feature": "summary_probe",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 249,
+    "max_tokens": 8,
+    "timestamp_utc": "2026-10-13T04:59:59Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 80,
+      "completion_tokens": 1,
+      "total_tokens": 81,
+      "completion_tokens_details": {
+        "text_tokens": 1
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 80
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-6e863f1c-6be3-43d0-80f5-55f09089a248",
+    "finish_reason": "stop",
+    "output": "NO",
+    "cost_cny_catalog": 1.8e-05,
+    "latency_seconds": 4.77
+  },
+  {
+    "case": "skimming_unknown_probe_retry",
+    "feature": "skimming_probe",
+    "test_layer": "source-equivalent API replay, not iOS UI",
+    "prompt_chars": 455,
+    "max_tokens": 8,
+    "timestamp_utc": "2026-10-13T05:00:04Z",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 121,
+      "completion_tokens": 1,
+      "total_tokens": 122,
+      "completion_tokens_details": {
+        "text_tokens": 1
+      },
+      "prompt_tokens_details": {
+        "text_tokens": 121
+      }
+    },
+    "model": "qwen3.5-flash",
+    "request_id": "chatcmpl-54d5394c-ac8f-42dd-8ef2-846fee987311",
+    "finish_reason": "stop",
+    "output": "NO",
+    "cost_cny_catalog": 2.6200000000000003e-05,
+    "latency_seconds": 3.21
+  }
+]

@@ -1,0 +1,548 @@
+{
+  "version": 1,
+  "workID": "OL16807102W",
+  "language": "en",
+  "title": "Land of Lisp: Learn to Program in Lisp, One Game at a Time!",
+  "edition": "Conrad Barski, No Starch Press, published in 2010; copyright page dated 2011.",
+  "basis": "source",
+  "summary": "Can a computer guess the number you are thinking of by asking a few questions? Conrad Barski starts with that game, then guides you through a wizard’s house, a hunt for the Wumpus, and a dice game with a computer opponent. Along the way, code, diagrams, and comics introduce lists, functions, macros, and lazy evaluation. Barski’s affection for Lisp is hard to miss. Check the book’s older tool and browser instructions against your current environment.",
+  "keyPoints": [
+    "Learn Common Lisp by building games, from the REPL and lists to graphs, game trees, and a browser interface.",
+    "Functions, quotation, and macros let programmers combine computations and build new code forms.",
+    "Data structures, caching, lazy evaluation, and search strategies affect the size of problems a program can handle.",
+    "The teaching server and reader examples have security limits and should not be exposed unchanged to untrusted input."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Chapter 1: Entering Lisp",
+      "readingGoal": "Distinguish Lisp dialects from implementations and try an expression in the REPL.",
+      "keySentences": [
+        "The book teaches Common Lisp and uses CLISP for its examples.",
+        "A REPL reads an expression, evaluates it, and displays the result.",
+        "Some examples from Chapter 12 onward use CLISP-specific facilities."
+      ],
+      "keywords": [
+        "Common Lisp",
+        "Scheme",
+        "CLISP",
+        "dialects",
+        "REPL"
+      ],
+      "inspectionQuestions": [
+        "What is the difference between Common Lisp and CLISP?",
+        "What happens between entering an expression and seeing its result?"
+      ],
+      "aiNarrative": "Would you rather be a wolf, a sheep, or a wolf in sheep’s clothing? Barski uses that odd personality test to introduce Common Lisp, Scheme, and other languages in the Lisp family. The games in this book use Common Lisp, with CLISP as the implementation.\n\nOnce the environment is running, try a small expression in the REPL. It reads what you enter, evaluates it, and shows the result. Watch where the operator and parentheses go. Installation advice and claims about dialect popularity reflect the period when the book was written.",
+      "estimatedMinutes": 4,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2: Let the Computer Guess Your Number",
+      "readingGoal": "Meet variables, functions, and local scope through a guessing game.",
+      "keySentences": [
+        "The computer narrows the range after each hint, using binary search.",
+        "defparameter and defvar behave differently when a variable already has a value.",
+        "let introduces local variables, while labels permits local functions to call one another and themselves."
+      ],
+      "keywords": [
+        "binary search",
+        "global variables",
+        "defun",
+        "let",
+        "labels"
+      ],
+      "inspectionQuestions": [
+        "If your number is 23, what range remains after guesses of 50 and 25?",
+        "How is a function returning a value different from the REPL displaying it?"
+      ],
+      "aiNarrative": "Think of a whole number between 1 and 100. The computer starts in the middle, and your “smaller” or “bigger” hints cut down the possibilities. Binary search becomes a conversation, and the game gives variables and functions a job to do.\n\nTwo global variables hold the bounds. Functions make a guess, adjust the range, and start again. Barski then introduces let, flet, and labels for names needed only inside a smaller piece of code. Watch how labels lets local functions call one another, including themselves.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3: What Is Inside the Parentheses?",
+      "readingGoal": "Recognize Lisp expressions, quotation, and lists built from cons cells.",
+      "keySentences": [
+        "Parentheses organize expressions, and lists can contain other lists.",
+        "Quotation lets an expression be used as data instead of evaluated in the usual way.",
+        "A cons cell has two slots, accessed with car and cdr."
+      ],
+      "keywords": [
+        "syntax and semantics",
+        "symbols",
+        "quotation",
+        "cons",
+        "nested lists"
+      ],
+      "inspectionQuestions": [
+        "What changes when a quote is placed before a list?",
+        "If a train is a nested list, how might you describe a seat inside its second carriage?"
+      ],
+      "aiNarrative": "When a nest of parentheses looks intimidating, find the smallest pair first. Barski begins with syntax and meaning, then puts numbers, symbols, and strings into lists. A quote changes how the next expression is treated: sometimes you want Lisp to evaluate it, and sometimes you want the list as data.\n\nUnderneath a list is a chain of cons cells, normally ending in nil. car and cdr let you inspect the two slots and work through nested structures. In the closing comic, two would-be robbers use these names to describe a train, a jewel, and a security camera. Their plan gets tangled fast.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4: Making Decisions",
+      "readingGoal": "Understand truth values, conditional forms, and ways to compare values in Common Lisp.",
+      "keySentences": [
+        "nil is also the empty list and is false in Common Lisp; other values are true.",
+        "Conditionals and short-circuit operators evaluate only the expressions they need.",
+        "member returns the matching tail of a list, while find-if returns the matching value."
+      ],
+      "keywords": [
+        "nil",
+        "conditionals",
+        "short-circuit evaluation",
+        "member",
+        "equality"
+      ],
+      "inspectionQuestions": [
+        "Why can member report success even when it finds nil?",
+        "What happens to a side effect in an and or or expression if evaluation stops early?"
+      ],
+      "aiNarrative": "Picture a creature eating the front of a list until the list is empty. That image introduces both recursion and a useful Common Lisp convention: nil and the empty list are the same false value. The chapter then compares if, when, unless, cond, and case.\n\nSome tests return more than yes or no. When member finds an item, it returns the tail beginning there. That tail is nonempty even when the item is nil. Barski also compares equality functions. His description of case needs a correction: the standard uses eql-based matching.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5: Building the Wizard’s House",
+      "readingGoal": "Build an explorable text game from locations, paths, and objects.",
+      "keySentences": [
+        "The living room, attic, and garden are nodes connected by paths.",
+        "Association lists hold descriptions and object locations, which assoc looks up by key.",
+        "Quasiquotation and higher-order functions help assemble game descriptions."
+      ],
+      "keywords": [
+        "text adventure",
+        "directed graph",
+        "association list",
+        "quasiquotation",
+        "mapcar"
+      ],
+      "inspectionQuestions": [
+        "When the player walks from the living room to the garden, what must change and what must be described again?",
+        "Why can a new object location be added to the front of an association list?"
+      ],
+      "aiNarrative": "You are a wizard’s apprentice. The living room has a bucket and whiskey, a welding torch waits upstairs, and a frog lives in the garden. Barski turns the house into a directed graph: locations are nodes, while the door and ladder form paths. You can look, walk, pick things up, and check your inventory.\n\nAssociation lists store descriptions and locations. Quasiquotation inserts a direction or doorway into a description, and mapcar builds descriptions for the available paths. When an object is picked up, its new location goes at the front of the list. The richer actions and a way to win arrive in Chapter 17.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6: Letting the Game Speak",
+      "readingGoal": "Compare input and output methods and understand the limits of the custom game interface.",
+      "keySentences": [
+        "print and read use Lisp representations, while princ and read-line suit simple human-facing text.",
+        "The game interface reads commands, checks them, and presents results.",
+        "Reader behavior can occur before a command allowlist is checked, so the allowlist alone is insufficient for untrusted input."
+      ],
+      "keywords": [
+        "input and output",
+        "REPL",
+        "read-line",
+        "code and data",
+        "input safety"
+      ],
+      "inspectionQuestions": [
+        "Why can the same text appear twice in a REPL session?",
+        "What can happen before an entered command reaches the allowlist?"
+      ],
+      "aiNarrative": "The adventure works, but players still have to type Lisp parentheses and quotes. This chapter gives it a friendlier command loop. One part reads the command, another checks it, and another turns a list of symbols into sentences. First, Barski compares print, read, princ, and read-line.\n\nThe example also has a security lesson. Checking a list of allowed commands does not prevent all reader behavior that may happen earlier. The book warns about read and eval. Treat this interface as a way to learn the mechanism, not as a template for accepting untrusted network input.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6.5: A Function Without a Name",
+      "readingGoal": "Use an anonymous function as a value passed to another function.",
+      "keySentences": [
+        "lambda can create a function without giving it a separate name.",
+        "A function can be passed as a value to a higher-order function such as mapcar.",
+        "The author connects this style with ideas from lambda calculus."
+      ],
+      "keywords": [
+        "lambda",
+        "anonymous functions",
+        "function values",
+        "higher-order functions",
+        "lambda calculus"
+      ],
+      "inspectionQuestions": [
+        "If you only need to halve each number in a list once, must you name the function first?",
+        "What does the function passed to mapcar do, and what does mapcar do?"
+      ],
+      "aiNarrative": "Suppose you want to halve every number in a list and do not need a permanent name for that little operation. lambda creates the function where you need it, and mapcar applies it across the list. The traversal and the calculation become separate pieces.\n\nBarski connects this practical move to a bigger idea: functions can be passed around as values, and lambda calculus offers a mathematical way to think about computation. His enthusiasm is part of the book’s charm. These abilities are not exclusive to Lisp.",
+      "estimatedMinutes": 4,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7: Drawing Maps from Lists",
+      "readingGoal": "Explore list structures and turn graph data into a picture.",
+      "keySentences": [
+        "A cons cell can hold a pair of values.",
+        "An association list is searched from the front, so a newer entry can precede an older one.",
+        "Graphviz can draw a graph from a description of its nodes and edges."
+      ],
+      "keywords": [
+        "dotted pairs",
+        "circular lists",
+        "association lists",
+        "Graphviz",
+        "thunks"
+      ],
+      "inspectionQuestions": [
+        "When Lisa changes her coffee order, why does a lookup find the new order while the old one remains in the list?",
+        "What can a drawing reveal about a game map that is hard to see in a table of edges?"
+      ],
+      "aiNarrative": "Lisa orders a small coffee, then changes her mind and asks for a large mocha. Barski puts the new order at the front of an association list. A lookup finds it first, while the earlier entry remains farther down the list. This coffee order makes pairs and lookup order easier to see.\n\nThe chapter then returns to the wizard’s house and draws its locations and paths with Graphviz. Lisp produces a DOT description, writes it to a file, and calls a drawing tool. A thunk delays work until it is needed. The system call in this example is specific to CLISP.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8: Hunting the Wumpus",
+      "readingGoal": "Use graph traversal and incomplete clues to explore a randomly generated city.",
+      "keySentences": [
+        "Random roads may form disconnected islands, so the program finds and bridges them.",
+        "Blood, lights, and sirens each warn of a different nearby danger.",
+        "The player’s map shows visited places and the nearby paths discovered so far."
+      ],
+      "keywords": [
+        "random graphs",
+        "connected components",
+        "game state",
+        "clues",
+        "graph traversal"
+      ],
+      "inspectionQuestions": [
+        "How can a program make sure every location is reachable after generating random roads?",
+        "Does blood at a location prove that the Wumpus is exactly one street away?"
+      ],
+      "aiNarrative": "Your partner Wumpus has run off with the money and the car. He is hiding in a city with bewildering roads, and you have one bullet left. Blood means he is one or two edges away. Lights warn of kidnappers, and sirens suggest police on a nearby road.\n\nThe program generates a random graph, finds disconnected areas, and joins them with bridges. It keeps a complete map for the game and a partial one for the player. You must use what you have already seen to choose your next move. One explanation in the book treats blood as exactly two steps away, which also depends on an earlier location having no clue.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9: Choosing Data Structures",
+      "readingGoal": "Compare lists, arrays, hash tables, and structures, then give different monsters their own methods.",
+      "keySentences": [
+        "Arrays support indexed access and hash tables support key lookup, but actual performance should be measured.",
+        "The second value returned by gethash distinguishes a missing key from a key whose value is nil.",
+        "Different monster types can respond differently to the same operation."
+      ],
+      "keywords": [
+        "arrays",
+        "hash tables",
+        "multiple values",
+        "structures",
+        "generic methods"
+      ],
+      "inspectionQuestions": [
+        "If a lookup returns nil, how can you tell whether the key exists?",
+        "Why do a hydra and a slime mold need different attack methods?"
+      ],
+      "aiNarrative": "To find a road in the Wumpus city, should you scan a list or build an index by location? Barski replaces part of the list-based search with hash tables and measures the result. Arrays, lists, and hash tables have different strengths, and the size of the gain depends on the data and environment.\n\nThen a knight meets a room full of monsters. Hydras grow heads, slime molds slow the knight, and brigands target the strongest attribute. Structures hold their different properties, while generic methods let the same operation behave differently for each kind of foe.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10: Letting a Small World Evolve",
+      "readingGoal": "Practice loop and observe how rules and an environment shape a simulation.",
+      "keySentences": [
+        "loop can iterate, filter, accumulate, collect, and return early.",
+        "Multiple for clauses advance together; nested loops can produce combinations.",
+        "The simulated animals move, eat, and reproduce according to their genes and environment."
+      ],
+      "keywords": [
+        "loop",
+        "iteration",
+        "mutation",
+        "simulation",
+        "copying structures"
+      ],
+      "inspectionQuestions": [
+        "How does placing two for clauses in one loop differ from nesting two loops?",
+        "What movement habits might help animals in a rich jungle and on a sparse steppe?"
+      ],
+      "aiNarrative": "Barski offers a “periodic table” of loop, with examples for counting, collecting, conditions, and exits. Two for clauses in one loop advance together. To visit every combination, put one loop inside another.\n\nThen a tiny world appears on screen. Its edges wrap around, plants grow densely in the central jungle, and animals turn, move, eat, and reproduce. Their genes can change slightly in each generation. In one run, some stay near the jungle while others travel farther. The model invites experimentation, but it does not guarantee the same result every time.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11: Putting Text in Place",
+      "readingGoal": "Use format to control text, numbers, and table layout.",
+      "keySentences": [
+        "format can write to a stream or return a string.",
+        "Directives in a control string determine how values, line breaks, and spacing appear.",
+        "A one-page robot game combines looping with formatted output."
+      ],
+      "keywords": [
+        "format",
+        "control strings",
+        "number formatting",
+        "alignment",
+        "robot game"
+      ],
+      "inspectionQuestions": [
+        "How do you choose whether format displays its result or returns a string?",
+        "Why might three animal names spaced evenly on each line still fail to form aligned columns?"
+      ],
+      "aiNarrative": "An order of onion rings costs 1.5 dollars extra. How do you display the price with two decimal places? Barski uses that menu message to introduce the destination, control string, and values passed to format. A parade of animal names then reveals the difference between even spacing and aligned columns.\n\nAt the end, robots chase the player across a grid. The goal is to make them collide, leaving scrap that can stop other robots. Barski squeezes the game onto a single annotated page. It shows what loop and format can do, while making the code a puzzle to read.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12: Data In and Out",
+      "readingGoal": "Understand streams that connect Lisp to the console, files, networks, and strings.",
+      "keySentences": [
+        "Input streams read data and output streams write it.",
+        "with-open-file takes responsibility for closing the file stream when control leaves its body.",
+        "A string stream can help test a function that normally works with a file or network stream."
+      ],
+      "keywords": [
+        "streams",
+        "files",
+        "sockets",
+        "resource cleanup",
+        "string streams"
+      ],
+      "inspectionQuestions": [
+        "How can you test a function that writes to a stream without creating a real file?",
+        "Why must a file still be closed if an error interrupts the work?"
+      ],
+      "aiNarrative": "Printing to the console, saving a file, and sending a network message look like different jobs. Streams give the examples a common way to read and write. with-open-file also handles closing the file as control leaves its body.\n\nTwo CLISP windows then exchange greetings over a socket. A string stream offers a quieter test: collect output in memory and inspect it. The socket functions in this demonstration are CLISP-specific. The examples are for learning and should not use an unprotected Lisp reader on untrusted network input.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 13: Building a Small Web Server",
+      "readingGoal": "Follow a request through condition handling, parsing, and resource cleanup.",
+      "keySentences": [
+        "Condition handling can recognize errors and run cleanup where needed.",
+        "The server parses a request path, headers, and parameters before calling a handler.",
+        "The server omits important protocol and security details and is a teaching example."
+      ],
+      "keywords": [
+        "conditions",
+        "unwind-protect",
+        "HTTP",
+        "request parameters",
+        "resource cleanup"
+      ],
+      "inspectionQuestions": [
+        "If a request fails halfway through, who closes its stream and the server socket?",
+        "Why can a string stream test the parser without opening a browser each time?"
+      ],
+      "aiNarrative": "A browser asks for a page, and the page asks for your name. Behind that small exchange, the server reads a request, separates the path and parameters, and passes them to a handler. A string stream lets Barski test the parser directly in the REPL.\n\nBefore putting the pieces together, he introduces handler-case and unwind-protect for errors and cleanup. The resulting server deliberately skips standard responses and many failure cases. Its parameter decoding and HTML output are simplified too. Use it to understand the flow, not as a ready-to-deploy website.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Interlude: Functional Programming Is Beautiful",
+      "readingGoal": "Read the comic as a satire about side effects and programming styles.",
+      "keySentences": [
+        "Doug offers navigation code to Amy without adequately testing it, and her flying saucer crashes.",
+        "His uncle’s “magic” gets the saucer through the trees by destroying the trees.",
+        "A fictional trial exaggerates opposing views about side effects and purity."
+      ],
+      "keywords": [
+        "comic",
+        "side effects",
+        "pure functions",
+        "testing",
+        "Haskell"
+      ],
+      "inspectionQuestions": [
+        "If the saucer reaches its destination, what else must you check before calling the operation a success?",
+        "Which positions does the story exaggerate in its trial and its propaganda-film ending?"
+      ],
+      "aiNarrative": "Doug offers to help Amy fly her saucer through some trees. The first attempt ends in a crash. After a lesson in “forbidden magic” from his wizard uncle, the saucer makes it through, but the trees do not.\n\nThe story becomes an absurd trial about side effects, then reveals a film within the comic. Barski is teasing rival programming cultures, not describing Haskell as a real political system. The joke leaves a useful question for the next chapter: how do we track what a computation changes around it?",
+      "estimatedMinutes": 4,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 14: Separating Computation from Side Effects",
+      "readingGoal": "Understand pure functions, structural sharing, and higher-order functions.",
+      "keySentences": [
+        "A pure function depends on its inputs and has no observable side effects.",
+        "A new list can share the tail of an old list without copying every element.",
+        "Higher-order functions can separate traversal from the operation on each element."
+      ],
+      "keywords": [
+        "pure functions",
+        "side effects",
+        "structural sharing",
+        "higher-order functions",
+        "composition"
+      ],
+      "inspectionQuestions": [
+        "Why does adding an item to the front of a list not necessarily require copying the whole list?",
+        "When mapcar adds two to each number, what does mapcar do and what does its function do?"
+      ],
+      "aiNarrative": "If adding one widget meant copying an entire database, the result could be painfully slow. Barski poses that problem, then shows a cheaper list operation: create one new cons cell and share the old tail. The old version remains usable as long as the shared structure is not modified.\n\nHe separates calculations from the code that interacts with the outside world, then compares loops, recursion, and mapcar. Functional style can help with composition and testing. His numerical claims about code proportions and performance are rules of thumb, not guarantees for every program.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 15: Building a Computer Opponent",
+      "readingGoal": "Build a dice board game using a game tree, minimax, and caching.",
+      "keySentences": [
+        "A game tree holds board positions and their legal follow-up moves.",
+        "Two-player minimax alternates the player’s best choice with the opponent’s most damaging response.",
+        "Caching and tail-call optimization can reduce some repeated work or stack usage."
+      ],
+      "keywords": [
+        "Dice of Doom",
+        "game trees",
+        "minimax",
+        "closures",
+        "memoization"
+      ],
+      "inspectionQuestions": [
+        "Why must the computer consider an opponent’s reply when rating a move?",
+        "What work can a cache save if different move sequences reach the same position?"
+      ],
+      "aiNarrative": "Two players fight for territory on hexagons. In the first version, the larger stack wins an attack without a roll. Barski walks through a tiny board, then builds a game tree containing the legal moves from each position.\n\nHuman and computer players both follow that tree. The computer uses minimax, assuming its opponent will choose the response most favorable to itself. The tree grows quickly, so the chapter adds closures, memoization, and tail-call optimization. Common Lisp does not require an implementation to optimize tail calls.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 16: Macros That Rewrite Code",
+      "readingGoal": "Inspect macro expansion and identify repeated evaluation and variable capture.",
+      "keySentences": [
+        "A macro receives code forms and produces code for further processing.",
+        "Inserting one input expression multiple times can make it run multiple times.",
+        "gensym creates an uninterned symbol suitable for avoiding unintended clashes with an internal binding."
+      ],
+      "keywords": [
+        "macros",
+        "macro expansion",
+        "repeated evaluation",
+        "variable capture",
+        "gensym"
+      ],
+      "inspectionQuestions": [
+        "Why might an expression written once print its message three times after macro expansion?",
+        "How can a macro avoid hiding an existing variable with the same name?"
+      ],
+      "aiNarrative": "Barski makes a shorter form of let, then uses macroexpand to see the code it produces. A macro handles the forms passed to it, so it can add a new way to write code. That power also adds another layer to inspect when something goes wrong.\n\nHis first split macro repeats an input expression three times. A revision evaluates it once but accidentally captures a caller’s variable. A temporary binding and gensym address those problems. Barski also warns that custom syntax costs future readers time. One later recursion example retains an old function name, so check it against the preceding definition.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 17: A Small Language for a Game",
+      "readingGoal": "Explore domain-specific languages through SVG and a text adventure.",
+      "keySentences": [
+        "A domain-specific language offers ways of expression suited to a particular class of tasks.",
+        "The SVG example combines tags, shapes, and colors to make images.",
+        "Game actions can share conditions while keeping their own rules."
+      ],
+      "keywords": [
+        "domain-specific languages",
+        "SVG",
+        "macros",
+        "game actions",
+        "text adventure"
+      ],
+      "inspectionQuestions": [
+        "Which conditions do welding a chain and drawing water have in common, and which differ?",
+        "When is an ordinary function enough, and when can a macro make nested code more natural?"
+      ],
+      "aiNarrative": "The wizard is still asleep on the sofa, and the apprentice can finally finish the adventure. Weld the chain to the bucket, draw water from the well, and wake the wizard. If you have taken his frog, the ending changes.\n\nThese actions all check a place and some objects, yet each has its own rule. Barski first writes actions by hand and then factors their shared pattern into a game-action macro. Earlier in the chapter, he uses functions and macros to generate SVG shapes. Both examples tailor the notation to a task.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 18: Hiding the Future in Clouds",
+      "readingGoal": "Understand lazy evaluation, depth-limited search, and pruning in a large game tree.",
+      "keySentences": [
+        "A lazy computation waits until its result is needed and can remember the result once calculated.",
+        "A depth-limited search needs a heuristic to rate positions that are not final.",
+        "Alpha-beta pruning skips branches that cannot affect the minimax result being considered."
+      ],
+      "keywords": [
+        "lazy evaluation",
+        "lazy lists",
+        "search depth",
+        "heuristics",
+        "alpha-beta pruning"
+      ],
+      "inspectionQuestions": [
+        "If you need the first ten entries of an infinite list, must the program calculate the whole list?",
+        "Why is owning more territory an estimate rather than a guarantee of victory?"
+      ],
+      "aiNarrative": "The dice game has too many possible futures. In Barski’s drawing, the unexplored branches sit behind clouds until the program needs them. A lazy list can even describe an endless sequence of integers while allowing the program to take only the first few.\n\nFor a larger board, the computer also limits its search depth and scores positions by territory and threats. It can move sooner, but it may miss a later consequence. Alpha-beta pruning skips branches that cannot change the minimax result. If the board size changes, the earlier neighbor cache must also be cleared.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 19: Bringing the Board to a Browser",
+      "readingGoal": "See how drawing, web requests, and game state fit together.",
+      "keySentences": [
+        "SVG polygons can be combined into dice and hexagonal tiles.",
+        "A request handler uses the player’s selections to advance the game tree.",
+        "The example shares global state and uses a risky method to read URL input."
+      ],
+      "keywords": [
+        "SVG",
+        "browser",
+        "game state",
+        "request handler",
+        "input safety"
+      ],
+      "inspectionQuestions": [
+        "What must the server remember between a player choosing a source and choosing a destination?",
+        "Why could two people using this example interfere with each other’s games?"
+      ],
+      "aiNarrative": "The text board is getting crowded, so Barski gives the dice some shape. Polygons in different shades form three visible faces, then dice are stacked on hexagonal tiles. Legal tiles become links, and the selected tile is highlighted.\n\nThe browser sends each choice to a request handler, which advances the game tree and shows the computer’s response. This joins the drawing, server, and game code from earlier chapters. The author notes two major limits: all players share global state, and reading a URL parameter as Lisp can execute unsafe input. It remains a local teaching example.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 20: The Dice Finally Roll",
+      "readingGoal": "See how chance and additional players change the game tree and its strategy.",
+      "keySentences": [
+        "The final game has four players; both sides roll in an attack, and the defender wins a tie.",
+        "The computer weights the ratings of success and failure by their probabilities.",
+        "Reinforcements depend on the size of a player’s largest connected territory."
+      ],
+      "keywords": [
+        "chance nodes",
+        "dice probability",
+        "four-player games",
+        "expected ratings",
+        "connected territory"
+      ],
+      "inspectionQuestions": [
+        "Why can the computer no longer evaluate an attack only by looking at the winning position?",
+        "What opportunities and risks arise when reinforcements depend on connected territory?"
+      ],
+      "aiNarrative": "A game called Dice of Doom finally rolls dice in its last chapter. Attacker and defender roll their stacks, and a tie goes to the defender. The computer must now consider both a successful attack and a failed one, weighting the resulting positions by their probabilities.\n\nThere are four players, and reinforcements depend on the largest connected territory. Joining two regions can help, but the attempt may cost ground. Barski explains that this chance-node version no longer uses the previous chapter’s alpha-beta pruning. His prose describing the odds-table rows and columns is reversed relative to the code.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Epilogue: A Fleet of Guilds",
+      "readingGoal": "Use the comic to revisit techniques from the Lisp family and their tradeoffs.",
+      "keySentences": [
+        "The comic turns software bugs into an insect army and programming techniques into a fleet.",
+        "Ships represent techniques including macros, restarts, CLOS, and continuations.",
+        "Examples in Arc and Clojure are from different dialects and are not directly Common Lisp code."
+      ],
+      "keywords": [
+        "Lisp dialects",
+        "macros",
+        "restarts",
+        "CLOS",
+        "continuations",
+        "lazy sequences"
+      ],
+      "inspectionQuestions": [
+        "What burden can macros and domain-specific languages place on the next person reading the code?",
+        "Why does the epilogue distinguish examples in Common Lisp, Scheme, Arc, and Clojure?"
+      ],
+      "aiNarrative": "Software bugs have become an insect army, and humanity needs help from the legendary Land of Lisp. Doug boards a fleet whose guilds each bring a different tool: macros, restarts, an object system, continuations, and more.\n\nShips from Arc and Clojure join later, introducing brevity, software transactional memory, and lazy sequences. Each technical page offers an example and discusses a limitation. The victory over every bug is comic exaggeration. The useful souvenir is a wider set of tools for different programming problems.",
+      "estimatedMinutes": 5,
+      "structure": []
+    }
+  ],
+  "draftStatus": "complete English draft; editorial and publication checks pending"
+}

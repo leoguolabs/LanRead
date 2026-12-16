@@ -1,0 +1,1739 @@
+{
+  "workID": "OL17348524W",
+  "title": "The Go Programming Language",
+  "author": "Alan A. A. Donovan",
+  "rank": 478,
+  "weeklyRank": 97,
+  "week": "2026-12-07",
+  "edition": "Alan A. A. Donovan and Brian W. Kernighan, The Go Programming Language (Addison-Wesley, 2015). Go语言圣经, community web translation by chai2010, Xargin, CrazySssst and foreversmart, with translator notes and later corrections.",
+  "editionReference": "https://www.gopl.io/",
+  "source": "https://golang-china.github.io/gopl-zh/",
+  "sourceNote": "Read the community edition in simplified Chinese. It adds four appendices, omits the English print index, and differs from the Pearson translation. The site's licensing statement was not independently verified. No English edition or publisher translation is claimed as read.",
+  "pages": 124,
+  "characters": 415891,
+  "readingCoverage": {
+    "complete": true,
+    "method": "Read in site order via Ego Lite. Page 1 is the landing page, 2 the translator preface, 3 the authors’ preface, 4–119 the 13 chapters including exercises and program listings, 120–124 the community appendix index and appendices A–D. These are HTML documents, not printed pages. Inspected 37 distinct images including the cover and animation. Per-page hashes refer to extracted main text. The program listings were read, not run.",
+    "sections": [
+      {
+        "pages": [
+          1,
+          2
+        ],
+        "title": "书名页、译者序",
+        "notes": "四位社区译者在英文版发行不久分工，2015 年 11 月下旬到次年 1 月初步完成。配图把 Kernighan 的问候程序在不同语言里的改写排进版本记录，末行才到 Go 的早期规范。",
+        "cautions": "早期日志有纪念意味，不能据此把 Go 的诞生时间提前几十年。社区译本与出版社引进版有别。"
+      },
+      {
+        "pages": [
+          3,
+          3
+        ],
+        "title": "作者前言",
+        "notes": "谱系图一条线从 C 来，一条经 Pascal、Modula 和 Oberon 而来，还有一条从 CSP 经键盘、鼠标、窗口的事件处理实验，才到能作为值传递的通道。设计和工具讲究删减，作者请有编程经验的读者动手改例子。致谢中日文译者帮英文稿挑错。",
+        "cautions": "这是 Go 1.5 时代的书。泛型、工作区和工具做法不宜照搬。图文部分表述应参考作者勘误。"
+      },
+      {
+        "pages": [
+          4,
+          7
+        ],
+        "title": "第 1 章 1.1–1.3",
+        "notes": "问候里夹着“世界”。故意让左花括号另起行就会撞上自动插入的分号。三版 echo 从数下标、range 到 Join，开头空分隔符在第一轮后换成一个空格。dup 从逐行扫描、跨文件共用 map 到整文件切行，第一次计数拿到零值，打印次序没约定，练习要求找回重复行所在文件。",
+        "cautions": "扫描器省略了读错处理，切分末尾换行与逐行扫描也有差别。"
+      },
+      {
+        "pages": [
+          8,
+          9
+        ],
+        "title": "第 1 章 1.4–1.5",
+        "notes": "黑白调色板的第零号是白色，正弦波给一张 201 见方的图落黑点，偏移一点再画，共 64 帧。图与附带动图、源程序相互对照。初印本未设随机种子的疏漏在所读页面已有补记。下一例从读取响应转向输出和关闭。",
+        "cautions": "译本 fetch 示例导入旧包却用了 io.ReadAll，不照录。时钟种子按书中时代解释。"
+      },
+      {
+        "pages": [
+          10,
+          12
+        ],
+        "title": "第 1 章 1.6–1.8",
+        "notes": "三个请求按完成先后报字节数与耗时，正文读完就丢，主程序按份收结果。小服务器先回显路径，又加一个查询时不自增的计数器，接着看请求细节。图 1.3 把动画送进浏览器，画线的函数没改，它只认 Writer。最后还有落在边上的硬币。",
+        "cautions": "并发并不保证总时长绝不超过单次最慢请求。这里用的无缓冲通道同步情形不要泛化。"
+      },
+      {
+        "pages": [
+          13,
+          15
+        ],
+        "title": "第 2 章 2.1–2.2",
+        "notes": "包级名字首字母大写影响外界能否看见。短循环下标和跨包函数名各有分寸，缩写的大小写尽量一致。水的冰点和沸点先后要换算，公式挪进一个函数，声明放在调用后头也能读。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          16,
+          17
+        ],
+        "title": "第 2 章 2.3–2.4",
+        "notes": "第四版 echo 用 flag 留下指针，解析后分隔符换成斜线，去掉末尾换行能让命令提示符直接贴到最后一个词上。函数返回的局部值只要仍可达就能活下去。交换、求最大公约数和推斐波那契数都利用右边先求值的多重赋值，还能多接一个布尔结果。",
+        "cautions": "同一块里短声明至少引入一个新变量。零尺寸对象的地址有例外，不凭 new 推断堆栈。"
+      },
+      {
+        "pages": [
+          18,
+          19
+        ],
+        "title": "第 2 章 2.5–2.6",
+        "notes": "给两个 float64 分别起摄氏、华氏的类型名。输入 32，两个单位算出 0 和 89.6，负四十才恰好重合。换类型不会替人套温标公式。两个文件共用包内定义却各自导入。PopCount 先在 init 做好 256 项小表。",
+        "cautions": "译者关于未来语法的猜想不采用。不要把特定转换可行推及所有类型。"
+      },
+      {
+        "pages": [
+          20,
+          20
+        ],
+        "title": "第 2 章 2.7",
+        "notes": "三层同名 x 分别管整串、单个字符和改写的字母。init 里用短声明新建同名的 cwd，日志把正确目录打出来，包变量却还是空的。打印反倒让原本会报错的未使用变量有了用途。作用域决定名字能在哪里用，生命周期看运行时还有没有人能找到它。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          21,
+          25
+        ],
+        "title": "第 3 章 3.1–3.4",
+        "notes": "倒着报铜银金三枚奖牌，若下标为无符号数，零再往回走就绕到极大的值。float32 存到 16777216，再加一也可能还是它。曲面的原点让 sin(r)/r 出了难题。分形逐像素检验迭代，图中黑色表示在限定轮数内没有逃逸。布尔短路能在取首字节前拦住空串。",
+        "cautions": "时移位规则和常量旧值以当年为准。有限次观察不能严格证明归属。前章动画为 GIF，译本练习说明有混淆。"
+      },
+      {
+        "pages": [
+          26,
+          26
+        ],
+        "title": "第 3 章 3.5",
+        "notes": "图 3.5 把问候拆成十三格字节、九个码点，遍历读到“世”索引 7，接着直跳到 10。相同字节可被只读子串共享。日语片假名转成 rune，数值 65 转成单个字母。路径取名、逗号分组、Buffer、进制转换对应不同的活。",
+        "cautions": "码点不等于所有人眼所见字形。字符串可含无效 UTF-8 或零字节，不能泛化。"
+      },
+      {
+        "pages": [
+          27,
+          27
+        ],
+        "title": "第 3 章 3.6",
+        "notes": "iota 在重复表达式里让星期逐一增加，也能让位标志排队。两个各自超出整型范围的二进制容量常量，相除后得到能放进整数的 1024。把沸水公式中的 5/9 移到最前，整数常量先相除，结果从 100 变成 0。",
+        "cautions": "常量转成具体类型时还须容得下，浮点会舍入。"
+      },
+      {
+        "pages": [
+          28,
+          29
+        ],
+        "title": "第 4 章 4.1",
+        "notes": "下标 99 写一个负一，前 99 格自动填零。长度属于类型，三格和四格不能混用。x 和 X 各做摘要，结果都是固定 32 字节，数组能直接比较，传参会复制。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          30,
+          30
+        ],
+        "title": "第 4 章 4.2",
+        "notes": "图中第二季和夏天共用一个六月，长度都是三，后面还能看到多远却不同。多看两格便能过到十月。示范追加 3 和 4 时，一次沿用、一次搬家。原地滤掉空串，返回只见 one、three，旧切片却还看得见两个 three。",
+        "cautions": "翻倍是自编的追加示范，非内建函数保证。"
+      },
+      {
+        "pages": [
+          31,
+          31
+        ],
+        "title": "第 4 章 4.3",
+        "notes": "没登记的鲍勃和零岁的孩子要靠第二个返回值来分。两张单人名单即使等长，比对时也容易把缺席当零。作者拿自己的英文书稿给码点计数，图里“世”十五次，“界”十四次。按编码字节数分组却只需小数组。内层 map 直到添边才创建。",
+        "cautions": "遍历次序无保证，不能说每次都必然不同。"
+      },
+      {
+        "pages": [
+          32,
+          32
+        ],
+        "title": "第 4 章 4.4",
+        "notes": "工资被减五千，理由藏在注释里，写的代码行数太少。职称与工资的改动要看拿到的是副本还是指针。树的子树留指针。轮有二十根辐条，轮里有圆，圆里有点。横坐标从 8 改到 42 能走短路，构造字面量却不能跳层。",
+        "cautions": "关于小写嵌入字段与提升后的导出成员，译文有误，不照搬。"
+      },
+      {
+        "pages": [
+          33,
+          34
+        ],
+        "title": "第 4 章 4.5–4.6",
+        "notes": "三张电影卡，卡萨布兰卡是黑白片，false 按选项省去，年份却改名留下。读回只收片名。GitHub 工单从 13 项纯文本查询到另一份 17 项链接表，模板里的点在循环里改指单条记录，创建时间能按天算。图 4.5 和 4.6 说明标点、粗体在网页与文本里的差别。",
+        "cautions": "两次查询条件不同，勿混计数。"
+      },
+      {
+        "pages": [
+          35,
+          37
+        ],
+        "title": "第 5 章 5.1–5.2",
+        "notes": "加法、减法、只要第一个数、永远给零，类型居然一样。整理网页的树时，记录沿途标签的栈只压不弹。每层拿到切片描述的副本，往下记的标签不会加长上层的清单。",
+        "cautions": "栈能增长，不等于无限深。"
+      },
+      {
+        "pages": [
+          38,
+          40
+        ],
+        "title": "第 5 章 5.3–5.5",
+        "notes": "字数、图数都为零也可能是页面读取失败。有些读取同时交还有效数据和错误，先别丢读到的那部分。错误补上当时在解析哪个网址，别把文件名再报一遍。可重试、报告、停止、传给上层或有理由放过；读到头有专门的 EOF。巡树交给一处，进出节点各传一个函数，缩进自然配对。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          41,
+          42
+        ],
+        "title": "第 5 章 5.6–5.7",
+        "notes": "第一次造的平方函数数到十六，第二个又从一开始。在课表上递归找前置课，返回时再把当前课排进去，调换条件让线代与微积分互等的练习戳破无环假设。对照逐层扩展的图遍历。零个数求和仍有零，找最大数呢？",
+        "cautions": "共享循环变量按旧语义，Go 1.22 对循环内新声明变量已有改变。并发并非总等到循环结束。"
+      },
+      {
+        "pages": [
+          43,
+          45
+        ],
+        "title": "第 5 章 5.8–5.10",
+        "notes": "以为收到网页却是图片，提前回去也得关响应体。计时函数末尾那对括号少了会把入场时间记成散场。返回值先有 8，延后执行又补了 4。文件写错可能关时才知道。递归由三到一，除零后按一二三收尾；多出第二个非空标题才认专门约定的退出信号。",
+        "cautions": "标题例是有意演示，不能普遍吞错，recover 也不跳回出错处续跑。"
+      },
+      {
+        "pages": [
+          46,
+          48
+        ],
+        "title": "第 6 章 6.1–6.2",
+        "notes": "两点的距离是 5，闭合三角形一路走下来是 12，同名方法先看点还是路径在问。缩放要改原坐标，调用时编译器可以替能取地址的变量补取址。nil 链表的和为零，空的 nil 查询表却只能查不能添。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          49,
+          52
+        ],
+        "title": "第 6 章 6.3–6.6",
+        "notes": "红点到蓝点的距离从 5 变 10。嵌入指针后两色共用坐标，改一个另一个也动。方法值预留接收者，方法表达式把选择留给参数。整数集合合并后可见 1、9、42、144，直接打印值反倒露出三个内部数字。点列公开可遍历，位数组怎样存留给包内决定。",
+        "cautions": "接收者值和指针的方法集要区分。"
+      },
+      {
+        "pages": [
+          53,
+          56
+        ],
+        "title": "第 7 章 7.1–7.3",
+        "notes": "给 Dolly 写问候，计数器只留下 12 个字节的数目。输出端能写便行，若还要关，缓冲区就不够格。整数集合能在变量上调用方法，却只有指针符合书中 Stringer。已有的唱片电影也能按新的播放要求一起归类。",
+        "cautions": "格式化函数之间的实现是示意。"
+      },
+      {
+        "pages": [
+          57,
+          58
+        ],
+        "title": "第 7 章 7.4–7.5",
+        "notes": "命令行认 212°F 并改用摄氏显示，却不认 273.15K。五张两格图分别装入文件、缓冲区、时间等。调试开着没事，关掉反倒出错，指针虽空，接口还记得具体类型，检查通过后仍会写。",
+        "cautions": "两格是概念，不推断布局。"
+      },
+      {
+        "pages": [
+          59,
+          61
+        ],
+        "title": "第 7 章 7.6–7.8",
+        "notes": "Moby、Delilah 两首 Go 只差一秒，按标题后比年份就差二十年。一位作者还替另一位的口味致歉。逆序只调换比较的位置。袜子五美元、鞋五十，查不到帽子和压根没帮助页是两种找不到。两次创建的 EOF 同字不同值，数字 2 也能讲清楚文件没找到。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          62,
+          62
+        ],
+        "title": "第 7 章 7.9",
+        "notes": "第 3 章的温标算式在这里 5/9 写前头却能换算成功，求值器统一用浮点。两对不同的立方数和都得 1729。图 7.7 同一绘图器代入不同公式，100 乘 100 格逐个算四角，先检查一遍能省下大量重复。",
+        "cautions": "四万次求值不等于四万个不同点。"
+      },
+      {
+        "pages": [
+          63,
+          65
+        ],
+        "title": "第 7 章 7.10–7.12",
+        "notes": "能写不一定能读。断言可以取回原文件，也能试问会不会读；用 ok 给猜错留余地。路径错误保留下层的原因，比搜一串文字可靠。已有写入者若还懂直接收字符串，便可省下一份临时拷贝。",
+        "cautions": "错误处理写法和库接口按出版时间描述。"
+      },
+      {
+        "pages": [
+          66,
+          68
+        ],
+        "title": "第 7 章 7.13–7.15",
+        "notes": "按 SQL 参数的实际类型区别处理。用 XML 工具读 XML 规范自己，起始标记入栈，终止出栈，只取两层 div 下的二级标题文本，不建全树。末尾问哪些类型果真要一起用，除了解开包依赖等情形，作者不赞成为只有一个实现的东西先造接口。",
+        "cautions": "匹配按顺序，层级可不相邻。"
+      },
+      {
+        "pages": [
+          69,
+          72
+        ],
+        "title": "第 8 章 8.1–8.3",
+        "notes": "等第 45 个斐波那契数时，每一百毫秒换一笔，算完主函数一走，转动的图标也没了。并排两个窗口，原先得等左边报时的人走了右边才能看。再看回声，先大写、再原样、再小写，前一句的尾巴能撞上后一句的开头。",
+        "cautions": "不假设并发必定同时执行。"
+      },
+      {
+        "pages": [
+          73,
+          73
+        ],
+        "title": "第 8 章 8.4",
+        "notes": "无缓冲通道让双方碰面，空结构也可以报完工。计数、平方、打印要把结束传下去，免得永远在印零。三格依次放 ABC，取走 A。三个镜像只要第一份答复，却要让迟来的两份也有去处。蛋糕店多一块空位能吸收一时快慢，抹糖霜永远慢就得添人了。",
+        "cautions": "关闭告诉对方没有下文，不能当资源回收的同义词。"
+      },
+      {
+        "pages": [
+          74,
+          75
+        ],
+        "title": "第 8 章 8.5–8.6",
+        "notes": "只给一张图也快得惊人，派完活就返回了。收第一个错误就走，余下的人报不完工。图 8.5 里另有一列专等工人清零关通道，主程序才能同时收尺寸。任务会生出新任务，限制同时干活的数量和清点未归结果是两件事。",
+        "cautions": "共享循环变量按书中时代，速度无倍数保证。"
+      },
+      {
+        "pages": [
+          76,
+          79
+        ],
+        "title": "第 8 章 8.7–8.10",
+        "notes": "一个空位让 select 交替收发，只印偶数。目录共 213201 份文件，半秒报进度，没选进度就把节拍那路留成 nil。取消要广播，主程序仍收下手里的数，免得别人交不出去。聊天室的名单只归广播者管，两名访客时共六个执行单元；慢读者仍可能拖累全屋。",
+        "cautions": "旧计时器回收、取消 API 不当作当前保证。"
+      },
+      {
+        "pages": [
+          80,
+          82
+        ],
+        "title": "第 9 章 9.1–9.2",
+        "notes": "艾丽斯先读零，鲍勃存一百，她再把早算好的二百写回。每一步各自上锁也挡不住买跑车临时扣成负数让买咖啡的人碰壁。取钱要管整笔，已握锁的内部记账不能再拿同一把锁。也可让柜员独占账本。蛋糕交出去，上一位就不再碰。",
+        "cautions": "一次查到二百可能正常，最终少钱才有问题。"
+      },
+      {
+        "pages": [
+          83,
+          86
+        ],
+        "title": "第 9 章 9.3–9.6",
+        "notes": "丢过一百后鲍勃每秒查几百回。共读的前提是真不改，连顺手更新缓存也要留意。两个执行单元各写一个数再看对方，可能都见到零。四张花色图只等第一次需要再装，但有人看见表并不等于牌全齐了。Once 让大家等到初始化完。",
+        "cautions": "竞争检查只见运行中走过的路，不能据此保证未来。"
+      },
+      {
+        "pages": [
+          87,
+          87
+        ],
+        "title": "第 9 章 9.7",
+        "notes": "同一份 2856 字节第一次约 750 毫秒，第二次日志是 326 纳秒。35 和 36 都在第 32 行写表。整段锁住让大家排队，中间松开又会重复做。先登记还未完成的项，填好才关闭 ready；换柜员保管表也要让计算和答复在别处进行。",
+        "cautions": "译文的毫秒描述与输出不符，以日志为准。并非无锁，等同一键的仍须等。"
+      },
+      {
+        "pages": [
+          88,
+          88
+        ],
+        "title": "第 9 章 9.8",
+        "notes": "专等工人退出后关通道的活，用大固定栈很浪费，深递归却嫌它小。多个 goroutine 由运行时安排，试印零一。程序不靠某个执行者的编号去找本次请求的隐含信息，换人也能办。",
+        "cautions": "初始栈大小、调度、线程数、默认值等按原书时代看，不保证次序。"
+      },
+      {
+        "pages": [
+          89,
+          93
+        ],
+        "title": "第 10 章 10.1–10.4",
+        "notes": "导入写在前，不许循环依赖，编译产物又带着导出信息。两个包都叫 rand，路径不同，同一文件可以给一个取别名；换到隔壁文件称呼又可不同。测试包和命令包也有自己的叫法。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          94,
+          96
+        ],
+        "title": "第 10 章 10.5–10.7",
+        "notes": "删掉根本没点名用的 png 包，编译不报错，却认不出第 3 章的分形。注册早在初始化时完成。温标包怕跟临时变量混，换了两次名。作者的工作区、交叉编译、文档页面、internal 的亲疏、用第 4 章模板列依赖。",
+        "cautions": "GOPATH 与 go get 的旧职责要标时代，内部包看父目录所辖子树。"
+      },
+      {
+        "pages": [
+          97,
+          99
+        ],
+        "title": "第 11 章 11.1–11.2",
+        "notes": "威尔克斯在实验室楼梯上惦记余生要改多久的错。kayak 能过，été 与巴拿马运河那句不行，先让两份报告变成失败的测试。随机造回文记种子，故意给 echo 错的期望。配额用到 98% 却不寄真邮件，替身还得换回去。图里外部测试包解开循环。出错最好交代输入、结果、预期。",
+        "cautions": "门槛依示例为达到九成。测试改全局状态不宜并行。"
+      },
+      {
+        "pages": [
+          100,
+          103
+        ],
+        "title": "第 11 章 11.3–11.6",
+        "notes": "求值器测试全过却没走一元运算，给两次取负的相乘补一例。回文只比一半省约 4%，预留空间收益倒大，另一轮分配从四次减到一次。剖析先找最费工的地方。文档示例会编译，注明输出还能核对，图 11.4 当场拼三个词。",
+        "cautions": "图中 58.8% 是单文件，整包示例为 68.5%。不同轮次的时间不可混算。"
+      },
+      {
+        "pages": [
+          104,
+          106
+        ],
+        "title": "第 12 章 12.1–12.2",
+        "notes": "给打印机手写各类分支，碰上未来会被别人命名的映射便列不完。动态类型有无数，底下类别却有限。一纳秒和整型的一在简化版格式器眼里都能写成一。",
+        "cautions": ""
+      },
+      {
+        "pages": [
+          107,
+          108
+        ],
+        "title": "第 12 章 12.3–12.4",
+        "notes": "表达式中除号印成 47。奇爱博士里彼得·塞勒斯同一名字沿三条角色路径出现，四项奥斯卡是提名。递归打印自指的链，四十二不变，路径越写越长。编码成层层括号时，字段名和值成一对。",
+        "cautions": "此处精简的 S 表达式编码器不支持布尔，所列编码示例少了前页的 Color，不能声称整张卡可原样往返。"
+      },
+      {
+        "pages": [
+          109,
+          110
+        ],
+        "title": "第 12 章 12.5–12.6",
+        "notes": "桌上同样写着 2，装副本、装地址的副本和顺着地址找到变量有别。可寻址也未必可改。逆读括号列表时按要填的类型走，数组取格，切片添项，结构体循名字，映射配对。",
+        "cautions": "演示的解码器故意简化，错误处理也不能照搬。"
+      },
+      {
+        "pages": [
+          111,
+          113
+        ],
+        "title": "第 12 章 12.7–12.9",
+        "notes": "搜索默认十条，同一标签来两次便都收下，单值项只留最后一次。“很多”填不了整数。对照时间间隔和替换器的方法清单。编译期查不到的一些错误只等真的跑到才暴露，作者劝把反射藏在包内。",
+        "cautions": "方法举例是旧版清单。"
+      },
+      {
+        "pages": [
+          114,
+          117
+        ],
+        "title": "第 13 章 13.1–13.3",
+        "notes": "图 13.1 布尔、短整数和切片在两种布局里分别占 16 和 32 字节，灰处给对齐让位。保存一个数字不足以让原来的变量活着。nil 与空表、空切片是否算一样取决于比较的约定。给成对比较的对象连同类型一并记账，以免遇环兜圈。",
+        "cautions": "布局不是承诺，指针及低层细节不作使用教程。"
+      },
+      {
+        "pages": [
+          118,
+          119
+        ],
+        "title": "第 13 章 13.4–13.5",
+        "notes": "C 压缩库接上 Go 写入接口，流收尾时写完余下内容并释放资源，下面的输出端并未一起关闭。系统词表从 938848 到 335405 字节，解开后对一次摘要。结尾两个作者刚讲完最难的部分，又劝读者先忘掉最后两章。",
+        "cautions": "网页说明 cgo 采用第三次印刷更正，早两印的版本不同。仅是该组输入的核对。"
+      },
+      {
+        "pages": [
+          120,
+          121
+        ],
+        "title": "社区版附录说明与 A",
+        "notes": "附录由社区版增加，英文页码索引未移入。勘误从动画可重复、UTF-8 表格首字节漏位，到两城时钟标注，再到压缩例更正，注明不同印次。",
+        "cautions": "并非最新勘误全集。"
+      },
+      {
+        "pages": [
+          122,
+          124
+        ],
+        "title": "社区版附录 B–D",
+        "notes": "两位作者经历，四人译章分工，站点对文字和代码的说明，以及各地版本表。中文社区版列在 2016 年 2 月，另列其后引进的简繁中文版本。",
+        "cautions": "不将本站声明外推为英文书或引进版授权，不混用 ISBN。"
+      }
+    ]
+  },
+  "pagesIndex": [
+    {
+      "url": "https://golang-china.github.io/gopl-zh/",
+      "title": "Go语言圣经",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/cover.jpg"
+      ],
+      "characters": 694,
+      "sha256": "d04fff1a91c5956365d043167a760081cfaab7753cdc669d46c1dd6b292b9301",
+      "page": 1
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/preface-zh.html",
+      "title": "译者序",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/go-log04.png"
+      ],
+      "characters": 1969,
+      "sha256": "155d70ed631ed2f56f2a542d7250ba0f953183cf34b1cd886db093072e3278cc",
+      "page": 2
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/preface.html",
+      "title": "前言",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch0-01.png"
+      ],
+      "characters": 6185,
+      "sha256": "849029c01da71ce5f2d8628cb256ffc26d16baa272b47c883c584f96d34a610a",
+      "page": 3
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1.html",
+      "title": "入门",
+      "images": [],
+      "characters": 265,
+      "sha256": "49fd09c423655211b82750daeb814644303da4e16a963bbdf933cb973333b099",
+      "page": 4
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-01.html",
+      "title": "Hello, World",
+      "images": [],
+      "characters": 2919,
+      "sha256": "d7ee2240e86a60d80c2369be085859826f6093adeecd030f7f9e3785a11e7159",
+      "page": 5
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-02.html",
+      "title": "命令行参数",
+      "images": [],
+      "characters": 4327,
+      "sha256": "2a0a95bbf3b8049b2cd885e5f8100be8df7fabb91fec7975aa10dffb2d7dae6a",
+      "page": 6
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-03.html",
+      "title": "查找重复的行",
+      "images": [],
+      "characters": 5335,
+      "sha256": "7156c6b895b70906f7c1de8f05d6e376f5d6bcd4ce6214e2563888bb6a15f216",
+      "page": 7
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-04.html",
+      "title": "GIF动画",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch1-01.png",
+        "https://golang-china.github.io/gopl-zh/images/ch1-01.gif"
+      ],
+      "characters": 3386,
+      "sha256": "9c43981e1d3fa93cd197588c1e4bbea838d3b28d4ea9aba71d4bf08b31f55c60",
+      "page": 8
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-05.html",
+      "title": "获取URL",
+      "images": [],
+      "characters": 1769,
+      "sha256": "efba5341f570eaefe2c5a5283cab04f0144ce3ea858a9d161289c2e5c6f0f413",
+      "page": 9
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-06.html",
+      "title": "并发获取多个URL",
+      "images": [],
+      "characters": 2324,
+      "sha256": "4e28a26f318d2c59bed27ee9c2a2230624ab9c9dd31e947356ab9f35eb4007a9",
+      "page": 10
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-07.html",
+      "title": "Web服务",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch1-02.png",
+        "https://golang-china.github.io/gopl-zh/images/ch1-03.png"
+      ],
+      "characters": 4473,
+      "sha256": "497d53df60da05b594baa2474ab25f562bad394d915030a61f162bf7c13b6b33",
+      "page": 11
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch1/ch1-08.html",
+      "title": "本章要点",
+      "images": [],
+      "characters": 2499,
+      "sha256": "cb87f0b5fe87c311910e7df25f0a718d1695e887aa1493cc020eba96672a723b",
+      "page": 12
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2.html",
+      "title": "程序结构",
+      "images": [],
+      "characters": 283,
+      "sha256": "e8c8460fb449726d9642711a6439dd12b4cfa742f5af63b77211f4db3398138a",
+      "page": 13
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2-01.html",
+      "title": "命名",
+      "images": [],
+      "characters": 1447,
+      "sha256": "41e1b661ef776835bfa1807450055cd6f67efc5d00a50af44a7ee48dbbfd6d98",
+      "page": 14
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2-02.html",
+      "title": "声明",
+      "images": [],
+      "characters": 1401,
+      "sha256": "b8f88b845eeebdc87034b6e13190174888eccf8b018ae1ff1a796ff45d5e94c8",
+      "page": 15
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2-03.html",
+      "title": "变量",
+      "images": [],
+      "characters": 7486,
+      "sha256": "9deb7adabda92f163c68be60e4fa50e6a37217bbfca9d3ba0c824add7bb7581d",
+      "page": 16
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2-04.html",
+      "title": "赋值",
+      "images": [],
+      "characters": 2611,
+      "sha256": "c42b89aa1d5bdeb232796c4d82aef65bd1ee2ae72287813c411dacfdbcc1c159",
+      "page": 17
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2-05.html",
+      "title": "类型",
+      "images": [],
+      "characters": 3509,
+      "sha256": "6ddec2822506b43f97d954320ee52276c540d49c4fdbcba83bc30b68428f5d51",
+      "page": 18
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2-06.html",
+      "title": "包和文件",
+      "images": [],
+      "characters": 5393,
+      "sha256": "43da9f01286dabfec1e701734bea3f5be584ecdaef4adc78ae075f221661b4de",
+      "page": 19
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch2/ch2-07.html",
+      "title": "作用域",
+      "images": [],
+      "characters": 4018,
+      "sha256": "b5d9eb6c0315e3072ff02e4ccb041919ba0d4d87fe40e9bf67ae536231e02c65",
+      "page": 20
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch3/ch3.html",
+      "title": "基础数据类型",
+      "images": [],
+      "characters": 411,
+      "sha256": "8a73ffd8847d3418a03f207f4dd3f3b4c56018dc178e87a393b9e8c30d7b4cef",
+      "page": 21
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch3/ch3-01.html",
+      "title": "整型",
+      "images": [],
+      "characters": 5304,
+      "sha256": "468df9876ee2a73717f1a8c425e7e4a5d4cdb9d0743faad91cdc2239b4265ae5",
+      "page": 22
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch3/ch3-02.html",
+      "title": "浮点数",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch3-01.png",
+        "https://golang-china.github.io/gopl-zh/images/ch3-02.png"
+      ],
+      "characters": 4422,
+      "sha256": "b07abb3c6551e9db23a531dbdf04cac28bc7becc9f7ef995ec12cf65390ef26d",
+      "page": 23
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch3/ch3-03.html",
+      "title": "复数",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch3-03.png"
+      ],
+      "characters": 2300,
+      "sha256": "bf6b03217f842c40a6fcebe5fad214f5466c8f7b79fa81e5e45254688c73f5e7",
+      "page": 24
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch3/ch3-04.html",
+      "title": "布尔型",
+      "images": [],
+      "characters": 813,
+      "sha256": "a3785405fffcc1d57b461e1d85e9df54a2f45134d3890c6d0a230673e5832171",
+      "page": 25
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch3/ch3-05.html",
+      "title": "字符串",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch3-04.png",
+        "https://golang-china.github.io/gopl-zh/images/ch3-05.png"
+      ],
+      "characters": 11515,
+      "sha256": "025547e4befc36bbac747ebccbb92b7c8b41fe4591003255d4a6e9dab19ce6b9",
+      "page": 26
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch3/ch3-06.html",
+      "title": "常量",
+      "images": [],
+      "characters": 6109,
+      "sha256": "bbc88148357cbaec7c65d81c922586ebdc45a5d84e8fe0e5363adf696de78d9e",
+      "page": 27
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch4/ch4.html",
+      "title": "复合数据类型",
+      "images": [],
+      "characters": 322,
+      "sha256": "f10be70c29b999fc059e7bdef1fbaee4c130d83c959249c494fe83eb4dbf89f5",
+      "page": 28
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch4/ch4-01.html",
+      "title": "数组",
+      "images": [],
+      "characters": 3259,
+      "sha256": "6afd558439fbfda05bcd4c1f4d559ac99975b9557173af8e7efdcb290d1bb458",
+      "page": 29
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch4/ch4-02.html",
+      "title": "Slice",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch4-01.png",
+        "https://golang-china.github.io/gopl-zh/images/ch4-02.png",
+        "https://golang-china.github.io/gopl-zh/images/ch4-03.png"
+      ],
+      "characters": 9125,
+      "sha256": "b3ca7a749b831290d73176b8933326595de4aef5ee61f6d43b15ad1715a70e0f",
+      "page": 30
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch4/ch4-03.html",
+      "title": "Map",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch4-xx-01.png"
+      ],
+      "characters": 6605,
+      "sha256": "e66a2006163c42c079b21fdb67a4131a3fced2999001bd7e954636b87eb46286",
+      "page": 31
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch4/ch4-04.html",
+      "title": "结构体",
+      "images": [],
+      "characters": 7676,
+      "sha256": "f4ca092b70dc9faff983d707e02f582ad596e412c5b4da649ab842ad2e2502d6",
+      "page": 32
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch4/ch4-05.html",
+      "title": "JSON",
+      "images": [],
+      "characters": 7812,
+      "sha256": "6f9a121e4cd9d09f1e55fd829a0002642de4f40382bba1ff5180ef54a558b129",
+      "page": 33
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch4/ch4-06.html",
+      "title": "文本和HTML模板",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch4-04.png",
+        "https://golang-china.github.io/gopl-zh/images/ch4-05.png",
+        "https://golang-china.github.io/gopl-zh/images/ch4-06.png"
+      ],
+      "characters": 4531,
+      "sha256": "a4752aa7e2a6e1f2b6f7e14556757b57e0069a1c71c71a6f0008f2ea690bea05",
+      "page": 34
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5.html",
+      "title": "函数",
+      "images": [],
+      "characters": 293,
+      "sha256": "909295e0edb0648adb06f2336faf6127f25477e9327a1280d1f43b0e644be0f0",
+      "page": 35
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-01.html",
+      "title": "函数声明",
+      "images": [],
+      "characters": 1674,
+      "sha256": "8dca88cc61b8d3922108925199e8f5330ef59f0d8d01ec181a882c28c9793d3d",
+      "page": 36
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-02.html",
+      "title": "递归",
+      "images": [],
+      "characters": 3635,
+      "sha256": "4eea2aa864bf8f69e978aa07614c2a3d5f3b02b86e160287ca7d2802a482d999",
+      "page": 37
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-03.html",
+      "title": "多返回值",
+      "images": [],
+      "characters": 3167,
+      "sha256": "da648564298f77d95001d378ebd6196717b00197e4edae1bd821db23f6bbf4b1",
+      "page": 38
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-04.html",
+      "title": "错误",
+      "images": [],
+      "characters": 5521,
+      "sha256": "28a8ee7feae1a686fe6a0f0334867646b67f9cedf1c0747626cc7ba15604e8fd",
+      "page": 39
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-05.html",
+      "title": "函数值",
+      "images": [],
+      "characters": 2695,
+      "sha256": "9d37b8e190bc4d15e5f93c58f13b27bfa6847373293cfc03bc68b3cb2be4184d",
+      "page": 40
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-06.html",
+      "title": "匿名函数",
+      "images": [],
+      "characters": 7713,
+      "sha256": "fad04e96c3c446b72e1745a5df8553373fbe9af81e3eeca5072423b4da70ed00",
+      "page": 41
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-07.html",
+      "title": "可变参数",
+      "images": [],
+      "characters": 1571,
+      "sha256": "448549fdb781ae8a24337cf435b901bd57eea0827779fc8bce6fd36812988645",
+      "page": 42
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-08.html",
+      "title": "Deferred函数",
+      "images": [],
+      "characters": 5465,
+      "sha256": "7203bf8bfba3f0ee4179c8cee95dee6b5a83719c78fe6ca5414b0029e16af65d",
+      "page": 43
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-09.html",
+      "title": "Panic异常",
+      "images": [],
+      "characters": 3039,
+      "sha256": "9c5dbf237fef985d3ae5cacac3e9c19c4c9af11d64bbc4bb9d738388f7b7b6f6",
+      "page": 44
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch5/ch5-10.html",
+      "title": "Recover捕获异常",
+      "images": [],
+      "characters": 2770,
+      "sha256": "434680b251a3ec1c790abe469829b8bcfe2dfa28275e8f3d7a1a4df7b1916546",
+      "page": 45
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch6/ch6.html",
+      "title": "方法",
+      "images": [],
+      "characters": 528,
+      "sha256": "880fe2bcbd74b1b921c80cc00cef41e02d6fb1667b7d9e0fe347f71171bbfa3f",
+      "page": 46
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch6/ch6-01.html",
+      "title": "方法声明",
+      "images": [],
+      "characters": 2724,
+      "sha256": "940469e31bc69416123a2ed801c8c4a122548bdb389d567306b6741d8d7b542a",
+      "page": 47
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch6/ch6-02.html",
+      "title": "基于指针对象的方法",
+      "images": [],
+      "characters": 4156,
+      "sha256": "8658a521c4e5499f19f37456e172f6786c7e804620176ec16247a6df821ff347",
+      "page": 48
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch6/ch6-03.html",
+      "title": "通过嵌入结构体来扩展类型",
+      "images": [],
+      "characters": 3030,
+      "sha256": "c12c0400c33789cbc10942235be3e8d1c8b9047b19b7b5af9c474e585e3b5c9b",
+      "page": 49
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch6/ch6-04.html",
+      "title": "方法值和方法表达式",
+      "images": [],
+      "characters": 2281,
+      "sha256": "357b07cfd1f25858e09182f88680a596393dd891032b2a018595909470be000d",
+      "page": 50
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch6/ch6-05.html",
+      "title": "示例: Bit数组",
+      "images": [],
+      "characters": 3740,
+      "sha256": "4c7aec7eb40f46d23e8a1be0858e7a11dd9dd571e347a9eacad43c2e5b79cd80",
+      "page": 51
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch6/ch6-06.html",
+      "title": "封装",
+      "images": [],
+      "characters": 2816,
+      "sha256": "2b7f1bd8cc11e1f1fa428af897531fecf76aa6bd6cd2f9320c7be69f8854919d",
+      "page": 52
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7.html",
+      "title": "接口",
+      "images": [],
+      "characters": 375,
+      "sha256": "77b25211ae5ae48a8d1a6e5f8114b6b08d19dfe45af7888cfae166c1a49eab1a",
+      "page": 53
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-01.html",
+      "title": "接口是合约",
+      "images": [],
+      "characters": 3294,
+      "sha256": "6efceb6e4f1fe75428211bcdc70463b2efa34bfcdf406eac751661906033c4d0",
+      "page": 54
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-02.html",
+      "title": "接口类型",
+      "images": [],
+      "characters": 1115,
+      "sha256": "266ba4bd1b5e5a6b10e51df272a94f141e0fe3bd0ac1f5a26c22f2ada66a39b9",
+      "page": 55
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-03.html",
+      "title": "实现接口的条件",
+      "images": [],
+      "characters": 4490,
+      "sha256": "69f903367fcb79e7397f81cd27727bf6edd5e9290a3fb22e59b8ab15e01c6c85",
+      "page": 56
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-04.html",
+      "title": "flag.Value接口",
+      "images": [],
+      "characters": 3073,
+      "sha256": "f036e7c6b2f9d9196e2897c15dc44097e187c67586154864353f2521e723d417",
+      "page": 57
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-05.html",
+      "title": "接口值",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch7-01.png",
+        "https://golang-china.github.io/gopl-zh/images/ch7-02.png",
+        "https://golang-china.github.io/gopl-zh/images/ch7-03.png",
+        "https://golang-china.github.io/gopl-zh/images/ch7-04.png",
+        "https://golang-china.github.io/gopl-zh/images/ch7-05.png"
+      ],
+      "characters": 3599,
+      "sha256": "a9cc9a944c2c9137176f6f2a897a6cdfe227fb909b9d16a338820b1a706af6f7",
+      "page": 58
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-06.html",
+      "title": "sort.Interface接口",
+      "images": [],
+      "characters": 7477,
+      "sha256": "74f35967de4b7351653583f473675d71f593a6a67249b5652ff10d4e3c86a58e",
+      "page": 59
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-07.html",
+      "title": "http.Handler接口",
+      "images": [],
+      "characters": 5768,
+      "sha256": "0c2e3bedf5b0588369e1e5f4133b4dd3af3ea3e9a6426d5f8143a81ed462f12a",
+      "page": 60
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-08.html",
+      "title": "error接口",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch7-06.png"
+      ],
+      "characters": 1632,
+      "sha256": "2962bb4ed96f81681d7377a54af540aa4e0b77493d6ffc3b291e5485537f116a",
+      "page": 61
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-09.html",
+      "title": "示例: 表达式求值",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch7-07.png"
+      ],
+      "characters": 8040,
+      "sha256": "1d5c46cda9f40117ca61f9adb7303d560f5880b550b47ab01ca700c60ad5db3c",
+      "page": 62
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-10.html",
+      "title": "类型断言",
+      "images": [],
+      "characters": 1681,
+      "sha256": "a85bbdc3466ff52b3b67ee323b8061d49b75e624d828457fa8cd9d11d7ab6458",
+      "page": 63
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-11.html",
+      "title": "基于类型断言识别错误类型",
+      "images": [],
+      "characters": 2059,
+      "sha256": "a50c50be56dcab97d7c58cddf4110aa13cd40ed0328994ef501828e730b6fa3c",
+      "page": 64
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-12.html",
+      "title": "通过类型断言查询接口",
+      "images": [],
+      "characters": 2568,
+      "sha256": "d21018d1ae874b3e172da43ed1612dde628b66838975d5c5a67e6ef76e7fa084",
+      "page": 65
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-13.html",
+      "title": "类型分支",
+      "images": [],
+      "characters": 2953,
+      "sha256": "a9b9a61694e366f6ebb13eceb591a76bb5471cb1f29f7885c271668aab4b8f67",
+      "page": 66
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-14.html",
+      "title": "示例: 基于标记的XML解码",
+      "images": [],
+      "characters": 3434,
+      "sha256": "5d00f007236154136161a64a3d8fc1db7b833ffa3f92ad6ef278d295f36c3d2b",
+      "page": 67
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch7/ch7-15.html",
+      "title": "补充几点",
+      "images": [],
+      "characters": 622,
+      "sha256": "77b00181b9f6fad08eec7470b80a8ad99610f77292aa23de39269ee6c04bac32",
+      "page": 68
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8.html",
+      "title": "Goroutines和Channels",
+      "images": [],
+      "characters": 541,
+      "sha256": "bcdeadbac20ef9c796b90a4c63776011e8dbf8796fdca2e2caf2a1a7d4bc1e91",
+      "page": 69
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-01.html",
+      "title": "Goroutines",
+      "images": [],
+      "characters": 1300,
+      "sha256": "2d6e285bba04fca276b52b8d8350a0918186752498af12c7bb0a348de02e2d6f",
+      "page": 70
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-02.html",
+      "title": "示例: 并发的Clock服务",
+      "images": [],
+      "characters": 4217,
+      "sha256": "1131ca03632f63d70cffd4dfbc225917800ac9ab1cab70ee319f08e51ce18ef6",
+      "page": 71
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-03.html",
+      "title": "示例: 并发的Echo服务",
+      "images": [],
+      "characters": 2466,
+      "sha256": "67c19fb19c70527372b51974d827cb78cb5b5c77bb06e1866a52d215234a63c3",
+      "page": 72
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-04.html",
+      "title": "Channels",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch8-01.png",
+        "https://golang-china.github.io/gopl-zh/images/ch8-02.png",
+        "https://golang-china.github.io/gopl-zh/images/ch8-03.png",
+        "https://golang-china.github.io/gopl-zh/images/ch8-04.png"
+      ],
+      "characters": 10068,
+      "sha256": "89f3745a45c81e0a95c47097f53d1a80fddad6e304695d342180fe3abc173dd9",
+      "page": 73
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-05.html",
+      "title": "并发的循环",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch8-05.png"
+      ],
+      "characters": 5766,
+      "sha256": "ea37933e95343f45cdea41a6cf84c09b087d5974655341f841f3a3358203bedf",
+      "page": 74
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-06.html",
+      "title": "示例: 并发的Web爬虫",
+      "images": [],
+      "characters": 4963,
+      "sha256": "72dee82c464c45e951c8c26e1252c4be3cd0963a6a94fb9e31b47e067924b6d6",
+      "page": 75
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-07.html",
+      "title": "基于select的多路复用",
+      "images": [],
+      "characters": 3449,
+      "sha256": "8d4a9c1f27389c6dffea4ad1aa0e5660d0cd3925e2bd5573472eb133f8b086cf",
+      "page": 76
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-08.html",
+      "title": "示例: 并发的目录遍历",
+      "images": [],
+      "characters": 4240,
+      "sha256": "54792e8e70ed91d85b0b1e87b2d1eddcba48817fe894fb4666c049b54f26a3ee",
+      "page": 77
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-09.html",
+      "title": "并发的退出",
+      "images": [],
+      "characters": 3078,
+      "sha256": "40101d70056af9543b0db21013dc17a98d8269c1aa96acf127860a90772cc598",
+      "page": 78
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch8/ch8-10.html",
+      "title": "示例: 聊天服务",
+      "images": [],
+      "characters": 3801,
+      "sha256": "9a1afbb9711646232da64c98216355e70892683019c765a93868d70c881c6456",
+      "page": 79
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9.html",
+      "title": "基于共享变量的并发",
+      "images": [],
+      "characters": 199,
+      "sha256": "05045f3c97a311ab13e708f2743dc49c7b50d6365eabaf4f2fd4a1dc2de7fd49",
+      "page": 80
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-01.html",
+      "title": "竞争条件",
+      "images": [],
+      "characters": 6261,
+      "sha256": "713230d31566b10848b3656da160a9c6e74c3ab8c9c78fe57ff885aed1f5ff55",
+      "page": 81
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-02.html",
+      "title": "sync.Mutex互斥锁",
+      "images": [],
+      "characters": 3983,
+      "sha256": "b52aed25c96cb81ad33746ab9385c0ee83b5017421c8cb70a198efed826c15b1",
+      "page": 82
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-03.html",
+      "title": "sync.RWMutex读写锁",
+      "images": [],
+      "characters": 944,
+      "sha256": "a89ae6c0d8bcaec92cbd5d7f570e11ffb956b02f019b133bb1ded0b5290f82e2",
+      "page": 83
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-04.html",
+      "title": "内存同步",
+      "images": [],
+      "characters": 1386,
+      "sha256": "15e832a19be1ac1f1942228c1c5216a25d313df938802930e2dc3a919cfc42d9",
+      "page": 84
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-05.html",
+      "title": "sync.Once惰性初始化",
+      "images": [],
+      "characters": 3103,
+      "sha256": "db2d115b6c2e755800f2ff41e78836cc1442445f1da537233134e6f1572ff15c",
+      "page": 85
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-06.html",
+      "title": "竞争条件检测",
+      "images": [],
+      "characters": 843,
+      "sha256": "7500fddd09406bf6deb8ca5d9d3eb62860c3725f39d5d902a3d0e12db871d749",
+      "page": 86
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-07.html",
+      "title": "示例: 并发的非阻塞缓存",
+      "images": [],
+      "characters": 9495,
+      "sha256": "867019a10a581f4c4747ca5c09f76b9b15b6405db8a518ebb96f2e405b3fa81a",
+      "page": 87
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch9/ch9-08.html",
+      "title": "Goroutines和线程",
+      "images": [],
+      "characters": 3220,
+      "sha256": "7312ed1e72340b8c08f16d336e2a4e2d2389302eb108d7d8e4a522339dc19bd3",
+      "page": 88
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10.html",
+      "title": "包和工具",
+      "images": [],
+      "characters": 433,
+      "sha256": "844ddc110195acefa5f54f65a0cb7c96ab3d5fd8ad8b22e31cde5519c407d7ed",
+      "page": 89
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10-01.html",
+      "title": "包简介",
+      "images": [],
+      "characters": 712,
+      "sha256": "8cc73efbcf66a76ec8a3a8c3e30c1e18d75b4901e0c18485e3c47afd85728322",
+      "page": 90
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10-02.html",
+      "title": "导入路径",
+      "images": [],
+      "characters": 568,
+      "sha256": "0f2622fbe41f115169c4500f98651fd0e51a78a24015c8fa612578550d842d56",
+      "page": 91
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10-03.html",
+      "title": "包声明",
+      "images": [],
+      "characters": 827,
+      "sha256": "05418013a7a0370d4240ad8383ba081ef5b82d457428055c38cff62426577fdd",
+      "page": 92
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10-04.html",
+      "title": "导入声明",
+      "images": [],
+      "characters": 847,
+      "sha256": "e3158a92b1399aeaaeda4d81ec8d4433808650468cccaee5bc7cd0854abb8a4a",
+      "page": 93
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10-05.html",
+      "title": "包的匿名导入",
+      "images": [],
+      "characters": 2646,
+      "sha256": "80a368c6b422d90b2fa2c3a756482376571edf9bc7a91a40f6131a9af29e3f9b",
+      "page": 94
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10-06.html",
+      "title": "包和命名",
+      "images": [],
+      "characters": 1404,
+      "sha256": "c9a60905c5ebd368cf059904e0d7060d2b1ccbcfb572a9e689153ed900fc20bf",
+      "page": 95
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch10/ch10-07.html",
+      "title": "工具",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch10-01.png"
+      ],
+      "characters": 11118,
+      "sha256": "288ef194d9d561947f0cb9d0945da47d6085a108f1359625fe531c2c8243493c",
+      "page": 96
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch11/ch11.html",
+      "title": "测试",
+      "images": [],
+      "characters": 818,
+      "sha256": "29a324ed380e075e2053b335a8d89a657ea6bfd156ffb45a0941fab945e0f1b4",
+      "page": 97
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch11/ch11-01.html",
+      "title": "go test",
+      "images": [],
+      "characters": 507,
+      "sha256": "bb7fccef7da1961feec4261dd71409bfc0298b1cd5fceb718db9207b6d98ae6f",
+      "page": 98
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch11/ch11-02.html",
+      "title": "测试函数",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch11-01.png",
+        "https://golang-china.github.io/gopl-zh/images/ch11-02.png"
+      ],
+      "characters": 16600,
+      "sha256": "b49a54c089b5995325792199f58a41e8cdd4903ca9d5d8629d5a96bf07fe78ff",
+      "page": 99
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch11/ch11-03.html",
+      "title": "测试覆盖率",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch11-03.png"
+      ],
+      "characters": 2804,
+      "sha256": "68a43f3190f1ade7dda713ff4bd55ae83acda60da7266bbd16a1eed3f5bf2dea",
+      "page": 100
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch11/ch11-04.html",
+      "title": "基准测试",
+      "images": [],
+      "characters": 3076,
+      "sha256": "5c09c4d4b0958dacb2fd13a9c1989787758eca7c0b3e12d9c96689bd7da6c0a3",
+      "page": 101
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch11/ch11-05.html",
+      "title": "剖析",
+      "images": [],
+      "characters": 3003,
+      "sha256": "0feab20ed0985f533a0e95e184b3ed82e66149c9ed9469527ec485ef36a2523f",
+      "page": 102
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch11/ch11-06.html",
+      "title": "示例函数",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch11-04.png"
+      ],
+      "characters": 914,
+      "sha256": "ad2416f1347b96831e1e4a12d87f43dbddc5808e8816f794cfea40df6bc6138a",
+      "page": 103
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12.html",
+      "title": "反射",
+      "images": [],
+      "characters": 367,
+      "sha256": "f86c38303083a3717cf6df6d3cdf8e824cdba2af90b3910bc6661266f1930dcf",
+      "page": 104
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-01.html",
+      "title": "为何需要反射?",
+      "images": [],
+      "characters": 1026,
+      "sha256": "dc88f6eec8c104720a85a4796b7908ce180e8423e597ad251311997d474cc561",
+      "page": 105
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-02.html",
+      "title": "reflect.Type和reflect.Value",
+      "images": [],
+      "characters": 3688,
+      "sha256": "376d0dd6b36c2cc4659341e71d7e484fc0254681a51bbcf7ffe624e94504c320",
+      "page": 106
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-03.html",
+      "title": "Display递归打印",
+      "images": [],
+      "characters": 6650,
+      "sha256": "b0cae8c3cf5b76f4930cf8ac8f6f4fe738ae23e8886a91bcc36abad6618e6797",
+      "page": 107
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-04.html",
+      "title": "示例: 编码S表达式",
+      "images": [],
+      "characters": 4345,
+      "sha256": "60b864b12b6659573b6be5265f25eff81a9c3dc345c9e6058c6c88475f51ed44",
+      "page": 108
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-05.html",
+      "title": "通过reflect.Value修改值",
+      "images": [],
+      "characters": 3431,
+      "sha256": "98e9d2ab4181d9e749e0360e2a03de98a9aac5682db7e15dce9ec938d9a78151",
+      "page": 109
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-06.html",
+      "title": "示例: 解码S表达式",
+      "images": [],
+      "characters": 4894,
+      "sha256": "b7cf26532c2e6a9f7595d033b57e4d34d2780d7b088ca0a517d24fe7d1289204",
+      "page": 110
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-07.html",
+      "title": "获取结构体字段标签",
+      "images": [],
+      "characters": 4170,
+      "sha256": "331cdf79a4bd021b2eac0675d71f0e5c020edfb717ab98cca48cab82a7c881fc",
+      "page": 111
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-08.html",
+      "title": "显示一个类型的方法集",
+      "images": [],
+      "characters": 1148,
+      "sha256": "838af266db7cab9d03f01304f4943a8fc7bc691aab360fdc9dc42b34aeb0d2b6",
+      "page": 112
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch12/ch12-09.html",
+      "title": "几点忠告",
+      "images": [],
+      "characters": 979,
+      "sha256": "239c476f5c02f7125cd8a9d308d2a6b21f1646ec1b8af386b871c6bf9bbef35c",
+      "page": 113
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch13/ch13.html",
+      "title": "底层编程",
+      "images": [],
+      "characters": 1218,
+      "sha256": "dbde05802a2167b96308dee2827d66a43a001f4a44c3fd33589f068cb1b990dc",
+      "page": 114
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch13/ch13-01.html",
+      "title": "unsafe.Sizeof, Alignof 和 Offsetof",
+      "images": [
+        "https://golang-china.github.io/gopl-zh/images/ch13-01.png"
+      ],
+      "characters": 2238,
+      "sha256": "ff9fb1f0842d860bac84cd46825f5685244a3087ab915b0c451a0359650a2337",
+      "page": 115
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch13/ch13-02.html",
+      "title": "unsafe.Pointer",
+      "images": [],
+      "characters": 2539,
+      "sha256": "61731d547451ca86c867f4d0eb74bd79e9d1f3d42f93a4ab8c1469217332c8b1",
+      "page": 116
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch13/ch13-03.html",
+      "title": "示例: 深度相等判断",
+      "images": [],
+      "characters": 3472,
+      "sha256": "5f69b4c034e5921d243d710767fc832e2c73d5a32a3b98c230b5f49167ad6196",
+      "page": 117
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch13/ch13-04.html",
+      "title": "通过cgo调用C代码",
+      "images": [],
+      "characters": 7636,
+      "sha256": "6a4c83b0bb8d900901cf4bfd87ffd63f84c38c98a5d9e423685165c2051402cb",
+      "page": 118
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/ch13/ch13-05.html",
+      "title": "几点忠告",
+      "images": [],
+      "characters": 523,
+      "sha256": "77d762b8f7f79acf7e10cb9ab7b6e07edc75ff47ab716908269d55632d269a71",
+      "page": 119
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/appendix/appendix.html",
+      "title": "附录",
+      "images": [],
+      "characters": 261,
+      "sha256": "4760d2098a7040af11be1552870b6eb35f1b072d84ff06c75c757c737931887b",
+      "page": 120
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/appendix/appendix-a-errata.html",
+      "title": "附录A：原文勘误",
+      "images": [],
+      "characters": 4624,
+      "sha256": "f64c0593c734a6d87f4351aaa53b3a813be8fa97faf67e3111ee0768e267d6a8",
+      "page": 121
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/appendix/appendix-b-author.html",
+      "title": "附录B：作者译者",
+      "images": [],
+      "characters": 1051,
+      "sha256": "e117df020700917c5bdbc6424bfa124b4f0720722e53b543b240e1f94f149bc7",
+      "page": 122
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/appendix/appendix-c-cpoyright.html",
+      "title": "附录C：译文授权",
+      "images": [],
+      "characters": 63,
+      "sha256": "129243d50104a542c6b12f681969eccd65851528066dca259a8db7332c8c1c86",
+      "page": 123
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/appendix/appendix-d-translations.html",
+      "title": "附录D：其它语言",
+      "images": [],
+      "characters": 473,
+      "sha256": "314491e8f2f468f5d9bc648ac1914f636f91abb5028ebfd7e12c686e5e0efdb6",
+      "page": 124
+    }
+  ],
+  "images": [
+    {
+      "url": "https://golang-china.github.io/gopl-zh/cover.jpg",
+      "sha256": "9c43db83a182b8a6ea1a55ceb491f8b3ca7e11b3d0b1d161ae63ac208ec1407f",
+      "bytes": 110864
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch0-01.png",
+      "sha256": "59faa9931a0947b1f75cb5d26770b2c2e390b22067c56f450ebe05006a7e67c6",
+      "bytes": 53199
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch1-01.gif",
+      "sha256": "7c8c49c8a1f0f7a8ab17982ef618edf98071adb94b3a92a660cee0d977f883fd",
+      "bytes": 201988
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch1-01.png",
+      "sha256": "748a56834a8ea837d1abcdcfa76552ecb0db2a6dd2b981293af2ac74b4799eb9",
+      "bytes": 124021
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch1-02.png",
+      "sha256": "6b1fe5ce880f8450ef7b5ec7e81adae58e8814d96430b0b29d75d2328b17ad52",
+      "bytes": 29712
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch1-03.png",
+      "sha256": "1d648c9a18dee4a690b11d1d1bf309a5938b824dd8d8cb4e6f271820d8dc53fe",
+      "bytes": 95898
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch10-01.png",
+      "sha256": "25cc160ed05fe28694b7200b8f30bbb116378f1bca70e4ba1209a3c89eebb375",
+      "bytes": 23817
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch11-01.png",
+      "sha256": "58bb640c5443eaaecbf89dc6b7f6cf17922e3f44c721c80199f009b5eba3a802",
+      "bytes": 4156
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch11-02.png",
+      "sha256": "c59719a9723a324a55396abf9ab009d5fa8073d5088a98967bd306b8f0ffcfc7",
+      "bytes": 5261
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch11-03.png",
+      "sha256": "8325714b66d4efb2eccbe7cbd41066e881366037af85e9588c89791dc2aaa9a7",
+      "bytes": 39402
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch11-04.png",
+      "sha256": "9ff38e333cd3ee3122f5927319fc1a4527dd81e056cf320754575723e33b8376",
+      "bytes": 18450
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch13-01.png",
+      "sha256": "afcb947e709a6a296792ccf20ff55d060e7ccfc689faaad53ac98fd703924efd",
+      "bytes": 5878
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch3-01.png",
+      "sha256": "370f69aacc4bda639cf00de0641db3964699dd11792f03c1c6cc9e3552c333ee",
+      "bytes": 51630
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch3-02.png",
+      "sha256": "e53b121d1cd573dbac60713c4d0dc06b261d90a6ad08430ec935452f5ff955ac",
+      "bytes": 11627
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch3-03.png",
+      "sha256": "ef3c2d85926407ca7831fa15b7082f37e8f30fc2c7b565eafbc049f9588cdf0a",
+      "bytes": 10596
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch3-04.png",
+      "sha256": "3f4034f684ae36f092d466852196e6546a447a3115b0d66a9db0207f8b90f7f6",
+      "bytes": 8607
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch3-05.png",
+      "sha256": "4dad375200641581d18dfdad326667c9176c7c81cac27e963a382fc2b97e4171",
+      "bytes": 12345
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch4-01.png",
+      "sha256": "e6d92cdfd230b81abd65a01e0d53ca59d1de85240b2a97cfd21e985739666192",
+      "bytes": 17576
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch4-02.png",
+      "sha256": "6b58b08e7a3f0c02915c76b80a4d366927859da989ab7794c2ff81c06d793c47",
+      "bytes": 7834
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch4-03.png",
+      "sha256": "0325729968707c989283f573002438a841acc9eb70710882bd20c1a978a82cc7",
+      "bytes": 9025
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch4-04.png",
+      "sha256": "af25872442e2625430fe89f3bf0b806c13b3e9dc98d6e125630e1fc636d601f8",
+      "bytes": 45683
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch4-05.png",
+      "sha256": "877297cf4fd2d5bdaeb9fb2584f1667b20e8208b0a0c6f8d936030875b7ce6ae",
+      "bytes": 10712
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch4-06.png",
+      "sha256": "ac6fc444e8246eb2db054b6ca0d5639c9b9af148a00783b783d7f516b7d34b7b",
+      "bytes": 7390
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch4-xx-01.png",
+      "sha256": "617ec451c2482dc30cdc1d7b859eac437664009cd8a38a41b6fe590b3a679a8b",
+      "bytes": 3387
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch7-01.png",
+      "sha256": "4d3e838512a9dd2712256883007e927094504766f43c3cf4e51eac360abb1f16",
+      "bytes": 3157
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch7-02.png",
+      "sha256": "a73b55f3e23d27bdeb0e1426df18b54fa62ac574832f0486eff04cee30915e20",
+      "bytes": 5511
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch7-03.png",
+      "sha256": "c9b623ab93e2cd08a4ac12e4de3ead415305951c98671a28474e61b4e5abe8b7",
+      "bytes": 5867
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch7-04.png",
+      "sha256": "19e53c9201fb807de96775877cdf31401d9d956558748fb085d98f7d49ad8f76",
+      "bytes": 5532
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch7-05.png",
+      "sha256": "3623bfd10f4c3757ac6d4a294b4b2dc80782a14921d02d72d6c567f25e15137e",
+      "bytes": 4102
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch7-06.png",
+      "sha256": "58b3b1b95cab7daed1f03b07491b72953c03b3b306f4d3f713b8ca76800956a3",
+      "bytes": 4593
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch7-07.png",
+      "sha256": "0c74425d41583ec61047f67930ca03ec805c722b8e4ccde648219e107243be20",
+      "bytes": 63237
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch8-01.png",
+      "sha256": "90f573526a97869042cfa8d3c82a5cdd97d8dc5a9d59b33f07dc90cdb601f507",
+      "bytes": 5084
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch8-02.png",
+      "sha256": "98b3a8d38acffb9200d22c83426994d87a2e55e795097b062509fc427563fba5",
+      "bytes": 3767
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch8-03.png",
+      "sha256": "b68f2ea3d0955f8fd1a588c1d068f1db20fc25a5c084d28e565cdd9383ece57b",
+      "bytes": 3593
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch8-04.png",
+      "sha256": "c3d71fc2c4285c63317654e7b3fce53ad0adbe48d5fd53030c82fc9cf660c314",
+      "bytes": 3820
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/ch8-05.png",
+      "sha256": "cd0c72568e7089cc21476413ca697cf6c494cbc0d6096044d9bd29f82705c30c",
+      "bytes": 10320
+    },
+    {
+      "url": "https://golang-china.github.io/gopl-zh/images/go-log04.png",
+      "sha256": "76d91b55fe187f1c0938a7ef484b37778f075cf5826c32634dec948e7ceda87d",
+      "bytes": 23581
+    }
+  ],
+  "referenceChecks": [
+    "https://www.gopl.io/translations.html",
+    "https://www.gopl.io/errata.html",
+    "https://go.dev/doc/go1.18",
+    "https://go.dev/doc/go1.22",
+    "https://go.dev/doc/go-get-install-deprecation"
+  ],
+  "status": "published-locally-and-verified",
+  "sourceRetained": false,
+  "deletedAt": "2026-12-13T08:32:39+08:00",
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 19,
+  "guideHashes": {
+    "zh-Hans": "17ec2675b202c09e735308c236dea0ac5ddb8a07c27f111cf2ef46e14fa40c57",
+    "en": "2cb61de8ae91b7ee39c8e326deed038ad3974579e8a285033dd81e201186e0aa",
+    "ja": "67ed78a039ac9e749bd744259a0d576e18fe625b99c21c6d0ff62b4befba37f8",
+    "ko": "2649ba4ff4af524af1530c81c330f7c67d4241dcd8fa53c82c40a7967280007e",
+    "hi": "4c0baf8329aedeead8bafb607cd69ab771874a88b420a509a0e594f9c82a8ad4"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 95 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased reader question without a page reference. Local only.",
+    "2026-12-15: Rephrased overview navigation while retaining the numeric type puzzle in five languages. Local only.",
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased a source-page reference while preserving the error-handling example. Local only.",
+    "2026-12-15: Rephrased source-page references while preserving the examples. Local only.",
+    "2026-12-15: Replaced translator-production trivia in the five-language opening with the source’s channel example and a hands-on reading invitation. Local only.",
+    "2026-12-15: Replaced edition-note ending with the compressor round trip, writer ownership and alignment, grounded in reading notes. Local only."
+  ]
+}

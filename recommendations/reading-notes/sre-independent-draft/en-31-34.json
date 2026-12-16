@@ -1,0 +1,34 @@
+[
+  {
+    "chapterTitle": "Chapter 31 · Communication and Collaboration in SRE",
+    "keywords": ["production meetings", "collaboration", "migration"],
+    "inspectionQuestions": ["How can a production meeting bring operational evidence back into design?", "Why does a shared tool need agreement on long-term ownership?"],
+    "keySentences": ["Production meetings build a shared picture of service changes, metrics and incidents.", "The Viceroy example shows both the value and the coordination costs of combining efforts.", "Developers and SREs compared old and new outputs during a database migration."],
+    "aiNarrative": "A production meeting centers on the service: what changed, which alerts woke people, how the metrics moved and whether follow-up work was completed. When development partners participate, operational experience can feed back into design.\n\nSeveral teams had built overlapping monitoring consoles. In the historical Viceroy project, common goals and growing technical compatibility allowed them to join forces. Distributed contributions brought more expertise, but the team still had to settle decisions and maintenance ownership.\n\nAnother example follows an advertising service from MySQL to F1. Developers and SREs agreed on interfaces, compared old and new indexes, and prepared capacity, monitoring and rollout together. The migration completed without visible disruption to users.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 32 · The Evolving SRE Engagement Model",
+    "keywords": ["production readiness", "early engagement", "shared platforms"],
+    "inspectionQuestions": ["What makes a readiness review harder after a service is already operating at scale?", "How can a shared platform extend SRE expertise to more teams?"],
+    "keySentences": ["A production readiness review includes analysis, improvements, training and gradual handoff.", "Early SRE involvement brings reliability concerns into design decisions.", "Shared frameworks make common production capabilities available across services."],
+    "aiNarrative": "A service is already live and growing when its developers ask SRE to take over. Retrofitting monitoring or changing an architecture can then be costly. A production readiness review identifies gaps, negotiates improvements, trains the team and gradually transfers responsibility.\n\nInvolving SRE during design gives both teams a chance to consider failure handling earlier. The chapter describes dark launches that send traffic to a new service without showing its responses to users, allowing engineers to observe behavior before exposure.\n\nDeep involvement with every service is limited by staffing. Google also built shared frameworks for concerns such as logging, metrics and load control. In the model described, SREs maintain platform capabilities while developers retain responsibility for service-specific application behavior.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 33 · Lessons Learned from Other Industries",
+    "keywords": ["disaster drills", "safety culture", "automation trade-offs"],
+    "inspectionQuestions": ["Why might aviation, lifeguarding and internet services choose different drills?", "When can automation prevent errors, and when can it amplify them?"],
+    "keySentences": ["Preparation, reviews and structured decisions appear across many industries.", "Automation can improve consistency and also spread a bad configuration quickly.", "Different consequences and rates of change call for different reliability choices."],
+    "aiNarrative": "Aviation cannot put passengers in danger merely to test an emergency procedure, so it uses realistic simulation. Lifeguards practice and renew their skills through training and staged emergencies. The author interviews people from several fields to compare their approaches with SRE.\n\nManufacturing teams investigate near misses. Medical-device designers seek requirements from the people who use and maintain equipment. Automation can prevent data-entry errors, yet a faulty automated decision can also cause damage quickly. Industries choose different balances between human checks and machine speed.\n\nThe author observes that internet services often change faster than aviation, nuclear systems or medical devices. The consequences of failure differ too. Those conditions matter when deciding which practices can be adapted to another service.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 34 · Conclusion",
+    "keywords": ["operational experience", "engineering tools", "cockpit"],
+    "inspectionQuestions": ["How does operating a system change an engineer's view of its design?", "What does the cockpit analogy explain, and where do the industries differ?"],
+    "keySentences": ["On-call experience reveals how systems fail and what makes them hard to operate.", "Engineering can turn that experience into tools other teams can use.", "Clear interfaces, backup systems and training help a small team manage complexity."],
+    "aiNarrative": "The author compares SRE work to both flying an aircraft and helping design it. On call, engineers encounter failures directly. During engineering time, they can turn those lessons into tools that other teams use.\n\nHe contrasts early aircraft with modern airliners. Range, capacity and complexity have grown, while a small crew still operates the cockpit. Thoughtful interfaces, redundancy and training allow that crew to manage normal conditions and respond to emergencies.\n\nThe analogy has limits: an aviation failure and an internet-service outage can have very different consequences. For SRE, the point is to combine useful abstractions and backup mechanisms with the detailed understanding gained from operating a system every day.",
+    "structure": []
+  }
+]

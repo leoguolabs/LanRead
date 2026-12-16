@@ -8,13 +8,22 @@
 import SwiftUI
 import CoreData
 
-struct MainTabView: View {
-    private enum PhoneTab: Hashable {
-        case library
-        case progress
-        case settings
-    }
+private enum MainTab: String, CaseIterable, Hashable {
+    case library, recommendations, progress, settings
 
+    var label: String { NSLocalizedString("tab." + rawValue, comment: "") }
+
+    var icon: String {
+        switch self {
+        case .library: return "books.vertical"
+        case .recommendations: return "text.book.closed"
+        case .progress: return "chart.line.uptrend.xyaxis"
+        case .settings: return "gearshape"
+        }
+    }
+}
+
+struct MainTabView: View {
     @StateObject private var appSettings = AppSettings.shared
     @StateObject private var reminderCoordinator = ReadingReminderCoordinator.shared
     @StateObject private var updatePromptCoordinator = AppUpdatePromptCoordinator.shared
@@ -25,7 +34,13 @@ struct MainTabView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
 
-    @State private var selectedPhoneTab: PhoneTab = .library
+    @State private var selectedPhoneTab: MainTab = .library
+    @State private var recommendationLink: RecommendationLink?
+    @State private var recommendationReader: RecommendationReaderTarget?
+    @State private var pendingRecommendationReader: RecommendationReaderTarget?
+    @State private var recommendationSceneIsActive = false
+    @State private var waitingForLaunchConsentDismissal = false
+    @State private var reminderReaderTarget: ReaderLaunchTarget?
     @State private var handledContinueReadingRequestID = 0
     @State private var handledReminderTapRequestID = 0
     @State private var hasTriggeredLaunchUpdateCheck = false
@@ -53,8 +68,9 @@ struct MainTabView: View {
     
     var body: some View {
         appShell
+        .id(handledContinueReadingRequestID)
         .lanReadGlassGroup(spacing: 26)
-        .tint(.blue)
+        .tint(selectedPhoneTab == .recommendations ? BooklistColors.accent : .blue)
         .preferredColorScheme(appSettings.theme.colorScheme)
         .achievementCelebrationHost(store: achievementStore)
         .onChange(of: achievementMetrics) { metrics in
@@ -70,6 +86,11 @@ struct MainTabView: View {
         }
         .onChange(of: reminderCoordinator.continueReadingRequestID) { _ in
             processPendingContinueReadingRequestIfNeeded(isSceneActive: scenePhase == .active)
+        }
+        .onChange(of: aiConsentManager.isLaunchConsentPresented) { isPresented in
+            if !isPresented {
+                processPendingContinueReadingRequestIfNeeded(isSceneActive: scenePhase == .active)
+            }
         }
         .onChange(of: reminderCoordinator.reminderTapRequestID) { _ in
             processPendingReminderTapIfNeeded(isSceneActive: scenePhase == .active)
@@ -92,21 +113,37 @@ struct MainTabView: View {
         }
         .onChange(of: scenePhase) { phase in
             let isSceneActive = phase == .active
+            recommendationSceneIsActive = isSceneActive
             DebugLogger.info("[LiveActivityFlow] scenePhase changed. phase=\(String(describing: phase)), isSceneActive=\(isSceneActive)")
             processPendingContinueReadingRequestIfNeeded(isSceneActive: isSceneActive)
             processPendingReminderTapIfNeeded(isSceneActive: isSceneActive)
             if isSceneActive {
+                presentPendingRecommendationReader()
                 updatePromptCoordinator.checkForUpdateIfNeeded(trigger: .foreground)
             }
         }
         .onAppear {
+            recommendationSceneIsActive = scenePhase == .active
             evaluatePersistedAchievements(reason: "main_tab_appeared")
             guard !hasTriggeredLaunchUpdateCheck else { return }
             hasTriggeredLaunchUpdateCheck = true
             aiConsentManager.presentLaunchConsentIfNeeded()
+            waitingForLaunchConsentDismissal = aiConsentManager.isLaunchConsentPresented
+            processPendingContinueReadingRequestIfNeeded(isSceneActive: scenePhase == .active)
+            presentPendingRecommendationReader()
             updatePromptCoordinator.checkForUpdateIfNeeded(trigger: .launch)
         }
         .onOpenURL { url in
+            if let id = RecommendationCatalog.workID(from: url) {
+                let parameters = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+                let language = parameters.first { $0.name == "lang" }?.value
+                let read = parameters.first { $0.name == "read" }?.value
+                let chapterIndex = read.flatMap(Int.init).flatMap { $0 > 0 ? $0 - 1 : nil }
+                selectedPhoneTab = .recommendations
+                recommendationLink = RecommendationLink(workID: id, language: language, chapterIndex: chapterIndex,
+                                                        showOverview: read == "overview")
+                return
+            }
             if ReadingReminderService.shared.isContinueReadingURL(url) {
                 reminderCoordinator.requestContinueReading(triggeredByReminder: false)
                 return
@@ -121,7 +158,28 @@ struct MainTabView: View {
             selectedPhoneTab = .library
             ExternalBookImportDispatcher.post(url: url)
         }
-        .sheet(isPresented: $aiConsentManager.isLaunchConsentPresented) {
+        .fullScreenCover(item: $reminderReaderTarget, onDismiss: presentPendingRecommendationReader) { target in
+            NavigationStack {
+                ReaderView(book: target.book)
+                    .navigationBarHidden(true)
+            }
+            .environment(\.managedObjectContext, viewContext)
+        }
+        .fullScreenCover(item: $recommendationReader) { target in
+            Group {
+                if target.showOverview {
+                    SummarySkimmingContainer(book: target.book, onCloseSummary: { recommendationReader = nil })
+                } else {
+                    SkimmingModeView(book: target.book, startingChapterIndex: target.chapterIndex,
+                                     onClose: { recommendationReader = nil })
+                }
+            }
+            .environment(\.managedObjectContext, viewContext)
+        }
+        .sheet(isPresented: $aiConsentManager.isLaunchConsentPresented, onDismiss: {
+            waitingForLaunchConsentDismissal = false
+            presentPendingRecommendationReader()
+        }) {
             AIPrivacyLaunchConsentSheet(
                 onAllow: { dontShowAgain in
                     aiConsentManager.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain)
@@ -169,39 +227,50 @@ struct MainTabView: View {
         }
     }
 
+    private func openRecommendationReader(_ target: RecommendationReaderTarget) {
+        pendingRecommendationReader = target
+        presentPendingRecommendationReader()
+    }
+
+    private func presentPendingRecommendationReader() {
+        // The consent sheet's dismissal closure can retain the scene phase from launch.
+        guard let target = pendingRecommendationReader, recommendationSceneIsActive,
+              hasTriggeredLaunchUpdateCheck, reminderReaderTarget == nil,
+              !aiConsentManager.isLaunchConsentPresented, !waitingForLaunchConsentDismissal else { return }
+        pendingRecommendationReader = nil
+        recommendationReader = target
+    }
+
     @ViewBuilder
     private var appShell: some View {
         if horizontalSizeClass == .regular {
-            // iPad layout with sidebar
             NavigationSplitView {
-                SidebarView()
+                List(MainTab.allCases, id: \.self, selection: Binding<MainTab?>(get: { selectedPhoneTab }, set: { if let tab = $0 { selectedPhoneTab = tab } })) { tab in
+                    NavigationLink(value: tab) { Label(tab.label, systemImage: tab.icon) }
+                }
+                .navigationTitle(NSLocalizedString("app.name", comment: ""))
             } detail: {
-                LibraryView()
+                destination(selectedPhoneTab)
             }
         } else {
-            // iPhone layout with tab bar
             TabView(selection: $selectedPhoneTab) {
-                LibraryView()
-                    .tag(PhoneTab.library)
-                    .tabItem {
-                        Image(systemName: "books.vertical")
-                        Text(NSLocalizedString("tab.library", comment: ""))
-                    }
-
-                ReadingProgressView()
-                    .tag(PhoneTab.progress)
-                    .tabItem {
-                        Image(systemName: "chart.line.uptrend.xyaxis")
-                        Text(NSLocalizedString("tab.progress", comment: ""))
-                    }
-
-                SettingsView()
-                    .tag(PhoneTab.settings)
-                    .tabItem {
-                        Image(systemName: "gearshape")
-                        Text(NSLocalizedString("tab.settings", comment: ""))
-                    }
+                ForEach(MainTab.allCases, id: \.self) { tab in
+                    destination(tab)
+                        .tag(tab)
+                        .tabItem { Label(tab.label, systemImage: tab.icon) }
+                }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func destination(_ tab: MainTab) -> some View {
+        switch tab {
+        case .library: LibraryView()
+        case .recommendations:
+            RecommendationsView(link: $recommendationLink, openReader: openRecommendationReader)
+        case .progress: ReadingProgressView()
+        case .settings: SettingsView()
         }
     }
 
@@ -211,16 +280,16 @@ struct MainTabView: View {
             return
         }
         let requestID = reminderCoordinator.continueReadingRequestID
-        guard requestID > handledContinueReadingRequestID else {
+        guard requestID > handledContinueReadingRequestID, !aiConsentManager.isLaunchConsentPresented else {
             return
         }
 
         handledContinueReadingRequestID = requestID
         selectedPhoneTab = .library
-        DebugLogger.info(
-            "[LiveActivityFlow] Handled continue reading request and navigated to library. " +
-            "requestID=\(requestID)"
-        )
+        if let book = ReadingReminderCoordinator.mostRecentlyReadBook(in: readingProgresses),
+           reminderReaderTarget?.book.objectID != book.objectID {
+            reminderReaderTarget = ReaderLaunchTarget(book: book)
+        }
     }
 
     private func processPendingReminderTapIfNeeded(isSceneActive: Bool) {
@@ -381,62 +450,6 @@ private struct AIPrivacyLaunchConsentSheet: View {
 
     private var privacyPolicyURL: URL {
         AppSettings.shared.language.privacyPolicyURL
-    }
-}
-
-struct SidebarView: View {
-    @State private var selectedTab: SidebarTab = .library
-    
-    enum SidebarTab: String, CaseIterable {
-        case library = "library"
-        case progress = "progress"
-        case settings = "settings"
-        
-        var titleKey: String {
-            switch self {
-            case .library:
-                return NSLocalizedString("tab.library", comment: "")
-            case .progress:
-                return NSLocalizedString("tab.progress", comment: "")
-            case .settings:
-                return NSLocalizedString("tab.settings", comment: "")
-            }
-        }
-        
-        var icon: String {
-            switch self {
-            case .library:
-                return "books.vertical"
-            case .progress:
-                return "chart.line.uptrend.xyaxis"
-            case .settings:
-                return "gearshape"
-            }
-        }
-    }
-    
-    var body: some View {
-        List(SidebarTab.allCases, id: \.rawValue) { tab in
-            NavigationLink(destination: destinationView(for: tab)) {
-                Label(tab.titleKey, systemImage: tab.icon)
-            }
-        }
-        .navigationTitle(NSLocalizedString("app.name", comment: "App name"))
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.large)
-        #endif
-    }
-    
-    @ViewBuilder
-    private func destinationView(for tab: SidebarTab) -> some View {
-        switch tab {
-        case .library:
-            LibraryView()
-        case .progress:
-            ReadingProgressView()
-        case .settings:
-            SettingsView()
-        }
     }
 }
 

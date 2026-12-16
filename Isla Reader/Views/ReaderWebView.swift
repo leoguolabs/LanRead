@@ -49,6 +49,21 @@ struct ReaderSelectionAction: Identifiable, Equatable {
     let type: ActionType
 }
 
+enum ReaderPageLayout: Int {
+    case single = 1
+    case spread = 2
+
+    init(size: CGSize) {
+        // Require room for two readable pages in a landscape iPad window.
+        self = UIDevice.current.userInterfaceIdiom == .pad && size.width > size.height && size.width >= 740
+            ? .spread : .single
+    }
+
+    func firstPage(containing page: Int) -> Int {
+        max(0, page) / rawValue * rawValue
+    }
+}
+
 // MARK: - Page Turn Animation Style
 enum PageTurnAnimationStyle {
     case fade   // Tap-based: instant jump + crossfade (120-150ms)
@@ -91,8 +106,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         applyPagination(on: webView)
         isLoaded = true
         lastAppliedSelectionMaintenanceSuspended = nil
-        lastDisplayedPageIndex = parent.currentPageIndex
-        scrollToCurrentPage(on: webView, animated: false)
+        lastDisplayedPageIndex = parent.layout.firstPage(containing: parent.currentPageIndex)
         parent.onLoadFinished?()
         applyHighlightsIfReady(on: webView)
         applySelectionMaintenanceModeIfNeeded(on: webView)
@@ -104,6 +118,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     }
     
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard parent.isActive || message.name == "pageMetrics" else { return }
         if message.name == "toggleToolbar" {
             parent.onToolbarToggle?()
         } else if message.name == "interaction" {
@@ -169,18 +184,17 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         } else if message.name == "pageMetrics" {
             if let dict = message.body as? [String: Any] {
                 if let type = dict["type"] as? String, let value = dict["value"] as? Int {
-                    if type == "pageCount" {
-                        updateTotalPages(value)
-                    } else if type == "currentPage" {
-                        let clamped: Int
-                        if parent.totalPages > 0 {
-                            let maxPage = max(parent.totalPages - 1, 0)
-                            clamped = max(0, min(value, maxPage))
-                        } else {
-                            clamped = max(0, value)
-                        }
-                        lastDisplayedPageIndex = clamped
-                        updateCurrentPageIndex(clamped)
+                    if type == "layout", let page = dict["page"] as? Int,
+                       dict["columns"] as? Int == parent.layout.rawValue {
+                        parent.spreadTurn?.reveal(chapter: parent.contentID, page: page)
+                        lastDisplayedPageIndex = page
+                        isPaginationReady = true
+                        parent.totalPages = value
+                        parent.currentPageIndex = page
+                        if let offset = dict["offset"] as? Int { parent.onReadingOffset?(page, offset) }
+                    } else if type == "readingOffset" {
+                        parent.spreadTurn?.reveal(chapter: parent.contentID, page: value)
+                        if let offset = dict["offset"] as? Int { parent.onReadingOffset?(value, offset) }
                     }
                 }
             } else if let pages = message.body as? Int {
@@ -391,7 +405,6 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     private func handleInteractionChange(isActive: Bool) {
         guard isTouchingContent != isActive else { return }
         isTouchingContent = isActive
-        parent.onInteractionChange?(isActive)
         if !isActive, let webView {
             isResolvingInteractionPage = true
             syncCurrentPageFromWebView(webView)
@@ -469,7 +482,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     }
 
     private func updateCurrentPageIndex(_ newValue: Int) {
-        let clampedValue = max(0, newValue)
+        let clampedValue = parent.layout.firstPage(containing: newValue)
         guard parent.currentPageIndex != clampedValue else { return }
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
@@ -492,12 +505,13 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         guard !didApplyPagination else { return }
         didApplyPagination = true
         isPaginationReady = false
-        let js = "applyPagination()"
+        let page = parent.opensAtEnd ? "Infinity" : String(parent.currentPageIndex)
+        let offset = parent.opensAtEnd ? "null" : parent.readingOffset.map(String.init) ?? "null"
+        let js = "applyPagination(\(parent.layout.rawValue), \(page), \(offset))"
         webView.evaluateJavaScript(js) { [weak self] _, _ in
             guard let self = self else { return }
             self.isPaginationReady = true
             DebugLogger.info("[HighlightNav] applyPagination 完成，准备调用 applyHighlightNavigationIfNeeded")
-            self.scrollToCurrentPage(on: webView, animated: false)
             self.applyTOCNavigationIfNeeded(on: webView)
             self.applyHighlightNavigationIfNeeded(on: webView)
         }
@@ -506,19 +520,23 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     /// 通过 JS 通知 Web 进程渲染目标页内容（WKWebView 在 isScrollEnabled=false 时
     /// 不会将原生 contentOffset 变化同步给 Web 渲染进程，必须走 JS）。
     private func jsScrollToPage(_ page: Int, on webView: WKWebView) {
-        let js = "scrollToPage(\(page), false)"
+        let js = "scrollToPage(\(page), false, 'nativePageTurn')"
         webView.evaluateJavaScript(js, completionHandler: nil)
     }
 
     func scrollToCurrentPage(on webView: WKWebView, animated: Bool = false) {
         let page = max(0, min(parent.currentPageIndex, max(parent.totalPages - 1, 0)))
+        scroll(to: page, on: webView, animated: animated)
+    }
+
+    private func scroll(to page: Int, on webView: WKWebView, animated: Bool = false) {
         // JS 通知 Web 进程渲染目标区域（必须）
         jsScrollToPage(page, on: webView)
         // 原生 scrollView 同步位置（兜底 + 保证视觉对齐）
         let applyOffset = {
-            let pageWidth = webView.scrollView.bounds.width
+            let pageWidth = webView.scrollView.bounds.width / CGFloat(self.parent.layout.rawValue)
             guard pageWidth > 0 else { return }
-            let targetX = CGFloat(page) * pageWidth
+            let targetX = CGFloat(self.parent.layout.firstPage(containing: page)) * pageWidth
             webView.scrollView.setContentOffset(CGPoint(x: targetX, y: 0), animated: animated)
         }
         if Thread.isMainThread {
@@ -534,15 +552,9 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         if isTouchingContent || isResolvingInteractionPage {
             return true
         }
-        let newIndex = max(0, min(parent.currentPageIndex, max(parent.totalPages - 1, 0)))
+        guard isPaginationReady else { return false }
+        let newIndex = parent.layout.firstPage(containing: min(parent.currentPageIndex, parent.totalPages - 1))
         guard newIndex != lastDisplayedPageIndex else { return false }
-        
-        // If content is not ready yet, snap without animation to avoid blank states
-        guard isLoaded else {
-            lastDisplayedPageIndex = newIndex
-            scrollToCurrentPage(on: webView, animated: false)
-            return true
-        }
         
         // If an animation is in-flight:
         // - tap/fade: keep latest queued target for rapid taps
@@ -558,6 +570,9 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         switch parent.pageTurnStyle {
         case .fade:
             performFadeTransition(to: newIndex, on: webView)
+        case .slide where parent.layout == .spread:
+            lastDisplayedPageIndex = newIndex
+            scroll(to: newIndex, on: webView)
         case .slide:
             performSlideTransition(to: newIndex, on: webView)
         }
@@ -566,7 +581,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     
     // MARK: - Tap page-turn: near-instant crossfade (Apple Books style)
     private func performFadeTransition(to newIndex: Int, on webView: WKWebView) {
-        let pageWidth = webView.scrollView.bounds.width
+        let pageWidth = webView.scrollView.bounds.width / CGFloat(self.parent.layout.rawValue)
         guard pageWidth > 0 else {
             lastDisplayedPageIndex = newIndex
             scrollToCurrentPage(on: webView, animated: false)
@@ -613,7 +628,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
 
     // MARK: - Swipe page-turn: Apple Books-style slide with shadow
     private func performSlideTransition(to newIndex: Int, on webView: WKWebView) {
-        let pageWidth = webView.scrollView.bounds.width
+        let pageWidth = webView.scrollView.bounds.width / CGFloat(self.parent.layout.rawValue)
         guard pageWidth > 0 else {
             lastDisplayedPageIndex = newIndex
             scrollToCurrentPage(on: webView, animated: false)
@@ -658,7 +673,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         let targetX = CGFloat(newIndex) * pageWidth
         webView.scrollView.setContentOffset(CGPoint(x: targetX, y: 0), animated: false)
 
-        let slideDistance = pageWidth * 0.35
+        let slideDistance = webView.bounds.width * 0.35
         let finalX = isForward ? -slideDistance : slideDistance
 
         UIView.animate(
@@ -684,7 +699,18 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
 
     // Sync latest SwiftUI state to coordinator
     func updateParent(_ newParent: ReaderWebView) {
+        let layoutChanged = parent.layout != newParent.layout
+        let activityChanged = parent.isActive != newParent.isActive
         self.parent = newParent
+        if layoutChanged && isLoaded {
+            isPaginationReady = false
+            webView?.evaluateJavaScript("scheduleReaderReflow(\(newParent.layout.rawValue))")
+        } else if activityChanged, isPaginationReady, let webView {
+            isTouchingContent = false
+            isResolvingInteractionPage = false
+            lastDisplayedPageIndex = newParent.layout.firstPage(containing: newParent.currentPageIndex)
+            scrollToCurrentPage(on: webView)
+        }
     }
 
     func consumeReloadTokenChange(_ token: Int) -> Bool {
@@ -730,10 +756,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         self.isAnimatingSlide = false
         self.isResolvingInteractionPage = false
         self.pendingPageIndex = nil
-        if isTouchingContent {
-            isTouchingContent = false
-            parent.onInteractionChange?(false)
-        }
+        isTouchingContent = false
         needsHighlightSync = true
         isApplyingHighlights = false
         lastAppliedSelectionMaintenanceSuspended = nil
@@ -783,6 +806,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     }
 
     func applyTOCNavigationIfNeeded(on webView: WKWebView?) {
+        guard parent.isActive else { return }
         guard let webView else { return }
         guard isLoaded else { return }
         guard isPaginationReady else { return }
@@ -796,28 +820,10 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     }
 
     func applyHighlightNavigationIfNeeded(on webView: WKWebView?) {
-        DebugLogger.info("[HighlightNav] applyHighlightNavigationIfNeeded 进入: webView=\(webView != nil), isLoaded=\(isLoaded), paginationReady=\(isPaginationReady), parentToken=\(parent.highlightNavigationToken), lastAppliedToken=\(lastAppliedHighlightNavigationToken), parentOffset=\(parent.highlightTextOffset.map(String.init) ?? "nil")")
-        guard let webView else {
-            DebugLogger.warning("[HighlightNav] applyHighlightNavigationIfNeeded: webView 为 nil，跳过")
-            return
-        }
-        guard isLoaded else {
-            DebugLogger.info("[HighlightNav] applyHighlightNavigationIfNeeded: isLoaded=false，跳过（等待加载完成）")
-            return
-        }
-        guard isPaginationReady else {
-            DebugLogger.info("[HighlightNav] applyHighlightNavigationIfNeeded: paginationReady=false，跳过（等待分页完成）")
-            return
-        }
-        guard parent.highlightNavigationToken != lastAppliedHighlightNavigationToken else {
-            DebugLogger.info("[HighlightNav] applyHighlightNavigationIfNeeded: token 已消费 (\(parent.highlightNavigationToken))，跳过")
-            return
-        }
+        guard parent.isActive, let webView, isLoaded, isPaginationReady else { return }
+        guard parent.highlightNavigationToken != lastAppliedHighlightNavigationToken else { return }
         lastAppliedHighlightNavigationToken = parent.highlightNavigationToken
-        guard let offset = parent.highlightTextOffset else {
-            DebugLogger.warning("[HighlightNav] applyHighlightNavigationIfNeeded: highlightTextOffset 为 nil，跳过")
-            return
-        }
+        guard let offset = parent.highlightTextOffset else { return }
         DebugLogger.info("[HighlightNav] 开始执行 navigateToTextOffset, offset=\(offset)")
         navigateToTextOffset(offset, on: webView)
     }
@@ -856,8 +862,8 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
                 DebugLogger.info("[HighlightNav] 导航结果: JS页码=\(pageIndex), clamped=\(clamped), totalPages=\(self.parent.totalPages), 之前页码=\(self.parent.currentPageIndex)")
                 self.lastDisplayedPageIndex = clamped
                 self.updateCurrentPageIndex(clamped)
-                self.scrollToCurrentPage(on: webView, animated: false)
-                DebugLogger.info("[HighlightNav] 页码已更新为 \(clamped)，scrollToCurrentPage 已调用")
+                self.scroll(to: clamped, on: webView)
+                DebugLogger.info("[HighlightNav] 已定位到高亮所在页 \(clamped)")
             }
         }
     }
@@ -899,7 +905,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
                         : (window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth || 1)
                 );
                 var absoluteX = Math.max(0, rect.left + scrollLeft);
-                var page = Math.max(0, Math.floor(absoluteX / perPage));
+                var page = firstPageOfSpread(Math.floor(absoluteX / perPage));
                 if (typeof scrollToPage === 'function') {
                     scrollToPage(page, false);
                 } else {
@@ -1100,6 +1106,11 @@ struct ReaderWebView: UIViewRepresentable {
     let appSettings: AppSettings
     let isDarkMode: Bool
     var reloadToken: Int = 0
+    var layout = ReaderPageLayout.single
+    var isActive = true
+    var opensAtEnd = false
+    var readingOffset: Int?
+    var onReadingOffset: ((Int, Int) -> Void)?
     @Binding var currentPageIndex: Int
     @Binding var totalPages: Int
     @Binding var selectionAction: ReaderSelectionAction?
@@ -1109,6 +1120,7 @@ struct ReaderWebView: UIViewRepresentable {
     var highlightTextOffset: Int?
     var highlightNavigationToken: Int = 0
     var pageTurnStyle: PageTurnAnimationStyle = .fade
+    var spreadTurn: SpreadPageTurn?
     var isSelectionInputFocused: Bool = false
     
     var onToolbarToggle: (() -> Void)?
@@ -1116,7 +1128,6 @@ struct ReaderWebView: UIViewRepresentable {
     var onHighlightTap: ((HighlightTapInfo) -> Void)?
     var onContentLinkTap: ((ReaderLinkTapInfo) -> Void)?
     var onLoadFinished: (() -> Void)?
-    var onInteractionChange: ((Bool) -> Void)?
 
     static func makeContentID(bookID: UUID, chapterOrder: Int) -> String {
         "\(bookID.uuidString)-\(chapterOrder)"
@@ -1185,6 +1196,7 @@ struct ReaderWebView: UIViewRepresentable {
                     \(htmlContent)
                 </div>
             </div>
+            <div id="reader-spread-end" aria-hidden="true" style="position:absolute;top:0;width:1px;height:1px;pointer-events:none"></div>
         </body>
         </html>
         """
@@ -1280,6 +1292,11 @@ struct ReaderWebView: UIViewRepresentable {
     
     func updateUIView(_ container: UIView, context: Context) {
         guard let webView = context.coordinator.webView else { return }
+        // Keep the inactive document laid out, with its remote WebKit accessibility tree hidden.
+        spreadTurn?.source = webView
+        webView.isHidden = !isActive
+        container.accessibilityElementsHidden = !isActive
+        container.isUserInteractionEnabled = isActive
         // Sync latest SwiftUI state to coordinator
         context.coordinator.updateParent(self)
         context.coordinator.applySelectionMaintenanceModeIfNeeded(on: webView)
@@ -1314,7 +1331,6 @@ struct ReaderWebView: UIViewRepresentable {
                 )
             }
         } else {
-            DebugLogger.info("[HighlightNav] updateUIView: 签名未变，走 else 分支, highlightToken=\(highlightNavigationToken), highlightOffset=\(highlightTextOffset.map(String.init) ?? "nil")")
             // 内容未重载：仅在页码真正变化时同步，避免文本选择过程中被旧页码强制拉回。
             _ = context.coordinator.animateToCurrentPageIfChanged(on: webView)
             context.coordinator.applyTOCNavigationIfNeeded(on: webView)
@@ -1383,6 +1399,8 @@ struct ReaderWebView: UIViewRepresentable {
         }
 
         body {
+            /* Only the viewport scrolls. A second scroll container shifts each spread twice. */
+            overflow: visible;
             font-size: \(Int(fontSize))px;
             line-height: \(lineHeight);
             margin: 0;
@@ -1408,6 +1426,16 @@ struct ReaderWebView: UIViewRepresentable {
             column-gap: 0;
             -webkit-column-fill: auto;
             column-fill: auto;
+        }
+
+        html[data-columns="2"] .reader-content {
+            column-width: auto;
+            column-count: 2;
+            padding-top: 38px;
+        }
+
+        html[data-columns="2"] .reader-book-root {
+            padding-inline: calc(14px + var(--reader-page-margin));
         }
 
         .reader-book-root {
@@ -1813,9 +1841,7 @@ struct ReaderWebView: UIViewRepresentable {
             const resolvedMode = normalizeOverflowMode(mode);
             const previousMode = resolveCurrentHorizontalOverflowMode();
             document.documentElement.style.overflowX = resolvedMode;
-            document.body.style.overflowX = resolvedMode;
             document.documentElement.style.overflowY = 'hidden';
-            document.body.style.overflowY = 'hidden';
             currentHorizontalOverflowMode = resolvedMode;
             if (previousMode !== resolvedMode) {
                 postSelectionDebugLog(
@@ -2032,8 +2058,7 @@ struct ReaderWebView: UIViewRepresentable {
                 try {
                     withSelectionHardLockTemporarilyDisabled(function() {
                         const originalScrollLeft = getScrollLeft();
-                        const perPage = getPerPage();
-                        const maxScrollLeft = Math.max(0, getTotalWidth() - perPage);
+                        const maxScrollLeft = Math.max(0, getTotalWidth() - window.innerWidth);
                         let nudgedScrollLeft = originalScrollLeft;
 
                         if (maxScrollLeft > 0) {
@@ -2647,9 +2672,7 @@ struct ReaderWebView: UIViewRepresentable {
         }
 
         function getTotalPageCount() {
-            const totalWidth = getTotalWidth();
-            const perPage = getPerPage();
-            return Math.max(1, Math.ceil(totalWidth / perPage));
+            return measuredPages;
         }
 
         function setSelectionHardLock(enabled, sourceTag) {
@@ -2788,7 +2811,7 @@ struct ReaderWebView: UIViewRepresentable {
 
             const nextOffsetPage = estimatePageIndexForOffset(nextOffset, segments);
             if (nextOffsetPage === null) { return false; }
-            return nextOffsetPage > payload.pageIndex;
+            return firstPageOfSpread(nextOffsetPage) > payload.pageIndex;
         }
 
         function notifySelectionChange() {
@@ -3099,9 +3122,18 @@ struct ReaderWebView: UIViewRepresentable {
         }, false);
         
         // 分页相关
+        var pagesPerSpread = 1;
+        var readingOffset = null;
+        var displayedPage = 0;
+        var measuredPages = 1;
+        var resizeTimer = null;
+
+        function firstPageOfSpread(page) {
+            return Math.floor(Math.max(0, page) / pagesPerSpread) * pagesPerSpread;
+        }
+
         function getPerPage() {
-            // 与CSS设置一致：每页宽度等于100vw
-            return Math.max(1, window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth || 1);
+            return Math.max(1, window.innerWidth / pagesPerSpread);
         }
 
         function getScrollLeft() {
@@ -3116,7 +3148,7 @@ struct ReaderWebView: UIViewRepresentable {
             try {
                 var overlay = document.querySelector('.viewport-edge-right');
                 if (!overlay) return;
-                const perPage = getPerPage();
+                const perPage = window.innerWidth;
                 const totalWidth = getTotalWidth();
                 const x = getScrollLeft();
                 const atLast = (x + perPage) >= (totalWidth - 1);
@@ -3219,23 +3251,10 @@ struct ReaderWebView: UIViewRepresentable {
 
         function collectSplittableBlocks(root) {
             if (!root) { return []; }
-            var all = Array.prototype.slice.call(root.querySelectorAll('p, li, blockquote, dd, dt'));
-            var blocks = [];
-            for (var i = 0; i < all.length; i++) {
-                var el = all[i];
-                if (!isSplittableBlockElement(el)) { continue; }
-                var nested = false;
-                for (var j = 0; j < all.length; j++) {
-                    if (i === j) { continue; }
-                    if (all[j].contains(el)) {
-                        nested = true;
-                        break;
-                    }
-                }
-                if (nested) { continue; }
-                blocks.push(el);
-            }
-            return blocks;
+            const selector = 'p, li, blockquote, dd, dt';
+            return Array.from(root.querySelectorAll(selector)).filter(block =>
+                isSplittableBlockElement(block) && !block.parentElement.closest(selector)
+            );
         }
 
         function getBlockTextRange(block, segments) {
@@ -3303,9 +3322,7 @@ struct ReaderWebView: UIViewRepresentable {
             return s;
         }
 
-        function splitBlockAtDomOffset(block, splitOffset, segments) {
-            var tr = getBlockTextRange(block, segments);
-            if (!tr) { return false; }
+        function splitBlockAtDomOffset(block, splitOffset, segments, tr) {
             if (splitOffset <= tr.start || splitOffset >= tr.endExclusive) { return false; }
 
             var headProbe = extractTextFromOffsets(tr.start, splitOffset, segments);
@@ -3343,6 +3360,10 @@ struct ReaderWebView: UIViewRepresentable {
         }
 
         function splitBlockElementIfCrossPage(block, segments) {
+            // WebKit returns one fragment per occupied column for normal block boxes.
+            if (block.getClientRects().length === 1 && getComputedStyle(block).display !== 'contents') {
+                return false;
+            }
             var tr = getBlockTextRange(block, segments);
             if (!tr) { return false; }
 
@@ -3368,7 +3389,7 @@ struct ReaderWebView: UIViewRepresentable {
             if (splitOffset === null || splitOffset >= tr.endExclusive) { return false; }
             if (splitOffset <= firstNonWs) { return false; }
 
-            return splitBlockAtDomOffset(block, splitOffset, segments);
+            return splitBlockAtDomOffset(block, splitOffset, segments, tr);
         }
 
         function splitCrossPageParagraphsIfNeeded() {
@@ -3380,83 +3401,72 @@ struct ReaderWebView: UIViewRepresentable {
             for (var i = 0; i < blocks.length; i++) {
                 if (splitBlockElementIfCrossPage(blocks[i], segments)) {
                     splitCount += 1;
+                    segments = buildTextSegments();
                 }
-                segments = buildTextSegments();
             }
             return splitCount;
         }
 
-        function computePageCount(shouldNotify) {
-            const totalWidth = getTotalWidth();
-            const perPage = getPerPage();
-            const pages = Math.max(1, Math.ceil(totalWidth / perPage));
-            if (shouldNotify !== false) {
-                try { window.webkit.messageHandlers.pageMetrics.postMessage({ type: 'pageCount', value: pages }); } catch (e) {}
+        function firstReadingOffset(page) {
+            const segments = buildTextSegments();
+            const root = getReaderBookRoot();
+            const words = segments.filter(segment => root.contains(segment.node) && segment.node.textContent.trim());
+            // A text node may span several pages. Find the first such node, then the character.
+            let low = 0;
+            let high = words.length;
+            while (low < high) {
+                const mid = Math.floor((low + high) / 2);
+                const segment = words[mid];
+                const last = segment.start + segment.node.textContent.trimEnd().length - 1;
+                if (estimatePageIndexForOffset(last, segments) < page) { low = mid + 1; }
+                else { high = mid; }
             }
-            updateEdgeOverlay();
-            return pages;
-        }
-        
-        function applyPagination() {
-            if (isApplyingPaginationLayout) {
-                return computePageCount(true);
-            }
-
-            isApplyingPaginationLayout = true;
-            const originalPerPage = getPerPage();
-            const originalScrollLeft = getScrollLeft();
-            const originalPageIndex = Math.max(
-                0,
-                Math.round(originalScrollLeft / Math.max(1, originalPerPage))
+            if (low >= words.length) { return null; }
+            const segment = words[low];
+            const content = segment.node.textContent;
+            return findFirstOffsetOnOrAfterPage(
+                segment.start + content.length - content.trimStart().length,
+                segment.start + content.trimEnd().length - 1, page, segments
             );
-            var finalPages = 1;
+        }
 
+        function applyPagination(columns, requestedPage, anchor) {
+            if (isApplyingPaginationLayout) { return; }
+            clearTimeout(resizeTimer);
+            isApplyingPaginationLayout = true;
+            pagesPerSpread = columns;
+            document.documentElement.dataset.columns = String(columns);
             try {
                 // 始终禁用原生横向滚动，翻页只通过程序控制 scrollToPage。
                 setHorizontalOverflowMode('hidden', 'applyPagination');
 
                 removeInjectedPageTopSpacers();
                 resetGeneratedContinuations();
-                void document.body.offsetWidth;
-
-                computePageCount(false);
-                void document.body.offsetWidth;
-
-                var maxSplitRounds = 3;
-                for (var splitRound = 0; splitRound < maxSplitRounds; splitRound++) {
-                    var splits = splitCrossPageParagraphsIfNeeded();
-                    void document.body.offsetWidth;
-                    computePageCount(false);
-                    if (splits === 0) { break; }
+                for (let round = 0; round < 3; round++) {
+                    if (!splitCrossPageParagraphsIfNeeded()) { break; }
                 }
 
-                finalPages = computePageCount(true);
-            } catch (e) {
-                finalPages = computePageCount(true);
+                // Each fragment is one printed page, including a short first or final page.
+                // Extend only the scroll area to let an odd final page sit on the left.
+                const book = getReaderBookRoot();
+                measuredPages = Math.max(1, book.getClientRects().length);
+                const spreadWidth = Math.ceil(measuredPages / columns) * window.innerWidth;
+                document.getElementById('reader-spread-end').style.left = (spreadWidth - 1) + 'px';
+                const fromText = anchor == null ? null : estimatePageIndexForOffset(anchor, buildTextSegments());
+                displayedPage = firstPageOfSpread(Math.min(fromText ?? requestedPage, measuredPages - 1));
+                setScrollLeft(displayedPage * getPerPage(), false, 'applyPagination');
+                readingOffset = anchor ?? firstReadingOffset(displayedPage);
+                window.webkit.messageHandlers.pageMetrics.postMessage({
+                    type: 'layout', value: measuredPages, columns: columns, page: displayedPage, offset: readingOffset
+                });
             } finally {
                 isApplyingPaginationLayout = false;
             }
-
-            const clampedPageIndex = Math.max(0, Math.min(originalPageIndex, Math.max(0, finalPages - 1)));
-            setScrollLeft(clampedPageIndex * getPerPage(), false, 'applyPagination.restorePage');
-            updateEdgeOverlay();
-            return finalPages;
         }
-        
+
         function setScrollLeft(x, animated, sourceTag) {
             withSelectionHardLockTemporarilyDisabled(function() {
-                // 直接针对窗口滚动（与CSS overflow: auto 设置一致）
-                try {
-                    if (animated) {
-                        window.scrollTo({ left: x, top: 0, behavior: 'smooth' });
-                    } else {
-                        window.scrollTo(x, 0);
-                    }
-                } catch (e) {}
-                // 兜底设置常见滚动宿主
-                try { if (!animated && document.scrollingElement) { document.scrollingElement.scrollLeft = x; document.scrollingElement.scrollTop = 0; } } catch (e) {}
-                try { if (!animated && document.documentElement) { document.documentElement.scrollLeft = x; document.documentElement.scrollTop = 0; } } catch (e) {}
-                try { if (!animated && document.body) { document.body.scrollLeft = x; document.body.scrollTop = 0; } } catch (e) {}
+                window.scrollTo({ left: x, top: 0, behavior: animated ? 'smooth' : 'instant' });
             }, sourceTag);
             // 更新右缘覆盖层显示状态
             if (animated) {
@@ -3467,16 +3477,19 @@ struct ReaderWebView: UIViewRepresentable {
         }
 
         function scrollToPage(index, animated, sourceTag) {
-            const perPage = getPerPage();
-            const x = Math.max(0, Math.floor(index) * perPage);
-            setScrollLeft(x, animated, sourceTag);
+            const page = firstPageOfSpread(Math.min(index, measuredPages - 1));
+            setScrollLeft(page * getPerPage(), animated, sourceTag);
+            if (displayedPage !== page || readingOffset === null) {
+                displayedPage = page;
+                readingOffset = firstReadingOffset(page);
+            } else if (sourceTag !== 'nativePageTurn') {
+                return;
+            }
+            window.webkit.messageHandlers.pageMetrics.postMessage({
+                type: 'readingOffset', value: page, offset: readingOffset
+            });
         }
-        
-        window.addEventListener('load', function() {
-            applyPagination();
-            updateEdgeOverlay();
-        });
-        
+
         var selectionRectSyncScheduled = false;
         function syncSelectionRectAfterScrollIfNeeded() {
             if (isApplyingPaginationLayout) { return; }
@@ -3487,10 +3500,6 @@ struct ReaderWebView: UIViewRepresentable {
                 selectionRectSyncScheduled = false;
                 enforceSelectionLockedPageIfNeeded();
                 updateEdgeOverlay();
-                try {
-                    var current = Math.max(0, Math.round(getScrollLeft() / getPerPage()));
-                    window.webkit.messageHandlers.pageMetrics.postMessage({ type: 'currentPage', value: current });
-                } catch (e) {}
                 try {
                     const selection = window.getSelection ? window.getSelection() : null;
                     if (!selection || selection.rangeCount === 0) { return; }
@@ -3505,24 +3514,17 @@ struct ReaderWebView: UIViewRepresentable {
         window.addEventListener('scroll', syncSelectionRectAfterScrollIfNeeded, { passive: true });
         
         // 使用轻量防抖避免图片等资源异步加载时频繁重排导致的闪动
-        var resizeTimer = null;
-        function handleResize() {
-            const perPage = getPerPage();
-            const currentScroll = getScrollLeft();
-            const currentPage = Math.round(currentScroll / Math.max(perPage, 1));
-            
-            if (resizeTimer) {
-                clearTimeout(resizeTimer);
-            }
-            
+        function scheduleReaderReflow(columns) {
+            clearTimeout(resizeTimer);
+            pagesPerSpread = columns;
             resizeTimer = setTimeout(function() {
-                applyPagination();
-                scrollToPage(currentPage, false);
-                resizeTimer = null;
+                applyPagination(columns, displayedPage, readingOffset);
             }, 120);
         }
-        
-        window.addEventListener('resize', handleResize);
+
+        window.addEventListener('resize', function() {
+            if (document.documentElement.dataset.columns) { scheduleReaderReflow(pagesPerSpread); }
+        });
 
         function findHighlightAncestor(node) {
             let current = node;
@@ -3702,21 +3704,16 @@ struct ReaderWebView: UIViewRepresentable {
             if (!segments || segments.length === 0) { return null; }
             const target = Math.max(0, offset);
 
-            for (let i = 0; i < segments.length; i += 1) {
-                const segment = segments[i];
-                if (target < segment.end) {
-                    return { node: segment.node, offset: Math.max(0, target - segment.start) };
-                }
-                if (target === segment.end) {
-                    if (preferNextOnBoundary && i + 1 < segments.length) {
-                        return { node: segments[i + 1].node, offset: 0 };
-                    }
-                    return { node: segment.node, offset: segment.length };
-                }
+            let low = 0;
+            let high = segments.length - 1;
+            while (low < high) {
+                const mid = Math.floor((low + high) / 2);
+                const end = segments[mid].end;
+                if (target > end || (preferNextOnBoundary && target === end)) { low = mid + 1; }
+                else { high = mid; }
             }
-
-            const last = segments[segments.length - 1];
-            return { node: last.node, offset: last.length };
+            const segment = segments[low];
+            return { node: segment.node, offset: Math.min(segment.length, target - segment.start) };
         }
 
         function findWordEndOffset(startOffset, segments) {
@@ -4262,7 +4259,7 @@ struct ReaderWebView: UIViewRepresentable {
                 if (nextPageOffset === null || nextPageOffset <= currentPage) {
                     return { success: false, reason: 'next-page-unresolved' };
                 }
-                const nextPage = Math.min(totalPages - 1, nextPageOffset);
+                const nextPage = firstPageOfSpread(Math.min(totalPages - 1, nextPageOffset));
 
                 continuedSelectionAnchorOffset = payload.start;
                 continuedSelectionNativeStartOffset = nativePayload.start;
@@ -4302,6 +4299,9 @@ struct ReaderWebView: UIViewRepresentable {
         function getPageForTextOffset(offset) {
             console.log('[HighlightNav JS] getPageForTextOffset called, offset=' + offset);
             var segments = buildTextSegments();
+            if (pagesPerSpread > 1) {
+                return firstPageOfSpread(estimatePageIndexForOffset(offset, segments) ?? 0);
+            }
             console.log('[HighlightNav JS] segments count=' + segments.length + ', total chars=' + (segments.length > 0 ? segments[segments.length - 1].end : 0));
             var boundary = locateOffsetBoundary(offset, segments, true);
             if (!boundary) {

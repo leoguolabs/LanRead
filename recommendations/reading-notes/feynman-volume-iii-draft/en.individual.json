@@ -1,0 +1,452 @@
+{
+  "workID": "OL514630W",
+  "volume": 3,
+  "language": "en",
+  "status": "working-draft",
+  "coverage": "Based on prior chapter reading notes and spot checks of the official contents and chapters 11, 17 and 21; this writer has not reread all chapters. Figures, numerical tables and detailed derivations have not been individually verified.",
+  "chapters": [
+    {
+      "chapterTitle": "Volume III, Chapter 1: Quantum behavior",
+      "keywords": [
+        "double slit",
+        "electron detection",
+        "amplitude",
+        "path information"
+      ],
+      "inspectionQuestions": [
+        "How does one electron detection differ from the distribution of many?",
+        "How does recording a path change the arrangement?"
+      ],
+      "keySentences": [
+        "A single detection leaves a localized mark.",
+        "Indistinguishable path amplitudes are added before finding probability.",
+        "A path-recording apparatus changes the conditions for interference."
+      ],
+      "aiNarrative": "Feynman compares bullets, water waves and electrons sent toward two holes. Each electron detection leaves one localized mark. Accumulated marks form an interference distribution. The apparatus is a thought experiment designed to clarify the question.\n\nWhen the paths cannot be distinguished, add the complex amplitudes and then take the squared magnitude. Adding the two single-slit probabilities does not predict the double-slit interference pattern. The comparison is not merely about whether impacts arrive one at a time. The distribution changes when information about the alternatives is available in the physical record.\n\nAn apparatus that leaves distinguishable path records changes the situation. A movable screen also illustrates position–momentum uncertainty. Follow the changes to the complete arrangement instead of treating every measurement effect as a literal collision with light. Keeping the complete arrangement in view prevents a misleading explanation that attributes every loss of interference to a literal impact from a photon.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 2: The wave and particle viewpoints",
+      "keywords": [
+        "wavelength",
+        "momentum",
+        "diffraction",
+        "uncertainty"
+      ],
+      "inspectionQuestions": [
+        "Why does narrowing a slit broaden the diffraction pattern?",
+        "How can uncertainty help estimate hydrogen’s size?"
+      ],
+      "keySentences": [
+        "Momentum is related to wave number.",
+        "Localization accompanies a broader momentum distribution.",
+        "The hydrogen estimate is an approximate argument about scale."
+      ],
+      "aiNarrative": "Constrain where a particle passes through a slit and its diffraction pattern spreads sideways. The relation between wavelength and momentum connects the narrower position range with a wider range of transverse momenta.\n\nLayers of atoms in a crystal can diffract particle waves. The scattering angle depends on wavelength and the spacing between planes, allowing an otherwise hidden structure to leave a measurable pattern. The estimate balances the cost of confining an electron against the attraction to the nucleus. It gives an order of magnitude, not a replacement for solving the bound-state problem.\n\nFeynman balances rough kinetic and potential energy estimates to find the scale of hydrogen, then connects discrete energy differences with spectral lines. This estimate is not a full solution. He also cautions against using quantum uncertainty casually to explain free will. Only transitions compatible with the relevant selection rules contribute to a particular spectral line; the simple energy estimate does not provide all transition strengths.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 3: Probability amplitudes",
+      "keywords": [
+        "probability amplitude",
+        "successive events",
+        "scattering",
+        "exchange"
+      ],
+      "inspectionQuestions": [
+        "How are amplitudes for successive steps combined?",
+        "When are probabilities added separately?"
+      ],
+      "keySentences": [
+        "Amplitudes for successive steps are multiplied.",
+        "Amplitudes for indistinguishable alternatives are added.",
+        "Exchange of identical particles can change the sign."
+      ],
+      "aiNarrative": "Feynman uses screens and Dirac notation to organize the basic operations. Multiply amplitudes for successive steps, then add amplitudes for alternative routes that cannot be distinguished.\n\nA scattered photon or flipped nucleus can leave different final records. In that case the outcomes are distinguishable, and their probabilities are added separately. The distinction concerns the final physical records, not simply whether someone happens to look. For identical alpha particles the exchange contributions add. For identical electrons with the same spin they subtract, illustrating how particle identity changes the calculation.\n\nExchanging identical particles adds another possible route. The chapter compares alpha particles with electrons of the same spin: exchange terms may add or subtract. Unpolarized electrons require separate consideration of spin cases.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 4: Identical particles",
+      "keywords": [
+        "bosons",
+        "fermions",
+        "exchange symmetry",
+        "exclusion"
+      ],
+      "inspectionQuestions": [
+        "What happens to amplitudes when identical particles are exchanged?",
+        "How does exclusion help explain atomic shells?"
+      ],
+      "keySentences": [
+        "Bosons and fermions have different exchange signs.",
+        "Fermion exclusion affects electron arrangements.",
+        "Bosonic occupation enhancement is related to stimulated emission."
+      ],
+      "aiNarrative": "Exchanging two identical particles need not produce a distinguishable outcome. Feynman develops the scattering amplitudes for the two cases, where the exchanged contribution has a plus or minus sign.\n\nAntisymmetry for fermions leads to the exclusion principle. The comparison of helium and lithium shows why an additional electron cannot simply occupy the same state as another identical electron. The comparison of electron arrangements depends on the complete quantum state, including spin. It does not say that no two electrons can ever share a spatial orbital.\n\nOccupation by bosons enhances certain processes, including stimulated emission. The lecture’s statement that only helium-4 becomes superfluid belongs to its historical setting. Helium-3 superfluidity was discovered later and involves paired fermions.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 5: Spin one",
+      "keywords": [
+        "spin one",
+        "filter",
+        "basis",
+        "coherence"
+      ],
+      "inspectionQuestions": [
+        "Why can turning the apparatus change the probabilities at its exits?",
+        "How can recombining all paths restore the original result?"
+      ],
+      "keySentences": [
+        "A spin-one state is described by three amplitudes in a chosen basis.",
+        "Selecting one path can change later outcomes.",
+        "Coherent recombination requires the phases of all paths."
+      ],
+      "aiNarrative": "Imagine a Stern–Gerlach apparatus dividing spin-one particles among three exits. For a chosen direction those outcomes form a basis. Turn the apparatus and the same state has three amplitudes in a new basis.\n\nBlock two intermediate exits and later measurements change. Keep all three paths coherent and recombine them appropriately, and the original result can be restored. The intermediate apparatus matters even though the final measurement looks familiar. Keeping all exits open is not enough on its own: the relative phases must survive the separation and recombination.\n\nThe three amplitudes form a vector, and matrices describe apparatus and basis changes. A random mixture is not the same as a coherent superposition with definite relative phases. Later interference can distinguish them.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 6: Spin one-half",
+      "keywords": [
+        "spin one-half",
+        "rotation matrix",
+        "half-angle",
+        "phase"
+      ],
+      "inspectionQuestions": [
+        "Why does one full turn give a common minus sign?",
+        "How do common and relative phases affect measurements?"
+      ],
+      "keySentences": [
+        "A spin-half state has two amplitudes.",
+        "A matrix relates amplitudes in rotated bases.",
+        "A common minus sign leaves an isolated probability unchanged."
+      ],
+      "aiNarrative": "A spin-half particle has two basis states along a chosen direction. Turn the measurement direction and a two-by-two matrix relates the old amplitudes to the new. Successive rotations must be composed in the order performed.\n\nWith a suitable phase convention, the transformation contains half the rotation angle. One full turn changes the sign of both amplitudes. Their common minus sign leaves an isolated probability unchanged. The half-angle factors depend on a phase convention, but measurable predictions do not. The common sign after a complete turn can become relevant when compared with another coherent path.\n\nThat does not make every phase disposable. Relative phase between components can affect a later interference experiment. Examples with different measurement axes help the reader follow the transformation. For example, a particle prepared along one axis can be measured along another; the matrix gives amplitudes whose squared magnitudes give the possible outcomes.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 7: Amplitudes in time",
+      "keywords": [
+        "time phase",
+        "energy",
+        "tunneling",
+        "spin precession"
+      ],
+      "inspectionQuestions": [
+        "How can a definite-energy state acquire phase while its probability stays fixed?",
+        "How does a decaying amplitude inside a barrier relate to tunneling?"
+      ],
+      "keySentences": [
+        "A definite-energy state can retain constant probability.",
+        "Relative phases of different energies can produce beats.",
+        "A decaying barrier amplitude can leave a transmission probability."
+      ],
+      "aiNarrative": "A state with definite energy acquires phase over time. Its own probability can remain constant. Superpose two states with different energies and the changing relative phase can produce beats.\n\nFeynman connects temporal phase with spatial waves and then considers a barrier. An amplitude decays inside it, yet a nonzero amplitude may remain on the other side. Alpha decay illustrates the tunneling idea. A localized wave packet brings energy and momentum into the discussion through its time and space phases. Its group velocity describes the packet under the conditions used in the lecture.\n\nIn a magnetic field, spin components accumulate phase at different rates. Together they produce precession. The lecture connects this phase evolution with measuring the magnetic moment of a muon.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 8: The Hamiltonian matrix",
+      "keywords": [
+        "state vector",
+        "basis",
+        "Hamiltonian",
+        "ammonia"
+      ],
+      "inspectionQuestions": [
+        "How does a Hamiltonian determine time evolution?",
+        "Why are the two ammonia configurations connected?"
+      ],
+      "keySentences": [
+        "A state can be represented by amplitudes in a chosen basis.",
+        "A Hermitian Hamiltonian preserves total probability.",
+        "A two-state ammonia model shows tunneling and energy splitting."
+      ],
+      "aiNarrative": "Feynman arranges amplitudes as components of a state vector and uses Dirac notation for bases and operators. The useful basis depends on the problem and its approximations. Changing the representation must preserve observable predictions.\n\nConnecting small time steps leads to an evolution equation governed by the Hamiltonian matrix. Its Hermitian property ensures that the total probability is preserved. An initially localized ammonia configuration is a combination of energy states. Their different phases evolve and can make the probability of finding nitrogen on either side oscillate.\n\nIn a two-state ammonia model, nitrogen can lie on either side of the plane of three hydrogen atoms. Tunneling couples the configurations. Symmetric and antisymmetric combinations have different energies, so an initially localized state changes with time. The familiar analogy with coupled pendulums helps picture the oscillation, while the energy splitting is quantum.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 9: The ammonia maser",
+      "keywords": [
+        "ammonia",
+        "level selection",
+        "resonant cavity",
+        "stimulated emission"
+      ],
+      "inspectionQuestions": [
+        "How are higher-energy ammonia molecules selected?",
+        "Why is sending molecules into a cavity insufficient by itself?"
+      ],
+      "keySentences": [
+        "An electric field can help select energy states.",
+        "A resonant field drives transitions and exchanges energy.",
+        "Lower-state molecules absorb, so selection or pumping matters."
+      ],
+      "aiNarrative": "The energy difference between ammonia’s two combinations corresponds to a microwave frequency. Electric fields shift the levels differently. A field gradient can help select molecules in the higher-energy state.\n\nIn a resonant cavity, an oscillating field can drive transitions. Higher-state molecules can deliver energy to the electromagnetic field, while lower-state molecules can absorb it. Their populations therefore matter. The field gradient is part of state selection. Without a suitable population of upper-state molecules, absorption by lower-state molecules can offset the energy supplied to the field.\n\nTransit time and the shape of the field affect the response. Feynman uses the width near resonance to discuss frequency precision, then connects the apparatus with absorption and stimulated emission more generally.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 10: Other two-state systems",
+      "keywords": [
+        "bonding",
+        "antibonding",
+        "molecule",
+        "spin resonance"
+      ],
+      "inspectionQuestions": [
+        "How can two-state methods describe both electrons and spins?",
+        "What limits a simplified molecular model?"
+      ],
+      "keySentences": [
+        "Coupled states form combinations with different energies.",
+        "Simplified molecular models have a limited range.",
+        "A transverse oscillating field can drive spin resonance."
+      ],
+      "aiNarrative": "For one electron shared between two distant protons, begin with states localized near either proton. Coupling produces bonding and antibonding combinations with different energies. The approximation has different limits at different distances.\n\nFeynman also discusses benzene, dye absorption and an exchange picture of nuclear force. These examples show how the same mathematics can enter different problems. They do not amount to a complete molecular or nuclear theory. The shared-electron picture is a simplified approximation, not a complete account at all distances. Near equilibrium other effects matter, and at very large separation polarization becomes important.\n\nA spin-half particle in a magnetic field is another two-state system. A transverse oscillating field can drive transitions, while relative phase evolution helps explain spin precession. Benzene and dyes illustrate how spreading an electron over several locations changes energy levels and absorption, with assumptions that must be checked for each molecule.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 11: More two-state systems",
+      "keywords": [
+        "Pauli matrices",
+        "polarization",
+        "neutral kaons",
+        "mixing"
+      ],
+      "inspectionQuestions": [
+        "How do Pauli matrices organize two-state calculations?",
+        "What time-dependent behavior do neutral kaons illustrate?"
+      ],
+      "keySentences": [
+        "Pauli matrices provide a compact two-state representation.",
+        "Polarization bases retain relative phase information.",
+        "Neutral kaons illustrate mixing, decay and interference."
+      ],
+      "aiNarrative": "Feynman uses the identity and Pauli matrices to organize two-by-two matrices and spin operations. Ammonia and other systems can share the mathematical form without the molecule literally rotating like a spatial spin.\n\nLinear and circular photon polarization provide another choice of basis. The amplitudes change when the representation changes, but relative phases still carry information about polarization. The same chapter extends the Hamiltonian method beyond two states. Degenerate energy levels need particular care when choosing stationary states and applying symmetry.\n\nNeutral kaon mixing and decay illustrate interference between short- and long-lived components. The lecture’s treatment of matter–antimatter symmetry reflects a historical approximation. Later experiments established CP violation.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 12: Hyperfine splitting in hydrogen",
+      "keywords": [
+        "electron spin",
+        "proton spin",
+        "hyperfine structure",
+        "21-centimeter line"
+      ],
+      "inspectionQuestions": [
+        "How can electron and proton spins combine?",
+        "How does the 21-centimeter line help astronomers observe hydrogen?"
+      ],
+      "keySentences": [
+        "Electron and proton spins combine to total spin one or zero.",
+        "Their interaction splits the corresponding energies.",
+        "An applied magnetic field changes the levels further."
+      ],
+      "aiNarrative": "Hydrogen has one electron, but the electron and proton spins must be considered together. Two spin-half components form three total-spin-one states and one total-spin-zero state.\n\nTheir spin interaction separates the energies slightly. A transition between the resulting levels corresponds to radiation of roughly 21 centimeters. Astronomers use the line to study neutral hydrogen and its motion through frequency shifts. The three spin-one states and one spin-zero state form four combinations of the electron and proton spins. Their splitting connects a microscopic interaction to an astronomical observation.\n\nAn applied magnetic field splits the levels further and mixes some states. At strong fields the description approaches separate electron and proton spin orientations. Historical comparisons of measurement precision belong to their period. The separation is small compared with ordinary electronic energies, yet its radiation can travel through space and serve as a probe of atomic hydrogen.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 13: Propagation in a crystal lattice",
+      "keywords": [
+        "lattice hopping",
+        "energy band",
+        "effective mass",
+        "hole"
+      ],
+      "inspectionQuestions": [
+        "How do localized lattice states combine into extended waves?",
+        "Why can a missing electron behave as a hole?"
+      ],
+      "keySentences": [
+        "Hopping between neighboring sites can form a band.",
+        "An effective mass describes wave packets near a band minimum.",
+        "An impurity can scatter waves or create a localized state."
+      ],
+      "aiNarrative": "Imagine an electron localized at a lattice site and able to hop to its neighbors. Connecting amplitudes across the sites produces waves extended through the crystal and a range of allowed energies.\n\nNear a band minimum, an effective mass describes the motion of a wave packet. In three dimensions the response can depend on direction. A missing electron in a filled band can be described through its contribution as a positively charged hole. A wave packet near a band minimum responds approximately as if it had an effective mass. In three dimensions that response can depend on direction rather than one universal number.\n\nAn impurity can scatter a traveling wave or create a localized state outside the band. The lecture’s biological excitation examples include historical hypotheses, not conclusions established by this model.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 14: Semiconductors",
+      "keywords": [
+        "electrons",
+        "holes",
+        "doping",
+        "p–n junction",
+        "transistor"
+      ],
+      "inspectionQuestions": [
+        "How can light or heat change carrier populations?",
+        "Why does a p–n junction develop a built-in field?"
+      ],
+      "keySentences": [
+        "Excitation can create electrons and holes.",
+        "Donors and acceptors change carrier populations.",
+        "Junctions and transistors use fields and carrier transport."
+      ],
+      "aiNarrative": "Light, heat or other energy can excite an electron across a band gap and leave a hole. Creation and recombination are related at equilibrium. Scattering also limits the motion of carriers.\n\nDonor and acceptor impurities change the populations of electrons and holes. When p-type and n-type materials meet, diffusion redistributes charge and creates a built-in electric field. That field can separate carriers produced by light. The built-in field separates light-generated carriers, but a junction at equilibrium is not a perpetual source of current. Forward and reverse bias change the balance of carrier flow.\n\nThe junction responds differently to forward and reverse bias. In a bipolar transistor, a thin base allows many injected carriers to reach the collector and supports amplification. Historical device and scattering details should not be generalized to every modern semiconductor. A junction at equilibrium does not supply continuous useful current by itself. Applied bias changes the flow conditions, and illumination can generate carriers for the internal field to separate.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 15: The independent-particle approximation",
+      "keywords": [
+        "spin wave",
+        "magnon",
+        "molecular orbital",
+        "approximation"
+      ],
+      "inspectionQuestions": [
+        "How can one reversed spin travel along a magnetic chain?",
+        "When does treating excitations as independent fail?"
+      ],
+      "keySentences": [
+        "A flipped spin can form a traveling spin wave.",
+        "Nearby excitations can interact.",
+        "A finite electron ring can approximate aspects of a molecule."
+      ],
+      "aiNarrative": "Imagine a chain of magnetic atoms with one spin reversed. The change can propagate as a spin wave. A quantum of this excitation is called a magnon.\n\nTwo excitations can interact when they are close. Treating them as independent particles is therefore a conditional approximation, not proof that the interaction has vanished. The ring model makes electron delocalization and level splitting visible. Neglecting electron repulsion is a substantial approximation, so fitted parameters should not be read as exact.\n\nFeynman also places electrons on a finite six-site ring to discuss bonding and absorption in benzene. Ignoring electron repulsion affects model parameters. Filled shells offer a starting picture of stability in atoms, molecules and nuclei. Filled-shell arguments also appear in the discussion of nuclei, but they are a starting approximation rather than proof that the particles cease interacting.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 16: The dependence of amplitudes on position",
+      "keywords": [
+        "wave function",
+        "probability density",
+        "Fourier transform",
+        "boundary conditions"
+      ],
+      "inspectionQuestions": [
+        "How are position and momentum descriptions related?",
+        "Why do interacting particles generally need a joint wave function?"
+      ],
+      "keySentences": [
+        "The squared wave-function magnitude gives probability density.",
+        "Fourier transformation connects position and momentum representations.",
+        "Boundary conditions affect the allowed solutions."
+      ],
+      "aiNarrative": "A lattice-hopping model motivates the Schrödinger equation in continuous space. The squared magnitude of the position wave function gives the probability density for finding the particle nearby.\n\nA Fourier transform connects position and momentum representations. A more localized position distribution generally accompanies a broader momentum distribution. A Gaussian packet reaches the corresponding uncertainty bound. The lattice argument motivates a continuum equation rather than proving every system obeys the same free-particle form. A potential and boundary conditions must be specified for a particular problem.\n\nTwo interacting particles generally require a joint wave function rather than separate independent functions. The chapter’s bound and scattering examples have different spectral forms. Bound-state energies in the chapter’s example are discrete, whereas its scattering solutions form a continuum. Both conclusions depend on the chosen problem and boundaries.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 17: Symmetry and conservation laws",
+      "keywords": [
+        "symmetry transformation",
+        "conservation",
+        "parity",
+        "angular momentum"
+      ],
+      "inspectionQuestions": [
+        "How does symmetry help explain conservation?",
+        "How can decay directions test parity?"
+      ],
+      "keySentences": [
+        "A symmetry compatible with evolution can preserve its character.",
+        "Translations and rotations connect with conserved quantities.",
+        "Parity is not conserved in every interaction."
+      ],
+      "aiNarrative": "Feynman asks whether a transformation is compatible with a system’s time evolution. When it is, a corresponding symmetry property can be preserved.\n\nTranslations in time and space and rotations connect with energy, momentum and angular momentum. Spatial inversion concerns parity, but parity cannot be assumed conserved in every interaction. In the lambda-decay example, rotational symmetry constrains the angular distribution. Its measured asymmetry provides evidence about parity instead of treating the symmetry as an assumption.\n\nThe proton directions in decay of polarized lambda particles provide a test. The lecture’s treatment of neutrinos as massless was a historical approximation. Later evidence from neutrino oscillations requires that account to be revised.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 18: Angular momentum",
+      "keywords": [
+        "rotation",
+        "polarization",
+        "positronium",
+        "angular momentum addition"
+      ],
+      "inspectionQuestions": [
+        "How can symmetry constrain photon emission?",
+        "Does correlation permit faster-than-light communication?"
+      ],
+      "keySentences": [
+        "Rotation and parity can constrain emission.",
+        "Spin-zero positronium can produce polarization-correlated photons.",
+        "Angular momenta combine according to definite rules."
+      ],
+      "aiNarrative": "Rotational symmetry and parity can constrain the polarization of light emitted or scattered by an atom. Feynman connects these rules with measurable angular distributions in specific examples.\n\nSpin-zero positronium can annihilate into two photons moving in opposite directions. Their polarization outcomes are correlated. Symmetry restricts the corresponding two-photon decay of the spin-one state. For the spin-one positronium state, symmetry forbids the corresponding two-photon channel; its main decay is into three photons. The distinction concerns the complete photon state.\n\nCorrelation does not provide a way to send controllable faster-than-light signals. The lecture also combines spin one with spin one-half, using angular-momentum addition rules to find the possible totals.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 19: The hydrogen atom and periodic table",
+      "keywords": [
+        "hydrogen",
+        "energy levels",
+        "spherical harmonics",
+        "electron shells"
+      ],
+      "inspectionQuestions": [
+        "Which approximations make the hydrogen problem tractable?",
+        "How can electron shells help explain periodic trends?"
+      ],
+      "keySentences": [
+        "Ideal hydrogen has discrete bound energies.",
+        "Radial nodes and angular patterns distinguish states.",
+        "Interactions require further work for many-electron atoms."
+      ],
+      "aiNarrative": "Fix the proton, neglect spin and make a nonrelativistic approximation. The Schrödinger equation for the electron in the Coulomb field gives bound states. Normalizability selects discrete energies.\n\nRadial nodes and spherical harmonics describe different spatial patterns. Within this approximation the energy depends on the principal quantum number. Omitted corrections alter some degeneracies. Electron interactions make many-electron atoms a substantially harder problem.\n\nFeynman uses exclusion and a mean-field picture to sketch electron shells, periodic trends and bond directions. Interactions among many electrons introduce important exceptions. This sketch is not a quantitative replacement for modern chemistry.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 20: Operators",
+      "keywords": [
+        "operator",
+        "expectation value",
+        "commutator",
+        "variational method"
+      ],
+      "inspectionQuestions": [
+        "Why does the order of position and momentum operators matter?",
+        "What follows when average values resemble classical equations?"
+      ],
+      "keySentences": [
+        "An operator can be represented by matrices or differential rules.",
+        "The position–momentum commutator is nonzero.",
+        "A trial wave function can give an upper bound on ground-state energy."
+      ],
+      "aiNarrative": "An operator is a rule acting on a quantum state. In a chosen basis it can be represented by a matrix; in position representation it can appear as a differential operation. Expectation values connect the state with observables.\n\nPosition multiplies by a coordinate, while momentum involves differentiation. Changing their order changes the result. The position–momentum commutator expresses that difference. The variational upper bound concerns the ground-state energy for a suitable normalized trial state. It is a bound, not a guarantee that an arbitrary trial function gives a close estimate.\n\nEquations for expectation values can resemble relations for velocity and Newton’s law. This connects averages with classical expressions. It does not establish a definite classical trajectory for every microscopic particle.",
+      "estimatedMinutes": 6,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Volume III, Chapter 21: A seminar on superconductivity",
+      "keywords": [
+        "vector potential",
+        "superconductivity",
+        "flux quantization",
+        "Josephson effect"
+      ],
+      "inspectionQuestions": [
+        "How does quantum phase relate to flux in a superconducting ring?",
+        "How does phase difference affect current through a weak link?"
+      ],
+      "keySentences": [
+        "The vector potential enters the phase and equation for a charged particle.",
+        "A simplified model describes screening and flux quantization.",
+        "Josephson current through a weak link depends on phase difference."
+      ],
+      "aiNarrative": "The final lecture takes the form of a research seminar and considers the Schrödinger equation in a magnetic field. Electromagnetic vector potential enters a charged particle’s phase. Canonical and kinetic momentum need to be distinguished.\n\nA macroscopic pair-amplitude model for conventional superconductors describes magnetic screening and finite penetration in the Meissner effect. Phase winding around a ring connects with flux quantization using the Cooper-pair charge.\n\nA weak link between superconductors can carry Josephson current that depends on phase difference. Applied voltage changes that phase over time, and two links can interfere as flux varies. This model has explicit approximations and is not a complete theory of every superconductor.",
+      "estimatedMinutes": 6,
+      "structure": []
+    }
+  ],
+  "volumeSummary": "One electron detection leaves one mark, yet many marks can build an interference pattern. Volume III starts from that challenge to everyday intuition and introduces quantum amplitudes, phases and states. It asks how an experimental arrangement affects which alternatives can be distinguished.\n\nFeynman connects the mathematics with spin filters, an ammonia maser and hydrogen’s spectral line. He then takes related tools into crystals, semiconductors, symmetry and superconductivity. Three questions help orient the reader: what state is prepared, what interaction occurs, and what can finally be measured?\n\nThe lectures reflect the science of their time. Statements about neutrinos, CP symmetry and some material models need to be read alongside later discoveries. Two-state systems, lattices and superconductors are treated with explicit approximations. Understanding those conditions matters before applying a result to a new situation."
+}

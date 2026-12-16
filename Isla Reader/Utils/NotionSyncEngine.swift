@@ -22,6 +22,7 @@ struct NotionSyncPayload: Codable, Sendable {
     let highlightText: String?
     let noteContent: String?
     let eventDate: Date
+    var highlightChanges: [NotionHighlightChange]?
 }
 
 struct NotionSyncBookMetadata: Equatable, Sendable {
@@ -62,11 +63,11 @@ protocol NotionBookSyncing: Sendable {
 }
 
 protocol NotionContentAppending: Sendable {
-    func replaceHighlightsAndNotes(_ snapshots: [NotionHighlightSnapshot], to pageID: String) async throws
+    func syncHighlightsAndNotes(for bookID: String, changes: [NotionHighlightChange]?, to pageID: String) async throws
 }
 
 protocol NotionHighlightSnapshotStoring: Sendable {
-    func fetchSnapshots(for bookID: String) throws -> [NotionHighlightSnapshot]
+    func fetchSnapshots(for bookID: String, ids: Set<UUID>?) throws -> [NotionHighlightSnapshot]
 }
 
 extension NotionBookSyncer: NotionBookSyncing {}
@@ -81,14 +82,18 @@ final class CoreDataNotionHighlightSnapshotStore: @unchecked Sendable, NotionHig
         self.container = container
     }
 
-    func fetchSnapshots(for bookID: String) throws -> [NotionHighlightSnapshot] {
+    func fetchSnapshots(for bookID: String, ids: Set<UUID>?) throws -> [NotionHighlightSnapshot] {
         try performOnBackgroundContext { context in
             guard let bookUUID = UUID(uuidString: bookID) else {
                 return []
             }
 
             let request: NSFetchRequest<Highlight> = Highlight.fetchRequest()
-            request.predicate = NSPredicate(format: "book.id == %@", bookUUID as CVarArg)
+            var predicates = [NSPredicate(format: "book.id == %@", bookUUID as CVarArg)]
+            if let ids {
+                predicates.append(NSPredicate(format: "id IN %@", Array(ids)))
+            }
+            request.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: predicates)
 
             let highlights: [Highlight] = try context.fetch(request)
             let snapshots: [NotionHighlightSnapshot] = highlights.compactMap { highlight -> NotionHighlightSnapshot? in
@@ -102,14 +107,13 @@ final class CoreDataNotionHighlightSnapshotStore: @unchecked Sendable, NotionHig
                 let readingLocation = self.decodeReadingLocation(from: highlight.startPosition)
 
                 return NotionHighlightSnapshot(
+                    id: highlight.id,
                     highlightText: text,
                     noteText: normalizedNote,
                     chapter: self.normalize(highlight.chapter),
                     createdAt: createdAt,
                     updatedAt: updatedAt,
-                    readingLocation: readingLocation,
-                    highlightDate: createdAt,
-                    noteDate: normalizedNote == nil ? nil : updatedAt
+                    readingLocation: readingLocation
                 )
             }
 
@@ -355,7 +359,6 @@ actor NotionSyncQueueProcessor {
     private let queueStore: NotionSyncQueueStoring
     private let bookSyncer: NotionBookSyncing
     private let blockAppender: NotionContentAppending
-    private let highlightSnapshotStore: NotionHighlightSnapshotStoring
     private let syncConfigStore: NotionSyncConfigStoring
     private let libraryRebuildHandler: LibraryRebuildHandler
 
@@ -374,7 +377,6 @@ actor NotionSyncQueueProcessor {
         queueStore: NotionSyncQueueStoring,
         bookSyncer: NotionBookSyncing = NotionBookSyncer(),
         blockAppender: NotionContentAppending = NotionPageBlockAppender(),
-        highlightSnapshotStore: NotionHighlightSnapshotStoring = CoreDataNotionHighlightSnapshotStore.shared,
         syncConfigStore: NotionSyncConfigStoring = CoreDataNotionSyncConfigStore.shared,
         debounceDelay: TimeInterval = 2,
         libraryRebuildRetryDelay: TimeInterval = 1,
@@ -387,7 +389,6 @@ actor NotionSyncQueueProcessor {
         self.queueStore = queueStore
         self.bookSyncer = bookSyncer
         self.blockAppender = blockAppender
-        self.highlightSnapshotStore = highlightSnapshotStore
         self.syncConfigStore = syncConfigStore
         self.debounceDelay = debounceDelay
         self.libraryRebuildRetryDelay = libraryRebuildRetryDelay
@@ -492,8 +493,7 @@ actor NotionSyncQueueProcessor {
                 readingProgressPercentage: payload.bookProgressPercentage
             )
         )
-        let snapshots = try highlightSnapshotStore.fetchSnapshots(for: payload.bookID)
-        try await blockAppender.replaceHighlightsAndNotes(snapshots, to: pageID)
+        try await blockAppender.syncHighlightsAndNotes(for: payload.bookID, changes: payload.highlightChanges, to: pageID)
     }
 
     private func handleFailure(_ error: Error, for task: NotionSyncQueueTask) async -> FailureAction {
@@ -697,7 +697,12 @@ final class NotionSyncEngine {
         }
     }
 
-    private func observeCoreDataChanges() {
+    deinit {
+        if let contextObserver { notificationCenter.removeObserver(contextObserver) }
+    }
+
+    func observeCoreDataChanges() {
+        guard contextObserver == nil else { return }
         contextObserver = notificationCenter.addObserver(
             forName: .NSManagedObjectContextWillSave,
             object: nil,
@@ -739,7 +744,8 @@ final class NotionSyncEngine {
         let touchedBooks = collectTouchedBookInfo(in: context)
 
         var enqueuedCount = 0
-        for (bookID, metadata) in touchedBooks {
+        for (bookID, book) in touchedBooks {
+            let metadata = book.metadata
             let payload = NotionSyncPayload(
                 bookID: bookID,
                 bookTitle: metadata.title,
@@ -749,7 +755,8 @@ final class NotionSyncEngine {
                 chapter: nil,
                 highlightText: nil,
                 noteContent: nil,
-                eventDate: Date()
+                eventDate: Date(),
+                highlightChanges: book.changes
             )
 
             if queueStore.enqueue(operation: .highlight, payload: payload, in: context) {
@@ -765,65 +772,32 @@ final class NotionSyncEngine {
         }
     }
 
-    func collectTouchedBookInfo(in context: NSManagedObjectContext) -> [String: NotionSyncBookMetadata] {
-        let deletedBookObjectIDs = Set(
-            context.deletedObjects.compactMap { ($0 as? Book)?.objectID }
-        )
-
-        var touchedBooks: [String: NotionSyncBookMetadata] = [:]
-
-        let insertedHighlights = context.insertedObjects.compactMap { $0 as? Highlight }
-        for highlight in insertedHighlights {
-            collectBookInfo(
-                from: highlight,
-                skippingDeletedBookObjectIDs: deletedBookObjectIDs,
-                into: &touchedBooks
-            )
-        }
-
-        let updatedHighlights = context.updatedObjects.compactMap { $0 as? Highlight }
-        for highlight in updatedHighlights where !highlight.isInserted {
-            guard shouldSyncUpdatedHighlight(highlight) else {
-                continue
-            }
-            collectBookInfo(
-                from: highlight,
-                skippingDeletedBookObjectIDs: deletedBookObjectIDs,
-                into: &touchedBooks
-            )
-        }
-
-        let deletedHighlights = context.deletedObjects.compactMap { $0 as? Highlight }
-        for highlight in deletedHighlights {
-            collectBookInfo(
-                from: highlight,
-                skippingDeletedBookObjectIDs: deletedBookObjectIDs,
-                into: &touchedBooks
-            )
-        }
-
-        return touchedBooks
+    struct TouchedBook {
+        let metadata: NotionSyncBookMetadata
+        var changes: [NotionHighlightChange] = []
     }
 
-    private func shouldSyncUpdatedHighlight(_ highlight: Highlight) -> Bool {
-        let relevantKeys: Set<String> = ["selectedText", "note", "chapter"]
-        let changedKeys = Set(highlight.changedValues().keys)
-        return !changedKeys.isDisjoint(with: relevantKeys)
-    }
+    func collectTouchedBookInfo(in context: NSManagedObjectContext) -> [String: TouchedBook] {
+        let deletedBooks = Set(context.deletedObjects.compactMap { ($0 as? Book)?.objectID })
+        let changedObjects = context.insertedObjects.union(context.updatedObjects).union(context.deletedObjects)
+        var touched: [String: TouchedBook] = [:]
 
-    private func collectBookInfo(
-        from highlight: Highlight,
-        skippingDeletedBookObjectIDs deletedBookObjectIDs: Set<NSManagedObjectID>,
-        into touchedBooks: inout [String: NotionSyncBookMetadata]
-    ) {
-        guard let bookInfo = extractBookInfo(
-            from: highlight,
-            skippingDeletedBookObjectIDs: deletedBookObjectIDs
-        ) else {
-            return
+        for case let highlight as Highlight in changedObjects {
+            guard highlight.isInserted || highlight.isDeleted ||
+                    !Set(highlight.changedValues().keys).isDisjoint(with: ["selectedText", "note", "chapter"]),
+                  let metadata = extractBookInfo(from: highlight, skippingDeletedBookObjectIDs: deletedBooks),
+                  let id = uuidValue(forKey: "id", on: highlight) else { continue }
+
+            let previous = highlight.isInserted ? [:] : highlight.committedValues(forKeys: ["selectedText", "note"])
+            let change = NotionHighlightChange(
+                id: id,
+                previousText: previous["selectedText"] as? String,
+                previousNote: previous["note"] as? String,
+                deleted: highlight.isDeleted
+            )
+            touched[metadata.id, default: TouchedBook(metadata: metadata)].changes.append(change)
         }
-
-        touchedBooks[bookInfo.id] = bookInfo
+        return touched
     }
 
     private func extractBookInfo(

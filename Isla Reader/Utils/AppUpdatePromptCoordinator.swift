@@ -210,7 +210,7 @@ final class AppUpdatePromptCoordinator: ObservableObject {
         defaults.set(Date(), forKey: AppUpdatePromptDefaultsKey.softShownAt)
     }
 
-    private static func currentAppVersion() -> String {
+    static func currentAppVersion() -> String {
         let value = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
         return (value ?? "0").trimmingCharacters(in: .whitespacesAndNewlines)
     }

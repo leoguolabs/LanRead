@@ -163,6 +163,7 @@ final class NotionSyncDataCleaner: @unchecked Sendable, NotionSyncDataCleaning {
         }
 
         try configStore.clear()
+        try NotionPageSyncStateStore().clear()
         return result
     }
 

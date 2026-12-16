@@ -1,0 +1,90 @@
+{
+  "workID": "OL17581297W",
+  "weeklyRank": 63,
+  "title": "High Performance Browser Networking",
+  "author": "Ilya Grigorik",
+  "sourceURL": "https://hpbn.co/",
+  "sourceProvenance": "Author’s public web edition, accessed through Ego Lite; footer identifies CC BY-NC-ND 4.0.",
+  "sourceRetained": "No book file downloaded; pages read in browser.",
+  "status": "published-locally-and-verified",
+  "readingCoverage": {
+    "complete": true,
+    "onlineChapters": 18,
+    "completed": [
+      "Chapter 1: full article text, both illustrations and tables read; latency components, light-speed limits, last-mile delay and bandwidth examples.",
+      "Chapter 2: full article text, all eight figures and five equation images read; handshake, flow and congestion control, slow start, bandwidth-delay product and head-of-line blocking.",
+      "Chapter 3: complete text and all seven figures read; UDP header and services, NAT mapping/timeouts, STUN, TURN, ICE and congestion considerations.",
+      "Chapter 4: complete text and all 11 figures read; legacy TLS handshakes, certificates, session resumption, ALPN, SNI, TLS records and historical optimization guidance.",
+      "Chapter 5: entire text, Shannon-Hartley equation, spectrum allocation diagram and near-far/cell-breathing figure read; wireless constraints and measurement.",
+      "Chapter 6: full text, three WiFi figures and tables read; shared medium, contention, channel overlap, frame retries and adaptive bitrate.",
+      "Chapter 7: full text, all 16 figures and tables read; historical 2G–4G, LTE RRC and DRX, energy tails, RAN/EPC, paging, backhaul and 2011 wireless measurements.",
+      "Chapter 8: full text, both figures and three equation images read; energy tails, polling versus push, aggregation, retries, prefetching and latency tradeoffs.",
+      "Chapter 9: full text read; no figures. HTTP/0.9, HTTP/1.0, HTTP/1.1, persistent connections and HTTP/2’s original motivations.",
+      "Chapter 10: full text, all eight figures and tables read; DOM/CSSOM, waterfall analysis, old latency/bandwidth experiments, synthetic/RUM measurement and browser speculation.",
+      "Chapter 11: complete text, five figures and image-memory equation read; keepalive, pipelining and response ordering, multiple connections, domain sharding, headers, bundling and caching tradeoffs.",
+      "Chapter 12: full text, 10 figure appearances and all seven equation-image appearances read; HTTP/2 streams, framing, multiplexing, flow control, prioritization, server push and HPACK.",
+      "Chapter 13: full text and its optimization-layer diagram read; caching, compression, cookie cost, resource discovery, protocol-specific tradeoffs, server prioritization.",
+      "Chapter 14: full text, both figures and comparison table read; browser connection pools, security boundaries, caching and networking API choices.",
+      "Chapter 15: complete text, polling-vs-long-polling illustration and polling-bandwidth equation read; XHR, CORS, uploads, progress events and streaming limits.",
+      "Chapter 16: full SSE article and code examples read; no figures. EventSource, UTF-8 event framing, reconnection, event IDs, replay and tradeoffs.",
+      "Chapter 17: full text and both figures read; WebSocket framing, queueing, subprotocols, compression, handshake, caching and deployment.",
+      "Chapter 18: entire text, all 17 figures and four equation appearances read; media capture, signaling, SDP, ICE/STUN/TURN, DTLS, SRTP/SRTCP, SCTP, data channels and multiparty topologies."
+    ],
+    "partial": [],
+    "next": "No remaining work for this book; continue the weekly list and overall top 2,000.",
+    "notes": [
+      "Chapter 1 separates propagation, transmission, processing and queueing delays, with fiber distance, last-mile measurements, bandwidth bottlenecks and CDN examples. 2015 network statistics are historical.",
+      "Chapter 2 covers three-way handshake, receiver and congestion windows, slow start, bandwidth-delay product, loss recovery, head-of-line blocking and connection reuse. The online chapter contains diagrams and equations rendered as SVG images which must still be checked.",
+      "The text makes dated claims such as essentially all HTTP traffic using TCP and gives old kernel or tuning recommendations; do not present those as current. HTTP/3 uses QUIC over UDP. TCP Fast Open and congestion behavior require nuance.",
+      "Check publication terms and preserve attribution. The online edition footer states CC BY-NC-ND 4.0; write independent analysis and avoid reproducing extended original text.",
+      "Chapter 2 slow-start calculations assume a simplified idealized connection and fixed segment sizes. Congestion controls and practical tuning vary; avoid universal kernel-tuning commands based on this old edition.",
+      "Chapter 3 says UDP datagrams cannot be fragmented and that each read always returns the complete datagram. IP fragmentation can occur, and an undersized receive buffer may truncate a datagram. UDP checksums are optional in IPv4 but normally required in IPv6; do not repeat the unqualified statements.",
+      "Chapter 4 predates TLS 1.3 and recommends obsolete HPKP. Its diagrams show earlier TLS handshakes and record handling; do not present these as TLS 1.3. HPKP is deprecated in browsers; validate all current security guidance and note 0-RTT replay considerations before giving any current advice.",
+      "Figure 4-11 caption calls the example 11,211 bytes, while the capture itself shows 11,221 bytes. Do not repeat this discrepancy as a precise figure.",
+      "Chapter 5 table calls WiMAX IEEE 802.15, but WiMAX is associated with IEEE 802.16; avoid repeating the table error. Shannon-Hartley is an idealized channel capacity expression; doubling bandwidth doubles capacity only if SNR is held fixed, not automatically at fixed total power.",
+      "Chapter 6’s coverage ends around 802.11ac, treats 5 GHz as largely empty and gives a blanket 200 mW limit. These claims and old throughput figures are dated or region-dependent. Newer WiFi supports coordinated features; avoid asserting all networks lack scheduling. The figure labels the MAC layer 802.2; distinguish LLC 802.2 from 802.11 MAC.",
+      "Chapter 7 uses 2013-era forecasts and hardware; treat HSPA+, LTE, IPv6 and energy examples as historical, not current advice. Its account of RRC assigning each timeslot and PGW terminating all transport connections is an oversimplification; PGW anchors user-plane IP connectivity and does not generally terminate end-to-end TCP.",
+      "Chapter 8 uses 2010s mobile energy models, HTTP/TLS assumptions and recommends obsolete AppCache; keep such examples historical. Prefetch and batching trade latency, privacy, bandwidth cost and battery use; no universal rule to download all media.",
+      "Chapter 9 predates final HTTP/2 and HTTP/3, and references RFC 2616 and old server behavior. Treat these as history and do not suggest current servers necessarily accept HTTP/0.9. HTTP/1.0 can support negotiated persistent connections.",
+      "Chapter 10 examples and browser hint support are from 2013. Do not generalize its old conclusion that bandwidth rarely matters or treat thresholds and business correlations as universal; current pages, protocols, devices and networks differ. Legacy performance.timing and rel=subresource examples are historical.",
+      "Chapter 11 describes HTTP/1.x-era practices. Sharding, inlining, bundle sizing and six-connection limits are context-dependent; avoid presenting them as universal HTTP/2/3 guidance. Its assertion that all decoded images use exactly four bytes per pixel is a simplified estimate.",
+      "Chapter 12 includes old HTTP/2 server-push and dependency-tree guidance. Browser support and standards evolved; do not recommend push as a current universal optimization. HTTP/2 resolves response serialization but TCP loss can still block multiplexed streams. Its figures use obsolete :version and :host pseudo-headers, and a 24-bit length represents at most 2^24−1, not 2^24. The PUSH_PROMISE carries promised request metadata, not response headers.",
+      "Chapter 13 contains obsolete server-push recommendations and overstates the case that exactly one HTTP/2 connection is always optimal. Caching private data, compression, prefetch and connection reuse require context and measurement; do not copy categorical recommendations.",
+      "Chapter 14’s six-socket, TCP-only and cookie-jar descriptions are historical simplifications. Modern cache partitioning and HTTP/2/3 change behavior; same-origin policy generally limits access to cross-origin responses rather than universally forbidding all cross-origin requests.",
+      "Chapter 15 predates widespread Fetch/Streams and describes them as unavailable; present this as historical. CORS does not itself authenticate clients or guarantee CSRF protection; a successful simple cross-origin request may reach the server even if JavaScript cannot read the response. XHR load indicates completed transport, not necessarily an HTTP success status.",
+      "Chapter 16’s sample uses event.id; the standard MessageEvent property is lastEventId. Automatic reconnect does not guarantee recovery: server-side retention and replay are required. Compression or intermediaries may buffer events and add latency; avoid blanket gzip recommendations.",
+      "Chapter 17 incorrectly describes WebSocket cross-origin checks as CORS: servers should explicitly validate Origin where appropriate; Access-Control-Allow-Origin is not the WebSocket authorization mechanism. Its typed-array example uses a misaligned Float32Array offset and another sample references socket instead of ws. WebSocket-over-HTTP/2 and compression support have evolved since this text.",
+      "Chapter 18 describes 2013-era WebRTC code, bitrate measurements, codecs and connectivity estimates. Do not present old API calls, fixed percentages or UDP-only connectivity as current requirements. A direct connection can fall back to a relay. Encryption is not itself identity authentication. Its mesh formula N×(N−1) counts directed peer relationships; distinct bidirectional pairs are N×(N−1)/2. Small unreliable messages reduce fragmentation risk, but the stated 1,150-byte limit is an illustration, not a universal guarantee.",
+      "Homepage table of contents identifies 18 chapters in four parts and supplies author and license information; no additional front or back matter is listed on the public site."
+    ]
+  },
+  "publication": {
+    "languages": [
+      "zh-Hans",
+      "en",
+      "ja",
+      "ko",
+      "hi"
+    ],
+    "chaptersPerLanguage": 18,
+    "verification": "Five source files match published static and native API bytes and SHA-256; all 90 chapter pages return and contain their chapter title and opening paragraph.",
+    "deployment": "Local BookList data only; not deployed remotely.",
+    "writing": "STE80 humanizer applied; each chapter includes keywords, reading questions, three substantive paragraphs and no chapter structure."
+  },
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 18,
+  "guideHashes": {
+    "zh-Hans": "d565cb19d1fee37b891fc5504e32a97096407ae774a5101c2e114ae2291fdfe0",
+    "en": "2894063a580120a180438b55d8372bfc5271a2b1292753f84b3049e774349df5",
+    "ja": "31b0c6b02008e061659e01ca357f6b4e3ebccf667a4af3b51419f5a94f13abb2",
+    "ko": "51935fcf7408db1c6e5d21f6340c75e9bd9007b6d89d4779acb4f4dc3596c6a8",
+    "hi": "ed6faddee318cdad9a6b1b9412fa4adfa640dd39f601725cc27628ade8286ea6"
+  },
+  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 90 chapter pages, web and app API content and SHA-256. No remote deployment. All five languages reviewed against earlier drafts and existing reading records. Original titles and reading times preserved. This is an editorial revision, not a fresh full-text read."
+}

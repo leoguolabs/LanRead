@@ -1,0 +1,105 @@
+{
+  "generatedAt": "2026-12-15",
+  "description": "Heuristic page-turn candidates requiring contextual review; includes false positives.",
+  "pattern": "(?:翻(?:到|回|开|过|一|两|几|二|三|四|五)|往[前后]翻).{0,12}页",
+  "count": 16,
+  "books": 13,
+  "candidates": [
+    {
+      "file": "a-mathematicians-apology.zh-Hans.json",
+      "field": "chapters[3].aiNarrative",
+      "match": "翻几页",
+      "context": "旧事，他照旧劝人放心，这一行的名声值得投资。\n\n偏在这时，罗素做了个噩梦。图书馆员取下世上最后一套《数学原理》中的一卷，翻几页，合上，掂一掂。旁边就是装弃书的大桶。你要是一直盯着那只手，可能已经忘了，刚才哈代还说这笔投资有多稳。"
+    },
+    {
+      "file": "east-of-eden.zh-Hans.json",
+      "field": "chapters[11].keySentences[2]",
+      "match": "翻过一页",
+      "context": "翻过一页就想有双干净的手，这份急切本身已经泄露了旧账的分量。"
+    },
+    {
+      "file": "east-of-eden.zh-Hans.json",
+      "field": "chapters[51].aiNarrative",
+      "match": "翻开夹在第一页",
+      "context": "她看出来了，刚才明明还在后面呢。他解释以前找她，她都走开。她说，那时你还生着气，看你走路就知道。\n\n她把书交给他拿，让他翻开夹在第一页旁的明信片。阿伦说自己不配她，还叫她别接近父亲。卡尔终于把感恩节那晚的事说了。阿布拉却说，她早就不爱阿伦了。小时候一起编故事，长大了，他非要结局合自己的意，她只"
+    },
+    {
+      "file": "introduction-to-algorithms.zh-Hans.json",
+      "field": "chapters[23].aiNarrative",
+      "match": "翻一页",
+      "context": "在图18.1里找辅音R。根上写着M，要往右。下一页有Q、T、X，R落在Q和T之间，再翻一页，果然跟S住在一起。每翻一页能看好几个路标，读磁盘几次跟比较几个字母得分开数。\n\n一页若放一千个键，算上两头，就隔出一千零一个去处。图18.3让每个内部结点都这"
+    },
+    {
+      "file": "introduction-to-algorithms.zh-Hans.json",
+      "field": "chapters[23].aiNarrative",
+      "match": "翻一页",
+      "context": "在图18.1里找辅音R。根上写着M，要往右。下一页有Q、T、X，R落在Q和T之间，再翻一页，果然跟S住在一起。每翻一页能看好几个路标，读磁盘几次跟比较几个字母得分开数。\n\n一页若放一千个键，算上两头，就隔出一千零一个去处。图18.3让每个内部结点都这样分叉，只往下走两层，就有一"
+    },
+    {
+      "file": "learn-python-the-hard-way.zh-Hans.json",
+      "field": "chapters[31].aiNarrative",
+      "match": "翻到指定页",
+      "context": "就又有个 if 顶格起头。上一组作过的决定，挡不住新一组出来表态。\n\n这也补上了上一道题欠你的解释。像小时候读那种要自己翻到指定页的冒险故事，碰到合适的去处，就顺着缩进去的那几行读下去。同一串里的 elif 还得等前头没人应声才有机会。把三组混成一长串，这趟车上的讨论可就短多了。"
+    },
+    {
+      "file": "managing-humans.zh-Hans.json",
+      "field": "chapters[46].aiNarrative",
+      "match": "翻到恰好能搭上的一页",
+      "context": "逗得全桌笑出声。要把背熟的笑话讲好，得记得住。要在这一秒说出一句谁也没想到的话，得听准眼下这半句，再从旧日那一大堆收藏里翻到恰好能搭上的一页。有时拼得太准，点中了件大家不肯说的事，屋里反而静了。"
+    },
+    {
+      "file": "progress-and-poverty.zh-Hans.json",
+      "field": "chapters[28].aiNarrative",
+      "match": "翻到买家这一页",
+      "context": "买回他们自己将要创造的价值。乔治连只收今后增值的折中办法也不同意。他要把房子等改良留给私人，现有的地租也归公众。\n\n把账翻到买家这一页，难题就露出来了。一个家庭刚刚按当时的法律买下地，贷款还欠着大半。倘若完全不给补偿，这家人承受的损失该由谁来担？"
+    },
+    {
+      "file": "rust-programming-language.zh-Hans.json",
+      "field": "chapters[22].aiNarrative",
+      "match": "翻开调色库 art 的首页",
+      "context": "想把红色和黄色混在一起，翻开调色库 art 的首页，面前只有 kinds 和 utils 两个名字。得先猜去哪儿挑颜色，再猜去哪儿找混色函数。把图14-3和14-4摆在一起，改过的首页直接列出了两类颜色和 mi"
+    },
+    {
+      "file": "seeing-like-a-state.zh-Hans.json",
+      "field": "chapters[16].aiNarrative",
+      "match": "翻开一九一七年一月这一页",
+      "context": "读历史最大的便宜，是翻开一九一七年一月这一页，已经知道二月会来什么。列宁却还在担心，自己这代人兴许等不到决定性的时刻。往后那些以月份命名的大事，身在其中的人连名字都还没有。\n\n博物馆、课本得把经过讲出个头"
+    },
+    {
+      "file": "snow-crash.zh-Hans.json",
+      "field": "chapters[5].keySentences[2]",
+      "match": "翻开活页",
+      "context": "便利店经理翻开活页册，这次要办的是收押。"
+    },
+    {
+      "file": "surveillance-capitalism.zh-Hans.json",
+      "field": "chapters[5].aiNarrative",
+      "match": "翻到那一页",
+      "context": "之前犹豫了多久，之后又回来看了几次，有人记过吗？祖博夫把平台留在背后、另作分析的那份记录叫作“影子文本”。你的屏幕上没有翻到那一页的按钮。\n\n要是第二页据此认定你特别喜欢这个话题，你倒很想告诉它，那几次点开，都因为担心写错了一个人的名字。去找谁说？再问一句，是谁决定你只能读第一页的？"
+    },
+    {
+      "file": "the-diamond-age.zh-Hans.json",
+      "field": "summary",
+      "match": "翻过几页",
+      "context": "一回拿到这本书，得用两只手接。哥哥哈夫在旁边等得着急了，催她快打开。她问，怎么开？在她看来，这分明是个沉甸甸的盒子。\n\n翻过几页，内尔用左手拇指压着纸。纸在手底下拱起来，越压越不听话，啪嗒啪嗒，全翻回开头去了。一个女人轻声讲起了故事。小姑娘叫伊丽莎白。内尔砰地把书合上，推得老远。光看封面"
+    },
+    {
+      "file": "the-diamond-age.zh-Hans.json",
+      "field": "chapters[15].aiNarrative",
+      "match": "往前翻几页",
+      "context": "内尔往前翻几页，想再听听猴姑娘贝尔怎么把她逗得那么开心。这回故事里多了一顿饭，还多了翻跟头。贝尔翻得漂亮。内尔也试试。咦，她在哪儿翻错，贝尔居然也跟着在哪儿出错了。\n\n要顿贝"
+    },
+    {
+      "file": "the-great-gatsby.zh-Hans.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻到最后一页",
+      "context": "来，是想请人把落在那儿的一双网球鞋寄过去。\n\n有人从明尼苏达赶来，一进门就问吉米在哪儿。父亲带了一本儿子小时候读的旧书，翻到最后一页，念一条，看尼克一眼。几点起床，几点练谈吐。每周存五美元，划掉，改成三美元。末了还有一句，往后对爹妈好一点。\n\n雨中到了墓园，有人踩着积水追上来，摘下厚眼镜擦雨"
+    },
+    {
+      "file": "three-body-problem.zh-Hans.json",
+      "field": "chapters[8].aiNarrative",
+      "match": "翻一页，有日期。再翻一页",
+      "context": "\n\n屋里有一张树桩做的桌子。合影上，天线底下两个差不多高的女人，头发给风吹到了一处。桌上的桦树皮本里尽是小孩子画的乱线，翻一页，有日期。再翻一页，还有。三岁的杨冬也有一位这样郑重其事替她落款的人。\n\n母亲记得女儿看公式就像看野花，听巴赫能听出巨人在造房子。说到女儿走的那条路，她把过错往自己身上揽。汪淼不"
+    }
+  ]
+}

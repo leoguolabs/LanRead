@@ -1,0 +1,42 @@
+[
+  {
+    "chapterTitle": "Chapter 21 · Handling Overload",
+    "keywords": ["rate limiting", "load shedding", "retries"],
+    "inspectionQuestions": ["Why can two workloads with the same request rate consume very different resources?", "What can unrestricted retries do to an overloaded service?"],
+    "keySentences": ["A single requests-per-second figure can hide differences in request cost.", "A request's importance and latency requirement are separate concerns.", "Limiting retries and rejecting excess work early can reduce pressure."],
+    "aiNarrative": "A thousand requests may look like a manageable rate until many of them demand expensive computation. Requests are not interchangeable, and a single throughput number can hide pressure on CPU or memory. The authors discuss measuring resource use and allocating capacity accordingly.\n\nDuring overload, the service must decide which work to preserve. A search suggestion may need to be fast while also being acceptable to drop. Importance and latency are separate properties. A client can also limit requests locally when the backend is accepting less work.\n\nA limited retry can help when one node is briefly overloaded. When the whole service is struggling, retries from several layers can multiply the load. The numerical limits in the book describe a historical implementation and need testing before use elsewhere.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 22 · Addressing Cascading Failures",
+    "keywords": ["feedback loops", "cold caches", "backoff"],
+    "inspectionQuestions": ["How can the failure of a few nodes cause the remaining nodes to fail?", "Why might pre-incident traffic still be too much during recovery?"],
+    "keySentences": ["Queues, timeouts and retries can reinforce an overload cycle.", "A service that depends on a cache for capacity may struggle when that cache is cold.", "Recovery actions such as restarts and traffic shedding have risks of their own."],
+    "aiNarrative": "A node fails and its traffic moves to the remaining nodes. They slow down, clients time out and retries create more work. What began as a local problem can spread through the service and its dependencies.\n\nReturning traffic to its earlier level may not be enough to recover. If few nodes remain healthy, or recently restarted nodes have cold caches, the service has less capacity than before. Responders may have to shed far more traffic and restore it gradually.\n\nShort queues, bounded retries, backoff and tested degradation can help prevent the cycle. Each emergency action has its own risks. A restart, a health-check change or deliberate traffic shedding must be judged against the state of the system at that moment.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 23 · Managing Critical State",
+    "keywords": ["consensus", "quorums", "failure domains"],
+    "inspectionQuestions": ["Why does a missed heartbeat not prove that another machine has stopped?", "Why does replica placement matter as well as replica count?"],
+    "keySentences": ["A network partition can leave two processes believing they are the leader.", "Replicated state machines coordinate the order of operations on critical state.", "Replica count, quorum rules and shared failure domains all affect resilience."],
+    "aiNarrative": "A leader's heartbeat disappears. Has the machine failed, or has the network separated it from the observer? If another process takes over while the original leader is still acting, both may make decisions at once. A timeout establishes a communication failure, not its cause.\n\nThe chapter uses failover examples to introduce replicated state machines and agreement on operation order. Leases can limit how long a failed process retains a lock. Independent backups remain necessary because replication can faithfully spread a mistake or corruption.\n\nThe authors compare replica counts under majority quorums. Five and six replicas can tolerate the same number of failures under the example's rules. Placement matters too: a shared rack or network can take several replicas down together. Actual protocol guarantees depend on the implementation and failure assumptions.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 24 · Distributed Periodic Scheduling with Cron",
+    "keywords": ["scheduled jobs", "leadership", "duplicate execution"],
+    "inspectionQuestions": ["Why does a missed run have different consequences from a duplicate run?", "How can a new scheduler leader assess whether an earlier launch succeeded?"],
+    "keySentences": ["Job owners need to distinguish the risks of missed and duplicate executions.", "Scheduler replicas coordinate leadership and record launch state.", "Flexible schedules can be spread out to reduce resource peaks."],
+    "aiNarrative": "A cleanup job may be able to wait for its next run. Sending a message or issuing a payment twice can be harder to undo. A scheduler needs to know which kind of failure its job owners can tolerate. The implementation described in the book generally favors skipping over duplication, with monitoring by the owners.\n\nThe scheduler itself can fail. Its replicas coordinate state, and only the leader launches jobs. A scheduled start time identifies a particular run, while an idempotent operation or reliable way to query an earlier result helps a successor avoid starting it twice.\n\nIf every periodic job starts on the hour, shared resources can see a sharp peak. Jobs without fixed timing requirements can be spread out. The choices around logs, snapshots and backups must also reflect how much recent state a system can afford to lose.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 25 · Data Processing Pipelines",
+    "keywords": ["batch processing", "leases", "commit"],
+    "inspectionQuestions": ["Why might scheduling a pipeline more often reduce the work it completes?", "How can a system control the output when a task runs more than once?"],
+    "keySentences": ["Slow shards, startup delays and preemption can extend a batch run.", "Independent pipeline peaks can combine to strain shared resources.", "Leases and commit conditions help distinguish repeated work from an accepted result."],
+    "aiNarrative": "A pipeline has not finished when its next scheduled run arrives. If the system repeatedly kills the old work and starts again, a shorter interval may produce less progress. The slowest shard, startup delays and preemption all affect the actual cycle.\n\nSeveral pipelines may each follow a predictable schedule, yet their peaks can coincide and overwhelm shared resources. Monitoring only when a task finishes also risks hiding failures that occur partway through.\n\nThe historical Workflow system stores task state and gives workers leases. It checks output names, configuration versions and tokens when accepting results. Running work more than once is different from accepting its result more than once; those safeguards do not automatically make every external side effect exactly once.",
+    "structure": []
+  }
+]

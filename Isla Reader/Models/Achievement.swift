@@ -274,6 +274,13 @@ final class AchievementStore: ObservableObject {
         return newlyUnlocked
     }
 
+    func reset() {
+        pendingUnlockEvents.removeAll()
+        currentUnlockEvent = nil
+        unlockedAtByID.removeAll()
+        defaults.removeObject(forKey: Self.unlockedAchievementsKey)
+    }
+
     func dismissCurrentUnlockEvent() {
         if pendingUnlockEvents.isEmpty {
             currentUnlockEvent = nil

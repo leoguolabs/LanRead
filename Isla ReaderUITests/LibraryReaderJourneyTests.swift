@@ -1,0 +1,540 @@
+import XCTest
+import Vision
+
+@MainActor
+final class LibraryReaderJourneyTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        XCUIDevice.shared.orientation = .portrait
+        if name.contains("testSystemHindiDisplaysImportAndReadsBundledGuide") {
+            app.launchArguments += ["-AppleLanguages", "(hi)", "-AppleLocale", "hi_IN", "-app_language", "system"]
+        } else {
+            app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-app_language", "en"]
+        }
+        app.launch()
+        let decline = app.buttons["ai.consent.decline"]
+        if decline.waitForExistence(timeout: 3) { decline.tap() }
+    }
+
+    private var sample: XCUIElement {
+        app.buttons.matching(identifier: "library.book.card")
+            .matching(NSPredicate(format: "label CONTAINS %@", "LanRead Quick Start")).firstMatch
+    }
+
+    private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(element.waitForExistence(timeout: 8), "Missing \(element)", file: file, line: line)
+        element.tap()
+    }
+
+    private func openSampleMenu() {
+        XCTAssertTrue(sample.waitForExistence(timeout: 12))
+        sample.press(forDuration: 1)
+    }
+
+    func testSearchAuthorNoMatchesAndReset() {
+        XCTAssertTrue(sample.waitForExistence(timeout: 12))
+        let search = app.textFields["Search books or authors"]
+        tap(search)
+        search.typeText("LanRead Team")
+        XCTAssertTrue(sample.exists)
+        search.typeText(" no such author")
+        XCTAssertTrue(app.staticTexts["No matching books"].waitForExistence(timeout: 4))
+        XCTAssertFalse(sample.exists)
+        tap(app.buttons["Clear search and filters"])
+        XCTAssertTrue(sample.waitForExistence(timeout: 4))
+    }
+
+    func testImportSheetAdvertisesEPUBAndCancels() {
+        tap(app.buttons["library.import"])
+        XCTAssertTrue(app.staticTexts["Import EPUB books from Files or another app."].exists)
+        XCTAssertTrue(app.buttons["Choose from Files app"].exists)
+        tap(app.buttons["Cancel"])
+        XCTAssertTrue(sample.waitForExistence(timeout: 5))
+    }
+
+    func testBookDetailsFavoritesAndFilter() {
+        openSampleMenu()
+        tap(app.buttons["Book Info"])
+        XCTAssertTrue(app.staticTexts["LanRead Team"].waitForExistence(timeout: 4))
+        tap(app.buttons["Done"])
+
+        openSampleMenu()
+        let initiallyFavorite = app.buttons["Remove from Favorites"].exists
+        tap(app.buttons[initiallyFavorite ? "Remove from Favorites" : "Add to Favorites"])
+        tap(app.buttons["library.filter"])
+        tap(app.buttons["Favorites"])
+        XCTAssertEqual(sample.exists, !initiallyFavorite)
+
+        tap(app.buttons["library.filter"])
+        tap(app.buttons["All"])
+        openSampleMenu()
+        tap(app.buttons[initiallyFavorite ? "Add to Favorites" : "Remove from Favorites"])
+        XCTAssertTrue(sample.waitForExistence(timeout: 5))
+    }
+
+    private func showReaderToolbar() {
+        let back = app.buttons["reader.back"]
+        if !back.exists {
+            let content = app.webViews.firstMatch
+            XCTAssertTrue(content.waitForExistence(timeout: 12))
+            content.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        XCTAssertTrue(back.waitForExistence(timeout: 6))
+    }
+
+    private func openSampleReader(showToolbar: Bool = true) {
+        tap(sample)
+        tap(app.buttons["ai.summary.start_reading"])
+        let achievement = app.buttons["achievement.celebration.continue"].firstMatch
+        if achievement.waitForExistence(timeout: 5) { achievement.tap() }
+        if showToolbar { showReaderToolbar() }
+    }
+
+    func testSystemHindiDisplaysImportAndReadsBundledGuide() {
+        XCTAssertTrue(app.tabBars.buttons["लाइब्रेरी"].waitForExistence(timeout: 8))
+        tap(app.buttons["library.import"])
+        XCTAssertTrue(app.staticTexts["Files या किसी दूसरे ऐप से EPUB किताबें आयात करें।"].exists)
+        tap(app.buttons["रद्द करें"])
+
+        openSampleReader()
+        tap(app.buttons["विषय-सूची"])
+        let hindi = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "हिन्दी")).firstMatch
+        for _ in 0..<4 where !hindi.isHittable {
+            app.swipeUp()
+        }
+        tap(hindi)
+        let passage = app.webViews.staticTexts.matching(
+            NSPredicate(format: "label CONTAINS %@", "LanRead इस्तेमाल करने की मार्गदर्शिका")
+        ).firstMatch
+        XCTAssertTrue(passage.waitForExistence(timeout: 8))
+    }
+
+    private func openEnglishChapterForSwipeTests() {
+        if UIDevice.current.userInterfaceIdiom == .pad {
+            XCUIDevice.shared.orientation = .landscapeLeft
+        }
+        openSampleReader(showToolbar: false)
+        let web = app.webViews.firstMatch
+        XCTAssertTrue(web.waitForExistence(timeout: 12))
+        XCTAssertFalse(app.buttons["Table of Contents"].exists)
+        web.swipeDown()
+        tap(app.buttons["Table of Contents"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "User Guide (English)")).firstMatch)
+        if app.buttons["reader.back"].exists {
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        XCTAssertTrue(app.buttons["reader.back"].waitForNonExistence(timeout: 6))
+        XCTAssertTrue(app.staticTexts["reader.page.0"].waitForExistence(timeout: 10))
+    }
+
+    func testSwipeDownOpensBookmarksAndContentsAcrossReadingSurface() {
+        openEnglishChapterForSwipeTests()
+        let web = app.webViews.firstMatch
+        let contents = app.buttons["Table of Contents"]
+        let bookmarks = app.buttons["Bookmarks"]
+        let chapter = app.staticTexts["reader.chapterTitle"]
+        XCTAssertTrue(chapter.waitForExistence(timeout: 5))
+        let chapterTitle = chapter.label
+        XCTAssertTrue(chapterTitle.contains("User Guide (English)"))
+
+        let columnCount = UIDevice.current.userInterfaceIdiom == .pad ? 2 : 1
+        let footers = (0..<columnCount).map { app.staticTexts["reader.page.\($0)"] }
+        let pages = footers.map { $0.label }
+        var starts = [
+            ("left text", web.coordinate(withNormalizedOffset: CGVector(dx: 0.22, dy: 0.32))),
+            ("center", web.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.42))),
+            ("right text", web.coordinate(withNormalizedOffset: CGVector(dx: 0.76, dy: 0.55))),
+            ("page margin", web.coordinate(withNormalizedOffset: CGVector(dx: 0.985, dy: 0.46))),
+            ("chapter heading", chapter.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.72)))
+        ]
+        if columnCount == 2 {
+            let topMargin = web.coordinate(withNormalizedOffset: CGVector(dx: 0.72, dy: 0))
+                .withOffset(CGVector(dx: 0, dy: -8))
+            starts.append(("top margin above the pages", topMargin))
+        }
+        for (region, start) in starts {
+            XCTContext.runActivity(named: "Open toolbar from \(region)") { _ in
+                XCTAssertFalse(contents.exists)
+                start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 6, dy: 74)))
+                XCTAssertTrue(contents.waitForExistence(timeout: 5))
+                XCTAssertTrue(contents.isHittable)
+                XCTAssertTrue(bookmarks.isHittable)
+                web.swipeDown()
+                XCTAssertTrue(contents.isHittable)
+                XCTAssertTrue(bookmarks.isHittable)
+                XCTAssertEqual(chapter.label, chapterTitle)
+                XCTAssertEqual(footers.map { $0.label }, pages)
+                web.coordinate(withNormalizedOffset: CGVector(dx: 0.50, dy: 0.50)).tap()
+                XCTAssertTrue(contents.waitForNonExistence(timeout: 5))
+                XCTAssertEqual(footers.map { $0.label }, pages)
+            }
+        }
+
+        web.swipeDown()
+        tap(bookmarks)
+        XCTAssertTrue(app.navigationBars["Bookmarks"].waitForExistence(timeout: 5))
+        tap(app.buttons["Done"])
+        tap(contents)
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "日本語")).firstMatch)
+        let japanese = NSPredicate(format: "label CONTAINS %@", "日本語")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: japanese, object: chapter)], timeout: 8), .completed)
+    }
+
+    func testReaderSwipeDirectionAndTextSelection() {
+        openEnglishChapterForSwipeTests()
+        let web = app.webViews.firstMatch
+        let footer = app.staticTexts["reader.page.0"]
+        // The reader restores the last page of a previously opened chapter.
+        while !footer.label.hasPrefix("1 / ") {
+            let before = footer.label
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.52)).tap()
+            let moved = NSPredicate(format: "label != %@", before)
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: moved, object: footer)], timeout: 5), .completed)
+        }
+        let firstPage = footer.label
+        let contents = app.buttons["Table of Contents"]
+        let start = web.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.40))
+        start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: 22)))
+        XCTAssertFalse(contents.exists)
+        web.swipeUp()
+        XCTAssertFalse(contents.exists)
+        XCTAssertEqual(footer.label, firstPage)
+
+        web.swipeLeft()
+        let next = UIDevice.current.userInterfaceIdiom == .pad ? 3 : 2
+        let nextPage = NSPredicate(format: "label BEGINSWITH %@", "\(next) / ")
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: nextPage, object: footer)], timeout: 5), .completed)
+        XCTAssertFalse(contents.exists)
+        web.swipeRight()
+        let returned = NSPredicate(format: "label == %@", firstPage)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: returned, object: footer)], timeout: 5), .completed)
+        XCTAssertFalse(contents.exists)
+
+        let passage = web.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "3-minute start")).firstMatch
+        XCTAssertTrue(passage.waitForExistence(timeout: 5))
+        passage.press(forDuration: 1)
+        XCTAssertTrue(app.buttons["Add Note"].waitForExistence(timeout: 5))
+        XCTAssertFalse(contents.exists)
+        XCTAssertEqual(footer.label, firstPage)
+    }
+
+    func testReaderTurnsPagesWithEdgeTapsAndSwipes() {
+        openSampleReader()
+        tap(app.buttons["Table of Contents"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "User Guide (English)")).firstMatch)
+        let content = app.webViews.firstMatch
+        let firstPage = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "1 / [0-9]+")).firstMatch
+        let secondPage = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "2 / [0-9]+")).firstMatch
+        XCTAssertTrue(firstPage.waitForExistence(timeout: 6))
+
+        content.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.45)).tap()
+        XCTAssertTrue(secondPage.waitForExistence(timeout: 5))
+        content.swipeRight()
+        XCTAssertTrue(firstPage.waitForExistence(timeout: 5))
+        content.swipeLeft()
+        XCTAssertTrue(secondPage.waitForExistence(timeout: 5))
+        content.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: 0.45)).tap()
+        XCTAssertTrue(firstPage.waitForExistence(timeout: 5))
+    }
+
+    func testIPadLandscapeSpreadTurnsRotatesAndResumes() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        openSampleReader()
+        tap(app.buttons["Table of Contents"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "User Guide (English)")).firstMatch)
+
+        let web = app.webViews.firstMatch
+        let back = app.buttons["reader.back"]
+        if back.exists {
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            XCTAssertTrue(back.waitForNonExistence(timeout: 6))
+        }
+        let left = app.staticTexts["reader.page.0"]
+        let right = app.staticTexts["reader.page.1"]
+        func showsPage(_ number: Int, on footer: XCUIElement) -> Bool {
+            let matches = NSPredicate(format: "exists == true AND label BEGINSWITH %@", "\(number) / ")
+            return XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: matches, object: footer)], timeout: 6) == .completed
+        }
+        // WebKit can expose offscreen columns through accessibility. Inspect the printed lines
+        // in the screenshot so the assertions follow what a reader actually sees.
+        func printedLines(in columns: ClosedRange<CGFloat>) throws -> [String] {
+            let screen = XCUIScreen.main.screenshot().image
+            let image = UIGraphicsImageRenderer(size: screen.size).image { _ in screen.draw(at: .zero) }
+            let request = VNRecognizeTextRequest()
+            request.recognitionLanguages = ["en-US"]
+            try VNImageRequestHandler(cgImage: XCTUnwrap(image.cgImage)).perform([request])
+            return (request.results ?? []).filter {
+                columns.contains($0.boundingBox.midX) && (0.06...0.96).contains($0.boundingBox.midY)
+            }.sorted { $0.boundingBox.midY > $1.boundingBox.midY }
+                .compactMap { $0.topCandidates(1).first?.string.lowercased() }
+        }
+        let leftColumn: ClosedRange<CGFloat> = 0...0.49
+        let rightColumn: ClosedRange<CGFloat> = 0.51...1
+        XCTAssertTrue(left.waitForExistence(timeout: 10))
+        while (Int(left.label.components(separatedBy: " / ").first ?? "") ?? 1) > 1 {
+            let prior = left.label
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.55)).tap()
+            let changed = NSPredicate(format: "label != %@", prior)
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: changed, object: left)], timeout: 5), .completed)
+        }
+        XCTAssertTrue(showsPage(1, on: left))
+        XCTAssertTrue(showsPage(2, on: right))
+        let spread = XCUIScreen.main.screenshot()
+        let screenshot = XCTAttachment(screenshot: spread)
+        screenshot.name = "iPad landscape spread"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        try assertFullHeightBinding(in: spread.image)
+        let opening = "3-minute start"
+        let openingLines = try printedLines(in: leftColumn)
+        XCTAssertTrue(openingLines.contains { $0.contains(opening) }, "Left page: \(openingLines)")
+        let facing = try printedLines(in: rightColumn)
+        XCTAssertFalse(facing.isEmpty)
+        XCTAssertFalse(facing.contains { $0.contains(opening) })
+
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.55)).tap()
+        XCTAssertTrue(showsPage(3, on: left))
+        let newLines = try printedLines(in: leftColumn)
+        XCTAssertFalse(newLines.contains { $0.contains(opening) })
+        // The running chapter title is visible lower on some physical iPads. Anchor to body text.
+        let firstLine = try XCTUnwrap(newLines.first { !$0.contains("lanread user guide") })
+        let nextPassage = firstLine.split(separator: " ").prefix(4).joined(separator: " ")
+        XCTAssertFalse(nextPassage.isEmpty)
+        web.swipeRight()
+        XCTAssertTrue(showsPage(1, on: left))
+        XCTAssertTrue(try printedLines(in: leftColumn).contains { $0.contains(opening) })
+        web.swipeLeft()
+        XCTAssertTrue(showsPage(3, on: left))
+
+        XCUIDevice.shared.orientation = .portrait
+        XCTAssertTrue(right.waitForNonExistence(timeout: 6))
+        XCTAssertTrue(try printedLines(in: 0...1).joined(separator: " ").contains(nextPassage),
+                      "The first passage on the spread should still be visible: \(nextPassage)")
+        XCUIDevice.shared.orientation = .landscapeRight
+        XCTAssertTrue(showsPage(3, on: left))
+        XCTAssertTrue(try printedLines(in: leftColumn).joined(separator: " ").contains(nextPassage))
+
+        showReaderToolbar()
+        tap(app.buttons["reader.back"])
+        app.terminate()
+        app.launch()
+        let decline = app.buttons["ai.consent.decline"]
+        if decline.waitForExistence(timeout: 3) { decline.tap() }
+        openSampleReader()
+        web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(back.waitForNonExistence(timeout: 6))
+        XCTAssertTrue(showsPage(3, on: left))
+        XCTAssertTrue(try printedLines(in: leftColumn).joined(separator: " ").contains(nextPassage))
+
+        let total = try XCTUnwrap(Int(left.label.components(separatedBy: " / ").last ?? ""))
+        let lastSpread = (total - 1) / 2 * 2 + 1
+        let forward = app.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.55))
+        for page in stride(from: 5, through: lastSpread, by: 2) {
+            forward.tap()
+            XCTAssertTrue(showsPage(page, on: left))
+        }
+        let finalLines = try printedLines(in: leftColumn)
+        forward.tap()
+        XCTAssertTrue(showsPage(1, on: left))
+        web.swipeRight()
+        XCTAssertTrue(showsPage(lastSpread, on: left))
+        let restored = NSPredicate { _, _ in
+            (try? printedLines(in: leftColumn)) == finalLines
+        }
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: restored, object: nil)],
+                                      timeout: 12), .completed)
+    }
+
+    func testIPadTurnsBetweenVisibleChapterBodies() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        openSampleReader()
+        tap(app.buttons["Table of Contents"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "日本語")).firstMatch)
+        let web = app.webViews.firstMatch
+        if app.buttons["reader.back"].exists {
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+            XCTAssertTrue(app.buttons["reader.back"].waitForNonExistence(timeout: 6))
+        }
+        let left = app.staticTexts["reader.page.0"]
+        let first = NSPredicate(format: "label BEGINSWITH %@", "1 / ")
+        let backward = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.55))
+        let forward = app.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.55))
+        XCTAssertTrue(left.waitForExistence(timeout: 10))
+        while !first.evaluate(with: left) {
+            let prior = left.label
+            backward.tap()
+            let moved = NSPredicate(format: "label != %@", prior)
+            XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: moved, object: left)], timeout: 8), .completed)
+        }
+        let japanese = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "日本語 -")).firstMatch
+        XCTAssertTrue(japanese.waitForExistence(timeout: 10))
+        let firstPageImage = try chapterBodySample()
+        let japaneseStart = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        japaneseStart.name = "Japanese chapter first spread"
+        japaneseStart.lifetime = .keepAlways
+        add(japaneseStart)
+        backward.tap()
+        XCTAssertTrue(japanese.waitForNonExistence(timeout: 10))
+        let english = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "User Guide (English)")).firstMatch
+        XCTAssertTrue(english.waitForExistence(timeout: 10))
+        let lastPageImage = try chapterBodySample()
+        let englishEnd = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        englishEnd.name = "English chapter last spread"
+        englishEnd.lifetime = .keepAlways
+        add(englishEnd)
+        XCTAssertGreaterThan(difference(lastPageImage, firstPageImage), 4)
+        forward.tap()
+        XCTAssertTrue(japanese.waitForExistence(timeout: 10))
+        func waitForBody(_ expected: [UInt8], until deadline: TimeInterval) throws -> Double {
+            var differenceFromTarget: Double
+            repeat {
+                differenceFromTarget = difference(try chapterBodySample(), expected)
+            } while differenceFromTarget > 2 && ProcessInfo.processInfo.systemUptime < deadline
+            return differenceFromTarget
+        }
+        var timings: [String] = []
+        for _ in 0..<3 {
+            for (name, tap, expected) in [("backward", backward, lastPageImage), ("forward", forward, firstPageImage)] {
+                let start = ProcessInfo.processInfo.systemUptime
+                tap.tap()
+                let differenceFromTarget = try waitForBody(expected, until: start + 8)
+                XCTAssertLessThanOrEqual(differenceFromTarget, 2, "The destination chapter must be visibly drawn")
+                let elapsed = ProcessInfo.processInfo.systemUptime - start
+                timings.append(String(format: "%@ %.0f ms", name, elapsed * 1000))
+            }
+        }
+        let timing = XCTAttachment(string: timings.joined(separator: "\n"))
+        timing.name = "Tap to matching chapter screenshot"
+        timing.lifetime = .keepAlways
+        add(timing)
+
+        // Measure actual compositor hitches during repeated physical swipes across the boundary.
+        let roundTrip: () -> Void = {
+            do {
+                web.swipeRight()
+                XCTAssertLessThanOrEqual(try waitForBody(lastPageImage, until: ProcessInfo.processInfo.systemUptime + 1), 2)
+                web.swipeLeft()
+                XCTAssertLessThanOrEqual(try waitForBody(firstPageImage, until: ProcessInfo.processInfo.systemUptime + 1), 2)
+            } catch {
+                XCTFail("Could not read the chapter screenshot: \(error)")
+            }
+        }
+        if #available(iOS 26, *) {
+            let options = XCTMeasureOptions()
+            options.iterationCount = 3
+            measure(metrics: [XCTHitchMetric(application: app)], options: options, block: roundTrip)
+        } else {
+            roundTrip()
+        }
+    }
+
+    private func assertFullHeightBinding(in screen: UIImage) throws {
+        let upright = UIGraphicsImageRenderer(size: screen.size).image { _ in screen.draw(at: .zero) }
+        let image = try XCTUnwrap(upright.cgImage)
+        XCTAssertGreaterThan(image.width, image.height)
+        let center = image.width / 2
+        for row in [0, 2, image.height / 2, image.height - 3, image.height - 1] {
+            let strip = try XCTUnwrap(image.cropping(to: CGRect(x: center - 40, y: row, width: 81, height: 1)))
+            var pixels = [UInt8](repeating: 0, count: 81)
+            try pixels.withUnsafeMutableBytes { bytes in
+                let context = try XCTUnwrap(CGContext(data: bytes.baseAddress, width: 81, height: 1,
+                    bitsPerComponent: 8, bytesPerRow: 81, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0))
+                context.draw(strip, in: CGRect(x: 0, y: 0, width: 81, height: 1))
+            }
+            XCTAssertGreaterThan(Int(min(pixels[0], pixels[80])) - Int(pixels[40]), 5,
+                                 "The binding should be visible at screen row \(row)")
+        }
+    }
+
+    // Compare only the body of the spread. Updating the chapter title or footer is not a completed turn.
+    private func chapterBodySample() throws -> [UInt8] {
+        let screen = XCUIScreen.main.screenshot().image
+        let upright = UIGraphicsImageRenderer(size: screen.size).image { _ in screen.draw(at: .zero) }
+        let image = try XCTUnwrap(upright.cgImage)
+        let bounds = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        let body = try XCTUnwrap(image.cropping(to: bounds.insetBy(dx: bounds.width * 0.04, dy: bounds.height * 0.12)))
+        let width = 128, height = 72
+        var pixels = [UInt8](repeating: 0, count: width * height)
+        try pixels.withUnsafeMutableBytes { bytes in
+            let context = try XCTUnwrap(CGContext(data: bytes.baseAddress, width: width, height: height,
+                bitsPerComponent: 8, bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0))
+            context.interpolationQuality = .high
+            context.draw(body, in: CGRect(x: 0, y: 0, width: width, height: height))
+        }
+        return pixels
+    }
+
+    private func difference(_ lhs: [UInt8], _ rhs: [UInt8]) -> Double {
+        let total = zip(lhs, rhs).reduce(0) { $0 + abs(Int($1.0) - Int($1.1)) }
+        return Double(total) / Double(lhs.count)
+    }
+
+    func testReaderChapterBookmarkAndSettings() {
+        openSampleReader()
+        tap(app.buttons["Table of Contents"])
+        let japanese = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "日本語")).firstMatch
+        tap(japanese)
+        showReaderToolbar()
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "日本語")).firstMatch.exists)
+
+        let initiallyBookmarked = app.buttons["Remove bookmark"].exists
+        if initiallyBookmarked { tap(app.buttons["Remove bookmark"]) }
+        tap(app.buttons["Add bookmark"])
+        XCTAssertTrue(app.buttons["Remove bookmark"].waitForExistence(timeout: 4))
+        tap(app.buttons["Bookmarks"])
+        XCTAssertTrue(app.navigationBars["Bookmarks"].exists)
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "日本語")).firstMatch
+        tap(row)
+        showReaderToolbar()
+        XCTAssertTrue(app.buttons["Remove bookmark"].exists)
+        if !initiallyBookmarked { tap(app.buttons["Remove bookmark"]) }
+
+        tap(app.buttons["Reading Settings"])
+        XCTAssertTrue(app.navigationBars["Reading Settings"].exists)
+        XCTAssertEqual(app.sliders.count, 2)
+        tap(app.buttons["Done"])
+        tap(app.buttons["Highlights & Notes"])
+        XCTAssertTrue(app.buttons["Export"].waitForExistence(timeout: 5))
+    }
+
+    func testSelectionNotePersistsAndOpensShareSheet() throws {
+        openSampleReader()
+        tap(app.buttons["Table of Contents"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "User Guide (English)")).firstMatch)
+        let source = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "3-minute start")).firstMatch
+        XCTAssertTrue(source.waitForExistence(timeout: 6))
+        if app.buttons["reader.back"].exists {
+            app.webViews.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        source.press(forDuration: 1)
+        tap(app.buttons["Add Note"])
+        let note = "QA note " + UUID().uuidString.prefix(8)
+        let editor = app.textViews.firstMatch
+        tap(editor)
+        editor.typeText(String(note))
+        tap(app.buttons["Save"])
+        let celebration = app.buttons["achievement.celebration.continue"].firstMatch
+        if celebration.waitForExistence(timeout: 3) { celebration.tap() }
+
+        app.terminate()
+        app.launch()
+        let decline = app.buttons["ai.consent.decline"]
+        if decline.waitForExistence(timeout: 3) { decline.tap() }
+        openSampleMenu()
+        tap(app.buttons["Highlights & Notes"])
+        let noteText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", String(note))).firstMatch
+        XCTAssertTrue(noteText.waitForExistence(timeout: 6))
+        let row = app.cells.containing(.staticText, identifier: noteText.label).firstMatch
+        tap(row.buttons["Share Note"])
+        XCTAssertTrue(app.navigationBars["Share Preview"].waitForExistence(timeout: 10))
+        tap(app.buttons["Share Image"])
+        let shareActions = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label IN %@", ["Copy", "Save to Files", "Save Image"])
+        ).firstMatch
+        XCTAssertTrue(shareActions.waitForExistence(timeout: 6))
+    }
+}

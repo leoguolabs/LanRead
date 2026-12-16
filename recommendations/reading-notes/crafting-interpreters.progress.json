@@ -1,0 +1,1866 @@
+{
+  "workID": "OL26124818W",
+  "title": "Crafting Interpreters",
+  "authors": [
+    "Robert Nystrom"
+  ],
+  "rank": 52,
+  "weeklyRank": null,
+  "week": "2026-12-07",
+  "edition": "Robert Nystrom. Crafting Interpreters. Author’s English online book on 2026-12-14. 30 chapters, design notes, challenges, 2 appendices.",
+  "editionReference": "https://craftinginterpreters.com/contents.html",
+  "sourceURL": "https://craftinginterpreters.com/contents.html",
+  "webPages": [
+    {
+      "url": "https://craftinginterpreters.com/contents.html",
+      "file": "s00.html",
+      "bytes": 10811,
+      "sha256": "0a0367d80cafe5822e20d00aab41360cc564a8f1ea3b9a190f54ccda6c55b08f",
+      "images": []
+    },
+    {
+      "url": "https://craftinginterpreters.com/dedication.html",
+      "file": "s01.html",
+      "bytes": 3085,
+      "sha256": "6d62733d21bd9e0788a92a9ba1ec93dd2789f21e48aa6b2c3685b843feb53546",
+      "images": [
+        "image/ginny.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/acknowledgements.html",
+      "file": "s02.html",
+      "bytes": 4802,
+      "sha256": "dde98b549573ef95d4a6667fa6f4d2ee95738118b328ad1b607669e0a6bbc487",
+      "images": []
+    },
+    {
+      "url": "https://craftinginterpreters.com/welcome.html",
+      "file": "s03.html",
+      "bytes": 4292,
+      "sha256": "6f701f419011e9168fc4f87c70bb198c186276d443d78a26b8d827af742cdd46",
+      "images": []
+    },
+    {
+      "url": "https://craftinginterpreters.com/introduction.html",
+      "file": "s04.html",
+      "bytes": 30929,
+      "sha256": "c58f4d34db8d38ad54ead928c15c57522d896c8852d3ec6b267adae0fb658f19",
+      "images": [
+        "image/introduction/little-languages.png",
+        "image/introduction/yak.png",
+        "image/introduction/bootstrap.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/a-map-of-the-territory.html",
+      "file": "s05.html",
+      "bytes": 40683,
+      "sha256": "38a0703eb8e3f60bc2fce6810291dcc398c66f1aa824d9c2e6b3ff5c843ecc5b",
+      "images": [
+        "image/a-map-of-the-territory/mountain.png",
+        "image/a-map-of-the-territory/string.png",
+        "image/a-map-of-the-territory/tokens.png",
+        "image/a-map-of-the-territory/ast.png",
+        "image/a-map-of-the-territory/plants.png",
+        "image/a-map-of-the-territory/venn.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/the-lox-language.html",
+      "file": "s06.html",
+      "bytes": 58824,
+      "sha256": "42996789ff3d0d66a0e6af99edc39bfb1040c3fe8164554422af8a3d48b37c2e",
+      "images": [
+        "image/the-lox-language/class-lookup.png",
+        "image/the-lox-language/prototype-lookup.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/a-tree-walk-interpreter.html",
+      "file": "s07.html",
+      "bytes": 5848,
+      "sha256": "627ef0d9e8eb0ba8d343d360e1b1800ee712a012a83c6b19cffbf80c7f03fec2",
+      "images": []
+    },
+    {
+      "url": "https://craftinginterpreters.com/scanning.html",
+      "file": "s08.html",
+      "bytes": 80394,
+      "sha256": "cb16c52900102af7a717690eee677520cb952d3a2f559109df2b56e36b75b3bd",
+      "images": [
+        "image/scanning/lexemes.png",
+        "image/scanning/lexigator.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/representing-code.html",
+      "file": "s09.html",
+      "bytes": 76694,
+      "sha256": "390db7d47917113be4617bdb005927750f74848a93fddc04d502fc5e15585916",
+      "images": [
+        "image/representing-code/tree-evaluate.png",
+        "image/representing-code/breakfast.png",
+        "image/representing-code/table.png",
+        "image/representing-code/rows.png",
+        "image/representing-code/columns.png",
+        "image/representing-code/visitor.png",
+        "image/representing-code/expression.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/parsing-expressions.html",
+      "file": "s10.html",
+      "bytes": 73470,
+      "sha256": "509eacb3079344dd61fc7653b418f9d5402e7ae5e2b9dbeb2656eccc0b77725d",
+      "images": [
+        "image/parsing-expressions/tokens.png",
+        "image/parsing-expressions/syntax-trees.png",
+        "image/parsing-expressions/direction.png",
+        "image/parsing-expressions/sequence.png",
+        "image/parsing-expressions/panic.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/evaluating-expressions.html",
+      "file": "s11.html",
+      "bytes": 60529,
+      "sha256": "3bd8069db17df8142b24273b41e95b92c05503ee8864d208dc4a8a39fafb086c",
+      "images": [
+        "image/evaluating-expressions/lightning.png",
+        "image/evaluating-expressions/muffin.png",
+        "image/evaluating-expressions/skeleton.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/statements-and-state.html",
+      "file": "s12.html",
+      "bytes": 101555,
+      "sha256": "f606db7188aa5df0004001c99ec73bae6373c348a44f721f72e1c05ac9cec130",
+      "images": [
+        "image/statements-and-state/brain.png",
+        "image/statements-and-state/environment.png",
+        "image/statements-and-state/blocks.png",
+        "image/statements-and-state/chaining.png",
+        "image/statements-and-state/cactus.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/control-flow.html",
+      "file": "s13.html",
+      "bytes": 57462,
+      "sha256": "8ba89bf7a78513f23f7c0066bf1cd1e3877e39523c8521e32bceab294f17f11c",
+      "images": [
+        "image/control-flow/turing-machine.png",
+        "image/control-flow/dangling-else.png",
+        "image/control-flow/sugar.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/functions.html",
+      "file": "s14.html",
+      "bytes": 83893,
+      "sha256": "f6e3384f014d21ded592a257de16cdac2002ef96addf9c712037f94d39cea29c",
+      "images": [
+        "image/functions/lambda.png",
+        "image/functions/foreign.png",
+        "image/functions/recursion.png",
+        "image/functions/binding.png",
+        "image/functions/global.png",
+        "image/functions/body.png",
+        "image/functions/closure.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/resolving-and-binding.html",
+      "file": "s15.html",
+      "bytes": 83744,
+      "sha256": "356b2dee7da9e69eb3d762a9e662bc1d072d3e0f6e6fb31802b832e04cbcaf8c",
+      "images": [
+        "image/resolving-and-binding/environment-1.png",
+        "image/resolving-and-binding/environment-2.png",
+        "image/resolving-and-binding/environment-3.png",
+        "image/resolving-and-binding/environment-4.png",
+        "image/resolving-and-binding/environment-5.png",
+        "image/resolving-and-binding/split.png",
+        "image/resolving-and-binding/environment-3.png",
+        "image/resolving-and-binding/environment-5.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/classes.html",
+      "file": "s16.html",
+      "bytes": 103930,
+      "sha256": "ac2334469464bf58e930bbed5e8930535022ca99df2a0058aac300a2528b4076",
+      "images": [
+        "image/classes/circle.png",
+        "image/classes/zip.png",
+        "image/classes/setter.png",
+        "image/classes/method.png",
+        "image/classes/closure.png",
+        "image/classes/bound-method.png",
+        "image/classes/call.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/inheritance.html",
+      "file": "s17.html",
+      "bytes": 54963,
+      "sha256": "4b849206071e2e519e428a9a4f5738c1aa1f5f6cdb8d672e403869b8566c181c",
+      "images": [
+        "image/inheritance/doughnuts.png",
+        "image/inheritance/classes.png",
+        "image/inheritance/superclass.png",
+        "image/inheritance/environments.png",
+        "image/inheritance/superhero.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/a-bytecode-virtual-machine.html",
+      "file": "s18.html",
+      "bytes": 7000,
+      "sha256": "14501dd9329146eb8e886841f2a370f0ff1d8d0983df868fe4910125d1ddcee4",
+      "images": []
+    },
+    {
+      "url": "https://craftinginterpreters.com/chunks-of-bytecode.html",
+      "file": "s19.html",
+      "bytes": 92298,
+      "sha256": "33fac7ff818b0d60271f4cae551a8df9a8394105adc0ad62339b8399bcaf6588",
+      "images": [
+        "image/chunks-of-bytecode/ast.png",
+        "image/chunks-of-bytecode/phases.png",
+        "image/chunks-of-bytecode/insert.png",
+        "image/chunks-of-bytecode/grow.png",
+        "image/chunks-of-bytecode/format.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/a-virtual-machine.html",
+      "file": "s20.html",
+      "bytes": 68892,
+      "sha256": "9a9b21dc8b011b8b9cf55be3fad65086b4d0ee309dd030d959e8684cd6a95d73",
+      "images": [
+        "image/a-virtual-machine/ast.png",
+        "image/a-virtual-machine/bars.png",
+        "image/a-virtual-machine/bars-stacked.png",
+        "image/a-virtual-machine/pancakes.png",
+        "image/a-virtual-machine/array.png",
+        "image/a-virtual-machine/stack-empty.png",
+        "image/a-virtual-machine/stack-c.png",
+        "image/a-virtual-machine/stack-crepe.png",
+        "image/a-virtual-machine/reverse.png",
+        "image/a-virtual-machine/chunk.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/scanning-on-demand.html",
+      "file": "s21.html",
+      "bytes": 84109,
+      "sha256": "f92534153ad52460dac8dabc959656dee289010682da8b103b4ee559638bfb45",
+      "images": [
+        "image/scanning-on-demand/pipeline.png",
+        "image/scanning-on-demand/fields.png",
+        "image/scanning-on-demand/axolotl.png",
+        "image/scanning-on-demand/keywords.png",
+        "image/scanning-on-demand/numbers.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/compiling-expressions.html",
+      "file": "s22.html",
+      "bytes": 84939,
+      "sha256": "543749c9fb475568487ac16d956966e39b48ae8530f74bdef6224ecafcb9a61c",
+      "images": [
+        "image/compiling-expressions/pipeline.png",
+        "image/compiling-expressions/keyhole.png",
+        "image/compiling-expressions/mystery.png",
+        "image/compiling-expressions/connections.png",
+        "image/compiling-expressions/calls.png",
+        "image/compiling-expressions/points-to.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/types-of-values.html",
+      "file": "s23.html",
+      "bytes": 62320,
+      "sha256": "9477db0e0d18d3e9a75a9b9a1a7e5dfc09624fd7c03b692914adf819016e72c6",
+      "images": [
+        "image/types-of-values/struct.png",
+        "image/types-of-values/union.png",
+        "image/types-of-values/value.png",
+        "image/types-of-values/universe.png",
+        "image/types-of-values/memcmp.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/strings.html",
+      "file": "s24.html",
+      "bytes": 66571,
+      "sha256": "7b6d314cc48ff741f50216751c3b7b9a9b65019eb578cca016fc6be29c79a214",
+      "images": [
+        "image/strings/pstring.png",
+        "image/strings/value.png",
+        "image/strings/obj.png",
+        "image/strings/viola.png",
+        "image/strings/stack.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/hash-tables.html",
+      "file": "s25.html",
+      "bytes": 91493,
+      "sha256": "0fbe5c75fb299e81275aaa17e3f38ea11820a2602b8948f9235347dd00897082",
+      "images": [
+        "image/hash-tables/bucket-array.png",
+        "image/hash-tables/collision.png",
+        "image/hash-tables/pigeons.png",
+        "image/hash-tables/chaining.png",
+        "image/hash-tables/insert-1.png",
+        "image/hash-tables/insert-2.png",
+        "image/hash-tables/insert-3.png",
+        "image/hash-tables/insert-4.png",
+        "image/hash-tables/insert-5.png",
+        "image/hash-tables/insert-6.png",
+        "image/hash-tables/insert-7.png",
+        "image/hash-tables/delete-1.png",
+        "image/hash-tables/delete-2.png",
+        "image/hash-tables/delete-3.png",
+        "image/hash-tables/tombstone.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/global-variables.html",
+      "file": "s26.html",
+      "bytes": 69552,
+      "sha256": "24684efa407addce89b8a194b57f4a60fbae50ba756723b7a4ebc82ef482fe13",
+      "images": [
+        "image/global-variables/stack-effect.png",
+        "image/global-variables/setter.png",
+        "image/global-variables/ast-good.png",
+        "image/global-variables/ast-bad.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/local-variables.html",
+      "file": "s27.html",
+      "bytes": 57579,
+      "sha256": "8a8ef0552d60c88ad3cc3332d6f7c1437f262bd0e7787d0a540c257d63f4f964",
+      "images": [
+        "image/local-variables/scopes.png",
+        "image/local-variables/block.png",
+        "image/local-variables/declaration.png",
+        "image/local-variables/local-slots.png",
+        "image/local-variables/phases.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/jumping-back-and-forth.html",
+      "file": "s28.html",
+      "bytes": 74092,
+      "sha256": "17829ef8d3b0a953d837c4052dc089b8b10c9eca11581a5916373dc234c7f1e0",
+      "images": [
+        "image/jumping-back-and-forth/if-without-else.png",
+        "image/jumping-back-and-forth/patch.png",
+        "image/jumping-back-and-forth/bad-else.png",
+        "image/jumping-back-and-forth/if-else.png",
+        "image/jumping-back-and-forth/full-if-else.png",
+        "image/jumping-back-and-forth/and.png",
+        "image/jumping-back-and-forth/or.png",
+        "image/jumping-back-and-forth/while.png",
+        "image/jumping-back-and-forth/for.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/calls-and-functions.html",
+      "file": "s29.html",
+      "bytes": 122359,
+      "sha256": "6fbaffd83591434fb92771e9e56bd89c548a4953b746bd04ea794b4dfe88a399",
+      "images": [
+        "image/calls-and-functions/calls.png",
+        "image/calls-and-functions/window.png",
+        "image/calls-and-functions/argument-stack.png",
+        "image/calls-and-functions/parameter-window.png",
+        "image/calls-and-functions/overlapping-windows.png",
+        "image/calls-and-functions/arithmetic.png",
+        "image/calls-and-functions/return.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/closures.html",
+      "file": "s30.html",
+      "bytes": 130086,
+      "sha256": "4aa691a75d7fed134b69792a7a253f3df29b5288ef1c81bf2150c1824f3c771a",
+      "images": [
+        "image/closures/flying.png",
+        "image/closures/obj-closure.png",
+        "image/closures/open-upvalue.png",
+        "image/closures/execution-flow.png",
+        "image/closures/linked-upvalues.png",
+        "image/closures/recursion.png",
+        "image/closures/linked-list.png",
+        "image/closures/closing.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/garbage-collection.html",
+      "file": "s31.html",
+      "bytes": 103834,
+      "sha256": "2ee4492f02c5de1a6d29058e2c3b84463af70393f19887a88e5fe95129426423",
+      "images": [
+        "image/garbage-collection/recycle.png",
+        "image/garbage-collection/stack.png",
+        "image/garbage-collection/reachable.png",
+        "image/garbage-collection/mark-sweep.png",
+        "image/garbage-collection/white.png",
+        "image/garbage-collection/gray.png",
+        "image/garbage-collection/black.png",
+        "image/garbage-collection/tricolor-trace.png",
+        "image/garbage-collection/unlink.png",
+        "image/garbage-collection/latency-throughput.png",
+        "image/garbage-collection/baguette.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/classes-and-instances.html",
+      "file": "s32.html",
+      "bytes": 53099,
+      "sha256": "3cbb12a303a3a65075085cb44a56e69880dce2ecefe20c7ae33ca57d876ca611",
+      "images": [
+        "image/classes-and-instances/klass.png",
+        "image/classes-and-instances/lox-clox.png",
+        "image/classes-and-instances/stack.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/methods-and-initializers.html",
+      "file": "s33.html",
+      "bytes": 101051,
+      "sha256": "e5cd1054c65f970de19d5371c8e9356f92de524f592691d8e835469a6cd26bf7",
+      "images": [
+        "image/methods-and-initializers/method-instructions.png",
+        "image/methods-and-initializers/party-hat.png",
+        "image/methods-and-initializers/bind-method.png",
+        "image/methods-and-initializers/closure-slot.png",
+        "image/methods-and-initializers/init-call-frame.png",
+        "image/methods-and-initializers/benchmark.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/superclasses.html",
+      "file": "s34.html",
+      "bytes": 55662,
+      "sha256": "974c15b3a6f85e8fe345ac6139956debd255f310b0636c6b3294619fb266720e",
+      "images": [
+        "image/superclasses/inherit-stack.png",
+        "image/superclasses/jlox-resolve.png",
+        "image/superclasses/clox-resolve.png",
+        "image/superclasses/monkey.png",
+        "image/superclasses/super-instructions.png",
+        "image/superclasses/super-invoke.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/optimization.html",
+      "file": "s35.html",
+      "bytes": 83133,
+      "sha256": "dbb339db3256101bdd426d164dc2d162eb3f5842a72814173226555caec09c5b",
+      "images": [
+        "image/optimization/mask.png",
+        "image/optimization/hash-chart.png",
+        "image/optimization/union.png",
+        "image/optimization/double.png",
+        "image/optimization/nan.png",
+        "image/optimization/qnan.png",
+        "image/optimization/nil.png",
+        "image/optimization/bools.png",
+        "image/optimization/obj.png"
+      ]
+    },
+    {
+      "url": "https://craftinginterpreters.com/backmatter.html",
+      "file": "s36.html",
+      "bytes": 3663,
+      "sha256": "c5345d813e09107e0dc9f331796242ef1f6aa47a79fe9b0454f8429f8726f530",
+      "images": []
+    },
+    {
+      "url": "https://craftinginterpreters.com/appendix-i.html",
+      "file": "s37.html",
+      "bytes": 12763,
+      "sha256": "c4c3be33a21a39c2fc64cbd9c8c44c272d433fb1f261bc50217fcabcdc805530",
+      "images": []
+    },
+    {
+      "url": "https://craftinginterpreters.com/appendix-ii.html",
+      "file": "s38.html",
+      "bytes": 41458,
+      "sha256": "604ac9f80a798120bd5d312d223fa773e101774296337959bf48da1482648a44",
+      "images": []
+    }
+  ],
+  "images": {
+    "image/ginny.png": {
+      "url": "https://craftinginterpreters.com/image/ginny.png",
+      "file": "i001.png",
+      "bytes": 126102,
+      "sha256": "4aa0e8a562b24e717e30fa3e8d0c40d7fb79b82a8af2b73728ed783956f8fb7f"
+    },
+    "image/introduction/little-languages.png": {
+      "url": "https://craftinginterpreters.com/image/introduction/little-languages.png",
+      "file": "i002.png",
+      "bytes": 50886,
+      "sha256": "9876252f551e452c1884fb5e4782988c3c475c6e4f76e0a11ba3c8138a42bca2"
+    },
+    "image/introduction/yak.png": {
+      "url": "https://craftinginterpreters.com/image/introduction/yak.png",
+      "file": "i003.png",
+      "bytes": 13684,
+      "sha256": "525c63c2949830d23b97fe8a7ccfba87a43348a6e277ea3a493a4f9c6be02a74"
+    },
+    "image/introduction/bootstrap.png": {
+      "url": "https://craftinginterpreters.com/image/introduction/bootstrap.png",
+      "file": "i004.png",
+      "bytes": 22401,
+      "sha256": "847ba8f99df0225cfe0d6104ec34bbfe4a89307ea1dba2c0349ab2a66a3b8876"
+    },
+    "image/a-map-of-the-territory/mountain.png": {
+      "url": "https://craftinginterpreters.com/image/a-map-of-the-territory/mountain.png",
+      "file": "i005.png",
+      "bytes": 131250,
+      "sha256": "ddec81e3b0cc3890ba1150356149525aaf4a5b7cf8ec626d384ae78ccbab68ed"
+    },
+    "image/a-map-of-the-territory/string.png": {
+      "url": "https://craftinginterpreters.com/image/a-map-of-the-territory/string.png",
+      "file": "i006.png",
+      "bytes": 15794,
+      "sha256": "2f2b4480f49a3b084a409f1786645aa1609e0670873cf50d9e78b36e85b03f74"
+    },
+    "image/a-map-of-the-territory/tokens.png": {
+      "url": "https://craftinginterpreters.com/image/a-map-of-the-territory/tokens.png",
+      "file": "i007.png",
+      "bytes": 12584,
+      "sha256": "db4fc18665eb2e3bff953b8b38929c701a8e65a07ebb205993ad00bf4bf67ac2"
+    },
+    "image/a-map-of-the-territory/ast.png": {
+      "url": "https://craftinginterpreters.com/image/a-map-of-the-territory/ast.png",
+      "file": "i008.png",
+      "bytes": 21581,
+      "sha256": "a03108e5ee585b93dd5a111f828118ec5ef5054e98a4f756dc67a39c497f2794"
+    },
+    "image/a-map-of-the-territory/plants.png": {
+      "url": "https://craftinginterpreters.com/image/a-map-of-the-territory/plants.png",
+      "file": "i009.png",
+      "bytes": 94133,
+      "sha256": "f57e7c6175488f6d62fc42249565fd0ae8316eaba07717b17dd88f3701cb8caa"
+    },
+    "image/a-map-of-the-territory/venn.png": {
+      "url": "https://craftinginterpreters.com/image/a-map-of-the-territory/venn.png",
+      "file": "i010.png",
+      "bytes": 38420,
+      "sha256": "8f610862176e064ddfaa75f25baa864a0bba8a5b492ddda757451be9ca1b1414"
+    },
+    "image/the-lox-language/class-lookup.png": {
+      "url": "https://craftinginterpreters.com/image/the-lox-language/class-lookup.png",
+      "file": "i011.png",
+      "bytes": 29187,
+      "sha256": "b320bbb670eacc54a41e0903edf3a1edf669de9f08e2616e7105b93e1db2a0af"
+    },
+    "image/the-lox-language/prototype-lookup.png": {
+      "url": "https://craftinginterpreters.com/image/the-lox-language/prototype-lookup.png",
+      "file": "i012.png",
+      "bytes": 34976,
+      "sha256": "751d6aa70739a7aa5bab03d3809253111881a0394bd786721159c73ca645ef00"
+    },
+    "image/scanning/lexemes.png": {
+      "url": "https://craftinginterpreters.com/image/scanning/lexemes.png",
+      "file": "i013.png",
+      "bytes": 8857,
+      "sha256": "3d47b0fd2d603597101e97fe458c5df9c3556a67b710ab09010df20beeabba00"
+    },
+    "image/scanning/lexigator.png": {
+      "url": "https://craftinginterpreters.com/image/scanning/lexigator.png",
+      "file": "i014.png",
+      "bytes": 45167,
+      "sha256": "25d7104cb0affd07ad22e10d014a1ab2d784f10d02de70a51513a180710dda10"
+    },
+    "image/representing-code/tree-evaluate.png": {
+      "url": "https://craftinginterpreters.com/image/representing-code/tree-evaluate.png",
+      "file": "i015.png",
+      "bytes": 23979,
+      "sha256": "8405dc1c32dfa6b10203869a9f653a0e27a93e7b1456ebe6d281a5366605d79d"
+    },
+    "image/representing-code/breakfast.png": {
+      "url": "https://craftinginterpreters.com/image/representing-code/breakfast.png",
+      "file": "i016.png",
+      "bytes": 23175,
+      "sha256": "eb1943055166687c073c3d5457fba46ff049b2d746da5ad5c6a974f4880e18a4"
+    },
+    "image/representing-code/table.png": {
+      "url": "https://craftinginterpreters.com/image/representing-code/table.png",
+      "file": "i017.png",
+      "bytes": 21113,
+      "sha256": "4a806af81e1d8ae9d3b664d27c9ff83c8cf965b06ca1673d110bc594aa3490a9"
+    },
+    "image/representing-code/rows.png": {
+      "url": "https://craftinginterpreters.com/image/representing-code/rows.png",
+      "file": "i018.png",
+      "bytes": 26245,
+      "sha256": "e5cc27183c1e05235bd9a9df0b1e021121667360af9c1cf07de9a4211b70744a"
+    },
+    "image/representing-code/columns.png": {
+      "url": "https://craftinginterpreters.com/image/representing-code/columns.png",
+      "file": "i019.png",
+      "bytes": 26848,
+      "sha256": "2d12ae5f8a247ecd6bf1c407e8225bab761ae803dee4bc0e9befc264794d3122"
+    },
+    "image/representing-code/visitor.png": {
+      "url": "https://craftinginterpreters.com/image/representing-code/visitor.png",
+      "file": "i020.png",
+      "bytes": 18993,
+      "sha256": "5be8fc116cd2405ba26ae4562645fbac2ca531eb45ea79ce594294793853afc0"
+    },
+    "image/representing-code/expression.png": {
+      "url": "https://craftinginterpreters.com/image/representing-code/expression.png",
+      "file": "i021.png",
+      "bytes": 9007,
+      "sha256": "8cb813ca48fd32ef3feae10a821ccb6e4b489a40d72366d9ed3b326721f56a13"
+    },
+    "image/parsing-expressions/tokens.png": {
+      "url": "https://craftinginterpreters.com/image/parsing-expressions/tokens.png",
+      "file": "i022.png",
+      "bytes": 5277,
+      "sha256": "d0e33dd8038f3386c3d5f131647f845375f9482fcdd158704702de7d395521c3"
+    },
+    "image/parsing-expressions/syntax-trees.png": {
+      "url": "https://craftinginterpreters.com/image/parsing-expressions/syntax-trees.png",
+      "file": "i023.png",
+      "bytes": 14496,
+      "sha256": "6a4372d4f24e9340baf6a9124abb9758f92260a312f5caa6762ce3bffb4c691a"
+    },
+    "image/parsing-expressions/direction.png": {
+      "url": "https://craftinginterpreters.com/image/parsing-expressions/direction.png",
+      "file": "i024.png",
+      "bytes": 19248,
+      "sha256": "a56f50fdb9a72113967c6e7d835d88c46b2dc774739fd27b4d90830169737feb"
+    },
+    "image/parsing-expressions/sequence.png": {
+      "url": "https://craftinginterpreters.com/image/parsing-expressions/sequence.png",
+      "file": "i025.png",
+      "bytes": 19110,
+      "sha256": "5d51bc9da1f8f2b9be98e85dc3f64cf0ab46c13fe10ac6b47dde3104fecff852"
+    },
+    "image/parsing-expressions/panic.png": {
+      "url": "https://craftinginterpreters.com/image/parsing-expressions/panic.png",
+      "file": "i026.png",
+      "bytes": 36321,
+      "sha256": "511a078d9da2b7b94c1395c38d9479a6498b36b349a6fe883564ca2f140364a7"
+    },
+    "image/evaluating-expressions/lightning.png": {
+      "url": "https://craftinginterpreters.com/image/evaluating-expressions/lightning.png",
+      "file": "i027.png",
+      "bytes": 43093,
+      "sha256": "5f22b66386f9990940de8d9ded51ac16c5d230428cf2550139b5afae27145633"
+    },
+    "image/evaluating-expressions/muffin.png": {
+      "url": "https://craftinginterpreters.com/image/evaluating-expressions/muffin.png",
+      "file": "i028.png",
+      "bytes": 29033,
+      "sha256": "e4628e430a71c83665b627e1cf2231686ea3959fe47e564b19043371c4f81a52"
+    },
+    "image/evaluating-expressions/skeleton.png": {
+      "url": "https://craftinginterpreters.com/image/evaluating-expressions/skeleton.png",
+      "file": "i029.png",
+      "bytes": 39128,
+      "sha256": "40f8b214f81bdca4446786a6ba1b0ea55f828df812b85eccdff8f928bac5b9f7"
+    },
+    "image/statements-and-state/brain.png": {
+      "url": "https://craftinginterpreters.com/image/statements-and-state/brain.png",
+      "file": "i030.png",
+      "bytes": 34220,
+      "sha256": "96b646a0fff97459387143a1f9dd03085e66f69b5901f57363743c8c82f4ccc0"
+    },
+    "image/statements-and-state/environment.png": {
+      "url": "https://craftinginterpreters.com/image/statements-and-state/environment.png",
+      "file": "i031.png",
+      "bytes": 10163,
+      "sha256": "3dd89658314718ea9cdaad467328c8c68b25da87630c816501b7257a0adbaea0"
+    },
+    "image/statements-and-state/blocks.png": {
+      "url": "https://craftinginterpreters.com/image/statements-and-state/blocks.png",
+      "file": "i032.png",
+      "bytes": 11918,
+      "sha256": "2385e610d78363866323d3375b875865754124f525154c0f91755fdaed836a1b"
+    },
+    "image/statements-and-state/chaining.png": {
+      "url": "https://craftinginterpreters.com/image/statements-and-state/chaining.png",
+      "file": "i033.png",
+      "bytes": 16430,
+      "sha256": "670b0884bf9e6874f7743d04c20ebf9ce580c01d9da5af02a218e1f8abc93a74"
+    },
+    "image/statements-and-state/cactus.png": {
+      "url": "https://craftinginterpreters.com/image/statements-and-state/cactus.png",
+      "file": "i034.png",
+      "bytes": 51189,
+      "sha256": "5144b1d6c1c49d0642893ca340bc98ce32f89c58493ab181d0de66adead5ab68"
+    },
+    "image/control-flow/turing-machine.png": {
+      "url": "https://craftinginterpreters.com/image/control-flow/turing-machine.png",
+      "file": "i035.png",
+      "bytes": 59142,
+      "sha256": "1c33aa218ea0ba7324c88c23458c6674fd6f389597a575997ccd9d3ed084b6c8"
+    },
+    "image/control-flow/dangling-else.png": {
+      "url": "https://craftinginterpreters.com/image/control-flow/dangling-else.png",
+      "file": "i036.png",
+      "bytes": 15805,
+      "sha256": "489b9fa6cd3abdf569e1198f1ad2cd25734a4a84ac1c3bcce0791f51943dd612"
+    },
+    "image/control-flow/sugar.png": {
+      "url": "https://craftinginterpreters.com/image/control-flow/sugar.png",
+      "file": "i037.png",
+      "bytes": 23685,
+      "sha256": "1a4296eb7f8170558e958689cef5c9fdad6eeebcf86a703d29712a2f7226b23f"
+    },
+    "image/functions/lambda.png": {
+      "url": "https://craftinginterpreters.com/image/functions/lambda.png",
+      "file": "i038.png",
+      "bytes": 26521,
+      "sha256": "83ea79b18a22d8fc4fcbbeedfb3cf0ccf7c36da1ef5127f3d0153d5b5c6b61ff"
+    },
+    "image/functions/foreign.png": {
+      "url": "https://craftinginterpreters.com/image/functions/foreign.png",
+      "file": "i039.png",
+      "bytes": 21501,
+      "sha256": "45134438335f1dec8a9bf62f846dc6e3ffa2562e471039147fcef3eca6c274a3"
+    },
+    "image/functions/recursion.png": {
+      "url": "https://craftinginterpreters.com/image/functions/recursion.png",
+      "file": "i040.png",
+      "bytes": 12560,
+      "sha256": "fa3ac9dee61afb62fb431a5d03a735abac67c7a28d9bdad3338b6f9f40599a27"
+    },
+    "image/functions/binding.png": {
+      "url": "https://craftinginterpreters.com/image/functions/binding.png",
+      "file": "i041.png",
+      "bytes": 15541,
+      "sha256": "61c5c8a8e6c05d3dc82d0659113d13c78fa3e90da837c4e62d266eb9deed8e29"
+    },
+    "image/functions/global.png": {
+      "url": "https://craftinginterpreters.com/image/functions/global.png",
+      "file": "i042.png",
+      "bytes": 23173,
+      "sha256": "e8995ccee460411a0dea273acb9fba95e7060d6f9ea133da62c9731bcb6bc0f3"
+    },
+    "image/functions/body.png": {
+      "url": "https://craftinginterpreters.com/image/functions/body.png",
+      "file": "i043.png",
+      "bytes": 23565,
+      "sha256": "3e4f54c1bb1c0326eb4a5dd9bddc4484d08bf4618ea6376c8cf81e4917b0afcd"
+    },
+    "image/functions/closure.png": {
+      "url": "https://craftinginterpreters.com/image/functions/closure.png",
+      "file": "i044.png",
+      "bytes": 39091,
+      "sha256": "838e55411f765610976b1aea3b4b8b9d0b025d22a48e78ed2170fc7600b7dbb2"
+    },
+    "image/resolving-and-binding/environment-1.png": {
+      "url": "https://craftinginterpreters.com/image/resolving-and-binding/environment-1.png",
+      "file": "i045.png",
+      "bytes": 6485,
+      "sha256": "f7cfc20e569b7fc85e0842118bb2be35fbc5267960f86bb1d305a0385cd12abf"
+    },
+    "image/resolving-and-binding/environment-2.png": {
+      "url": "https://craftinginterpreters.com/image/resolving-and-binding/environment-2.png",
+      "file": "i046.png",
+      "bytes": 17756,
+      "sha256": "a2696c4b777ac50a3ee0e4d5d36f84cd6734e18da4aa3aa2f6e0710688e4c6fb"
+    },
+    "image/resolving-and-binding/environment-3.png": {
+      "url": "https://craftinginterpreters.com/image/resolving-and-binding/environment-3.png",
+      "file": "i047.png",
+      "bytes": 18069,
+      "sha256": "562854c66612319a01923fefb9b38860ee6e1a60a699fd1aa9a2624dc75e97a3"
+    },
+    "image/resolving-and-binding/environment-4.png": {
+      "url": "https://craftinginterpreters.com/image/resolving-and-binding/environment-4.png",
+      "file": "i048.png",
+      "bytes": 16158,
+      "sha256": "facb1c895871ce0dcc297ff84288d239982b80690fc7653ac281e29865c8a335"
+    },
+    "image/resolving-and-binding/environment-5.png": {
+      "url": "https://craftinginterpreters.com/image/resolving-and-binding/environment-5.png",
+      "file": "i049.png",
+      "bytes": 22207,
+      "sha256": "45ad4cbf295c3e14aeba600728fc816b7152b98a5cf82511386360a1b19e5d8c"
+    },
+    "image/resolving-and-binding/split.png": {
+      "url": "https://craftinginterpreters.com/image/resolving-and-binding/split.png",
+      "file": "i050.png",
+      "bytes": 26931,
+      "sha256": "be517b8ff30caccc3a2b9f544bad17608ec1fb6db52b3c85d0a14de22aeb00c7"
+    },
+    "image/classes/circle.png": {
+      "url": "https://craftinginterpreters.com/image/classes/circle.png",
+      "file": "i051.png",
+      "bytes": 21253,
+      "sha256": "1cdc275fad368615de6e2ad6372d69dacddf828010b8c2bae039405ab1288d0d"
+    },
+    "image/classes/zip.png": {
+      "url": "https://craftinginterpreters.com/image/classes/zip.png",
+      "file": "i052.png",
+      "bytes": 31491,
+      "sha256": "e800b28db1d93a30ad3d40da068f84850bc0b3f360ad9bce4d64c8f94ae17342"
+    },
+    "image/classes/setter.png": {
+      "url": "https://craftinginterpreters.com/image/classes/setter.png",
+      "file": "i053.png",
+      "bytes": 29554,
+      "sha256": "093eb62cdde766fc9c4d67e3cad3e06933aba3440d398c5b7e52f9ca00dbe249"
+    },
+    "image/classes/method.png": {
+      "url": "https://craftinginterpreters.com/image/classes/method.png",
+      "file": "i054.png",
+      "bytes": 17894,
+      "sha256": "f09ce12d759e224ac1b735c54690223d44d587354121d2e06bb9f4ffea7c9ac3"
+    },
+    "image/classes/closure.png": {
+      "url": "https://craftinginterpreters.com/image/classes/closure.png",
+      "file": "i055.png",
+      "bytes": 20277,
+      "sha256": "74274fc201bbecc78220ed07d804227dddf7e9e01f9073785239af1e73f7cdb3"
+    },
+    "image/classes/bound-method.png": {
+      "url": "https://craftinginterpreters.com/image/classes/bound-method.png",
+      "file": "i056.png",
+      "bytes": 30719,
+      "sha256": "c03cbe62b1bfeb9212cde48cc3bbef189b37e6e5c82877689eb56449191811b4"
+    },
+    "image/classes/call.png": {
+      "url": "https://craftinginterpreters.com/image/classes/call.png",
+      "file": "i057.png",
+      "bytes": 40043,
+      "sha256": "536f1e56799a11a6b5fb0b0b8e353a57856ff2805a977ebb88c93c47e5c966f7"
+    },
+    "image/inheritance/doughnuts.png": {
+      "url": "https://craftinginterpreters.com/image/inheritance/doughnuts.png",
+      "file": "i058.png",
+      "bytes": 17037,
+      "sha256": "27409e6f8c7206d4e891457ac22fef322e6fd19d469e8ff1d6912250ac4edc74"
+    },
+    "image/inheritance/classes.png": {
+      "url": "https://craftinginterpreters.com/image/inheritance/classes.png",
+      "file": "i059.png",
+      "bytes": 42159,
+      "sha256": "0dda3036ae8a084a97aabf329da1ae470bbb6d80c60b133b9419a2ebed606f77"
+    },
+    "image/inheritance/superclass.png": {
+      "url": "https://craftinginterpreters.com/image/inheritance/superclass.png",
+      "file": "i060.png",
+      "bytes": 24835,
+      "sha256": "e204e77a87f0a9f3fc4d12b9e693fcfd877bf8c28c4c530d5fcfadb11b1e90e2"
+    },
+    "image/inheritance/environments.png": {
+      "url": "https://craftinginterpreters.com/image/inheritance/environments.png",
+      "file": "i061.png",
+      "bytes": 36770,
+      "sha256": "1fec1c4a216cfc3f1b312e0cd7870e52408f0db32ef252279cac5660b05276ad"
+    },
+    "image/inheritance/superhero.png": {
+      "url": "https://craftinginterpreters.com/image/inheritance/superhero.png",
+      "file": "i062.png",
+      "bytes": 21939,
+      "sha256": "9638bbd97afb39cdaf7c10161e87d8905a824c5a9d7eac960bef304045ea00f2"
+    },
+    "image/chunks-of-bytecode/ast.png": {
+      "url": "https://craftinginterpreters.com/image/chunks-of-bytecode/ast.png",
+      "file": "i063.png",
+      "bytes": 57311,
+      "sha256": "f7bee72f6c58f9daf64fd78fa890542bcaaa9ff86321029c59fe7448c02180b9"
+    },
+    "image/chunks-of-bytecode/phases.png": {
+      "url": "https://craftinginterpreters.com/image/chunks-of-bytecode/phases.png",
+      "file": "i064.png",
+      "bytes": 36677,
+      "sha256": "e19afeb20ce7f77848f27928e03d1bf748722d4674b9cecbaba12fc4cb6803db"
+    },
+    "image/chunks-of-bytecode/insert.png": {
+      "url": "https://craftinginterpreters.com/image/chunks-of-bytecode/insert.png",
+      "file": "i065.png",
+      "bytes": 31131,
+      "sha256": "bd5e3d37622afa02b1951dea6abf0112f73968255d8b258177140acad1cf73f1"
+    },
+    "image/chunks-of-bytecode/grow.png": {
+      "url": "https://craftinginterpreters.com/image/chunks-of-bytecode/grow.png",
+      "file": "i066.png",
+      "bytes": 80403,
+      "sha256": "c891643d8f1e80dc2f8b4d995e522cec05667cc2089f08a72e827d4e05e45727"
+    },
+    "image/chunks-of-bytecode/format.png": {
+      "url": "https://craftinginterpreters.com/image/chunks-of-bytecode/format.png",
+      "file": "i067.png",
+      "bytes": 16713,
+      "sha256": "619cff03ae19d7e09d202fa1f0378daf38d9f2bd193952ce902497ea88066942"
+    },
+    "image/a-virtual-machine/ast.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/ast.png",
+      "file": "i068.png",
+      "bytes": 27542,
+      "sha256": "bcba0c02d506cba8667b7675195fc63f505d6afd63040aac448ed57dfac7b4bd"
+    },
+    "image/a-virtual-machine/bars.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/bars.png",
+      "file": "i069.png",
+      "bytes": 44219,
+      "sha256": "7226488ac397ee7e98c9548675e51cd9a70b42cba828c60813ef489cc47ad454"
+    },
+    "image/a-virtual-machine/bars-stacked.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/bars-stacked.png",
+      "file": "i070.png",
+      "bytes": 43399,
+      "sha256": "dadd902e982a698f772e42787cb88467b82be24810938c381d3a90ce041deee2"
+    },
+    "image/a-virtual-machine/pancakes.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/pancakes.png",
+      "file": "i071.png",
+      "bytes": 38849,
+      "sha256": "6bfcb3d8552d76fbb72d711300a9fce18a097bfbbfd5ba3d9829160d223c110a"
+    },
+    "image/a-virtual-machine/array.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/array.png",
+      "file": "i072.png",
+      "bytes": 12261,
+      "sha256": "bec1922b10569b926becc15e9872a5dc332ca41b934ba9cfcdef9b098e1c6a66"
+    },
+    "image/a-virtual-machine/stack-empty.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/stack-empty.png",
+      "file": "i073.png",
+      "bytes": 17461,
+      "sha256": "098a8e63b64420f00cde38ffa9acda2d1e5cac655450a8a11239ff09730a0d37"
+    },
+    "image/a-virtual-machine/stack-c.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/stack-c.png",
+      "file": "i074.png",
+      "bytes": 16163,
+      "sha256": "3a20ae0ebfcdeed376266b81d7fa896b3fbbc62fd1dba2937518bc0c0a31248e"
+    },
+    "image/a-virtual-machine/stack-crepe.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/stack-crepe.png",
+      "file": "i075.png",
+      "bytes": 12250,
+      "sha256": "fcc403e8feecc093568fd7c9747d83da11b064be1a8f2e717f016a5e324c65b0"
+    },
+    "image/a-virtual-machine/reverse.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/reverse.png",
+      "file": "i076.png",
+      "bytes": 39836,
+      "sha256": "f59f89d1d666013d81ab498e2e6f5d54cfc6f524268179446fb557e0dcf2bf31"
+    },
+    "image/a-virtual-machine/chunk.png": {
+      "url": "https://craftinginterpreters.com/image/a-virtual-machine/chunk.png",
+      "file": "i077.png",
+      "bytes": 10521,
+      "sha256": "990388b8ccca5b941aeff4866ff80a273e981656589f781b727446b6cc98f97e"
+    },
+    "image/scanning-on-demand/pipeline.png": {
+      "url": "https://craftinginterpreters.com/image/scanning-on-demand/pipeline.png",
+      "file": "i078.png",
+      "bytes": 27043,
+      "sha256": "8fc1729918252a4360f25f86c997c29e4038a06431b1f6b78adee1cf754aad1a"
+    },
+    "image/scanning-on-demand/fields.png": {
+      "url": "https://craftinginterpreters.com/image/scanning-on-demand/fields.png",
+      "file": "i079.png",
+      "bytes": 11189,
+      "sha256": "7d20aa1496fefc3e295139387690c3e5f714415dd31b1364fa6cc1f229abf4bc"
+    },
+    "image/scanning-on-demand/axolotl.png": {
+      "url": "https://craftinginterpreters.com/image/scanning-on-demand/axolotl.png",
+      "file": "i080.png",
+      "bytes": 34057,
+      "sha256": "ec33dfbbbf5b884bb558a5764e00db3717f551f74ae2e412f7f3d235de360b45"
+    },
+    "image/scanning-on-demand/keywords.png": {
+      "url": "https://craftinginterpreters.com/image/scanning-on-demand/keywords.png",
+      "file": "i081.png",
+      "bytes": 71119,
+      "sha256": "876ccee79f25ab0ad485575ec4d1d3e3753794a5f9191c3260b9c28283869d90"
+    },
+    "image/scanning-on-demand/numbers.png": {
+      "url": "https://craftinginterpreters.com/image/scanning-on-demand/numbers.png",
+      "file": "i082.png",
+      "bytes": 18620,
+      "sha256": "53fbd809fad02c26d8573cd13318e665e07342d58cde5073e2e5f6ec4e8eb0fd"
+    },
+    "image/compiling-expressions/pipeline.png": {
+      "url": "https://craftinginterpreters.com/image/compiling-expressions/pipeline.png",
+      "file": "i083.png",
+      "bytes": 64995,
+      "sha256": "0b5949735c922df78516aaf68461480f5035393e5ddbda8978bfd02a4c6cb5dd"
+    },
+    "image/compiling-expressions/keyhole.png": {
+      "url": "https://craftinginterpreters.com/image/compiling-expressions/keyhole.png",
+      "file": "i084.png",
+      "bytes": 33406,
+      "sha256": "fdc909da1a5313ce8e40ea2e09cba40b8d264700465e14bd08b9395c1bcd90a3"
+    },
+    "image/compiling-expressions/mystery.png": {
+      "url": "https://craftinginterpreters.com/image/compiling-expressions/mystery.png",
+      "file": "i085.png",
+      "bytes": 27076,
+      "sha256": "2d50c6b71bc09a6ac564d130563bd449247f1d87f249201a3f98f77d7e62d811"
+    },
+    "image/compiling-expressions/connections.png": {
+      "url": "https://craftinginterpreters.com/image/compiling-expressions/connections.png",
+      "file": "i086.png",
+      "bytes": 106873,
+      "sha256": "e69568159bd2c2e1b47d9e2d2a67f37e69a4b6f9289f5d5fb3de766a83b32f7a"
+    },
+    "image/compiling-expressions/calls.png": {
+      "url": "https://craftinginterpreters.com/image/compiling-expressions/calls.png",
+      "file": "i087.png",
+      "bytes": 1329,
+      "sha256": "dfad7493b2c4a0ca30efd979387714912a32c46f73b10bc3aace820080813bd6"
+    },
+    "image/compiling-expressions/points-to.png": {
+      "url": "https://craftinginterpreters.com/image/compiling-expressions/points-to.png",
+      "file": "i088.png",
+      "bytes": 1502,
+      "sha256": "437cfb25863a267376fbffcacb68c11896cd583895d9689d3085c76635c5eee3"
+    },
+    "image/types-of-values/struct.png": {
+      "url": "https://craftinginterpreters.com/image/types-of-values/struct.png",
+      "file": "i089.png",
+      "bytes": 15749,
+      "sha256": "a5d3bc2df2e933f133854a54769e49e8700b47fdebfde656520c4c98ecb42f72"
+    },
+    "image/types-of-values/union.png": {
+      "url": "https://craftinginterpreters.com/image/types-of-values/union.png",
+      "file": "i090.png",
+      "bytes": 15552,
+      "sha256": "fef229e4bcf7be1518b08158a30357c31cee168b7f32f7df2e2a03068ad785c4"
+    },
+    "image/types-of-values/value.png": {
+      "url": "https://craftinginterpreters.com/image/types-of-values/value.png",
+      "file": "i091.png",
+      "bytes": 20678,
+      "sha256": "1af184af2784cf1778bb055023f9bf53b88bcf87d793ed332e74bbb8247e6a46"
+    },
+    "image/types-of-values/universe.png": {
+      "url": "https://craftinginterpreters.com/image/types-of-values/universe.png",
+      "file": "i092.png",
+      "bytes": 32084,
+      "sha256": "90f6a77fc29f99513d3796e36b595a3583f66670cc68de782be4155345cf3f42"
+    },
+    "image/types-of-values/memcmp.png": {
+      "url": "https://craftinginterpreters.com/image/types-of-values/memcmp.png",
+      "file": "i093.png",
+      "bytes": 39577,
+      "sha256": "0c07080e31d489aa21cd1917432cde1a786c17fd5f3b8c09819014f7abd447c8"
+    },
+    "image/strings/pstring.png": {
+      "url": "https://craftinginterpreters.com/image/strings/pstring.png",
+      "file": "i094.png",
+      "bytes": 7113,
+      "sha256": "f6c7d2ed705b22f2f6909b4bf0dbecbc75a0225153204eb013e09599dbfe04f3"
+    },
+    "image/strings/value.png": {
+      "url": "https://craftinginterpreters.com/image/strings/value.png",
+      "file": "i095.png",
+      "bytes": 39970,
+      "sha256": "24ab5badbd9d5939dea36303ce3bbc4ec40679b89f6c3539e96d4b2c583e26f1"
+    },
+    "image/strings/obj.png": {
+      "url": "https://craftinginterpreters.com/image/strings/obj.png",
+      "file": "i096.png",
+      "bytes": 23597,
+      "sha256": "ab9f9f288820f9d1b1cdf7dd25cb132ee82dec14a32fd0de6beb35c90e457272"
+    },
+    "image/strings/viola.png": {
+      "url": "https://craftinginterpreters.com/image/strings/viola.png",
+      "file": "i097.png",
+      "bytes": 24024,
+      "sha256": "099abe0039cc05dfab2e3bc92e6d3f1c2d571baacac8fc8867c3705aaee4dd3c"
+    },
+    "image/strings/stack.png": {
+      "url": "https://craftinginterpreters.com/image/strings/stack.png",
+      "file": "i098.png",
+      "bytes": 18853,
+      "sha256": "06a63fdd51a527cf85d313e393255f950f21b155e4df07f5a7271e21f6827e73"
+    },
+    "image/hash-tables/bucket-array.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/bucket-array.png",
+      "file": "i099.png",
+      "bytes": 37040,
+      "sha256": "8d0ac4f415e3d108fca37d00862ac7f77e8f9152010a0ba50c98261825bad22b"
+    },
+    "image/hash-tables/collision.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/collision.png",
+      "file": "i100.png",
+      "bytes": 69585,
+      "sha256": "326d100f9622610cedb388fcc26174af4b7434f5f812f176ce671fc01b105213"
+    },
+    "image/hash-tables/pigeons.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/pigeons.png",
+      "file": "i101.png",
+      "bytes": 47198,
+      "sha256": "b1bfec3f69a2bcd95f6ed20c7089f3568025edb6d89e6cd2d0ba67df971b7d1a"
+    },
+    "image/hash-tables/chaining.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/chaining.png",
+      "file": "i102.png",
+      "bytes": 25214,
+      "sha256": "b78485adf2faa15f8d46df22dfa2a5fd38295666e6566c1cf51d6d734ee77e9b"
+    },
+    "image/hash-tables/insert-1.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/insert-1.png",
+      "file": "i103.png",
+      "bytes": 10765,
+      "sha256": "525d9875277c58db87e125b480e22bfc9482c2490c8e553a3c6197ca7f38c33e"
+    },
+    "image/hash-tables/insert-2.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/insert-2.png",
+      "file": "i104.png",
+      "bytes": 12009,
+      "sha256": "6c13d17967df7eff4c2865b1db6b957646de82e1f5cbdd8c78896a64b8b7c271"
+    },
+    "image/hash-tables/insert-3.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/insert-3.png",
+      "file": "i105.png",
+      "bytes": 13782,
+      "sha256": "a725b58a07aa930245e30f4301ac1b69a28f26ebd8f3c266a2a09370cb329a16"
+    },
+    "image/hash-tables/insert-4.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/insert-4.png",
+      "file": "i106.png",
+      "bytes": 14166,
+      "sha256": "7ae2788fdb7fb650db0fe392f870700d4521b63766ec19639dcadf759173c1fb"
+    },
+    "image/hash-tables/insert-5.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/insert-5.png",
+      "file": "i107.png",
+      "bytes": 15056,
+      "sha256": "eebdb5e51ddb01eaa2b60c0facc2b479425c70b770f1b006d62b0c1c89454128"
+    },
+    "image/hash-tables/insert-6.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/insert-6.png",
+      "file": "i108.png",
+      "bytes": 19614,
+      "sha256": "dcb2b6338c595f36136e940d4d95f659827469ed96a8732077dd9e3344455511"
+    },
+    "image/hash-tables/insert-7.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/insert-7.png",
+      "file": "i109.png",
+      "bytes": 22397,
+      "sha256": "98e5c928d79837dc9e8355738d77aa8cb6be0381b3e457fa1f2ddc90e44d38f8"
+    },
+    "image/hash-tables/delete-1.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/delete-1.png",
+      "file": "i110.png",
+      "bytes": 14041,
+      "sha256": "8509d5e6cb751f3fa8776a079e00f73c279b38e1a886d38b72e046725d4fcf08"
+    },
+    "image/hash-tables/delete-2.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/delete-2.png",
+      "file": "i111.png",
+      "bytes": 12504,
+      "sha256": "daeee16a0fb0bd768263c196883e163cda4c7e19dedaa7cab43b115c700a04d0"
+    },
+    "image/hash-tables/delete-3.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/delete-3.png",
+      "file": "i112.png",
+      "bytes": 15473,
+      "sha256": "d67fc89bcaf44638850925abb732338beb61ca7e6f20b57ee2662d7527668d46"
+    },
+    "image/hash-tables/tombstone.png": {
+      "url": "https://craftinginterpreters.com/image/hash-tables/tombstone.png",
+      "file": "i113.png",
+      "bytes": 45836,
+      "sha256": "23e392e4d2f6e09b7d6944a5c609b711bf82ca7ee2222802f04b31503da5b84d"
+    },
+    "image/global-variables/stack-effect.png": {
+      "url": "https://craftinginterpreters.com/image/global-variables/stack-effect.png",
+      "file": "i114.png",
+      "bytes": 14736,
+      "sha256": "eaf1acf7ebf2d88db38e4132b015eb0c9d38bd31bb9fbb6e3467ae6de52df81d"
+    },
+    "image/global-variables/setter.png": {
+      "url": "https://craftinginterpreters.com/image/global-variables/setter.png",
+      "file": "i115.png",
+      "bytes": 15676,
+      "sha256": "623823430c0844ad5389378a876a459775a10fb27a0c208d29c8fe2d5620e26b"
+    },
+    "image/global-variables/ast-good.png": {
+      "url": "https://craftinginterpreters.com/image/global-variables/ast-good.png",
+      "file": "i116.png",
+      "bytes": 9645,
+      "sha256": "b0f016edac5e90b13491d5464c14bb44192d1cd57bcbfb67c7faae6dd1f04ec3"
+    },
+    "image/global-variables/ast-bad.png": {
+      "url": "https://craftinginterpreters.com/image/global-variables/ast-bad.png",
+      "file": "i117.png",
+      "bytes": 10005,
+      "sha256": "e9bc3862ea6b7e557820360fe2065039eec95d5b4280e47f3c088a3ea8f33140"
+    },
+    "image/local-variables/scopes.png": {
+      "url": "https://craftinginterpreters.com/image/local-variables/scopes.png",
+      "file": "i118.png",
+      "bytes": 45796,
+      "sha256": "f8e03b438ce258a8201d26e32510d3a4901a03518bd059e6da62601524196f1c"
+    },
+    "image/local-variables/block.png": {
+      "url": "https://craftinginterpreters.com/image/local-variables/block.png",
+      "file": "i119.png",
+      "bytes": 28281,
+      "sha256": "9a9ffbbbaeb676c90083bb04917966f0c842d043282a99b1dfc48936016ac62e"
+    },
+    "image/local-variables/declaration.png": {
+      "url": "https://craftinginterpreters.com/image/local-variables/declaration.png",
+      "file": "i120.png",
+      "bytes": 17859,
+      "sha256": "3e75aaae010c53b00c27d25ada91fae48afa34feee52e54f83d6907fd63b7843"
+    },
+    "image/local-variables/local-slots.png": {
+      "url": "https://craftinginterpreters.com/image/local-variables/local-slots.png",
+      "file": "i121.png",
+      "bytes": 27805,
+      "sha256": "84b4245bf58e1be2e6f3ad1fca252ae6c7d4c20f0a6e7833fdb713d56dca4656"
+    },
+    "image/local-variables/phases.png": {
+      "url": "https://craftinginterpreters.com/image/local-variables/phases.png",
+      "file": "i122.png",
+      "bytes": 9494,
+      "sha256": "0f4561632fe7e61ee4f78f91faa7d6329628a3438e98587bd97c5058cd45f28b"
+    },
+    "image/jumping-back-and-forth/if-without-else.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/if-without-else.png",
+      "file": "i123.png",
+      "bytes": 19065,
+      "sha256": "c9d5647816291416367ec7ddb02ea59343a9e6d853ddc24ad0a0d7a505d5d73a"
+    },
+    "image/jumping-back-and-forth/patch.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/patch.png",
+      "file": "i124.png",
+      "bytes": 35653,
+      "sha256": "ffa834d836c9ecbef0a1f7d957d1058842876ea70c35240c3fcfbeaae0a933ae"
+    },
+    "image/jumping-back-and-forth/bad-else.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/bad-else.png",
+      "file": "i125.png",
+      "bytes": 27699,
+      "sha256": "e0d75b88508f1b806db0c7d1e8c8edc7a576086a35fe535592c44fef13261c11"
+    },
+    "image/jumping-back-and-forth/if-else.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/if-else.png",
+      "file": "i126.png",
+      "bytes": 28112,
+      "sha256": "67d138468d1a0e417aacf4f28ec2d4aaade48a2afe84220876d493f00b884e48"
+    },
+    "image/jumping-back-and-forth/full-if-else.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/full-if-else.png",
+      "file": "i127.png",
+      "bytes": 30622,
+      "sha256": "f46182da115712712c0a90a01bf44fe4d0dd7521bad0ff8562200b81a818053d"
+    },
+    "image/jumping-back-and-forth/and.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/and.png",
+      "file": "i128.png",
+      "bytes": 20804,
+      "sha256": "023adbe6d534ecd5631e157daf1735c5baf12e8233afc9b52e4e710a0685234f"
+    },
+    "image/jumping-back-and-forth/or.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/or.png",
+      "file": "i129.png",
+      "bytes": 23212,
+      "sha256": "025ddc3d957a465d5ccbad8be0e5a7aada92345bfaa540448a4ca977dc06b493"
+    },
+    "image/jumping-back-and-forth/while.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/while.png",
+      "file": "i130.png",
+      "bytes": 24641,
+      "sha256": "b4d3a3226df7ff54ffbc5e81b41f087ac5ae4d92efbebc868934589636acedc0"
+    },
+    "image/jumping-back-and-forth/for.png": {
+      "url": "https://craftinginterpreters.com/image/jumping-back-and-forth/for.png",
+      "file": "i131.png",
+      "bytes": 45078,
+      "sha256": "f331487cb2a53fbdaa4db7e032f1fcf99f02204b9da2daf90cf8acf8af2266a0"
+    },
+    "image/calls-and-functions/calls.png": {
+      "url": "https://craftinginterpreters.com/image/calls-and-functions/calls.png",
+      "file": "i132.png",
+      "bytes": 27401,
+      "sha256": "5828093f6713b55b354096f1a69b3e38c63d813bdfb41d03fe5e30fa069c56d7"
+    },
+    "image/calls-and-functions/window.png": {
+      "url": "https://craftinginterpreters.com/image/calls-and-functions/window.png",
+      "file": "i133.png",
+      "bytes": 28650,
+      "sha256": "a1dc785d04e8bf5fb3c8439cb9585fe224c8a863dc762df2c95056b39f83dae9"
+    },
+    "image/calls-and-functions/argument-stack.png": {
+      "url": "https://craftinginterpreters.com/image/calls-and-functions/argument-stack.png",
+      "file": "i134.png",
+      "bytes": 7920,
+      "sha256": "e14beed29ef92cb87e8c1028617c396d670f432b89412e437d4456fbdd102d47"
+    },
+    "image/calls-and-functions/parameter-window.png": {
+      "url": "https://craftinginterpreters.com/image/calls-and-functions/parameter-window.png",
+      "file": "i135.png",
+      "bytes": 17347,
+      "sha256": "1d4721f3a317ee35900fd3c78be800aac43e1d43849029cbdf3f3ad8f8765580"
+    },
+    "image/calls-and-functions/overlapping-windows.png": {
+      "url": "https://craftinginterpreters.com/image/calls-and-functions/overlapping-windows.png",
+      "file": "i136.png",
+      "bytes": 27285,
+      "sha256": "789f216f736b7f24062284e102077328048ce41487ae905dbe221c0087a76371"
+    },
+    "image/calls-and-functions/arithmetic.png": {
+      "url": "https://craftinginterpreters.com/image/calls-and-functions/arithmetic.png",
+      "file": "i137.png",
+      "bytes": 20732,
+      "sha256": "5d7f99dfa8a50dd9d90d3a53cc8d344131112068c1969c359dfdfe21bce0c2d7"
+    },
+    "image/calls-and-functions/return.png": {
+      "url": "https://craftinginterpreters.com/image/calls-and-functions/return.png",
+      "file": "i138.png",
+      "bytes": 69827,
+      "sha256": "22b33bce6fa0db13a551d1296085523d3032ea2c3b31d1995f616b1b5973a936"
+    },
+    "image/closures/flying.png": {
+      "url": "https://craftinginterpreters.com/image/closures/flying.png",
+      "file": "i139.png",
+      "bytes": 11761,
+      "sha256": "551b89c1fd52dcfef3a244058dc31b497100871c4d081971abb6ce7918ff45c9"
+    },
+    "image/closures/obj-closure.png": {
+      "url": "https://craftinginterpreters.com/image/closures/obj-closure.png",
+      "file": "i140.png",
+      "bytes": 20191,
+      "sha256": "ddd104b2ed71657493e84552644ba2dde15566ad6c8780f398581081af36f801"
+    },
+    "image/closures/open-upvalue.png": {
+      "url": "https://craftinginterpreters.com/image/closures/open-upvalue.png",
+      "file": "i141.png",
+      "bytes": 32687,
+      "sha256": "a4d278565b2493558ad2bd35f4f0478633d7159f5dd6292e1c028f05bfa12297"
+    },
+    "image/closures/execution-flow.png": {
+      "url": "https://craftinginterpreters.com/image/closures/execution-flow.png",
+      "file": "i142.png",
+      "bytes": 55943,
+      "sha256": "773dc2fc4295cbe23b29ac8f4898770481a0059cc7402b16c1beefdceb656bea"
+    },
+    "image/closures/linked-upvalues.png": {
+      "url": "https://craftinginterpreters.com/image/closures/linked-upvalues.png",
+      "file": "i143.png",
+      "bytes": 14107,
+      "sha256": "bd427bbbefee7f14b2f5c2e0bb6bc0f6b689dd94aa2384d718b353f01b721e5b"
+    },
+    "image/closures/recursion.png": {
+      "url": "https://craftinginterpreters.com/image/closures/recursion.png",
+      "file": "i144.png",
+      "bytes": 41644,
+      "sha256": "9d68a0fe1c896cf351a604bc9685fac44d88233d832601f204a652587726ed09"
+    },
+    "image/closures/linked-list.png": {
+      "url": "https://craftinginterpreters.com/image/closures/linked-list.png",
+      "file": "i145.png",
+      "bytes": 33521,
+      "sha256": "583d707d640d39d3cc19e8f7a6056e21d9b89dff8e6927075514dfec2cd454fd"
+    },
+    "image/closures/closing.png": {
+      "url": "https://craftinginterpreters.com/image/closures/closing.png",
+      "file": "i146.png",
+      "bytes": 29788,
+      "sha256": "51d3dd75293160c44ead1e15aabbe60a07da9f55a0f472be750b683f64ceaec2"
+    },
+    "image/garbage-collection/recycle.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/recycle.png",
+      "file": "i147.png",
+      "bytes": 34787,
+      "sha256": "f0bed6b47c3c6600b5178c64d6f75a4fa5bec37946667a22873dc8c824feb5c0"
+    },
+    "image/garbage-collection/stack.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/stack.png",
+      "file": "i148.png",
+      "bytes": 8133,
+      "sha256": "b185dea59fca30d79322323858d68f118fa0066d0330bd6dfac56fcf5bfc0544"
+    },
+    "image/garbage-collection/reachable.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/reachable.png",
+      "file": "i149.png",
+      "bytes": 51800,
+      "sha256": "2b86a9d3a7e69c8cf344b60bd0ba408f49e502ce57a29f13f6720b87162d33ee"
+    },
+    "image/garbage-collection/mark-sweep.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/mark-sweep.png",
+      "file": "i150.png",
+      "bytes": 39863,
+      "sha256": "7ae29c07cb0b14adba7bc5687181b1123a7e5f3d8c28d381394f1d336505d1d3"
+    },
+    "image/garbage-collection/white.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/white.png",
+      "file": "i151.png",
+      "bytes": 1537,
+      "sha256": "906a80378ae6cececd0c9069d49e70d614b09a5cb13a741fca97d4c99f072681"
+    },
+    "image/garbage-collection/gray.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/gray.png",
+      "file": "i152.png",
+      "bytes": 1646,
+      "sha256": "f37e50f04f83c52e22114546d03152d669965198afa051bcc7e73bf22720744b"
+    },
+    "image/garbage-collection/black.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/black.png",
+      "file": "i153.png",
+      "bytes": 1404,
+      "sha256": "9a8acdb8916b60c83ee8a8d79df52481efafd5668b9adf64ff61cf261781e20f"
+    },
+    "image/garbage-collection/tricolor-trace.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/tricolor-trace.png",
+      "file": "i154.png",
+      "bytes": 29146,
+      "sha256": "5a9dc018ac4f749f3b59da71c1e5701bfa2b2e82266afb5d10d694bbe6436bad"
+    },
+    "image/garbage-collection/unlink.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/unlink.png",
+      "file": "i155.png",
+      "bytes": 45416,
+      "sha256": "75f5b0ca3f0cb411181890cc3b7690dc002784d2d124bdb15e1f980acbef1790"
+    },
+    "image/garbage-collection/latency-throughput.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/latency-throughput.png",
+      "file": "i156.png",
+      "bytes": 55127,
+      "sha256": "ca658a8a6ae11b982ce3e46ca34428548ac6d9477f8d83152a517e42b00d972d"
+    },
+    "image/garbage-collection/baguette.png": {
+      "url": "https://craftinginterpreters.com/image/garbage-collection/baguette.png",
+      "file": "i157.png",
+      "bytes": 40780,
+      "sha256": "959000f7a75e4bb75642cf7729340b874f5704f12e441ce7ea9dfc521ebb23de"
+    },
+    "image/classes-and-instances/klass.png": {
+      "url": "https://craftinginterpreters.com/image/classes-and-instances/klass.png",
+      "file": "i158.png",
+      "bytes": 71187,
+      "sha256": "813c5aa630e2093c00594c8aec3f6f9f816f3c05cc3a81ecf73656e8df9c6b99"
+    },
+    "image/classes-and-instances/lox-clox.png": {
+      "url": "https://craftinginterpreters.com/image/classes-and-instances/lox-clox.png",
+      "file": "i159.png",
+      "bytes": 223750,
+      "sha256": "ca148d27a7873731816459d5b503bf8babb5fa1410bd9ef0fb5976b7197888c6"
+    },
+    "image/classes-and-instances/stack.png": {
+      "url": "https://craftinginterpreters.com/image/classes-and-instances/stack.png",
+      "file": "i160.png",
+      "bytes": 35239,
+      "sha256": "314b444ecd741b96fe088311062edf8ad94e0288eb1f1d4c5730bffa6eea6610"
+    },
+    "image/methods-and-initializers/method-instructions.png": {
+      "url": "https://craftinginterpreters.com/image/methods-and-initializers/method-instructions.png",
+      "file": "i161.png",
+      "bytes": 52512,
+      "sha256": "bccee0abb4b0f7c5dfe94b3dc6dc111aa55018181f168d1f90c2f4f732341486"
+    },
+    "image/methods-and-initializers/party-hat.png": {
+      "url": "https://craftinginterpreters.com/image/methods-and-initializers/party-hat.png",
+      "file": "i162.png",
+      "bytes": 52934,
+      "sha256": "d8cd64b4b88cedbb6c776deed46e4446ab2e337238e485fdb83ae8a72f9ef266"
+    },
+    "image/methods-and-initializers/bind-method.png": {
+      "url": "https://craftinginterpreters.com/image/methods-and-initializers/bind-method.png",
+      "file": "i163.png",
+      "bytes": 49352,
+      "sha256": "6da3cc52354d386a5e0ac9a5cd15c46298bcf01dfbb04aaba33c127528642b83"
+    },
+    "image/methods-and-initializers/closure-slot.png": {
+      "url": "https://craftinginterpreters.com/image/methods-and-initializers/closure-slot.png",
+      "file": "i164.png",
+      "bytes": 22427,
+      "sha256": "9e4f90c096bed55d56aa2723fb22245992be32afad34e58298f139d0534b1014"
+    },
+    "image/methods-and-initializers/init-call-frame.png": {
+      "url": "https://craftinginterpreters.com/image/methods-and-initializers/init-call-frame.png",
+      "file": "i165.png",
+      "bytes": 30633,
+      "sha256": "d832b633e10b442e0db4843b422423dc0e9d8481f181f95ef71ce10d050855dc"
+    },
+    "image/methods-and-initializers/benchmark.png": {
+      "url": "https://craftinginterpreters.com/image/methods-and-initializers/benchmark.png",
+      "file": "i166.png",
+      "bytes": 27883,
+      "sha256": "c32e40e7889a3a40d9349e74b7975eb865a7b647dd1fab45b139d375a3a3fb95"
+    },
+    "image/superclasses/inherit-stack.png": {
+      "url": "https://craftinginterpreters.com/image/superclasses/inherit-stack.png",
+      "file": "i167.png",
+      "bytes": 40679,
+      "sha256": "0da823db5dc6ab97b4527dd25d0c64330d151c4c68464b2ab5bc563891356b5a"
+    },
+    "image/superclasses/jlox-resolve.png": {
+      "url": "https://craftinginterpreters.com/image/superclasses/jlox-resolve.png",
+      "file": "i168.png",
+      "bytes": 33975,
+      "sha256": "3bdfc59db9c47fd8b2ca413155e60951d1f723131695c8b8076009ae63789bd0"
+    },
+    "image/superclasses/clox-resolve.png": {
+      "url": "https://craftinginterpreters.com/image/superclasses/clox-resolve.png",
+      "file": "i169.png",
+      "bytes": 14018,
+      "sha256": "497f23122ba5bd24b3cccf9c82ed0b7e63da6f6aab565ab32a8e784d96a0f081"
+    },
+    "image/superclasses/monkey.png": {
+      "url": "https://craftinginterpreters.com/image/superclasses/monkey.png",
+      "file": "i170.png",
+      "bytes": 30392,
+      "sha256": "899063308a9e591430132809532cc3bcf4ed858fa8d34fd64758c37c6ee34401"
+    },
+    "image/superclasses/super-instructions.png": {
+      "url": "https://craftinginterpreters.com/image/superclasses/super-instructions.png",
+      "file": "i171.png",
+      "bytes": 36651,
+      "sha256": "58016919af54d25bb865e21a4a33ee0bf3dda823f9a91eb3843510a31ce7b42e"
+    },
+    "image/superclasses/super-invoke.png": {
+      "url": "https://craftinginterpreters.com/image/superclasses/super-invoke.png",
+      "file": "i172.png",
+      "bytes": 52832,
+      "sha256": "070d6a16c4f2cd9f3235dffe0269bb49a011b9c30b7a1dd6c69a3adaa80fc222"
+    },
+    "image/optimization/mask.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/mask.png",
+      "file": "i173.png",
+      "bytes": 40614,
+      "sha256": "5f40b9c50edc9fae2d121cf0937b711ba2853ca442897835936f31ca271a2bb0"
+    },
+    "image/optimization/hash-chart.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/hash-chart.png",
+      "file": "i174.png",
+      "bytes": 25147,
+      "sha256": "39447111c0a87588278b3ae1a5594526c6dfb48b5820e9446816b43907a7ce36"
+    },
+    "image/optimization/union.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/union.png",
+      "file": "i175.png",
+      "bytes": 18064,
+      "sha256": "31591429ab32e6c18655db4da16ac7fd5d1822f77424515cc54e3a8b4e28a07f"
+    },
+    "image/optimization/double.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/double.png",
+      "file": "i176.png",
+      "bytes": 22500,
+      "sha256": "a9b8dad59636b1fd7894386b6743056e026b0d9caaa142517c1b1b7760a45d07"
+    },
+    "image/optimization/nan.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/nan.png",
+      "file": "i177.png",
+      "bytes": 25631,
+      "sha256": "77ed7c17760507a0a0e8f8ee4595c0452fcf19a4719556242ab72bf3cb830c6b"
+    },
+    "image/optimization/qnan.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/qnan.png",
+      "file": "i178.png",
+      "bytes": 18707,
+      "sha256": "388030a41c4e0d8b615295d212fa770e4a1bdb7f868f49bb0700ee37d1597c62"
+    },
+    "image/optimization/nil.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/nil.png",
+      "file": "i179.png",
+      "bytes": 16604,
+      "sha256": "46d68da20db46be1ad8ee61367cb3c47b15abf65c570a50f240271cfa5aa73c3"
+    },
+    "image/optimization/bools.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/bools.png",
+      "file": "i180.png",
+      "bytes": 30146,
+      "sha256": "7c14f287fab9842f26a267404d41d4e0c8ee75757c876a00f27cf017e479e759"
+    },
+    "image/optimization/obj.png": {
+      "url": "https://craftinginterpreters.com/image/optimization/obj.png",
+      "file": "i181.png",
+      "bytes": 18212,
+      "sha256": "eff98c2524f7cdfed0a20e2b8e6de00d02ddb3f07ffdad774e61a724e611e24f"
+    }
+  },
+  "readingCoverage": {
+    "complete": true,
+    "method": "按网站内目录顺序连续阅读英文网页正文。第 0 项为目录，共 39 个网页，另看 181 幅图。网页序号用于核对笔记，章节标题以原书为准。未运行书中代码。",
+    "sections": [
+      {
+        "section": 0,
+        "title": "目录",
+        "notes": "卷首献辞、致谢。第一部分1–3章术语路线和Lox。第二部分4–13章走树，从扫描到继承。第三部分14–30章从字节码到优化。目录另标语言命名、隐式分号、原型、循环闭包、代际收集等设计札记。附录一Lox语法，二生成的语法树类。无图。",
+        "cautions": "官网导览页无页码，札记依附章节。"
+      },
+      {
+        "section": 1,
+        "title": "给金妮",
+        "notes": "i001已看。黑白照片中戴眼镜的人低头与小狗贴得很近，狗抬眼看他。用一句带玩笑的想念献给金妮。",
+        "cautions": "不补狗的来历。"
+      },
+      {
+        "section": 2,
+        "title": "致谢",
+        "notes": "作者说《游戏编程模式》第一本卖出，过了好久才习惯自称作家。上一部读者、出版与翻译让他有信心，也低估了新书工作量。测试和静态分析不能把词句都挑对。投稿人cm1776温和提交145个问题，涉及几百处代码、文字和表意。感谢校订卡莉·萨默顿接受术语和新流程。疫情读者说书能解闷。六年写作里妻梅根与女儿莉莉、格蕾琴同担压力。无图。",
+        "cautions": "145是提交的问题条目数，非错误总数。"
+      },
+      {
+        "section": 3,
+        "title": "第一部分 · 欢迎",
+        "notes": "语言世界任人创作，终身都走不完。导游先带人看地形，弄清概念与关系，认得之后要实现两次的同一种语言Lox。无图。",
+        "cautions": "小序与目录、献辞和致谢合写，第一章独立。"
+      },
+      {
+        "section": 4,
+        "title": "第1章 · 一个人怎么写出两门课的分量",
+        "notes": "作者小时候敲BASIC，想不到BASIC本身怎么做出来，笔记本自拟关键字，听朋友谈编译课又吓退，几十年才鼓起劲。1.1鸟类学著作不必解释为什么爱鸟，写全世界通用新语言未必实际，配置、模板、标记等小语言却遍地。读实现也是练递归、数组、树图、哈希。1.2章节依次增补可运转成果，片段淡字只作上下文，替换行数与文件名另列，避用Lex、Yacc等工具让读者看见过程。边栏有典故和玩笑，挑战在副本做不掺进后章，设计札记谈人的感受。1.3 jlox Java先求语义，借宿主运行时。编译器可用本身语言写，早期先靠别的实现编出第一份。1.4 clox C重头做数组、哈希表、内存对象与回收，把Lox编为字节码后再解释，测速度。图i002–004已看，Make、Jinja、YAML、SQL等小语言四排，牦牛谐Yacc，牛仔拎靴袢飞起喻自举。挑战找制作本书的至少六门小语言，跑Java与C小例并练双链表。命名札记讲翻几页候选，重易念、可搜、避免撞名和不良联想，Nimrod改Nim，别叫for。",
+        "cautions": "第一实现清楚优先，第二含编译器，均实现同一语言。本书代码的可读性取舍非生产规范。练习只读未执行。"
+      },
+      {
+        "section": 5,
+        "title": "第2章 · 翻山的路线和两只交叠的圆",
+        "notes": "2.1区分语言规范和实现。i005–010已看。山图左脚从原文走到词元、语法树、山顶分析，降至中间表示，优化有回环，生成不同目标。求平均值图i006–008，average七个字母一格一格变成一个名，全行扫描成11个词元，树图除号下左枝加号连min与max，右枝2，顺序由层次可知。静态阶段为名字找声明，可在结点或符号表或IR记录，Lox类型检查到运行时。三源语言三架构可共用IR，三套前端三套后端自由组合。便士面积例常量折叠，字节码能再译机器码或由语言虚拟机运行。内存管理等运行时服务。2.2捷径有一遍编译、走树、转译、JIT按热点重编。2.3西红柿在果实与蔬菜交集，作者自嘲画错圈外花生小人却舍不得擦。编译是翻译，解释器可直接接收源码并运行。GCC等停在产物，jlox遍历树，clox、CPython两圆交集，Go工具有两种入口。2.4回到地图。挑战分辨扫描、解析手写还是生成，JIT的代价、编译到C的Lisp为何还带解释器。",
+        "cautions": "图i008省略显式分组节点作示意，后文jlox另保留。语言和实现有别，是否编译不能按语言名固定分类。"
+      },
+      {
+        "section": 6,
+        "title": "第3章 · 早餐和早午餐",
+        "notes": "3.1–3.4 Lox名字也指腌熏三文鱼，作者说经常早饭前写。沿用类C语法求熟悉，词法作用域像Scheme，C实现借鉴Lua。动态类型，运行时查，自动内存管理。布尔、统一双精度数、双引号串、nil。123和带引号123不相等，数字加法与两串拼接，and、or短路返回选中操作数。3.5–3.8 表达式产值，语句有作用，print内置使还没函数也能出声，var缺初值默认为nil，早餐可从贝果改油炸饼，if、while、for。函数是值，名字后空括号才调用。实参是传的值，形参为接值变量，普通函数走到底回nil。内层带走外层变量引用，外层已退仍能用。3.9图i011–012已看，benedict实例存火腿和英式松饼，Brunch类有饮料、父类Breakfast有上菜方法。对照原型图按对象逐层委托，复杂度水床说。Lox类可像函数传递和调用，字段随写随增，this指接收者。单继承包括init，可用super。3.10标准库只有clock做计时。挑战找未讲边角、缺项和期待。札记若语句都作表达式，循环值、优先级和意外返回都得定，CoffeeScript数组、Ruby结束词作例。",
+        "cautions": "本章非正式预览。不要把clock的起点当两实现相同，详后文。原型图是比较，Lox选类。数值等基础值不带普通实例方法。"
+      },
+      {
+        "section": 7,
+        "title": "第二部分 · 遍历语法树的解释器",
+        "notes": "小序担心术语、理论和罕见设计模式压人，打算用不到两千行直白的Java把jlox写全。先扫描、解析、求值，后逐项添加功能，让计算器长成脚本解释器。无图。",
+        "cautions": "行数是作者预计。此节并入第4章。"
+      },
+      {
+        "section": 8,
+        "title": "第4章 · 鳄鱼为什么不能一见 or 就停",
+        "notes": "4.1 jlox给文件整段读，无参数提示符逐行，先只展示词元。文件有错用状态65，交互每行后清标志，错一行不必散场。检测和报告分开，行号只是最低要求，悬空逗号箭头是想做但未做的示意。4.2–4.4 i013–014已看，一行声明切5块，双引号留在原词素，词元另带类型、字面值及行号。鳄鱼逐字吞lox，尾巴边吐出成词的var，打趣审查贴纸。词法可用正则，本书手写，start与current标起点和下个待看字，末尾补EOF。4.5–4.7陌生字符也消费再继续报；感叹号紧随等号才合为不等。斜线分除法与行注，换行单计；多行串可行，值去引号，不支持转义。负号单独；小数点两边须有数字，最多向前看两个未消费字符。最长匹配让orchid整名读完再查关键字表，or不抢开头。挑战空格意义、非正则词法、保留注释、可嵌套块注释。札记换行若遇return后值、括号或减号，Lua、Go、Python、JS走不同路。",
+        "cautions": "注释不送解析器。此时无求值。块注释是练习，Lox本身保留分号。"
+      },
+      {
+        "section": 9,
+        "title": "第5章 · 早餐菜单怎么长成树",
+        "notes": "图i015–021皆看。i015从底算2乘3得6，加1得7，减4得3，后序遍历。5.1词法把字符拼成词，到句法一枚词元算一个字母，上下文无关文法可嵌套。早餐规则生成水波蛋配英式松饼，早餐里还能配早餐，每多嵌一个with，尾巴也多一个on the side；这类成对计数正则语言胜任不了。选择、分组、重复、可选压缩了写法。初步Lox表达式四类，仍有歧义。5.2抽象树略去无用产生式。Java为字面量、一元、二元和分组各立Expr子类，字段不同，交界处先盛数据。小工具GenerateAst依名字和有类型的字段生成样板。5.3三张表i017–019行是类型列是解释、解析名字、分析等操作；面向对象加行容易，模式匹配函数添列容易。两款点心beignet和cruller各自accept转派给来访者专门的方法。同一操作留在同一类，返回类型由泛型选。5.4图i021乘号下左边取123的负，右边45.67分组，AstPrinter手搭树印带括号前缀，便于检查谁在顶。挑战去文法糖、函数式里反向组织、逆波兰输出。",
+        "cautions": "Visitor选择针对类型的处理法，遍历顺序另定。AstPrinter非可直接运行的Lox源码，书中后续不维护这个工具。"
+      },
+      {
+        "section": 10,
+        "title": "第6章 · 六除以三减一等于几",
+        "notes": "i022–026已看。6.1旧规则五词元能给两树，先减再除等3，先除再减等1。优先级给不同运算排序，结合性处理同等级，减法向左，赋值向右。0.1、0.2、0.3连乘分组改末位。6.2手写递归下降自顶向下，先走低优先级的相等层，逐层到比较、加减、乘除、一元和基本表达式。每条规则一函数，左递归在没吃词时会再调用自己，改循环左累积。图i025连续比较a至e，把前一结点当下一个左枝。前缀先吃符号再递归，括号内回到完整表达式。6.3–6.4 i026恐慌大按钮。IDE随时遇到半句，既想找出多个错误又怕连锁误报。缺右括号用ParseError退出多层Java调用，报出词元及行号或到末尾；预备丢词至分号后或疑似新语句开头，for中分号未必边界。暂只读一个表达式，错则停，对则印树。挑战添逗号、条件运算和缺左操作数的错误产生式。设计札记问位运算符应依C成规还是让常用旗标比较更少括号。",
+        "cautions": "图i025示意连续相等比较，不代表此时jlox已支持变量。同步方法尚未接入，等到第8章。"
+      },
+      {
+        "section": 11,
+        "title": "第7章 · 给一块松饼加负号",
+        "notes": "i027–029已看，雷电古宅、反色松饼和挥手骷髅呼应《弗兰肯斯坦》，jlox首次得到执行结果。7.1以Java的Object容纳Boolean、Double和String，null代表nil。7.2沿用访问者，字面量是源码的一片，产出的值不一定直接写在源码中。分组保留以利左值检查，后序先子后父。false与nil算假，零和空串真。两数相加或两串相接，比较大小限数，判等不做暗中转换。jlox用Double.equals，两个零除零得到的NaN也会判等。7.3–7.4两边按左至右算完才检查普通二元操作的类型，假设say先说再返回，左右都会说才报减法错。内层给字符串muffin取负，外层除乘也无法继续，带词元的RuntimeError在外层接住，报Lox行号，交互能接下一行，文件状态70。显示数值去末尾.0。问题问比较异类、加号强转与除零。札记Java数组协变带来运行时检查，动静类型有光谱。",
+        "cautions": "双操作数顺序限此处非短路的运算，say是假设。分母零报错是练习。NaN细节限jlox。"
+      },
+      {
+        "section": 12,
+        "title": "第8章 · 语句与状态",
+        "notes": "8.1 语句可引起副作用，表达式语句丢弃算出的值，print 特意打印。脚本可有零到多条语句，末尾需 EOF，Java 中 Stmt 与 Expr 分两棵继承树，访问者前者返回 Void，后者 Object。交互环境此刻也要用完整语句。8.2 var 将咖啡一类值和名字联系起来，声明可在顶层与块内，不能裸放在条件体中。解析声明时捕获错误并尝试重新同步。8.3 环境把标识符拼写映到值，跨次输入保留，未指定初值时 nil 在 Java 对应 null，所以得先查键是否存在。顶层可重定义，便于交互和脚本保持一致。奇偶函数互相指涉，先说到名字以后再执行没问题，真读到未定义的名字时报运行时错误。8.4 赋值右结合，低优先级，返回所赋的值，不能新建变量。解析器只前瞻一个词元，先当普通表达式读，遇等号再回看左侧是否能当存放地点，裸变量合法，带括号或加法不行。8.5 音量和长方体体积都叫 volume，外面从11调到0，里面算3×4×5，出来音量仍应是0。每块开新环境，定义留本层，读写从内往外查，内层同名暂时遮住外层。块内允许空列表，缺右括号也得能停，执行结束即使异常也由 finally 恢复原环境。图 i030–034 均看过，依次为大脑记住茶、a 与 b 的映射、两块各有 a、内外环境指向及仙人掌父指针。练习恢复交互表达式显示、未赋值报错、思考内层同名初值。设计札记对比 Python、Ruby、CoffeeScript、JavaScript 隐式声明与拼写失误、遮蔽、外层赋值的纠葛。",
+        "cautions": "这里只说顶层可重定义，局部声明规则以后会收紧。词法作用域看程序文本，方法字段另论。隐式声明为语言比较，不是 Lox 功能。"
+      },
+      {
+        "section": 13,
+        "title": "第9章 · 控制流",
+        "notes": "9.1 从罗素悖论谈到图灵机与丘奇的 λ 演算，控制流可让短程序做任意多步，通用计算还须理论上足够的可用存储。9.2 嵌套的两个 if 共一个 else，缩进只给人看，内层解析先认走 else。只有第一条件为真而第二条件为假，才走示例中的 whenFalse。9.3 and 比 or 结合得紧，两者夹在赋值与相等之间。独立逻辑节点先看左值够不够决定结果，短路时右边连副作用也不发生。hi 或 2 得 hi，nil 或 yes 得 yes。9.4 while 每次先查条件，再决定要不要执行。9.5 C 式 for 三段可省。解析器从里往外把增量接在循环体后，套 while，缺条件填真，初始声明只做一次，连循环包进外层块。数0到9不用给解释器加节点。末例列小于一万的斐波那契前21项。i035–037 已看，画读写纸带、两种缩进、一铲糖。练习问如何用函数、动态分派与优化代替分支循环，以及增添 break 如何保证只出最近循环。设计札记从 Lisp、Smalltalk 谈到 Ruby、C++，便利与额外学习成本都随语法糖积累。",
+        "cautions": "jlox 在解析时脱糖。clox 另有编排。Lox 这里没有三元运算符、break 或 continue，现阶段也没办法任读字符串的一段，不草率宣布已证明图灵完备。"
+      },
+      {
+        "section": 14,
+        "title": "第10章 · 函数",
+        "notes": "10.1 调用看表达式后的括号，getCallback 后连两对括号，第二回调用第一回的结果，旁及柯里化。调用节点存被调者、右括号位置和实参表。为与后来的字节码版一致，形参与实参各限255，解析时超限报错仍继续。jlox 先求被调者，再从左到右计算实参，运行时查是否可调用、参数个数是否刚好。10.2 唯一原生函数 clock 全局可见，零参数，以 Java 时钟把毫秒换成秒。两次读数相减可避开启动虚拟机的耗时。print 沿用语句。10.3 fun 声明命名函数，形参是名字，实参才是表达式，函数体是带花括号的语句表。10.4 LoxFunction 包着语法声明，函数与变量同属一个名字空间。每次调用都有新环境，count 递归还没打印1时，外层还记得2与3。10.5 内层 if 遇到 return，借 Java 特制异常跨过 while 等访问方法，回到本次函数调用，既可带值，也可像自然走完一样给 nil。算头20项斐波那契可看调用成本。10.6 makeCounter 把局部函数交给外界，返回后仍能读写 i，前两次印1和2。闭包捕获声明时环境，作为将来每次调用环境的上层。i038–044 已看，λ拼图、隔河互指外来者、递归三份 n、三个实参对位、三幅图对比丢失 i 与补回中层环境。练习问 Smalltalk 的参数检查、匿名函数怎样避开同形语句、同名形参与局部变量。",
+        "cautions": "超限和个数不合两种错误发生时点不同。clock 的具体时钟依宿主。计数器捕获绑定，不能把函数返回等同环境消失。尚有晚声明问题待下章解决。"
+      },
+      {
+        "section": 15,
+        "title": "第11章 · 名字的解析与绑定",
+        "notes": "11.1 词法作用域要看引用在源码中的位置。块里先声明 a 再声明 b，中间和末尾可见的名字集合不同。showA 定义在同块另一个 a 之前，按规则应始终指向全局 a，却先打印 global 后打印 block。闭包留住整张可变表，晚来的名字也挤了进来。持久化环境可让新声明另生一版，共享旧数据。本章选择保留原表。i045–050 已看，逐图从全局、块与函数回指、第一次越过块读全局、新增块变量、第二次提前停，画到另分环境，i047、049 在11.2重用对照。11.2–3 jlox 在解析后执行前另走一遍语法树，循环千次只看一遍，两条分支都看，不打印也不短路。Resolver 用栈记录各层局部名字。刚声明先标为假，初始化表达式分析完改真。若内层 a 起初就读自己，哪怕外面也有 a，静态报错。函数名先可用再进函数体，支持递归。11.4 每处读写按表达式对象在旁表记距离，0是本层、1为上一层，真正执行才到该层按名读写。没记的直接去全局，声明尚不存在则运行时报错。11.5 同一局部作用域重名、函数外 return 会在运行前被拦下，嵌套函数恢复先前状态。习题涉及函数名为何先可用、各语言自指初值、未用局部变量、用数组索引替代名字。",
+        "cautions": "绑定固定不妨碍值变化。持久化环境是备选，变量的实际值不进解析栈。全局可重声明，旁表按使用处而非拼写查。"
+      },
+      {
+        "section": 16,
+        "title": "第12章 · 类",
+        "notes": "12.1–3 类、原型与多重方法三路，Lox 选类。Breakfast 内方法名无需 fun，字段不预先列。先绑定类名再填类对象便于方法指回类。调用类即可创建实例，不另加 new，Bagel 和印出的 Bagel 实例可分。12.4 属性可由类外读写。点和调用同优先级，可交替。早餐里顺着煎蛋卷找馅，最后才把肉设为火腿，等号只把最后一个取属性节点改写为设置。jlox 先检查对象真是实例，才求待存值。12.5 读属性先查实例字段，再查类的方法，全无则报错，字段能遮住方法。取方法与调用是两步，既可把函数存在字段中，也能把取来的方法另存。把简的报名字方法放到比尔的同名字段再调用，报出的还是简。12.6 this 在取出方法时就绑定了。蛋糕味道在实例，形容词 delicious 是方法局部。闭包在声明环境和调用环境间添一层 this，嵌套回调也可用，类外使用则在解析时报错。12.7 调类先分配实例，再有选择地调用绑定的 init。参数个数随初始化方法而定，没有则零。直接调 init、自然结束或提前空返回都得到实例，显式带值返回报静态错。i051–057 已看，类与实例图、炒蛋加奶酪及馅料语法树、取方法与调用两层、蛋糕的三张环境图。习题论静态方法、读属性自动算半径4的面积、控制字段访问。设计札记从 Self 与原型设想谈简洁、用途范围和易用性。",
+        "cautions": "方法取出时绑定接收者，函数存在字段内不自动如此。普通函数取名 init 不受初始化方法规则束缚。札记的公式仅为类比。"
+      },
+      {
+        "section": 17,
+        "title": "第13章 · 继承",
+        "notes": "13.1 从 Simula、子类型讲到波士顿奶油甜甜圈。Lox 用小于号指定单个可选父类，无隐式根类。父类名按变量解析，自己继承自己会静态报错，运行时再检验父类值真是类。13.2 jlox 从本类一路向上找同名方法，子类优先。13.3 子类想复用父类炸到金黄的工序，再加卡仕达馅和巧克力层，若普通调用会碰到自己的改写。super 必须跟点和方法名，可先取方法再调。C 继承 B，B 继承 A，C 实例调用 B 定义的 test，里面的 super 从 B 的父类 A 开始查，接收者 this 仍为 C 实例。类定义执行时绑定 super，由方法闭包记住，访问方法时在它里面一层绑定 this，故两者距离差一。无父类或类外误用静态报错，方法找不到则运行时报错。13.4 回顾约千行 Java，第二部完成。i058–062 均已看，甜甜圈、ABC 调用图、两幅环境链及读者披风。挑战比较其他复用方式、BETA 从上往下用 inner 控制子类插入步骤（例多一步装盒）、实现早先设想。",
+        "cautions": "i060–061 把 super 画到 B，可示意 C 声明时的父类层次。若套用前例中 B 定义的 test 则与正文和 i059 不合，应以正文从 A 查找为准。另装盒为习题，勿混进正文。"
+      },
+      {
+        "section": 18,
+        "title": "第三部小序 · 字节码虚拟机",
+        "notes": "jlox 直接走语法树，方便理解高层概念和部分实际应用，速度却让作者不满意。之前可交给 JVM 的对象类型判断和垃圾回收，这时得从头细看，第三部只靠 C 标准库构造自己的虚拟机。小序无插图。",
+        "cautions": "小序与第14章合写。速度评价限于作者描述，不给未实测的固定倍率。"
+      },
+      {
+        "section": 19,
+        "title": "第14章 · 字节码块",
+        "notes": "14.1 作者笔记本递归算 fib(40)，jlox 约72秒，等价的 C 程序半秒。细看1加2的对象头、语法树节点、词元和指针，CPU 读内存往往连相邻字节一起带入缓存，四散的节点未必用得上。直接编本机码则要逐种架构适配。字节码密排，由 C 写的虚拟机执行，兼顾可移植性。14.2–3 clox 从 main、C99 类型与 OP_RETURN 起。Chunk 以动态数组存字节，容量与已用数分开，首次写分8格，满后翻倍，追加摊还常数时间。分配伸缩与释放走统一入口，日后用于跟踪内存。14.4 反汇编器像 jlox 的语法树打印器，按每条指令实际宽度决定下一偏移。14.5 双精度常量单进常量池，指令跟一个字节索引。14.6 示例假定源第123行，偏移0取常量，1处是索引0，对应1.2，偏移2才是返回。共3字节，另有逐字节行号数组，清单重复行画竖线，常规执行无需挤占指令缓存。i063–067 已看，1加2的对象网、两版阶段图、插入16及扩容插25、两条指令宽度。挑战行号游程编码、单字节可指256项之外另增24位索引指令、研究内存分配。札记强调书前就写好端到端语言测试，可跨实现比较输出和错误，难定位出错源。",
+        "cautions": "半秒是原生 C 程序，绝不是此时还不能跑程序的 clox。动态扩容图从4到8演示，不等于初始分配4格。常量池编号0和字节偏移0分清。"
+      },
+      {
+        "section": 20,
+        "title": "第15章 · 虚拟机",
+        "notes": "15.1 先写 clox 的执行端。单一 VM 为书中简化。指令指针 ip 读一字节便前移，循环按操作码分派，常量指令再取索引。可选跟踪会在实际执行每一条前显示指令和当时的栈。15.2 用 echo 每回印出并返回原数，左边先算，依次出现1、2、3、4、5、9，最后 print 印12。左边的3得等右边4加5得9，生命期图挤掉空档正好是栈。jlox 递归借 Java 局部变量留数，clox 分派循环自己维护值栈。暂容256项，stackTop 始终在末项之后，空时指索引0。15.3 加载常量入栈，临时的返回指令取出、打印并结束。取负一进一出，双目运算弹两值压一值。3减1先弹出1，仍算3减1。1.2加3.4，和除以5.6再取负，栈最多同时放两个值。i068–077 已看，求值树、存活条与挤紧后的栈、松饼、crepe数组及栈顶、减法流向、嵌套算式。挑战比较指令序列、删取负或减法、动态增长和原地取负。设计札记比较寄存器式，可直接指定栈槽，示例把四条至少七字节缩为一条四字节，代价是编译更难。",
+        "cautions": "echo 展示 Lox 语义，并非此时 clox 已能编译执行函数。ip 指向下一待读字节，未必是操作码。此时的值栈大小与后文调用栈另论。"
+      },
+      {
+        "section": 21,
+        "title": "第16章 · 按需扫描",
+        "notes": "16.1 clox 从无参数的简易交互输入（缓冲区1024字节）或一条路径读整个脚本，给空字符留一字节，加载问题与编译、运行错误分开。调用者在解释结束后才释放源码。16.2 jlox 先交出词元列表，clox 每次按编译器需要给一个，按值传结构，记录类型、起点、长度、行号。图中 bacon 已读完 c，起点仍是 b，当前位置为 o。普通词元借原文片段，不另复制字符串。错误词元则指向固定消息。16.3 先略过空白和双斜线注释，单斜线留作除法。跨行字符串记行号，数字的小数点后需跟数字，真正转值推到编译时。16.4 名字读完整后再识别保留字。gorgonzola 见 g 就排除，cardigan 第二字母便排除，forest 不能因前缀 for 就当关键字。字典树以路径而非单个节点表示词，双框且恰逢词尾才算。更一般的确定有限自动机能用环认任意多个数字。i078–082 已看，三段流程、培根指针、打招呼的美西螈、关键字树与数字铁轨图。挑战用泡茶4分钟晾2分钟及嵌套插值、泛型尖括号与右移、上下文关键字。",
+        "cautions": "按需的是词元生成，文件仍整份读入。f、t 还需分叉检验后缀和长度。插值仅为练习。"
+      },
+      {
+        "section": 22,
+        "title": "第17章 · 编译表达式",
+        "notes": "17.1–3 clox 把解析与生成字节码合成单遍，不另建完整语法树。只收一个表达式到 EOF，保留当前词元与上一个，收到错误词元由编译端报告。hadError 决定这块代码能不能跑，panicMode 压住连锁误报。每写一字节记上一个词元的行，收尾加暂用的返回。17.4 前缀规则按词元找函数，数字转双精度入常量池，索引限0–255。括号让内部从最低层重新分析，无专门运行指令。负号最先读却要等操作数编好才发出取负，这会让跨行错误行号落在操作数末尾。负号的范围要收下属性访问，停在随后加号前。17.5 中缀运算符出现时左边已编好，2乘3加4的乘法只吃右边3。左结合的右操作数门槛比自身高一级，连加从左分组，右结合如连赋值则放行同级。17.6 Pratt 表按词元列前缀函数、中缀函数和中缀优先级，减号身兼两角。先取前缀规则，再循环接优先级足够高的中缀。17.7 可选输出编译成功后的字节码。i083–088 已看，有接通的管子、锁孔、问号、函数关系图，实心箭头直接调用、空心表示表中函数指针。习题追踪负1加2之和乘3再减负4、双重位置及三元运算符。札记建议把功夫分给好懂的错误消息。",
+        "cautions": "当前仅算术，属性与赋值用于解释以后需要的优先级。编译顺序、源文本顺序、运行时求值顺序分开。"
+      },
+      {
+        "section": 23,
+        "title": "第18章 · 值的类型",
+        "notes": "18.1 此前 clox 只认数，如今同一位置也要装布尔值或 nil。C 联合体让真假和双精度数共用空间，外加类型标签。典型64位机器布局4字节标签、4字节对齐填充、8字节内容，共16字节。18.2–3 在 C 原生值与 Lox 动态值之间包装、验类型、拆开。peek 保留栈上值，取负和四则运算先查数值，类型不合按指令指针退一个字节查行号，重置栈。18.4 真、假、nil 各有单字节指令，不占常量表。逻辑非接受任何值，只有 false 和 nil 算假。相等可比较不同类型，直接判不等，同类型再分情况，nil 等于 nil。大小比较只收数字。六个关系运算用相等、大于、小于三条指令加逻辑非组合，不等是相等取反。i089–093 已看，结构体与联合体、值的完整布局、月亮与地面的 C 类型、两个 true 填充位置 E0 与 E2 不同仍相等，不能把整块字节逐一对。练习问还可省哪些指令，又可添哪些专用指令提速。",
+        "cautions": "16字节为示例布局。侧栏提醒 NaN 和1比，小于等于和大于均为假，用非大于代替小于等于会出例外，勿说完全等价。字符串留待下章。"
+      },
+      {
+        "section": 24,
+        "title": "第19章 · 字符串",
+        "notes": "19.1–2 UCSD Pascal 用一字节写长度曾限255。Lox 字符串大小不定，Value 里留指针，堆上放对象。Obj 作为首成员保留对象类型等公共部分，ObjString 另记字节长度和字符数组，认类型后再作相应处理。19.3 字面量去两端引号，copyString 复制正文，末尾多一个空字符以便 C 函数使用。19.4 可打印，先比长度再比内容，相同字面量分配两处也应相等。加法遇两数相加，两串拼接，混用报错。拼接已有新数组，takeString 接管它不再复制。19.5 st 与 ri 先成 stri，再接 ng 得 string，出栈后 stri 失去程序引用，内存却仍在。用对象自身的 next 串成链，每次在表头插入，虚拟机结束时逐一释放字符数组和对象。i094–098 已看，hello 带长度5、堆指针和公共头、为 voilà 双关画了两小时的中提琴、两次拼接栈图。习题探讨合并分配、借用源码与混合类型加法。设计札记讲 naïve 若用组合分音符，第四个码点与第四个字素簇不同，UTF 编码在内存与索引间有取舍。",
+        "cautions": "本章只在退出时清理，运行中回收另讲。下一章驻留字符串后改变相等的实现方式。勿把字节长度当作所见字符数或沿用札记中不严谨的 ASCII 数。"
+      },
+      {
+        "section": 25,
+        "title": "第20章 · 哈希表",
+        "notes": "20.1–3 从翻名片到26个单字母桶。玩具版八字节以内的小端名字对8取余，bagel 和 jam 都去2。即便桶多碰撞也可能出现。链地址法在桶外挂链，开放寻址把记录留在数组中，线性探测相邻、利于缓存但可能聚集。i099–109 已看，桶、贝果果酱取余、鸽子、挂链、8格依次插入 bagel 到2、jam 到3、fruit 到6、migas 到5，eggs 本想去5挤到7，nuts 想去6却绕回0。20.4 真正 clox 对不可变字符串用 FNV-1a 遍历各字节，缓存32位哈希。表从空起，写前按计数加1检查是否会超容量的75%，扩容须重排有效项。查找比较键，更新同名不另占位。i110–113 已看，另一例2、3、4桶依次是 bagel、biscuit、jam，直接清空3会让人以为搜索已到末尾。留墓碑让查找继续，若没找到旧键可重用第一处墓碑，算负载时墓碑仍占位，扩容丢墓碑重算。20.5 全部字符串驻留，先用长度、哈希再核对内容，相同则复用，接管的重复数组需释放。之后字符串可比指针，加速字段与方法查询。习题扩键类型、比较实现、挑基准用例。",
+        "cautions": "平均而非最坏常数时间。图中两组 jam 位置不同，勿混为同一张表。原图碑文没有替代文本里3.75的价格。泊位相同或哈希相同不足以判同一键。"
+      },
+      {
+        "section": 26,
+        "title": "第21章 · 全局变量",
+        "notes": "21.1 全局名可后期绑定，有利于交互、相互递归，函数体可先提到日后定义的名字，实际读时必须存在。clox 开始逐条编声明与语句。表达式净留一值，print 取出显示，表达式语句取出丢弃，二者净变化零。返回指令停止代印。遇编译错到语句边界重新同步。21.2–3 变量名以字符串存常量池，指令带索引。先算初值或推 nil，登记进全局哈希表后出栈，顶层可重定义。读全局时按名字找值，早餐例把咖啡牛奶搭配法式炸面点。21.4 已有名才能赋值，若 tableSet 报新增，就撤掉那一项并报错，避免下一轮交互误以为声明过。赋值作表达式还要保留栈顶值。单遍生成时，读到名字可看下一词是否等号，还要看优先级是否允许赋值。乘法右边的 b 不可独自接走等号，留下的等号让外层查出乘积不能作目标。i114–117 已看，cup 与 cake 拼为一词令栈净少一，周日早午餐饮料的设置及两棵不同分组的树。习题问重复名字常量槽优化、加快查询、oops 和 ooops 的脚本拼写问题是否该提前报。",
+        "cautions": "字符串驻留不等于常量池索引也复用。函数、属性为说明赋值和晚绑定的例子，clox 本章只实现全局、表达式与打印语句。"
+      },
+      {
+        "section": 27,
+        "title": "第22章 · 局部变量",
+        "notes": "22.1 局部名字的声明位置和可见范围可从源码确定。块严格嵌套，声明时没有一半的表达式占着临时位置，clox 编译器能以有序数组模拟运行时的栈，记录名字词元和深度。22.2 花括号改变深度，0是全局。22.3–4 a 的初值1加2算成3就留在原地，再把 b 的4放在上面。运行时无须另发定义局部变量的指令。一个字节的槽号此时允许同时256格。反向扫到第一个同名者，内层能遮外层，同层不可重复。局部名字在编译后消失，读时把值从槽里复制到栈顶，赋值写回槽，结果仍留在栈顶。出块逆序弹出该层局部。自读初值时，深度暂标负1，初始化编完才标真正深度。i118–122 已看，a 到 g 的存活图，d 退场让位给 e，b 的位子后来给 f，另有空心砖、声明流程、初值直接占槽与 cuppa 分两步可用。习题加快编译查找、初值同名、单次赋值、更多槽位。",
+        "cautions": "槽号和源名字分离有调试成本。此时从总栈底算起，加入函数后改相对帧的槽号，随后被闭包捕获的局部也不再只弹走。"
+      },
+      {
+        "section": 28,
+        "title": "第23章 · 前跳和回跳",
+        "notes": "已看 i123–131。与 jlox 借 Java 控制流不同，clox 改 ip 在平铺指令里走。23.1 条件假时向前跳，右括号分隔条件，作者打趣左括号只为看起来顺眼。编译分支前先留两字节，编完回填以读完操作数后位置为基准的距离，最大65535字节。图 i124 用针线把4270缝上去。i125 假分支走对了，真分支却跌进 else，i126–127 在真分支末补无条件跳转，两路分别丢条件，没写 else 也有清理。23.2 跳转只看不弹，让 and 左假或 or 左真直接留下原值，or 组合现有两种跳。23.3–4 while 回跳到条件，for 三段可省略，初始化在循环自身作用域只跑一次。单遍编译增量在循环体前，运行时先跳过它，跑完循环体回到增量，再回到条件，i130–131箭头可逐一追。挑战为无贯穿的 switch、注意作用域的 continue 和自创新句法。设计札记重读迪杰斯特拉1968年短信，从两台计算机暂停在同一步到虚拟机执行6201条指令，再到三层循环里找零，质疑把可读性问题当抽象证明。",
+        "cautions": "语句前后栈高应相等，表达式留一个值。向前回填、向后距离已知。for 不需另加运行指令。札记有作者自己的看法，不能据此断言已证明 goto 好坏。"
+      },
+      {
+        "section": 29,
+        "title": "第24章 · 调用与函数",
+        "notes": "已看 i132–138。24.1–2 函数对象有名称、参数个数和独立指令块，编译时可作常量创建。顶层也装入无名脚本函数，保留全局规则。24.3 早期 Fortran 固定局部位置禁递归，jlox 动态分配环境；clox 把值栈上每次调用划成窗口。图 i132–133 在 first 定义 b 前后各调用一次 second，局部 c、d 同时右移一格，相对位置不变。每帧记函数、ip、窗口起点，调用者的 ip 指向恢复位置，帧数组64格。24.4 fun 声明在编译函数体前标记局部名字已初始化，为递归铺路。嵌套编译器在 C 栈上串成链，内层函数放进外层常量表，参数算最外层局部。24.5–6 调用左括号作中缀，参数数量用一字节，两端各限255。图 i134–138 栈有脚本、4、sum、5、6、7，窗口重叠，零号槽放 sum，后三格正好做参数。返回暂存18，撤帧后放在4旁，调用者再加。检查可调用、数量、帧深，错误从内向外打印 c 第4行要零个却得两个参数，再列 b、a 和第7行脚本。默认返回 nil，顶层禁 return。24.7 原生函数用 C 函数指针，不建新字节码帧，clock 测 fib(35)，作者机器上约为 jlox 速度五倍。挑战考察缓存 ip、原生调用数量和错误处理、扩充原生功能。",
+        "cautions": "每次调用一帧，不能混同每个函数的指令块或编译器链。参数个数检查说的是用户函数。图 i133 为局部相对位置示意，实际普通函数零号槽另作他用。clock 在此取 C 库计时，测速只属该例。"
+      },
+      {
+        "section": 30,
+        "title": "第25章 · 闭包",
+        "notes": "已看 i139–146。图 i139 局部变量长翅膀飞走，原 clox 越过外层 x 读了全局，返回闭包后更不能直接找旧栈槽。25.1 同一个函数声明两次执行可得到 doughnut、bagel 两个闭包，代码与常量共享，每次声明运行时包新 ObjClosure，普通 Lox 函数也统一包装。25.2 单遍编译先见到 x 初始化和赋值，后来才发现内部函数引用它，借用 Lua 的上值。i141 a=3 的间接引用，i142–144 outer 已返回才创建 inner，不直接读 x 的 middle 也必须先捕获，编译时沿外层编译器查找，回程登记上值，运行时内层直接复用外层上值。每项两个字节标明局部或上值和索引，按两者合并重复，用一字节索引。25.3–4 上值对象指向变量所在处，赋值保留结果；main 退出后 globalSet 将 initial 改成 updated，globalGet 读到更新。i145 按栈槽从高到低链起开放上值，同槽只用一个，i146 离栈前把3搬到上值自己的 closed 格并改指向，读写指令不变。块结束按捕获标志处理，返回关闭帧内剩余上值。练习比较选择性包装、改循环变量、用闭包模拟二维向量。札记比较从1到2循环结束后再调用两闭包，JS var 为3、3，let 为1、2，Python 及 Ruby for 为2、2，Ruby each 为1、2，C# 5 foreach 改每轮新变量。",
+        "cautions": "捕获共享变量，不是各存初值。尚在栈上也可被捕获。分清每轮新变量的提议和书中 Lox 当前做法。"
+      },
+      {
+        "section": 31,
+        "title": "第26章 · 垃圾回收",
+        "notes": "已看 i147–157。26.1–2 回收箱装0和1，程序未来读什么不可预知，采用可达性近似。栈只见脚本和闭包，i148–149 顺闭包、上值数组和已关闭上值还能找到 data。i150 从星号沿箭头标记，孤立的三点环也清扫。回顾 McCarthy 与 Lisp，先以扩容时强制回收和日志观察。26.3–4 根还包括值栈临时量、活动帧闭包、开放上值、全局表键值及编译器链上的函数。i151–154 白为未到，灰为待查，黑为查完，黑不指白，灰栈独立分配避免回收递归，标记避免在环打转。闭包连函数和上值，函数含名与常量。26.5 i155 单链表跳过白对象，清掉存活者标记。驻留字符串只弱引用，标完扫前先删表里的白键。26.6 i156–157 时间条与面包店，10秒停1次1秒或5次各0.2秒，吞吐率同为90%，最长停顿不同。初值1MiB，回收后按所记字节两倍设下次阈值。26.7 C 局部变量不在 clox 根里，常量入表、驻留、拼接时临时保留到安全时刻。挑战更紧凑对象头、重置标记和替代算法，札记依据短命对象多的观察介绍分代。",
+        "cautions": "i155 替代文字误用开头回收箱，看图为摘链。只凭变量改绑不能断定旧字面量必被回收，常量表也可能持有。初值倍数是示例选择。分代与并发是延伸，clox 实作暂停程序的标记清扫。"
+      },
+      {
+        "section": 32,
+        "title": "第27章 · 类与实例",
+        "notes": "已看 i158–160。27.1–2 面向对象并无统一配方，clox 先做类、实例和字段，Klass 花体图打趣拼法可避 C++ 保留字。类名字符串进常量表，类体前定义变量以便方法提及本类，块内也可声明。27.3 打印 Brioche 与调用后打印 Brioche instance 不同。图 i159 两个 Cake 分别存黄油和油，两份 Pie 各填苹果和樱桃。Lox 用户眼里的类不同，VM 统一用 ObjClass，实例统一用 ObjInstance，各持自己可增长字段表，回收须追踪类及表。27.4 点后为名字，与调用同优先级，赋值低，需确认上下文，不能把加法整体当目标。只实例有属性，缺字段读报错，赋值会新建。i160 吐司抹果酱，赋值也有结果，留在栈上的是 grape。Pair 合计3。练习问缺失字段、动态构造名字、删除与置 nil 的区别、如何加快查找。",
+        "cautions": "本章只实现状态，类调用的参数规则留到下章。属性含字段和方法。侧栏给数字3挂字段是设想。"
+      },
+      {
+        "section": 33,
+        "title": "第28章 · 方法与初始化器",
+        "notes": "已看 i161–166。28.1–2 Brunch 先存后取，bacon 与 eggs 各生成一个闭包，方法逐个存入类的方法表，图 i161 栈留类到最后。Jane 的 sayName 可取出另调，不可丢实例。图 i162 尖帽庆祝最后一个运行时类型，i163 绑定对象连到接收者和 eggs 闭包，字段优先。28.3 调用时越过浆果奶油两个参数用零号槽放司康实例，this 作为只读局部变量，Nested 内函数仍能捕获，编译器记最近类。28.4 调用 Brunch 时类换成实例，鸡蛋咖啡直接给 init，用驻留名作根，不设 init 则只收零个参数，提前空返回或自然结束都交还实例，带值返回编译报错。28.5 点后立即调用时合并取属性和调用，免造临时绑定对象。i166 作者机每批一万次、10秒1089对8324批，约7.6倍。Oops 把函数放字段，需先查字段再查类方法，代价略增。挑战更快查 init、调用处类型常固定、字段遮方法的代价。设计札记从 TRS-80 的 BASIC 到故意取消参数逗号，讲求普及的语言可把有限的新奇留给语义，也容得下小众实验。",
+        "cautions": "速度是同一 clox 优化前后微基准，测在补字段判断前，不能沿用到修订版。合并后实参求值和查属性顺序须留意，勿说所有边界都等价。"
+      },
+      {
+        "section": 34,
+        "title": "第29章 · 超类",
+        "notes": "已看 i167–172。29.1 Cruller 继承 Doughnut 的 cook，jlox 调用时顺着父类链查，clox 在执行子类声明时复制方法表条目，再由子类同名方法覆盖。i170 眼罩猴提示运行时改类会让副本过时，Lox 不允许。拒绝直接自继承，运行时确认父类值真的是类。29.2 C 实例继承自 B 的 test，其 super 从 A 查起，this 仍是 C 实例。每个子类体外给 super 独立作用域，方法和嵌套函数能捕获它。29.3 super 后须跟点和方法名，可以取出稍后调用，不查字段。炸好要撒糖针，Cruller 改由父类 finish 上糖霜。i171 先生成绑定方法再传参，i172 直接调时先放实例和糖霜、最后取父类查表，留下对齐的调用窗口。29.4 至此约2500行 C 完成全部特性。练习同名字段、可改类的查找、BETA 由父类决定何时让子类补上夹馅和淋巧克力。",
+        "cautions": "i167 示意里父子都弹出，按正文代码实际保留父类供 super 使用，到作用域结束再清理。普通属性访问仍先查字段。父类起点依声明环境，非按接收者类简单上溯一层。"
+      },
+      {
+        "section": 35,
+        "title": "第30章 · 优化",
+        "notes": "已看 i173–181。30.1 正确性测试和基准用途不同，SunSpider 到 Octane 显出工作负载会变，性能分析测的是执行脚本的 clox。30.2 Zoo 六种动物配食物，反复调方法取字段，打印总和。取全局、读属性和调用分别约17%、12%、42%，tableGet 含被调用者约72%，主要在取余。容量从8翻倍，非负哈希按2的幂取余可改掩码，i173 为229除64余37，与63按位与也得37。改成10秒每批一万次从3192至6249批，原测试复查查表占35%。30.3 i175 原值4字节标签、4填充、8联合体。i176–181 双精度1符号11指数52小数位，选部分静默 NaN 格式，还剩51位含符号位，nil、假、真各用低位01、10、11，指针借符号位区分，依赖地址范围假设。可选旧表示；数字保留位型，比较用浮点，零除零的 NaN 与自己不相等。作者若干较大样例约快10%。30.4 报表与界面也可借指令和树，继续读编译优化、类型、语义，也可自创语言，提醒代码与书文许可不同。练习找热点、内联短串、反思图示与学习方式。",
+        "cautions": "作者把双精度指数全1笼统归 NaN 有误，小数位全0时表示无穷。jlox 装箱相等与 clox 浮点数值相等有别。缩半的是此平台 Value 大小，非整机内存，也非速度翻倍。两套测试别混。"
+      },
+      {
+        "section": 36,
+        "title": "卷末 · 两份补充材料",
+        "notes": "无图。用很短的提示分开两种查找路线，附录一集中查 Lox 全部语法，附录二查 jlox 的树节点生成结果。",
+        "cautions": "独立卷末页，和附录一合读。"
+      },
+      {
+        "section": 37,
+        "title": "附录一 · Lox 语法",
+        "notes": "无图。A1.1 源程序或一次交互输入都以零或多项声明加输入结束为起点，类、函数、变量声明及普通语句。块可容声明并用于函数体，if 的分支和循环体要求语句。按优先级逐级向下，赋值右递归，左边可有对象及点，调用与属性后缀可反复接续，super 要连点与方法名。形参是名字，实参是表达式。A1.2 非递归词法，数字小数点后有数字，字符串以双引号围，标识符字母或下划线起，后可带数字。",
+        "cautions": "语法表不穷尽上下文检查，比如 return 合法位置与参数个数上限。"
+      },
+      {
+        "section": 38,
+        "title": "附录二 · 自动生成的 jlox 语法树类",
+        "notes": "无图。A2.1 Expr 访问者和12个嵌套节点，Assign 存变量名和值，Binary、Logical 各存左右与运算符，Call 有被调用者、括号令牌、实参表，Get 与 Set 相差一个待写的值。另有 Grouping、Literal、Super、This、Unary、Variable。A2.2 Stmt 另有自己的访问者及9类节点，Block、Class、Expression、Function、If、Print、Return、Var、While。类含名称、可选的父类变量表达式与方法列表，函数体为语句表。每类用构造器保存信息，accept 把自己交给对应访问方法。",
+        "cautions": "Java 生成物，不是 clox 的指令集。没有 For 节点是因第9章已改写循环，逻辑节点和二元节点字段相似也分派给不同操作。"
+      }
+    ]
+  },
+  "status": "published-locally-and-verified",
+  "sourceRetained": false,
+  "deletedAt": "2026-12-14T04:27:57+08:00",
+  "supplementaryChecks": [
+    {
+      "url": "https://craftinginterpreters.com/resolving-and-binding.html",
+      "note": "另核第11章两次调用 showA 的原文和两幅查找图。Lox 里负责打印的那一个名字按词法作用域绑定到外层的 a，后面同名的局部声明没有给它重新赋值。第25章另核带翅膀的 local，对应 clox 中被闭包捕获的局部量。",
+      "sourceRetained": false
+    },
+    {
+      "url": "https://craftinginterpreters.com/inheritance.html",
+      "note": "第13章 C 实例调用从 B 继承的 test 时，方法中 super 的查找从 A 开始。核过示例图和后两幅环境图。后两图标出的 super → B 不能直接套入前例。",
+      "sourceRetained": false
+    }
+  ],
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 45,
+  "guideHashes": {
+    "zh-Hans": "25dffcbca714e5af39f95d4186d4b0abb34326020cf3b07a94baf44e1c139b04",
+    "en": "bbf30f3d9d7626d40caca16172b7df843d042687225a6a1e23d6688a816c5865",
+    "ja": "436972bfe18bc16dd25c8a80ec829a10486eac07e74f794ededebf513606e652",
+    "ko": "53f0708c9fab2e0e0453d5a9129bb7fec84c2e223861c7bdde73e10d13aa4fec",
+    "hi": "f8eb240e43588574cbf07736dfe6ee9d246a30fe23e233d50dfe7be0edcdfa7d"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 225 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased source-page key points around the narrative. Local only.",
+    "2026-12-15: Rephrased source-page cues in questions or narratives, keeping the substantive examples. Local only."
+  ]
+}

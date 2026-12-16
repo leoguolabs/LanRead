@@ -1,0 +1,523 @@
+{
+  "version": 1,
+  "workID": "OL1084219W",
+  "title": "Calculus Made Easy",
+  "edition": "Silvanus P. Thompson, Calculus Made Easy, second edition enlarged, 1914; Project Gutenberg ebook #33283, HTML transcription.",
+  "language": "en",
+  "basis": "source",
+  "summary": "If the sight of calculus notation makes you want to close the book, Thompson would probably pull up a chair. He argues that the symbols often make familiar questions about change look more frightening than they are. So he starts with small changes, the slope of a curve and the accumulation of many small contributions.\n\nA ladder slides down a wall, capital earns interest and a hot object cools. Across these examples the question keeps returning: when one quantity changes, what happens to another? Derivatives describe local rates of change; integration helps recover an accumulated total or a function from its rate.\n\nThe voice stays conversational while the toolkit grows: powers, products and the chain rule; maxima and minima; exponentials and logarithms; partial derivatives and, eventually, differential equations. Keep paper nearby and try an example as you go. The rules become more recognisable through use.\n\nThis is an engineer's invitation to beginners, not a complete rigorous course. Thompson admits that he has left out proofs and harder cases, and this old edition also contains some misprints. Check domains and units, and try differentiating an integral to see whether it leads back to the starting expression.",
+  "keyPoints": [
+    "As a ladder slides, why do its two ends move differently?",
+    "How can nearby points tell us about the slope at one point?",
+    "What happens as interest is added back more and more often?",
+    "Why does an indefinite integral often end with C?"
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Preface: Opening the door",
+      "keywords": [
+        "fear",
+        "notation",
+        "learning",
+        "engineering",
+        "intuition"
+      ],
+      "inspectionQuestions": [
+        "Why does Thompson address readers who are afraid of mathematics?",
+        "How can learning to use a method differ from proving it rigorously?"
+      ],
+      "keySentences": [
+        "Symbols are tools that can be learned.",
+        "Using a language can come before mastering all its formal rules.",
+        "Intuition still needs careful testing."
+      ],
+      "aiNarrative": "Thompson begins by addressing the reader who has already been put off. Calculus has acquired a reputation for forbidding symbols and difficult language, and he wants to make the entrance less intimidating.\n\nHis explanations often start with a change one can picture, then translate it into notation. He has practical readers in mind, including engineers who may meet changing quantities before they have met the formal theory behind them.\n\nThat friendliness comes with a trade-off. In his epilogue, Thompson admits that he has left out rigorous demonstrations and harder material. Follow the pictures with curiosity, then ask what assumptions make each conclusion valid.\n\nIn the epilogue he compares learning calculus to using a watch or playing a violin: one need not first manufacture the instrument, though its workings can still be studied later.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1: Meeting the symbols",
+      "keywords": [
+        "small changes",
+        "derivative",
+        "integral",
+        "increments",
+        "notation"
+      ],
+      "inspectionQuestions": [
+        "What does a small d ask us to pay attention to?",
+        "Why does an elongated S suggest accumulation?"
+      ],
+      "keySentences": [
+        "Differential notation draws attention to change.",
+        "A derivative describes a local relationship between changes.",
+        "An integral can express accumulation from small parts."
+      ],
+      "aiNarrative": "Before asking you to perform a calculation, Thompson introduces two unfamiliar marks. The little d points toward a small change; the elongated S, ∫, will help express a sum of many contributions.\n\nThink of an interval of time divided into hours, minutes and seconds, then imagine finer divisions still. The point is not to discover the smallest possible slice of time. It is to see what question we are asking as the divisions become finer.\n\nFor now, read dy/dx as a question about how y changes with x. Later examples give that idea a more precise meaning. A ratio calculated over a finite interval is generally an approximation to an instantaneous rate, not automatically the exact value.\n\nFor example, dividing a journey into shorter time intervals leads us to compare distance changes with time changes. The precise calculation comes later; first notice the question the notation lets us ask.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2: How small is small?",
+      "keywords": [
+        "small quantities",
+        "higher-order terms",
+        "approximation",
+        "square",
+        "limit"
+      ],
+      "inspectionQuestions": [
+        "Why do the thin strips and the tiny corner square matter differently?",
+        "When is it reasonable to neglect a term?"
+      ],
+      "keySentences": [
+        "Small quantities can shrink at different rates.",
+        "Neglecting a higher-order term is a conditional approximation.",
+        "A limit is not simply a command to set a quantity to zero."
+      ],
+      "aiNarrative": "Imagine enlarging a square by a small amount along each side. The added area includes two narrow strips and a little square in the corner. As the change in side length shrinks, the corner square becomes small compared with the strips.\n\nThis is Thompson's way into orders of smallness. An increment and its square can both be small, but they do not approach zero at the same rate. In the right comparison, the higher-order term recedes and the leading change becomes visible.\n\n“Small enough to ignore” is not a universal permission slip. Ask what the term is small relative to, especially if the calculation later divides by another quantity approaching zero. That comparison prepares the ground for the derivative.\n\nIf the side grows by h, the corner has area h², while each new strip has area proportional to h. Their ratio as h shrinks tells us more than the claim that all three pieces are small.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3: What a rate of change means",
+      "keywords": [
+        "function",
+        "increments",
+        "derivative",
+        "slope",
+        "independent variable"
+      ],
+      "inspectionQuestions": [
+        "As a ladder slides, why do its two ends move differently?",
+        "How does an average rate lead toward a rate at one point?"
+      ],
+      "keySentences": [
+        "A function connects quantities that vary together.",
+        "A ratio of finite changes describes an interval.",
+        "A derivative is a limit, when that limit exists."
+      ],
+      "aiNarrative": "A ladder leans against a wall. Push its foot outward and the top slides down, but the distance each end moves depends on how steeply the ladder is leaning. The connected quantities do not change in isolation.\n\nThompson compares a small change in one variable with the resulting change in another. Over a finite interval, their ratio gives an average relationship. If that ratio approaches a definite value as the interval shrinks, the limit is the derivative at that point.\n\nKeeping a quantity fixed is not the same as saying a derivative is meaningless: a constant function has derivative zero. The distinction between a measured finite change and a local limiting rate will matter throughout the book.\n\nThe ladder has a fixed length, so the foot's distance from the wall and the height of the top cannot vary independently. The change in height depends on the position from which the foot starts to slide.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4: Differentiating powers",
+      "keywords": [
+        "powers",
+        "expansion",
+        "increments",
+        "power rule",
+        "exponents"
+      ],
+      "inspectionQuestions": [
+        "Which terms remain when the increment of a square gets smaller?",
+        "How can a worked example suggest a general rule?"
+      ],
+      "keySentences": [
+        "Expanding an increment reveals terms of different sizes.",
+        "The power rule brings the exponent forward as a factor.",
+        "The function's domain still matters."
+      ],
+      "aiNarrative": "Start with y = x² and increase x a little. Expand the new square, subtract the old one and divide by the increment. As the increment tends to zero, the remaining expression is 2x.\n\nA cube can be explored in the same way: expand, subtract, divide and watch what happens to the terms. Thompson uses these examples to introduce the rule in which the exponent becomes a multiplier and the power decreases by one.\n\nSeeing where the rule comes from makes it more than a chant to memorise. With negative or fractional powers, first check that the point under discussion belongs to the function's domain; a convenient rule cannot supply a missing definition.\n\nAt x = 3, increasing x by h changes x² by 6h + h². Divide by h to obtain 6 + h; as h approaches zero, the rate at that point is 6.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5: What happens to constants?",
+      "keywords": [
+        "constants",
+        "coefficients",
+        "power rule",
+        "comparison",
+        "practice"
+      ],
+      "inspectionQuestions": [
+        "Why does adding a fixed number leave the derivative unchanged?",
+        "Why does multiplying by a fixed number scale the derivative?"
+      ],
+      "keySentences": [
+        "A fixed added amount contributes no change.",
+        "A fixed multiplier scales the rate of change.",
+        "A finite change is not necessarily the instantaneous rate."
+      ],
+      "aiNarrative": "Picture two curves of the same shape, one shifted upward by a fixed distance. Move the same small horizontal distance along each and their changes in height agree. Adding a constant leaves the slope unchanged.\n\nMultiplication has a different effect. If every height is multiplied by a fixed number, every corresponding change is multiplied too, and so is the derivative. Thompson joins these observations to the power rule to handle more substantial expressions.\n\nCompare x² with 7x²: the latter's rate of change is seven times the former's at the same x. An average change over a particular interval still needs its own calculation; it is not automatically the derivative at an endpoint.\n\nCompare x² with x² + 5: the second curve is shifted upward by five units but has the same slopes. Multiplying x² by seven instead scales each corresponding rate by seven.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6: When functions combine",
+      "keywords": [
+        "sums",
+        "products",
+        "quotients",
+        "reservoir",
+        "differentiation rules"
+      ],
+      "inspectionQuestions": [
+        "What changes when both factors in a product vary?",
+        "What assumptions make the reservoir picture an approximation?"
+      ],
+      "keySentences": [
+        "Sums and differences can be differentiated term by term.",
+        "A product changes through both factors.",
+        "The quotient rule requires a nonzero denominator."
+      ],
+      "aiNarrative": "Real problems rarely stop at a single power of x. Quantities are added, multiplied and divided, so Thompson extends the rules to combinations. A sum is straightforward; a product asks us to account for changes in both factors.\n\nImagine a body of water becoming wider while its depth changes too. The change in volume depends on both effects. The picture helps explain why the product rule contains a contribution from each factor.\n\nA real reservoir need not have a volume exactly equal to surface area times one depth, so treat that image as a guide to the relationship rather than an exact model for every basin. For a quotient, check where the denominator is zero before applying the rule.\n\nFor a rectangle, area is length times width. First hold width fixed and consider the effect of length, then hold length fixed and consider width; the two contributions help explain the two terms in the rule.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7: The rate changes too",
+      "keywords": [
+        "second derivative",
+        "repeated differentiation",
+        "acceleration",
+        "curve",
+        "notation"
+      ],
+      "inspectionQuestions": [
+        "If speed changes, how can we describe that change?",
+        "What question does each successive derivative answer?"
+      ],
+      "keySentences": [
+        "The first derivative describes the rate of change of a quantity.",
+        "The second derivative describes the rate of change of the first.",
+        "The meaning and units depend on the original quantity."
+      ],
+      "aiNarrative": "A car covers distance as time passes, so we can ask how fast it is moving. Its speed may itself change, giving us a second question: how quickly is the speed changing?\n\nThompson differentiates an expression and then differentiates the result again. The notation for a second derivative looks distinctive, but the idea is familiar: the rate has become a quantity whose own change we want to examine.\n\nKeep the physical meaning beside the symbols. For position as a function of time, the first derivative is velocity and the second is acceleration. Start with another quantity and both the interpretation and the units will change.\n\nThe chapter also introduces higher derivatives: differentiate the second result again and you can ask how that rate is changing. At each stage, identify the quantity and units before interpreting the symbol.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8: Bringing time into the picture",
+      "keywords": [
+        "velocity",
+        "acceleration",
+        "average",
+        "instantaneous",
+        "rotation"
+      ],
+      "inspectionQuestions": [
+        "Can a train's average speed reveal its speed at every moment?",
+        "How are angular velocity and angular acceleration related?"
+      ],
+      "keySentences": [
+        "An average rate describes an interval.",
+        "An instantaneous rate is a limit of interval rates.",
+        "Acceleration describes a change in velocity."
+      ],
+      "aiNarrative": "Two trains can cover the same distance in the same time while travelling very differently: one may stop and start, while the other moves steadily. The same average conceals those differences.\n\nThompson puts time into the equations, compares displacement over an interval and then considers what happens as that interval shrinks. A further derivative gives acceleration. He also applies the same pattern to angle, angular velocity and angular acceleration.\n\nKeep track of which expression represents position, velocity or acceleration before calculating. A power is misprinted in one of the old edition's rotating-wheel examples; checking each derivative against the original relation is safer than copying the printed line.\n\nIf position is proportional to the square of time, average velocity depends on the interval chosen. Shrinking that interval toward a particular instant leads to the question of instantaneous velocity.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9: One function inside another",
+      "keywords": [
+        "chain rule",
+        "intermediate variable",
+        "composition",
+        "rates",
+        "substitution"
+      ],
+      "inspectionQuestions": [
+        "If y changes through u as x changes, what happens in between?",
+        "Why must the rate at each stage enter the calculation?"
+      ],
+      "keySentences": [
+        "A composite function can be separated into layers.",
+        "Each layer has its own rate of change.",
+        "The chain rule connects those local rates."
+      ],
+      "aiNarrative": "Sometimes x changes u, and u in turn changes y. Think of turning a tap, changing the flow and consequently changing the water level: an effect passes through several linked relationships.\n\nThompson introduces an intermediate variable to unpack expressions that look tangled. Find how y changes with u, then how u changes with x, and combine those rates to find how y changes with x.\n\nFor nested powers or roots, give the inner expression a temporary name and work outward one layer at a time. That makes each step easier to inspect and helps prevent confusion about the variable of differentiation. Some examples in the old edition contain notation slips, so follow the actual functions carefully.\n\nFor example, set u = x² and y = u³. Differentiate each layer, substitute back for u, and compare the answer with the result obtained by expanding y as x⁶ first.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10: Seeing the slope",
+      "keywords": [
+        "slope",
+        "tangent",
+        "curve",
+        "increase",
+        "decrease"
+      ],
+      "inspectionQuestions": [
+        "How can nearby points tell us about the slope at one point?",
+        "Does a flat tangent always mean a maximum?"
+      ],
+      "keySentences": [
+        "A limiting secant slope can give a tangent slope.",
+        "The sign of a derivative describes local increase or decrease.",
+        "A horizontal tangent alone does not establish an extremum."
+      ],
+      "aiNarrative": "Trace a curve with a pencil: sometimes the point climbs, sometimes it falls, and sometimes it briefly travels horizontally. A derivative gives a numerical expression to that local steepness.\n\nThe book compares the rise between nearby points with their horizontal separation, then brings the points closer to introduce the tangent slope. Plotting a function beside its derivative helps show where the original rises, falls or flattens.\n\nThe picture does not remove the conditions. A sharp corner may have no derivative, and a zero derivative need not mark a summit or a valley. Look at the neighbouring behaviour before deciding what the flat point means.\n\nFor y = x³ the derivative is zero at the origin, yet the curve keeps rising from left to right. A horizontal tangent is therefore a reason to investigate, not a verdict that there is a peak or valley.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11: Finding the highs and lows",
+      "keywords": [
+        "stationary points",
+        "maxima",
+        "minima",
+        "optimisation",
+        "boundaries"
+      ],
+      "inspectionQuestions": [
+        "How should 60 be split to make the product as large as possible?",
+        "What must be checked after finding a zero derivative?"
+      ],
+      "keySentences": [
+        "A differentiable interior extremum is a candidate stationary point.",
+        "A stationary point need not be an extremum.",
+        "The allowed range and boundaries matter."
+      ],
+      "aiNarrative": "Split 60 into two numbers and multiply them. Which split gives the largest product? Thompson first tries values to see a pattern, then uses a derivative to locate a candidate. Guessing and calculation work together.\n\nHe moves on to curves with both a local high and a local low, and to exercises involving dimensions and cost. The method begins by expressing the quantity to be optimised in terms of a variable and finding where its rate of change is zero.\n\nA candidate is not yet a verdict. Compare nearby values and check endpoints, points where the derivative does not exist, and the problem's permitted range. An omitted stationary point in an old example is a useful reminder to check the algebra yourself.\n\nIn the split-60 problem, call one portion x and the other 60 − x; their product is x(60 − x). The practical condition that both portions are nonnegative belongs in the argument too.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12: Watching the slope change",
+      "keywords": [
+        "second derivative",
+        "extrema",
+        "concavity",
+        "cost",
+        "stationary points"
+      ],
+      "inspectionQuestions": [
+        "What happens when a slope changes from negative to positive?",
+        "What can we conclude if the second derivative is zero?"
+      ],
+      "keySentences": [
+        "The second derivative describes a change in slope.",
+        "Under suitable conditions its sign can help classify an extremum.",
+        "An inconclusive test calls for another method."
+      ],
+      "aiNarrative": "The previous chapter found places where a curve may be flat. Now ask what the slope is doing around them. A slope changing from negative to positive suggests a valley; changing from positive to negative suggests a summit.\n\nThe second derivative gives a concise way to investigate that change. Thompson uses curves and cost examples to show how the same idea can help identify a local shape or a least-cost choice.\n\nThe test has conditions: first identify an appropriate stationary point and ensure the required derivatives exist. If the second derivative is zero, the test may tell you nothing. Compare neighbouring values or use another method before deciding.\n\nAt the bottom of x², the first derivative is zero and the second is positive. For x⁴, however, the second derivative is also zero at the origin even though there is a minimum: the test can be inconclusive.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 13: Change the shape of the problem",
+      "keywords": [
+        "partial fractions",
+        "inverse functions",
+        "algebra",
+        "denominator",
+        "practice"
+      ],
+      "inspectionQuestions": [
+        "Can a complicated fraction be split into simpler pieces?",
+        "When might differentiating an inverse function save work?"
+      ],
+      "keySentences": [
+        "One expression may have several useful forms.",
+        "Partial fractions decompose certain rational expressions.",
+        "The inverse-derivative rule has conditions."
+      ],
+      "aiNarrative": "Faced with a complicated fraction, Thompson begins by doing the operation backwards: add simpler fractions together, then ask how to recover them from the result. Once split, the expression may be easier to differentiate or integrate.\n\nRepeated factors and irreducible quadratic factors require different forms in the decomposition. Substituting a particular value is a useful check for an error, but agreement at one point does not prove an identity everywhere.\n\nAnother change of viewpoint is to use an inverse function. If the inverse is easier to differentiate, its derivative can help find the original rate where the required local inverse exists and the relevant derivative is nonzero. Watch the domain and the chosen branch.\n\nAfter decomposition, put the fractions back over a common denominator and compare the numerators throughout the allowed domain. With an inverse, remember that a square relation may require choosing a branch.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 14: From interest to growth",
+      "keywords": [
+        "growth",
+        "compound interest",
+        "exponential",
+        "logarithm",
+        "decay"
+      ],
+      "inspectionQuestions": [
+        "What happens as interest is added back more and more often?",
+        "Why can cooling and compound growth share a mathematical form?"
+      ],
+      "keySentences": [
+        "A rate proportional to the current amount leads to an exponential model.",
+        "The natural logarithm reverses the exponential function.",
+        "The model depends on its assumptions."
+      ],
+      "aiNarrative": "Start with £100 earning interest. Setting the interest aside and adding it back to earn more interest produce different totals. Thompson shortens the compounding interval and approaches a number near 2.71828, now usually called e.\n\nFrom that limit he develops exponential functions and natural logarithms, then turns to processes that die away: a temperature difference, an electric charge or the strength of light through a medium. When the rate is proportional to the amount present, an exponential can describe both growth and decay.\n\nThe time constant gives another way to discuss the speed of decay. These models fit only when their assumptions are appropriate. The old edition has numerical and terminology errors; in particular, half-life and mean lifetime are different quantities.\n\nThe cooling example tracks the temperature excess above the surroundings, not a body necessarily approaching absolute zero. After one time constant, that excess is 1/e of its initial value in the model.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 15: Sines and cosines in motion",
+      "keywords": [
+        "sine",
+        "cosine",
+        "radians",
+        "period",
+        "chain rule"
+      ],
+      "inspectionQuestions": [
+        "As a point travels around a circle, how fast does its height change?",
+        "What extra rate matters when the angle depends on time?"
+      ],
+      "keySentences": [
+        "The derivatives of sine and cosine are related.",
+        "The familiar derivative formulas use radians.",
+        "Time differentiation also involves the rate of change of angle."
+      ],
+      "aiNarrative": "Picture a point travelling around a circle. Its height rises and falls; Thompson studies the change in height as the angle changes and connects the sine function with cosine.\n\nThen the point moves with a given period, so angle becomes a function of time. To find how fast the height changes with time, combine the trigonometric rate with the rate at which the angle itself changes.\n\nThe height and its slope are different things: where a sine wave reaches its top, the slope is zero. The familiar simple derivative formulas assume radians. If an angle is measured in degrees, the conversion factor matters.\n\nIf the angle increases at ω radians per second, differentiating sin(ωt) with respect to time gives ωcos(ωt). The extra ω records the angle's own rate of change.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 16: More than one variable",
+      "keywords": [
+        "partial derivatives",
+        "total differential",
+        "cone",
+        "waves",
+        "constraints"
+      ],
+      "inspectionQuestions": [
+        "What happens to a cone's volume if both radius and height change?",
+        "What exactly stays fixed when taking a partial derivative?"
+      ],
+      "keySentences": [
+        "A partial derivative varies one independent variable while holding others fixed.",
+        "A total differential combines local contributions.",
+        "Constraints matter in multivariable optimisation."
+      ],
+      "aiNarrative": "A cone has a radius and a height. Increase the radius while holding the height fixed and its volume changes; change only the height and the result changes in a different way.\n\nA partial derivative lets us turn one of those knobs at a time. When both variables change, the total differential combines their local contributions. Thompson carries the same idea into wave motion and geometric optimisation.\n\nThe point is not merely to cover up one letter: decide which quantities are independent and which are constrained. One differential symbol in the old cone example is misprinted, so derive it afresh from the volume formula.\n\nA cone's volume depends on the square of its radius and on its height. Varying only one at a time gives different partial derivatives; for small simultaneous changes their local contributions can be combined.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 17: Putting small pieces together",
+      "keywords": [
+        "accumulation",
+        "integration",
+        "slope",
+        "constant",
+        "series"
+      ],
+      "inspectionQuestions": [
+        "Can a curve be reconstructed from its slopes?",
+        "Why might several curves have the same slopes?"
+      ],
+      "keySentences": [
+        "An integral is connected with a limit of accumulated contributions.",
+        "Slope information can help reconstruct a function.",
+        "An initial position requires additional information."
+      ],
+      "aiNarrative": "Take a line segment, add half its length, then a quarter, then an eighth. There is always a little more to add, yet the total approaches a definite value. Thompson uses this series to make an infinite process less alarming.\n\nNext, imagine joining many short pieces whose slopes are known. As the pieces become smaller, the resulting path can approach a curve. Integration offers a way to handle accumulated change.\n\nKnowing every slope does not determine the vertical position: the whole curve can be shifted up or down without changing those slopes. An initial value or another condition is needed to select one curve, which prepares the way for the constant of integration.\n\nIf every short piece has the same slope, joining them produces a straight line. Starting at different heights gives parallel lines, showing why slope alone cannot fix the initial position.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 18: Walking back from differentiation",
+      "keywords": [
+        "antiderivative",
+        "integration constant",
+        "powers",
+        "logarithms",
+        "checking"
+      ],
+      "inspectionQuestions": [
+        "Why does an indefinite integral often end with C?",
+        "When does the usual power rule for integration fail?"
+      ],
+      "keySentences": [
+        "Finding an antiderivative reverses a differentiation relationship.",
+        "Functions differing by a constant can have the same derivative.",
+        "The reciprocal case leads to logarithms."
+      ],
+      "aiNarrative": "It is easier to find your way back after someone has shown you the outward route. Thompson uses that image for integration: if differentiation produced the expression in front of you, try to recover a function that produced it.\n\nDifferentiation removes an added constant, so the return journey must allow for an unknown C. The power rule usually increases the exponent by one and divides by the new exponent, but the reciprocal x⁻¹ is an exception and leads to a logarithm.\n\nAfter finding an answer, differentiate it to see whether the original expression returns. For real x away from zero, an antiderivative of 1/x is ln|x|; the zero point separates the relevant intervals.\n\nFor example, x³/3 differentiates to x², but adding any constant leaves that derivative unchanged. A specified function value or another condition is needed to choose the constant.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 19: How much lies beneath a curve?",
+      "keywords": [
+        "definite integral",
+        "area",
+        "volume",
+        "limits",
+        "root mean square"
+      ],
+      "inspectionQuestions": [
+        "How can an irregular region be divided into calculable pieces?",
+        "Why is a definite integral not always the ordinary geometric area?"
+      ],
+      "keySentences": [
+        "A definite integral describes accumulation over specified limits.",
+        "The limits determine the interval being considered.",
+        "Signed integral and geometric area are distinct ideas."
+      ],
+      "aiNarrative": "The region beneath a curve is rarely a neat rectangle. Thompson imagines dividing it into narrow strips whose heights come from the curve, then accumulating their contributions to handle the whole region.\n\nThe limits say where the calculation begins and ends. A triangle provides a familiar result to check, before the same approach is carried to rings, the volume of a sphere and root-mean-square values.\n\nWhen a curve crosses the horizontal axis, a definite integral accumulates with signs. An ordinary geometric area may require treating portions above and below the axis separately. The old edition's example for a surface of revolution also uses an incomplete formula and should not be copied.\n\nA triangle with base 12 and height 4 has area 24 by ordinary geometry. Thompson writes it as a definite integral under a straight line and gets the same result, using a known answer to check the new method.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 20: Dodges, pitfalls and triumphs",
+      "keywords": [
+        "integration by parts",
+        "substitution",
+        "partial fractions",
+        "pitfalls",
+        "checking"
+      ],
+      "inspectionQuestions": [
+        "Can an unfamiliar integral be rewritten as a familiar one?",
+        "How can a result be checked for a hidden mistake?"
+      ],
+      "keySentences": [
+        "Integration by parts comes from the product rule.",
+        "Substitution can recast a problem.",
+        "Domains and exceptional values still matter."
+      ],
+      "aiNarrative": "When an expression looks unrecognisable, Thompson opens a toolbox: integration by parts, substitution and splitting a denominator into partial fractions. Each technique tries to turn the question into one already understood.\n\nA variable multiplied by a sine, for instance, can be integrated by parts to produce a more manageable integral. Sometimes the original integral reappears during the working; rearranging the resulting equation can then solve for it.\n\nEven a clever transformation can conceal a zero denominator, a logarithm outside its real domain or an indeterminate expression. Differentiate the result as a check, and ask on which intervals the conclusion actually holds.\n\nFor x sin x, choose x as one factor and sin x dx as the other. Integration by parts leaves an easier cosine integral; differentiate the final expression to check it.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 21: Finding solutions",
+      "keywords": [
+        "differential equations",
+        "initial conditions",
+        "decay",
+        "oscillation",
+        "waves"
+      ],
+      "inspectionQuestions": [
+        "How can a rule for change reveal the quantity changing?",
+        "Why can one equation have a family of solutions?"
+      ],
+      "keySentences": [
+        "A differential equation relates an unknown function to its rates of change.",
+        "Initial conditions select a particular solution.",
+        "Long-term behaviour depends on the model and parameters."
+      ],
+      "aiNarrative": "The methods now meet. A differential equation may not say directly what a quantity is; it describes how that quantity changes. Thompson begins with a rate proportional to the quantity, obtains an exponential family and uses an initial value to select a member.\n\nThe examples then become livelier: periodic forcing produces oscillatory behaviour, second derivatives describe motion, and a wave can retain its shape while travelling through space. Different physical situations become comparable through shared mathematics.\n\nConditions remain essential. A transient can be omitted only under suitable decay assumptions when considering long-term behaviour. Dividing by the unknown function can also lose a zero solution. Substitute back into the equation and check the initial conditions.\n\nWhen the rate is a negative multiple of the current amount, suitable parameters give exponential decay. An initial quantity selects a particular curve from the family of possible solutions.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Epilogue and reference material: A passport for practice",
+      "keywords": [
+        "beginnings",
+        "practice",
+        "standard forms",
+        "answers",
+        "rigour"
+      ],
+      "inspectionQuestions": [
+        "What does the author admit leaving out?",
+        "How can the reference table and answers support further practice?"
+      ],
+      "keySentences": [
+        "Intuition can provide a way into calculus.",
+        "Formulas need their conditions.",
+        "Differentiating back checks many integrals."
+      ],
+      "aiNarrative": "In the epilogue Thompson imagines the objections of professional mathematicians, then admits that he has deliberately left out strict proofs and difficult material. The choice makes the book welcoming while setting a clear limit on what it supplies.\n\nA table brings common functions, derivatives and integrals together as a portable reference; the answers offer a starting point for checking exercises. Thompson encourages readers to invent problems of their own and differentiate their integrals to test them.\n\nNeither the table nor the answer key is beyond scrutiny: this old edition contains misprints, and a formula's domain and conditions still matter. Curiosity paired with checking is a good way to use the passport he offers.\n\nThompson asks readers to invent examples instead of only watching the answer key. Choose a function, differentiate it, hide the original, then try to recover an antiderivative and account for its constant.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

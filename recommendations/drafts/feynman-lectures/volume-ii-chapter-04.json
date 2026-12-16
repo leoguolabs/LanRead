@@ -1,0 +1,37 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "第二卷第 4 章 · 从电荷到电势",
+    "keywords": ["静电场", "库仑定律", "电势", "高斯定律"],
+    "inspectionQuestions": ["已知电荷的位置时，怎样求某一点受到的合电场？", "为什么带均匀电荷的球体，在球外可以像中心有一个点电荷那样计算电场？"],
+    "keySentences": ["静电场可以通过各电荷产生的场进行矢量叠加。", "静电势差与路径无关，电场是电势的负梯度。", "高斯定律把封闭曲面的净电通量与内部电荷联系起来。"],
+    "aiNarrative": "把一个小试探电荷放到其他电荷附近，它受到的力取决于周围电场。若知道各个电荷在哪里，就可以先按库仑定律分别算出它们的贡献，再按方向相加。费曼提醒你，给场线画图时不能像画线段那样直接拼图；真正要相加的是矢量。\n\n在静电情形下，沿不同路径把试探电荷从同一点移到另一点，电场做的功相同。于是我们可以用电势差给这笔功记账，而不必为每一条路径重新记一次。电场指向电势下降的方向；等势面和电场线相交时彼此垂直。\n\n再给带均匀电荷的球体套上一个球形想象面。对称性告诉我们，球面各处的场大小相同、方向沿半径；高斯定律便能把总通量和球内电荷联系起来。结果是，球外的场与把总电荷集中在球心时相同。这个捷径依赖对称性，不能不加判断地套给任意形状。"
+  },
+  "en": {
+    "chapterTitle": "Volume II, Chapter 4 · From charge to electric potential",
+    "keywords": ["electrostatic field", "Coulomb’s law", "electric potential", "Gauss’s law"],
+    "inspectionQuestions": ["Given the positions of charges, how do you find their combined electric field at one point?", "Why can a uniformly charged sphere’s exterior field be calculated as though its charge were concentrated at the center?"],
+    "keySentences": ["An electrostatic field can be found by vector superposition of the fields from individual charges.", "Electrostatic potential difference is path independent; the field is the negative gradient of potential.", "Gauss’s law connects net electric flux through a closed surface to the charge enclosed."],
+    "aiNarrative": "Place a small test charge near other charges and the force it feels depends on the electric field there. If the source positions are known, calculate each contribution using Coulomb’s law and add the vectors. Feynman cautions against simply piling up drawings of field lines: it is the vectors that must be added.\n\nIn electrostatics, the work done by the field between two points is independent of the route taken. A potential difference therefore keeps that account without recalculating every path. The electric field points toward decreasing potential and meets an equipotential surface at right angles.\n\nNow surround a uniformly charged sphere with an imaginary spherical surface. Symmetry tells us the field is radial and equally strong across that surface; Gauss’s law relates its total flux to the charge inside. Outside the sphere, the result is the same as placing the total charge at its center. The shortcut depends on symmetry and cannot be applied blindly to every shape."
+  },
+  "ja": {
+    "chapterTitle": "第 II 巻 第 4 章 · 電荷から電位へ",
+    "keywords": ["静電場", "クーロンの法則", "電位", "ガウスの法則"],
+    "inspectionQuestions": ["電荷の位置がわかっているとき、ある一点の合成電場をどう求めるだろう？", "一様に帯電した球の外側の電場を、全電荷が中心にあるかのように計算できるのはなぜだろう？"],
+    "keySentences": ["静電場は各電荷が作る場をベクトルとして重ね合わせて求められる。", "静電位差は経路によらず、電場は電位の負の勾配である。", "ガウスの法則は閉曲面を通る正味の電束と内部の電荷を結びつける。"],
+    "aiNarrative": "小さな試験電荷を別の電荷の近くに置くと、受ける力はその場所の電場で決まる。電荷の位置がわかれば、クーロンの法則でそれぞれの寄与を計算し、向きを考えて足し合わせられる。力線の絵をただ重ねるのではなく、足すのはベクトルだとファインマンは注意する。\n\n静電場では、試験電荷を二点間で動かすときに場がする仕事は経路によらない。電位差を使えば、経路ごとに仕事を計算し直さずに帳簿をつけられる。電場は電位が下がる向きを向き、等電位面と直角に交わる。\n\n一様に帯電した球を、球形の想像上の面で囲んでみよう。対称性から、面上の電場は半径方向で大きさも等しい。ガウスの法則は総電束と内部電荷を結びつける。球の外の電場は、全電荷を中心に置いた場合と同じになる。この近道は対称性に依存し、任意の形にそのまま使えるわけではない。"
+  },
+  "ko": {
+    "chapterTitle": "제2권 4장 · 전하에서 전위까지",
+    "keywords": ["정전기장", "쿨롱 법칙", "전위", "가우스 법칙"],
+    "inspectionQuestions": ["전하의 위치를 알고 있다면 한 지점의 합성 전기장을 어떻게 구할까?", "균일하게 대전된 구 바깥의 전기장을 전체 전하가 중심에 모인 것처럼 계산할 수 있는 이유는 무엇일까?"],
+    "keySentences": ["정전기장은 각 전하가 만드는 장을 벡터로 중첩해 구할 수 있다.", "정전기 전위차는 경로와 무관하며 전기장은 전위의 음의 기울기다.", "가우스 법칙은 닫힌 면을 지나는 순 전기 플럭스와 내부 전하를 연결한다."],
+    "aiNarrative": "작은 시험 전하를 다른 전하 가까이에 놓으면 받는 힘은 그곳의 전기장에 달려 있다. 원천 전하의 위치를 알면 쿨롱 법칙으로 각각의 기여를 구하고 방향을 고려해 더할 수 있다. 파인만은 전기력선 그림을 단순히 겹치는 것이 아니라 벡터를 더해야 한다고 주의를 준다.\n\n정전기 상황에서 시험 전하가 두 점 사이를 움직일 때 전기장이 하는 일은 경로에 의존하지 않는다. 따라서 전위차로 이 일을 기록하면 경로마다 다시 계산하지 않아도 된다. 전기장은 전위가 낮아지는 쪽을 가리키며 등전위면과 직각으로 만난다.\n\n균일하게 대전된 구를 상상의 구면으로 둘러싸 보자. 대칭성에 따라 그 면의 전기장은 반지름 방향이고 크기도 같다. 가우스 법칙은 총플럭스와 내부 전하를 연결한다. 구 바깥의 전기장은 전체 전하를 중심에 놓았을 때와 같다. 이 지름길은 대칭성에 의존하므로 모든 모양에 무작정 적용할 수는 없다."
+  },
+  "hi": {
+    "chapterTitle": "खंड II, अध्याय 4 · आवेश से विद्युत विभव तक",
+    "keywords": ["स्थिर विद्युत क्षेत्र", "कूलॉम का नियम", "विद्युत विभव", "गाउस का नियम"],
+    "inspectionQuestions": ["यदि आवेशों की स्थितियां पता हों, तो किसी बिंदु पर उनका संयुक्त विद्युत क्षेत्र कैसे निकालेंगे?", "समान रूप से आवेशित गोले के बाहर क्षेत्र की गणना ऐसे क्यों की जा सकती है मानो सारा आवेश केंद्र पर हो?"],
+    "keySentences": ["स्थिर विद्युत क्षेत्र अलग-अलग आवेशों के क्षेत्रों का सदिश अध्यारोपण करके निकाला जा सकता है।", "स्थिर विद्युत विभवांतर पथ पर निर्भर नहीं होता और क्षेत्र विभव की ऋणात्मक प्रवणता है।", "गाउस का नियम बंद सतह के शुद्ध विद्युत फ्लक्स को भीतर के आवेश से जोड़ता है।"],
+    "aiNarrative": "एक छोटा परीक्षण आवेश दूसरे आवेशों के पास रखें तो उस पर लगने वाला बल वहां के विद्युत क्षेत्र पर निर्भर करता है। स्रोत आवेशों की स्थिति पता हो तो कूलॉम के नियम से हर योगदान निकालकर दिशा सहित जोड़ सकते हैं। फाइनमैन सावधान करते हैं कि क्षेत्र रेखाओं के चित्रों को बस एक-दूसरे पर रख देना पर्याप्त नहीं; जोड़ सदिशों का करना है।\n\nस्थिर विद्युत स्थिति में परीक्षण आवेश को दो बिंदुओं के बीच ले जाते समय क्षेत्र द्वारा किया कार्य रास्ते पर निर्भर नहीं करता। इसलिए विभवांतर से उसका हिसाब रखा जा सकता है, हर रास्ते के लिए अलग गणना नहीं करनी पड़ती। विद्युत क्षेत्र घटते विभव की ओर होता है और समविभव सतह से समकोण पर मिलता है।\n\nअब समान रूप से आवेशित गोले के चारों ओर एक काल्पनिक गोल सतह रखें। सममिति बताती है कि सतह पर क्षेत्र त्रिज्या की दिशा में है और उसका परिमाण समान है। गाउस का नियम कुल फ्लक्स को भीतर के आवेश से जोड़ता है। गोले के बाहर परिणाम वैसा है जैसे पूरा आवेश केंद्र पर हो। यह छोटा रास्ता सममिति पर निर्भर है और हर आकार पर आंख मूंदकर नहीं लगाया जा सकता।"
+  }
+}

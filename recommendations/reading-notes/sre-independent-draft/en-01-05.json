@@ -1,0 +1,42 @@
+[
+  {
+    "chapterTitle": "Chapter 1 · Introduction",
+    "keywords": ["reliability", "error budgets", "engineering time"],
+    "inspectionQuestions": ["How can development and operations agree on the risk of a release?", "Why do SREs need time away from on-call work?"],
+    "keySentences": ["SRE applies software engineering to running services.", "An error budget connects a reliability target with the pace of change.", "Engineering time gives teams room to reduce recurring operational work."],
+    "aiNarrative": "A feature is ready to ship, but the people running the service worry that a release could bring it down. Both concerns are real. This chapter describes how Google brought software engineering and operations together so that a team could address both.\n\nThe team first decides how reliable a service needs to be for its users. The room left for failure becomes an error budget. When that room shrinks, the team can reconsider the pace of releases. The target is a product decision, and safety-critical systems can require a very different choice.\n\nOn-call work and incident reviews expose weaknesses. Engineers also need time to remove those weaknesses, or the same manual work will return. The staffing and time allocations described here reflect Google's practices at the time, not a formula for every organization.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 2 · The Production Environment at Google",
+    "keywords": ["Borg", "service discovery", "Shakespeare search"],
+    "inspectionQuestions": ["How can a client find a task that moves between machines?", "Why does a capacity estimate need to account for failures as well as peak traffic?"],
+    "keySentences": ["Borg schedules tasks across a cluster, while service discovery helps clients find them.", "The Shakespeare example separates offline indexing from online searches.", "Capacity planning considers demand, maintenance and shared failure domains."],
+    "aiNarrative": "Imagine a service that searches Shakespeare's works. One path builds an index from the texts. Another answers readers' queries. Indexing can happen periodically, while the search frontend must be ready whenever a user asks.\n\nThe authors introduce Google's production environment as it worked when the book was written. Borg places tasks on machines, but tasks can restart or move. Service discovery gives clients a way to locate them. Storage, networking and coordination each bring their own responsibilities and failure modes.\n\nAt 100 queries per second per task, a peak of roughly 3,470 queries requires at least 35 tasks by simple arithmetic. Maintenance and failures call for additional capacity. The example also weighs regional latency against the cost of keeping extra resources available.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 3 · Embracing Risk",
+    "keywords": ["availability", "cost", "error budgets"],
+    "inspectionQuestions": ["When might another improvement in availability cost more than users need?", "What can time-based and request-based availability each miss?"],
+    "keySentences": ["A reliability target should reflect user needs and the cost of meeting it.", "A request success rate can capture partial failure, but requests do not all matter equally.", "An error budget gives teams a shared basis for release decisions."],
+    "aiNarrative": "Another decimal place of availability sounds appealing. It can also require more machines, more complex designs and engineering time that could have gone elsewhere. The chapter asks teams to weigh that cost against the improvement users will actually notice.\n\nMeasuring the duration of an outage is straightforward, but a global service may fail for only some users. The proportion of successful requests can capture partial failure, though it has limits too. A failed background poll does not necessarily have the same impact as a failed registration.\n\nAn error budget turns a reliability target into room for change. Product and SRE teams agree on how to measure it and what happens when it runs out. Network and data-center failures consume that budget too, so it is a shared decision tool rather than a score for one team.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 4 · Service Level Objectives",
+    "keywords": ["SLI", "SLO", "tail latency"],
+    "inspectionQuestions": ["Why might a page feel slow to a user even when the server responds quickly?", "What can a percentile reveal that an average hides?"],
+    "keySentences": ["An SLI is a measurement, an SLO is a target, and an SLA includes consequences for missing a commitment.", "The measurement location, time window and request population affect what a number means.", "Percentiles help expose slow requests hidden by an average."],
+    "aiNarrative": "A server returns a page quickly, but a browser script keeps the user waiting. From the server's perspective the response looks healthy. From the user's perspective the page is still unusable. Where a team measures matters.\n\nThe authors distinguish an indicator from its target and from a contractual agreement. A useful target also specifies the time window, requests included and method of aggregation. Without those details, two identical-looking percentages can describe different experiences.\n\nAn average can hide a long wait for a minority of users. Percentiles make that tail easier to see. The chapter recommends choosing a small set of measures tied to what users need, then reviewing and acting on them as the service changes.",
+    "structure": []
+  },
+  {
+    "chapterTitle": "Chapter 5 · Eliminating Toil",
+    "keywords": ["toil", "automation", "lasting improvement"],
+    "inspectionQuestions": ["Why is an unpleasant task not automatically toil?", "How can a team tell whether an improvement produces lasting value?"],
+    "keySentences": ["Toil commonly involves repetitive, manual production work that grows with service scale.", "Repeated human operation can remain toil even when a script performs part of the task.", "The book describes a historical Google goal of protecting time for engineering."],
+    "aiNarrative": "Every week an engineer handles the same requests by hand. As the service grows, the requests multiply. The team stays busy, but next week is no easier. The authors call this kind of repetitive operational work toil.\n\nNot every tedious task qualifies. Cleaning up a noisy alert configuration can leave the service better off for months. Conversely, a script does not erase the human time spent repeatedly starting it and checking its results. The distinction depends on the work and its lasting effect.\n\nGoogle's stated goal at the time was to protect at least half of SRE time for engineering over the long run. The book's survey also shows wide variation between individuals. Looking at that distribution can reveal where recurring work is crowding out improvements.",
+    "structure": []
+  }
+]

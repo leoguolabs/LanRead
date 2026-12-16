@@ -1,0 +1,292 @@
+{
+  "workID": "OL16807102W",
+  "title": "Land of Lisp: Learn to Program in Lisp, One Game at a Time!",
+  "author": "Conrad Barski",
+  "edition": "No Starch Press; publication listed as 2010, copyright page dated 2011; ISBN 9781593272814",
+  "weeklyRank": 2,
+  "historicalRank": 150,
+  "sourceLandingPage": "https://www.oreilly.com/library/view/land-of-lisp/9781593272814/",
+  "sourceWholeBook": "https://nnty.fun/downloads/books/TAEL/COMPUTERS/PROGRAMMING/COOKBOOKS/LISP/Land%20of%20Lisp%20-%20Learn%20to%20Program%20in%20Lisp%2C%20One%20Game%20at%20a%20Time%21%20-%20Conrad%20Barski%20M.D.%202010.pdf",
+  "sourceSha256": "e722da865a80fbd6c413f340f56f199df670c82b4beecd77ccdb54bbe2830ca1",
+  "sourcePhysicalPages": 508,
+  "expectedChapters": 21,
+  "chapterCountNote": "The book has chapters 1–20 plus chapter 6.5; introduction and comic epilogue also require reading.",
+  "status": "published-locally-and-verified",
+  "sourceRetained": false,
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingCoverage": {
+    "introduction": {
+      "physicalPages": "21–31",
+      "notes": "作者用史前生物和程序员的漫画讲述 Lisp 的数学背景、语言演变与 AI 寒冬，再强调可扩展性：程序员不仅调用已有工具，也可以调整解决问题时使用的表达方式。书中把 Lisp 理想化以及对语言流行度、当代开发环境的判断应视为作者写作时的立场，不应照搬为今天的事实。配图和文字均已阅读。"
+    },
+    "chapters": [
+      {
+        "number": "1",
+        "title": "Getting Started with Lisp",
+        "physicalPages": "35–40",
+        "notes": "从 Common Lisp 与 Scheme 的不同取向出发，介绍 Clojure、Arc、脚本方言和多范式编程，选用 CLISP 开始练习。读者在 REPL 输入表达式，观察求值结果；第 12 章以后部分示例依赖 CLISP 特有功能。作者把语言比成性格不同的动物，但对各方言流行程度和安装方式的描述已有年代，不能当作现况。书中将 ANSI 标准年份写为 1986；Common Lisp HyperSpec 的历史说明记载 ANSI 标准于 1994 年正式成为标准。"
+      },
+      {
+        "number": "2",
+        "title": "Creating Your First Lisp Program",
+        "physicalPages": "41–50",
+        "notes": "玩家心里想一个 1 到 100 的数，计算机从中点猜起，根据偏大或偏小缩小范围；这是二分查找。程序以全局边界保存状态，用函数更新边界和重新开始，从而引出 defparameter 与 defvar 的重新定义差别、defun、setf、返回值与 REPL 显示的区别，再比较 let 局部变量、flet 局部函数和允许相互调用及递归的 labels。游戏示例本身没有处理玩家给出矛盾提示等所有异常情况。"
+      },
+      {
+        "number": "3",
+        "title": "Exploring the Syntax of Lisp Code",
+        "physicalPages": "51–65",
+        "notes": "由语法和语义的区别切入，以列表、符号、数字和字符串说明 Lisp 表达式；同一列表加引号后作为数据使用。cons 单元有两个位置，可链接成以 nil 结尾的链表，cons、car、cdr 及其组合让读者构造并查看嵌套结构。章节末尾的两页纯图片漫画把列车、宝石和含糊不清的劫案计划变成列表位置的玩笑；这些图片已实际查看。书中的 code mode/data mode 与‘所有 form 都是列表’是初学者简化说法，不能替代 Common Lisp 对 form、求值和引用的完整定义。"
+      },
+      {
+        "number": "4",
+        "title": "Making Decisions with Conditions",
+        "physicalPages": "69–86",
+        "notes": "在 Common Lisp 里 nil 既代表空表也是假，其余值为真；递归函数可以不断取列表尾部，直到空表。if 有选择地求值分支，progn、when、unless、cond 和 case 提供不同的组织方式，and/or 的短路行为既有用也可能掩盖副作用。member 找到元素后返回从该处开始的非空尾表，因此能正确表达找到 nil；find-if 返回匹配值，在找到 nil 时不能单凭返回值区分未找到。比较函数的选择取决于数据类型与所需相等性。书中声称 case 以 eq 比较，但 Common Lisp 参考资料将其解释为基于 member 的匹配，member 默认使用 eql；case 并非仅限符号，不能沿用原书这一绝对化说法。书中个别代码及输出有排印错误，生成内容不应照抄。配图已查看。"
+      },
+      {
+        "number": "5",
+        "title": "Building a Text Game Engine",
+        "physicalPages": "87–104",
+        "notes": "巫师学徒的世界有客厅、阁楼和花园：地点是有向图的节点，楼梯和门是边，物品及其位置用关联列表保存。读者逐步组合查看、行走、拾取和查看背包；动作先在 Lisp REPL 中调用，物品互动和获胜条件留到第 17 章完成。路径描述通过准引用插入计算结果，用 mapcar 把描述函数应用于各条路径，再用 apply 和 append 合并；局部谓词筛选可见物品。push 把新位置放到关联列表开头，assoc 先找到最新记录，旧记录仍然保留。作者借比较纯描述函数和读取全局位置的 look 解释函数式风格；游戏用符号列表表示文字是一种设计选择，不是 Lisp 强制要求。图示和漫画均已查看。"
+      },
+      {
+        "number": "6",
+        "title": "Interacting with the World: Reading and Printing in Lisp",
+        "physicalPages": "105–122",
+        "notes": "将上一章的巫师冒险游戏从 Lisp 原生 REPL 改造成自己的命令循环：game-read 读入玩家文字并整理命令，game-eval 检查允许的命令，game-print 调整句首大小写和输出。作者对照 print/read 的 Lisp 数据表示与 princ/read-line 的人类可读文本，再用 quote、quasiquote 和 eval 引出代码与数据可使用相近表示。关键限制是 read/read-from-string 在求值前就可能触发读取器行为；即使后续检查允许的命令，示例也不适合直接处理不可信输入。书中明确警告 read 和 eval 的风险；导读应把该示例定位为教学而非安全模板。还须避免把所有 print 输出都能无损读回视为保证，实际取决于对象与打印设置。配图已查看。"
+      },
+      {
+        "number": "6.5",
+        "title": "Lambda: A Function So Important It Deserves Its Own Chapter",
+        "physicalPages": "123–126",
+        "notes": "匿名函数让读者无需另起函数名，就能把一个小计算交给 mapcar 等函数；函数是可以传递的值。作者把这种写法与高阶函数及 lambda 演算联系起来，强调 Lisp 对函数的重视。作者将 Lisp 的一切都归结为 lambda，是教学上的浓缩和观点，不能让读者误以为 Common Lisp 实现只包含 lambda 或其他语言普遍不支持函数值。配图已查看。"
+      },
+      {
+        "number": "7",
+        "title": "Going Beyond Basic Lists",
+        "physicalPages": "127–147",
+        "notes": "从 cons 链延伸到点对、末尾不是 nil 的点表、尾部指回上游的循环结构和关联列表。咖啡订单例子用 push 把新订单加在表头，让 assoc 先找到新值，旧值作为历史仍在列表后面；这只是该更新方式的性质，并不意味着所有 alist 修改都自动保留历史。随后把巫师房屋的节点与边转换成 Graphviz DOT，画出有向和无向图；thunk 推迟生成输出，动态绑定标准输出把打印结果写入文件。图形化工具调用含 CLISP 特有系统接口；原例通过拼接文件名执行 shell，不应将不可信文件名直接用于生产环境。循环表示例还直接修改引用的字面列表，Common Lisp 对修改字面常量的行为不作保证，应在实作中使用新建的可变列表。所有图解已查看。"
+      },
+      {
+        "number": "8",
+        "title": "This Ain’t Your Daddy’s Wumpus",
+        "physicalPages": "149–172",
+        "notes": "作者把童年洞穴游戏改造成 Grand Theft Wumpus：玩家在错综复杂的城市里追踪背叛自己的 Wumpus，血迹提示它在一至两条边之内，闪光提示附近有绑架者，警笛提示相邻道路有警察；玩家只剩一颗子弹。程序随机生成道路，遍历找出不相连的区域并加桥，使所有节点连通，再安放危险和线索。完整地图供调试，而玩家地图只逐步揭示到过的地点和邻接关系；walk 与 charge 共用移动处理，但冲锋的位置错误会耗尽子弹。章节通过实际地图演示如何排除危险，并介绍 loop、集合运算、关联列表和 mapcan。书中某处把血迹直接解释成恰好两步远，规则本身是一或两步；示例的进一步推断还依赖此前地点没有线索。随机选择起点在不存在空地点时可能一直重试，作者也有提醒。mapcan 会破坏性拼接结果，书中使用字面列表的简化例子不宜照搬为可移植实现。含纯图片标题页、漫画和地图的所有图示已查看。"
+      },
+      {
+        "number": "9",
+        "title": "Advanced Datatypes and Generic Programming",
+        "physicalPages": "173–209",
+        "notes": "比较数组按下标访问、散列表按键查找与链表遍历的取舍，用 gethash 的第二返回值区分键不存在和键存在但值为 nil；setf 可以通过广义位置修改数组、散列表及结构槽。作者把上一章的城市图遍历改成散列表索引并测量耗时，说明数据结构会改变性能，但具体数字只是书中机器的实验结果，散列碰撞、扩容和缓存均可能影响速度，不能保证每次访问耗时恒定。接着以 defstruct、序列函数、类型谓词与 defmethod 介绍如何处理不同类型；reduce 示例也提示初始值选择的重要性。后半用兽人战斗游戏把这些概念组合起来：玩家的敏捷决定每回合攻击次数，九头蛇每轮长头，黏液怪削弱敏捷，强盗针对玩家最强属性；不同怪物通过专门方法响应攻击。作者声称扩展机制只有动态类型语言才能实现，这过于绝对，不应在导读中重复。所有配图已查看。"
+      },
+      {
+        "number": "10",
+        "title": "Looping with the Loop Command",
+        "physicalPages": "215–239",
+        "notes": "先展示 loop 的计数、遍历、条件、累计、收集与提前返回；多个 for 子句通常同步推进，嵌套循环才产生组合。两页纯图像的 loop 元素周期表已查看。后半构造演化模拟：环绕地图中央植物密集、外围稀疏，动物按基因权重转向，移动消耗能量，进食补充能量，积累足够能量后无性繁殖并随机突变。浅复制结构后需另复制基因列表，避免父子意外共享修改。作者展示一次模拟中趋向原地觅食和长距离移动的两类行为，并提出环境解释；这只是模型中的观察与解释，不能证明现实物种形成或保证每次运行都会出现相同结果。书中称 make-hash-table 默认使用 eq，标准默认是 eql；坐标由新建 cons 对构成，因此这里选择 equal 才能按内容匹配。图表和插画均已查看。"
+      },
+      {
+        "number": "11",
+        "title": "Printing Text with the Format Function",
+        "physicalPages": "241–255",
+        "notes": "以洋葱圈加价提示解释 format：目标参数选择写到标准输出、流或返回字符串，控制字符串中的指令决定值如何显示。比较适合机器读取与人类阅读的输出，以及整数进制、浮点精度、换行、制表、对齐和遍历列表；用随机动物名展示等间距和真正对齐列的差别。最后的 Attack of the Robots 把地图、追逐与碰撞压缩成一页代码：玩家用方向键移动、必要时传送，引诱机器人相撞变成能摧毁其他机器人的残骸。纯图像代码页和标注已查看。格式指令强大但复杂，导读应保留作者既欣赏又戏谑的态度，不暗示精简等于易维护。"
+      },
+      {
+        "number": "12",
+        "title": "Working with Streams",
+        "physicalPages": "257–271",
+        "notes": "把控制台、文件、网络连接和字符串统一看作流，比较输入流与输出流；用 with-open-file 写入并读回数据，强调离开作用域时资源清理，再用 CLISP 特有的 socket 接口演示客户端与服务器建立连接并交换信息，最后用字符串流调试输出或拼接较长文本。网络示例仅是教学示范，不能把未经保护的 Lisp read 用于不可信网络输入；书中认为端口未关闭就一定要重启才能恢复、IP 和端口必然唯一对应一个程序等表述过于绝对。write-char 返回写入字符而非书中所述 nil。套接字接口不属于 ANSI Common Lisp 标准，代码与 CLISP 有关。图解和终端截图均已查看。"
+      },
+      {
+        "number": "13",
+        "title": "Let’s Create a Web Server!",
+        "physicalPages": "273–287",
+        "notes": "先通过 condition、handler-case 与 unwind-protect 说明错误通知、拦截和清理资源，再从 CLISP 套接字出发实现教学用 Web 服务器：拆出请求路径、请求头与表单参数，解码参数，把处理交给可测试的 request-handler。示例用字符串流在 REPL 测试解析器，最后展示一个询问名字的页面。代码故意省略标准 HTTP 响应头和诸多异常处理，用户输入也直接进入 HTML；百分号解码只处理简化情形，忽略了完整的 UTF-8、多字节及异常输入处理。因此应明确其作用是帮助理解机制，不是可直接部署的网站服务器。图解、漫画及浏览器截图已查看。"
+      },
+      {
+        "number": "14",
+        "title": "Ramping Lisp Up a Notch with Functional Programming",
+        "physicalPages": "311–322",
+        "notes": "以数学函数解释相同输入产生相同结果和避免可观察副作用，再把程序分为负责计算的纯函数部分与处理输入输出、更新状态的边界。部件数据库的例子通过在旧列表前增加一个 cons 单元，展示不可变结构共享可以避免每次复制整份数据；对列表每项加二则比较原地循环、递归及以 mapcar 组合遍历和匿名函数。作者讨论共享结构、递归开销和未来章节的优化，也提出可测试性、可组合性等收益。书中关于函数式代码比例、性能、其他语言能力及形式化验证的说法属于粗略经验或时代观点，不能作为普遍保证；副作用和命令式编程也不应简单当成坏事。相关图解已查看。"
+      },
+      {
+        "number": "15",
+        "title": "Dice of Doom, a Game Written in the Functional Style",
+        "physicalPages": "323–357",
+        "notes": "构建简化版六角格 Dice of Doom：两位玩家用较多骰子的相邻格攻击，初版不掷骰而直接判胜，每回合至少攻击一次，结束时根据占格数决胜。游戏树在每个状态记录当前玩家、棋盘和所有合法后续操作；人类界面与电脑对手都沿同一规则树移动。电脑用双人零和 minimax：轮到自己选最大评分、轮到对手选最小评分，终局按胜负与平局计分。树会迅速膨胀，因此先以 2×2 棋盘演示，再用闭包缓存邻居、游戏树与评分，并介绍尾调用和累加器，将示例扩展至 3×3。缓存依赖规则和棋盘尺寸等上下文不变；Common Lisp 标准不保证尾调用优化，书中也说明 CLISP 可能需要编译。作者对函数式设计独有性和完美对局的说法依赖示例规则与完整搜索，不应泛化。棋盘、游戏树和注释图均已查看。"
+      },
+      {
+        "number": "16",
+        "title": "The Magic of Lisp Macros",
+        "physicalPages": "359–373",
+        "notes": "用 let1 宏把简写形式展开为标准 let，借 macroexpand 展示源码变换和运行期的区别；接着逐步改造 split 宏：初版把传入表达式求值三次，增加临时变量后又意外捕获调用者同名变量，最终用 gensym 为内部绑定生成不冲突的符号。head 和 tail 则是有意暴露给调用者的指代式绑定；recurse 宏类似地暴露 self。作者最后承认自造语法会提高维护成本，并展示 reduce 作为替代方案。书中最后的 my-length 宏示例仍调用旧局部名 f，按前文 recurse 定义应使用 self，不能无审查照抄；宏展开时间也不应一概说成只在读取时发生。配图已查看。"
+      },
+      {
+        "number": "17",
+        "title": "Domain-Specific Languages",
+        "physicalPages": "375–393",
+        "notes": "通过两个领域专用语言展示如何为具体问题设计表达方式。第一个先用普通函数输出 XML 标签，再用宏处理嵌套与动态属性，生成 SVG 圆形、多边形及随机游走图；第二个回到巫师冒险，先手写焊接和打水，再用 game-action 宏抽取地点、物品及共有条件。玩家把链条焊到水桶、从井里取水，泼醒巫师；如果身上带着他的青蛙就会输，否则得到甜甜圈。宏仍允许每个动作保留自己的特殊逻辑。书中关于旧版浏览器 SVG 支持的比例早已过时，标签构造示例也未处理不可信内容的转义；这些都不能作为当今部署建议。图示和游戏示例已查看。"
+      },
+      {
+        "number": "18",
+        "title": "Lazy Programming",
+        "physicalPages": "395–420",
+        "notes": "把巨大游戏树中尚未查看的分支画成云：需要时才计算，并通过闭包记住已强制求出的值。作者用 lazy 和 force 构造惰性列表，演示只取无限整数序列的前几项，随后将 Dice of Doom 的后续操作改为按需生成。为了让电脑面对更大棋盘，程序限制搜索深度，并用领地数量及受威胁程度估分；这与遍历到终局的最优解有区别。接着以游戏树说明 alpha-beta 剪枝如何跳过不影响既定极小极大结果的分支。作者将棋盘扩到 5×5，并提醒改变棋盘尺寸后清除旧邻居缓存；书中胜率是特定条件下对随机对手的经验结果，不能泛化。云、剪树和搜索树图已查看。"
+      },
+      {
+        "number": "19",
+        "title": "Creating a Graphical, Web-Based Version of Dice of Doom",
+        "physicalPages": "421–435",
+        "notes": "把前面写的 SVG 绘图、简易 Web 服务器和 Dice of Doom 引擎接起来：多边形与不同明暗画出骰子的三个面，六角格按透视排列并堆叠骰子；合法的格子包上链接，选中的格子高亮。请求处理器维护当前游戏树和起点，让玩家选起点与目标、结束回合，再显示电脑动作。作者明确指出游戏状态保存在全局变量中，不能支持多个用户各玩各的；URL 参数使用 read-from-string 也存在执行恶意代码风险。它是整合知识的教学示例，并非可公开部署的服务。对浏览器内联 SVG 支持的描述属于出版时背景。骰子、棋盘和各步界面图已查看。"
+      },
+      {
+        "number": "20",
+        "title": "Making Dice of Doom More Fun",
+        "physicalPages": "437–447",
+        "notes": "最终版本把玩家从两人扩为四人，加入掷骰：进攻和防守各掷一组，平局算防守方胜利，进攻失败时攻击格只剩一枚。游戏树为一次进攻保留胜败两条分支，电脑按掷骰胜率加权两种局面的评价；多人对局中它采用把所有其他玩家视为对手的保守策略，不会主动结盟。增援规则改成按最大相连领地的格数计算，鼓励玩家权衡连接地盘的风险。作者指出带随机节点的版本不使用前一章的 alpha-beta 剪枝。书中胜率表的行列文字解释与实际索引相反：代码按防守骰数选行、进攻骰数选列；代码与文字还可能对失败时捕获骰子的计数不一致，不能不经核实直接作为可靠实现。终章插画和界面截图已查看。"
+      }
+    ],
+    "nextPhysicalPage": null,
+    "remaining": "None for this work; all five language guides have been published and verified locally and in AWS preview.",
+    "frontMatter": {
+      "physicalPages": "1–20",
+      "notes": "已阅读书名、版权页、完整目录和致谢，并查看封面。版权页署名 2011，书目分类数据为 2010。"
+    },
+    "epilogue": {
+      "physicalPages": "449–483",
+      "notes": "逐页阅读漫画及穿插的技术说明。软件 bug 化身虫族奴役人类，Doug 前往 Lisp 星球求援，七个公会组成舰队，后来更多方言的公会加入；故事用舰船比喻函数式编程、宏、重启、广义赋值、DSL、CLOS 和 Scheme 续延，又补充 Arc 的简洁性、Clojure 的软件事务内存与惰性序列。每项技术都配有示例与作者所说的限制；它们消灭所有 bug 的说法是故事中的夸张，而非技术保证。书中将不同 Lisp 方言与部分库区分开，整理导读时需保留这一差异。"
+    },
+    "sectionThreeIntroduction": {
+      "physicalPages": "211–214",
+      "notes": "第三部分把 loop 和 format 描绘为 Lisp 核心之外实用而有争议的扩展；已阅读开场文字与两页漫画。"
+    },
+    "interludeBeforeSectionFour": {
+      "physicalPages": "289–307",
+      "notes": "逐页阅读纯图片漫画 Functional Programming Is Beautiful。Doug 的导航代码撞坏 Amy 的飞船；他向巫师叔叔学习能改变世界的“禁忌魔法”，让飞船通过树林却把树炸毁，随后因副作用在虚构的 Haskell 共和国遭审判。结尾揭示这是一部影射宣传片，巫师一边为自由使用副作用辩护，助手在旁施法惹出意外。漫画夸张讽刺纯函数主义与无限制副作用的争论，并非对 Haskell 的客观事实或技术定义。"
+    },
+    "sectionFourIntroduction": {
+      "physicalPages": "309",
+      "notes": "已查看第四部分 Lisp Is Science 的僵尸教授漫画。"
+    }
+  },
+  "factChecks": [
+    {
+      "topic": "ANSI Common Lisp standard date",
+      "reference": "https://www.cs.cmu.edu/Groups/AI/html/hyperspec/clspec.html",
+      "finding": "The Common Lisp HyperSpec introduction records official ANSI standardization on 8 December 1994."
+    },
+    {
+      "topic": "CASE comparison",
+      "reference": "https://www.lispworks.com/documentation/HyperSpec/Body/m_case_.htm",
+      "finding": "The CASE notes define an equivalent form using MEMBER; MEMBER defaults to EQL, not EQ. The examples include numeric and character keys."
+    }
+  ],
+  "publishedGuides": {
+    "zh-Hans": {
+      "sha256": "73fcfe2685752451d3f0966115efd209b4fcca497b44f4f76fb1cc3018c83f12",
+      "sections": 23,
+      "verified": [
+        "local content hash",
+        "AWS preview API content hash"
+      ]
+    },
+    "en": {
+      "sha256": "c09000a9ad15870fc0757623d9e99ffa06ea35bc0999bf1ff6177e3045a004c4",
+      "sections": 23,
+      "verified": [
+        "local content hash",
+        "AWS preview API content hash"
+      ]
+    },
+    "ja": {
+      "sha256": "c6a5aaaf6555003cbef03e2e8b01e3f2144c83c8e36b519d77621616d758a286",
+      "sections": 23,
+      "verified": [
+        "local content hash",
+        "AWS preview API content hash"
+      ]
+    },
+    "ko": {
+      "sha256": "3a773952070f43111170307a1fa1f0d65705bd9bc94e74a25c11f249941a8934",
+      "sections": 23,
+      "verified": [
+        "local content hash",
+        "AWS preview API content hash"
+      ]
+    },
+    "hi": {
+      "sha256": "9874a7c4199ff82c8259fc727fef24e35acd868d56bcc30b3777fb4df592a232",
+      "sections": 23,
+      "verified": [
+        "local content hash",
+        "AWS preview API content hash"
+      ]
+    }
+  },
+  "readingUnits": 23,
+  "guideHashes": {
+    "zh-Hans": "17ec95878d429b00b85757790affca592d4c9761a7f5ca5d00afe00e32e5a1d2",
+    "en": "71fc6c8face963375e09c2cac2485d64014a57aca5779da14ed043613b90ecd9",
+    "ja": "858f208abdd7464e01df59ffaf32ba3c63d954f8f1fe696437e4f144ff2d1574",
+    "ko": "0e71f95c8c1c5af266000b2c036a050970db13d130b7c10166e5fd3828277b3a",
+    "hi": "f2935a9a568d49b01db29d7aaaf9983b052d57d34efe4574bfc3c31d713f4e18"
+  },
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 115 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "publicationHistoryNote": "The publishedGuides entries preserve the earlier preview verification. guideHashes is the current local index. These edits have not been deployed.",
+  "editorialReviewUnits": {
+    "zh-Hans": [
+      10,
+      13,
+      18
+    ],
+    "en": [
+      10,
+      13,
+      18
+    ],
+    "ja": [
+      10,
+      13,
+      18
+    ],
+    "ko": [
+      10,
+      13,
+      18
+    ],
+    "hi": [
+      10,
+      13,
+      18
+    ]
+  },
+  "supplementaryChecks": [
+    {
+      "url": "https://studylib.net/doc/28238146/land-of-lisp",
+      "note": "复核第 9 章行动次数的下取整、初始值和黏液怪，第 16 章 split 的先后三个版本与书中加法例。三次调用的前提是判空得到非空列表。",
+      "sourceRetained": false
+    },
+    {
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Body/f_wr_cha.htm",
+      "note": "第 12 章按规范区分写入输出流的字符和函数返回的字符。",
+      "sourceRetained": false
+    },
+    {
+      "url": "https://www.lispworks.com/documentation/HyperSpec/Body/f_gensym.htm",
+      "note": "第 16 章 gensym 生成新符号。",
+      "sourceRetained": false
+    }
+  ],
+  "editorialUpdates": [
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-15: Rephrased source code page length as the concise robot-game example. Local only.",
+    "2026-12-15: Rephrased source-page references while preserving the original examples. Local only."
+  ]
+}

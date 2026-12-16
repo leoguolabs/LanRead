@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "app_built_and_launched": true,
+    "five_ui_features": true,
+    "relaunch_cache_no_new_tokens": true,
+    "live_swift_services_passed": true,
+    "measured_cost_data": true,
+    "strategy_report_exists": true,
+    "account_facts_saved": true,
+    "source_unchanged": true
+  },
+  "limitations": [
+    "Small sample; no population failure rate or token percentile inferred",
+    "API replay has two unpriced transport failures, one malformed JSON and one truncated translation",
+    "No rewarded-ad revenue observed in AdMob account; ad coverage remains a scenario"
+  ]
+}

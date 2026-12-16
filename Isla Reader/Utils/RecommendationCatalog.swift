@@ -1,0 +1,265 @@
+import CoreData
+import CryptoKit
+import Foundation
+
+struct RecommendedBook: Decodable, Identifiable, Hashable {
+    let id: String
+    let title: String
+    let zh: String?
+    let authors: [String]
+    let topics: [String]
+    let readers: Int
+    let recommendations: Int
+    let year: Int?
+    let guides: [String: String]
+    let hasSiteCover: Bool
+    let cover: Int?
+    let openLibraryCover: Int?
+    let coverArtwork: RecommendationCoverArtwork?
+    let subtitle: String?
+    let mentions: Int?
+    let score: Int?
+
+    var remoteCoverURLs: [URL] {
+        if let image = coverArtwork?.image, image.scheme == "https" { return [image] }
+        guard let coverID = openLibraryCover ?? cover, coverID > 0 else { return [] }
+        let library = "https://covers.openlibrary.org/b/id/\(coverID)-M.jpg?default=false"
+        let sources = openLibraryCover != nil ? [library] : [
+            "https://covers.hackerbooks.org/p/\(coverID).webp",
+            "https://hackerbooks.qiaomu.ai/covers/\(coverID).webp",
+            library
+        ]
+        return sources.compactMap { URL(string: $0) }
+    }
+
+    func displayTitle(in language: AppLanguage) -> String {
+        language.resolved() == .zhHans ? zh ?? title : title
+    }
+}
+
+struct RecommendationCoverArtwork: Decodable, Hashable {
+    let image: URL?
+    let page: URL
+    let credit: String
+}
+
+struct RecommendationPage: Decodable {
+    let books: [RecommendedBook]
+    let featured: [RecommendedBook]
+    let total: Int
+    let nextOffset: Int?
+}
+
+struct RecommendationAPI {
+    static let live: Self = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.urlCache = nil
+        configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
+        return Self(site: SecureServerConfig.discoverySiteURL, session: URLSession(configuration: configuration))
+    }()
+
+    let site: URL
+    let session: URLSession
+
+    func data(from url: URL) async throws -> Data {
+        let (data, response) = try await session.data(from: url)
+        guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+        if http.statusCode == 404 { throw URLError(.resourceUnavailable) }
+        guard http.statusCode == 200 else { throw URLError(.badServerResponse) }
+        return data
+    }
+
+    private func endpoint(_ path: String) -> URL {
+        site.appendingPathComponent("api/v1/" + path)
+    }
+
+    func page(search: String, readyOnly: Bool, offset: Int) async throws -> RecommendationPage {
+        var parts = URLComponents(url: endpoint("books"), resolvingAgainstBaseURL: false)
+        parts?.queryItems = [URLQueryItem(name: "q", value: search),
+                             URLQueryItem(name: "ready", value: readyOnly ? "true" : "false"),
+                             URLQueryItem(name: "offset", value: String(offset))]
+        // Form-style query parsing on the server interprets a literal plus as a space.
+        let query = parts?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
+        parts?.percentEncodedQuery = query
+        guard let url = parts?.url else { throw URLError(.badURL) }
+        return try await JSONDecoder().decode(RecommendationPage.self, from: data(from: url))
+    }
+
+    func details(for workID: String) async throws -> RecommendationBookDetails {
+        try await JSONDecoder().decode(RecommendationBookDetails.self, from: data(from: endpoint("books/" + workID)))
+    }
+
+    func guide(_ digest: String) async throws -> Data {
+        try await data(from: endpoint("guides/" + digest))
+    }
+}
+
+struct PublishedReadingGuide: Decodable {
+    static let fileFormat = "lanread-guide"
+    let version: Int
+    let workID: String
+    let title: String
+    let language: String
+    let edition: String
+    let basis: String?
+    let summary: String
+    let keyPoints: [String]
+    let chapters: [SkimmingChapterSummary]
+
+    func readerMetadata(author: String?) -> EPubMetadata {
+        let readingChapters = chapters.enumerated().map { index, chapter in
+            let paragraphs = [chapter.aiNarrative] +
+                chapter.structure.map { "\($0.label) — \($0.insight)" } +
+                chapter.keySentences + [chapter.keywords.joined(separator: " · ")] + chapter.inspectionQuestions
+            let body = paragraphs.filter { !$0.isEmpty }.map { "<p>\(Self.escapeHTML($0))</p>" }.joined()
+            return Chapter(title: chapter.chapterTitle, content: paragraphs.joined(separator: "\n\n"),
+                           htmlContent: "<h1>\(Self.escapeHTML(chapter.chapterTitle))</h1>" + body,
+                           order: index, sourceHref: "chapter-\(index).xhtml")
+        }
+        let toc = readingChapters.map {
+            TOCItem(title: $0.title, href: "chapter-\($0.order).xhtml", level: 0, chapterIndex: $0.order)
+        }
+        return EPubMetadata(title: title, author: author, language: language, coverImageData: nil,
+                            chapters: readingChapters, tocItems: toc, totalPages: chapters.count, resourcesBaseURL: nil)
+    }
+
+    private static func escapeHTML(_ text: String) -> String {
+        text.replacingOccurrences(of: "&", with: "&amp;")
+            .replacingOccurrences(of: "<", with: "&lt;")
+            .replacingOccurrences(of: ">", with: "&gt;")
+    }
+
+    static func read(from url: URL) throws -> Self {
+        try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+    }
+}
+
+struct GuideSelection: Equatable {
+    let language: String
+    let digest: String
+
+    static func resolve(_ versions: [String: String]?, preferred: String) -> Self? {
+        guard let versions else { return nil }
+        for language in [preferred, "en", "zh-Hans"] + versions.keys.sorted() {
+            if let digest = versions[language], digest.count == 64,
+               digest.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) {
+                return Self(language: language, digest: digest)
+            }
+        }
+        return nil
+    }
+}
+
+struct RecommendationCatalog {
+    // Older builds saved Discover pages here. User-selected guides live separately in Books.
+    static func discardLegacyBrowseCache() {
+        let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("RecommendationCatalog", isDirectory: true)
+        if FileManager.default.fileExists(atPath: cache.path) {
+            do { try FileManager.default.removeItem(at: cache) }
+            catch { DebugLogger.warning("Discover cache cleanup: \(error.localizedDescription)") }
+        }
+    }
+
+    static func workID(from url: URL) -> String? {
+        guard url.scheme?.lowercased() == "lanread", url.host?.lowercased() == "recommendation",
+              url.pathComponents.count == 2 else { return nil }
+        let id = url.lastPathComponent
+        return id.range(of: #"^OL[0-9]+W$"#, options: .regularExpression) == nil ? nil : id
+    }
+
+    @MainActor
+    static func open(_ item: RecommendedBook, selection: GuideSelection, in viewContext: NSManagedObjectContext,
+                     booksDirectory: URL? = BookFileLocator.booksDirectory(), api: RecommendationAPI = .live) async throws -> Book {
+        guard let directory = booksDirectory else { throw CocoaError(.fileWriteUnknown) }
+        // Each work/language has one library entry. A revised guide keeps its bookmarks and progress.
+        let identifier = SHA256.hash(data: Data("lanread-guide/\(item.id)/\(selection.language)".utf8))
+        var bytes = Array(identifier.prefix(16))
+        bytes[6] = (bytes[6] & 15) | 0x80
+        bytes[8] = (bytes[8] & 63) | 0x80
+        let bookID = bytes.withUnsafeBytes { UUID(uuid: $0.loadUnaligned(as: uuid_t.self)) }
+        let query = Book.fetchRequest()
+        query.predicate = NSPredicate(format: "id == %@ AND fileFormat == %@", bookID as NSUUID, PublishedReadingGuide.fileFormat)
+        query.fetchLimit = 1
+        let savedEdition = try viewContext.fetch(query).first.flatMap { book in
+            FileManager.default.isReadableFile(atPath: directory.appendingPathComponent(book.filePath).path) ? book : nil
+        }
+        if let savedEdition, savedEdition.checksum == selection.digest { return savedEdition }
+
+        let data: Data
+        let guide: PublishedReadingGuide
+        let digest = selection.digest
+        do {
+            data = try await api.guide(digest)
+            try Task.checkCancellation()
+            let actualDigest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+            guard actualDigest == digest else { throw URLError(.cannotDecodeContentData) }
+            guide = try JSONDecoder().decode(PublishedReadingGuide.self, from: data)
+            guard guide.version == 1, guide.workID == item.id, guide.language == selection.language,
+                  !guide.chapters.isEmpty, !guide.summary.isEmpty else { throw URLError(.cannotParseResponse) }
+        } catch {
+            try Task.checkCancellation()
+            if let savedEdition, !savedEdition.isDeleted {
+                DebugLogger.warning("Recommendations: opening the saved guide after refresh failed")
+                return savedEdition
+            }
+            throw error
+        }
+
+        let metadata = guide.readerMetadata(author: item.authors.joined(separator: ", "))
+        let encoder = JSONEncoder()
+        let chapterJSON = String(decoding: try encoder.encode(metadata.chapters.map {
+            ["title": $0.title, "content": $0.content, "order": String($0.order)]
+        }), as: UTF8.self)
+        let summaries = Dictionary(uniqueKeysWithValues: guide.chapters.enumerated().map { (String($0.offset), $0.element) })
+        let savedSummaries = String(decoding: try encoder.encode(summaries), as: UTF8.self)
+        let keyPoints = String(decoding: try encoder.encode(guide.keyPoints), as: UTF8.self)
+        let title = String(format: NSLocalizedString("recommendations.guide.title", comment: ""), guide.title)
+        guard let coordinator = viewContext.persistentStoreCoordinator else { throw CocoaError(.fileWriteUnknown) }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let filename = "guide-\(bookID.uuidString)-\(digest).json"
+        let file = directory.appendingPathComponent(filename)
+        let context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
+        context.persistentStoreCoordinator = coordinator
+        let existing = try context.fetch(query).first
+        let previousPath = existing?.filePath
+        try data.write(to: file, options: .atomic)
+        func configure(_ book: Book) {
+            book.id = bookID
+            book.fileFormat = PublishedReadingGuide.fileFormat
+            book.title = title
+            book.aiSummary = guide.summary
+            book.aiKeyPoints = keyPoints
+            book.aiSummaryGeneratedAt = Date()
+            book.skimmingSummaries = savedSummaries
+        }
+        let book: Book
+        do {
+            if let existing {
+                existing.filePath = filename
+                existing.checksum = digest
+                existing.fileSize = Int64(data.count)
+                existing.metadata = chapterJSON
+                existing.totalPages = Int32(metadata.totalPages)
+                existing.updatedAt = Date()
+                configure(existing)
+                try context.save()
+                book = existing
+            } else {
+                book = try BookImportService.insertBook(metadata: metadata, chapterJSON: chapterJSON,
+                    fileName: filename, fileSize: Int64(data.count), checksum: digest,
+                    context: context, configure: configure)
+            }
+        } catch {
+            if previousPath != filename { try? FileManager.default.removeItem(at: file) }
+            throw error
+        }
+        if let previousPath, previousPath != filename, previousPath.hasPrefix("guide-\(bookID.uuidString)-"),
+           previousPath == URL(fileURLWithPath: previousPath).lastPathComponent {
+            try? FileManager.default.removeItem(at: directory.appendingPathComponent(previousPath))
+        }
+        guard let saved = try viewContext.existingObject(with: book.objectID) as? Book else { throw CocoaError(.managedObjectReferentialIntegrity) }
+        viewContext.refresh(saved, mergeChanges: true)
+        return saved
+    }
+}

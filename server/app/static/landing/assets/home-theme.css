@@ -1,0 +1,56 @@
+/* The homepage uses the Booklists paper palette in light mode. */
+:root { color-scheme: dark; }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ink: #f7f1e6;
+  --ink-2: #efe6d5;
+  --ink-3: #eee1cb;
+  --ink-elev: #fffaf1;
+  --text: #221e19;
+  --text-soft: #524b42;
+  --mute: #65594a;
+  --line: rgba(34, 30, 25, .14);
+  --line-strong: rgba(34, 30, 25, .24);
+  --amber: #784b1e;
+  --amber-bright: #895724;
+  --amber-soft: rgba(120, 75, 30, .1);
+  --lilac: #664388;
+  --mist: #295789;
+  --mint: #22624e;
+}
+:root[data-theme="light"] :is(header, .mobile-nav) {
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+}
+:root[data-theme="light"] :is(.card, .ledger, .faq-item, .final-arch) {
+  background: linear-gradient(175deg, var(--ink-elev), var(--ink-2));
+  box-shadow: 0 16px 34px -27px #62411d60;
+}
+:root[data-theme="light"] :is(.bubble, .badge-float, .icon-btn, .lightbox-close, .ticker, .pill) {
+  background: var(--ink-elev);
+}
+:root[data-theme="light"] :is(.mini-excerpt, .summary-lines, .chapters div, .live, .live .ring::after) {
+  background: var(--ink);
+}
+:root[data-theme="light"] .bubble p { color: var(--text); }
+:root[data-theme="light"] .btn.primary,
+:root[data-theme="light"] :is(.bubble .tabs button.on, .notion .bk) {
+  color: #fffaf1;
+}
+:root[data-theme="light"] .page { box-shadow: 0 25px 65px #60401e44, inset 10px 0 16px #90653424; }
+.btn.ghost.booklists-cta { border-color: var(--amber); }
+.booklists-cta span { color: var(--amber); }
+@media (max-width: 1135px) {
+  header .links { display: none; }
+  header .menu-btn { display: inline-flex; }
+}
+@media (max-width: 560px) {
+  .hero .arch-halo { inset-inline-end: 0; }
+}
+@media (max-width: 420px) {
+  header .nav { gap: 8px; padding-inline: 12px; }
+  header .right { gap: 6px; }
+}
+@media (max-width: 365px) {
+  header .nav { flex-wrap: wrap; gap: 5px; padding-block: 6px; }
+  header .right { gap: 5px; }
+}

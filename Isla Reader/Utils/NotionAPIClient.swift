@@ -265,12 +265,25 @@ final class NotionAPIClient {
         return try await send(path: "pages/\(pageId)", method: "PATCH", body: payload)
     }
 
-    func appendBlockChildren(blockId: String, children: [Block]) async throws -> NotionObject {
-        let payload: NotionObject = [
+    func appendBlockChildren(blockId: String, children: [Block], after: String? = nil) async throws -> NotionObject {
+        var payload: NotionObject = [
             "children": .array(children.map { .object($0) })
         ]
-
+        if let after {
+            payload["after"] = .string(after)
+        }
         return try await send(path: "blocks/\(blockId)/children", method: "PATCH", body: payload)
+    }
+
+    func updateBlockText(blockId: String, type: String, richText: JSONValue) async throws -> NotionObject {
+        let payload: NotionObject = [type: .object(["rich_text": richText])]
+        return try await send(path: "blocks/\(blockId)", method: "PATCH", body: payload)
+    }
+
+    func integrationUserID() async throws -> String {
+        let user = try await send(path: "users/me", method: "GET", body: nil)
+        guard let id = user["id"]?.stringValue, !id.isEmpty else { throw NotionAPIError.invalidPayload }
+        return id
     }
 
     func listBlockChildren(blockId: String, startCursor: String? = nil, pageSize: Int = 100) async throws -> NotionObject {

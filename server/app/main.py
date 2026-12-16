@@ -8,7 +8,7 @@ from starlette.types import ASGIApp
 
 from .config import Settings, get_settings
 from .logging_utils import configure_logging, get_logger
-from . import seo_analytics
+from . import discovery, seo_analytics
 from .routers import key, metrics, notion_oauth, pages, update_policy
 
 app = FastAPI(
@@ -80,6 +80,7 @@ async def health(settings: Settings = Depends(get_settings)) -> dict:
 app.include_router(key.router)
 app.include_router(metrics.router)
 app.include_router(seo_analytics.router)
+app.mount("/discover", discovery.site, name="recommended-books")
 app.include_router(pages.router)
 app.mount("/assets", StaticFiles(directory=Path(__file__).parent / "static/landing/assets"), name="landing-assets")
 app.include_router(notion_oauth.router)

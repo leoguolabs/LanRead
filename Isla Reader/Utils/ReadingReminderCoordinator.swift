@@ -16,6 +16,11 @@ final class ReadingReminderCoordinator: ObservableObject {
 
     private init() {}
 
+    static func mostRecentlyReadBook(in progresses: some Sequence<ReadingProgress>) -> Book? {
+        progresses.lazy.filter(\.hasRecordedReading)
+            .max { $0.lastReadAt < $1.lastReadAt }?.book
+    }
+
     func requestContinueReading(triggeredByReminder: Bool) {
         continueReadingRequestID += 1
         if triggeredByReminder {

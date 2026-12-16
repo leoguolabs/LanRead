@@ -116,6 +116,7 @@ struct LibraryRemovalServiceTests {
             context: context
         )
 
+        let targetLibraryItemID = libraryItem.id
         let book = libraryItem.book
         book.setPrimitiveValue(nil, forKey: #keyPath(Book.libraryItem))
 
@@ -125,7 +126,7 @@ struct LibraryRemovalServiceTests {
 
         #expect(result.bookID == targetBookID)
         #expect(try fetchCount(Book.self, predicate: NSPredicate(format: "id == %@", targetBookID as CVarArg), context: context) == 0)
-        #expect(try fetchCount(LibraryItem.self, predicate: NSPredicate(format: "id == %@", libraryItem.id as CVarArg), context: context) == 0)
+        #expect(try fetchCount(LibraryItem.self, predicate: NSPredicate(format: "id == %@", targetLibraryItemID as CVarArg), context: context) == 0)
     }
 
     @Test

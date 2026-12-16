@@ -1,0 +1,50 @@
+{
+  "app_ui_with_background_prefetch/start_reading": {
+    "calls": 2,
+    "input_tokens": 249,
+    "output_tokens": 181,
+    "catalog_cost_cny": 0.0004118
+  },
+  "app_ui_with_background_prefetch/skimming": {
+    "calls": 8,
+    "input_tokens": 5815,
+    "output_tokens": 2349,
+    "catalog_cost_cny": 0.005861
+  },
+  "swift_service_integration/inline_translation": {
+    "calls": 1,
+    "input_tokens": 102,
+    "output_tokens": 27,
+    "catalog_cost_cny": 7.44e-05
+  },
+  "swift_service_integration/inline_explain": {
+    "calls": 1,
+    "input_tokens": 120,
+    "output_tokens": 68,
+    "catalog_cost_cny": 0.00016
+  },
+  "swift_service_integration/inline_question": {
+    "calls": 1,
+    "input_tokens": 120,
+    "output_tokens": 14,
+    "catalog_cost_cny": 5.2e-05
+  },
+  "app_ui_with_background_prefetch/inline_explain": {
+    "calls": 1,
+    "input_tokens": 97,
+    "output_tokens": 62,
+    "catalog_cost_cny": 0.0001434
+  },
+  "app_ui_with_background_prefetch/inline_question": {
+    "calls": 1,
+    "input_tokens": 97,
+    "output_tokens": 9,
+    "catalog_cost_cny": 3.74e-05
+  },
+  "app_ui_with_background_prefetch/inline_translation": {
+    "calls": 1,
+    "input_tokens": 79,
+    "output_tokens": 15,
+    "catalog_cost_cny": 4.58e-05
+  }
+}

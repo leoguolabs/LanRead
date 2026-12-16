@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&amp;family=Inter+Tight:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/discover/site-footer.css?v=1" />
   <link rel="stylesheet" href="/assets/seo-pages.css" />
   <script type="application/ld+json">{{ json_ld|safe }}</script>
   {% if analytics_tags %}{{ analytics_tags|safe }}{% endif %}
@@ -159,19 +160,7 @@
     </section>
   </main>
 
-  <footer>
-    <div class="wrap fgrid">
-      <a class="brand" href="{{ home_href }}"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
-      <nav class="flinks">
-        <a href="{{ tools_hub_href }}">{{ nav.tools }}</a>
-        <a href="{{ localized_paths.changelog }}">{{ nav.changelog }}</a>
-        <a href="{{ localized_paths.support }}">{{ nav.support }}</a>
-        <a href="{{ localized_paths.privacy }}">{{ nav.privacy }}</a>
-        <a href="{{ localized_paths.terms }}">{{ nav.terms }}</a>
-        <a href="https://github.com/leoguolabs/LanRead" data-cta="github" data-cta-label="seo_footer_ios">{{ nav.github }}</a>
-      </nav>
-      <span class="mono">© {{ year }} LanRead</span>
-    </div>
-  </footer>
+  {% set footer_source = "seo" %}
+  {% include "site_footer.html" %}
 </body>
 </html>

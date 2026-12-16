@@ -40,6 +40,7 @@ final class DataResetService {
         
         let bookFiles = try removeAllBookFiles()
         let deletedObjects = try await deleteAllEntities(context: context)
+        try NotionPageSyncStateStore().clear()
         let cacheUsage = try await cacheCleanupService.clearCaches(context: context)
         let freedCacheBytes = max(Int64(0), initialCacheUsage.totalBytes - cacheUsage.totalBytes)
         
@@ -184,6 +185,8 @@ final class DataResetService {
     private func resetSettings() {
         skimmingService.clearInMemoryCache()
         skimmingService.clearAllStoredProgress()
+        ReadingDailyStatsStore.shared.reset()
+        AchievementStore.shared.reset()
         AppSettings.shared.resetToDefaults()
     }
 }

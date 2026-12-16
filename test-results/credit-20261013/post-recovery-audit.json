@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-10-13T18:06:11.666944+08:00",
+  "purpose": "Post-memory-pressure recovery verification requested by user",
+  "source_hash_mismatches": [],
+  "installed_binary_matches_tested": true,
+  "runtime_call_count": 16,
+  "runtime_log_matches_completed_snapshot": true,
+  "matching_processes": [
+    "8180 S       03:59:11 /Applications/Xcode.app/Contents/Applications/DeviceHub.app/Contents/MacOS/DeviceHub",
+    "8252 Ss      03:58:53 /Users/leoguo/Library/Developer/CoreSimulator/Devices/66B519A8-D632-4773-B0B2-B0642783B786/data/Containers/Bundle/Application/89A065C1-B0D6-4EB6-BEC9-CFD47BD8C191/LanRead.app/LanRead"
+  ],
+  "ui_checks": [
+    "Existing English AI translation result remained visible",
+    "Close action responded; dismissed achievement notification",
+    "Returned to Chinese sample chapter with reader controls and AI actions visible"
+  ],
+  "new_ai_calls": 0,
+  "pending_build_or_test_processes": false,
+  "previous_build_and_tests": "Completed, not interrupted",
+  "production_changes": "None; evidence and report only",
+  "remaining_product_implementation": [
+    "Server-side model proxy and credit ledger",
+    "Remove implicit future chapter generation or quote full batch",
+    "Validate truncated output and malformed structured responses",
+    "StoreKit 2 and rewarded-ad SSV integration"
+  ]
+}

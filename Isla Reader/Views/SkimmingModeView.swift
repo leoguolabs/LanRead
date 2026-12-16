@@ -10,6 +10,9 @@ import CoreData
 
 struct SkimmingModeView: View {
     let book: Book
+    let isActive: Bool
+    private let startingChapterIndex: Int?
+    let onClose: (() -> Void)?
     
     @StateObject private var appSettings = AppSettings.shared
     @Environment(\.dismiss) private var dismiss
@@ -50,6 +53,19 @@ struct SkimmingModeView: View {
     private enum NavigationTarget: Hashable {
         case startFromChapter(BookmarkLocation)
         case resume
+        case publishedOverview
+    }
+
+    init(
+        book: Book,
+        isActive: Bool = true,
+        startingChapterIndex: Int? = nil,
+        onClose: (() -> Void)? = nil
+    ) {
+        self.book = book
+        self.isActive = isActive
+        self.startingChapterIndex = startingChapterIndex
+        self.onClose = onClose
     }
     
     var body: some View {
@@ -71,17 +87,20 @@ struct SkimmingModeView: View {
             .onAppear {
                 restoreAdProgressState()
                 loadChapters()
-                startReadingSession()
-                startReadingHeartbeat()
-                syncLiveActivityReadingProgressIfNeeded(reason: "skimming.onAppear")
-                if appSettings.areAdsEnabled {
-                    RewardedInterstitialAdManager.shared.loadAd()
+                if isActive {
+                    activateSkimmingMode()
                 }
             }
             .onDisappear {
-                stopReadingHeartbeat()
-                endReadingSession()
+                deactivateSkimmingMode()
                 adNoticeDismissTask?.cancel()
+            }
+            .onChange(of: isActive) { active in
+                if active {
+                    activateSkimmingMode()
+                } else {
+                    deactivateSkimmingMode()
+                }
             }
             .onChange(of: scenePhase) { newPhase in
                 handleScenePhaseChange(newPhase)
@@ -115,6 +134,10 @@ struct SkimmingModeView: View {
                 case .startFromChapter(let location):
                     ReaderView(book: book, initialLocation: location)
                         .navigationBarHidden(true)
+                case .publishedOverview:
+                    AISummaryView(book: book, onOpenSkimmingMode: { navigationPath.removeLast() })
+                        .navigationTitle(book.displayTitle)
+                        .navigationBarTitleDisplayMode(.inline)
                 case .resume:
                     ReaderView(book: book)
                         .navigationBarHidden(true)
@@ -153,7 +176,7 @@ struct SkimmingModeView: View {
     
     private var topControlsBar: some View {
         HStack {
-            Button(action: { dismiss() }) {
+            Button(action: closeSkimmingMode) {
                 Image(systemName: "xmark.circle.fill")
                     .font(.title2)
                     .foregroundColor(.white.opacity(0.9))
@@ -161,6 +184,13 @@ struct SkimmingModeView: View {
             
             Spacer()
             
+            if book.fileFormat == PublishedReadingGuide.fileFormat {
+                Button { navigationPath.append(NavigationTarget.publishedOverview) } label: {
+                    Label("recommendations.overview", systemImage: "text.alignleft")
+                        .font(.subheadline)
+                        .foregroundStyle(.white)
+                }
+            }
             Button(action: { showingTOC = true }) {
                 Label(NSLocalizedString("reader.toc.title", comment: ""), systemImage: "list.bullet")
                     .labelStyle(.iconOnly)
@@ -230,6 +260,7 @@ struct SkimmingModeView: View {
         }
         .tabViewStyle(.page(indexDisplayMode: .never))
         .onChange(of: currentChapterIndex) { newValue in
+            guard isActive else { return }
             guard chapters.indices.contains(newValue) else { return }
             service.storeLastVisitedChapterIndex(newValue, for: book)
             preloadSummaries(from: newValue)
@@ -331,7 +362,7 @@ struct SkimmingModeView: View {
     
     private func initialChapterIndex(for totalCount: Int) -> Int {
         guard totalCount > 0 else { return 0 }
-        let storedIndex = service.lastVisitedChapterIndex(for: book) ?? 0
+        let storedIndex = startingChapterIndex ?? service.lastVisitedChapterIndex(for: book) ?? 0
         return min(max(storedIndex, 0), totalCount - 1)
     }
     
@@ -359,8 +390,9 @@ struct SkimmingModeView: View {
                     self.currentChapterIndex = restoredIndex
                     // 从缓存中恢复已生成的摘要
                     self.restoreCachedSummaries()
-                    self.preloadSummaries(from: restoredIndex)
-                    self.reportSkimmingChapterOpenMetric(for: restoredIndex)
+                    if self.isActive {
+                        self.activateCurrentChapterIfReady()
+                    }
                 }
             } catch {
                 await MainActor.run {
@@ -386,6 +418,10 @@ struct SkimmingModeView: View {
     }
     
     private func restoreCachedSummaries() {
+        if book.fileFormat == PublishedReadingGuide.fileFormat {
+            chapterSummaries = service.publishedSummaries(for: book)
+            return
+        }
         for (index, chapter) in chapters.enumerated() {
             if let cachedSummary = service.cachedSummary(for: book, chapter: chapter) {
                 chapterSummaries[index] = cachedSummary
@@ -711,11 +747,7 @@ struct SkimmingModeView: View {
         guard elapsedSeconds > 0 else { return }
 
         let progress = readingProgress(for: now)
-        progress.migrateLegacyReadingTimeBucketsIfNeeded()
-        progress.totalReadingTime += Int64(elapsedSeconds)
-        progress.skimmingReadingTime += Int64(elapsedSeconds)
-        progress.lastReadAt = now
-        progress.updatedAt = now
+        progress.recordReadingTime(elapsedSeconds, endingAt: now, mode: .skimming)
 
         if let libraryItem = book.libraryItem {
             libraryItem.lastAccessedAt = now
@@ -723,7 +755,7 @@ struct SkimmingModeView: View {
 
         do {
             try viewContext.save()
-            ReadingDailyStatsStore.shared.addReadingSeconds(elapsedSeconds)
+            ReadingDailyStatsStore.shared.addReadingSeconds(elapsedSeconds, endingAt: now)
             syncLiveActivityReadingProgressIfNeeded(reason: "skimming.updateReadingTime")
         } catch {
             DebugLogger.error("SkimmingModeView: Failed to save reading time: \(error)")
@@ -758,6 +790,7 @@ struct SkimmingModeView: View {
     }
 
     private func handleScenePhaseChange(_ phase: ScenePhase) {
+        guard isActive else { return }
         switch phase {
         case .active:
             if !isActivelyReading {
@@ -790,6 +823,40 @@ struct SkimmingModeView: View {
     private func stopReadingHeartbeat() {
         readingHeartbeatTask?.cancel()
         readingHeartbeatTask = nil
+    }
+
+    private func closeSkimmingMode() {
+        if let onClose {
+            onClose()
+        } else {
+            dismiss()
+        }
+    }
+
+    private func activateSkimmingMode() {
+        if !isActivelyReading {
+            startReadingSession()
+        }
+        startReadingHeartbeat()
+        activateCurrentChapterIfReady()
+        syncLiveActivityReadingProgressIfNeeded(reason: "skimming.activate")
+        if appSettings.areAdsEnabled {
+            RewardedInterstitialAdManager.shared.loadAd()
+        }
+    }
+
+    private func deactivateSkimmingMode() {
+        stopReadingHeartbeat()
+        if isActivelyReading || readingStartTime != nil {
+            endReadingSession()
+        }
+    }
+
+    @MainActor
+    private func activateCurrentChapterIfReady() {
+        guard chapters.indices.contains(currentChapterIndex) else { return }
+        preloadSummaries(from: currentChapterIndex)
+        reportSkimmingChapterOpenMetric(for: currentChapterIndex)
     }
 
     private func syncLiveActivityReadingProgressIfNeeded(reason: String) {
@@ -939,12 +1006,16 @@ private struct SkimmingChapterPage: View {
     private func summarySections(_ summary: SkimmingChapterSummary) -> some View {
         VStack(alignment: .leading, spacing: 18) {
             SkimmingTimeBadge(minutes: summary.estimatedMinutes)
-            SkimmingGoalCard(goal: summary.readingGoal)
-            SkimmingStructureSection(points: summary.structure)
-            SkimmingKeySentencesSection(sentences: summary.keySentences)
-            SkimmingKeywordsSection(keywords: summary.keywords)
-            SkimmingQuestionsSection(questions: summary.inspectionQuestions)
+            if !summary.keywords.isEmpty {
+                SkimmingKeywordsSection(keywords: summary.keywords)
+            }
+            if !summary.inspectionQuestions.isEmpty {
+                SkimmingQuestionsSection(questions: summary.inspectionQuestions)
+            }
             SkimmingNarrativeSection(text: summary.aiNarrative)
+            if !summary.keySentences.isEmpty {
+                SkimmingKeySentencesSection(sentences: summary.keySentences)
+            }
             Button(action: onStartFullReading) {
                 HStack {
                     Image(systemName: "arrow.right.circle.fill")
@@ -1000,48 +1071,6 @@ private struct SkimmingTimeBadge: View {
         .background(Color.white.opacity(0.08))
         .cornerRadius(12)
         .foregroundColor(.white)
-    }
-}
-
-private struct SkimmingGoalCard: View {
-    let goal: String
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(NSLocalizedString("skimming.goal", comment: ""), systemImage: "target")
-                .foregroundColor(.white)
-                .font(.headline)
-            Text(goal)
-                .foregroundColor(.white)
-                .lineSpacing(4)
-        }
-        .padding()
-        .background(Color.blue.opacity(0.15))
-        .cornerRadius(16)
-    }
-}
-
-private struct SkimmingStructureSection: View {
-    let points: [SkimmingStructurePoint]
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label(NSLocalizedString("skimming.structure", comment: ""), systemImage: "list.triangle")
-                .foregroundColor(.white)
-                .font(.headline)
-            ForEach(points) { point in
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(point.label)
-                        .font(.subheadline.bold())
-                        .foregroundColor(.white)
-                    Text(point.insight)
-                        .foregroundColor(.white.opacity(0.85))
-                }
-                .padding()
-                .background(Color.white.opacity(0.05))
-                .cornerRadius(12)
-            }
-        }
     }
 }
 
