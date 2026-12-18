@@ -76,7 +76,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     private var didApplyPagination = false
     weak var webView: WKWebView?
     weak var containerView: UIView?
-    private var isAnimatingSlide = false
+    private var isAnimatingFade = false
     private var pendingPageIndex: Int?
     private var isLoaded = false
     private var lastDisplayedPageIndex: Int = 0
@@ -556,29 +556,23 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         let newIndex = parent.layout.firstPage(containing: min(parent.currentPageIndex, parent.totalPages - 1))
         guard newIndex != lastDisplayedPageIndex else { return false }
         
-        // If an animation is in-flight:
-        // - tap/fade: keep latest queued target for rapid taps
-        // - swipe/slide: never queue extra targets, enforce one page per swipe
-        if isAnimatingSlide {
-            if parent.pageTurnStyle == .fade {
-                pendingPageIndex = newIndex
-            }
+        if isAnimatingFade {
+            if parent.pageTurnStyle == .fade { pendingPageIndex = newIndex }
             return true
         }
-        
-        // 根据翻页来源选择动画方式
+
         switch parent.pageTurnStyle {
         case .fade:
             performFadeTransition(to: newIndex, on: webView)
-        case .slide where parent.layout == .spread:
+        case .slide:
+            // The interactive turn already moved the viewport. Sync WebKit's
+            // reading anchor without starting a second animation.
             lastDisplayedPageIndex = newIndex
             scroll(to: newIndex, on: webView)
-        case .slide:
-            performSlideTransition(to: newIndex, on: webView)
         }
         return true
     }
-    
+
     // MARK: - Tap page-turn: near-instant crossfade (Apple Books style)
     private func performFadeTransition(to newIndex: Int, on webView: WKWebView) {
         let pageWidth = webView.scrollView.bounds.width / CGFloat(self.parent.layout.rawValue)
@@ -588,7 +582,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
             return
         }
 
-        isAnimatingSlide = true
+        isAnimatingFade = true
 
         let snapshot = webView.snapshotView(afterScreenUpdates: false)
 
@@ -615,7 +609,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
             snapshot?.removeFromSuperview()
             guard let self = self else { return }
             self.lastDisplayedPageIndex = newIndex
-            self.isAnimatingSlide = false
+            self.isAnimatingFade = false
 
             if let pending = self.pendingPageIndex, pending != newIndex {
                 self.pendingPageIndex = nil
@@ -623,77 +617,6 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
             } else {
                 self.pendingPageIndex = nil
             }
-        }
-    }
-
-    // MARK: - Swipe page-turn: Apple Books-style slide with shadow
-    private func performSlideTransition(to newIndex: Int, on webView: WKWebView) {
-        let pageWidth = webView.scrollView.bounds.width / CGFloat(self.parent.layout.rawValue)
-        guard pageWidth > 0 else {
-            lastDisplayedPageIndex = newIndex
-            scrollToCurrentPage(on: webView, animated: false)
-            return
-        }
-
-        isAnimatingSlide = true
-        let isForward = newIndex > lastDisplayedPageIndex
-
-        let snapshot = webView.snapshotView(afterScreenUpdates: false)
-        let shadowView = UIView()
-
-        if let snapshot = snapshot {
-            snapshot.frame = webView.bounds
-            if let container = containerView {
-                container.addSubview(snapshot)
-            } else {
-                webView.superview?.insertSubview(snapshot, aboveSubview: webView)
-            }
-
-            shadowView.frame = CGRect(
-                x: isForward ? -20 : snapshot.bounds.width,
-                y: 0,
-                width: 20,
-                height: snapshot.bounds.height
-            )
-            shadowView.backgroundColor = .clear
-            let gradient = CAGradientLayer()
-            gradient.frame = shadowView.bounds
-            gradient.startPoint = CGPoint(x: isForward ? 0 : 1, y: 0.5)
-            gradient.endPoint = CGPoint(x: isForward ? 1 : 0, y: 0.5)
-            gradient.colors = [
-                UIColor.black.withAlphaComponent(0).cgColor,
-                UIColor.black.withAlphaComponent(0.08).cgColor
-            ]
-            shadowView.layer.addSublayer(gradient)
-            snapshot.addSubview(shadowView)
-            snapshot.clipsToBounds = false
-        }
-
-        jsScrollToPage(newIndex, on: webView)
-        let targetX = CGFloat(newIndex) * pageWidth
-        webView.scrollView.setContentOffset(CGPoint(x: targetX, y: 0), animated: false)
-
-        let slideDistance = webView.bounds.width * 0.35
-        let finalX = isForward ? -slideDistance : slideDistance
-
-        UIView.animate(
-            withDuration: 0.3,
-            delay: 0,
-            usingSpringWithDamping: 1.0,
-            initialSpringVelocity: 0.5,
-            options: [.curveEaseOut, .beginFromCurrentState, .allowUserInteraction]
-        ) {
-            snapshot?.transform = CGAffineTransform(translationX: finalX, y: 0)
-            snapshot?.alpha = 0.3
-            shadowView.alpha = 0
-        } completion: { [weak self] _ in
-            snapshot?.removeFromSuperview()
-            guard let self = self else { return }
-            self.lastDisplayedPageIndex = newIndex
-            self.isAnimatingSlide = false
-
-            // Slide mode strictly handles one page per swipe.
-            self.pendingPageIndex = nil
         }
     }
 
@@ -753,7 +676,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         self.didApplyPagination = false
         self.isLoaded = false
         self.isPaginationReady = false
-        self.isAnimatingSlide = false
+        self.isAnimatingFade = false
         self.isResolvingInteractionPage = false
         self.pendingPageIndex = nil
         isTouchingContent = false
@@ -1121,6 +1044,7 @@ struct ReaderWebView: UIViewRepresentable {
     var highlightNavigationToken: Int = 0
     var pageTurnStyle: PageTurnAnimationStyle = .fade
     var spreadTurn: SpreadPageTurn?
+    var singleTurn: SinglePageTurn?
     var isSelectionInputFocused: Bool = false
     
     var onToolbarToggle: (() -> Void)?
@@ -1284,8 +1208,6 @@ struct ReaderWebView: UIViewRepresentable {
         
         context.coordinator.webView = webView
         context.coordinator.containerView = container
-        // 注释掉滑动手势，让ReaderView完全控制翻页
-        // context.coordinator.attachSwipeGestures(to: container)
         
         return container
     }
@@ -1294,7 +1216,13 @@ struct ReaderWebView: UIViewRepresentable {
         guard let webView = context.coordinator.webView else { return }
         // Keep the inactive document laid out, with its remote WebKit accessibility tree hidden.
         spreadTurn?.source = webView
-        webView.isHidden = !isActive
+        container.clipsToBounds = singleTurn == nil
+        if let singleTurn {
+            singleTurn.attach(webView, active: isActive, opensAtEnd: opensAtEnd)
+        } else {
+            webView.transform = .identity
+            webView.isHidden = !isActive
+        }
         container.accessibilityElementsHidden = !isActive
         container.isUserInteractionEnabled = isActive
         // Sync latest SwiftUI state to coordinator

@@ -89,15 +89,15 @@ struct ReaderView: View {
     @State private var scrollOffset: CGFloat = 0
     @State private var lastTapTime: Date = Date()
     
-    // 新增滑动翻页相关状态
-    @State private var dragOffset: CGFloat = 0
+    // 双页模式的拖动反馈
+    @State private var spreadDragOffset: CGFloat = 0
     @GestureState private var readingDrag: ReadingDrag?
-    @State private var isAnimatingPageTurn: Bool = false
+    @State private var isAnimatingSpreadTurn: Bool = false
     @State private var pendingTapWorkItem: DispatchWorkItem?
     @State private var lastNavigationTapTime: Date?
     @State private var lastWebContentTapTime: Date?
     @State private var lastSelectionInteractionTime: Date?
-    @State private var lastSwipeTurnTime: Date?
+    @State private var lastSpreadTurnTime: Date?
     @State private var keyboardHeight: CGFloat = 0
     @FocusState private var isCustomQuestionFieldFocused: Bool
     @FocusState private var isHighlightNoteEditorFocused: Bool
@@ -128,6 +128,7 @@ struct ReaderView: View {
     }
     
     // Pagination states per chapter
+    @StateObject private var singleTurn = SinglePageTurn()
     @StateObject private var spreadTurn = SpreadPageTurn()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pageLayout = ReaderPageLayout.single
@@ -209,6 +210,7 @@ struct ReaderView: View {
             syncLiveActivityReadingProgressIfNeeded(reason: "onAppear")
         }
         .onDisappear {
+            singleTurn.cancel()
             // Save reading progress when view disappears (e.g., user navigates back)
             stopReadingHeartbeat()
             saveReadingProgress()
@@ -217,6 +219,7 @@ struct ReaderView: View {
             pendingSelectionClearWorkItem?.cancel()
         }
         .onChange(of: scenePhase) { newPhase in
+            if newPhase != .active { singleTurn.cancel() }
             handleScenePhaseChange(newPhase)
         }
         .onChange(of: currentChapterIndex) { _ in
@@ -341,7 +344,9 @@ struct ReaderView: View {
                 .contentShape(Rectangle())
                 .simultaneousGesture(readingGesture(in: surface))
                 .onChange(of: readingDrag) { drag in
-                    if drag == nil && dragOffset != 0 { animateBackToOriginalPosition() }
+                    if drag == nil && (singleTurn.isDragging || spreadDragOffset != 0) {
+                        animateBackToOriginalPosition()
+                    }
                 }
             }
             .ignoresSafeArea(.container, edges: pageLayout == .spread ? .vertical : [])
@@ -377,7 +382,7 @@ struct ReaderView: View {
     // In the middle of a long chapter only its own WebKit view is needed.
     private func preparedChapterIndices(layout: ReaderPageLayout) -> ClosedRange<Int> {
         let current = currentChapterIndex
-        guard layout == .spread, isChapterPageCountMeasured(current) else { return current...current }
+        guard isChapterPageCountMeasured(current) else { return current...current }
         let page = layout.firstPage(containing: safeChapterPageIndex(current))
         let nearStart = page <= layout.rawValue
         let nearEnd = page + 2 * layout.rawValue >= safeChapterTotalPages(current)
@@ -466,6 +471,7 @@ struct ReaderView: View {
             highlightNavigationToken: activeHighlightNavigation?.token ?? 0,
             pageTurnStyle: pageTurnAnimationStyle,
             spreadTurn: pageLayout == .spread && index == currentChapterIndex ? spreadTurn : nil,
+            singleTurn: pageLayout == .single ? singleTurn : nil,
             isSelectionInputFocused: isSelectionInputSessionActive,
             onToolbarToggle: {
                 handleTap()
@@ -521,7 +527,7 @@ struct ReaderView: View {
                 ForEach(preparedChapterIndices(layout: pageLayout), id: \.self) { chapterIndex in
                     let active = chapterIndex == index
                     chapterRenderer(index: chapterIndex)
-                        .opacity(active ? 1 : 0)
+                        .opacity(active || pageLayout == .single ? 1 : 0)
                         .allowsHitTesting(active)
                         .accessibilityHidden(!active)
                 }
@@ -535,7 +541,8 @@ struct ReaderView: View {
                         .onDisappear { spreadTurn.cancel() }
                 }
             }
-            .offset(x: pageLayout == .spread ? 0 : dragOffset)
+            .clipped()
+            .onChange(of: geometry.size) { _ in singleTurn.cancel() }
             .onChange(of: appSettings.pageMargins) { _ in
                 // 版心变化后，保持页码在合法范围
                 clampCurrentPage(index)
@@ -549,16 +556,14 @@ struct ReaderView: View {
             
             // 滑动视觉反馈
             if pageLayout == .spread && !reduceMotion {
-                let progress = min(1, abs(dragOffset) / max(1, geometry.size.width * 0.14))
+                let progress = min(1, abs(spreadDragOffset) / max(1, geometry.size.width * 0.14))
                 HStack(spacing: 0) {
-                    LanReadColors.paper.opacity(progress * (dragOffset > 0 ? 0.32 : 0.08))
-                    LanReadColors.paper.opacity(progress * (dragOffset < 0 ? 0.32 : 0.08))
+                    LanReadColors.paper.opacity(progress * (spreadDragOffset > 0 ? 0.32 : 0.08))
+                    LanReadColors.paper.opacity(progress * (spreadDragOffset < 0 ? 0.32 : 0.08))
                 }
                 .frame(height: webViewHeight)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
-            } else if readingDrag == .horizontal && pageLayout == .single {
-                slideVisualFeedback(geometry: geometry)
             }
             
             if safeChapterTotalPages(index) > 1 || pageLayout == .spread {
@@ -3296,7 +3301,7 @@ struct ReaderView: View {
     
     // MARK: - 滑动手势处理
     private func handleNavigationTap(at location: CGPoint, geometry: GeometryProxy) {
-        if shouldIgnoreNavigationTap() {
+        if singleTurn.isAnimating || shouldIgnoreNavigationTap() {
             return
         }
         guard selectedTextInfo == nil else { return }
@@ -3387,7 +3392,7 @@ struct ReaderView: View {
                 guard selectedTextInfo == nil, !isSelectionInputSessionActive else { return }
                 pendingTapWorkItem?.cancel()
                 let drag = readingDrag ?? ReadingDrag(translation: value.translation)
-                if drag == .horizontal && !isAnimatingPageTurn && !shouldIgnoreNavigationTap() {
+                if drag == .horizontal && !isAnimatingSpreadTurn && !singleTurn.isAnimating && !shouldIgnoreNavigationTap() {
                     updatePageDrag(value.translation.width, pageWidth: geometry.size.width)
                 }
             }
@@ -3396,13 +3401,17 @@ struct ReaderView: View {
                 let drag = readingDrag ?? ReadingDrag(translation: translation)
                 guard selectedTextInfo == nil, !isSelectionInputSessionActive,
                       !shouldIgnoreNavigationTap() else {
-                    if dragOffset != 0 { animateBackToOriginalPosition() }
+                    animateBackToOriginalPosition()
                     return
                 }
 
                 switch drag {
                 case .horizontal:
-                    finishPageDrag(value, pageWidth: geometry.size.width)
+                    finishPageDrag(
+                        translation: translation,
+                        velocity: value.velocity.width,
+                        pageWidth: geometry.size.width
+                    )
                 case .vertical:
                     if translation.height >= 32 && ReadingDrag(translation: translation) == .vertical {
                         showingToolbar = true
@@ -3424,14 +3433,25 @@ struct ReaderView: View {
             }
         }
 
+        if pageLayout == .single {
+            guard !reduceMotion, isChapterPageCountMeasured(currentChapterIndex) else { return }
+            let atBoundary = distance > 0 ? !canNavigateToPreviousPage() : !canNavigateToNextPage()
+            singleTurn.drag(
+                atBoundary ? rubberBandClamp(distance, limit: 55) : distance,
+                page: safeChapterPageIndex(currentChapterIndex),
+                total: safeChapterTotalPages(currentChapterIndex)
+            )
+            return
+        }
+
         let maxOffset = pageWidth * 0.4
         let rawOffset = distance * 0.65
         if rawOffset > 0 && !canNavigateToPreviousPage() {
-            dragOffset = rubberBandClamp(rawOffset, limit: 60)
+            spreadDragOffset = rubberBandClamp(rawOffset, limit: 60)
         } else if rawOffset < 0 && !canNavigateToNextPage() {
-            dragOffset = rubberBandClamp(rawOffset, limit: 60)
+            spreadDragOffset = rubberBandClamp(rawOffset, limit: 60)
         } else {
-            dragOffset = max(-maxOffset, min(maxOffset, rawOffset))
+            spreadDragOffset = max(-maxOffset, min(maxOffset, rawOffset))
         }
     }
 
@@ -3442,74 +3462,72 @@ struct ReaderView: View {
         return sign * damped
     }
     
-    private func finishPageDrag(_ value: DragGesture.Value, pageWidth: CGFloat) {
-        let translation = value.translation
-        let velocity = CGPoint(
-            x: value.predictedEndTranslation.width - value.translation.width,
-            y: value.predictedEndTranslation.height - value.translation.height
-        )
+    private func finishPageDrag(translation: CGSize, velocity: CGFloat, pageWidth: CGFloat) {
+        guard !isAnimatingSpreadTurn, !singleTurn.isAnimating else { return }
+        let forward = translation.width < 0
+        let speed = forward ? -velocity : velocity
+        let canTurn = forward ? canNavigateToNextPage() : canNavigateToPreviousPage()
+        let horizontal = abs(translation.width) > abs(translation.height)
+        let distance = abs(translation.width)
 
-        let threshold = pageWidth * 0.12
-        let velocityThreshold: CGFloat = 150
-
-        let shouldTurnPage = abs(translation.width) > threshold || abs(velocity.x) > velocityThreshold
-
-        if shouldTurnPage && abs(translation.width) > abs(translation.height) {
-            if translation.width > 0 && canNavigateToPreviousPage() {
-                performPageTurn(direction: .previous)
-            } else if translation.width < 0 && canNavigateToNextPage() {
-                performPageTurn(direction: .next)
-            } else {
-                animateBackToOriginalPosition()
+        if pageLayout == .single {
+            // Returning the finger toward the starting edge cancels a long drag.
+            let reversing = speed < -320
+            let crossedThreshold = distance > pageWidth * 0.18 || speed > 400
+            guard horizontal, canTurn, !reversing, crossedThreshold else {
+                singleTurn.settle(direction: 0, velocity: velocity)
+                return
             }
-        } else {
-            animateBackToOriginalPosition()
+            let direction: PageTurnDirection = forward ? .next : .previous
+            if reduceMotion {
+                turnPage(direction, source: .swipe)
+            } else {
+                singleTurn.settle(direction: forward ? -1 : 1, velocity: velocity) {
+                    turnPage(direction, source: .swipe)
+                }
+            }
+            return
         }
-    }
-    
-    private func performPageTurn(direction: PageTurnDirection) {
-        guard !isAnimatingPageTurn else { return }
-        if let lastSwipeTurnTime,
-           Date().timeIntervalSince(lastSwipeTurnTime) < 0.36 {
+
+        guard horizontal, canTurn, distance > pageWidth * 0.12 || abs(velocity) > 600 else {
+            animateBackToOriginalPosition()
+            return
+        }
+        if let lastSpreadTurnTime,
+           Date().timeIntervalSince(lastSpreadTurnTime) < 0.36 {
             animateBackToOriginalPosition()
             return
         }
 
         let outgoingChapter = currentChapterIndex
-        let didTurn: Bool
-        switch direction {
-        case .next:
-            didTurn = nextPageOrChapter(source: .swipe)
-        case .previous:
-            didTurn = previousPageOrChapter(source: .swipe)
-        }
-
-        guard didTurn else {
+        guard turnPage(forward ? .next : .previous, source: .swipe) else {
             animateBackToOriginalPosition()
             return
         }
 
         // The old WebKit view is still on screen until SwiftUI applies this state change.
-        if pageLayout == .spread {
-            let chapter = chapters[currentChapterIndex]
-            let page = outgoingChapter == currentChapterIndex ? safeChapterPageIndex(currentChapterIndex) : nil
-            spreadTurn.cover(chapter: readerContentID(for: chapter), page: page, forward: direction == .next)
-        }
-        lastSwipeTurnTime = Date()
-        isAnimatingPageTurn = true
+        let chapter = chapters[currentChapterIndex]
+        let page = outgoingChapter == currentChapterIndex ? safeChapterPageIndex(currentChapterIndex) : nil
+        spreadTurn.cover(chapter: readerContentID(for: chapter), page: page, forward: forward)
+        lastSpreadTurnTime = Date()
+        isAnimatingSpreadTurn = true
 
         withAnimation(.spring(response: 0.28, dampingFraction: 0.92, blendDuration: 0)) {
-            dragOffset = 0
+            spreadDragOffset = 0
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.32) {
-            self.isAnimatingPageTurn = false
+            self.isAnimatingSpreadTurn = false
         }
     }
 
     private func animateBackToOriginalPosition() {
+        if pageLayout == .single {
+            singleTurn.settle(direction: 0, velocity: 0)
+            return
+        }
         withAnimation(.spring(response: 0.3, dampingFraction: 0.86)) {
-            dragOffset = 0
+            spreadDragOffset = 0
         }
     }
     
@@ -3534,48 +3552,6 @@ struct ReaderView: View {
     private enum PageTurnDirection {
         case next
         case previous
-    }
-    
-    // MARK: - Swipe visual feedback (Apple Books-style page edge shadow)
-
-    private func slideVisualFeedback(geometry: GeometryProxy) -> some View {
-        pageEdgeShadow(geometry: geometry)
-            .allowsHitTesting(false)
-    }
-
-    private func pageEdgeShadow(geometry: GeometryProxy) -> some View {
-        let progress = min(abs(dragOffset) / 100.0, 1.0)
-        return ZStack {
-            if dragOffset > 0 {
-                HStack(spacing: 0) {
-                    LinearGradient(
-                        gradient: Gradient(stops: [
-                            .init(color: Color.black.opacity(0.06 * progress), location: 0),
-                            .init(color: Color.black.opacity(0.02 * progress), location: 0.4),
-                            .init(color: .clear, location: 1)
-                        ]),
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .frame(width: 16)
-                    Spacer()
-                }
-            } else {
-                HStack(spacing: 0) {
-                    Spacer()
-                    LinearGradient(
-                        gradient: Gradient(stops: [
-                            .init(color: .clear, location: 0),
-                            .init(color: Color.black.opacity(0.02 * progress), location: 0.6),
-                            .init(color: Color.black.opacity(0.06 * progress), location: 1)
-                        ]),
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                    .frame(width: 16)
-                }
-            }
-        }
     }
 }
 

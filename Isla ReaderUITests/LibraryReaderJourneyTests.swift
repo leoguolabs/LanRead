@@ -262,10 +262,7 @@ final class LibraryReaderJourneyTests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: japanese, object: chapter)], timeout: 8), .completed)
     }
 
-    func testReaderSwipeDirectionAndTextSelection() {
-        openEnglishChapterForSwipeTests()
-        let web = app.webViews.firstMatch
-        let footer = app.staticTexts["reader.page.0"]
+    private func returnToFirstPage(in web: XCUIElement, footer: XCUIElement) {
         // The reader restores the last page of a previously opened chapter.
         while !footer.label.hasPrefix("1 / ") {
             let before = footer.label
@@ -273,6 +270,13 @@ final class LibraryReaderJourneyTests: XCTestCase {
             let moved = NSPredicate(format: "label != %@", before)
             XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: moved, object: footer)], timeout: 5), .completed)
         }
+    }
+
+    func testReaderSwipeDirectionAndTextSelection() {
+        openEnglishChapterForSwipeTests()
+        let web = app.webViews.firstMatch
+        let footer = app.staticTexts["reader.page.0"]
+        returnToFirstPage(in: web, footer: footer)
         let firstPage = footer.label
         let contents = app.buttons["Table of Contents"]
         let start = web.coordinate(withNormalizedOffset: CGVector(dx: 0.52, dy: 0.40))
@@ -317,6 +321,84 @@ final class LibraryReaderJourneyTests: XCTestCase {
         XCTAssertTrue(secondPage.waitForExistence(timeout: 5))
         content.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: 0.45)).tap()
         XCTAssertTrue(firstPage.waitForExistence(timeout: 5))
+    }
+
+    func testPhoneReaderDragAndChapterRoundTrips() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
+        openEnglishChapterForSwipeTests()
+        let web = app.webViews.firstMatch
+        let footer = app.staticTexts["reader.page.0"]
+        let chapter = app.staticTexts["reader.chapterTitle"]
+        returnToFirstPage(in: web, footer: footer)
+        let initialTitle = chapter.label
+        let initialPage = footer.label
+        let pageCount = try XCTUnwrap(Int(initialPage.components(separatedBy: " / ").last ?? ""))
+        XCTAssertGreaterThan(pageCount, 2)
+        let original = try chapterBodySample()
+
+        func checkPage(_ number: Int) {
+            let expected = "\(number) / \(pageCount)"
+            let matches = NSPredicate(format: "label == %@", expected)
+            let page = XCTNSPredicateExpectation(predicate: matches, object: footer)
+            XCTAssertEqual(XCTWaiter.wait(for: [page], timeout: 4), .completed)
+            XCTAssertEqual(chapter.label, initialTitle)
+        }
+
+        func drag(from x: CGFloat, to end: CGFloat, speed: CGFloat, hold: TimeInterval = 0) {
+            let start = web.coordinate(withNormalizedOffset: CGVector(dx: x, dy: 0.51))
+            let finish = web.coordinate(withNormalizedOffset: CGVector(dx: end, dy: 0.51))
+            start.press(
+                forDuration: 0.04, thenDragTo: finish,
+                withVelocity: XCUIGestureVelocity(rawValue: speed),
+                thenHoldForDuration: hold
+            )
+        }
+
+        XCTContext.runActivity(named: "Reader slow horizontal drags") { _ in
+            drag(from: 0.88, to: 0.19, speed: 285)
+            checkPage(2)
+            drag(from: 0.19, to: 0.88, speed: 285)
+            checkPage(1)
+            drag(from: 0.76, to: 0.26, speed: 425, hold: 0.25)
+            checkPage(2)
+            drag(from: 0.24, to: 0.74, speed: 425, hold: 0.25)
+            checkPage(1)
+            drag(from: 0.55, to: 0.46, speed: 125, hold: 0.12)
+            checkPage(1)
+            drag(from: 0.27, to: 0.81, speed: 450)
+            checkPage(1)
+        }
+        XCTAssertLessThan(difference(try chapterBodySample(), original), 2)
+        for index in 2...pageCount {
+            web.swipeLeft(velocity: .fast)
+            checkPage(index)
+        }
+        let last = try chapterBodySample()
+        XCTAssertGreaterThan(difference(last, original), 4)
+
+        let crossAndReturn = {
+            web.swipeLeft()
+            let japanese = NSPredicate(format: "label CONTAINS %@", "日本語")
+            let next = XCTNSPredicateExpectation(predicate: japanese, object: chapter)
+            XCTAssertEqual(XCTWaiter.wait(for: [next], timeout: 4), .completed)
+            XCTAssertTrue(footer.label.hasPrefix("1 / "))
+            web.swipeRight()
+            checkPage(pageCount)
+        }
+        if #available(iOS 26, *) {
+            let options = XCTMeasureOptions()
+            options.iterationCount = 2
+            measure(metrics: [XCTHitchMetric(application: app)], options: options, block: crossAndReturn)
+        } else {
+            crossAndReturn()
+        }
+        XCTAssertLessThan(difference(try chapterBodySample(), last), 2)
+        for index in (1..<pageCount).reversed() {
+            web.swipeRight(velocity: .fast)
+            checkPage(index)
+        }
+        XCTAssertLessThan(difference(try chapterBodySample(), original), 2)
+        XCTAssertFalse(app.buttons["Table of Contents"].exists)
     }
 
     func testIPadLandscapeSpreadTurnsRotatesAndResumes() throws {

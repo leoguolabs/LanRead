@@ -5,6 +5,40 @@ import XCTest
 
 @MainActor
 final class ReaderSpreadPaginationTests: XCTestCase {
+    func testSinglePageDragTracksPastHalfwayAndCanReturnWithoutCommitting() async throws {
+        let ready = expectation(description: "Both columns are ready")
+        ready.assertForOverFulfill = false
+        let turn = SinglePageTurn()
+        let reader = ReaderWebView(
+            contentID: "single-page-drag",
+            htmlContent: "<p>First</p><p style='break-before:column'>Second</p>",
+            appSettings: .shared, isDarkMode: false, layout: .single,
+            currentPageIndex: .constant(0),
+            totalPages: Binding(get: { 2 }, set: { if $0 == 2 { ready.fulfill() } }),
+            selectionAction: .constant(nil), highlights: [], singleTurn: turn
+        )
+        let (window, web) = try host(reader, width: 375, height: 680)
+        defer { window.isHidden = true }
+        await fulfillment(of: [ready], timeout: 10)
+
+        let width = web.bounds.width
+        for fraction in [0.35, 0.50, 0.72, 0.30] {
+            turn.drag(-width * fraction, page: 0, total: 2)
+            XCTAssertEqual(web.scrollView.contentOffset.x, width * fraction, accuracy: 1)
+        }
+        let returned = expectation(description: "Cancelled turn returned to page one")
+        turn.settle(direction: 0, velocity: 420) { returned.fulfill() }
+        await fulfillment(of: [returned], timeout: 2)
+        XCTAssertEqual(web.scrollView.contentOffset.x, 0, accuracy: 1)
+
+        turn.drag(-width * 0.55, page: 0, total: 2)
+        let arrived = expectation(description: "Turn continued to page two")
+        turn.settle(direction: -1, velocity: -500) { arrived.fulfill() }
+        await fulfillment(of: [arrived], timeout: 2)
+        XCTAssertEqual(web.scrollView.contentOffset.x, width, accuracy: 1)
+        XCTAssertFalse(turn.isAnimating)
+    }
+
     func testPortraitGuideCountsOnlyColumnsWithContent() async throws {
         let ready = expectation(description: "Paginated the guide")
         ready.assertForOverFulfill = false
