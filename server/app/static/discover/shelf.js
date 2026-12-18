@@ -5,7 +5,7 @@ import {
   rate,
   searchable,
   selectBooks,
-} from "./collections.js?v=6";
+} from "./collections.js?v=7";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
@@ -40,8 +40,9 @@ const esc = (v) =>
   );
 const t = (key, values) => esc(msg(key, values));
 const title = (b) => (locale === DEFAULT_LANGUAGE && b.zh) || b.title;
-const recommendationCounts = (b) =>
-  msg("recommendationCounts", { recommended: fmt(b.recommendations), readers: fmt(b.readers) });
+const recommendationCounts = (b) => b.weeklyCount
+  ? msg("weeklyCount", { count: fmt(b.weeklyCount) })
+  : msg("recommendationCounts", { recommended: fmt(b.recommendations), readers: fmt(b.readers) });
 const query = () => new URLSearchParams(location.search);
 const link = (values) =>
   "?" +
@@ -101,7 +102,21 @@ function updateShell() {
   document.querySelector('link[rel="manifest"]').href = "./" + resourceName("manifest.webmanifest", locale);
 }
 
+const languagePicker = document.createElement("select");
+languagePicker.className = "mobile-language";
+languagePicker.dataset.copyAriaLabel = "siteLanguage";
+document.querySelector("#site-language").after(languagePicker);
+for (const [code, name] of Object.entries(LANGUAGES)) {
+  const option = new Option(name, code);
+  option.lang = code;
+  languagePicker.add(option);
+}
+languagePicker.addEventListener("change", () => {
+  document.querySelector(`[data-site-language][hreflang="${languagePicker.value}"]`).click();
+});
+
 function updateLanguageLinks() {
+  languagePicker.value = locale;
   for (const a of document.querySelectorAll("[data-site-language]")) {
     const params = query();
     params.set("ui", a.hreflang);
@@ -239,14 +254,22 @@ function rail(view, p) {
     <details ${innerWidth > 650 || view === "topic" ? "open" : ""}><summary>${t("view.topic")}</summary>${catalog.meta.topics.map((topic) =>
       `<a href="${link({ topic: topic.slug })}" ${p.get("topic") === topic.slug ? 'aria-current="page"' : ""}>${esc(topicName(topic.slug))} <small>${fmt(topic.n)}</small></a>`).join("")}</details></aside>`;
 }
+function weeklyUpdated() {
+  const updated = new Date(catalog.weekly.asOf * 1000);
+  const date = updated.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
+  return `<time class="weekly-updated" datetime="${updated.toISOString()}">${t("weeklyUpdated", { date })}</time>`;
+}
+
 function hero() {
-  const work = catalog.guides.OL88800W ? "OL88800W" : Object.keys(catalog.guides)[0];
-  const b = catalog.byID.get(work);
+  const b = catalog.weekly.books[0];
   if (!b) return "";
-  return `<section class="hero"><div class="hero-copy"><p class="eyebrow">${t("featuredGuide")}</p><h1>${esc(title(b))}${title(b) !== b.title ? `<em>${esc(b.title)}</em>` : ""}</h1>
-    <p>${esc(b.authors.join(" · "))} · ${esc(b.year)}<br>${t("hnRecommendations", { count: fmt(b.recommendations) })}</p>
-    <a class="primary" data-cta="guide_start" href="${workLink(work, { read: "overview" })}">${t("readQuickGuide")} →</a></div>
-    <div class="hero-art" aria-hidden="true"><div class="jacket"><b>${esc(b.title)}</b><i></i><small>${esc(b.authors[0])}</small></div></div></section>`;
+  const guide = catalog.guides[b.id];
+  const metadata = [...b.authors, b.year].filter(Boolean).join(" · ");
+  return `<section class="hero"><div class="hero-copy"><p class="eyebrow">${t("weeklyLeader")}${weeklyUpdated()}</p><h1>${esc(title(b))}${title(b) !== b.title ? `<em>${esc(b.title)}</em>` : ""}</h1>
+    <p>${esc(metadata)}<br>${esc(recommendationCounts(b))}</p>
+    <a class="primary" href="${workLink(b.id, guide ? { read: "overview" } : {})}"${guide ? ' data-cta="guide_start"' : ""}>${t(guide ? "readQuickGuide" : "details")} →</a></div>
+    <div class="hero-art"><a class="jacket" href="${workLink(b.id)}">${bookCover(b, true)}</a>
+    ${coverCredit(b, "hero-credit")}</div></section>`;
 }
 function selectField(key, label, items, p) {
   return `<label>${esc(label)}<select name="${key}">${items.map(([v, l]) => `<option value="${esc(v)}"${enabled(p.get(key) || "", v)}>${esc(l)}</option>`).join("")}</select></label>`;
@@ -268,9 +291,9 @@ function filters(view, p) {
     <details class="adv" ${view === "explore" ? "open" : ""}><summary>${t("combineFilters")}</summary><div class="filters">
     ${selectField("topic", msg("topic"), topics, p)}
     ${[["from", "firstPublishedFrom"], ["until", "firstPublishedUntil"]].map(([field, label]) => `<label>${t(label)}<input type="number" name="${field}" value="${esc(p.get(field))}"></label>`).join("")}
-    ${selectField("min", msg("recommended") + " ≥", options([5, 20, 50, 100, 300]), p)}${selectField("rate", msg("recommendRate") + " ≥", options([50, 65, 80], "%"), p)}
+    ${selectField("min", msg("recommended") + " ≥", options(view === "weekly" ? [2, 3, 5, 10, 20] : [5, 20, 50, 100, 300]), p)}${selectField("rate", msg("recommendRate") + " ≥", options([50, 65, 80], "%"), p)}
     ${selectField("critic", msg("criticRate") + " ≤", options([3, 8, 15], "%"), p)}${selectField("score", msg("score") + " ≥", options([50, 70, 80, 90]), p)}
-    ${view === "debated" ? "" : selectField("sort", msg("sort"), sorts, p)}
+    ${["debated", "weekly"].includes(view) ? "" : selectField("sort", msg("sort"), sorts, p)}
     <label><input type="checkbox" name="recent" value="1" ${p.has("recent") ? "checked" : ""}>${t("recent")}</label>
     <label><input type="checkbox" name="hide" value="1" ${p.has("hide") ? "checked" : ""}>${t("hideSaved")}</label>
     <a href="${link({ view: view === "topic" ? "explore" : view, q: p.get("q") })}">${t("reset")}</a></div></details></form>`;
@@ -307,7 +330,7 @@ function collectionName(view, p) {
 
 function collection(view, p) {
   let pool = catalog.books;
-  if (view === "weekly") pool = catalog.featured;
+  if (view === "weekly") pool = catalog.weekly.books;
   if (view === "ready") pool = chooseBooks(Object.keys(catalog.guides));
   if (view === "shelf") pool = chooseBooks(Object.keys(profile.marks));
   if (view === "shared") pool = chooseBooks([...new Set((p.get("ids") || "").split(","))]);
@@ -327,7 +350,7 @@ function collection(view, p) {
       : view === "personal" && profile.seen.length
         ? button(msg("clearSeen"), "clear-seen")
         : "";
-  return `<div class="section-head"><div><h2>${esc(collectionName(view, p))}</h2><p>${desc ? esc(desc) + " · " : ""}${t("bookCount", { count: fmt(rows.length) })}</p></div></div>
+  return `<div class="section-head"><div><h2>${esc(collectionName(view, p))}</h2>${view === "weekly" ? weeklyUpdated() : ""}<p>${desc ? esc(desc) + " · " : ""}${t("bookCount", { count: fmt(rows.length) })}</p></div></div>
     ${view === "topic" ? readingPath(p.get("topic")) : ""}${filters(view, p)}${extras ? '<div class="actions">' + extras + "</div>" : ""}${rows.length ? cardGrid(rows.slice((page - 1) * pageSize, page * pageSize)) : `<p class="empty">${empty}</p>${view === "search" ? suggestions(p) : ""}`}
     ${last > 1 ? `<nav class="pager" aria-label="${t("pagination")}">${page > 1 ? `<a class="button" href="${currentLink({ page: page - 1 })}">${t("prevPage")}</a>` : ""}<span>${fmt(page)} / ${fmt(last)}</span>${page < last ? `<a class="button" href="${currentLink({ page: page + 1 })}">${t("nextPage")}</a>` : ""}</nav>` : ""}`;
 }
@@ -1007,7 +1030,6 @@ async function render({ scroll = false } = {}) {
       Object.assign(catalog, {
         meta,
         guides,
-        featured: featured.map((b) => ({ ...b, search: searchable(b) })),
         covers: Array.isArray(covers) ? Object.fromEntries(covers.map((id) => [id, true])) : covers,
       });
       if (!full) index(featured);
@@ -1021,7 +1043,22 @@ async function render({ scroll = false } = {}) {
     } else if (view === "ready") await ensureWorks(Object.keys(catalog.guides));
     else if (view === "shelf") await ensureWorks(Object.keys(profile.marks));
     else if (view === "shared") await ensureWorks((p.get("ids") || "").split(","));
-    else if (!["weekly", "about"].includes(view)) await fullIndex();
+    else if (view === "weekly") {
+      files.delete("./data/weekly.json");
+      const weekly = await json("./data/weekly.json").catch((error) => {
+        if (catalog.weekly) return catalog.weekly;
+        throw error;
+      });
+      if (ticket !== navigation) return;
+      // Keep the seven-day count out of detail pages and all-time lists.
+      for (const { weeklyCount, ...book } of weekly.books) {
+        if (!catalog.byID.has(book.id)) catalog.byID.set(book.id, { ...book, search: searchable(book) });
+      }
+      catalog.weekly = {
+        asOf: weekly.asOf,
+        books: weekly.books.map((b) => ({ ...b, search: searchable(b) })),
+      };
+    } else if (view !== "about") await fullIndex();
     if (ticket !== navigation) return;
     if (view === "about") catalog.discussionSource = await json("./data/discussions/source.json").catch(() => null);
     if (view === "personal") catalog.co = await json("./data/co-index.json");
@@ -1368,6 +1405,9 @@ for (const eventName of ["load", "error"]) {
     const image = event.target;
     if (!(image instanceof HTMLImageElement) || !image.closest(".card-art")) return;
     if (eventName === "load" && image.naturalWidth > 1 && image.naturalHeight > 1) {
+      if (image.closest(".jacket")) {
+        image.parentElement.style.setProperty("--cover-ratio", image.naturalWidth / image.naturalHeight);
+      }
       image.classList.add("loaded");
     } else {
       nextCover(image);
@@ -1389,12 +1429,20 @@ document.addEventListener("visibilitychange", async () => {
   try {
     files.delete("./data/guides.json");
     const latest = await json("./data/guides.json");
-    if (JSON.stringify(latest) !== JSON.stringify(catalog.guides)) {
+    const weeklyDue = collectionView(query()) === "weekly" && !query().has("book") &&
+      Date.now() - (catalog.weekly?.asOf || 0) * 1000 >= 3600000;
+    if (weeklyDue || JSON.stringify(latest) !== JSON.stringify(catalog.guides)) {
       catalog.guides = latest;
       render();
     }
   } catch {
     // The last publication index is still usable offline.
+  }
+});
+const narrowScreen = matchMedia("(max-width: 650px)");
+narrowScreen.addEventListener("change", () => {
+  for (const group of main.querySelectorAll(".rail details")) {
+    group.open = !narrowScreen.matches || !!group.querySelector('[aria-current="page"][href*="topic="]');
   }
 });
 window.addEventListener("popstate", () => render());

@@ -28,6 +28,7 @@ def package(target):
     sources = [
         REPO / "LICENSE", REPO / "server/pyproject.toml", REPO / "server/uv.lock",
         REPO / "server/app/__init__.py", REPO / "server/app/discovery.py", REPO / "server/app/discovery_api.py",
+        REPO / "server/app/weekly.py", REPO / "server/app/weekly_schedule.py",
         ROOT / "README.md", ROOT / "editions.json", *ROOT.glob("AWS-sizing.md"),
         *ROOT.glob("guides/*.json"), *ROOT.glob("scripts/*.py"), *ROOT.glob("snapshots/*.jsonl"),
         *(p for p in SITE.rglob("*") if p.is_file() and not p.name.startswith(".")),

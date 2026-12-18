@@ -1,4 +1,5 @@
 from collections import deque
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from time import monotonic
@@ -14,7 +15,23 @@ from .logging_utils import configure_logging, get_logger
 from . import discovery, seo_analytics
 from .routers import key, metrics, notion_oauth, pages, update_policy
 
+
+@asynccontextmanager
+async def lifespan(app):
+    settings = get_settings()
+    configure_logging(settings)
+    logger.info(
+        "Startup complete (require_https=%s, metrics_file=%s, log_file=%s)",
+        settings.require_https,
+        settings.metrics_data_file,
+        settings.log_file,
+    )
+    async with discovery.weekly_lifespan(app):
+        yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="LanRead Server",
     version="0.1.0",
     description="Secure backend for LanRead API key delivery and future user services.",
@@ -127,18 +144,6 @@ async def enforce_https(request: Request, call_next):
     )
     response.headers.setdefault("Cache-Control", "no-store")
     return response
-
-
-@app.on_event("startup")
-async def startup_event():
-    settings = get_settings()
-    configure_logging(settings)
-    logger.info(
-        "Startup complete (require_https=%s, metrics_file=%s, log_file=%s)",
-        settings.require_https,
-        settings.metrics_data_file,
-        settings.log_file,
-    )
 
 
 @app.get("/health")

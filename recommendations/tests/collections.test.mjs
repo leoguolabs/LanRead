@@ -8,22 +8,27 @@ const fromSite = name => JSON.parse(readFileSync(new URL("../../server/app/stati
 const books = fromSite("books").map(b => ({...b, search: searchable(b)}));
 const catalog = {books, meta:fromSite("catalog"), guides:fromSite("guides"), co:fromSite("co-index")};
 const empty={seen:[],marks:{}};
-const select=(v,params={},profile=empty,date=new Date(2026, 11, 11)) =>
-  selectBooks(catalog,v,new URLSearchParams(params),profile,date);
+const select=(v,params={},profile=empty) =>
+  selectBooks(catalog,v,new URLSearchParams(params),profile);
 
 test("distinct recommenders, total readers and the weekly selection stay distinct", () => {
   const recommended=select("recommended"), mentioned=select("top");
   assert.ok(recommended.every((b,i)=>i===0 || b.recommendations<=recommended[i-1].recommendations));
   assert.ok(mentioned.every((b,i)=>i===0 || b.readers<=mentioned[i-1].readers));
   assert.notDeepEqual(recommended.slice(0,8),mentioned.slice(0,8));
-  const thisWeek = select("weekly");
-  assert.equal(new Set(thisWeek.map(b => b.id)).size, 120);
-  const weeklyIDs = date => select("weekly", {}, empty, date).map(book => book.id);
-  const ids = thisWeek.map(book => book.id);
-  assert.deepEqual(ids, weeklyIDs(new Date(2026, 11, 7)));
-  assert.deepEqual(ids, weeklyIDs(new Date(2026, 11, 13, 23, 59)));
-  assert.notDeepEqual(ids, weeklyIDs(new Date(2026, 11, 14)));
-  assert.deepEqual(weeklyIDs(new Date(2026, 11, 28)), weeklyIDs(new Date(2027, 0, 3)));
+  const weekly = {
+    ...catalog,
+    books: [
+      books[0],
+      { ...books[1], weeklyCount: 0 },
+      { ...books[2], weeklyCount: 2 },
+      { ...books[890], weeklyCount: 4 },
+      { ...books[400], weeklyCount: 2 },
+    ],
+  };
+  const selected = params => selectBooks(weekly, "weekly", new URLSearchParams(params), empty);
+  assert.deepEqual(selected({sort:"recommended"}).map(b => b.id), [books[890].id, books[2].id, books[400].id]);
+  assert.deepEqual(selected({min:3}).map(b => b.id), [books[890].id]);
 });
 test("title, author, abbreviation and romanized title find the same work", () => {
   for(const q of ["sicp","计算机程序的构造和解释","jsjcxdgzhjs","Abelson Structure"]) {

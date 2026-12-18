@@ -197,6 +197,8 @@ cp .env.example .env
 uvicorn app.main:app --host 0.0.0.0 --port 8443 --no-access-log --ssl-keyfile certs/server.key --ssl-certfile certs/server.crt
 ```
 
+The server refreshes the [seven-day Hacker News book ranking](recommendations/README.md#近-7-天推荐榜) automatically. Set `ISLA_WEEKLY_DIR` to a writable directory for runtime snapshots when the site files are read-only. Set the process environment variable `ISLA_WEEKLY_UPDATES=false` to disable the updater for offline or read-only installations.
+
 See full server deployment/security details in [server/README.md](server/README.md).
 
 ## Privacy Notes

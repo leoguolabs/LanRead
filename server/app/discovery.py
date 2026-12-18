@@ -18,10 +18,12 @@ from starlette.applications import Starlette
 from starlette.middleware import Middleware
 from starlette.middleware.gzip import GZipMiddleware
 from starlette.requests import Request
-from starlette.responses import HTMLResponse, Response
+from starlette.responses import FileResponse, HTMLResponse, Response
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
+from .weekly import OUTPUT as WEEKLY_OUTPUT
+from .weekly_schedule import weekly_lifespan
 from .discovery_api import ROOT, catalog, dataset, detail_shard, routes as native_routes
 
 DEFAULT_LANGUAGE = "zh-Hans"
@@ -1204,8 +1206,14 @@ def _book_xml(origin: str) -> str:
     return xml
 
 
-site = Starlette(middleware=[Middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)], routes=[
+async def weekly_snapshot(request: Request) -> Response:
+    path = WEEKLY_OUTPUT if WEEKLY_OUTPUT.is_file() else ROOT / "data/weekly.json"
+    return FileResponse(path, headers={"Cache-Control": "no-cache"})
+
+
+site = Starlette(lifespan=weekly_lifespan, middleware=[Middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)], routes=[
     *native_routes,
+    Route("/data/weekly.json", weekly_snapshot, methods=["GET", "HEAD"]),
     Route("/sitemap.xml", sitemap_index, methods=["GET", "HEAD"]),
     Route("/sitemap-guides.xml", sitemap_guides, methods=["GET", "HEAD"]),
     Route("/sitemap-hubs.xml", sitemap_hubs, methods=["GET", "HEAD"]),

@@ -63,7 +63,7 @@ export function personalScores(books, profile, co) {
   for (const id of seeds.keys()) scores.delete(id);
   return scores;
 }
-export function selectBooks(state, view, params, profile, date = new Date()) {
+export function selectBooks(state, view, params, profile) {
   const { books, guides, meta, co } = state;
   const p = (key) => params.get(key) || "";
   const q = normalized(p("q")).split(/\s+/).filter(Boolean);
@@ -82,8 +82,9 @@ export function selectBooks(state, view, params, profile, date = new Date()) {
     if (p("since") && b.first < Number(p("since"))) return false;
     if (p("from") && (!b.year || b.year < Number(p("from")))) return false;
     if (p("until") && (!b.year || b.year > Number(p("until")))) return false;
+    const count = view === "weekly" ? b.weeklyCount : b.recommendations;
     if (
-      b.recommendations < Number(p("min")) ||
+      count < Number(p("min")) ||
       rate(b) * 100 < Number(p("rate"))
     )
       return false;
@@ -108,23 +109,10 @@ export function selectBooks(state, view, params, profile, date = new Date()) {
   };
   let sort = p("sort") || view;
   switch (view) {
-    case "weekly": {
-      const monday = new Date(date);
-      monday.setDate(date.getDate() - (date.getDay() + 6) % 7);
-      const week = [monday.getFullYear(), monday.getMonth() + 1, monday.getDate()].join("-");
-      const weights = new Map(
-        rows.map((b) => [
-          b.id,
-          -Math.log((hash(week + b.id) + 1) / 4294967297) /
-            (1 + Math.log1p(b.recommendations)) ** 2,
-        ]),
-      );
-      rows = rows
-        .sort((a, b) => weights.get(a.id) - weights.get(b.id))
+    case "weekly":
+      return rows.filter((book) => book.weeklyCount > 0)
+        .sort((a, b) => b.weeklyCount - a.weeklyCount)
         .slice(0, 120);
-      if (!p("sort")) return rows;
-      break;
-    }
     case "ready":
       rows = rows.filter((b) => guides[b.id]);
       break;
