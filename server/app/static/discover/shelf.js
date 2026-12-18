@@ -53,6 +53,7 @@ const link = (values) =>
   ).toString();
 const currentLink = (changes) =>
   link({ ...Object.fromEntries(query()), page: "", ...changes });
+const mapLink = (id) => link({ view: "map", focus: id });
 const workLink = (id, other = {}) => link({ book: id, view: activePeriod() === "annual" ? "annual" : undefined, ...other });
 const enabled = (a, b) => (String(a) === String(b) ? " selected" : "");
 const viewName = (view) => msg("view." + view);
@@ -745,7 +746,8 @@ async function bookDetail(b, p, note, rankingRows) {
       <dl class="book-facts" id="work-facts">${bookFacts(b, bibliography)}</dl></div>
     </header>
     <div class="shelf-strip"><div class="shelf-controls">${readingControls(b)}</div>
-    <div class="share-tools">${button(msg("copyLink"), "share-book")}${button(msg("saveCard"), "share-card")}</div></div>
+    <div class="share-tools"><a href="${mapLink(b.id)}">${t("view.map")} →</a>
+      ${button(msg("copyLink"), "share-book")}${button(msg("saveCard"), "share-card")}</div></div>
     ${bookSynopsis(b, bibliography, note)}
     ${version ? `<section class="panel"><h2>${t("guidesHeading")}</h2><div class="actions">${read}</div>
       ${guideLinks(b, version, p)}${guideRights(b, version.lang)}</section>` : `<p class="guide-note">${t("guidePending")}</p>`}
@@ -997,12 +999,13 @@ function mapPanel(star) {
 async function mapView(p) {
   const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=1")]);
   const groups = Object.keys(mapGroups);
-  const nodes = data.nodes.map(([id, x, y]) => {
+  function mapStar([id, x, y]) {
     const book = catalog.byID.get(id);
     if (!book) return null;
     const group = groups.find((key) => mapGroups[key].includes(book.topics[0])) || "humanities";
-    return { book, x, y, group, label: title(book), href: link({ view: "map", focus: id }), neighbors: [] };
-  });
+    return { book, x, y, group, label: title(book), href: mapLink(id), neighbors: [] };
+  }
+  const nodes = data.nodes.map(mapStar);
   const byRecommendations = (a, b) => b.book.recommendations - a.book.recommendations;
   const stars = nodes.filter(Boolean).sort(byRecommendations);
   const edges = [];
@@ -1013,7 +1016,23 @@ async function mapView(p) {
     right.neighbors.push(left);
     edges.push([left, right]);
   }
-  const focus = stars.find((star) => star.book.id === p.get("focus"));
+  const focusID = p.get("focus");
+  let focus = stars.find((star) => star.book.id === focusID);
+  // The overview is curated. Build a local neighborhood for other catalog books.
+  if (!focus && focusID) {
+    await ensureWorks([focusID]);
+    focus = mapStar([focusID, 0, 0]);
+    if (focus) {
+      const related = await json("./data/co-index.json");
+      for (const id of related[focusID] || []) {
+        const neighbor = mapStar([id, 0, 0]);
+        if (!neighbor || id === focusID) continue;
+        focus.neighbors.push(neighbor);
+        neighbor.neighbors.push(focus);
+        edges.push([focus, neighbor]);
+      }
+    }
+  }
   const group = !focus && groups.includes(p.get("group")) ? p.get("group") : "";
   let shown = stars;
   if (focus) {
