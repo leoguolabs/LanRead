@@ -1,5 +1,5 @@
 export const views = new Set([
-  "weekly", "ready", "best", "recommended", "top", "rising", "lindy",
+  "quarterly", "annual", "ready", "best", "recommended", "top", "rising", "lindy",
   "debated", "underrated", "explore", "trends", "map", "shelf", "personal",
   "shared", "search", "author", "topic", "about",
 ]);
@@ -10,7 +10,11 @@ export function collectionView(params) {
   if (views.has(view)) return view;
   if (params.get("author")) return "author";
   if (params.get("topic")) return "topic";
-  return "weekly";
+  return "quarterly";
+}
+
+export function isRanking(view) {
+  return view === "quarterly" || view === "annual";
 }
 
 export function hash(value) {
@@ -82,7 +86,7 @@ export function selectBooks(state, view, params, profile) {
     if (p("since") && b.first < Number(p("since"))) return false;
     if (p("from") && (!b.year || b.year < Number(p("from")))) return false;
     if (p("until") && (!b.year || b.year > Number(p("until")))) return false;
-    const count = view === "weekly" ? b.weeklyCount : b.recommendations;
+    const count = isRanking(view) ? b.periodCount : b.recommendations;
     if (
       count < Number(p("min")) ||
       rate(b) * 100 < Number(p("rate"))
@@ -109,9 +113,10 @@ export function selectBooks(state, view, params, profile) {
   };
   let sort = p("sort") || view;
   switch (view) {
-    case "weekly":
-      return rows.filter((book) => book.weeklyCount > 0)
-        .sort((a, b) => b.weeklyCount - a.weeklyCount)
+    case "quarterly":
+    case "annual":
+      return rows.filter((book) => book.periodCount > 0)
+        .sort((a, b) => b.periodCount - a.periodCount)
         .slice(0, 120);
     case "ready":
       rows = rows.filter((b) => guides[b.id]);

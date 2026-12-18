@@ -170,15 +170,17 @@ python3 recommendations/scripts/guide.py generate \
 
 输出包含全书快速导读、核心观点及各章的阅读目标、章节脉络、概览、关键词和思考题。网页和 App 都注明这份导读依据的是书稿、指定目录，还是模型对指定版本的了解。模型直接连接选定的本地端点。发布器只接受导读字段，发送至 AWS 的内容限于这份导读。
 
-## 近 7 天推荐榜
+## 季度推荐与年度推荐
 
-首页展示最近 168 小时内获得明确推荐的作品。榜首封面、书名和人数取自同一份榜单。有导读时可以直接打开导读，其他书可查看图书详情。全库参与，每个 HN 账号对同一作品仅计一次。按人数降序排列，同票时最近一次推荐较新的在前，时间也相同则按作品编号排序。最多展示 120 本，不随机补位。
+首页默认展示近 90 天的季度推荐，年度推荐统计近 365 天。旧的周榜链接会打开季度推荐。榜首封面、书名和人数取自同一份榜单。有导读时可以直接打开导读，其他书可查看图书详情。全库参与，每个 HN 账号对同一作品仅计一次。按人数降序排列，同票时最近一次推荐较新的在前，时间也相同则按作品编号排序。最多展示 120 本，不随机补位。
 
-服务通过 HN Search 按时间段读取评论，用英文推荐措辞、作品链接、书名及作者匹配候选，再从 Hacker News 官方接口复核原文、账号和时间。自动判断可能漏掉简称、含蓄或其他语言的推荐，也可能误解反讽。榜单只更新近 7 天的推荐人数，不改写历史累计数据、讨论摘录或导读。下文的 2026 年 12 月 7 日书单记录沿用旧规则。
+服务通过 HN Search 按时间段读取评论，用英文推荐措辞、作品链接、书名及作者匹配候选，再从 Hacker News 官方接口复核原文、账号和时间。自动判断可能漏掉简称、含蓄或其他语言的推荐，也可能误解反讽。两个榜单分别按时间窗口去重，不改写历史累计数据、讨论摘录或导读。下文的 2026 年 12 月 7 日书单记录沿用旧规则。
 
-运行 `app.main:app` 或独立的 `app.discovery:site` 时，服务每 5 分钟检查一次，距上次数据截止满 1 小时后增量更新，重查前 2 小时并复核已有推荐。每日 UTC 跨日后首次更新重扫 7 天。截止时间预留 2 分钟给索引。更新失败保留上次完整结果，页面标明截止时间。默认写入 `server/app/static/discover/data/`。生产服务可用进程环境变量 `ISLA_WEEKLY_DIR` 指向单独的可写目录，首次更新前展示随包快照。服务需能访问 `hn.algolia.com` 和 `hacker-news.firebaseio.com`。
+运行 `app.main:app` 或独立的 `app.discovery:site` 时，服务每 5 分钟检查一次，距上次数据截止满 1 小时后增量更新，重查前 2 小时并复核近 7 天的已有推荐。每日 UTC 跨日后首次更新重扫 7 天。截止时间预留 2 分钟给索引。更新失败保留上次完整结果，页面标明截止时间。默认写入 `server/app/static/discover/data/`。生产服务可用进程环境变量 `ISLA_WEEKLY_DIR` 指向单独的可写目录，首次更新前展示随包快照。服务需能访问 `hn.algolia.com` 和 `hacker-news.firebaseio.com`。
 
-在 server 目录运行 `python -m app.weekly` 可执行一次到期检查。只读或离线环境可设置进程环境变量 `ISLA_WEEKLY_UPDATES=false`。纯静态托管只展示随包发布的 `data/weekly.json`，需由外部定时调用上述命令更新。部署时保留较新的线上 weekly.json。
+在 server 目录运行 `python -m app.weekly` 可执行一次到期检查。只读或离线环境可设置进程环境变量 `ISLA_WEEKLY_UPDATES=false`。纯静态托管展示随包发布的 `data/rankings.json`，需由外部定时调用上述命令更新。部署时保留较新的线上 `ranking-history.json`、`rankings.json` 和兼容旧客户端的 `weekly.json`。历史文件保留近 365 天的候选评论，包括未进入前 120 名的作品。
+
+首次构建使用与 `data/discussions/source.json` 中 `manualRefresh.baselineSHA256` 匹配的 Hacker Books 历史记录、仓库内已复核的 HN 增量和最近一周的官方评论。运行 `python recommendations/scripts/build_period_rankings.py build/recommendation-corpus/manual-20261211/mentions.csv.gz` 可在仓库根目录重建初始快照。该命令需要 httpx 和网络访问，会覆盖本地榜单历史。旧记录沿用当时的推荐判定，部分评论仅提供原帖链接。
 
 ## 发布与更新
 

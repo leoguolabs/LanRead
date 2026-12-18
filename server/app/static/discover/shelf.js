@@ -1,11 +1,12 @@
 import {
   collectionView,
+  isRanking,
   hash,
   normalized,
   rate,
   searchable,
   selectBooks,
-} from "./collections.js?v=7";
+} from "./collections.js?v=8";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
@@ -40,8 +41,9 @@ const esc = (v) =>
   );
 const t = (key, values) => esc(msg(key, values));
 const title = (b) => (locale === DEFAULT_LANGUAGE && b.zh) || b.title;
-const recommendationCounts = (b) => b.weeklyCount
-  ? msg("weeklyCount", { count: fmt(b.weeklyCount) })
+const activePeriod = () => query().get("view") === "annual" ? "annual" : "quarterly";
+const recommendationCounts = (b) => b.periodCount
+  ? msg(activePeriod() + "Count", { count: fmt(b.periodCount) })
   : msg("recommendationCounts", { recommended: fmt(b.recommendations), readers: fmt(b.readers) });
 const query = () => new URLSearchParams(location.search);
 const link = (values) =>
@@ -51,7 +53,7 @@ const link = (values) =>
   ).toString();
 const currentLink = (changes) =>
   link({ ...Object.fromEntries(query()), page: "", ...changes });
-const workLink = (id, other = {}) => link({ book: id, ...other });
+const workLink = (id, other = {}) => link({ book: id, view: activePeriod() === "annual" ? "annual" : undefined, ...other });
 const enabled = (a, b) => (String(a) === String(b) ? " selected" : "");
 const viewName = (view) => msg("view." + view);
 const topicName = (slug) =>
@@ -249,23 +251,23 @@ function rail(view, p) {
   const item = (v, active = view === v) =>
     `<a href="${link({ view: v })}" ${active ? 'aria-current="page"' : ""}>${esc(viewName(v))}</a>`;
   return `<aside class="rail"><details ${innerWidth > 650 ? "open" : ""}><summary>${t("navLists")}</summary>
-    ${["weekly", "ready", "best", "recommended", "top", "rising", "lindy", "debated", "underrated", "explore"].map((v) => item(v)).join("")}
+    ${["quarterly", "annual", "ready", "best", "recommended", "top", "rising", "lindy", "debated", "underrated", "explore"].map((v) => item(v)).join("")}
     <h3>${t("navMore")}</h3>${["trends", "map", "shelf", "personal"].map((v) => item(v)).join("")}</details>
     <details ${innerWidth > 650 || view === "topic" ? "open" : ""}><summary>${t("view.topic")}</summary>${catalog.meta.topics.map((topic) =>
       `<a href="${link({ topic: topic.slug })}" ${p.get("topic") === topic.slug ? 'aria-current="page"' : ""}>${esc(topicName(topic.slug))} <small>${fmt(topic.n)}</small></a>`).join("")}</details></aside>`;
 }
-function weeklyUpdated() {
-  const updated = new Date(catalog.weekly.asOf * 1000);
+function rankingUpdated() {
+  const updated = new Date(catalog.rankings[activePeriod()].asOf * 1000);
   const date = updated.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
-  return `<time class="weekly-updated" datetime="${updated.toISOString()}">${t("weeklyUpdated", { date })}</time>`;
+  return `<time class="ranking-updated" datetime="${updated.toISOString()}">${t("rankingUpdated", { date })}</time>`;
 }
 
 function hero() {
-  const b = catalog.weekly.books[0];
+  const b = catalog.rankings[activePeriod()].books[0];
   if (!b) return "";
   const guide = catalog.guides[b.id];
   const metadata = [...b.authors, b.year].filter(Boolean).join(" · ");
-  return `<section class="hero"><div class="hero-copy"><p class="eyebrow">${t("weeklyLeader")}${weeklyUpdated()}</p><h1>${esc(title(b))}${title(b) !== b.title ? `<em>${esc(b.title)}</em>` : ""}</h1>
+  return `<section class="hero"><div class="hero-copy"><p class="eyebrow">${t(activePeriod() + "Leader")}${rankingUpdated()}</p><h1>${esc(title(b))}${title(b) !== b.title ? `<em>${esc(b.title)}</em>` : ""}</h1>
     <p>${esc(metadata)}<br>${esc(recommendationCounts(b))}</p>
     <a class="primary" href="${workLink(b.id, guide ? { read: "overview" } : {})}"${guide ? ' data-cta="guide_start"' : ""}>${t(guide ? "readQuickGuide" : "details")} →</a></div>
     <div class="hero-art"><a class="jacket" href="${workLink(b.id)}">${bookCover(b, true)}</a>
@@ -291,9 +293,9 @@ function filters(view, p) {
     <details class="adv" ${view === "explore" ? "open" : ""}><summary>${t("combineFilters")}</summary><div class="filters">
     ${selectField("topic", msg("topic"), topics, p)}
     ${[["from", "firstPublishedFrom"], ["until", "firstPublishedUntil"]].map(([field, label]) => `<label>${t(label)}<input type="number" name="${field}" value="${esc(p.get(field))}"></label>`).join("")}
-    ${selectField("min", msg("recommended") + " ≥", options(view === "weekly" ? [2, 3, 5, 10, 20] : [5, 20, 50, 100, 300]), p)}${selectField("rate", msg("recommendRate") + " ≥", options([50, 65, 80], "%"), p)}
+    ${selectField("min", msg("recommended") + " ≥", options(isRanking(view) ? [2, 3, 5, 10, 20] : [5, 20, 50, 100, 300]), p)}${selectField("rate", msg("recommendRate") + " ≥", options([50, 65, 80], "%"), p)}
     ${selectField("critic", msg("criticRate") + " ≤", options([3, 8, 15], "%"), p)}${selectField("score", msg("score") + " ≥", options([50, 70, 80, 90]), p)}
-    ${["debated", "weekly"].includes(view) ? "" : selectField("sort", msg("sort"), sorts, p)}
+    ${(view === "debated" || isRanking(view)) ? "" : selectField("sort", msg("sort"), sorts, p)}
     <label><input type="checkbox" name="recent" value="1" ${p.has("recent") ? "checked" : ""}>${t("recent")}</label>
     <label><input type="checkbox" name="hide" value="1" ${p.has("hide") ? "checked" : ""}>${t("hideSaved")}</label>
     <a href="${link({ view: view === "topic" ? "explore" : view, q: p.get("q") })}">${t("reset")}</a></div></details></form>`;
@@ -330,7 +332,7 @@ function collectionName(view, p) {
 
 function collection(view, p) {
   let pool = catalog.books;
-  if (view === "weekly") pool = catalog.weekly.books;
+  if (isRanking(view)) pool = catalog.rankings[activePeriod()].books;
   if (view === "ready") pool = chooseBooks(Object.keys(catalog.guides));
   if (view === "shelf") pool = chooseBooks(Object.keys(profile.marks));
   if (view === "shared") pool = chooseBooks([...new Set((p.get("ids") || "").split(","))]);
@@ -350,7 +352,7 @@ function collection(view, p) {
       : view === "personal" && profile.seen.length
         ? button(msg("clearSeen"), "clear-seen")
         : "";
-  return `<div class="section-head"><div><h2>${esc(collectionName(view, p))}</h2>${view === "weekly" ? weeklyUpdated() : ""}<p>${desc ? esc(desc) + " · " : ""}${t("bookCount", { count: fmt(rows.length) })}</p></div></div>
+  return `<div class="section-head"><div><h2>${esc(collectionName(view, p))}</h2>${isRanking(view) ? rankingUpdated() : ""}<p>${desc ? esc(desc) + " · " : ""}${t("bookCount", { count: fmt(rows.length) })}</p></div></div>
     ${view === "topic" ? readingPath(p.get("topic")) : ""}${filters(view, p)}${extras ? '<div class="actions">' + extras + "</div>" : ""}${rows.length ? cardGrid(rows.slice((page - 1) * pageSize, page * pageSize)) : `<p class="empty">${empty}</p>${view === "search" ? suggestions(p) : ""}`}
     ${last > 1 ? `<nav class="pager" aria-label="${t("pagination")}">${page > 1 ? `<a class="button" href="${currentLink({ page: page - 1 })}">${t("prevPage")}</a>` : ""}<span>${fmt(page)} / ${fmt(last)}</span>${page < last ? `<a class="button" href="${currentLink({ page: page + 1 })}">${t("nextPage")}</a>` : ""}</nav>` : ""}`;
 }
@@ -397,7 +399,7 @@ function remember(b) {
   saveProfile("seen");
 }
 const heading = (text, next) =>
-  `<p class="crumb"><a href="${link({ view: "weekly" })}">${t("navDiscover")}</a> / ${next || esc(text)}</p>`;
+  `<p class="crumb"><a href="${link({ view: activePeriod() })}">${t("navDiscover")}</a> / ${next || esc(text)}</p>`;
 function guideReader(b, guide, selection, p, saved = false) {
   const idx = Number(p.get("read")) - 1;
   const chapter = Number.isInteger(idx) ? guide.chapters[idx] : null;
@@ -690,7 +692,7 @@ function readingControls(b) {
     <button class="rating-clear" type="button" data-action="clear-rating"${mark.rating ? "" : " hidden"}>${t("clearRating")}</button></fieldset>` : ""}`;
 }
 
-async function bookDetail(b, p, note) {
+async function bookDetail(b, p, note, rankingRows) {
   const version = chooseVersion(b, p);
   if (version && p.has("read")) {
     const key = "saved-guide." + b.id + "." + version.lang;
@@ -714,6 +716,7 @@ async function bookDetail(b, p, note) {
        <a data-cta="app_open_attempt" href="${appLink(b, version.lang, 1)}">${t("readInApp")} ↗</a>`
     : "";
   const stat = (n, label) => `<div><b>${n == null ? "—" : fmt(n)}</b><span>${t(label)}</span></div>`;
+  const rankingReaders = new Set(rankingRows.map(([, author]) => author));
   const stats = { first: b.first, last: b.last, readers: fmt(b.readers), rate: fmt(Math.round(rate(b) * 100)), critics: fmt(b.critics) };
   const shard = await json("./data/context/" + partition(b.id) + ".json").catch(() => null);
   const bibliography = shard?.[b.id]?.bibliography || {};
@@ -729,6 +732,8 @@ async function bookDetail(b, p, note) {
     <div class="share-tools">${button(msg("copyLink"), "share-book")}${button(msg("saveCard"), "share-card")}</div></div>
     ${bookSynopsis(b, bibliography, note)}
     ${version ? `<section class="panel"><h2>${t("guidesHeading")}</h2><div class="actions">${read}</div>${guideLinks(b, version, p)}</section>` : `<p class="guide-note">${t("guidePending")}</p>`}
+    ${rankingRows.length ? `<section class="panel ranking-comments"><h2>${t(activePeriod() + "Count", { count: fmt(rankingReaders.size) })}</h2>
+      ${rankingUpdated()}${rankingRows.map(commentQuote).join("")}</section>` : ""}
     <section class="community-counts"><h2>${t("hnShelf")}</h2>${b.snapshotDate ? `<p class="caption">${t("feedDescription", { date: b.snapshotDate })}</p>` : ""}<div class="number-row">${stat(b.recommendations, "explicitlyRecommended")}${stat(b.readers, "readers")}${stat(b.mentions, "mentions")}${stat(b.score, "score")}</div></section>
     <div id="work-history"></div>
     <section class="panel"><h2>${t("discussion")}</h2><p>${t("discussionStats", stats)}</p><div id="work-citations"></div><div id="discussion"><p class="caption">${t("discussionLoading")}</p></div></section>
@@ -797,13 +802,14 @@ function citationGroups(citations) {
   }).join("");
 }
 
-async function bookContext(id, ticket) {
+async function bookContext(id, ticket, rankingIDs) {
   try {
     const shard = await json("./data/context/" + partition(id) + ".json");
     const record = shard[id];
     if (!record || ticket !== navigation) return;
     main.querySelector("#work-history").innerHTML = historyPanel(record);
-    main.querySelector("#work-citations").innerHTML = citationGroups(record.citations);
+    const citations = record.citations.filter(([id]) => !rankingIDs.has(Number(id)));
+    main.querySelector("#work-citations").innerHTML = citationGroups(citations);
     if (!record.related.length) return;
     await ensureWorks(record.related);
     if (ticket !== navigation) return;
@@ -831,26 +837,22 @@ async function refreshRelated(id, ticket) {
     // The topic-based list remains available when the co-mention index is offline.
   }
 }
-async function discussions(b, ticket) {
+function commentQuote([id, author, date, excerpt]) {
+  return `<div class="quote"><small>${esc(author)} · ${esc(date)}</small>
+    ${excerpt ? `<p lang="en">${esc(excerpt)}</p>` : ""}
+    <a href="https://news.ycombinator.com/item?id=${Number(id)}" target="_blank" rel="noopener">${t("originalDiscussion")} ↗</a></div>`;
+}
+
+async function discussions(b, ticket, rankingIDs) {
   const host = document.querySelector("#discussion");
   if (!host) return;
   const suffix = partition(b.id);
   try {
     const shard = await json("./data/discussions/" + suffix + ".json");
     if (ticket !== navigation) return;
-    const rows = shard[b.id] || [];
-    host.innerHTML = rows.length
-      ? rows
-          .map(
-            ([
-              id,
-              author,
-              date,
-              excerpt,
-            ]) => `<div class="quote"><small>${esc(author)} · ${esc(date)}</small>
-      <p lang="en">${esc(excerpt)}</p><a href="https://news.ycombinator.com/item?id=${Number(id)}" target="_blank" rel="noopener">${t("originalDiscussion")} ↗</a></div>`,
-          )
-          .join("")
+    const rows = (shard[b.id] || []).filter(([id]) => !rankingIDs.has(Number(id)));
+    host.innerHTML = rows.length || rankingIDs.size
+      ? rows.map(commentQuote).join("")
       : `<p class="caption">${t("noExcerpts")}</p>`;
   } catch {
     if (ticket === navigation)
@@ -945,54 +947,117 @@ async function trendView(p) {
     <section class="panel"><h2>${t("topicPopularity")}</h2><details class="heatmap"><summary>${t("compareTopics")}</summary><div class="table-scroll" tabindex="0"><table><caption>${t("topicPerThousand")}</caption><thead><tr><th>${t("topic")}</th>${heat.years.map((yr) => `<th scope="col">${yr}</th>`).join("")}</tr></thead><tbody>${heatRows}</tbody></table></div></details><div class="toolbar"><select id="trend-topic" aria-label="${t("topic")}">${catalog.meta.topics.map(({ slug }) => `<option value="${esc(slug)}"${enabled(slug, topic)}>${esc(topicName(slug))}</option>`).join("")}</select></div><div class="bars">${heat.years.map((yr, i) => `<div class="bar"><span>${yr}</span><i style="width:${(100 * topicValues[i]) / Math.max(1, ...topicValues)}%"></i><span>${topicValues[i]}‰</span></div>`).join("")}</div></section>
     <section><h2>${t("evergreenChart")}</h2>${cardGrid(evergreen)}</section><section class="panel"><h2>${t("recentRise")}</h2>${cardGrid(wave)}</section>`;
 }
-async function mapView(p) {
-  const data = await json("./data/map.json");
-  const chosen = data.nodes.findIndex((n) => n[0] === p.get("focus"));
-  const focus = catalog.byID.get(p.get("focus"));
-  const neighbors = new Set([chosen]);
-  for (const [a, b] of data.edges) {
-    if (a === chosen) neighbors.add(b);
-    if (b === chosen) neighbors.add(a);
-  }
-  const xs = data.nodes.map((n) => n[1]),
-    ys = data.nodes.map((n) => n[2]);
-  const box = [
-    Math.min(...xs) - 30,
-    Math.min(...ys) - 30,
-    Math.max(...xs) - Math.min(...xs) + 60,
-    Math.max(...ys) - Math.min(...ys) + 60,
-  ];
-  const lines = data.edges
-    .map(([a, b]) => {
-      const n = data.nodes[a],
-        m = data.nodes[b];
-      return `<line x1="${n[1]}" y1="${n[2]}" x2="${m[1]}" y2="${m[2]}" stroke="var(--muted)" opacity="${chosen !== -1 && (chosen === a || chosen === b) ? 1 : 0.16}"/>`;
-    })
-    .join("");
-  const nodes = data.nodes
-    .map(([id, x, y, n], i) => {
-      const b = catalog.byID.get(id);
-      if (!b) return "";
-      return `<a href="${link({ view: "map", focus: id })}" aria-label="${esc(title(b))}"><circle class="mapdot" cx="${x}" cy="${y}" r="${chosen === i ? 10 : Math.min(8, 3 + Math.sqrt(n) * 0.16)}" fill="${chosen === i ? "var(--accent)" : "var(--green)"}" opacity="${chosen === -1 || neighbors.has(i) ? 0.85 : 0.23}"><title>${esc(title(b))}</title></circle></a>`;
-    })
-    .join("");
-  const connected = chooseBooks(
-    [...neighbors]
-      .filter((i) => i >= 0 && i !== chosen)
-      .map((i) => data.nodes[i][0]),
-  );
-  return `<div class="section-head"><div><h2>${t("view.map")}</h2><p>${t("mapIntro")}</p></div></div><div class="toolbar"><label>${t("mapFind")} <select id="map-focus"><option value="">${t("all")}</option>${data.nodes
-    .map(([id]) => catalog.byID.get(id))
-    .filter(Boolean)
-    .sort((a, b) => title(a).localeCompare(title(b), locale))
-    .map(
-      (b) =>
-        `<option value="${b.id}"${enabled(focus?.id, b.id)}>${esc(title(b))}</option>`,
-    )
-    .join("")}</select></label></div>
-    <svg class="chart" viewBox="${box.join(" ")}" aria-label="${t("mapLabel")}">${lines}${nodes}</svg>
-    ${focus ? `<section class="panel"><h2><a href="${workLink(focus.id)}">${esc(title(focus))} →</a></h2><p>${t("mapConnected")}</p>${cardGrid(connected.slice(0, 12))}</section>` : ""}`;
+const mapGroups = {
+  fiction: ["fiction", "science-fiction", "fantasy", "comics", "mystery", "poetry"],
+  humanities: [],
+  mind: ["psychology", "productivity", "health", "family", "lifestyle", "sports"],
+  business: ["business", "economics", "startups", "investing"],
+  science: ["math", "physics", "biology", "data-statistics", "space", "climate-energy", "popular-science"],
+  tech: ["programming", "systems", "hardware", "ai-ml", "computer-science", "security", "web",
+    "lisp-functional", "software-engineering", "tech-history", "video-games"],
+};
+
+function mapPanel(star) {
+  const { book, neighbors } = star;
+  const related = [...neighbors].sort((a, b) => b.book.recommendations - a.book.recommendations);
+  const save = (b) => {
+    const saved = !!profile.marks[b.id];
+    return `<button class="card-mark" type="button" data-save="${b.id}" aria-pressed="${saved}"
+      aria-label="${t(saved ? "removeFromShelf" : "addToShelf", { title: title(b) })}">${saved ? "✓" : "+"}</button>`;
+  };
+  return `<aside class="map-panel" aria-labelledby="map-book">
+    <div class="map-feature">
+      <a class="map-jacket" href="${workLink(book.id)}" aria-label="${esc(star.label)}">${bookCover(book)}</a>
+      <div><h2 id="map-book"><a href="${workLink(book.id)}">${esc(star.label)}</a></h2>
+        <p>${esc(book.authors.join(" · "))}</p><p>${t("hnRecommendations", { count: fmt(book.recommendations) })}</p>
+        <a class="map-detail" href="${workLink(book.id)}">${t("details")} →</a>
+      </div>${save(book)}
+    </div>
+    <h3>${t("mapConnected")} <span>${fmt(related.length)}</span></h3>
+    <div class="map-list">${related.map((other) => `<div class="map-row">
+      <a href="${workLink(other.book.id)}" aria-label="${t("details")} · ${esc(other.label)}">${bookCover(other.book)}</a>
+      <a class="map-follow" href="${other.href}"><strong>${esc(other.label)}</strong>
+        <small>${esc(other.book.authors.join(" · "))}</small></a>
+      ${save(other.book)}
+    </div>`).join("") || `<p>${t("mapEmpty")}</p>`}</div>
+  </aside>`;
 }
+
+async function mapView(p) {
+  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=1")]);
+  const groups = Object.keys(mapGroups);
+  const nodes = data.nodes.map(([id, x, y]) => {
+    const book = catalog.byID.get(id);
+    if (!book) return null;
+    const group = groups.find((key) => mapGroups[key].includes(book.topics[0])) || "humanities";
+    return { book, x, y, group, label: title(book), href: link({ view: "map", focus: id }), neighbors: [] };
+  });
+  const stars = nodes.filter(Boolean);
+  const edges = [];
+  for (const [a, b] of data.edges) {
+    const left = nodes[a], right = nodes[b];
+    if (!left || !right) continue;
+    left.neighbors.push(right);
+    right.neighbors.push(left);
+    edges.push([left, right]);
+  }
+  const focus = stars.find((star) => star.book.id === p.get("focus"));
+  const group = !focus && groups.includes(p.get("group")) ? p.get("group") : "";
+  const all = link({ view: "map" });
+  const legend = ["", ...groups].map((key) => {
+    const active = !focus && key === group;
+    const href = active ? all : link({ view: "map", group: key });
+    return `<a href="${href}" ${active ? 'aria-current="true"' : ""}>
+      ${key ? `<i class="map-dot" data-group="${key}"></i>${t("map." + key)}` : t("all")}</a>`;
+  }).join("");
+  const zoomControl = (action, content) => `<button type="button" data-zoom="${action}"
+    title="${t(action)}" aria-label="${t(action)}">${content}</button>`;
+  const html = `<section class="map-page" aria-labelledby="map-title">
+    <div class="map-head">
+      <div class="map-title">
+        <h1 id="map-title">${t("view.map")}</h1>
+        <span>${t("mapStats", { books: fmt(stars.length), links: fmt(edges.length) })}</span>
+        <p>${t("mapIntro")}</p>
+      </div>
+      <div class="map-actions">
+        <div class="map-finder" role="search">
+          <input type="search" id="map-focus" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="map-results" autocomplete="off" aria-label="${t("mapFind")}" placeholder="${t("mapFind")}">
+          <kbd aria-hidden="true">/</kbd>
+          <div class="map-matches" hidden>
+            <div id="map-results" role="listbox" aria-label="${t("mapFind")}"></div>
+            <p role="status" hidden>${t("mapNoResults")}</p>
+            <a class="map-global" href="${link({ view: "search" })}">${t("mapGlobal")} →</a>
+          </div>
+        </div>
+        <button class="map-menu" type="button" popovertarget="map-nav">${t("navLists")}</button>
+        <div id="map-nav" popover>${rail("map", p)}</div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <div class="map-body">
+        <div class="map-sky" role="group" aria-label="${t("mapLabel")}">
+          <canvas aria-hidden="true"></canvas>
+          <div class="map-labels"></div>
+          <div class="map-tooltip" aria-hidden="true" hidden><strong></strong><span></span></div>
+          ${focus || group ? `<a class="map-back" href="${all}">← ${t("mapBack")}</a>` : ""}
+          <div class="map-scale"><i></i>${t("mapScale")}</div>
+          <div class="map-zoom">
+            ${zoomControl("mapZoomIn", "+")}${zoomControl("mapZoomOut", "−")}${zoomControl("mapReset", '<i></i>')}
+          </div>
+        </div>
+        ${focus ? mapPanel(focus) : ""}
+      </div>
+      <nav class="map-legend" aria-label="${t("topic")}">${legend}</nav>
+    </div>
+  </section>`;
+  return {
+    html,
+    mount: () => mountMap(main.querySelector(".map-page"), { stars, edges, focus, group, normalized, go,
+      searchLink: (q) => link({ view: "search", q }) }),
+  };
+}
+
 function about() {
   const source = catalog.discussionSource;
   const coverage = source?.months?.length ? [
@@ -1009,6 +1074,25 @@ function about() {
   <div class="actions"><a href="${esc(archive)}">${t("dataset")} ↗</a><a href="https://hackerbooks.org/about">${t("hackerBooksSource")} ↗</a><a href="https://hackerbooks.qiaomu.ai/about">${t("cnSource")} ↗</a></div></section>
   <section class="panel"><h2>${t("aboutGuidesHeading")}</h2><p>${t("aboutGuides")}</p></section>`;
 }
+async function loadRankings(ticket, force = false) {
+  if (!force && catalog.rankings && Date.now() - catalog.rankings.quarterly.asOf * 1000 < 3600000) return;
+  files.delete("./data/rankings.json");
+  const rankings = await json("./data/rankings.json").catch((error) => {
+    if (catalog.rankings) return catalog.rankings;
+    throw error;
+  });
+  if (ticket !== navigation || rankings === catalog.rankings) return;
+  for (const snapshot of Object.values(rankings)) {
+    snapshot.books = snapshot.books.map(({ periodCount, ...book }) => {
+      const indexed = { ...book, search: searchable(book) };
+      if (!catalog.byID.has(book.id)) catalog.byID.set(book.id, indexed);
+      return { ...indexed, periodCount };
+    });
+  }
+  catalog.rankings = rankings;
+}
+
+let disposeMap;
 async function render({ scroll = false } = {}) {
   const ticket = ++navigation,
     p = query(),
@@ -1038,57 +1122,49 @@ async function render({ scroll = false } = {}) {
     if (id) {
       const loadNotes = !catalog.guides[id] && !p.has("read");
       const noteRequest = loadNotes ? json("./reading-notes.json").catch(() => null) : null;
-      [, notes] = await Promise.all([ensureWorks([id]), noteRequest]);
+      const rankingRequest = catalog.guides[id] && p.has("read") ? null : loadRankings(ticket).catch(() => null);
+      [, notes] = await Promise.all([ensureWorks([id]), noteRequest, rankingRequest]);
     } else if (view === "ready") await ensureWorks(Object.keys(catalog.guides));
     else if (view === "shelf") await ensureWorks(Object.keys(profile.marks));
     else if (view === "shared") await ensureWorks((p.get("ids") || "").split(","));
-    else if (view === "weekly") {
-      files.delete("./data/weekly.json");
-      const weekly = await json("./data/weekly.json").catch((error) => {
-        if (catalog.weekly) return catalog.weekly;
-        throw error;
-      });
-      if (ticket !== navigation) return;
-      // Keep the seven-day count out of detail pages and all-time lists.
-      for (const { weeklyCount, ...book } of weekly.books) {
-        if (!catalog.byID.has(book.id)) catalog.byID.set(book.id, { ...book, search: searchable(book) });
-      }
-      catalog.weekly = {
-        asOf: weekly.asOf,
-        books: weekly.books.map((b) => ({ ...b, search: searchable(b) })),
-      };
-    } else if (view !== "about") await fullIndex();
+    else if (isRanking(view)) await loadRankings(ticket, true);
+    else if (view !== "about") await fullIndex();
     if (ticket !== navigation) return;
     if (view === "about") catalog.discussionSource = await json("./data/discussions/source.json").catch(() => null);
     if (view === "personal") catalog.co = await json("./data/co-index.json");
     if (view === "topic") catalog.paths = await json("./data/paths.json");
-    let body, pageTitle, note;
+    const rankingRows = catalog.rankings?.[activePeriod()]?.commentsByBook[id] || [];
+    let body, pageTitle, note, map;
     if (id) {
       const b = catalog.byID.get(id);
       pageTitle = b ? title(b) : msg("notFound");
       if (b) {
         remember(b);
         note = notes?.[id]?.[locale];
-        body = await bookDetail(b, p, note);
+        body = await bookDetail(b, p, note, rankingRows);
       } else
-        body = `<h1>${t("notFound")}</h1><p><a href="${link({ view: "weekly" })}">${t("backToBooks")}</a></p>`;
+        body = `<h1>${t("notFound")}</h1><p><a href="${link({ view: activePeriod() })}">${t("backToBooks")}</a></p>`;
+    } else if (view === "map") {
+      pageTitle = viewName(view);
+      map = await mapView(p);
+      body = map.html;
     } else {
       pageTitle = collectionName(view, p);
       const panel =
         view === "trends"
           ? await trendView(p)
-          : view === "map"
-            ? await mapView(p)
-            : view === "about"
-              ? about()
-              : collection(view, p);
+          : view === "about"
+            ? about()
+            : collection(view, p);
       body =
-        (view === "weekly" ? `<p class="home-source"><strong>${t("homeSource")}</strong> <a href="${link({ view: "about" })}">${t("view.about")}</a></p>` + hero() : "") +
+        (isRanking(view) ? `<p class="home-source"><strong>${t("homeSource")}</strong> <a href="${link({ view: "about" })}">${t("view.about")}</a></p>` + hero() : "") +
         `<div class="desk">${rail(view, p)}<div class="content">${searchBox(p)}${panel}</div></div>`;
     }
     if (ticket !== navigation) return;
     activeReader?.dispose();
+    disposeMap?.();
     main.innerHTML = body;
+    disposeMap = map?.mount();
     const reader = main.querySelector(".reading");
     activeReader = reader ? mountReader(reader) : null;
     if (reader) {
@@ -1105,12 +1181,13 @@ async function render({ scroll = false } = {}) {
     }
     for (const a of document.querySelectorAll(".mast nav a[data-view]")) {
       const navView = new URL(a.href).searchParams.get("view");
-      if (navView === view && !id) a.setAttribute("aria-current", "page");
+      if ((navView === view || (navView === "quarterly" && view === "annual")) && !id) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     }
     if (id && main.querySelector(".shelf-controls")) {
-      bookContext(id, ticket);
-      discussions(catalog.byID.get(id), ticket);
+      const rankingIDs = new Set(rankingRows.map(([id]) => Number(id)));
+      bookContext(id, ticket, rankingIDs);
+      discussions(catalog.byID.get(id), ticket, rankingIDs);
       refreshRelated(id, ticket);
     }
   } catch (error) {
@@ -1118,6 +1195,8 @@ async function render({ scroll = false } = {}) {
     if (!translations) return;
     activeReader?.dispose();
     activeReader = null;
+    disposeMap?.();
+    disposeMap = null;
     main.innerHTML = `<section class="panel"><h1>${t("loadError")}</h1><p>${t("checkConnection")}</p>${button(msg("retry"), "retry")}</section>`;
   }
   // Keep the current page in place until its replacement is on screen.
@@ -1333,7 +1412,6 @@ document.addEventListener("change", (e) => {
   }
   if (el.id === "trend-year") go(currentLink({ year: el.value }));
   if (el.id === "trend-topic") go(currentLink({ trendTopic: el.value }));
-  if (el.id === "map-focus") go(currentLink({ focus: el.value }));
   if (el.id === "trend-add" && el.value) {
     const current = Array.from(
       document.querySelectorAll("[data-compare-id]"),
@@ -1430,9 +1508,9 @@ document.addEventListener("visibilitychange", async () => {
   try {
     files.delete("./data/guides.json");
     const latest = await json("./data/guides.json");
-    const weeklyDue = collectionView(query()) === "weekly" && !query().has("book") &&
-      Date.now() - (catalog.weekly?.asOf || 0) * 1000 >= 3600000;
-    if (weeklyDue || JSON.stringify(latest) !== JSON.stringify(catalog.guides)) {
+    const rankingDue = isRanking(collectionView(query())) && !query().has("book") &&
+      Date.now() - (catalog.rankings?.[activePeriod()]?.asOf || 0) * 1000 >= 3600000;
+    if (rankingDue || JSON.stringify(latest) !== JSON.stringify(catalog.guides)) {
       catalog.guides = latest;
       render();
     }

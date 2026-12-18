@@ -259,7 +259,7 @@ main {
   letter-spacing: .08em;
   margin: 0 0 14px;
 }
-.weekly-updated {
+.ranking-updated {
   display: block;
   margin-top: 4px;
   font: 400 13px/1.45 var(--sans);
@@ -771,6 +771,10 @@ main {
 .quote {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
+}
+.ranking-comments .quote p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .quote p {
   margin: 6px 0;

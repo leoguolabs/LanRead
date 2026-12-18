@@ -698,7 +698,7 @@ def listing_page(params, interface, copy, books, origin):
     manifest = _guides_manifest()
     books_list = list(books.values())
     raw_view = params.get("view") or ""
-    view = "weekly" if raw_view == "daily" else raw_view
+    view = "quarterly" if raw_view in {"daily", "weekly"} else raw_view
     topic = params.get("topic") or ""
     query_str = (params.get("q") or "").strip()
 
@@ -726,13 +726,16 @@ def listing_page(params, interface, copy, books, origin):
         analytics_path = "/discover/"
 
     page_title = f'{heading} · {copy["siteName"]}' if heading != copy["siteName"] else copy["siteName"]
+    period = view or "quarterly"
+    if not valid_topic and period in {"quarterly", "annual"}:
+        selected = json.loads(ranking_path().read_bytes())[period]["books"]
     top_slice = selected[:30]
 
     intro = f'<h1>{escape(heading)}</h1>'
     intro += f'<p>{escape(seo["all_books_intro"].format(mentions=meta["mentions"], count=meta["count"], guides=len(manifest)))}</p>'
 
-    # On home/weekly/ready, highlight all published reading guides directly (1-hop discovery for crawlers)
-    if not valid_topic and view in {"", "weekly", "ready"} and manifest:
+    # On home/rankings/ready, highlight all published reading guides directly (1-hop discovery for crawlers)
+    if not valid_topic and view in {"", "quarterly", "annual", "ready"} and manifest:
         guide_books = [books[w] for w in manifest if w in books]
         if guide_books:
             intro += f'<section class="ssr-guides"><h2>{escape(seo["guides_heading"])}</h2><ul>'
@@ -748,6 +751,8 @@ def listing_page(params, interface, copy, books, origin):
             bname = book_title(b, interface)
             bauthors = " · ".join(b.get("authors", []))
             bcounts = copy["recommendationCounts"].format(recommended=f'{b["recommendations"]:,}', readers=f'{b["readers"]:,}')
+            if "periodCount" in b:
+                bcounts = copy[period + "Count"].format(count=f'{b["periodCount"]:,}')
             intro += f'<li><a href="{escape(href)}">{escape(bname)}</a> · {escape(bauthors)} · {escape(bcounts)}</li>'
         intro += "</ol>"
 
@@ -1140,7 +1145,7 @@ def _hub_xml(origin: str) -> str:
     langs = sorted(locales().keys())
     meta = dataset("catalog.json")
     books = catalog((ROOT / "data/books.json").stat().st_mtime_ns)
-    views = ("weekly", "ready", "best", "recommended", "rising", "trends", "map")
+    views = ("quarterly", "annual", "ready", "best", "recommended", "rising", "trends", "map")
 
     urls: List[Tuple[str, str]] = []
     for lang in langs:
@@ -1214,6 +1219,15 @@ def _book_xml(origin: str) -> str:
     return xml
 
 
+def ranking_path():
+    path = WEEKLY_OUTPUT.with_name("rankings.json")
+    return path if path.is_file() else ROOT / "data/rankings.json"
+
+
+async def ranking_snapshot(request: Request) -> Response:
+    return FileResponse(ranking_path(), headers={"Cache-Control": "no-cache"})
+
+
 async def weekly_snapshot(request: Request) -> Response:
     path = WEEKLY_OUTPUT if WEEKLY_OUTPUT.is_file() else ROOT / "data/weekly.json"
     return FileResponse(path, headers={"Cache-Control": "no-cache"})
@@ -1221,6 +1235,7 @@ async def weekly_snapshot(request: Request) -> Response:
 
 site = Starlette(lifespan=weekly_lifespan, middleware=[Middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)], routes=[
     *native_routes,
+    Route("/data/rankings.json", ranking_snapshot, methods=["GET", "HEAD"]),
     Route("/data/weekly.json", weekly_snapshot, methods=["GET", "HEAD"]),
     Route("/sitemap.xml", sitemap_index, methods=["GET", "HEAD"]),
     Route("/sitemap-guides.xml", sitemap_guides, methods=["GET", "HEAD"]),

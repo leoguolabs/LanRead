@@ -41,7 +41,7 @@ def subscription_files(site, base, catalog, date):
 
     urls = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     counts = {}
-    lists = ("weekly", "ready", "best", "recommended", "rising", "trends", "map")
+    lists = ("quarterly", "annual", "ready", "best", "recommended", "rising", "trends", "map")
     locations = [base] + [url(ui="zh-Hans", view=view) for view in lists]
     for language in languages:
         if language == "zh-Hans":

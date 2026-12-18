@@ -31,8 +31,21 @@ def test_window_unique_accounts_and_tie_order():
     result = weekly.ranking(items, BOOKS, TITLES, END)
     assert result["commentIDs"] == [1, 2, 3, 6]
     assert [b["weeklyCount"] for b in result["books"]] == [2, 1]
+    rows = result["commentsByBook"]["OL1W"]
+    assert [row[0] for row in rows] == [3, 2, 1]
+    assert result["commentsByBook"]["OL2W"][0][0] == 6
     tied = weekly.ranking(items[2:], BOOKS, TITLES, END)
     assert [b["id"] for b in tied["books"]] == ["OL2W", "OL1W"]
+
+
+def test_weekly_comments_keep_one_plain_text_copy_per_book_and_hn_id():
+    text = "I recommend <i>The Buried Giant</i> by Kazuo Ishiguro.<p>I recommend The Buried Giant &amp; more."
+    item = comment(9, "alice", END - 1, text)
+    result = weekly.ranking([item, item], BOOKS, TITLES, END)
+    assert result["commentsByBook"] == {
+        "OL1W": [[9, "alice", "2027-01-15",
+                  "I recommend The Buried Giant by Kazuo Ishiguro.\nI recommend The Buried Giant & more."]]
+    }
 
 
 def test_exclude_mentions_criticism_questions_and_comparisons():
@@ -93,3 +106,22 @@ def test_weekly_endpoint_prefers_runtime_snapshot_and_falls_back_to_bundle(tmp_p
     response = client.get("/data/weekly.json")
     assert response.json()["asOf"] == END
     assert response.headers["cache-control"] == "no-cache"
+
+
+def test_rolling_lists_deduplicate_across_weeks_and_expire_independently(tmp_path):
+    day = 86400
+    rows = [
+        ["OL1W", 1, "alice", END - 365 * day, ""],
+        ["OL1W", 2, "bob", END - 90 * day, ""],
+        ["OL1W", 3, "bob", END - 1, ""],
+        ["OL2W", 4, "eve", END - 90 * day - 1, ""],
+        ["OL2W", 5, "max", END - 365 * day - 1, ""],
+        ["OL2W", 6, "sam", END, ""],
+    ]
+    weekly.publish_periods(tmp_path, rows, BOOKS, END)
+    lists = json.loads((tmp_path / "rankings.json").read_bytes())
+    assert [b["periodCount"] for b in lists["quarterly"]["books"]] == [1]
+    assert [b["periodCount"] for b in lists["annual"]["books"]] == [2, 1]
+    assert [row[0] for row in lists["quarterly"]["commentsByBook"]["OL1W"]] == [3, 2]
+    history = json.loads((tmp_path / "ranking-history.json").read_bytes())
+    assert history["rows"] == rows[:4]
