@@ -15,6 +15,15 @@ FORBIDDEN = re.compile(
     r'\d+\s*페이지|\d+\s*ページ|पृष्ठ\s*\d+', re.I
 )
 BOOKS = {
+    'art-of-the-start': {
+        'directory': 'art-of-the-start-drafts',
+        'work_id': 'OL1847363W',
+        'title': 'The Art of the Start',
+        'author': 'Guy Kawasaki',
+        'edition': 'Guy Kawasaki, The Art of the Start, Portfolio (2004), ISBN 1591840562',
+        'chapters': 11,
+        'pattern': '{language}-complete.json',
+    },
     'javascript-good-parts': {
         'directory': 'javascript-good-parts-drafts',
         'work_id': 'OL9486352W',
