@@ -9,6 +9,8 @@ from itertools import islice
 import json
 import math
 import re
+from threading import Lock
+from time import monotonic
 from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlencode
 
@@ -345,15 +347,21 @@ def is_book_indexable(book: dict, has_guide: bool, bibliography: dict, excerpts:
     return book.get("mentions", 0) >= 5 and has_rich_text
 
 
+@lru_cache(maxsize=4)
+def _guide_edition(digest: str) -> dict:
+    # Digests identify immutable files. Keep only a few recent editions,
+    # separate from the much larger set of chapter counts used for sitemaps.
+    return json.loads((ROOT / "data/guides" / (digest + ".json")).read_bytes())
+
+
 def edition_for(book_id, requested, interface):
     manifest = _guides_manifest()
     versions = manifest.get(book_id, {})
     for language in dict.fromkeys([requested, interface, "en", DEFAULT_LANGUAGE, *versions]):
         digest = versions.get(language)
         if isinstance(digest, str) and DIGEST.fullmatch(digest):
-            path = ROOT / "data/guides" / (digest + ".json")
             try:
-                return language, json.loads(path.read_bytes())
+                return language, _guide_edition(digest)
             except (OSError, ValueError):
                 continue
     return None, None
@@ -440,8 +448,6 @@ def book_page(book, params, interface, copy, books, origin):
 
     context = _book_context(work)
     bibliography = context.get("bibliography", {})
-    excerpts = _book_excerpts(work)
-    related = _related_books(book, books, context, limit=6)
     language, guide = edition_for(work, params.get("lang"), interface)
 
     note = None
@@ -478,8 +484,10 @@ def book_page(book, params, interface, copy, books, origin):
             chapter_obj = guide["chapters"][int(number) - 1]
             intro += f'<h2 lang="{lang}">{escape(chapter_obj["chapterTitle"])}</h2><p lang="{lang}">{escape(chapter_obj["aiNarrative"])}</p>'
 
-    # Render Hacker News community excerpts for strong SSR information gain
-    if excerpts and not is_chapter_view:
+    # Chapter pages are already indexable and do not show these sections.
+    excerpts = [] if is_chapter_view else _book_excerpts(work)
+    related = [] if is_chapter_view else _related_books(book, books, context, limit=6)
+    if excerpts:
         intro += f'<section class="hn-excerpts"><h2>{escape(seo["discussions_heading"])}</h2><ul>'
         for row in excerpts[:4]:
             hn_id, hn_author, hn_date, hn_text = row[0], row[1], row[2], row[3]
@@ -492,7 +500,7 @@ def book_page(book, params, interface, copy, books, origin):
         intro += "</ul></section>"
 
     # Render related books internal links for crawler discovery & PageRank flow
-    if related and not is_chapter_view:
+    if related:
         intro += f'<section class="related-books"><h2>{escape(seo["related_heading"])}</h2><ul>'
         for rel in related:
             rel_href = page_link(interface, book=rel["id"])
@@ -925,16 +933,28 @@ def index(request: Request):
     books = catalog((ROOT / "data/books.json").stat().st_mtime_ns)
     status = 200
 
+    book = None
     if book_id:
         book = books.get(book_id)
         if book is None:
             archive = ROOT / "data/archived-books.json"
             if archive.is_file():
                 book = detail_shard(archive, archive.stat().st_mtime_ns).get(book_id)
+        if not book:
+            status = 404
+
+    headers = {
+        "Content-Language": interface,
+        "Cache-Control": PUBLIC_HTML_CACHE if status == 200 else "no-store",
+        "Vary": "Accept-Encoding",
+    }
+    if request.method == "HEAD":
+        return Response(headers=headers, media_type="text/html", status_code=status)
+
+    if book_id:
         if book:
             page_meta = book_page(book, params, interface, copy, books, origin)
         else:
-            status = 404
             page_meta = {
                 "title": f'{copy["notFound"]} · {copy["siteName"]}',
                 "description": copy["siteDescription"],
@@ -991,14 +1011,6 @@ def index(request: Request):
 
     _record_discover_hit(request, page_meta["analytics_path"], interface, status_code=status)
 
-    headers = {
-        "Content-Language": interface,
-        "Cache-Control": PUBLIC_HTML_CACHE if status == 200 else "no-store",
-        "Vary": "Accept-Encoding",
-    }
-    if request.method == "HEAD":
-        return Response(headers=headers, media_type="text/html", status_code=status)
-
     remaining = {key: value for key, value in params.items() if key != "ui"}
     on_official_site = request.url.hostname in OFFICIAL_HOSTS or "app_root_path" in request.scope
 
@@ -1031,7 +1043,7 @@ def index(request: Request):
     return HTMLResponse(page, headers=headers, status_code=status)
 
 
-def _xml_response(request: Request, xml: str) -> Response:
+def _xml_response(request: Request, xml: str | bytes) -> Response:
     headers = {"Cache-Control": SITEMAP_CACHE}
     if request.method == "HEAD":
         return Response(status_code=200, headers={**headers, "Content-Type": "application/xml; charset=utf-8"})
@@ -1059,11 +1071,31 @@ def sitemap_index(request: Request) -> Response:
     return _xml_response(request, xml)
 
 
-def sitemap_guides(request: Request) -> Response:
-    """High-priority sitemap for all published 5-language reading guides and chapters."""
+_sitemap_lock = Lock()
+
+
+@lru_cache(maxsize=3)
+def _sitemap_body(build, origin, revision, interval) -> bytes:
+    return build(origin).encode("utf-8")
+
+
+def _cached_sitemap(request: Request, build, *sources: str) -> Response:
     if request.method == "HEAD":
         return _xml_response(request, "")
-    origin = _site_origin()
+    # Build at most one large XML document at a time. Refresh on publication
+    # and every five minutes for changes to individual metadata shards.
+    with _sitemap_lock:
+        revision = tuple((ROOT / "data" / name).stat().st_mtime_ns for name in sources)
+        body = _sitemap_body(build, _site_origin(), revision, int(monotonic() // 300))
+    return _xml_response(request, body)
+
+
+def sitemap_guides(request: Request) -> Response:
+    return _cached_sitemap(request, _guide_xml, "guides.json")
+
+
+def _guide_xml(origin: str) -> str:
+    """High-priority sitemap for all published 5-language reading guides and chapters."""
     manifest = _guides_manifest()
     blocks: List[str] = []
     for work, versions in sorted(manifest.items()):
@@ -1086,12 +1118,15 @@ def sitemap_guides(request: Request) -> Response:
         + "\n".join(blocks)
         + "\n</urlset>\n"
     )
-    return _xml_response(request, xml)
+    return xml
 
 
 def sitemap_hubs(request: Request) -> Response:
+    return _cached_sitemap(request, _hub_xml, "catalog.json", "books.json")
+
+
+def _hub_xml(origin: str) -> str:
     """Hub pages sitemap: rankings, 29 topics, and top 300 authors across languages."""
-    origin = _site_origin()
     langs = sorted(locales().keys())
     meta = dataset("catalog.json")
     books = catalog((ROOT / "data/books.json").stat().st_mtime_ns)
@@ -1125,15 +1160,15 @@ def sitemap_hubs(request: Request) -> Response:
         + "\n".join(blocks)
         + "\n</urlset>\n"
     )
-    return _xml_response(request, xml)
+    return xml
 
 
 def sitemap_books(request: Request) -> Response:
-    """Tier-1 rich book pages sitemap (focused crawl budget, excluding thin tail books)."""
-    if request.method == "HEAD":
-        return _xml_response(request, "")
+    return _cached_sitemap(request, _book_xml, "books.json", "guides.json")
 
-    origin = _site_origin()
+
+def _book_xml(origin: str) -> str:
+    """Tier-1 rich book pages sitemap (focused crawl budget, excluding thin tail books)."""
     books = catalog((ROOT / "data/books.json").stat().st_mtime_ns)
     manifest = _guides_manifest()
 
@@ -1166,7 +1201,7 @@ def sitemap_books(request: Request) -> Response:
         + "\n".join(blocks)
         + "\n</urlset>\n"
     )
-    return _xml_response(request, xml)
+    return xml
 
 
 site = Starlette(middleware=[Middleware(GZipMiddleware, minimum_size=1024, compresslevel=5)], routes=[

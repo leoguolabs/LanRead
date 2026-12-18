@@ -232,6 +232,26 @@ ss -lntp | grep 8000
 
 ---
 
+### Google Cloud 小内存实例的 Discover 过载保护
+
+当前 1 GB 实例运行单个 Uvicorn worker。下表的上限按 worker 计算，每组独立计数，所有来源共享同一组额度。增加 worker 会同时增加缓存副本和请求总量。
+
+| 请求 | 最大并发 | 每秒最多启动 |
+| --- | ---: | ---: |
+| `/discover/` 书页、章节和列表 | 4 | 12 |
+| 导读、书目和分类三个子站点地图合计 | 3 | 6 |
+| App 书目接口的非空搜索或 `ready=true` 筛选 | 4 | 12 |
+
+超限时返回 HTTP 503、`Retry-After: 5` 和 `Cache-Control: no-store`。每组每分钟最多写一条 `Discover overload` 警告。首页、健康检查、普通书目分页和导读下载仍可单独访问。发布书目或导读时需同步更新对应 JSON 清单的修改时间，以便服务端刷新站点地图。仅修改元数据分片时，服务端缓存最多保留五分钟，客户端仍遵循响应的缓存期限。
+
+Google Cloud 上的 `lanread-parallel-api.service` 使用 [60-discover-memory.conf](systemd/60-discover-memory.conf) 作为 systemd 覆盖配置，将整个 API 服务限制在 512 MiB。服务触及上限且无法回收内存时可能被终止，由 `Restart=on-failure` 拉起。排查时同时检查重启次数、内存事件和应用日志。
+
+```bash
+systemctl show lanread-parallel-api.service -p MemoryMax -p MemoryCurrent -p NRestarts
+sudo cat /sys/fs/cgroup/system.slice/lanread-parallel-api.service/memory.events
+sudo journalctl -u lanread-parallel-api.service --since '1 hour ago' -g 'Discover overload'
+```
+
 ### D. 反向代理：Caddy（Amazon Linux 2023 实操版，已跑通）
 
 > 说明：Amazon Linux 2023 上不一定直接有官方仓库包。这里使用 GitHub Release 二进制安装方式。

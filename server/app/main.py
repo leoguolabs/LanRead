@@ -1,4 +1,5 @@
 from collections import deque
+from dataclasses import dataclass, field
 from pathlib import Path
 from time import monotonic
 
@@ -35,45 +36,76 @@ def _configured_cors(app: ASGIApp) -> ASGIApp:
     )
 
 
-app.add_middleware(_configured_cors)
+@dataclass
+class RequestWindow:
+    concurrent: int
+    per_second: int
+    starts: deque[float] = field(default_factory=deque)
+    active: int = 0
+    next_warning: float = 0
 
 
-class DiscoverPageLimit:
-    """Reserve capacity for the homepage and API during distributed crawls."""
+class DiscoverRequestLimit:
+    """Keep independent capacity for page rendering, sitemap generation and search."""
 
     def __init__(self, app: ASGIApp):
         self.app = app
-        self.starts = deque()
-        self.active = 0
+        self.pages = RequestWindow(concurrent=4, per_second=12)
+        self.sitemaps = RequestWindow(concurrent=3, per_second=6)
+        self.search = RequestWindow(concurrent=4, per_second=12)
+
+    def _window(self, scope: Scope) -> RequestWindow | None:
+        if scope["type"] != "http" or scope["method"] not in {"GET", "HEAD"}:
+            return None
+        path = scope["path"]
+        if path == "/discover/":
+            return self.pages
+        if path in {
+            "/discover/sitemap-guides.xml",
+            "/discover/sitemap-books.xml",
+            "/discover/sitemap-hubs.xml",
+        }:
+            return self.sitemaps
+        if path == "/discover/api/v1/books":
+            params = Request(scope).query_params
+            if params.get("q", "").strip() or params.get("ready") == "true":
+                return self.search
+        return None
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send):
-        if scope["type"] != "http" or scope["path"] != "/discover/":
+        window = self._window(scope)
+        if window is None:
             await self.app(scope, receive, send)
             return
 
         # Per worker, across all source IPs. Admission runs on the event
         # loop before any await, so excess requests never queue for threads.
         now = monotonic()
-        while self.starts and self.starts[0] <= now - 1:
-            self.starts.popleft()
-        if self.active >= 4 or len(self.starts) >= 12:
+        while window.starts and window.starts[0] <= now - 1:
+            window.starts.popleft()
+        if window.active >= window.concurrent or len(window.starts) >= window.per_second:
+            if now >= window.next_warning:
+                logger.warning("Discover overload path=%s active=%d starts=%d",
+                               scope["path"], window.active, len(window.starts))
+                window.next_warning = now + 60
             response = JSONResponse(
-                {"detail": "Book pages are busy. Please retry shortly."},
+                {"detail": "Discover is busy. Please retry shortly."},
                 status_code=503,
                 headers={"Retry-After": "5", "Cache-Control": "no-store"},
             )
             await response(scope, receive, send)
             return
 
-        self.starts.append(now)
-        self.active += 1
+        window.starts.append(now)
+        window.active += 1
         try:
             await self.app(scope, receive, send)
         finally:
-            self.active -= 1
+            window.active -= 1
 
 
-app.add_middleware(DiscoverPageLimit)
+app.add_middleware(DiscoverRequestLimit)
+app.add_middleware(_configured_cors)
 
 
 def _is_https(request: Request) -> bool:

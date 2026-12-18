@@ -5,6 +5,7 @@ import hashlib
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from pathlib import Path
 from subprocess import run
 import sys
@@ -17,7 +18,8 @@ from fastapi.testclient import TestClient
 import pytest
 
 from app.discovery import ROOT, site
-from app.discovery_api import catalog
+from app import discovery
+from app.discovery_api import catalog, search_index
 
 TOOLS = ROOT.parents[3] / "recommendations/scripts"
 sys.path.insert(0, str(TOOLS))
@@ -25,17 +27,59 @@ import guide  # noqa: E402
 from build_book_context import valid_isbn  # noqa: E402
 
 
-def test_concurrent_catalog_readers_share_one_copy_per_revision():
+@pytest.mark.parametrize("load", [catalog, search_index])
+def test_concurrent_catalog_readers_share_one_copy_per_revision(load):
     ready = Barrier(8)
 
     def read_catalog(_):
         ready.wait(timeout=5)
-        return catalog(1)
+        return load(1)
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         copies = list(pool.map(read_catalog, range(8)))
     assert all(books is copies[0] for books in copies)
-    assert catalog(2) is not copies[0]
+    assert load(2) is not copies[0]
+
+
+def test_sitemap_refreshes_on_publication_and_skips_head(tmp_path, monkeypatch):
+    data = tmp_path / "data"
+    data.mkdir()
+    manifest = data / "guides.json"
+    manifest.write_text("{}")
+    monkeypatch.setattr(discovery, "ROOT", tmp_path)
+    builds = []
+
+    def build(origin):
+        builds.append(origin)
+        return f"<urls>{len(builds)}</urls>"
+
+    monkeypatch.setattr(discovery, "_guide_xml", build)
+    now = 300.0
+    monkeypatch.setattr(discovery, "monotonic", lambda: now)
+    with TestClient(site) as client:
+        assert client.head("/sitemap-guides.xml").status_code == 200
+        assert not builds
+        for _ in range(2):
+            assert client.get("/sitemap-guides.xml").text == "<urls>1</urls>"
+        # Explicit mtime avoids depending on filesystem timestamp resolution.
+        os.utime(manifest, (1000, 1000))
+        assert client.get("/sitemap-guides.xml").text == "<urls>2</urls>"
+        now += 300
+        assert client.get("/sitemap-guides.xml").text == "<urls>3</urls>"
+
+
+def test_discover_head_checks_book_status_without_rendering(monkeypatch):
+    def unexpected_render(*args):
+        pytest.fail("HEAD should not render the book or listing")
+
+    monkeypatch.setattr(discovery, "book_page", unexpected_render)
+    monkeypatch.setattr(discovery, "listing_page", unexpected_render)
+    with TestClient(site) as client:
+        assert client.head("/").status_code == 200
+        assert client.head("/?book=OL3267304W").status_code == 200
+        missing = client.head("/?book=unknown")
+        assert missing.status_code == 404
+        assert missing.headers["cache-control"] == "no-store"
 
 
 def test_public_catalog_and_native_api_use_the_same_work_and_guides():

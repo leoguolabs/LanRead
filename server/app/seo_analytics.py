@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import threading
 from collections import Counter, deque
 from dataclasses import dataclass, field
@@ -128,18 +129,33 @@ class SEOAnalyticsStore:
         self._load()
 
     def _load(self) -> None:
-        if not self.file_path.exists():
+        if not self.max_events or not self.file_path.exists():
             return
         try:
-            with self.file_path.open("r", encoding="utf-8") as handle:
-                for line in handle:
-                    line = line.strip()
-                    if not line:
-                        continue
-                    try:
-                        self._events.append(json.loads(line))
-                    except json.JSONDecodeError:
-                        continue
+            # Read backwards until the in-memory window is full. Keep partial
+            # lines as bytes because a block boundary can split a UTF-8 character.
+            with self.file_path.open("rb") as handle:
+                position = handle.seek(0, os.SEEK_END)
+                remainder = b""
+                while position > 0:
+                    size = min(position, 128 * 1024)
+                    position -= size
+                    handle.seek(position)
+                    lines = (handle.read(size) + remainder).split(b"\n")
+                    if position:
+                        remainder = lines.pop(0)
+                    for line in reversed(lines):
+                        if not line.strip():
+                            continue
+                        try:
+                            event = json.loads(line)
+                        except (json.JSONDecodeError, UnicodeDecodeError):
+                            continue
+                        if not isinstance(event, dict):
+                            continue
+                        self._events.appendleft(event)
+                        if len(self._events) == self.max_events:
+                            return
         except OSError as exc:
             logger.warning("Failed to load SEO analytics file %s: %s", self.file_path, exc)
 

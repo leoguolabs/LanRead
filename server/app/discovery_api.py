@@ -16,6 +16,7 @@ NO_STORE = {"Cache-Control": "no-store"}
 
 
 _catalog_lock = Lock()
+_search_lock = Lock()
 
 
 def catalog(mtime):
@@ -46,8 +47,14 @@ def normalized(value):
     return "".join(ch for ch in text if not unicodedata.combining(ch))
 
 
-@lru_cache(maxsize=1)
 def search_index(mtime):
+    # Building the search index calls catalog(), so use a separate lock.
+    with _search_lock:
+        return _build_search_index(mtime)
+
+
+@lru_cache(maxsize=1)
+def _build_search_index(mtime):
     return {work: normalized(" ".join([book["title"], book.get("zh", ""), *book["authors"],
                                        *book.get("aliases", [])])) for work, book in catalog(mtime).items()}
 
@@ -72,7 +79,7 @@ def list_books(request):
     mtime = (DATA / "books.json").stat().st_mtime_ns
     books = catalog(mtime)
     manifest = dataset("guides.json")
-    terms = normalized(query).split()
+    terms = list(dict.fromkeys(normalized(query).split()))
     matches = books.keys()
     if ready == "true":
         matches = [work for work in matches if manifest.get(work)]

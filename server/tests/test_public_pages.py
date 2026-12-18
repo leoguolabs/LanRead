@@ -1,3 +1,5 @@
+import asyncio
+import json
 import re
 import xml.etree.ElementTree as ET
 
@@ -5,7 +7,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.config import get_settings
-from app.main import app
+from app.main import DiscoverRequestLimit, app
+from app.seo_analytics import SEOAnalyticsStore
 
 
 @pytest.fixture(autouse=True)
@@ -443,3 +446,65 @@ def test_discover_overload_spares_home_and_native_api(monkeypatch):
         assert client.get("/discover/api/v1/books?limit=1").status_code == 200
         now += 1
         assert client.get("/discover/?ui=en").status_code == 200
+
+
+def test_search_and_sitemaps_have_separate_limits(monkeypatch):
+    monkeypatch.setattr(app, "middleware_stack", None)
+    monkeypatch.setattr("app.main.monotonic", lambda: 100.0)
+    with TestClient(app) as client:
+        for _ in range(6):
+            assert client.head("/discover/sitemap-books.xml").status_code == 200
+        assert client.get("/discover/sitemap-guides.xml").status_code == 503
+        for _ in range(12):
+            assert client.get("/discover/api/v1/books?q=python&limit=1").status_code == 200
+        assert client.get("/discover/api/v1/books?ready=true").status_code == 503
+        assert client.get("/discover/api/v1/books?limit=1").status_code == 200
+        assert client.get("/discover/").status_code == 200
+        assert client.get("/health").status_code == 200
+
+
+def test_cancelled_render_releases_capacity():
+    async def exercise():
+        started = asyncio.Event()
+        finish = asyncio.Event()
+        statuses = []
+
+        async def render(scope, receive, send):
+            started.set()
+            await finish.wait()
+            await send({"type": "http.response.start", "status": 200})
+
+        async def send(message):
+            if message["type"] == "http.response.start":
+                statuses.append(message["status"])
+
+        limited = DiscoverRequestLimit(render)
+        scope = {"type": "http", "method": "GET", "path": "/discover/"}
+        tasks = []
+        for _ in range(4):
+            started.clear()
+            tasks.append(asyncio.create_task(limited(scope, None, send)))
+            await asyncio.wait_for(started.wait(), timeout=2)
+        await limited(scope, None, send)
+        assert statuses == [503]
+        tasks[0].cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await tasks[0]
+        finish.set()
+        await limited(scope, None, send)
+        await asyncio.gather(*tasks[1:])
+        assert statuses == [503, 200, 200, 200, 200]
+
+    asyncio.run(exercise())
+
+
+def test_analytics_loads_latest_valid_events_across_binary_blocks(tmp_path):
+    log = tmp_path / "events.jsonl"
+    first = {"path": "书" * 50000}
+    last = {"path": "/latest"}
+    log.write_bytes(
+        b'{"path":"/old"}\n' + json.dumps(first, ensure_ascii=False).encode()
+        + b'\n\xff\n[]\n\n' + json.dumps(last).encode() + b'\n{"partial"'
+    )
+    store = SEOAnalyticsStore(log, max_events=2)
+    assert list(store._events) == [first, last]
