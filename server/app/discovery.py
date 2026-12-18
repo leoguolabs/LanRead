@@ -847,7 +847,15 @@ def shell(
     for file in ("feed.xml", "manifest.webmanifest"):
         page = page.replace(f'./{file}"', f'./{resource_name(file, language)}"')
     if intro:
-        page = LOADING.sub(lambda _: '<article class="detail">' + intro + "</article>", page)
+        article = f'<article class="detail">{intro}</article>'
+        if params.get("book"):
+            page = LOADING.sub(lambda _: article, page)
+        else:
+            # Keep the localized loading message alongside the static listing.
+            page = LOADING.sub(
+                lambda match: f'<div class="listing-start">{match.group()}{article}</div>',
+                page,
+            )
 
     if description:
         page = META_DESCRIPTION.sub(

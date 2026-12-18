@@ -382,7 +382,8 @@ def test_discover_book_and_listing_pages_render_full_ssr_seo_signals_and_tiered_
         # Listing & topic pages must render SSR books instead of blank loading shell
         home_resp = client.get("/discover/?ui=en")
         assert home_resp.status_code == 200
-        assert 'class="loading"' not in home_resp.text
+        assert '<div class="listing-start"><p role="status" class="loading"' in home_resp.text
+        assert 'class="listing-start"' not in book_resp.text
         assert 'class="ssr-guides"' in home_resp.text
         assert 'class="ssr-book-list"' in home_resp.text
         assert 'class="ssr-topics"' in home_resp.text

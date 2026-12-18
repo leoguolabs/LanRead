@@ -1014,7 +1014,6 @@ async function render({ scroll = false } = {}) {
     p = query(),
     id = p.get("book");
   const view = collectionView(p);
-  if (scroll) window.scrollTo(0, 0);
   try {
     await footerReady;
     await setLanguage(p.get("ui"), ticket);
@@ -1121,6 +1120,8 @@ async function render({ scroll = false } = {}) {
     activeReader = null;
     main.innerHTML = `<section class="panel"><h1>${t("loadError")}</h1><p>${t("checkConnection")}</p>${button(msg("retry"), "retry")}</section>`;
   }
+  // Keep the current page in place until its replacement is on screen.
+  if (scroll) window.scrollTo(0, 0);
 }
 function go(href, state = null) {
   history.pushState(state, "", href);

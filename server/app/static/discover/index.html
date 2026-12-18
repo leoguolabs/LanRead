@@ -16,7 +16,19 @@
 <link rel="stylesheet" href="./shelf.css?v=16">
 <link rel="stylesheet" href="./site-footer.css?v=2">
 <script src="./site-theme.js?v=1"></script>
-<script type="module" src="./shelf.js?v=19"></script>
+<style>
+  html.shelf-enabled .listing-start > article,
+  html:not(.shelf-enabled) .listing-start > .loading {
+    display: none;
+  }
+</style>
+<script type="module" id="shelf-module" src="./shelf.js?v=20"></script>
+<script>
+  document.documentElement.classList.add("shelf-enabled");
+  document.getElementById("shelf-module").addEventListener("error", () => {
+    document.documentElement.classList.remove("shelf-enabled");
+  });
+</script>
 </head>
 <body data-official-base="https://isla-reader.top">
 <a class="skip" href="#main" data-copy="skip">跳到书目</a>
