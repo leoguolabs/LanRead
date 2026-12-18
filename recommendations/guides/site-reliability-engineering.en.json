@@ -4,7 +4,6 @@
   "title": "Site Reliability Engineering",
   "language": "en",
   "edition": "Betsy Beyer et al., Site Reliability Engineering, Google online edition",
-  "basis": "source",
   "summary": "An alert wakes an engineer in the middle of the night. The service comes back, but the next incident may grow from the same manual procedure, an unchecked configuration or a retry intended to help. In this book, Google engineers describe how they operated large services and what they learned when automation, releases or recovery went wrong.\n\nSRE teams care about keeping a service running today and making it easier to run tomorrow. The authors explore service-level objectives and error budgets, monitoring that reflects user experience, incident response and blameless reviews. Chapters on load balancing, data integrity, scheduling and capacity planning bring those ideas into specific systems.\n\nMany tools, organizational practices and figures reflect Google's environment when the book was written. The useful question is what constraints shaped each decision, and how those constraints compare with the needs and risks of your own service.",
   "keyPoints": [
     "Service-level objectives and error budgets give teams a shared way to discuss reliability and release pace.",

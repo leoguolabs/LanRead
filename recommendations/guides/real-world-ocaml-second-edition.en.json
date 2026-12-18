@@ -4,7 +4,6 @@
   "language": "en",
   "title": "Real World OCaml",
   "edition": "Second edition, October 2022, by Yaron Minsky and Anil Madhavapeddy, with named chapter contributors. This guide is based on the complete author-hosted online edition.",
-  "basis": "source",
   "summary": "Type three lines. The first says “Good morning”. So does the second. Put a period at the end of the third. How many times did the most common line occur?\n\nIn chapter four a little program reads one line at a time, keeps a tally and prints the ten most frequent lines. A list makes a perfectly good ledger until you have to hunt through thousands of different entries to find the one you want. You’d like to change how you keep the books. Will the person who wrote the printing code have to help?\n\nHang on to that question. In the first few chapters you’ll pull lists apart, read the types the compiler gives you and tuck a counter inside a module. When you get to maps and hash tables, try changing the brief. Now you have to keep yesterday’s version of the ledger available for inspection. Would you make the same choice?\n\nBy the end you can follow a few lines of your own code into the compiler. The October 2022 second edition uses Base, Core and OCaml 4.13 extensively. Check the version you’re using before borrowing the setup instructions or relying on details of the runtime.",
   "keyPoints": [
     "What should a function that takes the first item of a list hand back if there isn’t one?",

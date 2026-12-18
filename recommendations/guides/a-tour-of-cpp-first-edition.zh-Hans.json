@@ -4,7 +4,6 @@
   "language": "zh-Hans",
   "title": "C++ 语言导览",
   "edition": "Bjarne Stroustrup, A Tour of C++, Addison-Wesley, first printing September 2013, copyright 2014, ISBN 9780321958310; C++11-era first edition.",
-  "basis": "source",
   "summary": "你给 Vector 写好了析构函数。它出了作用域，自己就会把数组收拾干净。现在复制一份 Vector，如果跟着复制过去的只有长度和指针，两个对象临走时打算收拾的，会不会是同一块内存？\n\n斯特劳斯特鲁普把这本书比作带人游览一座城市。要是只挑一条路走，可以一路跟着这个 Vector。看它怎么接手一份资源，怎么把副本交给别人，又在什么情况下索性把自己手里的那份转交出去。走完这条路，回头再逛标准库，许多设计就有了来由。\n\n这趟导览写给有编程经验的人，书中的代码以 C++11 为背景。有两种“今天看起来不对”要分清。字符计数的例子当年就有错，作者已在勘误中确认。书里说标准库没有 `make_unique`，放在当时却完全正确。它到了 C++14 才加入，语言层面的 concepts 更要等到 C++20。",
   "keyPoints": [
     "从手写的 Vector 读到标准库的 `vector`，比较哪些工作可以交给库来做。",

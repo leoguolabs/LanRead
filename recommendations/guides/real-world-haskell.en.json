@@ -4,7 +4,6 @@
   "title": "Real World Haskell",
   "edition": "Bryan O'Sullivan, John Goerzen and Don Stewart, author-hosted prepublication review draft, 30 August 2008.",
   "language": "en",
-  "basis": "source",
   "summary": "What can a function's type tell you about whether it touches a file? Why might a modest-looking list keep a large amount of memory alive? This book follows those questions into real programs, from text processing and JSON to databases, networking and concurrency.\n\nThe authors keep asking what happens at the edges: how errors travel, when a resource is released, and how two threads coordinate. Types, laziness and pure functions become tools for reasoning about those situations rather than vocabulary to memorize.\n\nThe examples use older Haskell tools and libraries, and a few contain mistakes. Check current documentation and test code before applying an idea.",
   "keyPoints": [
     "What can a type signature tell us, and what can it not guarantee?",

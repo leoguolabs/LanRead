@@ -4,7 +4,6 @@
   "language": "en",
   "title": "The Elements of Computing Systems: Building a Modern Computer from First Principles",
   "edition": "Noam Nisan and Shimon Schocken, MIT Press, second edition, 2021. Based on the complete text, appendices and figures.",
-  "basis": "source",
   "summary": "Hold down a key and the screen goes black. Let go and it clears. This little program has only two pictures to show you, yet it puts the gates, memory and processor you build to work. Suppose the bottom half stubbornly stays white. Which instruction would you check first?\n\nNisan and Schocken start you off with NAND. By the time you've wired up adders and registers and put together a working Hack computer, there's still the small matter of getting it to run a program you've written. Pick one line of Jack. Follow the compiler as it turns the line into virtual machine commands, the translator as it writes assembly and the assembler as it reduces the last familiar names to bits.\n\nBring some programming experience and time to work through the twelve projects in the simulators. Hack is small enough for one person to see the whole thing. Even the operating system fits into a handful of services. By the end you can follow a single uncooperative pixel all the way back to a wire you connected yourself.",
   "keyPoints": [
     "Give the same signal to both inputs of a NAND gate. You've just built a part you'll need for arithmetic, memory and the CPU.",

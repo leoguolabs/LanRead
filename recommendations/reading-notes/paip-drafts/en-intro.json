@@ -1,0 +1,11 @@
+{
+  "title": "Paradigms of Artificial Intelligence Programming",
+  "summary": "How can a computer plan an action, interpret a sentence, or choose a move in Othello? Peter Norvig begins with programs that handle simple cases, then uses counterexamples and debugging to improve their representations and search. Common Lisp is both a practical tool and a way to explore the design choices.\n\nThe book starts with Lisp and a random sentence generator, then builds planners, pattern matchers, symbolic algebra, Prolog, an expert system and an Othello player. A monkey reaching for bananas, an ambiguous sentence and a game position show both what the programs can do and where they fail. The closing chapters turn to Scheme, compilation and troubleshooting.\n\nThe book reflects the technology and experiments of its 1992 setting; its timings and descriptions of language ecosystems are not present-day measurements. Medical cases are teaching examples, not clinical advice.",
+  "keyPoints": [
+    "Begin with a working simple program and use counterexamples and debugging to understand each improvement.",
+    "Compare rules, search, logic variables and canonical forms to see how representation changes a problem.",
+    "Follow the limitations: goals can conflict, sentences can have several parses and expert-system certainty factors are not probabilities.",
+    "Read performance results in the context of the author's machines and benchmarks, alongside the cost of preserving correctness.",
+    "Use the Scheme, compiler and troubleshooting chapters to trace how language design and implementation affect behavior."
+  ]
+}

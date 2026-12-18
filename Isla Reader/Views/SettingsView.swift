@@ -34,16 +34,17 @@ struct SettingsView: View {
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(NSLocalizedString("settings.profile.title", comment: ""))
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(LanReadColors.ink)
                                 Text(resolvedProfileDisplayName)
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(LanReadColors.secondary)
                                     .lineLimit(1)
                             }
                         }
                     }
                     .accessibilityIdentifier("settings.profile")
                 }
+                .listRowBackground(LanReadColors.surface)
 
                 // Language
                 Section(NSLocalizedString("settings.language", comment: "")) {
@@ -77,6 +78,7 @@ struct SettingsView: View {
                         .accessibilityIdentifier("settings.translation.picker")
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 // Reading Settings
                 Section(NSLocalizedString("reading.settings.title", comment: "")) {
@@ -98,10 +100,10 @@ struct SettingsView: View {
                         settingsRowLeading(systemImage: "arrow.up.arrow.down") {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(NSLocalizedString("settings.highlight_sort.title", comment: ""))
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(LanReadColors.ink)
                                 Text(highlightSortSubtitle)
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(LanReadColors.secondary)
                             }
                         }
                     }
@@ -112,11 +114,12 @@ struct SettingsView: View {
                                 Text(NSLocalizedString("settings.ai_ad_notice", comment: ""))
                                 Text(NSLocalizedString("settings.ai_ad_notice.description", comment: ""))
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(LanReadColors.secondary)
                             }
                         }
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 // Data & Sync
                 Section(NSLocalizedString("settings.data_and_sync", comment: "")) {
@@ -127,7 +130,7 @@ struct SettingsView: View {
 
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(NSLocalizedString("notion.connect", comment: ""))
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(LanReadColors.ink)
                                 notionConnectionSubtitle
                             }
 
@@ -143,6 +146,7 @@ struct SettingsView: View {
                         )
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
 
                 Section(NSLocalizedString("settings.ai_privacy.section", comment: "")) {
                     Button(action: {
@@ -153,23 +157,23 @@ struct SettingsView: View {
                         settingsRowLeading(systemImage: "shield.lefthalf.filled") {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(NSLocalizedString("settings.ai_privacy.manage_title", comment: ""))
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(LanReadColors.ink)
                                 Text(aiPermissionStatusText)
                                     .font(.caption)
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(LanReadColors.secondary)
                             }
                         }
                     }
 
                     HStack(spacing: settingsRowIconSpacing) {
                         Image(systemName: "building.2")
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                             .frame(width: settingsRowIconWidth, alignment: .center)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(NSLocalizedString("settings.ai_privacy.provider_label", comment: ""))
                             Text(aiProviderDisplayText)
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         }
                     }
 
@@ -180,6 +184,7 @@ struct SettingsView: View {
                         )
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 // Notifications
                 Section(NSLocalizedString("settings.notifications", comment: "")) {
@@ -210,10 +215,11 @@ struct SettingsView: View {
                             Text(NSLocalizedString("settings.daily_goal", comment: ""))
                             Spacer()
                             Text("\(appSettings.dailyReadingGoal) \(NSLocalizedString("common.minutes", comment: ""))")
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         }
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 // About
                 Section(NSLocalizedString("settings.about", comment: "")) {
@@ -232,9 +238,10 @@ struct SettingsView: View {
                         Spacer()
                         Text(verbatim: AppUpdatePromptCoordinator.currentAppVersion())
                             .accessibilityIdentifier("settings.version")
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 // Support
                 Section(NSLocalizedString("settings.support", comment: "")) {
@@ -252,7 +259,9 @@ struct SettingsView: View {
                         )
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
             }
+            .lanReadList()
             .navigationTitle(NSLocalizedString("tab.settings", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
@@ -370,7 +379,7 @@ struct SettingsView: View {
     private func settingsRowLabel(_ title: String, systemImage: String) -> some View {
         settingsRowLeading(systemImage: systemImage) {
             Text(title)
-                .foregroundColor(.primary)
+                .foregroundColor(LanReadColors.ink)
         }
     }
 
@@ -380,7 +389,7 @@ struct SettingsView: View {
     ) -> some View {
         HStack(spacing: settingsRowIconSpacing) {
             Image(systemName: systemImage)
-                .foregroundColor(.accentColor)
+                .foregroundColor(LanReadColors.accent)
                 .frame(width: settingsRowIconWidth, alignment: .center)
             content()
         }
@@ -403,15 +412,15 @@ struct SettingsView: View {
         case .connected(let workspaceName):
             Text(workspaceName)
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
         case .connecting:
             Text(NSLocalizedString("notion.connection.connecting", comment: ""))
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
         case .disconnected:
             Text(NSLocalizedString("notion.connection.disconnected", comment: ""))
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
         case .error(let message):
             Text(message)
                 .font(.caption)
@@ -425,16 +434,16 @@ struct SettingsView: View {
         switch notionSessionManager.connectionState {
         case .connected:
             Image(systemName: "checkmark.circle.fill")
-                .foregroundColor(.green)
+                .foregroundColor(LanReadColors.success)
         case .connecting:
             ProgressView()
                 .controlSize(.small)
         case .error:
             Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundColor(.orange)
+                .foregroundColor(LanReadColors.warning)
         case .disconnected:
             Image(systemName: "chevron.right")
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
                 .font(.caption)
         }
     }
@@ -483,19 +492,10 @@ private struct SettingsProfileAvatarView: View {
             } else {
                 ZStack {
                     Circle()
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color(red: 0.41, green: 0.57, blue: 0.94),
-                                    Color(red: 0.29, green: 0.44, blue: 0.84)
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
+                        .fill(LanReadColors.accent)
                     Text(initialLetter)
                         .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.paper)
                 }
             }
         }
@@ -503,7 +503,7 @@ private struct SettingsProfileAvatarView: View {
         .clipShape(Circle())
         .overlay(
             Circle()
-                .stroke(Color.white.opacity(0.65), lineWidth: 1)
+                .stroke(LanReadColors.rule, lineWidth: 1)
         )
         .shadow(color: Color.black.opacity(0.14), radius: 3, x: 0, y: 1)
     }
@@ -548,6 +548,7 @@ struct ReadingSettingsView: View {
                     .pickerStyle(MenuPickerStyle())
                 }
             }
+            .listRowBackground(LanReadColors.surface)
             
             Section(NSLocalizedString("settings.typography.title", comment: "")) {
                 VStack(alignment: .leading, spacing: 8) {
@@ -555,7 +556,7 @@ struct ReadingSettingsView: View {
                         Text(NSLocalizedString("settings.typography.line_spacing", comment: ""))
                         Spacer()
                         Text(String(format: "%.1f", appSettings.lineSpacing))
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                     
                     Slider(
@@ -563,7 +564,7 @@ struct ReadingSettingsView: View {
                         in: AppSettings.lineSpacingRange,
                         step: AppSettings.lineSpacingStep
                     )
-                        .accentColor(.blue)
+                        .tint(LanReadColors.accent)
                 }
                 
                 VStack(alignment: .leading, spacing: 8) {
@@ -571,7 +572,7 @@ struct ReadingSettingsView: View {
                         Text(NSLocalizedString("settings.typography.page_margins", comment: ""))
                         Spacer()
                         Text("\(Int(appSettings.pageMargins))pt")
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                     
                     Slider(
@@ -579,9 +580,10 @@ struct ReadingSettingsView: View {
                         in: AppSettings.pageMarginsRange,
                         step: AppSettings.pageMarginsStep
                     )
-                        .accentColor(.blue)
+                        .tint(LanReadColors.accent)
                 }
             }
+            .listRowBackground(LanReadColors.surface)
             
             Section(NSLocalizedString("settings.preview", comment: "")) {
                 VStack(alignment: .leading, spacing: 12) {
@@ -593,11 +595,13 @@ struct ReadingSettingsView: View {
                         .lineSpacing(appSettings.lineSpacing * 4)
                         .padding(.horizontal, appSettings.pageMargins / 2)
                         .padding(.vertical, 12)
-                        .background(Color(.systemGray6))
+                        .background(LanReadColors.surface)
                         .cornerRadius(8)
                 }
             }
+            .listRowBackground(LanReadColors.surface)
         }
+        .lanReadList()
         .navigationTitle(NSLocalizedString("settings.reading_preferences", comment: ""))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -619,14 +623,14 @@ struct ThemeSettingsView: View {
                             
                             Text(themeDescription(theme))
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         }
                         
                         Spacer()
                         
                         if appSettings.theme == theme {
                             Image(systemName: "checkmark")
-                                .foregroundColor(.accentColor)
+                                .foregroundColor(LanReadColors.accent)
                                 .fontWeight(.semibold)
                         }
                     }
@@ -636,12 +640,13 @@ struct ThemeSettingsView: View {
                     }
                 }
             }
+            .listRowBackground(LanReadColors.surface)
             
             Section(NSLocalizedString("settings.theme.preview", comment: "")) {
                 VStack(spacing: 16) {
                     HStack {
                         Circle()
-                            .fill(Color.primary)
+                            .fill(LanReadColors.ink)
                             .frame(width: 20, height: 20)
                         
                         Text(NSLocalizedString("settings.theme.primary_text_color", comment: ""))
@@ -652,33 +657,35 @@ struct ThemeSettingsView: View {
                     
                     HStack {
                         Circle()
-                            .fill(Color.secondary)
+                            .fill(LanReadColors.secondary)
                             .frame(width: 20, height: 20)
                         
                         Text(NSLocalizedString("settings.theme.secondary_text_color", comment: ""))
                             .font(.body)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                         
                         Spacer()
                     }
                     
                     HStack {
                         Circle()
-                            .fill(Color.accentColor)
+                            .fill(LanReadColors.accent)
                             .frame(width: 20, height: 20)
                         
                         Text(NSLocalizedString("settings.theme.accent_color", comment: ""))
                             .font(.body)
-                            .foregroundColor(.accentColor)
+                            .foregroundColor(LanReadColors.accent)
                         
                         Spacer()
                     }
                 }
                 .padding()
-                .background(Color(.systemGray6))
+                .background(LanReadColors.surface)
                 .cornerRadius(12)
             }
+            .listRowBackground(LanReadColors.surface)
         }
+        .lanReadList()
         .navigationTitle(NSLocalizedString("settings.theme.appearance", comment: ""))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -708,11 +715,11 @@ struct HighlightSortSettingsView: View {
                 ForEach(HighlightSortMode.allCases, id: \.rawValue) { mode in
                     HStack {
                         Text(mode.displayName)
-                            .foregroundColor(.primary)
+                            .foregroundColor(LanReadColors.ink)
                         Spacer()
                         if appSettings.highlightSortMode == mode {
                             Image(systemName: "checkmark")
-                                .foregroundColor(.accentColor)
+                                .foregroundColor(LanReadColors.accent)
                                 .fontWeight(.semibold)
                         }
                     }
@@ -722,7 +729,9 @@ struct HighlightSortSettingsView: View {
                     }
                 }
             }
+            .listRowBackground(LanReadColors.surface)
         }
+        .lanReadList()
         .navigationTitle(NSLocalizedString("settings.highlight_sort.title", comment: ""))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -750,32 +759,34 @@ struct DataManagementView: View {
                 Section(NSLocalizedString("settings.data.export_section", comment: "")) {
                     Button(action: { showingExportView = true }) {
                         Label(NSLocalizedString("settings.export.all_data_button", comment: ""), systemImage: "square.and.arrow.up")
-                            .foregroundColor(.blue)
+                            .foregroundColor(LanReadColors.accent)
                     }
 
                     Text(NSLocalizedString("export.all_data.description", comment: ""))
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 Section(NSLocalizedString("settings.data.import_section", comment: "")) {
                     Button(action: { showingImportPicker = true }) {
                         Label(NSLocalizedString("settings.import.reading_data", comment: ""), systemImage: "square.and.arrow.down")
-                            .foregroundColor(.blue)
+                            .foregroundColor(LanReadColors.accent)
                     }
                     .disabled(isImporting)
                     
                     if let importSummary {
                         Text(importSummary)
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                     
                     if isImporting {
                         ProgressView(NSLocalizedString("import.reading_data.in_progress", comment: ""))
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 Section(NSLocalizedString("settings.storage_management", comment: "")) {
                     HStack {
@@ -785,18 +796,18 @@ struct DataManagementView: View {
                             HStack(spacing: 8) {
                                 ProgressView()
                                 Text(NSLocalizedString("cache.status.clearing", comment: ""))
-                                    .foregroundColor(.secondary)
+                                    .foregroundColor(LanReadColors.secondary)
                             }
                         } else {
                             Text(cacheStatusText)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         }
                     }
                     
                     Button(action: clearCache) {
                         HStack {
                             Label(NSLocalizedString("settings.cache.clear", comment: ""), systemImage: "trash")
-                                .foregroundColor(.orange)
+                                .foregroundColor(LanReadColors.warning)
                             if isClearingCache {
                                 Spacer()
                                 ProgressView()
@@ -805,6 +816,7 @@ struct DataManagementView: View {
                     }
                     .disabled(isClearingCache || isCalculatingCache)
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 Section(NSLocalizedString("settings.danger_zone", comment: "")) {
                     Button(action: { showingClearDataAlert = true }) {
@@ -819,7 +831,9 @@ struct DataManagementView: View {
                     }
                     .disabled(isClearingAllData || isClearingCache || isCalculatingCache || isImporting)
                 }
+                .listRowBackground(LanReadColors.surface)
             }
+            .lanReadList()
             .navigationTitle(NSLocalizedString("settings.data_management", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -1037,7 +1051,7 @@ struct ExportDataView: View {
                 
                 Image(systemName: "square.and.arrow.up.circle")
                     .font(.system(size: 60))
-                    .foregroundColor(.blue)
+                    .foregroundColor(LanReadColors.accent)
                 
                 VStack(spacing: 8) {
                     Text(NSLocalizedString("settings.export.all_data_button", comment: ""))
@@ -1046,13 +1060,13 @@ struct ExportDataView: View {
                     
                     Text(NSLocalizedString("export.all_data.description", comment: ""))
                         .font(.body)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .multilineTextAlignment(.center)
                 }
                 
                 Text(NSLocalizedString("export.notice.without_books", comment: ""))
                     .font(.footnote)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                     .multilineTextAlignment(.center)
                 
                 if isExporting {
@@ -1069,7 +1083,7 @@ struct ExportDataView: View {
                         
                         Text(exportURL.lastPathComponent)
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                             .multilineTextAlignment(.center)
                     }
                 }
@@ -1077,10 +1091,10 @@ struct ExportDataView: View {
                 Button(action: startExport) {
                     Text(NSLocalizedString("settings.export.start", comment: ""))
                         .font(.headline)
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.paper)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.blue)
+                        .background(LanReadColors.accent)
                         .cornerRadius(12)
                 }
                 .disabled(isExporting)
@@ -1088,6 +1102,7 @@ struct ExportDataView: View {
                 Spacer()
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("settings.export.all_data_button", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -1158,28 +1173,29 @@ struct AboutView: View {
                     Text("\(NSLocalizedString("app.version", comment: "")) \(AppUpdatePromptCoordinator.currentAppVersion())")
                         .accessibilityIdentifier("about.version")
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
                 
                 Text(NSLocalizedString("app.tagline", comment: ""))
                     .font(.body)
                     .multilineTextAlignment(.center)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                     .padding(.horizontal)
                 
                 VStack(spacing: 16) {
                     Text(NSLocalizedString("app.copyright", comment: "App copyright"))
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                     
                     Text(NSLocalizedString("app.about.subtitle", comment: ""))
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
                 
                 Spacer()
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("settings.about", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -1227,7 +1243,7 @@ private struct NotionWorkspaceIconView: View {
             Text(icon)
                 .font(.system(size: size * 0.7))
                 .frame(width: size, height: size)
-                .background(Color(.secondarySystemBackground))
+                .background(LanReadColors.selection)
                 .clipShape(RoundedRectangle(cornerRadius: size * 0.25, style: .continuous))
         } else {
             fallbackIcon
@@ -1272,7 +1288,7 @@ struct NotionAuthView: View {
 
                     Text(NSLocalizedString("notion.auth.description", comment: ""))
                         .font(.body)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal)
                 }
@@ -1285,10 +1301,10 @@ struct NotionAuthView: View {
                         Text(authorizationButtonTitle)
                     }
                     .font(.headline)
-                    .foregroundColor(.white)
+                    .foregroundColor(LanReadColors.paper)
                     .frame(maxWidth: .infinity)
                     .padding()
-                    .background(isAuthorizationButtonDisabled ? Color.gray : Color.blue)
+                    .background(isAuthorizationButtonDisabled ? LanReadColors.secondary : LanReadColors.accent)
                     .cornerRadius(12)
                 }
                 .disabled(isAuthorizationButtonDisabled)
@@ -1305,7 +1321,7 @@ struct NotionAuthView: View {
                 VStack(spacing: 8) {
                     Text(NSLocalizedString("notion.auth.privacy_notice", comment: ""))
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .multilineTextAlignment(.center)
 
                     Link(destination: privacyPolicyURL) {
@@ -1319,6 +1335,7 @@ struct NotionAuthView: View {
                 Spacer()
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("notion.sync.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -1408,21 +1425,21 @@ struct NotionAuthView: View {
                 VStack(spacing: 12) {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: 50))
-                        .foregroundColor(.green)
+                        .foregroundColor(LanReadColors.success)
 
                     Text(NSLocalizedString("notion.init.status.completed", comment: ""))
                         .font(.headline)
-                        .foregroundColor(.green)
+                        .foregroundColor(LanReadColors.success)
 
                     HStack(spacing: 8) {
                         NotionWorkspaceIconView(iconValue: notionSessionManager.workspaceIcon, size: 20)
                         Text(String(format: NSLocalizedString("notion.connection.current_workspace", comment: ""), workspaceName))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                 }
                 .padding()
-                .background(Color.green.opacity(0.1))
+                .background(LanReadColors.success.opacity(0.1))
                 .cornerRadius(12)
             } else {
                 VStack(spacing: 12) {
@@ -1430,20 +1447,20 @@ struct NotionAuthView: View {
                         ProgressView()
                         Text(NSLocalizedString("notion.init.loading_pages", comment: ""))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     } else if isCreatingDatabase {
                         ProgressView()
                         Text(NSLocalizedString("notion.init.creating_database", comment: ""))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     } else {
                         Image(systemName: "list.bullet.rectangle")
                             .font(.system(size: 24))
-                            .foregroundColor(.blue)
+                            .foregroundColor(LanReadColors.accent)
 
                         Text(NSLocalizedString("notion.init.status.pending", comment: ""))
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                             .multilineTextAlignment(.center)
 
                         Button(action: { fetchParentPages(force: true) }) {
@@ -1452,11 +1469,13 @@ struct NotionAuthView: View {
                                 .fontWeight(.semibold)
                         }
                         .buttonStyle(.borderedProminent)
+                        .foregroundStyle(LanReadColors.paper)
+                        .tint(LanReadColors.accent)
                     }
                 }
                 .padding()
                 .frame(maxWidth: .infinity)
-                .background(Color.blue.opacity(0.08))
+                .background(LanReadColors.accent.opacity(0.08))
                 .cornerRadius(12)
             }
         case .connecting:
@@ -1464,20 +1483,20 @@ struct NotionAuthView: View {
                 ProgressView()
                 Text(NSLocalizedString("notion.connection.connecting", comment: ""))
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
             }
         case .error(let message):
             VStack(spacing: 8) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .font(.system(size: 26))
-                    .foregroundColor(.orange)
+                    .foregroundColor(LanReadColors.warning)
                 Text(message)
                     .font(.caption)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.red)
             }
             .padding()
-            .background(Color.orange.opacity(0.1))
+            .background(LanReadColors.warning.opacity(0.1))
             .cornerRadius(12)
         case .disconnected:
             EmptyView()
@@ -1669,17 +1688,17 @@ private struct NotionParentPagePickerView: View {
                         ProgressView()
                         Text(NSLocalizedString("notion.init.loading_pages", comment: ""))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if pages.isEmpty {
                     VStack(spacing: 12) {
                         Image(systemName: "tray")
                             .font(.system(size: 26))
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                         Text(NSLocalizedString("notion.init.page.empty", comment: ""))
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
@@ -1689,12 +1708,12 @@ private struct NotionParentPagePickerView: View {
                                 NotionWorkspaceIconView(iconValue: page.icon, size: 24)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(page.title)
-                                        .foregroundColor(.primary)
+                                        .foregroundColor(LanReadColors.ink)
                                         .lineLimit(1)
                                     if let subtitle = page.subtitle, !subtitle.isEmpty {
                                         Text(subtitle)
                                             .font(.caption2)
-                                            .foregroundColor(.secondary)
+                                            .foregroundColor(LanReadColors.secondary)
                                             .lineLimit(1)
                                     }
                                 }
@@ -1704,15 +1723,18 @@ private struct NotionParentPagePickerView: View {
                                 } else {
                                     Image(systemName: "chevron.right")
                                         .font(.caption)
-                                        .foregroundColor(.secondary)
+                                        .foregroundColor(LanReadColors.secondary)
                                 }
                             }
                             .contentShape(Rectangle())
                         }
                         .disabled(isSubmitting)
+                        .listRowBackground(LanReadColors.surface)
                     }
+                    .scrollContentBackground(.hidden)
                 }
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("notion.init.pick_page.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -1734,7 +1756,7 @@ private struct NotionParentPagePickerView: View {
             .safeAreaInset(edge: .top) {
                 Text(NSLocalizedString("notion.init.pick_page.description", comment: ""))
                     .font(.footnote)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal)

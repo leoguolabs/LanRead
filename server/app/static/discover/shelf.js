@@ -233,14 +233,18 @@ function coverCredit(b, className) {
   if (!artwork?.page?.startsWith("https://") || !artwork.credit) return "";
   return `<a class="${className}" href="${esc(artwork.page)}" target="_blank" rel="noopener noreferrer">${esc(artwork.credit)}</a>`;
 }
-function card(b) {
+function saveButton(b) {
   const saved = !!profile.marks[b.id];
+  return `<button class="card-mark" type="button" data-save="${b.id}" aria-pressed="${saved}"
+    aria-label="${t(saved ? "removeFromShelf" : "addToShelf", { title: title(b) })}">${saved ? "✓" : "+"}</button>`;
+}
+function card(b) {
   return `<article class="card"><a class="card-main" href="${workLink(b.id)}">
     ${bookCover(b)}
     <div class="card-info"><h3>${esc(title(b))}</h3><p class="author">${esc(b.authors.join(" · "))}</p>
     <div class="card-stats"><p class="metrics">${esc(recommendationCounts(b))}</p>${catalog.guides[b.id] ? `<span class="ready">${t("guideAvailable")} ↗</span>` : ""}</div></div></a>
     ${b.coverArtwork?.credit === "Google Books" ? coverCredit(b, "card-cover-credit") : ""}
-    <button class="card-mark" type="button" data-save="${b.id}" aria-label="${t(saved ? "removeFromShelf" : "addToShelf", { title: title(b) })}" aria-pressed="${saved}">${saved ? "✓" : "+"}</button></article>`;
+    ${saveButton(b)}</article>`;
 }
 const cardGrid = (books) =>
   `<div class="cards">${books.map(card).join("")}</div>`;
@@ -250,7 +254,7 @@ function searchBox(p) {
 function rail(view, p) {
   const item = (v, active = view === v) =>
     `<a href="${link({ view: v })}" ${active ? 'aria-current="page"' : ""}>${esc(viewName(v))}</a>`;
-  return `<aside class="rail"><details ${innerWidth > 650 ? "open" : ""}><summary>${t("navLists")}</summary>
+  return `<aside class="rail"><details ${innerWidth > 650 || view === "map" ? "open" : ""}><summary>${t("navLists")}</summary>
     ${["quarterly", "annual", "ready", "best", "recommended", "top", "rising", "lindy", "debated", "underrated", "explore"].map((v) => item(v)).join("")}
     <h3>${t("navMore")}</h3>${["trends", "map", "shelf", "personal"].map((v) => item(v)).join("")}</details>
     <details ${innerWidth > 650 || view === "topic" ? "open" : ""}><summary>${t("view.topic")}</summary>${catalog.meta.topics.map((topic) =>
@@ -374,6 +378,17 @@ function guideLanguageNote(version) {
   return version.lang !== locale && !version.versions[locale]
     ? `<small>${t("guideFallback", { language: localizedLanguageName(version.lang) })}</small>` : "";
 }
+function guideRights(b, language, read, chapterTitle) {
+  const email = "support@isla-reader.top";
+  const page = new URL(link({ book: b.id, lang: language, read }), location.href);
+  const subject = `${msg("guideRightsReport")} · ${title(b)}`.replace(/[\r\n]/g, " ");
+  const body = [title(b), b.authors.join(", "), chapterTitle, page.href].filter(Boolean).join("\r\n");
+  const mail = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `<div class="guide-rights" data-nosnippet>
+    <p>${t("guideRightsNotice")} ${t("guideRightsRequest")}</p>
+    <a href="${esc(mail)}">${t("guideRightsReport")} · ${email}</a>
+  </div>`;
+}
 function readerSettingsDialog() {
   return `<dialog class="reader-settings" aria-labelledby="reader-settings-title">
     <form method="dialog">
@@ -441,6 +456,7 @@ function guideReader(b, guide, selection, p, saved = false) {
         <span class="reader-running-title" lang="${lang}">${esc(guide.title)}</span><span class="reader-chapter">${progress}</span></div>
       <div class="reader-sheet"><article class="reader-pages" aria-label="${esc(pageTitle)}" tabindex="-1">
         ${saved ? `<p role="status">${t("savedEdition")}</p>` : ""}<h1 lang="${lang}">${esc(pageTitle)}</h1>${sections}
+        ${guideRights(b, selection.lang, chapter ? idx + 1 : "overview", chapter?.chapterTitle)}
       </article></div>
       <nav class="reader-pager" aria-label="${t("pagination")}" style="--chapter-progress: ${chapter ? (idx + 1) / guide.chapters.length * 100 : 0}%">
         <button type="button" data-turn="-1" aria-keyshortcuts="ArrowLeft PageUp Shift+Space"><span aria-hidden="true">←</span> ${t("prevPage")}</button>
@@ -731,7 +747,8 @@ async function bookDetail(b, p, note, rankingRows) {
     <div class="shelf-strip"><div class="shelf-controls">${readingControls(b)}</div>
     <div class="share-tools">${button(msg("copyLink"), "share-book")}${button(msg("saveCard"), "share-card")}</div></div>
     ${bookSynopsis(b, bibliography, note)}
-    ${version ? `<section class="panel"><h2>${t("guidesHeading")}</h2><div class="actions">${read}</div>${guideLinks(b, version, p)}</section>` : `<p class="guide-note">${t("guidePending")}</p>`}
+    ${version ? `<section class="panel"><h2>${t("guidesHeading")}</h2><div class="actions">${read}</div>
+      ${guideLinks(b, version, p)}${guideRights(b, version.lang)}</section>` : `<p class="guide-note">${t("guidePending")}</p>`}
     ${rankingRows.length ? `<section class="panel ranking-comments"><h2>${t(activePeriod() + "Count", { count: fmt(rankingReaders.size) })}</h2>
       ${rankingUpdated()}${rankingRows.map(commentQuote).join("")}</section>` : ""}
     <section class="community-counts"><h2>${t("hnShelf")}</h2>${b.snapshotDate ? `<p class="caption">${t("feedDescription", { date: b.snapshotDate })}</p>` : ""}<div class="number-row">${stat(b.recommendations, "explicitlyRecommended")}${stat(b.readers, "readers")}${stat(b.mentions, "mentions")}${stat(b.score, "score")}</div></section>
@@ -947,54 +964,130 @@ async function trendView(p) {
     <section class="panel"><h2>${t("topicPopularity")}</h2><details class="heatmap"><summary>${t("compareTopics")}</summary><div class="table-scroll" tabindex="0"><table><caption>${t("topicPerThousand")}</caption><thead><tr><th>${t("topic")}</th>${heat.years.map((yr) => `<th scope="col">${yr}</th>`).join("")}</tr></thead><tbody>${heatRows}</tbody></table></div></details><div class="toolbar"><select id="trend-topic" aria-label="${t("topic")}">${catalog.meta.topics.map(({ slug }) => `<option value="${esc(slug)}"${enabled(slug, topic)}>${esc(topicName(slug))}</option>`).join("")}</select></div><div class="bars">${heat.years.map((yr, i) => `<div class="bar"><span>${yr}</span><i style="width:${(100 * topicValues[i]) / Math.max(1, ...topicValues)}%"></i><span>${topicValues[i]}‰</span></div>`).join("")}</div></section>
     <section><h2>${t("evergreenChart")}</h2>${cardGrid(evergreen)}</section><section class="panel"><h2>${t("recentRise")}</h2>${cardGrid(wave)}</section>`;
 }
-async function mapView(p) {
-  const data = await json("./data/map.json");
-  const chosen = data.nodes.findIndex((n) => n[0] === p.get("focus"));
-  const focus = catalog.byID.get(p.get("focus"));
-  const neighbors = new Set([chosen]);
-  for (const [a, b] of data.edges) {
-    if (a === chosen) neighbors.add(b);
-    if (b === chosen) neighbors.add(a);
-  }
-  const xs = data.nodes.map((n) => n[1]),
-    ys = data.nodes.map((n) => n[2]);
-  const box = [
-    Math.min(...xs) - 30,
-    Math.min(...ys) - 30,
-    Math.max(...xs) - Math.min(...xs) + 60,
-    Math.max(...ys) - Math.min(...ys) + 60,
-  ];
-  const lines = data.edges
-    .map(([a, b]) => {
-      const n = data.nodes[a],
-        m = data.nodes[b];
-      return `<line x1="${n[1]}" y1="${n[2]}" x2="${m[1]}" y2="${m[2]}" stroke="var(--muted)" opacity="${chosen !== -1 && (chosen === a || chosen === b) ? 1 : 0.16}"/>`;
-    })
-    .join("");
-  const nodes = data.nodes
-    .map(([id, x, y, n], i) => {
-      const b = catalog.byID.get(id);
-      if (!b) return "";
-      return `<a href="${link({ view: "map", focus: id })}" aria-label="${esc(title(b))}"><circle class="mapdot" cx="${x}" cy="${y}" r="${chosen === i ? 10 : Math.min(8, 3 + Math.sqrt(n) * 0.16)}" fill="${chosen === i ? "var(--accent)" : "var(--green)"}" opacity="${chosen === -1 || neighbors.has(i) ? 0.85 : 0.23}"><title>${esc(title(b))}</title></circle></a>`;
-    })
-    .join("");
-  const connected = chooseBooks(
-    [...neighbors]
-      .filter((i) => i >= 0 && i !== chosen)
-      .map((i) => data.nodes[i][0]),
-  );
-  return `<div class="section-head"><div><h2>${t("view.map")}</h2><p>${t("mapIntro")}</p></div></div><div class="toolbar"><label>${t("mapFind")} <select id="map-focus"><option value="">${t("all")}</option>${data.nodes
-    .map(([id]) => catalog.byID.get(id))
-    .filter(Boolean)
-    .sort((a, b) => title(a).localeCompare(title(b), locale))
-    .map(
-      (b) =>
-        `<option value="${b.id}"${enabled(focus?.id, b.id)}>${esc(title(b))}</option>`,
-    )
-    .join("")}</select></label></div>
-    <svg class="chart" viewBox="${box.join(" ")}" aria-label="${t("mapLabel")}">${lines}${nodes}</svg>
-    ${focus ? `<section class="panel"><h2><a href="${workLink(focus.id)}">${esc(title(focus))} →</a></h2><p>${t("mapConnected")}</p>${cardGrid(connected.slice(0, 12))}</section>` : ""}`;
+const mapGroups = {
+  fiction: ["fiction", "science-fiction", "fantasy", "comics", "mystery", "poetry"],
+  humanities: ["history", "biography", "philosophy", "politics-society", "religion", "arts", "language", "writing"],
+  mind: ["psychology", "productivity", "health", "family", "lifestyle", "sports"],
+  business: ["business", "economics", "startups", "investing"],
+  science: ["math", "physics", "biology", "data-statistics", "space", "climate-energy", "popular-science"],
+  tech: ["programming", "systems", "hardware", "ai-ml", "computer-science", "security", "web",
+    "lisp-functional", "software-engineering", "tech-history", "video-games"],
+};
+
+function mapPanel(star) {
+  const { book, neighbors } = star;
+  return `<aside class="map-panel" aria-labelledby="map-book">
+    <div class="map-feature">
+      <a class="map-jacket" href="${workLink(book.id)}" aria-label="${esc(star.label)}">${bookCover(book)}</a>
+      <div><h2 id="map-book"><a href="${workLink(book.id)}">${esc(star.label)}</a></h2>
+        <p>${esc(book.authors.join(" · "))}</p><p>${t("hnRecommendations", { count: fmt(book.recommendations) })}</p>
+        <a class="map-detail" href="${workLink(book.id)}">${t("details")} →</a>
+      </div>${saveButton(book)}
+    </div>
+    <h3>${t("mapConnected")} <span>${fmt(neighbors.length)}</span></h3>
+    <div class="map-list">${neighbors.map((other) => `<div class="map-row">
+      <a href="${workLink(other.book.id)}" aria-label="${t("details")} · ${esc(other.label)}">${bookCover(other.book)}</a>
+      <a class="map-follow" href="${other.href}"><strong>${esc(other.label)}</strong>
+        <small>${esc(other.book.authors.join(" · "))}</small></a>
+      ${saveButton(other.book)}
+    </div>`).join("") || `<p>${t("mapEmpty")}</p>`}</div>
+  </aside>`;
 }
+
+async function mapView(p) {
+  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=1")]);
+  const groups = Object.keys(mapGroups);
+  const nodes = data.nodes.map(([id, x, y]) => {
+    const book = catalog.byID.get(id);
+    if (!book) return null;
+    const group = groups.find((key) => mapGroups[key].includes(book.topics[0])) || "humanities";
+    return { book, x, y, group, label: title(book), href: link({ view: "map", focus: id }), neighbors: [] };
+  });
+  const byRecommendations = (a, b) => b.book.recommendations - a.book.recommendations;
+  const stars = nodes.filter(Boolean).sort(byRecommendations);
+  const edges = [];
+  for (const [a, b] of data.edges) {
+    const left = nodes[a], right = nodes[b];
+    if (!left || !right) continue;
+    left.neighbors.push(right);
+    right.neighbors.push(left);
+    edges.push([left, right]);
+  }
+  const focus = stars.find((star) => star.book.id === p.get("focus"));
+  const group = !focus && groups.includes(p.get("group")) ? p.get("group") : "";
+  let shown = stars;
+  if (focus) {
+    focus.neighbors.sort(byRecommendations);
+    shown = [focus, ...focus.neighbors];
+  } else if (group) {
+    shown = stars.filter((star) => star.group === group);
+  }
+  const visible = new Set(shown);
+  const lines = edges.filter(([a, b]) => visible.has(a) && visible.has(b));
+  const all = link({ view: "map" });
+  const legend = ["", ...groups].map((key) => {
+    const active = !focus && key === group;
+    const href = active ? all : link({ view: "map", group: key });
+    return `<a href="${href}" ${active ? 'aria-current="true"' : ""}>
+      ${key ? `<i class="map-dot" data-group="${key}"></i>${t("map." + key)}` : t("all")}</a>`;
+  }).join("");
+  const zoomControl = (action, content) => `<button type="button" data-zoom="${action}"
+    title="${t(action)}" aria-label="${t(action)}">${content}</button>`;
+  const html = `<section class="map-page" aria-labelledby="map-title">
+    <div class="map-head">
+      <div class="map-title">
+        <h1 id="map-title">${t("view.map")}</h1>
+        <span role="status">${t("mapStats", { books: fmt(shown.length), links: fmt(lines.length) })}</span>
+        <p>${t("mapIntro")}</p>
+      </div>
+      <div class="map-actions">
+        <div class="map-finder" role="search">
+          <input type="search" id="map-focus" role="combobox" aria-autocomplete="list" aria-expanded="false"
+            aria-controls="map-results" autocomplete="off" aria-label="${t("mapFind")}" placeholder="${t("mapPrompt")}">
+          <kbd aria-hidden="true">/</kbd>
+          <div class="map-matches" hidden>
+            <div id="map-results" role="listbox" aria-label="${t("mapFind")}"></div>
+            <p role="status" hidden>${t("mapNoResults")}</p>
+            <a class="map-global" href="${link({ view: "search" })}">${t("mapGlobal")} →</a>
+          </div>
+        </div>
+        <button class="map-menu" type="button" popovertarget="map-nav" aria-label="${t("navLists")}"><span>${t("navLists")}</span></button>
+        <div id="map-nav" popover>${rail("map", p)}</div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <div class="map-body">
+        <div class="map-sky" role="group" aria-label="${t("mapLabel")}">
+          <canvas aria-hidden="true"></canvas>
+          <div class="map-labels"></div>
+          <div class="map-tooltip" aria-hidden="true" hidden><strong></strong><span></span></div>
+          ${focus || group ? `<a class="map-back" href="${all}">← ${t("mapBack")}</a>` : ""}
+          <div class="map-scale"><i></i>${t("mapScale")}</div>
+          <div class="map-zoom">
+            ${zoomControl("mapZoomIn", "+")}${zoomControl("mapZoomOut", "−")}${zoomControl("mapReset", '<i></i>')}
+          </div>
+        </div>
+        ${focus ? mapPanel(focus) : ""}
+      </div>
+      <nav class="map-legend" aria-label="${t("topic")}">${legend}</nav>
+    </div>
+  </section>`;
+  return {
+    html,
+    mount: () => mountMap(main.querySelector(".map-page"), {
+      stars: shown,
+      edges: lines,
+      searchStars: stars,
+      focus,
+      group,
+      normalized,
+      go,
+      detail: focus && workLink(focus.book.id),
+      searchLink: (q) => link({ view: "search", q }),
+    }),
+  };
+}
+
 function about() {
   const source = catalog.discussionSource;
   const coverage = source?.months?.length ? [
@@ -1029,6 +1122,7 @@ async function loadRankings(ticket, force = false) {
   catalog.rankings = rankings;
 }
 
+let disposeMap;
 async function render({ scroll = false } = {}) {
   const ticket = ++navigation,
     p = query(),
@@ -1070,7 +1164,7 @@ async function render({ scroll = false } = {}) {
     if (view === "personal") catalog.co = await json("./data/co-index.json");
     if (view === "topic") catalog.paths = await json("./data/paths.json");
     const rankingRows = catalog.rankings?.[activePeriod()]?.commentsByBook[id] || [];
-    let body, pageTitle, note;
+    let body, pageTitle, note, map;
     if (id) {
       const b = catalog.byID.get(id);
       pageTitle = b ? title(b) : msg("notFound");
@@ -1080,23 +1174,27 @@ async function render({ scroll = false } = {}) {
         body = await bookDetail(b, p, note, rankingRows);
       } else
         body = `<h1>${t("notFound")}</h1><p><a href="${link({ view: activePeriod() })}">${t("backToBooks")}</a></p>`;
+    } else if (view === "map") {
+      pageTitle = viewName(view);
+      map = await mapView(p);
+      body = map.html;
     } else {
       pageTitle = collectionName(view, p);
       const panel =
         view === "trends"
           ? await trendView(p)
-          : view === "map"
-            ? await mapView(p)
-            : view === "about"
-              ? about()
-              : collection(view, p);
+          : view === "about"
+            ? about()
+            : collection(view, p);
       body =
         (isRanking(view) ? `<p class="home-source"><strong>${t("homeSource")}</strong> <a href="${link({ view: "about" })}">${t("view.about")}</a></p>` + hero() : "") +
         `<div class="desk">${rail(view, p)}<div class="content">${searchBox(p)}${panel}</div></div>`;
     }
     if (ticket !== navigation) return;
     activeReader?.dispose();
+    disposeMap?.();
     main.innerHTML = body;
+    disposeMap = map?.mount();
     const reader = main.querySelector(".reading");
     activeReader = reader ? mountReader(reader) : null;
     if (reader) {
@@ -1127,6 +1225,8 @@ async function render({ scroll = false } = {}) {
     if (!translations) return;
     activeReader?.dispose();
     activeReader = null;
+    disposeMap?.();
+    disposeMap = null;
     main.innerHTML = `<section class="panel"><h1>${t("loadError")}</h1><p>${t("checkConnection")}</p>${button(msg("retry"), "retry")}</section>`;
   }
   // Keep the current page in place until its replacement is on screen.
@@ -1143,7 +1243,11 @@ function mark(id, status) {
   else profile.marks[id] = { status, rating: 0 };
   saveProfile("marks");
   const controls = main.querySelector(".shelf-controls");
-  if (controls && query().get("book") === id) {
+  const mapButton = main.querySelector(`.map-panel [data-save="${id}"]`);
+  if (mapButton) {
+    mapButton.outerHTML = saveButton(catalog.byID.get(id));
+    main.querySelector(`.map-panel [data-save="${id}"]`).focus({ preventScroll: true });
+  } else if (controls && query().get("book") === id) {
     controls.innerHTML = readingControls(catalog.byID.get(id));
     controls.querySelector(`[data-action="${status}"]`)?.focus({ preventScroll: true });
   } else {
@@ -1342,7 +1446,6 @@ document.addEventListener("change", (e) => {
   }
   if (el.id === "trend-year") go(currentLink({ year: el.value }));
   if (el.id === "trend-topic") go(currentLink({ trendTopic: el.value }));
-  if (el.id === "map-focus") go(currentLink({ focus: el.value }));
   if (el.id === "trend-add" && el.value) {
     const current = Array.from(
       document.querySelectorAll("[data-compare-id]"),
@@ -1452,7 +1555,8 @@ document.addEventListener("visibilitychange", async () => {
 const narrowScreen = matchMedia("(max-width: 650px)");
 narrowScreen.addEventListener("change", () => {
   for (const group of main.querySelectorAll(".rail details")) {
-    group.open = !narrowScreen.matches || !!group.querySelector('[aria-current="page"][href*="topic="]');
+    const active = group.querySelector('[aria-current="page"]');
+    group.open = !narrowScreen.matches || !!active?.matches('#map-nav a, [href*="topic="]');
   }
 });
 window.addEventListener("popstate", () => render());

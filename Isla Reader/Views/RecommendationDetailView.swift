@@ -52,9 +52,7 @@ struct RecommendationDetailView: View {
             .frame(maxWidth: 790, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .background(BooklistColors.paper.ignoresSafeArea())
-        .foregroundStyle(BooklistColors.ink)
-        .tint(BooklistColors.accent)
+        .lanReadPage()
         .navigationTitle(copy["details"])
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
@@ -91,11 +89,11 @@ struct RecommendationDetailView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("recommendations.detail.title")
                 if title != book.title {
-                    Text(verbatim: book.title).font(.subheadline).foregroundStyle(BooklistColors.secondary)
+                    Text(verbatim: book.title).font(.subheadline).foregroundStyle(LanReadColors.secondary)
                 }
                 let subtitle = (language.resolved() == .zhHans ? book.subtitle : nil) ?? bibliography?.subtitle
                 if let subtitle, !subtitle.isEmpty {
-                    Text(verbatim: subtitle).font(.subheadline.italic()).foregroundStyle(BooklistColors.secondary)
+                    Text(verbatim: subtitle).font(.subheadline.italic()).foregroundStyle(LanReadColors.secondary)
                 }
                 if !book.authors.isEmpty {
                     Text(verbatim: book.authors.joined(separator: " · ")).font(.subheadline.weight(.medium))
@@ -142,14 +140,17 @@ struct RecommendationDetailView: View {
                     guideButton("readQuickGuide", systemImage: "text.alignleft", selection: selection, overview: true)
                     guideButton("chapterOverview", systemImage: "book", selection: selection, overview: false)
                 }
+                GuideRightsNotice(rights: GuideRights(
+                    copy: copy, title: title, author: book.authors.joined(separator: ", "),
+                    workID: book.id, language: selection.language
+                ))
             }
             .padding(.horizontal, 14).padding(.vertical, 9)
-            .background(BooklistColors.surface, in: RoundedRectangle(cornerRadius: 10))
-            .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(BooklistColors.rule, lineWidth: 0.7) }
+            .lanReadControlSurface()
             .padding(.bottom, 18)
         } else {
             Label("recommendations.pending_detail", systemImage: "book.closed")
-                .font(.footnote).foregroundStyle(BooklistColors.secondary)
+                .font(.footnote).foregroundStyle(LanReadColors.secondary)
                 .accessibilityIdentifier("recommendations.detail.pending")
                 .padding(.bottom, 17)
         }
@@ -167,8 +168,8 @@ struct RecommendationDetailView: View {
             }
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, minHeight: 44)
-                .foregroundStyle(overview ? BooklistColors.paper : BooklistColors.accent)
-                .background(overview ? BooklistColors.accent : BooklistColors.selection,
+                .foregroundStyle(overview ? LanReadColors.paper : LanReadColors.accent)
+                .background(overview ? LanReadColors.accent : LanReadColors.selection,
                             in: RoundedRectangle(cornerRadius: 7))
         }
         .buttonStyle(.plain).disabled(openingOverview != nil)
@@ -178,7 +179,7 @@ struct RecommendationDetailView: View {
 
     private func section<Content: View>(_ key: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Rectangle().fill(BooklistColors.rule).frame(height: 1)
+            Rectangle().fill(LanReadColors.rule).frame(height: 1)
             Text(verbatim: copy[key])
                 .font(.system(.title3, design: .serif, weight: .semibold)).accessibilityAddTraits(.isHeader)
             content()
@@ -204,7 +205,7 @@ struct RecommendationDetailView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text(verbatim: value.map { $0.formatted(.number.locale(language.locale)) } ?? "—")
                 .font(.system(.title2, design: .serif, weight: .medium)).monospacedDigit()
-            Text(verbatim: copy[key]).font(.caption).foregroundStyle(BooklistColors.secondary)
+            Text(verbatim: copy[key]).font(.caption).foregroundStyle(LanReadColors.secondary)
         }
         .accessibilityElement(children: .combine).accessibilityIdentifier("recommendations.detail." + key)
     }
@@ -262,7 +263,7 @@ struct RecommendationDetailView: View {
 
     private func fact(_ key: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text(verbatim: copy[key]).font(.caption).foregroundStyle(BooklistColors.secondary)
+            Text(verbatim: copy[key]).font(.caption).foregroundStyle(LanReadColors.secondary)
             Text(verbatim: value).font(.subheadline)
         }
         .accessibilityElement(children: .combine)
@@ -276,11 +277,11 @@ struct RecommendationDetailView: View {
                 Text(verbatim: copy["historyPeak"]
                     .replacingOccurrences(of: "{year}", with: String(peak.year))
                     .replacingOccurrences(of: "{count}", with: peak.mentions.formatted(.number.locale(language.locale))))
-                    .font(.footnote).foregroundStyle(BooklistColors.secondary)
+                    .font(.footnote).foregroundStyle(LanReadColors.secondary)
             }
             Chart(years) { row in
                 BarMark(x: .value(copy["year"], Double(row.year)), y: .value(copy["mentions"], row.mentions))
-                    .foregroundStyle(BooklistColors.accent)
+                    .foregroundStyle(LanReadColors.accent)
                     .accessibilityLabel(String(row.year)).accessibilityValue(String(row.mentions))
             }
             .chartXScale(domain: (Double(firstYear) - 0.5)...(Double(lastYear) + 0.5))
@@ -290,7 +291,7 @@ struct RecommendationDetailView: View {
                 Spacer()
                 if firstYear != lastYear { Text(verbatim: String(lastYear)) }
             }
-            .font(.caption).foregroundStyle(BooklistColors.secondary)
+            .font(.caption).foregroundStyle(LanReadColors.secondary)
             DisclosureGroup(copy["showYearlyReaders"]) {
                 Grid(alignment: .leading, horizontalSpacing: 6, verticalSpacing: 7) {
                     GridRow {
@@ -317,7 +318,7 @@ struct RecommendationDetailView: View {
     private var discussion: some View {
         section("discussion") {
             if details?.excerpts.isEmpty == true {
-                Text(verbatim: copy["noExcerpts"]).font(.footnote).foregroundStyle(BooklistColors.secondary)
+                Text(verbatim: copy["noExcerpts"]).font(.footnote).foregroundStyle(LanReadColors.secondary)
             }
             ForEach(details?.excerpts ?? []) { post in
                 VStack(alignment: .leading, spacing: 7) {
@@ -337,7 +338,7 @@ struct RecommendationDetailView: View {
                     .accessibilityIdentifier("recommendations.detail.post.\(post.id)")
                 }
                 .padding(.leading, 11)
-                .overlay(alignment: .leading) { Rectangle().fill(BooklistColors.rule).frame(width: 2) }
+                .overlay(alignment: .leading) { Rectangle().fill(LanReadColors.rule).frame(width: 2) }
             }
             ForEach(["r", "c", "n"], id: \.self) { stance in
                 let posts = details?.context?.citations.filter { $0.content == stance } ?? []

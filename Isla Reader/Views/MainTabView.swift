@@ -70,7 +70,7 @@ struct MainTabView: View {
         appShell
         .id(handledContinueReadingRequestID)
         .lanReadGlassGroup(spacing: 26)
-        .tint(selectedPhoneTab == .recommendations ? BooklistColors.accent : .blue)
+        .tint(LanReadColors.accent)
         .preferredColorScheme(appSettings.theme.colorScheme)
         .achievementCelebrationHost(store: achievementStore)
         .onChange(of: achievementMetrics) { metrics in
@@ -246,8 +246,13 @@ struct MainTabView: View {
         if horizontalSizeClass == .regular {
             NavigationSplitView {
                 List(MainTab.allCases, id: \.self, selection: Binding<MainTab?>(get: { selectedPhoneTab }, set: { if let tab = $0 { selectedPhoneTab = tab } })) { tab in
-                    NavigationLink(value: tab) { Label(tab.label, systemImage: tab.icon) }
+                    NavigationLink(value: tab) {
+                        Label(tab.label, systemImage: tab.icon)
+                            .foregroundStyle(selectedPhoneTab == tab ? LanReadColors.accent : LanReadColors.ink)
+                    }
+                    .listRowBackground(Capsule().fill(selectedPhoneTab == tab ? LanReadColors.selection : Color.clear))
                 }
+                .lanReadList()
                 .navigationTitle(NSLocalizedString("app.name", comment: ""))
             } detail: {
                 destination(selectedPhoneTab)
@@ -354,7 +359,7 @@ private struct AIPrivacyLaunchConsentSheet: View {
                     VStack(alignment: .leading, spacing: 16) {
                         Text(localized("ai.consent.launch.intro"))
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
 
                         VStack(alignment: .leading, spacing: 10) {
                             consentLine(icon: "person.text.rectangle", text: localized("ai.consent.launch.usage"))
@@ -367,11 +372,12 @@ private struct AIPrivacyLaunchConsentSheet: View {
                         Link(destination: privacyPolicyURL) {
                             Text(localized("ai.consent.launch.privacy_policy_link"))
                                 .font(.subheadline)
+                                .foregroundStyle(LanReadColors.accent)
                         }
 
                         Text(localized("ai.consent.launch.manage_in_settings"))
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 20)
@@ -389,24 +395,29 @@ private struct AIPrivacyLaunchConsentSheet: View {
                     Button(action: { onAllow(dontShowAgain) }) {
                         Text(localized("ai.consent.launch.allow"))
                             .font(.headline)
+                            .foregroundStyle(LanReadColors.paper)
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
+                            .padding(.vertical, 16)
+                            .background(LanReadColors.accent, in: Capsule())
                     }
-                    .lanReadGlassButtonStyle(prominent: true)
+                    .buttonStyle(.plain)
 
                     Button(action: { onDecline(dontShowAgain) }) {
                         Text(localized("ai.consent.launch.decline"))
                             .font(.headline)
+                            .foregroundStyle(LanReadColors.accent)
                             .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
+                            .padding(.vertical, 16)
+                            .background(LanReadColors.selection, in: Capsule())
                     }
-                    .lanReadGlassButtonStyle()
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("ai.consent.decline")
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 20)
             }
+            .lanReadPage()
             .navigationTitle(localized("ai.consent.launch.title"))
             .navigationBarTitleDisplayMode(.inline)
         }
@@ -432,7 +443,7 @@ private struct AIPrivacyLaunchConsentSheet: View {
     private func consentLine(icon: String, text: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon)
-                .foregroundColor(.blue)
+                .foregroundColor(LanReadColors.accent)
                 .frame(width: 18)
             Text(text)
                 .font(.subheadline)

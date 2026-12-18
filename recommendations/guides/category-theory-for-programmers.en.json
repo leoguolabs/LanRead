@@ -4,7 +4,6 @@
   "language": "en",
   "title": "Category Theory for Programmers",
   "edition": "By Bartosz Milewski. Based on the author’s publicly available preface and all 31 chapters.",
-  "basis": "source",
   "summary": "Yesterday one function turned good morning into capital letters and another split the result into two words. Today you gave the first function a log to keep. It hands back the words and a little note about what it did. The program won’t compile.\n\nThe second function takes a string. Do we have to teach every function in the building to read a log? Bartosz Milewski suggests a small change where the two functions meet. Sixteen chapters later, when you get to monads, you’ll recognize that slip of paper.\n\nThere’s Haskell here, and C++, and a great many diagrams. Put a finger of each hand on the same dot and take two different routes out. When your fingers meet again, compare answers.\n\nIf you like to make trouble, try replacing “take the first number” with “take the smallest number” in the experiment in chapter ten. Then change the sign of every number and see if you can still get the two answers to agree.",
   "keyPoints": [
     "Check the output of the first function against the input of the next before composing them.",

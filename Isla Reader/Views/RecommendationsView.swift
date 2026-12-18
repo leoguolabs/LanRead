@@ -83,10 +83,9 @@ struct RecommendationsView: View {
                     await Task { await refresh() }.value
                 }
             }
-            .background(BooklistColors.paper.ignoresSafeArea())
+            .lanReadPage()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(sizeClass == .compact ? .hidden : .automatic, for: .navigationBar)
-            .tint(BooklistColors.accent)
             .navigationDestination(for: RecommendedBook.self) { item in
                 RecommendationDetailView(item: item, language: settings.language,
                     openingOverview: openRequest?.book.id == item.id ? openRequest?.showOverview : nil,
@@ -143,7 +142,7 @@ struct RecommendationsView: View {
                 }
                 VStack(alignment: .leading, spacing: 0) { filters; networkStatus }
             }
-            .overlay(alignment: .bottom) { Rectangle().fill(BooklistColors.rule).frame(height: 0.7) }
+            .overlay(alignment: .bottom) { Rectangle().fill(LanReadColors.rule).frame(height: 0.7) }
         }
     }
 
@@ -151,10 +150,10 @@ struct RecommendationsView: View {
         VStack(alignment: .leading, spacing: 3) {
             Text("recommendations.booklists")
                 .font(.system(.largeTitle, design: .serif, weight: .semibold))
-                .foregroundStyle(BooklistColors.ink)
+                .foregroundStyle(LanReadColors.ink)
                 .accessibilityAddTraits(.isHeader)
             Text(verbatim: BooklistCopy(language: settings.language)["homeSource"])
-                .font(.footnote).foregroundStyle(BooklistColors.secondary)
+                .font(.footnote).foregroundStyle(LanReadColors.secondary)
                 .accessibilityIdentifier("recommendations.source")
         }
     }
@@ -163,8 +162,8 @@ struct RecommendationsView: View {
         HStack(spacing: 8) {
             Image(systemName: "magnifyingglass").accessibilityHidden(true)
             TextField("recommendations.search", text: $search,
-                      prompt: Text("recommendations.search").foregroundColor(BooklistColors.secondary))
-                .foregroundStyle(BooklistColors.ink)
+                      prompt: Text("recommendations.search").foregroundColor(LanReadColors.secondary))
+                .foregroundStyle(LanReadColors.ink)
                 .textInputAutocapitalization(.never).disableAutocorrection(true)
                 .focused($searchFocused).submitLabel(.search)
                 .onSubmit { searchFocused = false }
@@ -178,10 +177,9 @@ struct RecommendationsView: View {
             }
         }
         .font(.subheadline)
-        .foregroundStyle(BooklistColors.secondary)
+        .foregroundStyle(LanReadColors.secondary)
         .padding(.horizontal, 12).frame(minHeight: 44)
-        .background(BooklistColors.surface, in: RoundedRectangle(cornerRadius: 10))
-        .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(BooklistColors.rule, lineWidth: 0.7) }
+        .lanReadControlSurface()
     }
 
     private var layoutSwitch: some View {
@@ -190,17 +188,16 @@ struct RecommendationsView: View {
             layoutButton(.list, symbol: "list.bullet", title: "recommendations.layout.list")
         }
         .padding(.horizontal, 3)
-        .background(BooklistColors.surface, in: RoundedRectangle(cornerRadius: 10))
-        .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(BooklistColors.rule, lineWidth: 0.7) }
+        .lanReadControlSurface()
     }
 
     private func layoutButton(_ mode: CatalogLayout, symbol: String, title: LocalizedStringKey) -> some View {
         Button { layout = mode } label: {
             Image(systemName: symbol)
                 .font(.body.weight(.semibold))
-                .foregroundStyle(layout == mode ? BooklistColors.accent : BooklistColors.secondary)
+                .foregroundStyle(layout == mode ? LanReadColors.accent : LanReadColors.secondary)
                 .frame(width: 42, height: 34)
-                .background(layout == mode ? BooklistColors.selection : .clear, in: RoundedRectangle(cornerRadius: 7))
+                .background(layout == mode ? LanReadColors.selection : .clear, in: RoundedRectangle(cornerRadius: 7))
                 .frame(width: 44, height: 44).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -220,10 +217,10 @@ struct RecommendationsView: View {
         Button { readyOnly = ready } label: {
             Text(title)
                 .font(.subheadline.weight(ready == readyOnly ? .bold : .medium))
-                .foregroundStyle(ready == readyOnly ? BooklistColors.ink : BooklistColors.secondary)
+                .foregroundStyle(ready == readyOnly ? LanReadColors.ink : LanReadColors.secondary)
                 .frame(minHeight: 44)
                 .overlay(alignment: .bottom) {
-                    if ready == readyOnly { Capsule().fill(BooklistColors.accent).frame(height: 2) }
+                    if ready == readyOnly { Capsule().fill(LanReadColors.accent).frame(height: 2) }
                 }
         }
         .buttonStyle(.plain)
@@ -235,7 +232,7 @@ struct RecommendationsView: View {
         if offline {
             Button { Task { await refresh() } } label: {
                 Label("recommendations.offline", systemImage: "arrow.clockwise.icloud")
-                    .font(.caption).foregroundStyle(BooklistColors.secondary).frame(minHeight: 44)
+                    .font(.caption).foregroundStyle(LanReadColors.secondary).frame(minHeight: 44)
             }
         }
     }
@@ -263,10 +260,10 @@ struct RecommendationsView: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(section)
                     .font(.system(.title2, design: .serif, weight: .semibold))
-                    .foregroundStyle(BooklistColors.ink).accessibilityAddTraits(.isHeader)
+                    .foregroundStyle(LanReadColors.ink).accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 0)
                 Text(total, format: .number).font(.caption.monospacedDigit())
-                    .foregroundStyle(BooklistColors.secondary)
+                    .foregroundStyle(LanReadColors.secondary)
             }
             .padding(.bottom, layout == .shelf ? 14 : 3)
             if layout == .shelf {
@@ -282,7 +279,7 @@ struct RecommendationsView: View {
                 Button("recommendations.more") { Task { await refresh(offset: nextOffset) } }
                     .frame(maxWidth: .infinity, minHeight: 48).padding(.top, 12)
             } else if books.isEmpty && !offline {
-                Text("recommendations.empty").foregroundStyle(BooklistColors.secondary)
+                Text("recommendations.empty").foregroundStyle(LanReadColors.secondary)
                     .frame(maxWidth: .infinity).padding(.vertical, 30)
             }
         }

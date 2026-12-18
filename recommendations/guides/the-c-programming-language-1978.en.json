@@ -4,7 +4,6 @@
   "title": "The C Programming Language",
   "edition": "Brian W. Kernighan and Dennis M. Ritchie. Prentice-Hall, 1978, first edition, ISBN 0-13-110163-3. This 236-page scan goes from the half-title to the copyright page. It includes Chapters 0–8, Appendix A and the index. Page references are to the PDF unless marked as print.",
   "language": "en",
-  "basis": "source",
   "summary": "Give a sorter four numbers: 70, 72, 75 and 150. Compare them as text and 150 comes first, because 1 precedes 7. Compare their numeric values and the order changes. Exercise 5-14 asks readers to handle index words and numbers differently, a problem the authors encountered while preparing the book.\n\nThis 1978 book invites you to experiment. Once the machine says hello, remove something and see how it complains. After writing a longest-line program, ask what happens with a tie, a line longer than its buffer, or a file without a final newline.\n\nThe familiar getchar delivers one character at a time, even when input is read in batches behind the scenes. The authors typeset the book on a PDP-11/70 using UNIX and C software.",
   "keyPoints": [
     "Which of two equally long lines survives? Where would you change a single comparison to save the other one?",

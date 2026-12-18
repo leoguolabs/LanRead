@@ -4,7 +4,6 @@
   "language": "zh-Hans",
   "title": "编译原理",
   "edition": "Alfred V. Aho, Monica S. Lam, Ravi Sethi and Jeffrey D. Ullman, Compilers: Principles, Techniques, and Tools, second edition, Pearson/Addison-Wesley, 2007, ISBN 9780321486813.",
-  "basis": "source",
   "summary": "在纸上写下 position = initial + rate * 60。你一眼就看出先乘后加。编译器把这个次序记在哪儿？等式右边的变量要用浮点数来算，整数 60 得先做一次转换。可等你翻到生成的指令里找，转换已经不见了。是谁提前把这件事做完了？\n\n读这本“龙书”，不妨留着这张纸。前几章里，一行程序变成一串记号、一棵树、几条中间指令。读到优化，再拿出笔来，圈出你觉得可以省掉的一次计算。要是中间有条岔路，另一条路上有人改过这个数呢？后半本里那些密密麻麻的数据流方程，正好可以拿来回答你。\n\n还有些地方，动笔算算，结果会和书上不同。碰到宏展开、分析表和流水线图里的疑点，会请你回到源程序核对。书里的小机器方便算代价，至于程序到底能快多少，得在跑它的机器上量。",
   "keyPoints": [
     "沿着同一个名字查符号表，看看每个阶段对它又知道了些什么。",

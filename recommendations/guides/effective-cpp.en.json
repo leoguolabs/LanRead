@@ -4,7 +4,6 @@
   "language": "en",
   "title": "Effective C++",
   "edition": "Scott Meyers, Addison-Wesley, third edition (2005), second electronic release, April 2011",
-  "basis": "source",
   "summary": "On the final exam in a course on sleep, the professor asked for one thing his students would remember for the rest of their lives. Almost everyone wrote down 1066. He’d used the date of the Battle of Hastings to illustrate how a few facts from a course stick with you. The illustration stuck.\n\nScott Meyers tells this story just before he risks telling you the one thing he hopes you’ll remember about public inheritance. He has good reason to be nervous. Of his 55 items, you might well remember the penguin that couldn’t fly and forget what your code promised the caller.\n\nHere’s a small test. In Chapter 4, multiply one half by 2. Switch the two factors around. Once both orders work, turn the rational number class into a template in Chapter 7. How did you manage to break even the line that worked the first time?\n\nThe third edition dates from 2005. Keep that date in mind when you meet auto_ptr, TR1 and predictions about the next standard. The questions that make Meyers go back and rewrite an example are still good company when you’re reading somebody else’s code.",
   "keyPoints": [
     "Put a type name in front of what looks like an assignment and you may be watching a new object come into existence.",

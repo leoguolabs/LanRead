@@ -4,7 +4,6 @@
   "language": "en",
   "title": "A Tour of C++",
   "edition": "Bjarne Stroustrup, A Tour of C++, Addison-Wesley, first printing September 2013, copyright 2014, ISBN 9780321958310; C++11-era first edition.",
-  "basis": "source",
   "summary": "Give Vector a destructor and the array gets cleaned up when the object goes out of scope. Now make a copy. If all you copied was a length and a pointer, how many destructors are about to claim the same array?\n\nBjarne Stroustrup likens his book to a short visit to a city. For an experienced programmer, one rewarding route is to follow that little Vector from its first constructor through copying, moving and templates. By the time the standard library comes into view, you know just how much work an ordinary container saves you.\n\nThe book uses C++11. Some surprises are genuine mistakes, including a character-counting loop in the author’s errata. Others tell you the date. The standard library acquired `make_unique` in C++14, and the language acquired concepts in C++20. The distinction matters when you try a passage with your own tools.",
   "keyPoints": [
     "Compare the jobs Stroustrup gives his Vector with the ones the standard `vector` already does.",

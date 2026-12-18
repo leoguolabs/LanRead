@@ -91,9 +91,9 @@ struct LibraryView: View {
     }
     
     private var columns: [GridItem] {
-        let count = ResponsiveLayout.columns(for: horizontalSizeClass)
+        let width = ResponsiveLayout.cardWidth(for: horizontalSizeClass)
         let spacing = ResponsiveLayout.spacing(for: horizontalSizeClass)
-        return Array(repeating: GridItem(.flexible(), spacing: spacing), count: count)
+        return [GridItem(.adaptive(minimum: width), spacing: spacing)]
     }
     
     var body: some View {
@@ -103,21 +103,22 @@ struct LibraryView: View {
                 HStack {
                     HStack {
                         Image(systemName: "magnifyingglass")
-                            .foregroundColor(.secondary)
-                        TextField(NSLocalizedString("library.search.placeholder", comment: ""), text: $searchText)
+                            .foregroundColor(LanReadColors.secondary)
+                        TextField("library.search.placeholder", text: $searchText,
+                                  prompt: Text("library.search.placeholder").foregroundColor(LanReadColors.secondary))
                             .textFieldStyle(PlainTextFieldStyle())
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
-                    .lanReadGlassSurface(cornerRadius: 10)
+                    .lanReadControlSurface()
                     
                     Button(action: { showingFilterSheet = true }) {
                         Image(systemName: selectedFilter != .all ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                             .font(.title3)
-                            .foregroundColor(.primary)
+                            .foregroundColor(LanReadColors.ink)
                             .frame(width: 38, height: 38)
                     }
-                    .lanReadGlassSurface(cornerRadius: 12, interactive: true)
+                    .lanReadControlSurface()
                     .accessibilityLabel(Text("library.filter.title"))
                     .accessibilityIdentifier("library.filter")
                 }
@@ -189,6 +190,7 @@ struct LibraryView: View {
                     }
                 }
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("library.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
@@ -508,6 +510,41 @@ struct LibraryView: View {
     }
 }
 
+private struct LibraryGuideCover: View {
+    @ObservedObject var book: Book
+    let width: CGFloat
+    let height: CGFloat
+
+    var body: some View {
+        ZStack {
+            if let image = book.coverImage {
+                image.resizable().scaledToFill()
+            } else {
+                BookTypeCover(id: book.id.uuidString, title: book.displayTitle, author: book.author)
+                    .aspectRatio(2.0 / 3.0, contentMode: .fill)
+            }
+        }
+        .frame(width: width, height: height)
+        .overlay(alignment: .bottomTrailing) {
+            Text("recommendations.guide.badge")
+                .font(.caption2.bold())
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .foregroundStyle(LanReadColors.paper)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(LanReadColors.ink, in: RoundedRectangle(cornerRadius: 6))
+                .padding(8)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: book.displayTitle))
+        .task(id: book.objectID) {
+            await RecommendationCatalog.restoreCoverIfNeeded(for: book)
+        }
+    }
+}
+
 struct BookCardView: View {
     let libraryItem: LibraryItem
     var onTap: (() -> Void)? = nil
@@ -532,14 +569,12 @@ struct BookCardView: View {
         // Book Cover
         ZStack {
             RoundedRectangle(cornerRadius: 12)
-                .fill(LinearGradient(
-                    gradient: Gradient(colors: [Color.blue.opacity(0.6), Color.purple.opacity(0.8)]),
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                ))
+                .fill(LanReadColors.accent)
                 .frame(width: cardWidth, height: cardHeight)
             
-            if let coverImage = libraryItem.book.coverImage {
+            if libraryItem.book.fileFormat == PublishedReadingGuide.fileFormat {
+                LibraryGuideCover(book: libraryItem.book, width: cardWidth, height: cardHeight)
+            } else if let coverImage = libraryItem.book.coverImage {
                 coverImage
                     .resizable()
                     .aspectRatio(contentMode: .fill)
@@ -551,12 +586,12 @@ struct BookCardView: View {
                 VStack {
                     Image(systemName: "book.closed")
                         .font(.system(size: 40))
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.paper)
                     
                     Text(libraryItem.book.displayTitle)
                         .font(.caption)
                         .fontWeight(.medium)
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.paper)
                         .multilineTextAlignment(.center)
                         .lineLimit(3)
                         .padding(.horizontal, 8)
@@ -588,6 +623,7 @@ struct BookCardView: View {
             }
             .padding(8)
         }
+        .frame(width: cardWidth, height: cardHeight)
         .onTapGesture {
             onTap?()
         }
@@ -623,9 +659,9 @@ struct FavoriteBadge: View {
     var body: some View {
         Image(systemName: "heart.fill")
             .font(.system(size: 12))
-            .foregroundColor(.white)
+            .foregroundColor(LanReadColors.paper)
             .padding(6)
-            .background(Color.pink.opacity(0.9))
+            .background(LanReadColors.warning)
             .clipShape(Circle())
     }
 }
@@ -639,21 +675,21 @@ struct StatusBadge: View {
             .fontWeight(.medium)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
-            .background(statusColor.opacity(0.9))
-            .foregroundColor(.white)
+            .background(statusColor)
+            .foregroundColor(LanReadColors.paper)
             .cornerRadius(8)
     }
     
     private var statusColor: Color {
         switch status {
         case .wantToRead:
-            return .gray
+            return LanReadColors.secondary
         case .reading:
-            return .blue
+            return LanReadColors.accent
         case .finished:
-            return .green
+            return LanReadColors.success
         case .paused:
-            return .orange
+            return LanReadColors.warning
         }
     }
 }
@@ -673,25 +709,13 @@ struct ProgressIndicatorBadge: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
-        .background(progressColor.opacity(0.9))
-        .foregroundColor(.white)
+        .background(LanReadColors.ink)
+        .foregroundColor(LanReadColors.paper)
         .cornerRadius(8)
     }
     
     private var progressText: String {
         return String(format: "%.0f%%", progress * 100)
-    }
-    
-    private var progressColor: Color {
-        if progress < 0.3 {
-            return .orange
-        } else if progress < 0.7 {
-            return .blue
-        } else if progress < 1.0 {
-            return .purple
-        } else {
-            return .green
-        }
     }
 }
 
@@ -702,11 +726,11 @@ struct ProgressBar: View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(Color.black.opacity(0.3))
+                    .fill(LanReadColors.selection)
                     .frame(height: 4)
                 
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(Color.white)
+                    .fill(LanReadColors.accent)
                     .frame(width: geometry.size.width * progress, height: 4)
             }
         }
@@ -814,6 +838,7 @@ struct BookInfoSheet: View {
                 }
                 .padding()
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("library.book_info.title", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -858,12 +883,12 @@ struct BookInfoSheet: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(book.displayTitle)
                     .font(.headline)
-                    .foregroundColor(.primary)
+                    .foregroundColor(LanReadColors.ink)
                     .lineLimit(2)
                 
                 Text(book.displayAuthor)
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                     .lineLimit(2)
                 
                 StatusBadge(status: libraryItem.status)
@@ -876,10 +901,12 @@ struct BookInfoSheet: View {
     private var coverView: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 12)
-                .fill(Color.primary.opacity(0.08))
+                .fill(LanReadColors.ink.opacity(0.08))
                 .frame(width: 90, height: 130)
             
-            if let coverImage = book.coverImage {
+            if book.fileFormat == PublishedReadingGuide.fileFormat {
+                LibraryGuideCover(book: book, width: 90, height: 130)
+            } else if let coverImage = book.coverImage {
                 coverImage
                     .resizable()
                     .aspectRatio(contentMode: .fill)
@@ -889,7 +916,7 @@ struct BookInfoSheet: View {
             } else {
                 Image(systemName: "book.closed")
                     .font(.system(size: 30, weight: .regular))
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
             }
         }
     }
@@ -900,14 +927,14 @@ struct BookInfoSheet: View {
             Text(title)
                 .font(.subheadline)
                 .fontWeight(.semibold)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             
             VStack(spacing: 10) {
                 content()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
-            .background(Color.primary.opacity(0.03))
+            .background(LanReadColors.surface)
             .cornerRadius(12)
         }
     }
@@ -929,13 +956,13 @@ struct BookInfoRow: View {
         HStack(alignment: .top) {
             Text(label)
                 .font(.footnote)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             
             Spacer(minLength: 12)
             
             Text(value)
                 .font(.footnote)
-                .foregroundColor(.primary)
+                .foregroundColor(LanReadColors.ink)
                 .multilineTextAlignment(.trailing)
         }
     }
@@ -1005,6 +1032,7 @@ struct BookmarkListSheet: View {
             List {
                 if bookmarks.isEmpty {
                     bookmarkEmptyState
+                        .listRowBackground(LanReadColors.surface)
                 } else {
                     ForEach(bookmarks) { bookmark in
                         Button(action: {
@@ -1021,9 +1049,11 @@ struct BookmarkListSheet: View {
                         }
                     }
                     .onDelete(perform: deleteBookmarks)
+                    .listRowBackground(LanReadColors.surface)
                 }
             }
             .listStyle(.insetGrouped)
+            .lanReadList()
             .navigationTitle(NSLocalizedString("bookmark.list.title", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1045,13 +1075,13 @@ struct BookmarkListSheet: View {
         VStack(alignment: .center, spacing: 12) {
             Image(systemName: "bookmark.slash")
                 .font(.system(size: 28, weight: .medium))
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             Text(NSLocalizedString("bookmark.list.empty", comment: ""))
                 .font(.subheadline)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             Text(book.displayTitle)
                 .font(.footnote)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .center)
         .padding(.vertical, 24)
@@ -1065,12 +1095,12 @@ struct BookmarkListSheet: View {
                     .frame(width: 10, height: 10)
                 Text(bookmark.displayTitle)
                     .font(.system(size: 16, weight: .semibold, design: .rounded))
-                    .foregroundColor(.primary)
+                    .foregroundColor(LanReadColors.ink)
                     .lineLimit(2)
                 Spacer(minLength: 12)
                 Text(bookmark.displayPage)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)
                     .background(bookmark.bookmarkColor.opacity(0.56))
@@ -1083,19 +1113,19 @@ struct BookmarkListSheet: View {
                     systemImage: "text.book.closed"
                 )
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
                 
                 Label(
                     String(format: NSLocalizedString("bookmark.page_format", comment: ""), Int(bookmark.pageIndex) + 1),
                     systemImage: "rectangle.and.pencil.and.ellipsis"
                 )
                 .font(.caption)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             }
             
             Text(bookmark.formattedDate)
                 .font(.caption2)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
         }
         .padding(.vertical, 6)
         .padding(.horizontal, 2)
@@ -1201,9 +1231,11 @@ struct HighlightListSheet: View {
             List {
                 if highlights.isEmpty {
                     highlightEmptyState
+                        .listRowBackground(LanReadColors.surface)
                 } else {
                     ForEach(displayedHighlights, id: \.objectID) { highlight in
                         highlightRow(for: highlight)
+                            .listRowBackground(LanReadColors.surface)
                             .swipeActions(edge: .leading, allowsFullSwipe: false) {
                                 if !isSelecting {
                                     ForEach(ReaderColorPalette.highlightOptions) { option in
@@ -1225,6 +1257,7 @@ struct HighlightListSheet: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .lanReadList()
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -1364,13 +1397,13 @@ struct HighlightListSheet: View {
         VStack(alignment: .center, spacing: 12) {
             Image(systemName: "highlighter")
                 .font(.system(size: 28, weight: .medium))
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             Text(NSLocalizedString("highlight.list.empty", comment: ""))
                 .font(.subheadline)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             Text(book.displayTitle)
                 .font(.footnote)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .center)
         .padding(.vertical, 24)
@@ -1391,7 +1424,7 @@ struct HighlightListSheet: View {
         HStack(alignment: .top, spacing: 12) {
             if isSelecting {
                 Image(systemName: selectedHighlightObjectIDs.contains(highlight.objectID) ? "checkmark.circle.fill" : "circle")
-                    .foregroundColor(selectedHighlightObjectIDs.contains(highlight.objectID) ? .accentColor : .secondary)
+                    .foregroundColor(selectedHighlightObjectIDs.contains(highlight.objectID) ? LanReadColors.accent : LanReadColors.secondary)
                     .font(.title3)
                     .padding(.top, 2)
             }
@@ -1404,18 +1437,18 @@ struct HighlightListSheet: View {
                     Text(chapterLabel(for: highlight))
                         .font(.subheadline)
                         .fontWeight(.semibold)
-                        .foregroundColor(.primary)
+                        .foregroundColor(LanReadColors.ink)
                     Spacer(minLength: 12)
                     Text(highlight.formattedDate)
                         .font(.caption2)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
 
                 if canOpenHighlightLocation(highlight) {
                     Button(action: { openHighlightLocation(for: highlight) }) {
                         Text(highlight.displayText)
                             .font(.body)
-                            .foregroundColor(.primary)
+                            .foregroundColor(LanReadColors.ink)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 8)
                             .background(highlight.highlightColor.opacity(0.48))
@@ -1426,7 +1459,7 @@ struct HighlightListSheet: View {
                 } else {
                     Text(highlight.displayText)
                         .font(.body)
-                        .foregroundColor(.primary)
+                        .foregroundColor(LanReadColors.ink)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 8)
                         .background(highlight.highlightColor.opacity(0.48))
@@ -1436,15 +1469,15 @@ struct HighlightListSheet: View {
                 if let noteText = noteText(for: highlight) {
                     HStack(alignment: .top, spacing: 8) {
                         Image(systemName: "note.text")
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                             .padding(.top, 2)
                         MarkdownText(noteText, lineSpacing: 4)
-                            .foregroundColor(.primary)
+                            .foregroundColor(LanReadColors.ink)
                     }
                 } else {
                     Label(NSLocalizedString("highlight.action.no_note", comment: ""), systemImage: "note.text")
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
 
                 if !isSelecting {
@@ -1453,7 +1486,7 @@ struct HighlightListSheet: View {
                         inlineActionButtons(for: highlight)
                     }
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1952,22 +1985,24 @@ struct HighlightListSheet: View {
                     .font(.system(size: 15, design: .serif))
                     .padding(10)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.primary.opacity(0.05))
+                    .background(LanReadColors.surface)
                     .cornerRadius(10)
 
                 TextEditor(text: $noteDraft)
+                    .scrollContentBackground(.hidden)
                     .font(.body)
                     .focused($isNoteEditorFocused)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(8)
-                    .background(Color.primary.opacity(0.05))
+                    .background(LanReadColors.surface)
                     .cornerRadius(12)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.primary.opacity(0.08))
+                            .stroke(LanReadColors.ink.opacity(0.08))
                     )
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(noteText(for: highlight) == nil
                 ? NSLocalizedString("reader.note.add", comment: "")
                 : NSLocalizedString("highlight.list.edit_note", comment: ""))
@@ -2024,7 +2059,7 @@ struct EmptyLibraryView: View {
             
             Image(systemName: isFiltered ? "magnifyingglass" : "books.vertical")
                 .font(.system(size: 80))
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
             
             VStack(spacing: 8) {
                 Text(isFiltered ? LocalizedStringKey("library.no_matches") : LocalizedStringKey("library.empty.title"))
@@ -2034,7 +2069,7 @@ struct EmptyLibraryView: View {
                 if !isFiltered {
                     Text(NSLocalizedString("library.empty.subtitle", comment: ""))
                         .font(.body)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .multilineTextAlignment(.center)
                 }
             }
@@ -2045,10 +2080,10 @@ struct EmptyLibraryView: View {
                     Text(isFiltered ? LocalizedStringKey("library.clear_filters") : LocalizedStringKey("library.import.title"))
                 }
                 .font(.headline)
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.paper)
                 .padding(.horizontal, 24)
                 .padding(.vertical, 12)
-                .background(Color.accentColor)
+                .background(LanReadColors.accent)
                 .cornerRadius(25)
             }
             
@@ -2070,6 +2105,7 @@ struct FilterSheetView: View {
                     filterButton(for: .all)
                     filterButton(for: .favorites)
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 // Reading Status section
                 Section(NSLocalizedString("library.filter.reading_status", comment: "")) {
@@ -2077,7 +2113,9 @@ struct FilterSheetView: View {
                         filterButton(for: .status(status))
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
             }
+            .lanReadList()
             .navigationTitle(NSLocalizedString("library.filter.title", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -2108,18 +2146,18 @@ struct FilterSheetView: View {
                 // Icon for special filters
                 if case .favorites = filter {
                     Image(systemName: "heart.fill")
-                        .foregroundColor(.pink)
+                        .foregroundColor(LanReadColors.warning)
                 }
                 
                 Text(filter.displayNameKey)
                 Spacer()
                 if selectedFilter == filter {
                     Image(systemName: "checkmark")
-                        .foregroundColor(.accentColor)
+                        .foregroundColor(LanReadColors.accent)
                 }
             }
         }
-        .foregroundColor(.primary)
+        .foregroundColor(LanReadColors.ink)
     }
 }
 
@@ -2151,12 +2189,12 @@ struct ImportBookView: View {
                         
                         Text("\(Int(importService.importProgress * 100))%")
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                 } else {
                     Image(systemName: "square.and.arrow.down")
                         .font(.system(size: 60))
-                        .foregroundColor(.accentColor)
+                        .foregroundColor(LanReadColors.accent)
                     
                     VStack(spacing: 16) {
                         Text(NSLocalizedString("library.import.sheet.title", comment: ""))
@@ -2165,7 +2203,7 @@ struct ImportBookView: View {
                         
                         Text(NSLocalizedString("library.import.sheet.description", comment: ""))
                             .font(.body)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                             .multilineTextAlignment(.center)
                     }
                     
@@ -2176,10 +2214,10 @@ struct ImportBookView: View {
                                 Text(NSLocalizedString("library.import.source.files_app", comment: ""))
                             }
                             .font(.headline)
-                            .foregroundColor(.white)
+                            .foregroundColor(LanReadColors.paper)
                             .frame(maxWidth: .infinity)
                             .padding()
-                            .background(Color.accentColor)
+                            .background(LanReadColors.accent)
                             .cornerRadius(12)
                         }
                     }
@@ -2188,6 +2226,7 @@ struct ImportBookView: View {
                 Spacer()
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("library.import.title", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

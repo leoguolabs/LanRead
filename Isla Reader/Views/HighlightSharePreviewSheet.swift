@@ -42,9 +42,6 @@ struct HighlightSharePreviewSheet: View {
     var body: some View {
         NavigationStack {
             ZStack {
-                Color(.systemGroupedBackground)
-                    .ignoresSafeArea()
-
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         frameStyleSelector
@@ -62,7 +59,7 @@ struct HighlightSharePreviewSheet: View {
                                 ProgressView()
                                     .padding(.horizontal, 16)
                                     .padding(.vertical, 10)
-                                    .background(.ultraThinMaterial, in: Capsule())
+                                    .background(LanReadColors.surface, in: Capsule())
                             }
                         }
                         .padding(.horizontal, 20)
@@ -70,6 +67,7 @@ struct HighlightSharePreviewSheet: View {
                     }
                 }
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("highlight.share.preview_title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -89,6 +87,8 @@ struct HighlightSharePreviewSheet: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(LanReadColors.paper)
+                    .tint(LanReadColors.accent)
 
                     Button(action: downloadImageToAlbum) {
                         Label(NSLocalizedString("highlight.share.download_button", comment: ""), systemImage: "arrow.down.to.line")
@@ -100,7 +100,7 @@ struct HighlightSharePreviewSheet: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 12)
                 .padding(.bottom, 20)
-                .background(.ultraThinMaterial)
+                .background(LanReadColors.surface)
             }
         }
         .sheet(item: $shareSheetPayload) { payload in
@@ -142,10 +142,10 @@ struct HighlightSharePreviewSheet: View {
                     }
                     .frame(maxWidth: .infinity, minHeight: 92)
                     .padding(.vertical, 8)
-                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .background(LanReadColors.surface, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .stroke(selectedFrameStyle == style ? Color.red : Color.clear, lineWidth: 2)
+                            .stroke(selectedFrameStyle == style ? LanReadColors.accent : Color.clear, lineWidth: 2)
                     )
                 }
                 .buttonStyle(.plain)
@@ -160,12 +160,12 @@ struct HighlightSharePreviewSheet: View {
         case .none:
             ZStack {
                 RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .fill(Color(.systemBackground))
+                    .fill(LanReadColors.paper)
                 RoundedRectangle(cornerRadius: 7, style: .continuous)
-                    .stroke(Color.secondary.opacity(0.65), lineWidth: 2)
+                    .stroke(LanReadColors.secondary.opacity(0.65), lineWidth: 2)
                 Image(systemName: "slash.circle")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
             }
         case .white:
             ZStack(alignment: .bottom) {

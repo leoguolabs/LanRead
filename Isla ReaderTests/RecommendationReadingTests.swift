@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import Testing
+import UIKit
 @testable import LanRead
 
 private final class DiscoverFixture: URLProtocol {
@@ -16,6 +17,11 @@ private final class DiscoverFixture: URLProtocol {
         guard let url = request.url else { return }
         let data: Data
         switch url.path {
+        case "/discover/covers/OL1W.webp":
+            data = UIGraphicsImageRenderer(size: CGSize(width: 20, height: 30)).pngData { context in
+                UIColor.blue.setFill()
+                context.fill(CGRect(x: 0, y: 0, width: 20, height: 30))
+            }
         case "/discover/api/v1/books":
             data = Data(#"{"books":[\#(Self.card)],"featured":[],"total":1,"nextOffset":null}"#.utf8)
         case "/discover/api/v1/books/OL1W":
@@ -64,8 +70,19 @@ struct RecommendationReadingTests {
             try await RecommendationCatalog.open(item, selection: offlineVersion, in: context, booksDirectory: directory, api: api)
         }
         #expect(try context.count(for: Book.fetchRequest()) == 0)
+        let artwork = await api.coverData(for: item)
+        #expect(artwork != nil)
         let book = try await RecommendationCatalog.open(item, selection: selection, in: context, booksDirectory: directory, api: api)
         let file = directory.appendingPathComponent(book.filePath)
+        #expect(book.coverImageData == artwork)
+        // A pre-update library entry has a guide file but no artwork.
+        book.coverImageData = nil
+        book.filePath = file.path
+        try context.save()
+        await RecommendationCatalog.restoreCoverIfNeeded(for: book, api: api)
+        context.refresh(book, mergeChanges: false)
+        #expect(book.coverImageData == artwork)
+        book.filePath = file.lastPathComponent
         let guide = try PublishedReadingGuide.read(from: file)
         let chapters = try SkimmingModeService.shared.chapters(from: book)
         #expect(chapters.map(\.title) == guide.readerMetadata(author: book.author).tocItems.map(\.title))

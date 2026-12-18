@@ -4,7 +4,6 @@
   "title": "Real World Haskell",
   "edition": "Bryan O'Sullivan, John Goerzen and Don Stewart, author-hosted prepublication review draft, 30 August 2008.",
   "language": "ja",
-  "basis": "source",
   "summary": "関数がファイルに触れるかどうかは、型からどこまで分かるのでしょう。何気ないリストが大量のメモリを保持するのは、どんなときでしょう。この本はテキスト処理や JSON からデータベース、ネットワーク、並行処理まで、具体的なプログラムを通して考えます。\n\n著者が繰り返し目を向けるのは境界です。エラーをどう伝え、資源をいつ解放し、複数のスレッドをどう協調させるか。型、遅延評価、純粋関数が、プログラムの振る舞いを考えるための手掛かりになります。\n\n例は以前の Haskell ツールとライブラリを使い、誤りもあります。実際にコードを使う際は現在の文書と照らし合わせてください。",
   "keyPoints": [
     "型シグネチャに分かることと分からないことは何か？",

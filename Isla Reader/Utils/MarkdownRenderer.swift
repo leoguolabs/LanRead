@@ -46,7 +46,7 @@ struct MarkdownRenderer {
     /// - Returns: 格式化的AttributedString
     static func render(
         _ markdown: String,
-        textColor: Color = .primary,
+        textColor: Color = LanReadColors.ink,
         typography: MarkdownTypography = .standard
     ) -> AttributedString {
         var attributedString = AttributedString()
@@ -88,7 +88,7 @@ struct MarkdownRenderer {
                 let content = String(trimmedLine.dropFirst(2))
                 
                 var bulletString = AttributedString(bulletPoint)
-                bulletString.foregroundColor = .blue
+                bulletString.foregroundColor = textColor
                 bulletString.font = typography.bullet
                 
                 var contentString = AttributedString(content)
@@ -235,7 +235,7 @@ struct MarkdownText: View {
     init(
         _ markdown: String,
         lineSpacing: CGFloat = 6,
-        textColor: Color = .primary,
+        textColor: Color = LanReadColors.ink,
         typography: MarkdownTypography = .standard
     ) {
         self.markdown = markdown

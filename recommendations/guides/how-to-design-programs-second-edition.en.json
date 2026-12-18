@@ -4,7 +4,6 @@
   "language": "en",
   "title": "How to Design Programs, Second Edition",
   "edition": "By Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, and Shriram Krishnamurthi; based on the complete authors’ online second edition dated November 6, 2024.",
-  "basis": "source",
   "summary": "Suppose you ask the program to stop a car at coordinate 100. You say the front bumper is way past the mark. Your teammate points to the center of the car, exactly where the program was told to stop. You both have a good case. What did you forget to agree on?\n\nHow to Design Programs keeps coming back to moments like this. Sketch the car, decide what its position means and give an example of what a click should do. Once you can explain that to someone else, you’ve already worked out much of what your functions and tests need.\n\nSoon the car gives way to a payroll, a directory tree and a chessboard. Using teaching languages built in Racket, you’ll work all the way up to interpreters and backtracking. Try the empty list, the repeated number and the value right on a boundary. The old stock quote service is gone, but its example still has something to teach about reading outside data.",
   "keyPoints": [
     "Represent information as data before designing the functions that process it.",

@@ -110,43 +110,37 @@ struct ReadingProgressView: View {
                         StatCard(
                             title: "progress.detailed_reading_time",
                             value: formatReadingTime(detailedSeconds),
-                            icon: "clock",
-                            color: .blue
+                            icon: "clock"
                         )
 
                         StatCard(
                             title: "progress.skimming_reading_time",
                             value: formatReadingTime(skimmingSeconds),
-                            icon: "bolt.horizontal.circle",
-                            color: .teal
+                            icon: "bolt.horizontal.circle"
                         )
                         
                         StatCard(
                             title: "progress.average_progress",
                             value: String(format: "%.1f%%", averageProgress * 100),
-                            icon: "chart.line.uptrend.xyaxis",
-                            color: .green
+                            icon: "chart.line.uptrend.xyaxis"
                         )
                         
                         StatCard(
                             title: "progress.books_read",
                             value: "\(entries.count)",
-                            icon: "books.vertical",
-                            color: .orange
+                            icon: "books.vertical"
                         )
 
                         StatCard(
                             title: "progress.completed_books",
                             value: "\(entries.filter(isCompleted).count)",
-                            icon: "checkmark.seal",
-                            color: .indigo
+                            icon: "checkmark.seal"
                         )
                         
                         StatCard(
                             title: "progress.goal_achievement",
                             value: goalAchievementText(totalMinutes: totalMinutes),
-                            icon: "target",
-                            color: .purple
+                            icon: "target"
                         )
                     }
                     .padding(.horizontal)
@@ -193,6 +187,7 @@ struct ReadingProgressView: View {
                 }
                 .padding(.vertical)
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("progress.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
@@ -309,14 +304,13 @@ struct StatCard: View {
     let title: LocalizedStringKey
     let value: String
     let icon: String
-    let color: Color
     
     var body: some View {
         VStack(spacing: 12) {
             HStack {
                 Image(systemName: icon)
                     .font(.title2)
-                    .foregroundColor(color)
+                    .foregroundColor(LanReadColors.accent)
                 Spacer()
             }
             
@@ -327,12 +321,12 @@ struct StatCard: View {
                 
                 Text(title)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding()
-        .background(Color(.systemGray6))
+        .background(LanReadColors.surface)
         .cornerRadius(12)
     }
 }
@@ -373,7 +367,7 @@ struct ReadingGoalCard: View {
                     
                     Text(String(format: NSLocalizedString("progress.daily_goal.minutes_format", comment: ""), dailyGoal))
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
                 
                 Spacer()
@@ -385,7 +379,7 @@ struct ReadingGoalCard: View {
                     
                     Text(NSLocalizedString("common.minutes", comment: ""))
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
             }
             
@@ -393,15 +387,11 @@ struct ReadingGoalCard: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(Color(.systemGray5))
+                        .fill(LanReadColors.selection)
                         .frame(height: 8)
                     
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(LinearGradient(
-                            gradient: Gradient(colors: [.blue, .purple]),
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        ))
+                        .fill(LanReadColors.accent)
                         .frame(width: geometry.size.width * progressPercentage, height: 8)
                         .animation(.easeInOut(duration: 0.5), value: progressPercentage)
                 }
@@ -411,16 +401,16 @@ struct ReadingGoalCard: View {
             HStack {
                 Text(String(format: NSLocalizedString("progress.completed.format", comment: ""), progressPercentage * 100))
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                 
                 Spacer()
                 
                 if progressPercentage >= 1.0 {
                     HStack(spacing: 4) {
                         Image(systemName: "checkmark.circle.fill")
-                            .foregroundColor(.green)
+                            .foregroundColor(LanReadColors.success)
                         Text(NSLocalizedString("progress.goal_achieved", comment: ""))
-                            .foregroundColor(.green)
+                            .foregroundColor(LanReadColors.success)
                     }
                     .font(.caption)
                     .fontWeight(.medium)
@@ -428,7 +418,7 @@ struct ReadingGoalCard: View {
             }
         }
         .padding()
-        .background(Color(.systemGray6))
+        .background(LanReadColors.surface)
         .cornerRadius(12)
     }
 }
@@ -445,11 +435,7 @@ struct RecentReadingCard: View {
             HStack(spacing: 12) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 8)
-                        .fill(LinearGradient(
-                            gradient: Gradient(colors: [.blue.opacity(0.6), .purple.opacity(0.8)]),
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ))
+                        .fill(LanReadColors.accent)
                         .frame(width: 50, height: 70)
                     
                     if let coverImage = book.coverImage {
@@ -462,7 +448,7 @@ struct RecentReadingCard: View {
                     } else {
                         Image(systemName: "book.closed")
                             .font(.title3)
-                            .foregroundColor(.white)
+                            .foregroundColor(LanReadColors.paper)
                     }
                 }
                 
@@ -474,27 +460,27 @@ struct RecentReadingCard: View {
                     
                     Text(book.displayAuthor)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .lineLimit(1)
                     
                     HStack {
                         Text(progress.formattedProgress)
                             .font(.caption)
-                            .foregroundColor(.blue)
+                            .foregroundColor(LanReadColors.accent)
                             .fontWeight(.medium)
                         
                         Spacer()
                         
                         Text(formatLastRead(progress.lastReadAt))
                             .font(.caption)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                 }
                 
                 Spacer()
             }
             .padding()
-            .background(Color(.systemGray6))
+            .background(LanReadColors.surface)
             .cornerRadius(12)
             .contentShape(RoundedRectangle(cornerRadius: 12))
         }

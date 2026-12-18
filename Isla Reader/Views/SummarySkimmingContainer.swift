@@ -114,7 +114,7 @@ struct SummarySkimmingContainer: View {
                         Button(action: onCloseSummary) {
                             Image(systemName: "xmark.circle.fill")
                                 .font(.title2)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         }
                         .accessibilityIdentifier("ai.summary.close")
                     }

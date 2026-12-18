@@ -147,10 +147,6 @@ struct ReaderView: View {
     
     var body: some View {
         ZStack {
-            // Premium background with subtle gradient
-            backgroundView
-                .ignoresSafeArea()
-            
             if isLoading {
                 loadingView
             } else if let error = loadError {
@@ -159,6 +155,7 @@ struct ReaderView: View {
                 mainContentView
             }
         }
+        .lanReadPage()
         .navigationBarHidden(true)
         .preferredColorScheme(appSettings.theme.colorScheme)
         .statusBar(hidden: pageLayout == .spread || !showingToolbar)
@@ -285,25 +282,15 @@ struct ReaderView: View {
     
     // MARK: - View Components
     
-    private var backgroundView: some View {
-        Group {
-            if effectiveColorScheme == .dark {
-                Color(red: 0.05, green: 0.05, blue: 0.07)
-            } else {
-                Color(red: 0.98, green: 0.98, blue: 0.98)
-            }
-        }
-    }
-    
     private var loadingView: some View {
         VStack(spacing: 24) {
             ProgressView()
                 .scaleEffect(1.2)
-                .tint(.primary.opacity(0.6))
+                .tint(LanReadColors.accent)
             
             Text(NSLocalizedString("reader.loading_book", comment: ""))
                 .font(.system(.body, design: .rounded))
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
         }
     }
     
@@ -311,7 +298,7 @@ struct ReaderView: View {
         VStack(spacing: 24) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 50))
-                .foregroundColor(.orange)
+                .foregroundColor(LanReadColors.warning)
             
             Text(NSLocalizedString("reader.load_failed", comment: ""))
                 .font(.system(.title2, design: .rounded))
@@ -319,7 +306,7 @@ struct ReaderView: View {
             
             Text(error)
                 .font(.body)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
             
@@ -327,10 +314,10 @@ struct ReaderView: View {
                 Text(NSLocalizedString("common.back", comment: ""))
                     .font(.system(.body, design: .rounded))
                     .fontWeight(.medium)
-                    .foregroundColor(.white)
+                    .foregroundColor(LanReadColors.paper)
                     .padding(.horizontal, 32)
                     .padding(.vertical, 12)
-                    .background(Color.blue)
+                    .background(LanReadColors.accent)
                     .cornerRadius(12)
             }
         }
@@ -414,7 +401,7 @@ struct ReaderView: View {
             Text(currentChapterTitle)
                 .accessibilityIdentifier("reader.chapterTitle")
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
                 .lineLimit(1)
                 .padding(.horizontal, CGFloat(max(20.0, appSettings.pageMargins)))
 
@@ -564,8 +551,8 @@ struct ReaderView: View {
             if pageLayout == .spread && !reduceMotion {
                 let progress = min(1, abs(dragOffset) / max(1, geometry.size.width * 0.14))
                 HStack(spacing: 0) {
-                    backgroundView.opacity(progress * (dragOffset > 0 ? 0.32 : 0.08))
-                    backgroundView.opacity(progress * (dragOffset < 0 ? 0.32 : 0.08))
+                    LanReadColors.paper.opacity(progress * (dragOffset > 0 ? 0.32 : 0.08))
+                    LanReadColors.paper.opacity(progress * (dragOffset < 0 ? 0.32 : 0.08))
                 }
                 .frame(height: webViewHeight)
                 .allowsHitTesting(false)
@@ -592,7 +579,7 @@ struct ReaderView: View {
                         }
                     }
                     .font(.system(size: 11).monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(LanReadColors.secondary)
                     .frame(height: pageIndicatorHeight)
                 }
                 .allowsHitTesting(false)
@@ -662,7 +649,9 @@ struct ReaderView: View {
     }
 
     private func readerContentID(for chapter: Chapter) -> String {
-        ReaderWebView.makeContentID(bookID: book.id, chapterOrder: chapter.order)
+        let id = ReaderWebView.makeContentID(bookID: book.id, chapterOrder: chapter.order)
+        guard book.fileFormat == PublishedReadingGuide.fileFormat else { return id }
+        return id + "|" + appSettings.language.resolved().rawValue
     }
 
     private func handleContentLinkTap(_ info: ReaderLinkTapInfo, sourceChapterIndex: Int) {
@@ -673,6 +662,11 @@ struct ReaderView: View {
             selectedTextInfo = nil
             pendingSelectionClearWorkItem?.cancel()
             pendingSelectionClearWorkItem = nil
+            if book.fileFormat == PublishedReadingGuide.fileFormat,
+               target.externalURL?.scheme == "mailto", target.externalURL?.path == GuideRights.email {
+                performLinkNavigation(target)
+                return
+            }
             if let previewPayload = makeLinkPreviewPayload(for: target) {
                 activeLinkPreview = previewPayload
             } else {
@@ -942,11 +936,11 @@ struct ReaderView: View {
             }) {
                 Image(systemName: "chevron.left")
                     .font(.system(size: 20, weight: .medium))
-                    .foregroundColor(.primary)
+                    .foregroundColor(LanReadColors.ink)
                     .frame(width: 44, height: 44)
                     .background(
                         Circle()
-                            .fill(Color.primary.opacity(0.08))
+                            .fill(LanReadColors.ink.opacity(0.08))
                             .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 4)
                     )
             }
@@ -961,7 +955,7 @@ struct ReaderView: View {
                     Text(chapters[currentChapterIndex].title)
                         .accessibilityIdentifier("reader.chapterTitle")
                         .font(.system(size: 13, weight: .regular, design: .rounded))
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .lineLimit(1)
                 }
             }
@@ -972,11 +966,11 @@ struct ReaderView: View {
             Button(action: { showingTableOfContents = true }) {
                 Image(systemName: "list.bullet")
                     .font(.system(size: 18, weight: .medium))
-                    .foregroundColor(.primary)
+                    .foregroundColor(LanReadColors.ink)
                     .frame(width: 44, height: 44)
                     .background(
                         Circle()
-                            .fill(Color.primary.opacity(0.08))
+                            .fill(LanReadColors.ink.opacity(0.08))
                             .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 4)
                     )
             }
@@ -986,11 +980,11 @@ struct ReaderView: View {
             Button(action: { showingSettings = true }) {
                 Image(systemName: "textformat.size")
                     .font(.system(size: 18, weight: .medium))
-                    .foregroundColor(.primary)
+                    .foregroundColor(LanReadColors.ink)
                     .frame(width: 44, height: 44)
                     .background(
                         Circle()
-                            .fill(Color.primary.opacity(0.08))
+                            .fill(LanReadColors.ink.opacity(0.08))
                             .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 4)
                     )
             }
@@ -999,7 +993,7 @@ struct ReaderView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
         .background(
-            .ultraThinMaterial,
+            LanReadColors.surface,
             in: RoundedRectangle(cornerRadius: 0)
         )
     }
@@ -1011,25 +1005,19 @@ struct ReaderView: View {
                 HStack(spacing: 8) {
                     Text("\(currentChapterIndex + 1)")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .frame(minWidth: 30)
                     
                     GeometryReader { geometry in
                         ZStack(alignment: .leading) {
                             // Track
                             Capsule()
-                                .fill(Color.primary.opacity(0.1))
+                                .fill(LanReadColors.ink.opacity(0.1))
                                 .frame(height: 4)
                             
                             // Progress
                             Capsule()
-                                .fill(
-                                    LinearGradient(
-                                        gradient: Gradient(colors: [.blue, .blue.opacity(0.8)]),
-                                        startPoint: .leading,
-                                        endPoint: .trailing
-                                    )
-                                )
+                                .fill(LanReadColors.accent)
                                 .frame(width: geometry.size.width * CGFloat(currentChapterIndex + 1) / CGFloat(chapters.count), height: 4)
                         }
                     }
@@ -1037,7 +1025,7 @@ struct ReaderView: View {
                     
                     Text("\(chapters.count)")
                         .font(.system(size: 13, weight: .medium, design: .rounded))
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .frame(minWidth: 30)
                 }
                 .padding(.horizontal, 20)
@@ -1056,7 +1044,7 @@ struct ReaderView: View {
         }
         .padding(.vertical, 16)
         .background(
-            .ultraThinMaterial,
+            LanReadColors.surface,
             in: RoundedRectangle(cornerRadius: 0)
         )
     }
@@ -1065,12 +1053,12 @@ struct ReaderView: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 20, weight: .medium))
-                .foregroundColor(isActive ? .blue : .primary)
+                .foregroundColor(isActive ? LanReadColors.accent : LanReadColors.ink)
                 .frame(maxWidth: .infinity)
                 .frame(height: 44)
                 .background(
                     RoundedRectangle(cornerRadius: 12)
-                        .fill(isActive ? Color.blue.opacity(0.12) : Color.clear)
+                        .fill(isActive ? LanReadColors.accent.opacity(0.12) : Color.clear)
                 )
         }
     }
@@ -1080,15 +1068,15 @@ struct ReaderView: View {
             ZStack {
                 Image(systemName: "bookmark")
                     .font(.system(size: 17, weight: .light))
-                    .foregroundColor(.primary.opacity(0.25))
+                    .foregroundColor(LanReadColors.ink.opacity(0.25))
                     .offset(x: -4, y: 3)
                 Image(systemName: "bookmark")
                     .font(.system(size: 17, weight: .light))
-                    .foregroundColor(.primary.opacity(0.5))
+                    .foregroundColor(LanReadColors.ink.opacity(0.5))
                     .offset(x: -2, y: 1.5)
                 Image(systemName: "bookmark.fill")
                     .font(.system(size: 17, weight: .medium))
-                    .foregroundColor(.primary)
+                    .foregroundColor(LanReadColors.ink)
             }
             .frame(maxWidth: .infinity)
             .frame(height: 44)
@@ -1114,18 +1102,12 @@ struct ReaderView: View {
                 Button(action: continueSelectionToNextPage) {
                     Label(NSLocalizedString("reader.selection.continue_next_page", comment: ""), systemImage: "arrow.right.circle.fill")
                         .font(.system(size: 15, weight: .semibold, design: .rounded))
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.paper)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 11)
                         .background(
                             Capsule(style: .continuous)
-                                .fill(
-                                    LinearGradient(
-                                        colors: [Color.blue.opacity(0.88), Color.cyan.opacity(0.82)],
-                                        startPoint: .leading,
-                                        endPoint: .trailing
-                                    )
-                                )
+                                .fill(LanReadColors.accent)
                         )
                 }
                 .buttonStyle(.plain)
@@ -1138,35 +1120,35 @@ struct ReaderView: View {
                     selectionActionButton(
                         title: NSLocalizedString("reader.highlight.action", comment: ""),
                         systemImage: "highlighter",
-                        tint: .yellow.opacity(0.9),
+                        tint: LanReadColors.accent,
                         action: { commitHighlight(note: nil) }
                     )
 
                     selectionActionButton(
                         title: NSLocalizedString("reader.note.add", comment: ""),
                         systemImage: "note.text",
-                        tint: .blue.opacity(0.9),
+                        tint: LanReadColors.accent,
                         action: { prepareNoteEditor() }
                     )
 
                     selectionActionButton(
                         title: NSLocalizedString("reader.ai.explain", comment: ""),
                         systemImage: "brain.head.profile",
-                        tint: .purple,
+                        tint: LanReadColors.accent,
                         action: { startAIRequest(.explain) }
                     )
 
                     selectionActionButton(
                         title: NSLocalizedString("reader.ai.translate", comment: ""),
                         systemImage: "globe",
-                        tint: .green,
+                        tint: LanReadColors.accent,
                         action: { startAIRequest(.translate) }
                     )
 
                     selectionActionButton(
                         title: NSLocalizedString("common.copy", comment: ""),
                         systemImage: "doc.on.doc",
-                        tint: .secondary,
+                        tint: LanReadColors.secondary,
                         action: { handleCopySelectedText() }
                     )
                 }
@@ -1179,17 +1161,17 @@ struct ReaderView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "sparkles")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Color.blue.opacity(0.9))
+                        .foregroundColor(LanReadColors.accent.opacity(0.9))
                         .frame(width: 24, height: 24)
 
                     Text(NSLocalizedString("reader.ai.question.placeholder", comment: ""))
                         .font(.system(size: 16))
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
                     Image(systemName: "arrow.up.circle.fill")
                         .font(.system(size: 24, weight: .semibold))
-                        .foregroundColor(Color.blue.opacity(0.9))
+                        .foregroundColor(LanReadColors.accent.opacity(0.9))
                 }
             }
             .buttonStyle(.plain)
@@ -1197,10 +1179,10 @@ struct ReaderView: View {
             .padding(.vertical, 11)
             .background(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(Color.white.opacity(0.68))
+                    .fill(LanReadColors.selection)
                     .overlay(
                         RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .stroke(Color.primary.opacity(0.1), lineWidth: 1)
+                            .stroke(LanReadColors.ink.opacity(0.1), lineWidth: 1)
                     )
             )
             .padding(.horizontal, 10)
@@ -1209,10 +1191,10 @@ struct ReaderView: View {
         .frame(width: toolbarWidth)
         .padding(.horizontal, 8)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .background(LanReadColors.surface, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .stroke(Color.primary.opacity(0.09))
+                .stroke(LanReadColors.ink.opacity(0.09))
         )
         .background(
             GeometryReader { proxy in
@@ -1248,22 +1230,23 @@ struct ReaderView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         Label(NSLocalizedString("reader.selection.title", comment: ""), systemImage: "quote.opening")
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
 
                         Text(resolvedText)
                             .font(.system(size: 16, design: .serif))
-                            .foregroundColor(.primary)
+                            .foregroundColor(LanReadColors.ink)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .multilineTextAlignment(.leading)
                     }
                     .padding(12)
-                    .background(Color.primary.opacity(0.05))
+                    .background(LanReadColors.surface)
                     .cornerRadius(12)
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 18)
                 .padding(.bottom, 24)
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("reader.ai.ask", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -1279,7 +1262,7 @@ struct ReaderView: View {
                 HStack(alignment: .bottom, spacing: 10) {
                     Image(systemName: "sparkles")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Color.blue.opacity(0.9))
+                        .foregroundColor(LanReadColors.accent.opacity(0.9))
                         .frame(width: 24, height: 24)
 
                     TextField(
@@ -1302,11 +1285,11 @@ struct ReaderView: View {
                     } label: {
                         ZStack {
                             Circle()
-                                .fill(canSubmitQuestion ? Color.blue : Color.secondary.opacity(0.22))
+                                .fill(canSubmitQuestion ? LanReadColors.accent : LanReadColors.secondary.opacity(0.22))
                                 .frame(width: 30, height: 30)
                             Image(systemName: "arrow.up")
                                 .font(.system(size: 13, weight: .bold))
-                                .foregroundColor(.white)
+                                .foregroundColor(LanReadColors.paper)
                         }
                     }
                     .disabled(!canSubmitQuestion)
@@ -1315,7 +1298,7 @@ struct ReaderView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 11)
-                .background(.ultraThinMaterial)
+                .background(LanReadColors.surface)
                 .overlay(alignment: .top) {
                     Divider()
                         .opacity(0.55)
@@ -1356,16 +1339,16 @@ struct ReaderView: View {
                     .foregroundColor(tint)
                 Text(title)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundColor(.primary)
+                    .foregroundColor(LanReadColors.ink)
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
             .background(
                 Capsule(style: .continuous)
-                    .fill(Color.white.opacity(0.65))
+                    .fill(LanReadColors.selection)
                     .overlay(
                         Capsule(style: .continuous)
-                            .stroke(Color.primary.opacity(0.08), lineWidth: 1)
+                            .stroke(LanReadColors.ink.opacity(0.08), lineWidth: 1)
                     )
             )
         }
@@ -1382,11 +1365,11 @@ struct ReaderView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.footnote)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
 
             Text(text)
                 .font(.system(size: 16, design: .serif))
-                .foregroundColor(.primary)
+                .foregroundColor(LanReadColors.ink)
                 .multilineTextAlignment(.leading)
                 .lineLimit(lineLimit)
                 .truncationMode(.tail)
@@ -1398,10 +1381,10 @@ struct ReaderView: View {
         .frame(minHeight: minHeight, maxHeight: maxHeight, alignment: .topLeading)
         .background(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .fill(Color.white.opacity(0.7))
+                .fill(LanReadColors.selection)
                 .overlay(
                     RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(Color.primary.opacity(0.1), lineWidth: 1)
+                        .stroke(LanReadColors.ink.opacity(0.1), lineWidth: 1)
                 )
         )
     }
@@ -1889,29 +1872,31 @@ struct ReaderView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(NSLocalizedString("reader.selection.title", comment: ""))
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                         Text(text)
                             .font(.system(size: 15, design: .serif))
                             .padding(10)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color.primary.opacity(0.05))
+                            .background(LanReadColors.surface)
                             .cornerRadius(10)
                     }
                 }
 
                 TextEditor(text: $noteDraft)
+                    .scrollContentBackground(.hidden)
                     .frame(minHeight: 180)
                     .padding(8)
-                    .background(Color.primary.opacity(0.05))
+                    .background(LanReadColors.surface)
                     .cornerRadius(12)
                     .overlay(
                         RoundedRectangle(cornerRadius: 12)
-                            .stroke(Color.primary.opacity(0.08))
+                            .stroke(LanReadColors.ink.opacity(0.08))
                     )
 
                 Spacer()
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("reader.note.add", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -1956,6 +1941,7 @@ struct ReaderView: View {
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("highlight.action.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -2010,19 +1996,19 @@ struct ReaderView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(NSLocalizedString("highlight.action.content", comment: ""))
                                 .font(.footnote)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                             Text(activeHighlightText.isEmpty ? highlight.selectedText : activeHighlightText)
                                 .font(.system(size: 16, design: .serif))
                                 .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(12)
-                                .background(Color.primary.opacity(0.05))
+                                .background(LanReadColors.surface)
                                 .cornerRadius(12)
                         }
 
                         VStack(alignment: .leading, spacing: 8) {
                             Text(NSLocalizedString("highlight.action.note", comment: ""))
                                 .font(.footnote)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                             Button {
                                 openHighlightNoteEditor()
                             } label: {
@@ -2030,7 +2016,7 @@ struct ReaderView: View {
                                     let note = highlight.note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
                                     Text(note.isEmpty ? NSLocalizedString("highlight.action.note_edit_placeholder", comment: "") : note)
                                         .font(.body)
-                                        .foregroundColor(note.isEmpty ? .secondary : .primary)
+                                        .foregroundColor(note.isEmpty ? LanReadColors.secondary : LanReadColors.ink)
                                         .multilineTextAlignment(.leading)
                                         .lineLimit(1)
                                         .truncationMode(.tail)
@@ -2038,17 +2024,17 @@ struct ReaderView: View {
 
                                     Image(systemName: "square.and.pencil")
                                         .font(.system(size: 15, weight: .semibold))
-                                        .foregroundColor(.secondary)
+                                        .foregroundColor(LanReadColors.secondary)
                                         .padding(.top, 2)
                                 }
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 10)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.primary.opacity(0.05))
+                                .background(LanReadColors.surface)
                                 .cornerRadius(12)
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 12)
-                                        .stroke(Color.primary.opacity(0.08))
+                                        .stroke(LanReadColors.ink.opacity(0.08))
                                 )
                             }
                             .buttonStyle(.plain)
@@ -2142,7 +2128,7 @@ struct ReaderView: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
                     .padding(.bottom, 8)
-                    .background(.ultraThinMaterial)
+                    .background(LanReadColors.surface)
                     .overlay(alignment: .top) {
                         Divider()
                             .opacity(0.55)
@@ -2151,7 +2137,7 @@ struct ReaderView: View {
             } else {
                 Text(NSLocalizedString("common.no_content", comment: ""))
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.top, 40)
             }
@@ -2191,7 +2177,7 @@ struct ReaderView: View {
             HStack(alignment: .bottom, spacing: 10) {
                 Image(systemName: "sparkles")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundColor(Color.blue.opacity(0.9))
+                    .foregroundColor(LanReadColors.accent.opacity(0.9))
                     .frame(width: 24, height: 24)
 
                 TextField(
@@ -2213,11 +2199,11 @@ struct ReaderView: View {
                 } label: {
                     ZStack {
                         Circle()
-                            .fill(canSubmitQuestion ? Color.blue : Color.secondary.opacity(0.22))
+                            .fill(canSubmitQuestion ? LanReadColors.accent : LanReadColors.secondary.opacity(0.22))
                             .frame(width: 30, height: 30)
                         Image(systemName: "arrow.up")
                             .font(.system(size: 13, weight: .bold))
-                            .foregroundColor(.white)
+                            .foregroundColor(LanReadColors.paper)
                     }
                 }
                 .disabled(!canSubmitQuestion)
@@ -2227,19 +2213,19 @@ struct ReaderView: View {
             .padding(.vertical, 11)
             .background(
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(Color.white.opacity(0.68))
+                    .fill(LanReadColors.selection)
                     .overlay(
                         RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .stroke(Color.primary.opacity(0.1), lineWidth: 1)
+                            .stroke(LanReadColors.ink.opacity(0.1), lineWidth: 1)
                     )
             )
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 8)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .background(LanReadColors.surface, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 26, style: .continuous)
-                .stroke(Color.primary.opacity(0.09))
+                .stroke(LanReadColors.ink.opacity(0.09))
         )
         .shadow(color: Color.black.opacity(0.12), radius: 18, x: 0, y: 8)
         .frame(width: composerWidth)
@@ -2286,23 +2272,25 @@ struct ReaderView: View {
                     .font(.system(size: 15, design: .serif))
                     .padding(10)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.primary.opacity(0.05))
+                    .background(LanReadColors.surface)
                     .cornerRadius(10)
             }
 
             TextEditor(text: $highlightNoteDraft)
+                .scrollContentBackground(.hidden)
                 .font(.body)
                 .focused($isHighlightNoteEditorFocused)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(8)
-                .background(Color.primary.opacity(0.05))
+                .background(LanReadColors.surface)
                 .cornerRadius(12)
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
-                        .stroke(Color.primary.opacity(0.08))
+                        .stroke(LanReadColors.ink.opacity(0.08))
                 )
         }
         .padding()
+        .lanReadPage()
         .navigationTitle(NSLocalizedString("highlight.list.edit_note", comment: ""))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -2345,14 +2333,14 @@ struct ReaderView: View {
                             .progressViewStyle(.circular)
                         Text(NSLocalizedString("ai.generating", comment: ""))
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
                 } else if let error = aiErrorMessage {
                     Text(error)
                         .accessibilityIdentifier("reader.ai.response.error")
                         .font(.body)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .multilineTextAlignment(.center)
                         .padding()
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -2373,11 +2361,14 @@ struct ReaderView: View {
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(LanReadColors.paper)
+                    .tint(LanReadColors.accent)
                 }
 
                 adBannerFooter
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(aiResponseTitle)
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -2489,10 +2480,10 @@ struct ReaderView: View {
                 } else {
                     Text(NSLocalizedString("ads.slot_not_configured", comment: ""))
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .frame(maxWidth: .infinity)
                         .padding()
-                        .background(Color.primary.opacity(0.05))
+                        .background(LanReadColors.surface)
                         .cornerRadius(12)
                 }
             }
@@ -2510,10 +2501,10 @@ struct ReaderView: View {
     private func hintBanner(_ message: String) -> some View {
         Text(message)
             .font(.system(size: 14, weight: .semibold, design: .rounded))
-            .foregroundColor(.primary)
+            .foregroundColor(LanReadColors.ink)
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
-            .background(.ultraThinMaterial)
+            .background(LanReadColors.surface)
             .cornerRadius(16)
             .shadow(color: Color.black.opacity(0.15), radius: 10, x: 0, y: 6)
             .padding(.horizontal, 20)
@@ -2625,6 +2616,8 @@ struct ReaderView: View {
         loadError = nil
         let storedPath = book.filePath
         let isPublishedGuide = book.fileFormat == PublishedReadingGuide.fileFormat
+        let author = book.author
+        let rightsCopy = BooklistCopy(language: appSettings.language)
         
         DispatchQueue.global(qos: .userInitiated).async {
             do {
@@ -2641,7 +2634,7 @@ struct ReaderView: View {
                 let normalizedPath = resolution.preferredStoredPath
                 
                 let metadata = try isPublishedGuide
-                    ? PublishedReadingGuide.read(from: fileURL).readerMetadata(author: nil)
+                    ? PublishedReadingGuide.read(from: fileURL).readerMetadata(author: author, rightsCopy: rightsCopy)
                     : EPubParser.parseEPub(from: fileURL)
                 
                 DispatchQueue.main.async {
@@ -3666,15 +3659,15 @@ private struct LinkTargetPreviewSheet: View {
                     VStack(spacing: 12) {
                         Image(systemName: "safari")
                             .font(.system(size: 34, weight: .semibold))
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                         Text(NSLocalizedString("reader.link.preview.external_unavailable", comment: ""))
                             .font(.system(size: 15))
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                             .multilineTextAlignment(.center)
                             .padding(.horizontal, 24)
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color(.systemBackground))
+                    .background(LanReadColors.paper)
                 }
 
                 VStack(spacing: 10) {
@@ -3683,6 +3676,8 @@ private struct LinkTargetPreviewSheet: View {
                         dismiss()
                     }
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(LanReadColors.paper)
+                    .tint(LanReadColors.accent)
                     .controlSize(.large)
                     .frame(maxWidth: .infinity)
 
@@ -3696,8 +3691,9 @@ private struct LinkTargetPreviewSheet: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
-                .background(.ultraThinMaterial)
+                .background(LanReadColors.surface)
             }
+            .lanReadPage()
             .navigationTitle(navigationTitleText)
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -3748,10 +3744,10 @@ private struct LinkTargetPreviewWebView: UIViewRepresentable {
     }
 
     private var wrappedHTML: String {
-        let backgroundColor = isDarkMode ? "#0d0d12" : "#ffffff"
-        let textColor = isDarkMode ? "rgba(255, 255, 255, 0.88)" : "rgba(0, 0, 0, 0.86)"
-        let linkColor = isDarkMode ? "#5aadff" : "#0066cc"
-        let targetHighlight = isDarkMode ? "rgba(90, 173, 255, 0.22)" : "rgba(0, 102, 204, 0.14)"
+        let backgroundColor = LanReadColors.css(LanReadColors.paper, isDark: isDarkMode)
+        let textColor = LanReadColors.css(LanReadColors.ink, isDark: isDarkMode)
+        let linkColor = LanReadColors.css(LanReadColors.accent, isDark: isDarkMode)
+        let targetHighlight = LanReadColors.css(LanReadColors.selection, isDark: isDarkMode)
 
         return """
         <!DOCTYPE html>
@@ -3937,32 +3933,26 @@ struct TableOfContentsView: View {
                                 // Chapter number indicator
                                 ZStack {
                                     Circle()
-                                        .fill(isCurrent(item) ?
-                                              LinearGradient(gradient: Gradient(colors: [.blue, .blue.opacity(0.7)]), 
-                                                           startPoint: .topLeading, 
-                                                           endPoint: .bottomTrailing) :
-                                              LinearGradient(gradient: Gradient(colors: [.gray.opacity(0.2), .gray.opacity(0.1)]), 
-                                                           startPoint: .topLeading, 
-                                                           endPoint: .bottomTrailing))
+                                        .fill(isCurrent(item) ? LanReadColors.accent : LanReadColors.selection)
                                         .frame(width: 36, height: 36)
                                     
                                     Text("\(item.id + 1)")
                                         .font(.system(size: 14, weight: .semibold, design: .rounded))
-                                        .foregroundColor(isCurrent(item) ? .white : .secondary)
+                                        .foregroundColor(isCurrent(item) ? LanReadColors.paper : LanReadColors.secondary)
                                 }
                                 
                                 // Chapter title
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(item.title)
                                         .font(.system(size: 16, weight: .medium, design: .serif))
-                                        .foregroundColor(.primary)
+                                        .foregroundColor(LanReadColors.ink)
                                         .lineLimit(2)
                                         .multilineTextAlignment(.leading)
                                     
                                     if isCurrent(item) {
                                         Text(NSLocalizedString("reader.current_chapter", comment: ""))
                                             .font(.system(size: 12, weight: .medium, design: .rounded))
-                                            .foregroundColor(.blue)
+                                            .foregroundColor(LanReadColors.accent)
                                     }
                                 }
                                 
@@ -3971,16 +3961,18 @@ struct TableOfContentsView: View {
                                 if isCurrent(item) {
                                     Image(systemName: "checkmark.circle.fill")
                                         .font(.system(size: 20))
-                                        .foregroundColor(.blue)
+                                        .foregroundColor(LanReadColors.accent)
                                 }
                             }
                             .padding(.vertical, 8)
                             .padding(.leading, CGFloat(item.level) * 16)
                         }
                         .buttonStyle(PlainButtonStyle())
+                        .listRowBackground(LanReadColors.surface)
                         .id(item.id)
                     }
                 }
+                .scrollContentBackground(.hidden)
                 .listStyle(.insetGrouped)
                 .onAppear {
                     // Scroll to current chapter
@@ -3989,6 +3981,7 @@ struct TableOfContentsView: View {
                     }
                 }
             }
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("reader.toc.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -4032,6 +4025,7 @@ struct ReaderSettingsView: View {
                         .pickerStyle(SegmentedPickerStyle())
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 Section(NSLocalizedString("settings.typography.title", comment: "")) {
                     VStack(alignment: .leading, spacing: 8) {
@@ -4039,7 +4033,7 @@ struct ReaderSettingsView: View {
                             Text(NSLocalizedString("settings.typography.line_spacing", comment: ""))
                             Spacer()
                             Text(String(format: "%.1f", appSettings.lineSpacing))
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         }
                         
                         Slider(
@@ -4047,7 +4041,7 @@ struct ReaderSettingsView: View {
                             in: AppSettings.lineSpacingRange,
                             step: AppSettings.lineSpacingStep
                         )
-                            .accentColor(.blue)
+                            .tint(LanReadColors.accent)
                     }
                     
                     VStack(alignment: .leading, spacing: 8) {
@@ -4055,7 +4049,7 @@ struct ReaderSettingsView: View {
                             Text(NSLocalizedString("settings.typography.page_margins", comment: ""))
                             Spacer()
                             Text("\(Int(appSettings.pageMargins))pt")
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         }
                         
                         Slider(
@@ -4063,9 +4057,10 @@ struct ReaderSettingsView: View {
                             in: AppSettings.pageMarginsRange,
                             step: AppSettings.pageMarginsStep
                         )
-                            .accentColor(.blue)
+                            .tint(LanReadColors.accent)
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
                 
                 Section(NSLocalizedString("settings.theme.title", comment: "")) {
                     Picker(NSLocalizedString("settings.theme.title", comment: ""), selection: $appSettings.theme) {
@@ -4075,7 +4070,9 @@ struct ReaderSettingsView: View {
                     }
                     .pickerStyle(SegmentedPickerStyle())
                 }
+                .listRowBackground(LanReadColors.surface)
             }
+            .lanReadList()
             .navigationTitle(NSLocalizedString("reading.settings.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)

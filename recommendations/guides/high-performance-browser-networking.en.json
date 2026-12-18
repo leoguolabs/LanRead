@@ -4,7 +4,6 @@
   "language": "en",
   "title": "High Performance Browser Networking",
   "edition": "Ilya Grigorik's public online edition, read across all 18 chapters. The original book and examples largely reflect the web around 2013.",
-  "basis": "source",
   "summary": "Cut an image to half its size and a reader on the far side of the world might barely notice. Leave it alone and put a copy near that reader instead. Now the page feels quick. Follow the route Ilya Grigorik draws for a request and you can see how much time went by before a single byte of the picture came back.\n\nThere’s an equally odd puzzle on a phone. Suppose a weather app spends the morning finding out there’s no news. Hardly any data changes hands. Where did all that battery power go? Mark the requests on one of Grigorik’s power charts. Look at what the radio does in the quiet stretches.\n\nKeep a browser waterfall open beside the book. Was that little stylesheet waiting for a connection, or did the browser only learn it existed when a script ran? By the time you get to live scores and video calls, some questions are yours to answer. Who remembers the three updates you missed while offline? The networks and browser interfaces in this edition mostly date from around 2013. Try the questions on your own pages.",
   "keyPoints": [
     "Distance, queues and the order of requests can all leave a fast link looking slow.",

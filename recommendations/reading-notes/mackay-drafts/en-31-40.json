@@ -1,0 +1,182 @@
+[
+  {
+    "chapterTitle": "31. The Ising model",
+    "keywords": [
+      "spins",
+      "partition function",
+      "phase transitions"
+    ],
+    "inspectionQuestions": [
+      "How can local interactions produce collective order?",
+      "Does a peak in heat capacity prove a phase transition?"
+    ],
+    "keySentences": [
+      "Interacting spins form a model of collective behavior.",
+      "The partition function relates energy and fluctuations.",
+      "Finite-system peaks require careful interpretation."
+    ],
+    "aiNarrative": "Arrange small arrows on a lattice, each pointing up or down. Neighbors influence one another, and simple local rules can produce different collective states.\n\nThe author uses sampling and partition functions to study energy and fluctuations. On frustrated lattices, not every neighboring preference can be satisfied at once.\n\nA heat-capacity peak in a finite system does not by itself establish a phase transition. Critical behavior requires examining the appropriate large-system limit."
+  },
+  {
+    "chapterTitle": "32. Exact sampling",
+    "keywords": [
+      "coupling",
+      "coupling from the past",
+      "coalescence"
+    ],
+    "inspectionQuestions": [
+      "How can initial-state dependence be eliminated?",
+      "Why can stopping at the first forward coalescence be biased?"
+    ],
+    "keySentences": [
+      "Coupled chains share random updates.",
+      "Coupling from the past can produce an exact sample under its conditions.",
+      "Coalescence and termination depend on the construction."
+    ],
+    "aiNarrative": "After starting a Markov chain, how long before its starting point no longer matters? A single trajectory usually cannot answer that with certainty.\n\nCoupling from the past uses shared random updates for possible starting states and extends the start farther into the past. If all states coalesce before the fixed present, their common state has the desired distribution under the method’s conditions.\n\nFor a monotone system, tracking upper and lower extremes can sometimes suffice. General envelope methods may be harder and need not terminate quickly."
+  },
+  {
+    "chapterTitle": "33. Variational methods",
+    "keywords": [
+      "approximation",
+      "free energy",
+      "mean field"
+    ],
+    "inspectionQuestions": [
+      "How can an intractable posterior be replaced by a tractable one?",
+      "What can an independent approximation miss?"
+    ],
+    "keySentences": [
+      "Variational inference optimizes a chosen approximation.",
+      "Mean field simplifies interactions by factorization.",
+      "Approximation families and divergence direction affect the result."
+    ],
+    "aiNarrative": "When an exact posterior is too difficult, choose a distribution you can compute with and adjust it to approximate the target. Variational methods make that an optimization problem.\n\nMean field separates interacting variables to make calculations manageable. The price is that correlations and fluctuations may be poorly represented.\n\nThe author connects this perspective to variational Bayes and EM. Different approximation families and divergence directions emphasize different features of the target."
+  },
+  {
+    "chapterTitle": "34. Independent component analysis",
+    "keywords": [
+      "mixtures",
+      "independence",
+      "ambiguity"
+    ],
+    "inspectionQuestions": [
+      "Can mixed recordings reveal their separate sources?",
+      "Which properties remain ambiguous even in the idealized model?"
+    ],
+    "keySentences": [
+      "ICA uses assumptions about independent source signals.",
+      "The chapter studies a particular linear, noiseless mixing model.",
+      "Source order and scale can remain ambiguous."
+    ],
+    "aiNarrative": "Several microphones record several voices at once. Each recording mixes the sources; can the individual signals be separated from the mixtures?\n\nIndependent component analysis uses assumptions about independence and source distributions to seek a reversing transformation.\n\nThe derivation uses a particular square, noiseless linear mixture. Even under those assumptions, the order and scale of recovered components are not uniquely determined by the mixtures alone."
+  },
+  {
+    "chapterTitle": "35. More inference problems",
+    "keywords": [
+      "leading digits",
+      "mutations",
+      "causal direction"
+    ],
+    "inspectionQuestions": [
+      "When might leading digits follow Benford’s law?",
+      "Why does the timing of a mutation matter?"
+    ],
+    "keySentences": [
+      "Benford behavior requires appropriate assumptions.",
+      "Early mutations can produce many descendants.",
+      "Observational correlation alone does not settle causal direction."
+    ],
+    "aiNarrative": "In some collections of numbers, a leading 1 appears more often than a leading 9. The author discusses Benford’s law through scale invariance, an assumption that does not apply to every dataset.\n\nA mutation that occurs early in a bacterial population can leave many descendants; a late mutation may leave few. That timing creates a strongly skewed distribution.\n\nCompeting causal directions receive different support under different models and priors. Correlation alone is not an unconditional proof of causation."
+  },
+  {
+    "chapterTitle": "36. Decision theory",
+    "keywords": [
+      "utility",
+      "value of information",
+      "stopping"
+    ],
+    "inspectionQuestions": [
+      "When is paying for another observation worthwhile?",
+      "How does a different loss function change a decision?"
+    ],
+    "keySentences": [
+      "Decisions combine probabilities with consequences.",
+      "Information has value when it can change an action.",
+      "The preferred action depends on the objective and costs."
+    ],
+    "aiNarrative": "A company considering exploration can pay for another survey. Its result may change the investment decision, but the survey itself costs money.\n\nDecision theory compares the probabilities and consequences of available actions, including the option to choose again after observing information.\n\nRelated questions arise in stopping a search and assessing worst-case regret. Change the objective or costs and a different decision may become preferable."
+  },
+  {
+    "chapterTitle": "37. Controversies in statistics",
+    "keywords": [
+      "p-value",
+      "confidence interval",
+      "Bayesian inference"
+    ],
+    "inspectionQuestions": [
+      "What does a p-value actually describe?",
+      "How does a confidence interval differ from a posterior probability?"
+    ],
+    "keySentences": [
+      "A p-value is not the probability that a hypothesis is true.",
+      "A confidence procedure’s coverage concerns repeated sampling.",
+      "Bayesian conclusions depend on model and prior."
+    ],
+    "aiNarrative": "An experiment produces an ambiguous result. The author contrasts frequentist and Bayesian accounts of evidence and the questions they answer.\n\nA p-value is not the probability that the null hypothesis is true. Missing a significance threshold does not prove that hypothesis either; coverage describes a repeated-sampling property of an interval procedure.\n\nMacKay argues strongly for the Bayesian view. Read his criticisms alongside the models, priors and stopping rules that give each example its meaning."
+  },
+  {
+    "chapterTitle": "38. Introduction to neural networks",
+    "keywords": [
+      "architecture",
+      "learning rules",
+      "associative memory"
+    ],
+    "inspectionQuestions": [
+      "What different motivations lead people to study neural networks?",
+      "How does associative memory differ from address-based retrieval?"
+    ],
+    "keySentences": [
+      "A network specifies connections, activity and learning.",
+      "An idealized neuron model is not a complete account of the brain.",
+      "A partial cue can be used to retrieve a pattern."
+    ],
+    "aiNarrative": "A neural network can be studied as an idealized biological model or as an engineered system for a task. The author separates these motivations before introducing the models.\n\nA network needs rules for its connections, its changing activity and the way experience changes those connections. Different choices produce very different behavior.\n\nThe discussion contrasts retrieving a stored item by address with recovering a pattern from an incomplete cue. The latter leads toward associative memory."
+  },
+  {
+    "chapterTitle": "39. A neuron",
+    "keywords": [
+      "weights",
+      "activation",
+      "regularization"
+    ],
+    "inspectionQuestions": [
+      "How does a weighted sum become a prediction?",
+      "Why can fitting the training examples too closely hurt?"
+    ],
+    "keySentences": [
+      "Weights and a bias determine a neuron’s input.",
+      "A loss and gradient guide parameter updates.",
+      "Regularization can limit overfitting."
+    ],
+    "aiNarrative": "A neuron weights its inputs, adds a bias and applies an activation function. Even this simple building block raises choices about representation and learning.\n\nTraining compares outputs with targets and adjusts weights using a gradient. A classification example introduces cross-entropy and alternative update schedules.\n\nA model can learn accidental noise in the training set. Weight decay and early stopping are ways to control complexity, though their effects depend on the problem."
+  },
+  {
+    "chapterTitle": "40. The capacity of a neuron",
+    "keywords": [
+      "classification",
+      "weight space",
+      "separability"
+    ],
+    "inspectionQuestions": [
+      "Which labelings can a threshold neuron separate?",
+      "Why is a capacity result tied to its assumptions?"
+    ],
+    "keySentences": [
+      "A threshold neuron realizes only some labelings.",
+      "Geometry relates feasible labelings to input dimension.",
+      "The stated asymptotic capacity concerns a particular model."
+    ],
+    "aiNarrative": "Color a collection of points in two colors and try to separate them with a straight line. Some colorings work; others cannot be separated that way.\n\nThe author counts realizable labelings in higher dimensions and studies how their proportion changes as more examples are added.\n\nThe approximate capacity ratio in the book depends on a threshold model, assumptions about inputs and an asymptotic setting. It is not a memory quota for every neural network."
+  }
+]

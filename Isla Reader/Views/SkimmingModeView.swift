@@ -19,6 +19,7 @@ struct SkimmingModeView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.scenePhase) private var scenePhase
     @State private var chapters: [SkimmingChapterMetadata] = []
+    @State private var guideWorkID: String?
     @State private var isLoadingChapters = true
     @State private var loadError: String?
     @State private var currentChapterIndex = 0
@@ -71,18 +72,16 @@ struct SkimmingModeView: View {
     var body: some View {
         NavigationStack(path: $navigationPath) {
             ZStack {
-                backgroundView
-                    .ignoresSafeArea()
-                
                 if isLoadingChapters {
                     ProgressView(NSLocalizedString("skimming.loading_chapters", comment: ""))
-                        .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                        .progressViewStyle(CircularProgressViewStyle(tint: LanReadColors.accent))
                 } else if let loadError {
                     errorView(loadError, retry: loadChapters)
                 } else {
                     contentView
                 }
             }
+            .lanReadPage()
             .preferredColorScheme(appSettings.theme.colorScheme)
             .onAppear {
                 restoreAdProgressState()
@@ -145,6 +144,12 @@ struct SkimmingModeView: View {
             }
         }
         .achievementCelebrationHost(priority: 20)
+        .task(id: book.checksum) {
+            guard book.fileFormat == PublishedReadingGuide.fileFormat,
+                  let file = BookFileLocator.resolveFileURL(from: book.filePath)?.url else { return }
+            let workID = try? await RecommendationCatalog.savedWorkID(from: file)
+            if !Task.isCancelled { guideWorkID = workID }
+        }
     }
     
     private var contentView: some View {
@@ -163,23 +168,12 @@ struct SkimmingModeView: View {
         .padding(.horizontal)
     }
     
-    private var backgroundView: some View {
-        LinearGradient(
-            gradient: Gradient(colors: [
-                Color(red: 0.04, green: 0.05, blue: 0.1),
-                Color(red: 0.02, green: 0.02, blue: 0.05)
-            ]),
-            startPoint: .top,
-            endPoint: .bottom
-        )
-    }
-    
     private var topControlsBar: some View {
         HStack {
             Button(action: closeSkimmingMode) {
                 Image(systemName: "xmark.circle.fill")
                     .font(.title2)
-                    .foregroundColor(.white.opacity(0.9))
+                    .foregroundColor(LanReadColors.secondary)
             }
             
             Spacer()
@@ -188,14 +182,14 @@ struct SkimmingModeView: View {
                 Button { navigationPath.append(NavigationTarget.publishedOverview) } label: {
                     Label("recommendations.overview", systemImage: "text.alignleft")
                         .font(.subheadline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(LanReadColors.accent)
                 }
             }
             Button(action: { showingTOC = true }) {
                 Label(NSLocalizedString("reader.toc.title", comment: ""), systemImage: "list.bullet")
                     .labelStyle(.iconOnly)
                     .font(.title3)
-                    .foregroundColor(.white.opacity(0.9))
+                    .foregroundColor(LanReadColors.secondary)
             }
         }
         .padding(.bottom, 6)
@@ -206,6 +200,7 @@ struct SkimmingModeView: View {
             ForEach(chapters.indices, id: \.self) { index in
                 SkimmingChapterPage(
                     chapter: chapters[index],
+                    rights: guideRights(at: index),
                     summary: chapterSummaries[index],
                     isLoading: loadingChapterIndices.contains(index),
                     error: chapterErrors[index],
@@ -279,20 +274,28 @@ struct SkimmingModeView: View {
         }
     }
     
+    private func guideRights(at index: Int) -> GuideRights? {
+        guard book.fileFormat == PublishedReadingGuide.fileFormat else { return nil }
+        return GuideRights(copy: BooklistCopy(language: appSettings.language),
+                           title: book.displayTitle, author: book.author,
+                           workID: guideWorkID, language: book.language,
+                           read: String(index + 1), chapterTitle: chapters[index].title)
+    }
+
     private var bottomProgress: some View {
         VStack(spacing: 8) {
             HStack {
                 Text("\(currentChapterIndex + 1)/\(max(chapters.count, 1))")
                     .font(.caption)
-                    .foregroundColor(.white.opacity(0.8))
+                    .foregroundColor(LanReadColors.secondary)
                 Spacer()
                 Button(action: resumeFullReading) {
                     Label(NSLocalizedString("skimming.switch_to_full", comment: ""), systemImage: "book.closed")
                         .font(.caption)
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.ink)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .background(Color.white.opacity(0.15))
+                        .background(LanReadColors.selection)
                         .cornerRadius(20)
                 }
             }
@@ -300,10 +303,10 @@ struct SkimmingModeView: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     Capsule()
-                        .fill(Color.white.opacity(0.15))
+                        .fill(LanReadColors.selection)
                         .frame(height: 4)
                     Capsule()
-                        .fill(Color.white)
+                        .fill(LanReadColors.accent)
                         .frame(width: geometry.size.width * progressRatio, height: 4)
                 }
             }
@@ -370,9 +373,9 @@ struct SkimmingModeView: View {
         VStack(spacing: 16) {
             Image(systemName: "doc.text.magnifyingglass")
                 .font(.system(size: 44))
-                .foregroundColor(.white.opacity(0.6))
+                .foregroundColor(LanReadColors.secondary)
             Text(NSLocalizedString("skimming.no_chapters", comment: ""))
-                .foregroundColor(.white.opacity(0.8))
+                .foregroundColor(LanReadColors.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -503,15 +506,15 @@ struct SkimmingModeView: View {
         VStack(spacing: 16) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 44))
-                .foregroundColor(.yellow)
+                .foregroundColor(LanReadColors.accent)
             Text(message)
                 .multilineTextAlignment(.center)
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.ink)
             Button(action: retry) {
                 Text(NSLocalizedString("skimming.retry", comment: ""))
                     .padding(.horizontal, 20)
                     .padding(.vertical, 10)
-                    .background(Color.white.opacity(0.15))
+                    .background(LanReadColors.selection)
                     .cornerRadius(12)
             }
         }
@@ -642,7 +645,7 @@ struct SkimmingModeView: View {
         HStack(alignment: .top, spacing: 10) {
             Text(message)
                 .font(.footnote.weight(.medium))
-                .foregroundColor(Color(uiColor: .label))
+                .foregroundColor(LanReadColors.ink)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
                 .layoutPriority(1)
@@ -650,9 +653,9 @@ struct SkimmingModeView: View {
             Button(action: onClose) {
                 Image(systemName: "xmark")
                     .font(.caption.weight(.bold))
-                    .foregroundColor(Color(uiColor: .secondaryLabel))
+                    .foregroundColor(LanReadColors.secondary)
                     .frame(width: 22, height: 22)
-                    .background(Color(uiColor: .tertiarySystemFill))
+                    .background(LanReadColors.selection)
                     .clipShape(Circle())
             }
             .buttonStyle(.plain)
@@ -661,11 +664,11 @@ struct SkimmingModeView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 9)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(uiColor: .secondarySystemBackground).opacity(0.94))
+            .background(LanReadColors.surface)
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .stroke(Color.white.opacity(0.16), lineWidth: 1)
+                    .stroke(LanReadColors.rule, lineWidth: 1)
             )
             .padding(.horizontal, 16)
     }
@@ -934,6 +937,7 @@ private struct SkimmingPagerSwipeLockConfigurator: UIViewRepresentable {
 
 private struct SkimmingChapterPage: View {
     let chapter: SkimmingChapterMetadata
+    let rights: GuideRights?
     let summary: SkimmingChapterSummary?
     let isLoading: Bool
     let error: String?
@@ -945,7 +949,7 @@ private struct SkimmingChapterPage: View {
             VStack(alignment: .leading, spacing: 20) {
                 Text(chapter.title)
                     .font(.title2.bold())
-                    .foregroundColor(.white)
+                    .foregroundColor(LanReadColors.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 
                 if isLoading {
@@ -957,13 +961,16 @@ private struct SkimmingChapterPage: View {
                 } else {
                     placeholderView
                 }
+                if let rights {
+                    GuideRightsNotice(rights: rights)
+                }
             }
             .padding(24)
-            .background(.white.opacity(0.04))
+            .background(LanReadColors.surface)
             .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 24)
-                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                    .stroke(LanReadColors.rule, lineWidth: 1)
             )
         }
         .scrollIndicators(.hidden)
@@ -972,9 +979,9 @@ private struct SkimmingChapterPage: View {
     private var loadingSection: some View {
         VStack(spacing: 12) {
             ProgressView()
-                .progressViewStyle(CircularProgressViewStyle(tint: .white))
+                .progressViewStyle(CircularProgressViewStyle(tint: LanReadColors.accent))
             Text(NSLocalizedString("skimming.generating", comment: ""))
-                .foregroundColor(.white.opacity(0.8))
+                .foregroundColor(LanReadColors.secondary)
             
             // AI 免责声明（底部）
             HStack {
@@ -984,7 +991,7 @@ private struct SkimmingChapterPage: View {
                     .font(.caption2)
                 Spacer()
             }
-            .foregroundColor(.white.opacity(0.6))
+            .foregroundColor(LanReadColors.secondary)
         }
         .frame(maxWidth: .infinity)
     }
@@ -992,12 +999,12 @@ private struct SkimmingChapterPage: View {
     private func chapterErrorView(_ message: String) -> some View {
         VStack(spacing: 12) {
             Text(message)
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.ink)
                 .multilineTextAlignment(.center)
             Button(NSLocalizedString("skimming.retry", comment: ""), action: onRequestSummary)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(Color.white.opacity(0.15))
+                .background(LanReadColors.selection)
                 .cornerRadius(12)
         }
         .frame(maxWidth: .infinity)
@@ -1022,10 +1029,10 @@ private struct SkimmingChapterPage: View {
                     Text(NSLocalizedString("skimming.start_chapter_reading", comment: ""))
                 }
                 .font(.headline)
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.paper)
                 .padding()
                 .frame(maxWidth: .infinity)
-                .background(.blue.opacity(0.8))
+                .background(LanReadColors.accent)
                 .cornerRadius(16)
             }
             
@@ -1033,10 +1040,10 @@ private struct SkimmingChapterPage: View {
             HStack {
                 Image(systemName: "info.circle")
                     .font(.caption2)
-                    .foregroundColor(.white.opacity(0.6))
+                    .foregroundColor(LanReadColors.secondary)
                 Text(NSLocalizedString("ai.disclaimer", comment: "AI disclaimer"))
                     .font(.caption2)
-                    .foregroundColor(.white.opacity(0.6))
+                    .foregroundColor(LanReadColors.secondary)
                 Spacer()
             }
         }
@@ -1045,11 +1052,11 @@ private struct SkimmingChapterPage: View {
     private var placeholderView: some View {
         VStack(spacing: 8) {
             Text(NSLocalizedString("skimming.placeholder", comment: ""))
-                .foregroundColor(.white.opacity(0.7))
+                .foregroundColor(LanReadColors.secondary)
             Button(NSLocalizedString("skimming.generate", comment: ""), action: onRequestSummary)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 8)
-                .background(Color.white.opacity(0.15))
+                .background(LanReadColors.selection)
                 .cornerRadius(12)
         }
         .frame(maxWidth: .infinity)
@@ -1062,15 +1069,15 @@ private struct SkimmingTimeBadge: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "hourglass")
-                .foregroundColor(.yellow)
+                .foregroundColor(LanReadColors.accent)
             Text(String(format: NSLocalizedString("skimming.time_estimate", comment: ""), minutes))
                 .font(.subheadline.weight(.medium))
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
-        .background(Color.white.opacity(0.08))
+        .background(LanReadColors.selection)
         .cornerRadius(12)
-        .foregroundColor(.white)
+        .foregroundColor(LanReadColors.ink)
     }
 }
 
@@ -1080,14 +1087,14 @@ private struct SkimmingKeySentencesSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(NSLocalizedString("skimming.key_sentences", comment: ""), systemImage: "quote.bubble")
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.ink)
                 .font(.headline)
             ForEach(Array(sentences.enumerated()), id: \.offset) { index, sentence in
                 HStack(alignment: .top, spacing: 8) {
                     Text("\(index + 1).")
-                        .foregroundColor(.white.opacity(0.7))
+                        .foregroundColor(LanReadColors.secondary)
                     Text(sentence)
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.ink)
                         .lineSpacing(4)
                 }
             }
@@ -1101,7 +1108,7 @@ private struct SkimmingKeywordsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(NSLocalizedString("skimming.keywords", comment: ""), systemImage: "highlighter")
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.ink)
                 .font(.headline)
             FlexibleKeywordGrid(keywords: keywords)
         }
@@ -1120,9 +1127,9 @@ private struct FlexibleKeywordGrid: View {
                             .font(.caption)
                             .padding(.horizontal, 10)
                             .padding(.vertical, 6)
-                            .background(Color.white.opacity(0.1))
+                            .background(LanReadColors.selection)
                             .cornerRadius(20)
-                            .foregroundColor(.white)
+                            .foregroundColor(LanReadColors.ink)
                     }
                     Spacer()
                 }
@@ -1159,11 +1166,11 @@ private struct SkimmingQuestionsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(NSLocalizedString("skimming.questions", comment: ""), systemImage: "questionmark.circle")
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.ink)
                 .font(.headline)
             ForEach(questions, id: \.self) { question in
                 Text("• \(question)")
-                    .foregroundColor(.white)
+                    .foregroundColor(LanReadColors.ink)
             }
         }
     }
@@ -1175,9 +1182,9 @@ private struct SkimmingNarrativeSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Label(NSLocalizedString("skimming.narrative", comment: ""), systemImage: "sparkles")
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.ink)
                 .font(.headline)
-            MarkdownText(text, lineSpacing: 6, textColor: .white)
+            MarkdownText(text, lineSpacing: 6, textColor: LanReadColors.ink)
         }
     }
 }
@@ -1199,24 +1206,26 @@ private struct SkimmingTableOfContentsView: View {
                         HStack {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(chapters[index].title)
-                                    .foregroundColor(.primary)
+                                    .foregroundColor(LanReadColors.ink)
                                     .fontWeight(index == currentChapterIndex ? .bold : .regular)
                                     .lineLimit(2)
                                 if let summary = summaries[index] {
                                     Text(summary.keywords.prefix(3).joined(separator: " • "))
                                         .font(.caption)
-                                        .foregroundColor(.secondary)
+                                        .foregroundColor(LanReadColors.secondary)
                                 }
                             }
                             Spacer()
                             if summaries[index] != nil {
                                 Image(systemName: "checkmark.circle.fill")
-                                    .foregroundColor(.green)
+                                    .foregroundColor(LanReadColors.success)
                             }
                         }
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
             }
+            .lanReadList()
             .navigationTitle(NSLocalizedString("reader.toc.title", comment: ""))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

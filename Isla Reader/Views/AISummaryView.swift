@@ -37,7 +37,7 @@ struct AISummaryView: View {
                     .transition(.opacity.combined(with: .move(edge: .top)))
             } else {
                 Text(NSLocalizedString("common.loading", comment: "Loading"))
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
             }
         }
         .safeAreaInset(edge: .bottom) {
@@ -45,6 +45,7 @@ struct AISummaryView: View {
                 skimmingModeEntry
             }
         }
+        .lanReadPage()
         .navigationDestination(isPresented: $navigateToSkimmingMode) {
             SkimmingModeView(book: book)
                 .navigationBarHidden(true)
@@ -99,16 +100,10 @@ struct AISummaryView: View {
                 Image(systemName: "arrow.left")
                     .font(.subheadline)
             }
-            .foregroundColor(.white)
+            .foregroundColor(LanReadColors.paper)
             .padding(.horizontal, 16)
             .padding(.vertical, 14)
-            .background(
-                LinearGradient(
-                    colors: [Color.orange, Color.orange.opacity(0.82)],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-            )
+            .background(LanReadColors.accent)
             .cornerRadius(12)
             .shadow(color: .black.opacity(0.15), radius: 6, x: 0, y: 2)
         }
@@ -116,7 +111,7 @@ struct AISummaryView: View {
         .padding(.horizontal, 16)
         .padding(.top, 8)
         .padding(.bottom, 8)
-        .background(.ultraThinMaterial)
+        .background(LanReadColors.surface)
     }
     
     private var summaryContent: some View {
@@ -141,15 +136,23 @@ struct AISummaryView: View {
                             }
                         }
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(LanReadColors.secondary)
                     }
                     contentBodyView
+                    if book.fileFormat == PublishedReadingGuide.fileFormat {
+                        GuideRightsNotice(rights: GuideRights(
+                            copy: BooklistCopy(language: appSettings.language),
+                            title: publication?.title ?? book.displayTitle, author: book.author,
+                            workID: publication?.workID, language: publication?.language ?? book.language,
+                            read: "overview"
+                        ))
+                    }
                 }
                 .padding()
             }
-            .background(Color(.systemBackground))
+            .background(LanReadColors.surface)
         }
-        .background(Color(.systemGray6))
+        .background(LanReadColors.surface)
         .cornerRadius(12)
         .shadow(color: .black.opacity(0.1), radius: 8, x: 0, y: 4)
         .padding()
@@ -171,7 +174,7 @@ struct AISummaryView: View {
                 }
         } else {
             Text(NSLocalizedString("ai.summary.no_content", comment: "No content to display"))
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
                 .onAppear {
                     DebugLogger.warning("AISummaryView: 没有内容显示")
                 }
@@ -183,7 +186,7 @@ struct AISummaryView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Image(systemName: "brain.head.profile")
-                        .foregroundColor(.blue)
+                        .foregroundColor(LanReadColors.accent)
                         .font(.title2)
                     
                     Text(NSLocalizedString(book.fileFormat == PublishedReadingGuide.fileFormat ? "recommendations.overview" : "ai.summary.title", comment: "Reading guide"))
@@ -193,7 +196,7 @@ struct AISummaryView: View {
                 
                 Text(NSLocalizedString("ai.summary.subtitle", comment: "Quickly understand book content"))
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
             }
             
             Spacer()
@@ -206,34 +209,28 @@ struct AISummaryView: View {
                         .font(.subheadline)
                         .fontWeight(.semibold)
                 }
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.paper)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 11)
-                .background(
-                    LinearGradient(
-                        gradient: Gradient(colors: [Color.blue, Color.blue.opacity(0.8)]),
-                        startPoint: .leading,
-                        endPoint: .trailing
-                    )
-                )
+                .background(LanReadColors.accent)
                 .cornerRadius(10)
             }
             .buttonStyle(PlainButtonStyle())
             .accessibilityIdentifier("ai.summary.start_reading")
         }
         .padding()
-        .background(Color(.systemGray5))
+        .background(LanReadColors.selection)
     }
     
     private var generatingView: some View {
         VStack(spacing: 16) {
             HStack {
                 ProgressView(value: summaryService.generationProgress)
-                    .progressViewStyle(LinearProgressViewStyle(tint: .blue))
+                    .progressViewStyle(LinearProgressViewStyle(tint: LanReadColors.accent))
                 
                 Text("\(Int(summaryService.generationProgress * 100))%")
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(LanReadColors.secondary)
                     .frame(width: 40)
             }
             
@@ -241,7 +238,7 @@ struct AISummaryView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(NSLocalizedString("ai.summary.generating", comment: "Generating summary..."))
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                     
                     MarkdownText(summaryService.currentSummary, lineSpacing: 4)
                         .animation(.easeInOut, value: summaryService.currentSummary)
@@ -253,7 +250,7 @@ struct AISummaryView: View {
                     
                     Text(NSLocalizedString("ai.summary.analyzing", comment: "Analyzing book content..."))
                         .font(.subheadline)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
             }
             
@@ -265,7 +262,7 @@ struct AISummaryView: View {
                     .font(.caption2)
                 Spacer()
             }
-            .foregroundColor(.secondary)
+            .foregroundColor(LanReadColors.secondary)
         }
     }
     
@@ -275,7 +272,7 @@ struct AISummaryView: View {
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Image(systemName: "doc.text")
-                        .foregroundColor(.blue)
+                        .foregroundColor(LanReadColors.accent)
                     Text(NSLocalizedString("ai.summary.content_summary", comment: "Content Summary"))
                         .font(.headline)
                         .fontWeight(.medium)
@@ -290,7 +287,7 @@ struct AISummaryView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
                         Image(systemName: "list.bullet")
-                            .foregroundColor(.orange)
+                            .foregroundColor(LanReadColors.accent)
                         Text(NSLocalizedString("ai.summary.key_points", comment: "Key Points"))
                             .font(.headline)
                             .fontWeight(.medium)
@@ -300,7 +297,7 @@ struct AISummaryView: View {
                         ForEach(Array(keyPoints.enumerated()), id: \.offset) { index, point in
                             HStack(alignment: .top, spacing: 8) {
                                 Text("•")
-                                    .foregroundColor(.orange)
+                                    .foregroundColor(LanReadColors.accent)
                                     .fontWeight(.bold)
                                 
                                 Text(point)
@@ -324,7 +321,7 @@ struct AISummaryView: View {
                     Text(NSLocalizedString("ai.disclaimer", comment: "AI disclaimer"))
                         .font(.caption2)
                 }
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
                 
                 Spacer()
                 
@@ -332,7 +329,7 @@ struct AISummaryView: View {
                 if book.fileFormat != PublishedReadingGuide.fileFormat, let generatedAt = book.aiSummaryGeneratedAt {
                     Text("\(NSLocalizedString("ai.summary.generated_at", comment: "Generated on")) \(formatDate(generatedAt))")
                         .font(.caption2)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
             }
         }
@@ -342,7 +339,7 @@ struct AISummaryView: View {
         VStack(spacing: 12) {
             Image(systemName: "exclamationmark.triangle")
                 .font(.system(size: 40))
-                .foregroundColor(.orange)
+                .foregroundColor(LanReadColors.warning)
             
             Text(NSLocalizedString("ai.summary.error.title", comment: "Error Generating Summary"))
                 .font(.headline)
@@ -350,7 +347,7 @@ struct AISummaryView: View {
             
             Text(error)
                 .font(.body)
-                .foregroundColor(.secondary)
+                .foregroundColor(LanReadColors.secondary)
                 .multilineTextAlignment(.center)
             
             Button(action: refreshSummary) {
@@ -359,10 +356,10 @@ struct AISummaryView: View {
                     Text(NSLocalizedString("ai.summary.error.retry", comment: "Retry"))
                 }
                 .font(.headline)
-                .foregroundColor(.white)
+                .foregroundColor(LanReadColors.paper)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
-                .background(Color.blue)
+                .background(LanReadColors.accent)
                 .cornerRadius(8)
             }
         }
@@ -453,34 +450,34 @@ struct AISummaryCard: View {
             }) {
                 HStack {
                     Image(systemName: "brain.head.profile")
-                        .foregroundColor(.blue)
+                        .foregroundColor(LanReadColors.accent)
                         .font(.title2)
                     
                     VStack(alignment: .leading, spacing: 2) {
                         Text(NSLocalizedString("ai.summary.title", comment: "AI Reading Guide"))
                             .font(.headline)
                             .fontWeight(.semibold)
-                            .foregroundColor(.primary)
+                            .foregroundColor(LanReadColors.ink)
                         
                         if book.aiSummary != nil {
                             Text(NSLocalizedString("ai.summary.card.view_detail", comment: "Tap to view details"))
                                 .font(.caption)
-                                .foregroundColor(.secondary)
+                                .foregroundColor(LanReadColors.secondary)
                         } else {
                             Text(NSLocalizedString("ai.summary.card.generate", comment: "Tap to generate summary"))
                                 .font(.caption)
-                                .foregroundColor(.blue)
+                                .foregroundColor(LanReadColors.accent)
                         }
                     }
                     
                     Spacer()
                     
                     Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                         .font(.caption)
                 }
                 .padding()
-                .background(Color(.systemGray6))
+                .background(LanReadColors.surface)
                 .cornerRadius(12)
             }
             .buttonStyle(PlainButtonStyle())

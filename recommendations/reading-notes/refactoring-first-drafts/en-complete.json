@@ -1,0 +1,284 @@
+{
+  "language": "en",
+  "title": "Refactoring: Improving the Design of Existing Code",
+  "summary": "A video-store statement works until the team needs an HTML version and new pricing rules. Copying the calculation would leave two versions to maintain. Martin Fowler starts with that small program and shows how tests and a sequence of checkable changes can reshape its design.\n\nThe book moves from code smells and individual transformations to large changes carried out over time. Kent Beck, William Opdyke, Don Roberts and John Brant add perspectives on stopping, industrial adoption and the limits of tools.\n\nThis guide follows the first edition. Its Java examples belong to their period. Database migration, external interfaces, concurrency and performance still require decisions suited to the actual system, and neither tests nor tools eliminate every risk.",
+  "keyPoints": [
+    "Separate adding behavior from restructuring that aims to preserve it.",
+    "Use self-checking tests and small changes to narrow the search for mistakes.",
+    "Place responsibilities according to how the system changes.",
+    "Weigh compatibility, migration, concurrency and performance.",
+    "Stop or return to a known good state when confidence is lost."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Refactoring, a First Example",
+      "keywords": [
+        "video store",
+        "small steps",
+        "state object"
+      ],
+      "inspectionQuestions": [
+        "Why change the existing statement before adding an HTML version?",
+        "Why are movie subclasses awkward when a movie can change category?"
+      ],
+      "keySentences": [
+        "Build self-checking tests before moving calculations in small steps.",
+        "Separate charges and points from the statement’s presentation.",
+        "A replaceable price object can handle a change of category."
+      ],
+      "aiNarrative": "A video-store statement calculates charges and points while building its text. Customers now want an HTML statement, and the pricing categories may change. Copying the existing method would leave two sets of rules to keep in sync.\n\nFowler first prepares tests that compare complete statements with expected results. He extracts the charge calculation and moves it to a more suitable object. An incorrect return type makes the tests fail early, while the change is still small enough to inspect.\n\nHe eventually delegates category-specific behavior to a price object. A movie can move from new release to regular, so fixing its Java class at creation is awkward. Extracted queries also increase the number of loops, and Fowler acknowledges the need to measure the performance cost."
+    },
+    {
+      "chapterTitle": "Principles in Refactoring",
+      "keywords": [
+        "behavior preservation",
+        "two hats",
+        "tradeoffs"
+      ],
+      "inspectionQuestions": [
+        "How does refactoring differ from adding a feature?",
+        "Why are databases and published interfaces difficult to change?"
+      ],
+      "keySentences": [
+        "Refactoring aims to improve internal structure while preserving observable behavior.",
+        "Developers can switch frequently between adding features and restructuring.",
+        "Data migration and outside callers need explicit transition plans."
+      ],
+      "aiNarrative": "Kent Beck’s two hats distinguish adding a feature from changing structure. A developer may switch between them several times in a short session. Knowing which hat is on helps keep a behavior change separate from the work that prepares for it.\n\nFowler refactors while adding features, fixing bugs and reading code, but does not call it a cure for every problem. A database change may require migrating existing records. A published interface may have callers outside the team’s control, so an old entry point can delegate to a new one during a transition.\n\nRefactoring does not eliminate design. Fowler suggests starting with a reasonable design and adjusting it as knowledge grows. Ron Jeffries describes a performance investigation in which the team’s guesses missed the real cost: repeated construction of empty date ranges. Measurement changed their choice."
+    },
+    {
+      "chapterTitle": "Bad Smells in Code",
+      "keywords": [
+        "duplication",
+        "change patterns",
+        "judgment"
+      ],
+      "inspectionQuestions": [
+        "How does one class changing for many reasons differ from one change touching many classes?",
+        "When can hiding a delegate create an awkward middleman?"
+      ],
+      "keySentences": [
+        "A smell is a prompt to investigate, not a fixed threshold.",
+        "Duplication, long methods and data clumps can make changes harder.",
+        "Comments can still explain reasons and uncertainty."
+      ],
+      "aiNarrative": "Kent Beck and Fowler call recurring signs of trouble “smells.” Repeated logic is one; a long method that buries its purpose is another. They do not prescribe a universal number of fields or lines that makes every class wrong.\n\nThey distinguish divergent change, where one class changes for several unrelated reasons, from shotgun surgery, where one kind of change is scattered across many classes. The useful question is which responsibilities actually change together.\n\nHiding a delegate can spare callers knowledge of internal navigation, but too many forwarding methods can turn the owner into a middleman. Comments need judgment too. They may explain why code exists, or they may conceal an opportunity to make the code itself clearer."
+    },
+    {
+      "chapterTitle": "Building Tests",
+      "keywords": [
+        "self-checking tests",
+        "boundaries",
+        "risk"
+      ],
+      "inspectionQuestions": [
+        "Why should a test compare its own expected and actual results?",
+        "Which file-reading boundaries can a normal example miss?"
+      ],
+      "keySentences": [
+        "Frequent self-checking tests narrow the search when behavior changes.",
+        "Boundary conditions and expected errors deserve attention.",
+        "Passing tests increase confidence without proving the absence of bugs."
+      ],
+      "aiNarrative": "Fowler moved from tests that printed results for a person to inspect to tests that checked those results themselves. He could run them frequently. When a test failed after a small change, there was much less recent work to search.\n\nHis file-reader examples cover the first and last characters, the end of a file, an empty file and a read after close. He even makes a test fail deliberately to check that it really runs and detects the intended condition. Setup and teardown keep tests from depending on one another.\n\nHe chooses tests according to risk rather than trying to test every trivial accessor. More combinations can always exist, especially with inheritance. Tests are a practical way to find defects, not a proof that no defect remains."
+    },
+    {
+      "chapterTitle": "Toward a Catalog of Refactorings",
+      "keywords": [
+        "catalog",
+        "small steps",
+        "scope"
+      ],
+      "inspectionQuestions": [
+        "Why does a catalog entry include motivation and examples as well as mechanics?",
+        "What can a compiler or text search miss when finding references?"
+      ],
+      "keySentences": [
+        "Each entry names a situation, motivation, mechanics and example.",
+        "Inspect references before changing them.",
+        "The examples principally address single-process software."
+      ],
+      "aiNarrative": "The catalog is a working reference. Each entry names a transformation, explains when it helps and when it may not, lists small steps, and often shows a simple example. The steps help with mechanics; the motivation helps with judgment.\n\nFinding every reference is less simple than replacing matching text. The same name may belong to different methods. Reflection can also hide calls from a compiler’s ordinary checks. A search result needs interpretation before it is changed.\n\nFowler describes the catalog as a starting point rather than a complete set of rules. The examples use Java from the book’s period, and he explicitly warns against copying their floating-point representation of commercial money. Concurrent and distributed programs introduce additional concerns."
+    },
+    {
+      "chapterTitle": "Composing Methods",
+      "keywords": [
+        "extract method",
+        "local variables",
+        "algorithm substitution"
+      ],
+      "inspectionQuestions": [
+        "What changes when an extracted fragment reads or assigns a local variable?",
+        "When is it useful to inline a method instead?"
+      ],
+      "keySentences": [
+        "A well-named method can reveal the intention of a fragment.",
+        "Extraction must account for local state and side effects.",
+        "Unhelpful indirection can be removed."
+      ],
+      "aiNarrative": "A long method prints a banner, totals orders and prints details. Extracting those pieces gives each a name, so a reader can follow the overall sequence before opening the details.\n\nLocal variables make the operation less mechanical. A value that is only read can be passed in. A temporary used only inside the fragment can move with it. A changed value needed afterward must be returned or handled by another design. A method object offers another route when many locals are tangled.\n\nThe reverse move matters too. If a method’s body is as clear as its name, or a chain of delegation obscures the work, inlining may help. When substituting an algorithm, run the same tests and compare the old and new results rather than relying on appearance alone."
+    },
+    {
+      "chapterTitle": "Moving Features Between Objects",
+      "keywords": [
+        "responsibilities",
+        "delegation",
+        "aliasing"
+      ],
+      "inspectionQuestions": [
+        "Why might an overdraft calculation belong on the account type?",
+        "What happens when clients can change an extracted telephone number?"
+      ],
+      "keySentences": [
+        "Move behavior and data as responsibilities become clearer.",
+        "Hiding a delegate reduces some dependencies but adds forwarding work.",
+        "Shared mutable objects need explicit ownership and aliasing decisions."
+      ],
+      "aiNarrative": "Overdraft pricing varies with account type, while the number of overdrawn days belongs to an individual account. Fowler moves the calculation to the type and passes the days in. A temporary delegating method lets callers move gradually.\n\nAn office telephone number can be extracted from Person into its own object. The next decision is whether clients may hold and modify that object directly. If several clients share a mutable number, a change through one reference affects the others.\n\nHiding Department behind Person can reduce what a caller needs to know. If Person accumulates many simple forwarding methods, exposing the delegate may become clearer. For library classes that cannot be changed, extensions and wrappers help, but equality and shared state still require care."
+    },
+    {
+      "chapterTitle": "Organizing Data",
+      "keywords": [
+        "values and references",
+        "associations",
+        "collections"
+      ],
+      "inspectionQuestions": [
+        "When should several orders share the same customer object?",
+        "How can a user interface and a domain object keep duplicated data in sync?"
+      ],
+      "keySentences": [
+        "Value and reference objects have different identity and update semantics.",
+        "A bidirectional association must keep both ends consistent.",
+        "A collection interface should control external modification."
+      ],
+      "aiNarrative": "A customer begins as a name stored on an order. When address or credit information becomes relevant, the name can become an object. If several orders must see the same customer’s updates, each order’s separate value object may need to become a shared reference.\n\nA window holds start, end and length fields. As calculations move into a domain object, user input must reach that object and notifications must update the window. Reading from the model too early can overwrite fresh input; routing notifications through the wrong setter can recurse.\n\nBidirectional links have a similar bookkeeping cost. Changing an order’s customer requires updating both the old and new customer’s collections. If a getter exposes the mutable collection itself, a caller can bypass that protocol, so Fowler introduces controlled add and remove operations."
+    },
+    {
+      "chapterTitle": "Simplifying Conditional Expressions",
+      "keywords": [
+        "intent",
+        "guard clauses",
+        "null object"
+      ],
+      "inspectionQuestions": [
+        "When should conditions with the same result remain separate?",
+        "How can a null object conceal a problem?"
+      ],
+      "keySentences": [
+        "Named conditions and branches can expose intent.",
+        "Guard clauses make exceptional paths visible.",
+        "A null object is useful when many callers need the same default behavior."
+      ],
+      "aiNarrative": "A single expression chooses between summer and winter charges. Extracting a named condition and the two calculations lets a reader see the decision before examining the arithmetic.\n\nGuard clauses can bring unusual cases to the front and leave the normal path visible. Conditions that lead to the same result may sometimes be combined, but their side effects and meaning matter. Independent decisions should not be merged merely because their current outputs match.\n\nA null customer can supply an occupant name and a default billing plan, removing repeated null checks. Ron Jeffries also notes the danger: because the object responds normally, an unexpected absence can stay hidden. Different kinds of absence may need different treatment."
+    },
+    {
+      "chapterTitle": "Making Method Calls Simpler",
+      "keywords": [
+        "interface names",
+        "parameters",
+        "exceptions"
+      ],
+      "inspectionQuestions": [
+        "What dependency can appear when several values are replaced by a whole object?",
+        "How can a concurrent operation retain atomicity after query and modifier are separated?"
+      ],
+      "keySentences": [
+        "Clear names and parameters make interfaces easier to use.",
+        "Shorter parameter lists must be weighed against dependencies and concurrency.",
+        "Callers may need a compatibility layer during migration."
+      ],
+      "aiNarrative": "Method names and parameters tell callers what an operation needs. Removing an unused parameter can help, but a different overriding implementation may still use it. A published signature also needs a transition if its callers cannot all change together.\n\nA date-range object can group start and end dates and hold the boundary check. Passing a whole object can also introduce a dependency that did not exist when only values were passed. Fowler treats that as a design decision, not an automatic improvement.\n\nSeparating a query from a modifier makes side effects easier to see. For a concurrent test-and-set operation, the book retains a synchronized combined operation to preserve atomicity. Replacing an error code with an exception likewise changes the caller’s contract, so an adapter can support gradual migration."
+    },
+    {
+      "chapterTitle": "Dealing with Generalization",
+      "keywords": [
+        "inheritance",
+        "shared behavior",
+        "template method"
+      ],
+      "inspectionQuestions": [
+        "Why inspect two similar methods carefully before moving one to a superclass?",
+        "When is a shared interface more appropriate than shared implementation?"
+      ],
+      "keySentences": [
+        "Move identical behavior up and behavior needed by only some subclasses down.",
+        "An interface shares a contract rather than implementation.",
+        "Changing inheritance to delegation must preserve contracts and shared state."
+      ],
+      "aiNarrative": "Two subclasses may produce bills using the same sequence but different charge calculations. Before pulling the common method up, inspect whether the behavior really matches. Constructor work also needs care: a superclass cannot depend on a subclass field before that field is initialized.\n\nEmployee and Department both have a name and an annual cost, so Fowler introduces a common Party. Allowing a department to contain another department would add a new capability. It is not merely a behavior-preserving restructuring.\n\nThe video-store text and HTML statements share a traversal but differ in headers and details. A template method puts the shared sequence in a superclass and leaves the format-specific steps to subclasses. When clients only need a small role, an interface may express that role without sharing code."
+    },
+    {
+      "chapterTitle": "Big Refactorings",
+      "keywords": [
+        "dimensions of change",
+        "incremental migration",
+        "team direction"
+      ],
+      "inspectionQuestions": [
+        "What happens when one hierarchy represents both deal type and presentation style?",
+        "How can a long refactoring proceed alongside feature work?"
+      ],
+      "keySentences": [
+        "A large refactoring consists of many verifiable small changes.",
+        "Identify the independent dimensions tangled together.",
+        "The team needs a shared direction for changes made over time."
+      ],
+      "aiNarrative": "A Deal hierarchy represents both active versus passive deals and single versus tabular display. Each new deal type can bring another set of presentation subclasses. Two kinds of variation have become tangled.\n\nThe authors extract presentation style into its own object and move behavior gradually. The intermediate design can have more classes before each side can be simplified. An electricity-billing example similarly starts with one special case and works toward a clearer family of plans.\n\nLarge refactorings can take months, and their exact steps depend on the system. A team can move toward an agreed direction while adding features and fixing bugs, addressing the riskiest area first and keeping each stage verifiable."
+    },
+    {
+      "chapterTitle": "Refactoring, Reuse, and Reality",
+      "keywords": [
+        "adoption",
+        "near-term benefit",
+        "safety conditions"
+      ],
+      "inspectionQuestions": [
+        "Why did Opdyke’s research initially receive little enthusiasm from development teams?",
+        "Why are other checks still useful after an automated tool accepts a refactoring?"
+      ],
+      "keySentences": [
+        "Knowledge, immediate value, cost and safety are real adoption concerns.",
+        "Structural analysis suggests candidates; a person still decides whether to act.",
+        "Tools, tests and reviews have different limits."
+      ],
+      "aiNarrative": "William Opdyke returned from research expecting developers to share his enthusiasm. Instead, he heard practical questions. Schedules were tight, benefits could be distant, and changes might break a running system.\n\nIn the Choices file-system example, a team first copied and adapted an existing implementation for another format. It then extracted common behavior. Shared defects had a more central place to fix, and later work had a clearer starting point.\n\nOpdyke studied tools that check preconditions before applying a transformation. Such checks can catch references a person might miss, but a tool may reject a change it cannot prove safe. Tests, reviews and system-level checks remain useful, particularly when timing or outside systems matter."
+    },
+    {
+      "chapterTitle": "Refactoring Tools",
+      "keywords": [
+        "program structure",
+        "automated checks",
+        "undo"
+      ],
+      "inspectionQuestions": [
+        "Why is text search alone insufficient for many refactorings?",
+        "How do reflection and real-time requirements limit a tool’s guarantees?"
+      ],
+      "keySentences": [
+        "Tools need to understand program structure and references.",
+        "Speed, accuracy, undo and integration affect whether a tool gets used.",
+        "Automated behavior preservation has boundaries."
+      ],
+      "aiNarrative": "Don Roberts and John Brant describe a refactoring browser that checks an extracted fragment, identifies the needed parameters and generates the new method and call. A small cleanup becomes easier to attempt when the tool handles routine checks.\n\nMatching text cannot always tell whether two identical names refer to the same program element. A tool needs parsed structure and reference information. The authors also name limits: a reflection call assembled from a string can escape a rename, and timing changes can matter to a hard real-time program.\n\nPractical details affect adoption. The authors rarely used an early stand-alone tool, including on their own code; integration into the browser made it readily available. Fast operation and undo encouraged exploration. Automation reduces some risks but does not remove the need to check system behavior."
+    },
+    {
+      "chapterTitle": "Putting It All Together",
+      "keywords": [
+        "rhythm",
+        "backtracking",
+        "stopping"
+      ],
+      "inspectionQuestions": [
+        "When is stopping better than finishing the refactoring immediately?",
+        "After several untested changes fail, why return to a known good state?"
+      ],
+      "keySentences": [
+        "Choose a goal and approach it in verifiable steps.",
+        "Stop or backtrack when confidence is lost.",
+        "A partner can notice consequences and help maintain the rhythm."
+      ],
+      "aiNarrative": "Kent Beck compares refactoring to walking a narrow path. The destination may be close, but if the light has gone, the tests are inadequate or fatigue has set in, it is time to stop. Keep an improvement if it is ready; discard an experiment that has not helped.\n\nHe admits making several changes before running tests and then finding a failure whose cause was unclear. Returning to the last known good state and replaying changes one at a time can restore control more predictably than pressing forward while guessing.\n\nBeck encourages partners to discuss what they expect, what happened and what to do next. He also keeps a note of unrelated defects and ideas so they are not lost or mixed into the current restructuring. The immediate aim remains a clearer structure with the existing behavior preserved."
+    }
+  ]
+}

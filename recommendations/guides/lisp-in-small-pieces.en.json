@@ -4,7 +4,6 @@
   "title": "Lisp in Small Pieces",
   "edition": "Christian Queinnec. Page references follow ilammy’s Russian translation, v.1.2 (7 December 2013). https://github.com/ilammy/lisp",
   "language": "en",
-  "basis": "source",
   "summary": "Look up recursion in the index and you’ll find a little joke. Follow the cross-reference and the index kindly suggests that you look up recursion.\n\nLeave the index and consider how a function calls itself. For a function to call itself by name, that name has to mean something. But here you are, halfway through writing the definition, and you already need the name. Put two functions on the page, each calling the other, and you can spend a happy afternoon deciding which to write first.\n\nIf you know a little Scheme, you’ve probably written both functions before breakfast. Now you get to write the interpreter. When it first encounters a name, what can it know about it? How long can it put off finding an actual function?\n\nChristian Queinnec takes you through twelve interpreters and two compilers. I’d linger over the little table near the beginning. Watch the parentheses shift. By Chapter 10 a program whose sole achievement is a list containing 2 and 3 has grown into 80 lines of C, then 140. Who used to keep track of the work those extra lines do?",
   "keyPoints": [
     "Follow a name through a series of calls and watch three letters turn into three zeros.",

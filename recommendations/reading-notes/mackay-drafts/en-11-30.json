@@ -1,0 +1,362 @@
+[
+  {
+    "chapterTitle": "11. Gaussian channels",
+    "keywords": [
+      "bandwidth",
+      "Gaussian noise",
+      "signal power"
+    ],
+    "inspectionQuestions": [
+      "How do power and bandwidth affect capacity?",
+      "Why can interleaving help with burst errors?"
+    ],
+    "keySentences": [
+      "Capacity depends on the channel and power constraints.",
+      "Interleaving spreads a burst across code blocks.",
+      "Performance comparisons depend on their setting."
+    ],
+    "aiNarrative": "A signal sent through noise has to live within limits on power and bandwidth. A Gaussian channel gives a model for examining how these constraints affect information rate.\n\nSome errors arrive in bursts rather than individually. Interleaving spreads nearby symbols across blocks, so one damaged stretch is less likely to overwhelm one block.\n\nThe formulas rely on their noise and power assumptions. The book’s system comparisons reflect the codes and hardware of its time."
+  },
+  {
+    "chapterTitle": "12. Hashing and information retrieval",
+    "keywords": [
+      "hash tables",
+      "collisions",
+      "birthday effect"
+    ],
+    "inspectionQuestions": [
+      "Why can different records share a hash location?",
+      "Does a matching hash prove a file is trustworthy?"
+    ],
+    "keySentences": [
+      "A hash maps inputs to a finite space.",
+      "Collisions need a resolution strategy.",
+      "Many comparisons can make collisions appear earlier than expected."
+    ],
+    "aiNarrative": "Searching a pile of records one by one gets tedious. A hash maps a key to a location, narrowing where to look.\n\nBecause the space of locations is finite, different keys can collide. Linear probing and buckets resolve collisions in different ways, while the birthday effect explains why collisions can appear surprisingly early.\n\nA hash can help locate or check data, but a match does not prove identity or authenticity. Security uses require an appropriate scheme and current assessment."
+  },
+  {
+    "chapterTitle": "13. Good codes and minimum distance",
+    "keywords": [
+      "Hamming distance",
+      "packing",
+      "error correction"
+    ],
+    "inspectionQuestions": [
+      "How far apart must codewords be to correct errors?",
+      "What does a worst-case guarantee leave open?"
+    ],
+    "keySentences": [
+      "Distance measures how many symbols differ.",
+      "Separated codewords permit correction within a radius.",
+      "Rate and guaranteed correction constrain each other."
+    ],
+    "aiNarrative": "Picture codewords as points. Noise moves a transmitted point, and the receiver tries to identify where it started.\n\nSphere packing asks how many protected neighborhoods fit in the available space. Hamming codes and random constructions illustrate the tension between rate and separation.\n\nA code guaranteed to correct every two-error pattern may still correct some three-error patterns. The guarantee simply stops short of covering all of them."
+  },
+  {
+    "chapterTitle": "14. Linear codes for data compression",
+    "keywords": [
+      "syndrome",
+      "linear mapping",
+      "typical sequences"
+    ],
+    "inspectionQuestions": [
+      "How can a parity-check construction help compress a source?",
+      "What lets a receiver choose among sequences with the same label?"
+    ],
+    "keySentences": [
+      "A linear map can assign a compact label to a sequence.",
+      "Source probabilities distinguish more plausible candidates.",
+      "Reliable recovery depends on the source model and coding conditions."
+    ],
+    "aiNarrative": "A parity-check matrix seems built for finding errors. Here the same kind of mapping supplies a shorter label for a source sequence.\n\nSeveral sequences can share the label. If the source model makes one candidate sufficiently plausible among them, the receiver can recover it under suitable conditions.\n\nThis connects source coding with channel coding. It does not mean an arbitrary short label can recover every possible input without loss."
+  },
+  {
+    "chapterTitle": "15. Multiple-user information theory",
+    "keywords": [
+      "correlated sources",
+      "multiple access",
+      "broadcast"
+    ],
+    "inspectionQuestions": [
+      "How can separate encoders exploit related observations?",
+      "Why can users’ rates be constrained jointly?"
+    ],
+    "keySentences": [
+      "Correlated sources can be decoded jointly.",
+      "A shared channel imposes individual and joint rate constraints.",
+      "Broadcast results depend on the channel model."
+    ],
+    "aiNarrative": "Two observers record the same event. Their notes overlap, but each also contains details the other lacks. A receiver can sometimes exploit that correlation even when the observers encode separately.\n\nWhen several senders share one channel, each rate matters and so does their combined rate. Separate limits alone do not describe the whole problem.\n\nBroadcast reverses the picture: one sender addresses receivers with different channels. The achievable trade-offs depend on the assumed channel."
+  },
+  {
+    "chapterTitle": "16. Probability, entropy and graphs",
+    "keywords": [
+      "trees",
+      "message passing",
+      "paths"
+    ],
+    "inspectionQuestions": [
+      "Why can branches of a tree be solved separately?",
+      "How does finding a best path differ from summing path probabilities?"
+    ],
+    "keySentences": [
+      "Tree structure supports local computations.",
+      "Messages summarize contributions from neighboring branches.",
+      "Maximization and marginalization solve different problems."
+    ],
+    "aiNarrative": "Cut an edge in a tree and it separates into two pieces. Each branch can summarize its contribution before passing a message across the cut.\n\nA time-unfolded path graph admits a related calculation from left to right and back. Shared partial paths need not be recomputed for every complete path.\n\nFinding the best whole path uses different operations from calculating a marginal probability. Loops also remove the simple guarantees available on a tree."
+  },
+  {
+    "chapterTitle": "17. Constrained sequences",
+    "keywords": [
+      "state graphs",
+      "run lengths",
+      "path counting"
+    ],
+    "inspectionQuestions": [
+      "How can a graph enforce limits on runs of symbols?",
+      "Why does a fair choice at every branch not make complete paths equally likely?"
+    ],
+    "keySentences": [
+      "States encode which symbols may follow.",
+      "Path growth determines an asymptotic information rate.",
+      "Local transition probabilities affect path probabilities."
+    ],
+    "aiNarrative": "Some storage channels cannot tolerate arbitrarily long runs of one symbol. A state graph records the recent context and permits only legal next steps.\n\nThe number of allowed paths grows with sequence length. Its growth rate tells us how much information can be represented per symbol in the long run.\n\nFlipping a fair coin at every junction does not necessarily make all complete paths equally likely. Branches can have different numbers of possible continuations."
+  },
+  {
+    "chapterTitle": "18. Information theory and crosswords",
+    "keywords": [
+      "constraints",
+      "word frequencies",
+      "information gain"
+    ],
+    "inspectionQuestions": [
+      "How does filling one word restrict another?",
+      "What assumptions enter an estimate of crossword difficulty?"
+    ],
+    "keySentences": [
+      "Crossing words impose shared constraints.",
+      "Word frequencies and context affect plausible answers.",
+      "Quantitative estimates depend on the puzzle model."
+    ],
+    "aiNarrative": "A horizontal answer crosses a vertical one at a shared square. Write one letter there and the other answer’s options immediately change.\n\nThe author uses simplified dictionaries to count possible fillings, then considers word frequencies and contextual clues. A clue is useful because it rules out alternatives.\n\nThese calculations give a language for discussing difficulty. They depend on simplified assumptions rather than predicting the exact difficulty of every real puzzle."
+  },
+  {
+    "chapterTitle": "19. Evolution and information",
+    "keywords": [
+      "selection",
+      "mutation",
+      "recombination"
+    ],
+    "inspectionQuestions": [
+      "How do selection and mutation affect variation?",
+      "Which conclusions depend on the model’s simplifying assumptions?"
+    ],
+    "keySentences": [
+      "Selection changes the prevalence of variants.",
+      "Mutation introduces variation.",
+      "Information calculations depend on the population model."
+    ],
+    "aiNarrative": "The author treats evolution as an information problem: selection favors some variants while mutation introduces differences.\n\nTo make the calculation manageable, he considers simplified populations and fitness rules, then compares reproduction and recombination mechanisms.\n\nBinary sites, additive fitness and selection rules are model choices. Their conclusions cannot be carried directly into claims about real species or human worth."
+  },
+  {
+    "chapterTitle": "20. Clustering",
+    "keywords": [
+      "k-means",
+      "cluster centers",
+      "local optima"
+    ],
+    "inspectionQuestions": [
+      "How do initial centers affect a clustering result?",
+      "What decisions must be made about distance and empty clusters?"
+    ],
+    "keySentences": [
+      "K-means alternates assignment and center updates.",
+      "Different starts can produce different local solutions.",
+      "A cluster depends on the chosen model and distance."
+    ],
+    "aiNarrative": "Scatter unlabeled points on a table. Choose centers, assign each point to the nearest, and replace each center with the mean of its assigned points.\n\nRepeat the two steps and the assignments settle, but a different starting point may produce a different result. Ties and empty clusters also need a rule.\n\nThe author compares hard assignments with softer alternatives. Clusters depend on the chosen distance, number of groups and assumptions; they are not automatically revealed ground truth."
+  },
+  {
+    "chapterTitle": "21. Inference by enumeration",
+    "keywords": [
+      "Bayesian networks",
+      "hidden variables",
+      "enumeration"
+    ],
+    "inspectionQuestions": [
+      "How does learning about an earthquake change the interpretation of an alarm?",
+      "Why can exact enumeration become expensive?"
+    ],
+    "keySentences": [
+      "A probability network factors a joint distribution.",
+      "Marginalization sums over unobserved possibilities.",
+      "The number of combinations can grow rapidly."
+    ],
+    "aiNarrative": "An alarm sounds. A burglary or an earthquake could explain it. If an earthquake has already been confirmed, the reason to suspect burglary changes.\n\nThe network specifies local probability relationships. To find a posterior, sum over possible values of variables that were not observed.\n\nEnumeration is direct and useful for a small example. As hidden variables multiply, however, the number of combinations can become expensive."
+  },
+  {
+    "chapterTitle": "22. Maximum likelihood and clustering",
+    "keywords": [
+      "likelihood",
+      "mixture models",
+      "EM"
+    ],
+    "inspectionQuestions": [
+      "Which parameters make the observations likely?",
+      "How can groups be estimated when memberships are unknown?"
+    ],
+    "keySentences": [
+      "Maximum likelihood chooses parameters by their likelihood.",
+      "A mixture model includes latent component assignments.",
+      "EM alternates estimating assignments and updating parameters."
+    ],
+    "aiNarrative": "Measurements vary, and we want to estimate the distribution behind them. Maximum likelihood asks which parameter values best account for the observed data.\n\nWith a mixture, each point’s source group is hidden. EM uses current parameters to estimate membership, then updates parameters using those estimates.\n\nThe objective can improve at each suitable step, yet different starts can lead to different solutions. One optimum does not answer whether the model is appropriate or quantify every uncertainty."
+  },
+  {
+    "chapterTitle": "23. Common probability distributions",
+    "keywords": [
+      "binomial",
+      "Gaussian",
+      "heavy tails"
+    ],
+    "inspectionQuestions": [
+      "What random process gives rise to each distribution?",
+      "Why can a change of parameter alter a density’s shape?"
+    ],
+    "keySentences": [
+      "Different random mechanisms lead to different distributions.",
+      "Heavy tails give more weight to extreme outcomes.",
+      "Some distributions lack a finite mean or variance."
+    ],
+    "aiNarrative": "Counting heads, waiting for success and measuring an error are different random stories. The chapter connects each with suitable distributions.\n\nGaussian curves are not the whole picture. Heavy-tailed distributions allow more extreme values, and some do not have a defined mean or variance.\n\nThe parameterization matters too. A density for a standard deviation cannot simply be relabeled as a density for its logarithm without accounting for the transformation."
+  },
+  {
+    "chapterTitle": "24. Exact marginalization",
+    "keywords": [
+      "conjugate prior",
+      "integration",
+      "uncertainty"
+    ],
+    "inspectionQuestions": [
+      "How can nuisance parameters be handled without fixing them?",
+      "Why can equivalent parameterizations have different density peaks?"
+    ],
+    "keySentences": [
+      "Marginalization integrates over unwanted unknowns.",
+      "Conjugate choices can make calculations tractable.",
+      "Densities change under reparameterization."
+    ],
+    "aiNarrative": "Suppose measurements have an unknown mean and variance, but the variance is your main interest. Rather than fixing the mean at one value, consider its possible values.\n\nMarginalization integrates their contributions according to the model. Suitable priors can make the resulting calculation analytic.\n\nVariance, standard deviation and log standard deviation describe related uncertainty, yet their densities and peaks need not look alike. The parameter and its transformation both matter."
+  },
+  {
+    "chapterTitle": "25. Inference on a trellis",
+    "keywords": [
+      "forward-backward",
+      "Viterbi",
+      "marginals"
+    ],
+    "inspectionQuestions": [
+      "Why can partial paths be reused?",
+      "Is the most probable bit at each position necessarily a valid codeword?"
+    ],
+    "keySentences": [
+      "Forward-backward sums contributions to marginals.",
+      "Viterbi finds a most probable complete path.",
+      "Individual decisions and a best path answer different questions."
+    ],
+    "aiNarrative": "Many legal paths could have produced a received bit sequence. Paths meet at intermediate states, so their earlier contributions can be gathered instead of recalculated.\n\nForward-backward sums path contributions to obtain marginal probabilities. Viterbi follows the best complete path under its criterion.\n\nThose answers can differ. Joining the most likely choice at each position can even produce an invalid codeword, so first decide which question matters."
+  },
+  {
+    "chapterTitle": "26. Factor graphs and message passing",
+    "keywords": [
+      "factor graph",
+      "sum-product",
+      "loops"
+    ],
+    "inspectionQuestions": [
+      "How can a large joint function be broken into local factors?",
+      "What changes when messages travel around a loop?"
+    ],
+    "keySentences": [
+      "Factors connect the variables they involve.",
+      "On a tree, sum-product can compute exact marginals.",
+      "On loopy graphs, iteration may be approximate or fail to converge."
+    ],
+    "aiNarrative": "A large probability expression can often be written as a product of smaller factors. A factor graph makes the variables, factors and their connections visible.\n\nEach node summarizes information from its neighbors and passes a message onward. On a tree, the appropriate schedule avoids repeated work and yields exact marginals.\n\nA loop can feed information back to its source. Iteration may still be useful, but accuracy and convergence do not automatically follow from the tree result."
+  },
+  {
+    "chapterTitle": "27. Gaussian approximations",
+    "keywords": [
+      "Laplace approximation",
+      "curvature",
+      "integration"
+    ],
+    "inspectionQuestions": [
+      "How can the shape near a peak help estimate an integral?",
+      "When can one local bell curve mislead?"
+    ],
+    "keySentences": [
+      "Laplace approximation fits a local Gaussian near a mode.",
+      "Curvature influences the estimated width.",
+      "Multiple modes and parameterization can affect accuracy."
+    ],
+    "aiNarrative": "A posterior may be hard to integrate. Locate a peak and inspect how quickly the log density bends around it; a Gaussian can approximate that neighborhood.\n\nPeak height and local width then help estimate the integral. Greater curvature generally means a tighter local approximation.\n\nA neat bell curve can hide another peak or a skewed tail. The approximation also depends on the parameterization, so its suitability must be checked."
+  },
+  {
+    "chapterTitle": "28. Model comparison",
+    "keywords": [
+      "evidence",
+      "prior",
+      "Occam factor"
+    ],
+    "inspectionQuestions": [
+      "Why can a flexible model fit well yet have modest evidence?",
+      "How do priors affect model comparison?"
+    ],
+    "keySentences": [
+      "Evidence averages likelihood over a parameter prior.",
+      "A model’s predictions reflect how it distributes probability before seeing data.",
+      "Complexity is not an unconditional penalty."
+    ],
+    "aiNarrative": "A flexible curve can hug the observations closely. But if it could have drawn many other shapes, the observed data may receive only a small share of its prior predictive probability.\n\nBayesian evidence averages performance across parameter values under the prior. This creates a trade-off between fit and the range of predictions a model makes.\n\nIt does not mean a complex model must lose. Priors, candidate models and the observed data all affect the comparison."
+  },
+  {
+    "chapterTitle": "29. Monte Carlo methods",
+    "keywords": [
+      "sampling",
+      "expectations",
+      "Markov chains"
+    ],
+    "inspectionQuestions": [
+      "How can samples estimate an intractable integral?",
+      "Why are many correlated samples not necessarily many independent observations?"
+    ],
+    "keySentences": [
+      "Sample averages estimate expectations under suitable conditions.",
+      "Markov chain methods construct dependent samples.",
+      "Poor mixing can hide unexplored regions."
+    ],
+    "aiNarrative": "When an integral is difficult but sampling is possible, averages over samples can estimate quantities of interest.\n\nIf direct sampling is difficult, a Markov chain can move through possible states using proposal and acceptance rules such as Metropolis–Hastings.\n\nConsecutive states can be highly correlated, and a chain may miss an important region. A long trace by itself does not prove adequate exploration."
+  },
+  {
+    "chapterTitle": "30. More effective Monte Carlo",
+    "keywords": [
+      "Hamiltonian dynamics",
+      "momentum",
+      "mixing"
+    ],
+    "inspectionQuestions": [
+      "Why can a random walk struggle in a narrow distribution?",
+      "What does the acceptance step correct in Hamiltonian Monte Carlo?"
+    ],
+    "keySentences": [
+      "Momentum and gradients guide proposals.",
+      "Numerical trajectories are followed by an acceptance step.",
+      "Performance depends on tuning and target geometry."
+    ],
+    "aiNarrative": "A random walk that takes tiny steps can explore a long, narrow region painfully slowly. Adding momentum lets a proposal travel along the shape of the distribution.\n\nHamiltonian Monte Carlo uses gradients and numerical integration to propose a new state, then applies an acceptance step to account for discretization error.\n\nStep size, trajectory length, geometry and gradient cost all matter. The method can improve exploration, but it is not a universal cure."
+  }
+]

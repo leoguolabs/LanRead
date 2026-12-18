@@ -12,7 +12,7 @@ import re
 from threading import Lock
 from time import monotonic
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from starlette.applications import Starlette
 from starlette.middleware import Middleware
@@ -485,6 +485,19 @@ def book_page(book, params, interface, copy, books, origin):
             is_chapter_view = True
             chapter_obj = guide["chapters"][int(number) - 1]
             intro += f'<h2 lang="{lang}">{escape(chapter_obj["chapterTitle"])}</h2><p lang="{lang}">{escape(chapter_obj["aiNarrative"])}</p>'
+
+        read = number if is_chapter_view else ("overview" if "read" in params else None)
+        page = absolute_discover_url(origin, interface, book=work, lang=language, read=read)
+        subject = f'{copy["guideRightsReport"]} · {name}'.replace("\r", " ").replace("\n", " ")
+        chapter_title = chapter_obj["chapterTitle"] if chapter_obj else None
+        body = "\r\n".join(filter(None, (name, authors_str, chapter_title, page)))
+        email = "support@isla-reader.top"
+        query = urlencode({"subject": subject, "body": body}, quote_via=quote)
+        intro += (
+            '<div class="guide-rights" data-nosnippet>'
+            f'<p>{escape(copy["guideRightsNotice"])} {escape(copy["guideRightsRequest"])}</p>'
+            f'<a href="mailto:{email}?{escape(query)}">{escape(copy["guideRightsReport"])} · {email}</a></div>'
+        )
 
     # Chapter pages are already indexable and do not show these sections.
     excerpts = [] if is_chapter_view else _book_excerpts(work)

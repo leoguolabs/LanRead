@@ -1,7 +1,7 @@
 // A visited guide remains readable offline. Revalidate the publication index whenever online.
 const root = new URL("./", self.location.href);
 const cachePrefix = "lanread-discovery-" + root.pathname + "-";
-const cacheName = cachePrefix + "v23";
+const cacheName = cachePrefix + "v25";
 const languages = ["zh-Hans", "en", "ja", "ko", "hi"];
 const url = (file) => new URL(file, root).href;
 self.addEventListener("install", (event) => {
@@ -12,8 +12,9 @@ self.addEventListener("install", (event) => {
         cache.addAll(
           [
             "./",
-            "./shelf.css?v=17",
-            "./shelf.js?v=23",
+            "./shelf.css?v=20",
+            "./shelf.js?v=25",
+            "./book-map.js?v=1",
             "./site-footer.css?v=2",
             "./site-footer.html",
             "./site-theme.js?v=1",

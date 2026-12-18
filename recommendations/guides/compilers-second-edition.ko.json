@@ -4,7 +4,6 @@
   "language": "ko",
   "title": "Compilers: Principles, Techniques, and Tools",
   "edition": "Alfred V. Aho, Monica S. Lam, Ravi Sethi and Jeffrey D. Ullman, Compilers: Principles, Techniques, and Tools, second edition, Pearson/Addison-Wesley, 2007, ISBN 9780321486813.",
-  "basis": "source",
   "summary": "종이에 position = initial + rate * 60 이라고 써 보세요. 곱셈부터 해야 한다는 게 한눈에 들어오죠. 컴파일러는 그 순서를 어디에 적어 둘까요? 책의 예에서는 변수에 부동소수점 수가 들어가므로 정수 60도 형을 바꿔야 합니다. 그런데 기계가 실행할 명령어를 뒤져 봐도 변환하는 대목이 안 보입니다. 누가 언제 해치운 걸까요?\n\n『드래곤 북』을 읽는 동안 그 종이를 간직해 두세요. 앞부분에서 한 줄짜리 프로그램이 토큰의 나열로, 트리로, 몇 줄의 중간 코드로 바뀝니다. 최적화에 이르면 빼도 될 것 같은 계산에 동그라미를 쳐 보세요. 그 앞에 갈림길이 있고 다른 쪽 길에서 누군가 값을 바꿨다면 어떨까요? 뒤에 빼곡히 나오는 데이터 흐름 방정식에 물어볼 게 생겼습니다.\n\nC 매크로부터 파이프라인 실행 순서까지, 손으로 따라가면 책과 답이 다른 곳에서 원래 프로그램을 다시 들여다봅니다. 종이 위에서 비용을 따지기에는 책 속의 단순한 기계가 좋습니다. 실제로 얼마나 빨라지는지는 코드가 돌아갈 기계에서 재 봐야겠지요.",
   "keyPoints": [
     "기호 테이블에서 이름 하나를 따라가면 단계마다 무엇을 새로 알게 됐는지 보입니다.",

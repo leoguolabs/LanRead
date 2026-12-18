@@ -4,7 +4,6 @@
   "language": "en",
   "title": "Compilers: Principles, Techniques, and Tools",
   "edition": "Alfred V. Aho, Monica S. Lam, Ravi Sethi and Jeffrey D. Ullman, Compilers: Principles, Techniques, and Tools, second edition, Pearson/Addison-Wesley, 2007, ISBN 9780321486813.",
-  "basis": "source",
   "summary": "Write down position = initial + rate * 60. You'd do the multiplication first. Where does a compiler keep that little piece of information? In the book's example the variables hold floating-point numbers, so the integer 60 needs converting. Look for that conversion among the instructions the machine will execute. It's gone. Who did the work?\n\nKeep that scrap of paper as you read the Dragon Book. Early on you'll watch a line turn into tokens, a tree, then a handful of instructions. When you get to optimization, circle a calculation you think you could spare. Now draw a fork in the road just above it. What if someone changed one of the values on the other branch? Suddenly there's a question worth taking to those pages of data-flow equations.\n\nA few results, from a C macro to a schedule for a pipelined loop, come out differently when you do the arithmetic yourself. We'll stop at those points and check the source program. The book's model machines make costs easy to work out on paper. Actual speedups are a question for the machine running your code.",
   "keyPoints": [
     "Follow a name through the symbol table to see what each stage learns about it.",

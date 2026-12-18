@@ -1,0 +1,230 @@
+{
+  "title": "Let Over Lambda",
+  "summary": "What if the syntax a language gives you is only the beginning? Doug Hoyte starts with closures and builds toward macros that write code: first confronting variable capture and repeated evaluation, then combining macros with readers, compilers and mutable state. The journey ends with a small Forth built in Lisp and translated partly back again.\n\nPublished in 2008, the book is enthusiastic and opinionated. Its comparisons with other languages are the author’s arguments; its benchmarks and tool preferences belong to their original context. Several printed examples also have corrections in the author’s errata.\n\nThe book assumes some Lisp experience. Follow what each successive version fixes, and keep an eye on the trade-offs it introduces: that is more rewarding than trying to memorize every macro name.",
+  "keyPoints": [
+    "Use closures to connect functions with retained state.",
+    "Trace expansion, variable capture and evaluation count.",
+    "Build domain languages and combine local and anaphoric macros.",
+    "Consider performance together with safety and measurement conditions.",
+    "Explore language construction through a small Forth."
+  ],
+  "language": "en",
+  "chapters": [
+    {
+      "chapterTitle": "1 Introduction",
+      "keywords": [
+        "macros",
+        "metaprogramming",
+        "utilities"
+      ],
+      "inspectionQuestions": [
+        "What repeated work in programming could itself become a program?",
+        "How does this book build on On Lisp?"
+      ],
+      "keySentences": [
+        "A macro receives code forms and produces new code.",
+        "Recognizing the need for an abstraction matters as much as knowing its syntax.",
+        "Small utilities become building blocks for later macros."
+      ],
+      "aiNarrative": "Doug Hoyte begins with an unabashed argument for Common Lisp macros: a programmer can reshape the language around the problem. His enthusiasm is infectious, though his judgments about other languages are unmistakably his own.\n\nThe book expects some Lisp experience. Its approach is iterative: notice a recurring pattern, make a small abstraction, inspect what it produces, and revise it as new uses or problems appear.\n\nThe opening also borrows tools from On Lisp. Symb constructs symbols, group divides lists, and flatten collects leaves from nested structures. They look modest here, but later examples put them to work."
+    },
+    {
+      "chapterTitle": "2 Closures",
+      "keywords": [
+        "lexical scope",
+        "state",
+        "let and lambda"
+      ],
+      "inspectionQuestions": [
+        "How can a function retain state after its creator returns?",
+        "How can closures share one piece of state while keeping another private?"
+      ],
+      "keySentences": [
+        "A closure retains access to the lexical environment it uses.",
+        "Two functions can share the same counter binding.",
+        "The block scanner illustrates retained state, but its original implementation has a known bug."
+      ],
+      "aiNarrative": "Imagine a counter that remembers its last value. An outer let establishes the count; an inner lambda reads and changes it. The returned function can continue to use that binding.\n\nPut two lambdas inside the same let and one can increment while the other decrements the shared count. Add another enclosing environment and several counters can share a direction switch while keeping separate counts.\n\nThe chapter also sketches a scanner that carries matching progress across data blocks. The idea makes the need for state concrete, but the author later identified a bug in the implementation and supplied a correction."
+    },
+    {
+      "chapterTitle": "3 Macro Basics",
+      "keywords": [
+        "expansion",
+        "variable capture",
+        "once-only evaluation"
+      ],
+      "inspectionQuestions": [
+        "How can a macro accidentally change which variable a caller means?",
+        "What happens when an argument with side effects is evaluated twice?"
+      ],
+      "keySentences": [
+        "Macros can use the form of their input to generate code.",
+        "Gensyms help prevent accidental collisions with caller bindings.",
+        "Once-only evaluation can prevent an expression from running repeatedly."
+      ],
+      "aiNarrative": "A small sleep language accepts a value and a unit. Because the macro chooses the conversion at expansion time, the call is concise, but the unit cannot be selected like an ordinary runtime argument.\n\nA numeric conditional exposes a subtler trap. A temporary name introduced by the macro can collide with a caller’s variable and capture a reference unexpectedly. A fresh gensym gives that temporary binding its own identity.\n\nThen a square macro shows why evaluation count matters: an increment expression substituted twice can increment twice. Hoyte builds defmacro/g! and defmacro! to make fresh symbols and selected once-only arguments easier to express."
+    },
+    {
+      "chapterTitle": "4 Read Macros",
+      "keywords": [
+        "read time",
+        "backquote",
+        "untrusted input"
+      ],
+      "inspectionQuestions": [
+        "What is the difference between reading an expression and evaluating it?",
+        "What new risks appear when a reader can execute code?"
+      ],
+      "keySentences": [
+        "Read macros intervene while characters are being turned into Lisp objects.",
+        "Backquote and unquote combine templates with selected expressions.",
+        "Disabling read-time evaluation is only one part of handling untrusted data."
+      ],
+      "aiNarrative": "Ordinary macros transform Lisp forms; read macros work earlier, as characters become those forms. A read-time evaluation example makes the distinction vivid beside a backquoted template evaluated later.\n\nHoyte creates shortcuts for strings and regular expressions, then uses #= and ## to represent shared or cyclic structures. His original #> string reader was later found to have a bug, so its design is more useful here than copying it unchanged.\n\nA powerful reader also expands the attack surface. The chapter considers read-time execution, malformed input and cyclic structures, and explicitly presents its restricted reader as a partial solution that must be adapted to an application."
+    },
+    {
+      "chapterTitle": "5 Programs That Program",
+      "keywords": [
+        "domain languages",
+        "code walking",
+        "message dispatch"
+      ],
+      "inspectionQuestions": [
+        "What changes if you design a macro from examples of how you want to use it?",
+        "How can one closure respond to several different messages?"
+      ],
+      "keySentences": [
+        "A domain language can grow from concrete use cases.",
+        "Macrolet introduces local transformations with lexical scope.",
+        "Dlambda dispatches messages to different behavior inside one function."
+      ],
+      "aiNarrative": "The author starts with the desired notation for unit conversion, then builds defunits around it. Hours may depend on minutes and minutes on seconds; a later version detects a cycle instead of following the chain forever.\n\nTree-leaves evolves from a recursive helper into a macro with implicit bindings. Macrolet then lets the Lisp system handle scoped transformations; nlet-tail uses it to turn restricted tail calls into updates and jumps.\n\nAt the end, dlambda dispatches on a keyword. A counter can increment, decrement, reset or enforce a boundary, while a default branch handles other calls. The author’s opening claims about functional languages reflect his own definition and perspective."
+    },
+    {
+      "chapterTitle": "6 Anaphoric Macros",
+      "keywords": [
+        "anaphora",
+        "indirection",
+        "pandoric closures"
+      ],
+      "inspectionQuestions": [
+        "Why might a macro deliberately introduce a name into its caller’s code?",
+        "Can a closure change its behavior without losing its original state?"
+      ],
+      "keySentences": [
+        "Anaphoric macros introduce bindings through a convention the caller must understand.",
+        "Indirection lets a closure’s behavior be replaced at runtime.",
+        "Pandoric closures expose selected bindings through generated accessors."
+      ],
+      "aiNarrative": "Graham’s alambda gives an anonymous function a self to call; aif gives the result of its test the name it. Those names do not appear by magic: the macro deliberately introduces them.\n\nWith alet, a counter can switch its underlying function from counting up to counting down. Before and after chains attach behavior, and hotpatching replaces it; gensyms can close off an internal name when callers no longer need it.\n\nPandoriclet goes further by generating access to selected bindings. One example replaces a function while reconnecting it to the original state. The author’s errata identify flaws in the printed pandoriclet-set and pandoric-eval examples, so use the corrections alongside the discussion."
+    },
+    {
+      "chapterTitle": "7 Macro Efficiency",
+      "keywords": [
+        "compiler declarations",
+        "sorting networks",
+        "benchmarks"
+      ],
+      "inspectionQuestions": [
+        "Which checks does a speed declaration remove, and who takes responsibility for them?",
+        "Why sort everything if the task only needs a median?"
+      ],
+      "keySentences": [
+        "Declarations and macros can adjust optimization and checking in a local region.",
+        "A sorting network schedules comparisons for a fixed input size.",
+        "Benchmark results depend on the implementation, machine and workload."
+      ],
+      "aiNarrative": "The chapter uses compiler notes and disassembly to examine what type declarations change. It also shows the cost of removing checks: an unchecked stack can overwrite memory and leave the Lisp environment in a broken state.\n\nFor a small fixed number of values, a sorting network arranges comparisons in advance. If only the median is needed, links that cannot affect that position can be pruned; the other values need not all end up sorted.\n\nHoyte benchmarks his sortf against a general sort, while warning readers to treat benchmarks cautiously. His sortf may evaluate place expressions more than once, making side effects hazardous; the seven-item network counts in the prose also conflict with the displayed data."
+    },
+    {
+      "chapterTitle": "8 Lisp Moving Forth Moving Lisp",
+      "keywords": [
+        "threaded code",
+        "immediate words",
+        "syntactic duality"
+      ],
+      "inspectionQuestions": [
+        "How can a Forth built in Lisp store and execute its own words?",
+        "How might similar syntax make an evolving program easier to change?"
+      ],
+      "keySentences": [
+        "The sample Forth uses stacks, a dictionary and threaded code.",
+        "Immediate words run while a new word is being compiled.",
+        "The translation back to Lisp has explicit limits."
+      ],
+      "aiNarrative": "The final chapter assembles a small machine from earlier tools: a parameter stack, return stack, program counter and dictionary. Its threads execute functions, follow subthreads or push data; they are not concurrent threads.\n\nUsing dup and multiplication, the author defines square, then builds quartic from it. Immediate words construct if, then and loops during compilation; a factorial example names its word early enough to call itself recursively.\n\nA final translator turns some Forth threads into Lisp functions and jumps. It cannot handle every case, including words that directly manipulate the return stack. Through the exercise, Hoyte argues that related interfaces can make changes to programs less cumbersome."
+    },
+    {
+      "chapterTitle": "9 Appendix A: Lessons from Other Languages",
+      "keywords": [
+        "language comparison",
+        "design ideas",
+        "historical context"
+      ],
+      "inspectionQuestions": [
+        "What ideas interest the author in other languages?",
+        "Why does the date of this comparison matter?"
+      ],
+      "keySentences": [
+        "Hoyte discusses C, Perl, Forth, Smalltalk and Haskell.",
+        "Each offers different design ideas.",
+        "His evaluations reflect personal preferences."
+      ],
+      "aiNarrative": "Hoyte steps outside Lisp to consider what he learned from C, Perl, Forth, Smalltalk and Haskell. Each offers a different way to think about programs.\n\nHe picks ideas that interest him and brings them back into his discussion of Lisp. His experience and preferences shape that selection.\n\nWritten in 2008, this appendix is a route into those ideas, not a final verdict on today’s languages."
+    },
+    {
+      "chapterTitle": "10 Appendix B: Language Design and Style",
+      "keywords": [
+        "language design",
+        "style constraints",
+        "author’s view"
+      ],
+      "inspectionQuestions": [
+        "What trend in language design worries the author?",
+        "What other trade-offs matter when choosing a style?"
+      ],
+      "keySentences": [
+        "Hoyte criticizes what he sees as convergence in language design.",
+        "He questions rigid style constraints.",
+        "These are his arguments rather than universal conclusions."
+      ],
+      "aiNarrative": "Hoyte worries that programming languages can become too much alike. He also challenges rules that, in his view, exclude useful ways to express a solution.\n\nThe question connects with the book: can programmers adapt a tool to a problem? Teams may weigh consistency, maintenance and collaboration differently.\n\nRead his sharp claims as an invitation to debate. They reflect a 2008 perspective, not a current survey of the language landscape."
+    },
+    {
+      "chapterTitle": "11 Appendix C: Common Lisp Implementations",
+      "keywords": [
+        "implementations",
+        "CMUCL",
+        "SBCL"
+      ],
+      "inspectionQuestions": [
+        "Which Lisp implementations does the author compare?",
+        "Why should old performance judgments be revisited?"
+      ],
+      "keySentences": [
+        "Hoyte discusses CMUCL, SBCL and CLISP.",
+        "His comparison draws on experience at the time.",
+        "Behavior and performance can change with versions and environments."
+      ],
+      "aiNarrative": "Common Lisp implementations share a language but differ in tools and practical behavior. Hoyte discusses CMUCL, SBCL and CLISP from his own experience.\n\nThe comparison helps explain the environment behind his examples. What one implementation did is distinct from what the language guarantees.\n\nThese observations date from 2008. For a choice today, consult the relevant versions and measure in the environment where the program will run."
+    },
+    {
+      "chapterTitle": "12 Appendix D: Editors",
+      "keywords": [
+        "Emacs",
+        "vi",
+        "tool preferences"
+      ],
+      "inspectionQuestions": [
+        "How does the author contrast Emacs and vi?",
+        "How might a team’s needs differ from an individual preference?"
+      ],
+      "keySentences": [
+        "Hoyte compares Emacs and vi from a personal position.",
+        "Editor habits shape interactions with code.",
+        "His historical preference is not a universal recommendation."
+      ],
+      "aiNarrative": "Working in Lisp also means choosing how to interact with code every day. Hoyte contrasts Emacs and vi in his characteristically direct voice.\n\nThis is a personal account, not a neutral product review. Notice the interactions he values, while making room to disagree with his preferences.\n\nTools and working habits change. Read the appendix as a programmer’s 2008 perspective, not as a prescription for every reader."
+    }
+  ]
+}

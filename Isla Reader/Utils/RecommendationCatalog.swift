@@ -1,6 +1,7 @@
 import CoreData
 import CryptoKit
 import Foundation
+import UIKit
 
 struct RecommendedBook: Decodable, Identifiable, Hashable {
     let id: String
@@ -89,6 +90,37 @@ struct RecommendationAPI {
         try await JSONDecoder().decode(RecommendationBookDetails.self, from: data(from: endpoint("books/" + workID)))
     }
 
+    func coverURLs(for book: RecommendedBook) -> [URL] {
+        let siteCover = site.appendingPathComponent("covers/\(book.id).webp")
+        return (book.hasSiteCover ? [siteCover] : []) + book.remoteCoverURLs
+    }
+
+    private static let covers: NSCache<NSURL, NSData> = {
+        let cache = NSCache<NSURL, NSData>()
+        cache.totalCostLimit = 16 * 1024 * 1024
+        return cache
+    }()
+
+    func cachedCover(for book: RecommendedBook) -> Data? {
+        for url in coverURLs(for: book) {
+            if let data = Self.covers.object(forKey: url as NSURL) { return data as Data }
+        }
+        return nil
+    }
+
+    func coverData(for book: RecommendedBook) async -> Data? {
+        if let cached = cachedCover(for: book) { return cached }
+        for url in coverURLs(for: book) {
+            guard !Task.isCancelled else { return nil }
+            if let data = try? await data(from: url), let image = UIImage(data: data) {
+                let bytes = image.cgImage.map { $0.bytesPerRow * $0.height } ?? data.count
+                Self.covers.setObject(data as NSData, forKey: url as NSURL, cost: bytes)
+                return data
+            }
+        }
+        return nil
+    }
+
     func guide(_ digest: String) async throws -> Data {
         try await data(from: endpoint("guides/" + digest))
     }
@@ -106,12 +138,22 @@ struct PublishedReadingGuide: Decodable {
     let keyPoints: [String]
     let chapters: [SkimmingChapterSummary]
 
-    func readerMetadata(author: String?) -> EPubMetadata {
+    func readerMetadata(author: String?, rightsCopy: BooklistCopy? = nil) -> EPubMetadata {
         let readingChapters = chapters.enumerated().map { index, chapter in
             let paragraphs = [chapter.aiNarrative] +
                 chapter.structure.map { "\($0.label) — \($0.insight)" } +
                 chapter.keySentences + [chapter.keywords.joined(separator: " · ")] + chapter.inspectionQuestions
-            let body = paragraphs.filter { !$0.isEmpty }.map { "<p>\(Self.escapeHTML($0))</p>" }.joined()
+            var body = paragraphs.filter { !$0.isEmpty }.map { "<p>\(Self.escapeHTML($0))</p>" }.joined()
+            if let rightsCopy {
+                let rights = GuideRights(copy: rightsCopy, title: title, author: author,
+                                         workID: workID, language: language, read: String(index + 1),
+                                         chapterTitle: chapter.chapterTitle)
+                let href = Self.escapeHTML(rights.mailURL.absoluteString)
+                body += """
+                <hr><p><small>\(Self.escapeHTML(rights.notice))</small></p>
+                <p><a href="\(href)">\(Self.escapeHTML(rights.report)) · \(GuideRights.email)</a></p>
+                """
+            }
             return Chapter(title: chapter.chapterTitle, content: paragraphs.joined(separator: "\n\n"),
                            htmlContent: "<h1>\(Self.escapeHTML(chapter.chapterTitle))</h1>" + body,
                            order: index, sourceHref: "chapter-\(index).xhtml")
@@ -166,6 +208,38 @@ struct RecommendationCatalog {
               url.pathComponents.count == 2 else { return nil }
         let id = url.lastPathComponent
         return id.range(of: #"^OL[0-9]+W$"#, options: .regularExpression) == nil ? nil : id
+    }
+
+    // Only read the identifier from older guide files, which can contain thousands of chapters.
+    private struct GuideIdentity: Decodable {
+        let workID: String
+    }
+
+    static func savedWorkID(from file: URL) async throws -> String {
+        try await Task.detached(priority: .utility) {
+            try JSONDecoder().decode(GuideIdentity.self, from: Data(contentsOf: file)).workID
+        }.value
+    }
+
+    @MainActor
+    static func restoreCoverIfNeeded(for book: Book, api: RecommendationAPI = .live) async {
+        guard book.fileFormat == PublishedReadingGuide.fileFormat, book.coverImageData == nil,
+              let file = BookFileLocator.resolveFileURL(from: book.filePath)?.url else { return }
+        do {
+            let workID = try await savedWorkID(from: file)
+            try Task.checkCancellation()
+            guard workID.range(of: #"^OL[0-9]+W$"#, options: .regularExpression) != nil else { return }
+            let item = try await api.details(for: workID).book
+            guard item.id == workID, let data = await api.coverData(for: item),
+                  !Task.isCancelled, !book.isDeleted, let context = book.managedObjectContext,
+                  book.coverImageData == nil else { return }
+            book.coverImageData = data
+            try context.save()
+        } catch {
+            if !Task.isCancelled {
+                DebugLogger.warning("Discover: could not restore guide cover: \(error.localizedDescription)")
+            }
+        }
     }
 
     @MainActor
@@ -228,6 +302,7 @@ struct RecommendationCatalog {
             book.id = bookID
             book.fileFormat = PublishedReadingGuide.fileFormat
             book.title = title
+            if let cover = api.cachedCover(for: item) { book.coverImageData = cover }
             book.aiSummary = guide.summary
             book.aiKeyPoints = keyPoints
             book.aiSummaryGeneratedAt = Date()

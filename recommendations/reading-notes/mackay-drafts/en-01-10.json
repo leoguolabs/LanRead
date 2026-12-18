@@ -1,0 +1,182 @@
+[
+  {
+    "chapterTitle": "1. Noise, correction and coding",
+    "keywords": [
+      "repetition code",
+      "Hamming code",
+      "channel capacity"
+    ],
+    "inspectionQuestions": [
+      "What does sending every bit three times buy, and what does it cost?",
+      "Can a valid parity check prove no error occurred?"
+    ],
+    "keySentences": [
+      "Redundancy can help correct errors.",
+      "Hamming checks locate a single-bit error.",
+      "Rates below capacity permit arbitrarily reliable communication with sufficiently long blocks."
+    ],
+    "aiNarrative": "A noisy channel leaves specks on a picture. Send each bit three times and vote at the receiver: errors become less likely, but the transmission uses three times as many bits.\n\nThe Hamming code arranges overlapping checks to identify a single bad bit. Two errors can masquerade as one and lead the decoder to change the wrong position.\n\nShannon offers a broader result. Below a channel’s capacity, sufficiently long codes can make error probability arbitrarily small. That is not a promise of zero errors at every finite length."
+  },
+  {
+    "chapterTitle": "2. Probability, entropy and inference",
+    "keywords": [
+      "conditional probability",
+      "Bayes rule",
+      "information"
+    ],
+    "inspectionQuestions": [
+      "Why is test accuracy alone insufficient to interpret a positive result?",
+      "Why does a rare outcome carry more information?"
+    ],
+    "keySentences": [
+      "Conditional probability depends on context.",
+      "Bayes rule combines prior assumptions with observations.",
+      "Entropy averages the information in possible outcomes."
+    ],
+    "aiNarrative": "A positive test sounds alarming. When the underlying condition is rare, however, false positives can make up much of the positive group. The answer depends on the assumed population and test properties.\n\nBoxes of balls, dice and letter frequencies introduce joint and conditional probabilities. Observations then change the relative plausibility of competing hypotheses.\n\nA surprising outcome carries more self-information. Average that quantity over the possible outcomes and you have entropy, a tool the book will return to repeatedly."
+  },
+  {
+    "chapterTitle": "3. Examples of Bayesian inference",
+    "keywords": [
+      "likelihood",
+      "model comparison",
+      "prediction"
+    ],
+    "inspectionQuestions": [
+      "Does a run of heads reveal a biased coin?",
+      "Why does the host’s behavior matter in the three-door problem?"
+    ],
+    "keySentences": [
+      "A likelihood describes how observations fit a hypothesis.",
+      "Model evidence averages over parameter choices.",
+      "Predictions can average over remaining uncertainty."
+    ],
+    "aiNarrative": "A coin lands heads several times. Is it biased, or is the run a coincidence? Competing models assign different probabilities to the observations, and their priors affect the comparison.\n\nIn the three-door problem, merely hearing that a door was opened is not enough. Whether the host knows where the prize is, and how the host chooses a door, changes the answer.\n\nInstead of betting everything on one preferred hypothesis, the author averages predictions over plausible alternatives. His criticisms of other statistical approaches reflect his own position."
+  },
+  {
+    "chapterTitle": "4. Information and typical sequences",
+    "keywords": [
+      "self-information",
+      "typical set",
+      "lossless compression"
+    ],
+    "inspectionQuestions": [
+      "Why can many individually unlikely sequences carry most of the probability?",
+      "How does entropy relate to long messages?"
+    ],
+    "keySentences": [
+      "Self-information depends on probability.",
+      "A typical set collects sequences with suitable information per symbol.",
+      "Its size has an entropy-related exponential scale under stated conditions."
+    ],
+    "aiNarrative": "Search a grid for a submarine. Every miss rules out a position, and the information in the eventual hit depends on what was already known.\n\nLong sequences hold a surprise of their own. One sequence may be the most probable individually, while a vast collection of less likely sequences carries most of the total probability.\n\nTypical sets make that distinction precise. For suitable independent sources and long blocks, their scale relates to entropy. At finite length, the sequences need not be equally probable."
+  },
+  {
+    "chapterTitle": "5. Symbol codes",
+    "keywords": [
+      "prefix code",
+      "Kraft inequality",
+      "Huffman coding"
+    ],
+    "inspectionQuestions": [
+      "When can a receiver stop reading a codeword?",
+      "How should short codewords be assigned?"
+    ],
+    "keySentences": [
+      "Prefix codes end at leaves of a code tree.",
+      "Kraft’s inequality constrains possible code lengths.",
+      "Huffman coding minimizes average length for a fixed symbol distribution among binary prefix codes."
+    ],
+    "aiNarrative": "If one codeword begins another, a receiver may need more bits before deciding where a word ends. A prefix code ends each word at a leaf, so the receiver can stop there.\n\nShort paths are scarce. Kraft’s inequality acts like a budget for the lengths that can fit into a prefix tree. Meeting it establishes that a suitable prefix code exists.\n\nHuffman’s algorithm repeatedly joins the two least probable symbols or groups. The resulting tree favors frequent symbols, but a changing source calls for a different modeling decision."
+  },
+  {
+    "chapterTitle": "6. Stream codes",
+    "keywords": [
+      "arithmetic coding",
+      "prediction",
+      "dictionary compression"
+    ],
+    "inspectionQuestions": [
+      "How does a prediction model help compress a stream?",
+      "Why must encoder and decoder remain synchronized?"
+    ],
+    "keySentences": [
+      "Arithmetic coding narrows an interval as symbols arrive.",
+      "Both sides must use the same probability model.",
+      "Dictionary methods replace repeated material with references."
+    ],
+    "aiNarrative": "In a guessing game, a predictable next letter takes less information to specify. Arithmetic coding turns that observation into an interval that narrows with each symbol.\n\nThe decoder follows the same probability model in reverse. Both sides must update it consistently and agree how the message ends.\n\nA different route builds a dictionary of earlier passages and refers back to them. The book’s experiments illustrate the idea; speed and compression depend on the data and implementation."
+  },
+  {
+    "chapterTitle": "7. Codes for integers",
+    "keywords": [
+      "self-delimiting code",
+      "length",
+      "prior"
+    ],
+    "inspectionQuestions": [
+      "How can a receiver tell where one integer ends and the next begins?",
+      "Why do different integer distributions favor different codes?"
+    ],
+    "keySentences": [
+      "A self-delimiting code marks its own boundary.",
+      "Lengths can themselves be encoded.",
+      "Code efficiency depends on the distribution of integers."
+    ],
+    "aiNarrative": "Writing an integer in binary is not enough when another follows immediately. Without a boundary, the receiver cannot know where to stop.\n\nOne solution sends the length first, but that length may itself need a length. The chapter builds self-delimiting codes to bring this recursion under control.\n\nA code that favors small integers can perform poorly on a different source. Even a universal construction comes with assumptions about the distributions under consideration."
+  },
+  {
+    "chapterTitle": "8. Joint entropy and mutual information",
+    "keywords": [
+      "joint entropy",
+      "conditional entropy",
+      "data processing"
+    ],
+    "inspectionQuestions": [
+      "Can two variables have the same marginals but different joint uncertainty?",
+      "Can a particular observation increase uncertainty?"
+    ],
+    "keySentences": [
+      "Joint entropy describes uncertainty in a pair.",
+      "Conditioning reduces entropy on average, though not necessarily for each observation.",
+      "Data processing requires the stated Markov relationship."
+    ],
+    "aiNarrative": "Imagine two people rolling separate dice, then imagine both receiving the result of one shared roll. Each person sees the same marginal distribution in both cases, but the joint uncertainty differs.\n\nConditional entropy and mutual information quantify such relationships. An observation can make a particular case more confusing even though conditioning cannot increase entropy on average.\n\nAlong an appropriate Markov chain, processing cannot recover mutual information already lost about the original variable. The variable relationship matters to the claim."
+  },
+  {
+    "chapterTitle": "9. Noisy channels",
+    "keywords": [
+      "channel model",
+      "mutual information",
+      "capacity"
+    ],
+    "inspectionQuestions": [
+      "How does an erasure differ from an unnoticed bit flip?",
+      "Which input distribution makes a channel most informative?"
+    ],
+    "keySentences": [
+      "Channel capacity maximizes mutual information over input distributions.",
+      "Different noise mechanisms reveal different information to a receiver.",
+      "Capacity is a limit on reliable rates under a channel model."
+    ],
+    "aiNarrative": "One channel flips bits; another marks a symbol as erased. Both damage a message, but the erasure tells the receiver where information is missing.\n\nThe author compares symmetric, erasure and asymmetric channels. For each, input and output distributions determine mutual information, whose maximum defines capacity per channel use.\n\nCapacity does not promise that every short message arrives intact. It describes a boundary for reliable communication with appropriate codes and sufficiently long blocks."
+  },
+  {
+    "chapterTitle": "10. The noisy-channel coding theorem",
+    "keywords": [
+      "joint typicality",
+      "random codebook",
+      "rate distortion"
+    ],
+    "inspectionQuestions": [
+      "What does a random codebook prove exists?",
+      "How does allowing distortion change the problem?"
+    ],
+    "keySentences": [
+      "Random coding is an existence argument.",
+      "Rates below capacity can support vanishing error under the theorem’s conditions.",
+      "Rate-distortion depends on the source and distortion measure."
+    ],
+    "aiNarrative": "Imagine a randomly generated codebook. The sender selects a codeword, noise changes it, and the receiver searches for a compatible candidate.\n\nFor a rate below capacity and sufficiently long blocks, an average over random codebooks can establish that a good code exists. A practical encoder and decoder still have to be designed.\n\nThe chapter then changes the question: if some differences are acceptable, how much information is needed to reconstruct the source? The answer depends on both the source and the chosen measure of distortion."
+  }
+]

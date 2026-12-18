@@ -4,7 +4,6 @@
   "title": "Real World Haskell",
   "edition": "Bryan O'Sullivan, John Goerzen and Don Stewart, author-hosted prepublication review draft, 30 August 2008.",
   "language": "zh-Hans",
-  "basis": "source",
   "summary": "一个函数能不能碰文件，为什么看一眼类型就大致知道？一份看似普通的列表，为什么可能一直占着内存？这本书带你用 Haskell 解决一连串具体问题：从处理文本、写 JSON 和解析条形码，到数据库、网络服务与并发。\n\n作者不会让例子停留在能运行的最小片段。他们会追问错误怎样传递、资源什么时候释放、两个线程如何协调，也会带你拿性能分析工具拆开一段慢代码。读到后来，类型、惰性和纯函数不再只是术语，而是你判断程序行为的线索。\n\n书中的例子使用较早的 Haskell 工具和库，个别示例也有错误。理解思路之后，实际编程仍需核对当前文档和代码。",
   "keyPoints": [
     "类型签名能告诉我们什么，又不能保证什么？",

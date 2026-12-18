@@ -1362,13 +1362,15 @@ struct ReaderWebView: UIViewRepresentable {
         } else {
             lineHeight = 1.45 + ((lineSpacing - 1.0) * 0.34)
         }
-        let backgroundColor = isDarkMode ? "#0d0d12" : "#fafafa"
-        let textColor = isDarkMode ? "rgba(255, 255, 255, 0.85)" : "rgba(0, 0, 0, 0.86)"
-        let linkColor = isDarkMode ? "#5aadff" : "#0066cc"
+        let backgroundColor = LanReadColors.css(LanReadColors.paper, isDark: isDarkMode)
+        let textColor = LanReadColors.css(LanReadColors.ink, isDark: isDarkMode)
+        let linkColor = LanReadColors.css(LanReadColors.accent, isDark: isDarkMode)
         let pageMargin = Int(pageMargins)
 
         return """
         :root {
+            --reader-accent: \(linkColor);
+            --reader-selection: \(linkColor)38;
             --reader-page-margin: \(pageMargin)px;
             --reader-vertical-padding: 20px;
         }
@@ -1441,7 +1443,7 @@ struct ReaderWebView: UIViewRepresentable {
         .reader-book-root {
             width: 100%;
             max-width: 100%;
-            min-height: 100%;
+            /* A full column plus the first heading’s collapsed margin creates an empty next page. */
             margin: 0;
             padding-left: var(--reader-page-margin);
             padding-right: var(--reader-page-margin);
@@ -1642,7 +1644,7 @@ struct ReaderWebView: UIViewRepresentable {
         }
 
         ::selection {
-            background-color: \(isDarkMode ? "rgba(50, 130, 246, 0.35)" : "rgba(0, 122, 255, 0.2)");
+            background-color: var(--reader-selection);
             color: inherit;
         }
 
@@ -1871,8 +1873,8 @@ struct ReaderWebView: UIViewRepresentable {
             const highlight = document.createElement('div');
             highlight.style.position = 'fixed';
             highlight.style.borderRadius = '8px';
-            highlight.style.background = 'rgba(64, 156, 255, 0.24)';
-            highlight.style.boxShadow = '0 0 0 1px rgba(64, 156, 255, 0.28) inset';
+            highlight.style.background = 'var(--reader-selection)';
+            highlight.style.boxShadow = '0 0 0 1px var(--reader-selection) inset';
 
             const startHandle = document.createElement('div');
             startHandle.style.position = 'fixed';
@@ -1880,7 +1882,7 @@ struct ReaderWebView: UIViewRepresentable {
             startHandle.style.height = '14px';
             startHandle.style.borderRadius = '999px';
             startHandle.style.background = '#ffffff';
-            startHandle.style.border = '2px solid rgba(64, 156, 255, 0.96)';
+            startHandle.style.border = '2px solid var(--reader-accent)';
             startHandle.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.18)';
 
             const endHandle = startHandle.cloneNode(false);

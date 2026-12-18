@@ -1,0 +1,356 @@
+{
+  "title": "Automate the Boring Stuff with Python",
+  "summary": "Three people spend days comparing prices on paper; a small program performs the comparison in seconds. Al Sweigart begins with problems like this and shows beginners how to turn repetitive work into instructions a computer can follow.\n\nThe book starts with variables, loops, functions, and data structures, then moves through files, websites, spreadsheets, documents, images, and graphical interfaces. Each group of tools comes together in a project with a purpose you can picture.\n\nThink of a task you repeated lately: where does its information come from, what should change, and how will you check the result? The first-edition examples use the Python environment and libraries of their time, so check your own setup when practicing.",
+  "keyPoints": [
+    "Break repetitive work into executable steps.",
+    "Build foundations with variables, conditions, loops, and functions.",
+    "Connect data input, processing, and output through projects.",
+    "Investigate gaps between expected and actual behavior.",
+    "Understand tool limits and check results in your environment."
+  ],
+  "language": "en",
+  "chapters": [
+    {
+      "chapterTitle": "Introduction: The Boring Stuff",
+      "keywords": [
+        "repetition",
+        "breaking problems down",
+        "practice"
+      ],
+      "inspectionQuestions": [
+        "What changed when price comparison became a program?",
+        "Where can a beginner look for help?"
+      ],
+      "keySentences": [
+        "Programs follow explicit steps",
+        "The book addresses everyday beginners",
+        "Finding help is part of learning"
+      ],
+      "aiNarrative": "Three people surrounded by printouts spent days comparing prices. The author’s roommate wrote a program in a few hours; the comparison took seconds, and the team got a long lunch.\n\nThe book starts with everyday jobs like renaming files and cleaning spreadsheets. It first teaches Python’s building blocks, then combines them into practical tools.\n\nThe author does not promise instant professional expertise. Break the task down, try it, read the error, and learn to ask a question that someone can answer."
+    },
+    {
+      "chapterTitle": "Chapter 1: Python Basics",
+      "keywords": [
+        "expressions",
+        "variables",
+        "types"
+      ],
+      "inspectionQuestions": [
+        "Why can’t a number simply be added to text?",
+        "How does the greeting program calculate next year’s age?"
+      ],
+      "keySentences": [
+        "Expressions combine values and operators",
+        "Variables keep values for later",
+        "Input arrives as text"
+      ],
+      "aiNarrative": "Type 2 + 2 and Python answers immediately. Move the parentheses in a longer expression and the answer changes: the little calculator is teaching precise instructions.\n\nNumbers and strings follow different rules. Strings can be joined or repeated, but directly combining text with an integer raises an error. Variables give names to values.\n\nThe first program asks your name and age. It counts the characters, converts the age to a number, adds one, and turns the result back into text for a message."
+    },
+    {
+      "chapterTitle": "Chapter 2: Flow Control",
+      "keywords": [
+        "conditions",
+        "loops",
+        "Boolean values"
+      ],
+      "inspectionQuestions": [
+        "Why does the order of conditions matter?",
+        "What makes a loop stop?"
+      ],
+      "keySentences": [
+        "Branches choose instructions",
+        "A while loop repeats under a condition",
+        "The end of range is excluded"
+      ],
+      "aiNarrative": "A program can reach a fork. In the age checker, putting “older than 100” before “older than 2,000” means the vampire never reaches the intended branch.\n\nA while loop can ask repeatedly until it receives the right answer. Break leaves the loop; continue skips the rest of the current pass.\n\nA for loop handles a sequence, such as adding zero through 100. The chapter also introduces modules: import random before asking for a random number."
+    },
+    {
+      "chapterTitle": "Chapter 3: Functions",
+      "keywords": [
+        "parameters",
+        "return values",
+        "exceptions"
+      ],
+      "inspectionQuestions": [
+        "How do functions reduce repetition?",
+        "Why does the position of an exception handler matter?"
+      ],
+      "keySentences": [
+        "Functions group reusable instructions",
+        "Parameters receive input and return supplies output",
+        "Try and except handle anticipated errors"
+      ],
+      "aiNarrative": "If a greeting needs printing three times, package it in a function. Give it a name as a parameter and the same code can greet Alice or Bob.\n\nA Magic 8 Ball chooses a response using a random number, making return values concrete. Identically named variables in different scopes are tracked separately.\n\nA divide-by-zero example shows how handler placement affects what happens next. A guessing game joins the pieces: six chances, with hints after wrong guesses."
+    },
+    {
+      "chapterTitle": "Chapter 4: Lists",
+      "keywords": [
+        "indexes",
+        "mutability",
+        "copying"
+      ],
+      "inspectionQuestions": [
+        "Why use a list for a growing number of cats?",
+        "What happens when two names refer to the same list?"
+      ],
+      "keySentences": [
+        "Lists hold ordered values",
+        "Indexes and slices select content",
+        "Sharing differs from copying"
+      ],
+      "aiNarrative": "As cat names multiply, separate variables become awkward. One list can collect names until the user enters a blank line, then print them all.\n\nLists can be sliced, extended, sorted, and changed. The Magic 8 Ball becomes shorter too: put the responses in a list and choose one position.\n\nTwo names can refer to the same list, so changing it through one affects what the other sees. Shallow and deep copies behave differently with nested data."
+    },
+    {
+      "chapterTitle": "Chapter 5: Dictionaries and Data Structures",
+      "keywords": [
+        "keys and values",
+        "defaults",
+        "nested data"
+      ],
+      "inspectionQuestions": [
+        "What happens when the birthday book meets a new name?",
+        "How can nine squares become a dictionary?"
+      ],
+      "keySentences": [
+        "Keys associate with values",
+        "get provides a fallback",
+        "Nested dictionaries model richer information"
+      ],
+      "aiNarrative": "In the birthday book, a name leads to its date. Ask for Alice and the program finds her birthday; enter someone new and it asks for the missing information.\n\nA tic-tac-toe board becomes nine named dictionary entries. Players take turns changing and printing them; the example does not check the winner.\n\nAt a picnic, each guest has a smaller dictionary of items. The program visits each one and totals apples, cups, and other contributions."
+    },
+    {
+      "chapterTitle": "Chapter 6: Manipulating Strings",
+      "keywords": [
+        "string methods",
+        "clipboard",
+        "formatting"
+      ],
+      "inspectionQuestions": [
+        "How can every line receive a bullet at once?",
+        "Why is the sample password locker insecure?"
+      ],
+      "keySentences": [
+        "String methods transform text",
+        "Split and join reorganize text",
+        "The clipboard can carry input and output"
+      ],
+      "aiNarrative": "Quotes, tabs, and line breaks need a representation in a string. Methods can then change case, test content, split text, and align it.\n\nA password-locker example looks up an account and copies its value. The author explicitly calls it insecure because passwords live in the source; it is a demonstration, not a secure vault.\n\nAnother script takes clipboard lines, adds an asterisk to each, and joins them again. A long list is ready for wiki markup without typing a marker on every line."
+    },
+    {
+      "chapterTitle": "Chapter 7: Regular Expressions",
+      "keywords": [
+        "patterns",
+        "groups",
+        "extraction"
+      ],
+      "inspectionQuestions": [
+        "What does a fixed-length phone check miss?",
+        "How can matches become a usable list?"
+      ],
+      "keySentences": [
+        "A regex describes a pattern",
+        "Groups and repetition express variations",
+        "A pattern recognizes only the cases it covers"
+      ],
+      "aiNarrative": "The first phone checker examines twelve characters one by one. Parentheses, different separators, and extensions quickly make that approach grow; regular expressions describe patterns more compactly.\n\nGroups capture parts such as an area code, while repetition controls how often a part appears. Greedy and nongreedy matching can stop at different places.\n\nThe project finds phone numbers and email addresses in clipboard text and copies a formatted list back. Its patterns are limited examples, not universal validators."
+    },
+    {
+      "chapterTitle": "Chapter 8: Reading and Writing Files",
+      "keywords": [
+        "paths",
+        "file modes",
+        "persistence"
+      ],
+      "inspectionQuestions": [
+        "How can information outlive a program?",
+        "How can randomized quizzes retain matching answer keys?"
+      ],
+      "keySentences": [
+        "A path identifies a location",
+        "Write replaces content while append adds to it",
+        "Stored data can be reopened"
+      ],
+      "aiNarrative": "Close a program and ordinary variables disappear. Files give information a longer life, but first the program must find them using absolute or working-directory-relative paths.\n\nRead, write, and append have different effects on existing content. A shelf stores clipboard snippets under keywords so the user can retrieve them later.\n\nA quiz generator shuffles states, mixes each correct capital with three wrong answers, and writes a matching key. A repetitive job becomes a series of explicit decisions."
+    },
+    {
+      "chapterTitle": "Chapter 9: Organizing Files",
+      "keywords": [
+        "copy and move",
+        "directory trees",
+        "ZIP backups"
+      ],
+      "inspectionQuestions": [
+        "How can a batch rename be checked beforehand?",
+        "How can a backup avoid including old backups?"
+      ],
+      "keySentences": [
+        "Scripts can copy and move files",
+        "Printing intended actions can expose mistakes",
+        "Directory walks reach subfolders"
+      ],
+      "aiNarrative": "Hundreds of filenames need their date rearranged. The script identifies the date and prints the intended changes first, leaving the move operation commented out for inspection.\n\nThe chapter also covers copying folders, walking their contents, and sending unwanted files to the trash. A date-shaped string is not necessarily a valid date.\n\nA second project creates numbered ZIP snapshots and skips earlier backup archives. What matters is knowing which files the program is about to touch."
+    },
+    {
+      "chapterTitle": "Chapter 10: Debugging",
+      "keywords": [
+        "exceptions",
+        "logging",
+        "breakpoints"
+      ],
+      "inspectionQuestions": [
+        "Why does the factorial always become zero?",
+        "How can a program be wrong without crashing?"
+      ],
+      "keySentences": [
+        "Assertions reveal broken assumptions",
+        "Logs record execution",
+        "A debugger pauses to inspect values"
+      ],
+      "aiNarrative": "The factorial of five should be 120, but the program returns zero. The log reveals that the loop starts by multiplying by zero; every later multiplication preserves the mistake.\n\nAnother program accepts 5, 3, and 42 and reports 5342. It has not crashed: it has joined strings. Stepping through exposes the values being combined.\n\nA traffic-light simulation uses an assertion to catch a state with no red light. Breakpoints stop at useful moments without stepping through every line."
+    },
+    {
+      "chapterTitle": "Chapter 11: Web Scraping",
+      "keywords": [
+        "requests",
+        "HTML parsing",
+        "browser control"
+      ],
+      "inspectionQuestions": [
+        "When is downloading a page enough?",
+        "What happens when the page layout changes?"
+      ],
+      "keySentences": [
+        "Requests retrieve content",
+        "A parser locates elements",
+        "A browser can click and type"
+      ],
+      "aiNarrative": "Copy an address, run a script, and a map opens. The shortcut leads to a larger question: how can a program retrieve a page and find useful information?\n\nThe author introduces HTML and selectors, then opens search results and follows previous links through a webcomic. Such examples depend on site structures that can change.\n\nWhen the task needs interaction, the chapter turns to browser automation. Fetching a document and operating a browser solve different problems."
+    },
+    {
+      "chapterTitle": "Chapter 12: Excel Spreadsheets",
+      "keywords": [
+        "workbooks",
+        "cells",
+        "batch updates"
+      ],
+      "inspectionQuestions": [
+        "How can census rows be totaled by county?",
+        "How can three prices be changed without touching the rest?"
+      ],
+      "keySentences": [
+        "Workbooks contain sheets and cells",
+        "Loops aggregate rows",
+        "A separate output preserves the original"
+      ],
+      "aiNarrative": "A census sheet has one tract per row. The program reads each row, builds a nested dictionary by state and county, and totals population and tracts.\n\nGarlic, celery, and lemon prices need correction in another sheet. A dictionary holds the revised prices; matching rows are updated and saved to a new workbook.\n\nFonts, formulas, frozen panes, and charts follow. The book uses an older openpyxl release, so the reader must check the interfaces in their own environment."
+    },
+    {
+      "chapterTitle": "Chapter 13: PDF and Word Documents",
+      "keywords": [
+        "text extraction",
+        "page assembly",
+        "document structure"
+      ],
+      "inspectionQuestions": [
+        "Why can extracted PDF text be incomplete?",
+        "How do paragraphs and runs differ?"
+      ],
+      "keySentences": [
+        "PDF extraction can lose content",
+        "Pages can be selected and combined",
+        "Word documents contain paragraphs and runs"
+      ],
+      "aiNarrative": "A PDF can look orderly while extracted text arrives with missing or duplicated letters. The chapter shows that mismatch before copying, rotating, overlaying, and encrypting pages.\n\nA project combines meeting documents while skipping each first page, avoiding a stack of repeated covers.\n\nWord has a different structure: a document contains paragraphs, and paragraphs contain runs. Once those pieces are visible, code can add headings, styled text, and pictures."
+    },
+    {
+      "chapterTitle": "Chapter 14: CSV and JSON",
+      "keywords": [
+        "CSV parsing",
+        "JSON",
+        "conversion"
+      ],
+      "inspectionQuestions": [
+        "Why can’t every comma mark a field boundary?",
+        "How does a weather response become usable data?"
+      ],
+      "keySentences": [
+        "Commas can occur inside quoted fields",
+        "JSON represents nested data",
+        "Programs must read the returned structure"
+      ],
+      "aiNarrative": "Splitting at every comma seems easy until a field says “Hello, world!” The csv module handles the quoting that keeps the value together.\n\nA batch project writes copies of CSV files without their first rows into a new folder, leaving originals available for comparison.\n\nThe JSON example reads a weather response and selects descriptions from nested lists and dictionaries. The old service and its access requirements may have changed."
+    },
+    {
+      "chapterTitle": "Chapter 15: Time, Scheduling, and Programs",
+      "keywords": [
+        "time and duration",
+        "threads",
+        "subprocesses"
+      ],
+      "inspectionQuestions": [
+        "How can a stopwatch record laps and total time?",
+        "How can a program wait for several downloads?"
+      ],
+      "keySentences": [
+        "Timestamps and date objects serve different needs",
+        "Threads can overlap waiting tasks",
+        "A subprocess can launch an application"
+      ],
+      "aiNarrative": "Press Enter and the stopwatch records a lap; press again and it reports both the latest lap and the time since the start. That tool introduces timestamps, dates, and durations.\n\nFor downloading comics, the author assigns ranges to several threads. The main thread uses join to wait for them; shared data requires care.\n\nA countdown finishes by opening a sound file in the system’s default application. Connecting existing tools lets a short script accomplish more."
+    },
+    {
+      "chapterTitle": "Chapter 16: Email and Text Messages",
+      "keywords": [
+        "SMTP",
+        "IMAP",
+        "notifications"
+      ],
+      "inspectionQuestions": [
+        "How can a spreadsheet identify people needing reminders?",
+        "What does a sending response tell you?"
+      ],
+      "keySentences": [
+        "SMTP sends mail and IMAP accesses it",
+        "Records can produce tailored messages",
+        "Services and authentication change"
+      ],
+      "aiNarrative": "A dues spreadsheet has a column for each month, with paid members marked. The example finds the latest month, selects unmarked records, and prepares reminders.\n\nSending and reading mail take different routes. The book introduces SMTP and IMAP and uses a read-only mailbox selection to reduce accidental changes.\n\nA text-message example lets a long task notify its owner. The providers, authentication methods, and libraries from the original edition need current verification."
+    },
+    {
+      "chapterTitle": "Chapter 17: Manipulating Images",
+      "keywords": [
+        "pixels",
+        "cropping and resizing",
+        "batch logos"
+      ],
+      "inspectionQuestions": [
+        "What do the four crop-box numbers mean?",
+        "How can a logo be added to many pictures?"
+      ],
+      "keySentences": [
+        "Images have coordinates and colors",
+        "Cropping and resizing can create new images",
+        "Batch output needs checking"
+      ],
+      "aiNarrative": "The author’s cat Zophie stars in the experiments: crop her face, paste it elsewhere, and tile it across the photograph. The upper-left origin becomes easier to picture.\n\nA batch project resizes images, pastes a transparent cat logo, and saves the results separately. Its printed condition does not fully match the stated resizing goal, so the code deserves inspection.\n\nFrom changing a pixel to drawing shapes and text, image editing becomes a sequence of repeatable steps that can be applied across a folder."
+    },
+    {
+      "chapterTitle": "Chapter 18: GUI Automation",
+      "keywords": [
+        "mouse and keyboard",
+        "screen recognition",
+        "forms"
+      ],
+      "inspectionQuestions": [
+        "How can a runaway script be stopped?",
+        "How can it tell that a form has appeared?"
+      ],
+      "keySentences": [
+        "Automation sends mouse and keyboard actions",
+        "Pauses and a fail-safe can interrupt it",
+        "Layout changes affect coordinates"
+      ],
+      "aiNarrative": "When an application has no convenient module, a program can still move the mouse, click, and type. The author compares it to a robotic arm: it follows a mistaken instruction just as faithfully.\n\nThe reader locates the mouse and draws a shrinking square spiral by dragging. Screenshots, pixel colors, and image matching provide limited ways to inspect the screen.\n\nThe final project fills a form for several people using Tab and arrow keys. If a window, page, or browser changes, its coordinates and steps need checking again."
+    }
+  ]
+}

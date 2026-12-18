@@ -4,7 +4,6 @@
   "language": "en",
   "title": "Structure and Interpretation of Classical Mechanics",
   "edition": "Gerald Jay Sussman and Jack Wisdom with Meinhard E. Mayer, MIT Press, first edition, 2001. Based on the authors’ online first edition.",
-  "basis": "source",
   "summary": "Run the same pendulum twice from the same position, with the pivot moving to the same beat. Give the bob a tiny initial speed in one run, about the width of an atom per second. At first you could swear somebody had drawn only one curve. About 75 seconds into this particular numerical experiment, the curves part company. Would carrying more decimal places keep them together?\n\nGerald Jay Sussman and Jack Wisdom keep coming back to that pendulum. First they ask which path it takes between two endpoints. Then they give you a fresh sheet of paper. Put angle across the page and momentum up the side. Make a dot each time the drive comes round to the same beat. A string of islands emerges. By Chapter 6 you can estimate the width of one of them. Why did the calculation miss those smaller islands next door?\n\nLeave some room on the desk for the programs. When you wrote f, did you mean the whole function or its value at one instant? In Scheme even the last pair of parentheses has to go somewhere. Calculus, linear algebra, a little mechanics and some programming will help.",
   "keyPoints": [
     "Two angles describe a planar double pendulum while taking care of the fixed rod lengths.",

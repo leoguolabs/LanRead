@@ -4,7 +4,6 @@
   "language": "en",
   "title": "On Lisp",
   "edition": "Paul Graham, On Lisp, Prentice Hall, 1993. The author’s free digital edition, supplemented with David Drysdale’s reconstructions of missing figures, the author’s errata and the Common Lisp HyperSpec.",
-  "basis": "source",
   "summary": "You want the nearest bookshop. The towns are already in order of distance. The program checks each one, finds a town with a bookshop and comes back with the name of the town. Fine. What’s the name of the shop? To tell you, it has to look up that town all over again.\n\nPaul Graham adds a small utility to Lisp. With find2 you get the town and the answer that made you stop there. On Lisp is full of small annoyances like this and the tools that grow out of them. Follow one from a closure through a handful of macros and see where it turns up in a query language or a miniature Prolog.\n\nIt helps to know a little Lisp and to have a pencil handy. When you reach continuations, draw two trees on separate sheets of paper. Every few steps, switch sheets. What marks would you need to leave to pick up where you left off?\n\nSome interfaces and performance claims date from 1993.",
   "keyPoints": [
     "Keep an eye on what find2 knows about bookshops. The less it knows, the more jobs it can take on.",

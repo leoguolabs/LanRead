@@ -35,10 +35,10 @@ struct ProfileSettingsView: View {
                         .overlay(alignment: .bottom) {
                             Text(NSLocalizedString("settings.profile.avatar.edit", comment: ""))
                                 .font(.caption2.weight(.semibold))
-                                .foregroundColor(.primary)
+                                .foregroundColor(LanReadColors.ink)
                                 .padding(.horizontal, 10)
                                 .padding(.vertical, 4)
-                                .background(.ultraThinMaterial, in: Capsule())
+                                .background(LanReadColors.surface, in: Capsule())
                                 .offset(y: 12)
                         }
                         .padding(.bottom, 12)
@@ -51,11 +51,12 @@ struct ProfileSettingsView: View {
                             .font(.headline)
                         Text(NSLocalizedString("settings.profile.preview_hint", comment: ""))
                             .font(.footnote)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(LanReadColors.secondary)
                     }
                 }
                 .padding(.vertical, 6)
             }
+            .listRowBackground(LanReadColors.surface)
 
             Section(NSLocalizedString("settings.profile.display_name", comment: "")) {
                 TextField(
@@ -69,13 +70,14 @@ struct ProfileSettingsView: View {
                 HStack {
                     Text(NSLocalizedString("settings.profile.default_name_hint", comment: ""))
                         .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                     Spacer()
                     Text("\(appSettings.profileDisplayName.count)/\(maxDisplayNameLength)")
                         .font(.footnote.monospacedDigit())
-                        .foregroundColor(.secondary)
+                        .foregroundColor(LanReadColors.secondary)
                 }
             }
+            .listRowBackground(LanReadColors.surface)
 
             if appSettings.profileAvatarData != nil {
                 Section(NSLocalizedString("settings.profile.avatar", comment: "")) {
@@ -88,8 +90,10 @@ struct ProfileSettingsView: View {
                         )
                     }
                 }
+                .listRowBackground(LanReadColors.surface)
             }
         }
+        .lanReadList()
         .navigationTitle(NSLocalizedString("settings.profile.title", comment: ""))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -166,19 +170,10 @@ private struct ProfileAvatarPreview: View {
             } else {
                 ZStack {
                     Circle()
-                        .fill(
-                            LinearGradient(
-                                colors: [
-                                    Color(red: 0.44, green: 0.62, blue: 0.96),
-                                    Color(red: 0.27, green: 0.45, blue: 0.85)
-                                ],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
+                        .fill(LanReadColors.accent)
                     Text(initialLetter)
                         .font(.system(size: size * 0.43, weight: .semibold, design: .rounded))
-                        .foregroundColor(.white)
+                        .foregroundColor(LanReadColors.paper)
                 }
             }
         }
@@ -186,7 +181,7 @@ private struct ProfileAvatarPreview: View {
         .clipShape(Circle())
         .overlay(
             Circle()
-                .stroke(Color.white.opacity(0.72), lineWidth: 1.2)
+                .stroke(LanReadColors.rule, lineWidth: 1.2)
         )
         .overlay {
             if showLoadingOverlay {

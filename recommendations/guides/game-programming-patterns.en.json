@@ -4,7 +4,6 @@
   "language": "en",
   "title": "Game Programming Patterns",
   "edition": "Robert Nystrom’s complete public online edition, including chapters, code, asides and illustrations. Examples use deliberately simplified older-style C++.",
-  "basis": "source",
   "summary": "A player would like to jump with a different button. You open the project and discover you’ll have to edit the character. While you’re there, somebody asks if you could play back the last game. Robert Nystrom suggests writing down the jump as a command. A new button is easy now. You even have the beginnings of a replay. So why did the monster turn left the second time?\n\nSurprises like that keep turning up. The heroine is standing upright in midair. Two identical cries come through the speakers at once. You draw a grid to make it cheaper to find the nearest neighbor and every last character squeezes into one square. Nystrom has several ways out of each predicament. He’s good company when you discover what each one costs.\n\nTry a pattern you like on the smallest change you can think of. How many files did you have to touch? How long does a frame take now? The stripped-down C++ leaves plenty of room to try your own version. Give it a run on the machine your players will use.",
   "keyPoints": [
     "A player asked to change one button. Count how many places you had to edit.",

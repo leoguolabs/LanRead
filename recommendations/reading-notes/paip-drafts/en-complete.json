@@ -1,0 +1,464 @@
+{
+  "title": "Paradigms of Artificial Intelligence Programming",
+  "summary": "How can a computer plan an action, interpret a sentence, or choose a move in Othello? Peter Norvig begins with programs that handle simple cases, then uses counterexamples and debugging to improve their representations and search. Common Lisp is both a practical tool and a way to explore the design choices.\n\nThe book starts with Lisp and a random sentence generator, then builds planners, pattern matchers, symbolic algebra, Prolog, an expert system and an Othello player. A monkey reaching for bananas, an ambiguous sentence and a game position show both what the programs can do and where they fail. The closing chapters turn to Scheme, compilation and troubleshooting.\n\nThe book reflects the technology and experiments of its 1992 setting; its timings and descriptions of language ecosystems are not present-day measurements. Medical cases are teaching examples, not clinical advice.",
+  "keyPoints": [
+    "Begin with a working simple program and use counterexamples and debugging to understand each improvement.",
+    "Compare rules, search, logic variables and canonical forms to see how representation changes a problem.",
+    "Follow the limitations: goals can conflict, sentences can have several parses and expert-system certainty factors are not probabilities.",
+    "Read performance results in the context of the author's machines and benchmarks, alongside the cost of preserving correctness.",
+    "Use the Scheme, compiler and troubleshooting chapters to trace how language design and implementation affect behavior."
+  ],
+  "language": "en",
+  "chapters": [
+    {
+      "chapterTitle": "Chapter 1: An interactive introduction to Lisp",
+      "keywords": [
+        "evaluation",
+        "lists",
+        "recursion"
+      ],
+      "inspectionQuestions": [
+        "How does quotation change evaluation?",
+        "Why does the name program need revision?"
+      ],
+      "keySentences": [
+        "Prefix expressions and quotation distinguish reading from evaluation.",
+        "Name lists and first-name introduce list operations and recursion.",
+        "mapcar, lambda and mappend show functions passed as values."
+      ],
+      "aiNarrative": "At the Lisp prompt, a call is written in prefix form. Quote the same list and it is no longer evaluated as a call; seeing the structure first makes the result less mysterious.\n\nName lists introduce first, last, cons and append. Treating the first element as a given name fails when a title appears, so a recursive version skips titles and trace reveals its steps.\n\nThe chapter then passes functions through mapcar, lambda, apply and mappend. Dynamic typing, automatic memory management and interactive development bring tradeoffs; the language comparisons reflect the book’s era."
+    },
+    {
+      "chapterTitle": "Chapter 2: Generating sentences from grammar",
+      "keywords": [
+        "generation",
+        "grammar",
+        "recursion"
+      ],
+      "inspectionQuestions": [
+        "Why put rules in data instead of hard-coding functions?",
+        "What else can the same grammar produce?"
+      ],
+      "keySentences": [
+        "The first generator builds noun and verb phrases with functions.",
+        "The second stores rewriting rules as data for generate to interpret.",
+        "The rules can also produce trees or enumerate finite sentences, with limits."
+      ],
+      "aiNarrative": "A random sentence generator starts with functions for noun and verb phrases. Adjectives and prepositional phrases can recur; evaluating a recursive choice too early can make the program run forever.\n\nNorvig then stores grammar rules as data. generate looks up rules and handles lists, nonterminals and terminal words separately, so a richer grammar can reuse the interpreter.\n\nThe same rules can produce a parse tree or enumerate finite sentences. Some generated sentences are absurd or lack agreement, and a recursive grammar cannot simply be exhausted by finite enumeration."
+    },
+    {
+      "chapterTitle": "Chapter 3: Fourteen ways to find a length",
+      "keywords": [
+        "abstraction",
+        "sharing",
+        "closures"
+      ],
+      "inspectionQuestions": [
+        "What can several length functions teach about style?",
+        "Why can a destructive operation affect data elsewhere?"
+      ],
+      "keySentences": [
+        "Conditionals, iteration and recursion solve the same task with different clarity.",
+        "Cons cells and equality tests expose shared structure.",
+        "A closure-based account retains lexical state between calls."
+      ],
+      "aiNarrative": "Fourteen versions of list length put conditionals, iteration, recursion and tail recursion side by side. Producing an answer is only the start; expressing the intention clearly matters too.\n\nCons cells can allow lists to share a tail. A destructive operation may therefore change data another part of a program still uses, while eq, eql, equal and equalp answer different equality questions.\n\nA closure-based bank account keeps variables with the operations that use them. Macros, data structures, debugging and parameters round out a chapter wary of abstraction that adds needless language."
+    },
+    {
+      "chapterTitle": "Chapter 4: A planner takes a child to school",
+      "keywords": [
+        "planning",
+        "conflicting goals",
+        "state"
+      ],
+      "inspectionQuestions": [
+        "How can an action in the plan undo a goal already achieved?",
+        "How does a goal stack stop a telephone-related loop?"
+      ],
+      "keySentences": [
+        "GPS plans with an initial state, goals and operators with preconditions and effects.",
+        "Local simulation, a goal stack and final checks repair early failures.",
+        "Blocks and the Sussman anomaly expose goal ordering and interaction."
+      ],
+      "aiNarrative": "To take a child to school, the program must first deal with a broken car; repair in turn requires money and a phone call. GPS works backward from goals to actions and their preconditions.\n\nThe first version can spend money on a repair and undo an earlier goal or loop while trying to obtain a phone number. Local state simulation, a goal stack and a final check address these failures.\n\nA monkey reaching bananas, a maze and blocks provide further tests. The Sussman anomaly shows goals interfering with each other; a useful ordering heuristic is not complete search."
+    },
+    {
+      "chapterTitle": "Chapter 5: ELIZA and the appearance of understanding",
+      "keywords": [
+        "patterns",
+        "bindings",
+        "responses"
+      ],
+      "inspectionQuestions": [
+        "Why must a repeated variable keep the same binding?",
+        "What do fluent responses fail to establish?"
+      ],
+      "keySentences": [
+        "ELIZA matches rules and substitutes responses rather than understanding conversation.",
+        "The matcher distinguishes failure from success without bindings.",
+        "Variable-length segments require backtracking; rule order and pronouns shape replies."
+      ],
+      "aiNarrative": "ELIZA can sound attentive while operating through patterns and substitutions. Nonsensical input and its exchange with PARRY expose the gap between a plausible reply and understanding.\n\nNorvig first builds a variable matcher. Success with no bindings must differ from failure, and another occurrence of a variable must agree with its existing binding.\n\nVariable-length segments add backtracking; rules select replies and swap pronouns. Discussion of therapeutic use is historical, not medical advice."
+    },
+    {
+      "chapterTitle": "Chapter 6: From rules to search",
+      "keywords": [
+        "rules",
+        "search",
+        "paths"
+      ],
+      "inspectionQuestions": [
+        "Why can choosing the nearest-looking flight route go wrong?",
+        "What information do graph search and A* retain?"
+      ],
+      "keySentences": [
+        "A rule translator and matcher extract structure shared by earlier programs.",
+        "Depth, breadth, heuristic and beam search explore in different orders.",
+        "Graph search tracks visited states; A* combines path cost and an estimate."
+      ],
+      "aiNarrative": "ELIZA and the planner repeatedly match a situation and apply a rule. Extracting that common machinery helps maintenance, though it also adds layers for a reader to follow.\n\nThe chapter compares depth-first, breadth-first, heuristic and beam search. A flight-route example shows that the next airport nearest the destination need not lead to the shortest whole journey.\n\nTracking visited states avoids repeated exploration; A* also compares cost already incurred with an estimate of what remains. Forward beam search revisits the blocks problem, with results dependent on algorithm and heuristic conditions."
+    },
+    {
+      "chapterTitle": "Chapter 7: Turning word problems into equations",
+      "keywords": [
+        "STUDENT",
+        "equations",
+        "variables"
+      ],
+      "inspectionQuestions": [
+        "How are sentences recursively translated into equations?",
+        "Why check a divisor before rearranging?"
+      ],
+      "keySentences": [
+        "STUDENT uses rules to translate text and names variables from words.",
+        "The solver isolates an equation with one occurrence of an unknown.",
+        "Variable confusion, simultaneous equations and division by zero expose limits."
+      ],
+      "aiNarrative": "STUDENT translates algebra word problems into equations. In one example, an advertising amount of 45 leads to a customer count of 162 after taking 20 percent, squaring and doubling.\n\nThe solver looks for an equation with one occurrence of an unknown, isolates it and substitutes the result elsewhere. Its word-based naming can merge different quantities or split one quantity into several variables.\n\nIt can also stall when no equation contains a single solvable unknown. A zero-height example shows that mechanical rearrangement can hide division by zero; the program does not check every validity condition."
+    },
+    {
+      "chapterTitle": "Chapter 8: Symbolic mathematics by rules",
+      "keywords": [
+        "simplification",
+        "differentiation",
+        "integration"
+      ],
+      "inspectionQuestions": [
+        "Why can rule order change a division-by-zero result?",
+        "How can a derivative suggest a substitution for integration?"
+      ],
+      "keySentences": [
+        "A simplifier handles arithmetic and expression formats with rules.",
+        "Differentiation extends the mechanism; integration can look for a derivative factor.",
+        "Domains, division by zero and incomplete undefined propagation limit results."
+      ],
+      "aiNarrative": "Starting from early integration programs, Norvig builds a simplifier rather than claiming to reproduce a full computer algebra system. Rules handle arithmetic and conversion between infix and prefix forms.\n\nDifferentiation becomes another set of rules. Integration tries factoring and division by a derivative, as in the clue offered by x·sin(x²); commutativity and associativity help organize terms but do not solve all simplification.\n\nRule order matters for division by zero, and undefined is not propagated completely. Domains, logarithm branches and singularities need further attention; a neat symbolic answer is not automatically valid everywhere."
+    },
+    {
+      "chapterTitle": "Chapter 9: Measure before optimizing",
+      "keywords": [
+        "memoization",
+        "compiled rules",
+        "benchmarks"
+      ],
+      "inspectionQuestions": [
+        "Why do recursive calls and cache keys matter to memoization?",
+        "Why can a speedup not be separated from its benchmark?"
+      ],
+      "keySentences": [
+        "Memoization avoids repeated Fibonacci subproblems.",
+        "Compiled rules and lazy evaluation can also introduce semantic or termination issues.",
+        "The simplifier benchmark depends on its test and machine."
+      ],
+      "aiNarrative": "First make the program correct, then measure where it spends time. Fibonacci illustrates repeated subproblems, along with the need to consider internal recursive calls, cache keys and cleanup.\n\nCompiling grammar rules can reduce interpretation overhead but may differ semantically from interpretation. Lazy sequences represent infinite results, yet unfair enumeration or left recursion can still stall.\n\nCaching, operator indexing and compiled rules speed the simplifier in the book’s test. The reported roughly 130-fold gain belongs to a particular benchmark and machine; profiling itself has overhead."
+    },
+    {
+      "chapterTitle": "Chapter 10: The costs of low-level optimization",
+      "keywords": [
+        "type declarations",
+        "allocation",
+        "sharing"
+      ],
+      "inspectionQuestions": [
+        "Why can flatten copy repeatedly?",
+        "What risk comes with reusing a match-result vector?"
+      ],
+      "keySentences": [
+        "Type declarations, inlining and specialized operations depend on the implementation.",
+        "An accumulator can avoid repeated append in recursive flatten.",
+        "Pools and shared structures need clear lifetimes and mutation rules."
+      ],
+      "aiNarrative": "Type declarations, inlining and specialized operations may help a measured hotspot, but effects depend on the implementation. Disabling safety checks also requires the declarations to be true.\n\nA recursive flatten that repeatedly appends may copy lists again and again. An accumulator offers another approach; a reusable vector can reduce matching allocations but the next call may overwrite the previous result.\n\nPools, queues and tries reveal further time, memory and sharing tradeoffs. Cleanup on errors and garbage collection matter, and the historical timings are not guarantees for current machines."
+    },
+    {
+      "chapterTitle": "Chapter 11: Prolog through unification and backtracking",
+      "keywords": [
+        "unification",
+        "logic variables",
+        "backtracking"
+      ],
+      "inspectionQuestions": [
+        "Why is unification not arithmetic solving?",
+        "How can query order cause an infinite search?"
+      ],
+      "keySentences": [
+        "Unification aligns structures and variable chains need dereferencing.",
+        "Rule calls rename variables and backtracking finds alternatives.",
+        "An occurs check and trail address self-reference and undoing bindings."
+      ],
+      "aiNarrative": "A relational database offers a way into Prolog: relations are described and queries search for bindings. Unification aligns structures; it does not automatically treat a plus sign as an arithmetic operation.\n\nA variable can point to another variable, requiring dereferencing, while each rule call needs fresh variable names. The order of length and member goals can determine whether a search returns.\n\nAn occurs check prevents certain infinite self-references; destructive unification uses a trail to undo bindings on backtracking. The zebra puzzle prunes candidates by checking partial bindings early."
+    },
+    {
+      "chapterTitle": "Chapter 12: Compiling Prolog into Lisp",
+      "keywords": [
+        "compilation",
+        "continuations",
+        "backtracking"
+      ],
+      "inspectionQuestions": [
+        "How does a success continuation represent remaining goals?",
+        "Why do cut and negation as failure need care?"
+      ],
+      "keySentences": [
+        "Clauses compile by predicate and arity, with continuations linking goals.",
+        "A trail undoes bindings; some unifications move to compile time.",
+        "Cut changes backtracking, while negation as failure depends on goal order."
+      ],
+      "aiNarrative": "Once the interpreter works, clauses become Lisp functions. A success continuation represents goals still to be completed, and the trail restores bindings when a choice fails.\n\nSome variable and constant unifications can be handled at compile time, and anonymous variables need less runtime work. Norvig builds a working version first, then repairs local-variable and backtracking mistakes.\n\nInput, output, arithmetic, sets and negation as failure extend the language. Cut changes available alternatives, and negation as failure is not classical negation; speed figures come from small historical benchmarks."
+    },
+    {
+      "chapterTitle": "Chapter 13: Objects, inheritance and messages",
+      "keywords": [
+        "accounts",
+        "CLOS",
+        "delegation"
+      ],
+      "inspectionQuestions": [
+        "How does a password account reuse an existing account?",
+        "Why can an accessor weaken information hiding?"
+      ],
+      "keySentences": [
+        "Procedural state, closures and generic functions can organize account behavior.",
+        "Wrappers delegate to add passwords and limits before inheritance is introduced.",
+        "CLOS method combination and multiple dispatch provide extension points."
+      ],
+      "aiNarrative": "The same bank account can be organized with procedural state, closures or generic functions. Password and limited accounts wrap an existing object and delegate while adding behavior.\n\nCLOS separates classes, slots and methods. Before and after methods and call-next-method affect the order of a call, while methods can dispatch on several arguments.\n\nAn audited account shows that exposed accessors may bypass an intended boundary. Search strategies then compare the extension costs of objects and higher-order functions."
+    },
+    {
+      "chapterTitle": "Chapter 14: Representing knowledge for queries",
+      "keywords": [
+        "knowledge representation",
+        "discrimination trees",
+        "possible worlds"
+      ],
+      "inspectionQuestions": [
+        "Why distinguish unknown from false?",
+        "Why must candidates from a discrimination tree still be unified?"
+      ],
+      "keySentences": [
+        "Logic, networks, frames and procedural representations organize knowledge differently.",
+        "A discrimination tree narrows candidates; unification checks them.",
+        "Possible worlds inherit facts and add assumptions, but cross-world conclusions need more."
+      ],
+      "aiNarrative": "A knowledge base must distinguish not knowing from knowing something is false. A recursive sibling relation shows that plausible rules can still send depth-first search in circles.\n\nA discrimination tree with variables narrows candidates by position but can return extra candidates, so unification remains necessary. Iterative deepening improves coverage without making an infinite problem finite.\n\nA restricted language represents categories, relations and individuals. Possible worlds inherit facts and add local assumptions; deriving conclusions across worlds still needs a separate strategy."
+    },
+    {
+      "chapterTitle": "Chapter 15: Canonical forms for polynomials",
+      "keywords": [
+        "canonical form",
+        "polynomials",
+        "representation"
+      ],
+      "inspectionQuestions": [
+        "Why is expanding a thousandth power not always wise?",
+        "How can representation change the cost of an operation?"
+      ],
+      "keySentences": [
+        "A canonical form gives equivalent polynomials a consistent internal representation.",
+        "Vectors, variable order and recursive coefficients support multiple variables.",
+        "Full expansion can consume enormous space; timings depend on the expression."
+      ],
+      "aiNarrative": "A rule simplifier can repeat work and produce different-looking results for equivalent expressions. A canonical form aims to give the same polynomial a consistent internal representation.\n\nVectors hold coefficients, which can themselves be polynomials in other variables; variable ordering helps make equivalent combinations consistent. Addition, multiplication, normalization and differentiation operate on that representation.\n\nExpanding a thousandth power can be extremely expensive and hard to read. No single representation is best for every task, and the reported timings depend on the expressions and historical computing environment."
+    },
+    {
+      "chapterTitle": "Chapter 16: How an expert system reaches a judgment",
+      "keywords": [
+        "expert systems",
+        "certainty factors",
+        "explanation"
+      ],
+      "inspectionQuestions": [
+        "Why is a certainty factor not simply a probability?",
+        "What can a why command explain, and what can it not guarantee?"
+      ],
+      "keySentences": [
+        "EMYCIN separates rules, questions and inference from domain knowledge.",
+        "Combining certainty factors can overcount related evidence.",
+        "Contexts and why support inquiry; historical cases are not clinical advice."
+      ],
+      "aiNarrative": "Starting from the historical MYCIN research system, Norvig builds a simplified EMYCIN. Rules contribute support for conclusions, while patient, culture and organism contexts guide questions and backward chaining.\n\nCertainty factors combine evidence but are not probabilities. Treating related reports as independent can exaggerate confidence, and base rates also matter.\n\nA why command can show the current rule and known premises without providing a complete causal account. The fictional cases and antibiotic rules are historical teaching examples, not clinical guidance."
+    },
+    {
+      "chapterTitle": "Chapter 17: Inferring solids from lines",
+      "keywords": [
+        "constraint propagation",
+        "vertices",
+        "backtracking"
+      ],
+      "inspectionQuestions": [
+        "Why must neighboring vertices agree on a shared edge?",
+        "How does the arch example expose a model limit?"
+      ],
+      "keySentences": [
+        "The program assigns convex, concave and occluding edge labels and propagates constraints.",
+        "A cube retains multiple interpretations after propagation and search.",
+        "Beyond input mistakes, four-face junctions exceed the three-face model."
+      ],
+      "aiNarrative": "Given lines and junctions, the program tries to label edges convex, concave or occluding. Neighboring vertices must agree about a shared edge, with an arrow reversed from the other end.\n\nConstraint propagation removes impossible candidates. When ambiguity remains, the program copies the diagram, tries a label and backtracks; a cube can have several interpretations rather than one automatic answer.\n\nThe arch first exposes a missing line split and a mislabeled node. More deeply, an intuitive interpretation needs a four-face junction while the model permits only three. Passing an input check does not prove the problem is within the model."
+    },
+    {
+      "chapterTitle": "Chapter 18: Teaching a program to play Othello",
+      "keywords": [
+        "Othello",
+        "minimax",
+        "pruning"
+      ],
+      "inspectionQuestions": [
+        "Why can having more pieces now still lead to defeat?",
+        "When does alpha-beta preserve the minimax result?"
+      ],
+      "keySentences": [
+        "The program begins with legal moves and flips, then adds strategies.",
+        "Minimax considers replies; alpha-beta skips branches irrelevant at the same depth.",
+        "Mobility, edge stability and move ordering inform evaluation and search, with approximations and costs."
+      ],
+      "aiNarrative": "An Othello move brackets and flips opposing pieces; a player with no legal move passes, and the game ends when neither can move. Norvig starts with random, greedy and position-weighted strategies and lets them play.\n\nCounting pieces immediately can mislead: in one game White has only one piece early but later wins 40–24 with stable corners. Minimax considers the opponent’s response; at the same depth and evaluation, alpha-beta skips branches that cannot change the result.\n\nMobility, edge stability, move ordering and a clock make the player more capable. Deeper search cannot automatically repair a poor evaluation, and the reported matches and times belong to their historical experiment."
+    },
+    {
+      "chapterTitle": "Chapter 19: How many meanings can a sentence have?",
+      "keywords": [
+        "syntax",
+        "ambiguity",
+        "semantics"
+      ],
+      "inspectionQuestions": [
+        "Where can “with the ball” attach?",
+        "Why can eliminating every ambiguity exclude a legitimate request?"
+      ],
+      "keySentences": [
+        "A bottom-up parser builds trees while tracking unconsumed words.",
+        "Prepositional attachment and word categories create alternatives; caching reduces repeated work.",
+        "A CD-player grammar uses semantics and preferences, asking when top interpretations differ."
+      ],
+      "aiNarrative": "A sentence need not have one parse tree. In “the man hit the table with the ball,” the phrase can attach to the action or to a noun phrase; “the orange saw” adds ambiguity about word categories.\n\nThe bottom-up parser stores trees with remaining input and accepts complete parses only when nothing is left. Memoization reduces repeated work without making combinatorial ambiguity disappear.\n\nA CD-player example interprets “1 to 5 without 3” as tracks 1, 2, 4 and 5. Strict set constraints would exclude repeated play, so the program adds preferences and asks the user when distinct top meanings remain."
+    },
+    {
+      "chapterTitle": "Chapter 20: Grammar as proof",
+      "keywords": [
+        "difference lists",
+        "DCG",
+        "scope"
+      ],
+      "inspectionQuestions": [
+        "How do input and remaining lists show what has been consumed?",
+        "Why can one story and every picture have different scope readings?"
+      ],
+      "keySentences": [
+        "Logic rules and difference lists express parsing as proof.",
+        "A DCG macro compiles grammar into clauses with input and remainder.",
+        "Quantifier scope and gap accumulators address ambiguity and long-distance dependencies."
+      ],
+      "aiNarrative": "Grammar rules can be viewed as relations: a constituent consumes some input and leaves the rest. Difference lists pass those boundaries through rules without repeatedly enumerating everything.\n\nA DCG macro compiles a readable grammar into clauses carrying input and remainder; some rules can also generate sentences. Agreement features constrain singular and plural combinations.\n\n“Every picture has a story” can mean one shared story or a different one for each picture. An underspecified form retains the ambiguity, while a gap accumulator helps handle long-distance dependencies."
+    },
+    {
+      "chapterTitle": "Chapter 21: An expanded English grammar",
+      "keywords": [
+        "lexicon",
+        "complements",
+        "ambiguity"
+      ],
+      "inspectionQuestions": [
+        "Why do promise and persuade need different complement handling?",
+        "How can a polysemous word produce repeated parses?"
+      ],
+      "keySentences": [
+        "An extended DCG covers noun phrases, auxiliaries, clauses and questions.",
+        "The lexicon records senses and complement frames for verbs.",
+        "Examples show ambiguity and duplicate results; coverage remains limited."
+      ],
+      "aiNarrative": "The previous grammar grows to cover noun phrases, tense, auxiliaries, clauses and questions, with gaps carrying dependencies across constituents.\n\nThe lexicon stores more than words: different verb senses have complement frames. The understood subject of an infinitive differs after promise and persuade, requiring different treatment.\n\nNested sentences, competing references for when and senses of look for can yield multiple or duplicate parses. Norvig explicitly says the grammar and vocabulary cannot cover arbitrary English."
+    },
+    {
+      "chapterTitle": "Chapter 22: Implementing Scheme in Lisp",
+      "keywords": [
+        "interpreter",
+        "tail calls",
+        "continuations"
+      ],
+      "inspectionQuestions": [
+        "Why is a saved continuation different from an exited catch?",
+        "Does bounded stack growth mean no allocation?"
+      ],
+      "keySentences": [
+        "The interpreter evaluates expression forms and closures retain environments.",
+        "Tail positions update expression and environment in a loop, though heap allocation remains.",
+        "call/cc and explicit continuations represent reusable subsequent computation."
+      ],
+      "aiNarrative": "A small Scheme interpreter makes language design concrete: variables, conditionals, lambda and calls take different branches, while closures retain their defining environment.\n\nFor a tail call, the revised interpreter updates the expression and environment and returns to its loop, keeping that recursive call from growing the stack. Environments and arguments may still allocate on the heap.\n\ncall/cc saves subsequent computation as a reusable continuation; the example first returns 301 and later 501. The demonstration borrows the host’s T/NIL and is not a complete Scheme implementation."
+    },
+    {
+      "chapterTitle": "Chapter 23: Compiling expressions into instructions",
+      "keywords": [
+        "stack machine",
+        "tail calls",
+        "optimization"
+      ],
+      "inspectionQuestions": [
+        "Why must a non-tail call save a return point?",
+        "Why can one peephole rewrite reveal another opportunity?"
+      ],
+      "keySentences": [
+        "The compiler translates expressions into virtual stack-machine instructions.",
+        "SAVE and CALLJ distinguish calls needing a return point from tail calls.",
+        "Two-pass assembly and repeated peephole optimization organize labels and instructions."
+      ],
+      "aiNarrative": "Instead of interpreting each expression directly, the compiler emits instructions for a hypothetical stack machine. Local variable positions can be determined ahead of time, and calls and conditionals become jumps.\n\nA non-tail call must return to further work, so it saves a continuation; a tail call can jump directly. Bounded stack use still does not imply that environment frames avoid heap allocation.\n\nTwo-pass assembly determines label addresses before filling an instruction vector. Peephole rewrites run repeatedly because one simplification can expose another; macro expansion also reveals name-capture hazards."
+    },
+    {
+      "chapterTitle": "Chapter 24: The Common Lisp toolbox",
+      "keywords": [
+        "packages",
+        "conditions",
+        "macros"
+      ],
+      "inspectionQuestions": [
+        "How does handler-case differ from ignoring errors?",
+        "How can a macro avoid evaluating a side-effecting argument twice?"
+      ],
+      "keySentences": [
+        "Packages organize symbols; conditions separate signaling from handling.",
+        "LOOP and series offer different processing styles; series was not part of ANSI itself.",
+        "once-only, map-into and reduce expose evaluation and sharing details."
+      ],
+      "aiNarrative": "When two modules both define defrule, packages help organize symbols and avoid collisions. The condition system separates signaling a problem from handling it; broadly ignoring errors does not make every failure safe.\n\nNorvig decomposes LOOP into variables, body and result, and presents demand-driven series processing. The book notes that series was not itself part of ANSI at the time.\n\nIf a macro repeats an argument with side effects, it may run twice; once-only introduces a temporary variable. map-into and reduce examples trace list efficiency, sharing and changes a callback might observe."
+    },
+    {
+      "chapterTitle": "Chapter 25: When a program misbehaves",
+      "keywords": [
+        "debugging",
+        "sharing",
+        "macro expansion"
+      ],
+      "inspectionQuestions": [
+        "How can you distinguish reading from evaluation when nothing happens?",
+        "Why save the result of deleting a list element?"
+      ],
+      "keySentences": [
+        "Unclosed input, waiting for input and infinite loops can look similar.",
+        "Shared default lists and destructive deletion can affect other instances.",
+        "Macro capture, repeated evaluation and lost multiple values need targeted checks."
+      ],
+      "aiNarrative": "A silent program may still be reading an unfinished string or parenthesis, or it may be waiting for input or looping during evaluation. Distinguishing reading from evaluation points the investigation in the right direction.\n\nA structure’s default list can be shared by several instances. Destructive delete may affect other users and can change the head, so its return value matters. A nil result from find can also be ambiguous.\n\nA pop-end macro is refined to address variable capture and repeated evaluation of a place; inserting print can lose multiple values. Implementation and standards details should be checked against current documentation."
+    }
+  ]
+}

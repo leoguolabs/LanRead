@@ -33,6 +33,86 @@ final class LibraryReaderJourneyTests: XCTestCase {
         sample.press(forDuration: 1)
     }
 
+    func testPortraitDiscoverGuideChaptersAndLibraryCover() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
+        func capture(_ name: String) {
+            let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+
+        let discover = app.buttons["Discover"].firstMatch
+        if !discover.isHittable {
+            let sidebar = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "sidebar")).firstMatch
+            if sidebar.exists { sidebar.tap() }
+        }
+        tap(discover)
+        tap(app.buttons["recommendations.filter.ready"])
+        let work = app.buttons["recommendation.OL3267304W"]
+        XCTAssertTrue(work.waitForExistence(timeout: 18))
+        work.tap()
+        tap(app.buttons["recommendations.detail.chapters"])
+        func guidePage(_ number: Int) -> XCUIElement {
+            app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "\(number)/[0-9]+")).firstMatch
+        }
+        let first = guidePage(1)
+        XCTAssertTrue(first.waitForExistence(timeout: 18))
+        capture("Guide-first")
+        app.swipeLeft()
+        XCTAssertTrue(guidePage(2).waitForExistence(timeout: 8))
+        capture("Guide-second")
+        app.swipeRight()
+        XCTAssertTrue(first.waitForExistence(timeout: 8))
+        let read = app.buttons["Read this chapter"].firstMatch
+        if !read.isHittable { app.swipeUp() }
+        tap(read)
+        let web = app.webViews.firstMatch
+        XCTAssertTrue(web.waitForExistence(timeout: 15))
+        let chapter = app.staticTexts["reader.chapterTitle"].firstMatch
+        XCTAssertTrue(chapter.waitForExistence(timeout: 8))
+        XCTAssertLessThan(web.frame.width, web.frame.height)
+        capture("Reader-start")
+        let forward = web.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
+        let initialTitle = chapter.label
+        for turn in 1...3 {
+            let previous = chapter.label
+            forward.tap()
+            let changed = NSPredicate(format: "label != %@ AND label != ''", previous)
+            let advanced = XCTNSPredicateExpectation(predicate: changed, object: chapter)
+            XCTAssertEqual(XCTWaiter.wait(for: [advanced], timeout: 8), .completed)
+            capture("Reader-turn-\(turn)")
+            let pixels = try chapterBodySample()
+            let light = try XCTUnwrap(pixels.max())
+            let dark = try XCTUnwrap(pixels.min())
+            XCTAssertGreaterThan(Int(light) - Int(dark), 24)
+        }
+        for _ in 1...3 { web.swipeRight() }
+        XCTAssertEqual(chapter.label, initialTitle)
+        capture("Reader-return")
+        app.terminate()
+        app.launch()
+        let consent = app.buttons["ai.consent.decline"]
+        if consent.waitForExistence(timeout: 4) { consent.tap() }
+        if !app.buttons["library.import"].waitForExistence(timeout: 4) {
+            tap(app.buttons["Library"].firstMatch)
+        }
+        let card = app.buttons.matching(identifier: "library.book.card")
+            .matching(NSPredicate(format: "label CONTAINS %@", "Structure and Interpretation")).firstMatch
+        XCTAssertTrue(card.waitForExistence(timeout: 12))
+        XCTAssertTrue(card.isHittable)
+        let cards = app.buttons.matching(identifier: "library.book.card")
+        let neighbor = cards.element(boundBy: 1)
+        if neighbor.exists {
+            XCTAssertFalse(cards.element(boundBy: 0).frame.intersects(neighbor.frame))
+        }
+        capture("Library-guide")
+        let cover = XCTAttachment(screenshot: card.screenshot())
+        cover.name = "Saved-cover"
+        cover.lifetime = .keepAlways
+        add(cover)
+    }
+
     func testSearchAuthorNoMatchesAndReset() {
         XCTAssertTrue(sample.waitForExistence(timeout: 12))
         let search = app.textFields["Search books or authors"]

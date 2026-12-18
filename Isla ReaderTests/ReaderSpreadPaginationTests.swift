@@ -5,6 +5,31 @@ import XCTest
 
 @MainActor
 final class ReaderSpreadPaginationTests: XCTestCase {
+    func testPortraitGuideCountsOnlyColumnsWithContent() async throws {
+        let ready = expectation(description: "Paginated the guide")
+        ready.assertForOverFulfill = false
+        let reader = ReaderWebView(
+            contentID: "portrait-guide", htmlContent: "<h1>One</h1><p>Short chapter</p>",
+            appSettings: .shared, isDarkMode: false, layout: .single, currentPageIndex: .constant(0),
+            totalPages: Binding(get: { 1 }, set: { _ in ready.fulfill() }),
+            selectionAction: .constant(nil), highlights: []
+        )
+        let (window, web) = try host(reader, width: 820, height: 1080)
+        defer { window.isHidden = true }
+        await fulfillment(of: [ready], timeout: 10)
+        let pages = try await web.evaluateJavaScript("""
+            (() => {
+                const root = getReaderBookRoot();
+                const counts = [measuredPages];
+                root.insertAdjacentHTML('beforeend', '<p style="break-before:column">Last line</p>');
+                applyPagination(1, 0, null);
+                counts.push(measuredPages);
+                return counts;
+            })()
+            """)
+        XCTAssertEqual(pages as? [Int], [1, 2])
+    }
+
     func testFivePagesEndWithAnEmptyFacingPage() async throws {
         let paginated = expectation(description: "Measured five printed pages")
         paginated.assertForOverFulfill = false
@@ -77,8 +102,8 @@ final class ReaderSpreadPaginationTests: XCTestCase {
         add(attachment)
     }
 
-    private func host(_ reader: ReaderWebView) throws -> (UIWindow, WKWebView) {
-        let host = UIHostingController(rootView: reader.frame(width: 1000, height: 650))
+    private func host(_ reader: ReaderWebView, width: CGFloat = 1000, height: CGFloat = 650) throws -> (UIWindow, WKWebView) {
+        let host = UIHostingController(rootView: reader.frame(width: width, height: height))
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.rootViewController = host

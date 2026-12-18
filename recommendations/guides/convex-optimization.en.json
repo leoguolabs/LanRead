@@ -4,7 +4,6 @@
   "language": "en",
   "title": "Convex Optimization",
   "edition": "Stephen Boyd and Lieven Vandenberghe, Convex Optimization, Cambridge University Press, 2004; seventh corrected printing, 2009.",
-  "basis": "source",
   "summary": "Lay a ruler along the thickest part of the scatterplot and draw a line. Now look at the least-squares fit. How did it end up at such an angle? Take a look at those two dots way off on their own. How much pull can two dots have?\n\nBoyd and Vandenberghe show you the same data twice. Change the way you charge for an error and the line swings back. Just as you learn how to find the best line, a harder question comes up. Which mistakes do you most want to avoid?\n\nDecide how far a beam may bend or how to spend a limited number of measurements. Either way, you have to say what you control, what you want to improve and what would rule out a choice. If you can also show the problem is convex, a local optimum comes with a remarkable assurance. No feasible choice anywhere does better.\n\nYou’ll need calculus and linear algebra. Keep the ruler handy, too. Draw a tangent and see how far it can follow a curve from below. By the time you get to duality in Chapter 5, you’ll have quite an appreciation for the uses of a lower bound.",
   "keyPoints": [
     "The space you need to describe a cube depends dramatically on whether you list the corners or the faces.",

@@ -1,0 +1,6 @@
+# Source check: Neural Networks and Deep Learning (Charu C. Aggarwal)
+
+- Catalog OL20524353W, council rank 446; author Charu C. Aggarwal, first published 2018. Do not confuse this book with Michael Nielsen's different, similarly titled online book.
+- On 2026-12-18, checked the author's page https://www.charuaggarwal.net/neural.htm . It describes the significantly revised second edition (Springer, 2023) and links its table of contents, slides and videos. It says full-book downloads are free only for subscribing institutions; the public can purchase the book. The first-edition slides are supplementary teaching material, not the full book. The author's https://www.charuaggarwal.net/deep-learning.pdf is a short preview, not demonstrated to be the complete 2018 text.
+- Author links the second edition at https://link.springer.com/book/10.1007/978-3-031-29642-0 . No qualifying institutional access was established. Search returned third-party copies, but their authority to redistribute the whole book was not established, so they were not used.
+- Status: lawful full text with confirmed access not found in this check; not read; no guide produced. This is a pending source search, not a declaration that the book is impossible to complete.

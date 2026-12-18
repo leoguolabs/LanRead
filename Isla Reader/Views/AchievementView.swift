@@ -23,7 +23,7 @@ struct AchievementSummarySection: View {
                         Text(NSLocalizedString("achievement.section.title", comment: ""))
                             .font(.headline)
                             .fontWeight(.bold)
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(LanReadColors.ink)
 
                         Text(String(
                             format: NSLocalizedString("achievement.unlocked_count.format", comment: ""),
@@ -31,7 +31,7 @@ struct AchievementSummarySection: View {
                             AchievementCatalog.all.count
                         ))
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(LanReadColors.secondary)
                     }
 
                     Spacer()
@@ -42,7 +42,7 @@ struct AchievementSummarySection: View {
                             .font(.caption.weight(.bold))
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(LanReadColors.accent)
                 }
 
                 HStack(spacing: 12) {
@@ -58,17 +58,11 @@ struct AchievementSummarySection: View {
                 }
             }
             .padding()
-            .background(
-                LinearGradient(
-                    colors: [Color.blue.opacity(0.10), Color.purple.opacity(0.08)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
+            .background(LanReadColors.surface)
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .stroke(Color.blue.opacity(0.16), lineWidth: 1)
+                    .stroke(LanReadColors.rule, lineWidth: 1)
             }
         }
         .buttonStyle(.plain)
@@ -112,7 +106,7 @@ struct AchievementGalleryView: View {
             .padding()
             .padding(.bottom, 32)
         }
-        .background(Color(.systemGroupedBackground))
+        .lanReadPage()
         .navigationTitle(NSLocalizedString("achievement.gallery.title", comment: ""))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
@@ -131,9 +125,9 @@ struct AchievementGalleryView: View {
         VStack(spacing: 10) {
             Image(systemName: "trophy.fill")
                 .font(.system(size: 30, weight: .bold))
-                .foregroundStyle(.yellow)
+                .foregroundStyle(LanReadColors.accent)
                 .padding(13)
-                .background(Color.orange.opacity(0.14), in: Circle())
+                .background(LanReadColors.selection, in: Circle())
 
             Text(String(
                 format: NSLocalizedString("achievement.unlocked_count.format", comment: ""),
@@ -144,7 +138,7 @@ struct AchievementGalleryView: View {
 
             Text(NSLocalizedString("achievement.gallery.subtitle", comment: ""))
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(LanReadColors.secondary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
@@ -170,7 +164,7 @@ private struct AchievementCell: View {
 
                 Text(NSLocalizedString(achievement.titleKey, comment: ""))
                     .font(.subheadline.weight(.bold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(LanReadColors.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
 
@@ -180,7 +174,7 @@ private struct AchievementCell: View {
                         systemImage: "checkmark.circle.fill"
                     )
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(LanReadColors.success)
                 } else {
                     achievementProgress
                 }
@@ -188,7 +182,7 @@ private struct AchievementCell: View {
             .frame(maxWidth: .infinity)
             .padding(.horizontal, 10)
             .padding(.vertical, 14)
-            .background(Color(.secondarySystemGroupedBackground))
+            .background(LanReadColors.surface)
             .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -199,7 +193,7 @@ private struct AchievementCell: View {
     private var achievementProgress: some View {
         VStack(spacing: 6) {
             ProgressView(value: achievement.progressFraction(in: metrics))
-                .tint(.blue)
+                .tint(LanReadColors.accent)
 
             Text(String(
                 format: NSLocalizedString("achievement.progress.format", comment: ""),
@@ -207,7 +201,7 @@ private struct AchievementCell: View {
                 achievement.goal.target
             ))
             .font(.caption2.monospacedDigit())
-            .foregroundStyle(.secondary)
+            .foregroundStyle(LanReadColors.secondary)
         }
     }
 
@@ -233,7 +227,7 @@ struct AchievementBadgeArt: View {
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
             Circle()
-                .fill(Color(.systemGray5))
+                .fill(LanReadColors.selection)
                 .frame(width: size, height: size)
 
             Image(achievement.assetName)
@@ -248,11 +242,11 @@ struct AchievementBadgeArt: View {
             if showsLock && !isUnlocked {
                 Image(systemName: "lock.fill")
                     .font(.system(size: size * 0.14, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(LanReadColors.paper)
                     .padding(size * 0.075)
-                    .background(Color(.systemGray), in: Circle())
+                    .background(LanReadColors.secondary, in: Circle())
                     .overlay {
-                        Circle().stroke(Color(.systemBackground), lineWidth: 2)
+                        Circle().stroke(LanReadColors.paper, lineWidth: 2)
                     }
             }
         }
@@ -288,7 +282,7 @@ private struct AchievementDetailView: View {
 
                     Text(NSLocalizedString(achievement.descriptionKey, comment: ""))
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(LanReadColors.secondary)
                         .multilineTextAlignment(.center)
                 }
 
@@ -302,11 +296,11 @@ private struct AchievementDetailView: View {
                         Image(systemName: "checkmark.seal.fill")
                     }
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.green)
+                    .foregroundStyle(LanReadColors.success)
                 } else {
                     VStack(spacing: 8) {
                         ProgressView(value: achievement.progressFraction(in: metrics))
-                            .tint(.blue)
+                            .tint(LanReadColors.accent)
 
                         Text(String(
                             format: NSLocalizedString("achievement.progress.format", comment: ""),
@@ -314,7 +308,7 @@ private struct AchievementDetailView: View {
                             achievement.goal.target
                         ))
                         .font(.subheadline.monospacedDigit())
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(LanReadColors.secondary)
                     }
                     .padding(.horizontal, 28)
                 }
@@ -322,6 +316,7 @@ private struct AchievementDetailView: View {
                 Spacer()
             }
             .padding()
+            .lanReadPage()
             .navigationTitle(NSLocalizedString("achievement.detail.title", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -352,7 +347,7 @@ struct AchievementUnlockCelebrationView: View {
                     ForEach(0..<8, id: \.self) { index in
                         Image(systemName: index.isMultiple(of: 2) ? "sparkle" : "star.fill")
                             .font(.system(size: index.isMultiple(of: 2) ? 13 : 9, weight: .bold))
-                            .foregroundStyle(index.isMultiple(of: 3) ? .orange : .yellow)
+                            .foregroundStyle(index.isMultiple(of: 3) ? LanReadColors.warning : LanReadColors.accent)
                             .offset(
                                 x: CGFloat(cos(Double(index) * .pi / 4)) * 112,
                                 y: CGFloat(sin(Double(index) * .pi / 4)) * 82
@@ -373,11 +368,11 @@ struct AchievementUnlockCelebrationView: View {
 
                 Text(NSLocalizedString(achievement.titleKey, comment: ""))
                     .font(.headline)
-                    .foregroundStyle(.blue)
+                    .foregroundStyle(LanReadColors.accent)
 
                 Text(NSLocalizedString(achievement.descriptionKey, comment: ""))
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(LanReadColors.secondary)
                     .multilineTextAlignment(.center)
 
                 if event.achievements.count > 1 {
@@ -386,7 +381,7 @@ struct AchievementUnlockCelebrationView: View {
                         event.achievements.count - 1
                     ))
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(LanReadColors.secondary)
                 }
             }
 
@@ -399,6 +394,8 @@ struct AchievementUnlockCelebrationView: View {
                     .padding(.vertical, 12)
             }
             .buttonStyle(.borderedProminent)
+            .foregroundStyle(LanReadColors.paper)
+            .tint(LanReadColors.accent)
             .accessibilityIdentifier("achievement.celebration.continue")
         }
         .padding(24)
@@ -430,7 +427,7 @@ private struct AchievementCelebrationHostModifier: ViewModifier {
                             }
                         )
                         .frame(maxWidth: 380)
-                        .background(.regularMaterial)
+                        .background(LanReadColors.surface)
                         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                         .shadow(color: .black.opacity(0.24), radius: 28, y: 12)
                         .padding(24)
