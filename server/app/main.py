@@ -1,10 +1,12 @@
+from collections import deque
 from pathlib import Path
+from time import monotonic
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from starlette.types import ASGIApp
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .config import Settings, get_settings
 from .logging_utils import configure_logging, get_logger
@@ -34,6 +36,44 @@ def _configured_cors(app: ASGIApp) -> ASGIApp:
 
 
 app.add_middleware(_configured_cors)
+
+
+class DiscoverPageLimit:
+    """Reserve capacity for the homepage and API during distributed crawls."""
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+        self.starts = deque()
+        self.active = 0
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send):
+        if scope["type"] != "http" or scope["path"] != "/discover/":
+            await self.app(scope, receive, send)
+            return
+
+        # Per worker, across all source IPs. Admission runs on the event
+        # loop before any await, so excess requests never queue for threads.
+        now = monotonic()
+        while self.starts and self.starts[0] <= now - 1:
+            self.starts.popleft()
+        if self.active >= 4 or len(self.starts) >= 12:
+            response = JSONResponse(
+                {"detail": "Book pages are busy. Please retry shortly."},
+                status_code=503,
+                headers={"Retry-After": "5", "Cache-Control": "no-store"},
+            )
+            await response(scope, receive, send)
+            return
+
+        self.starts.append(now)
+        self.active += 1
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            self.active -= 1
+
+
+app.add_middleware(DiscoverPageLimit)
 
 
 def _is_https(request: Request) -> bool:

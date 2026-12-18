@@ -425,3 +425,21 @@ def test_discover_pages_are_tracked_in_first_party_seo_analytics():
         assert data["by_section"]["discover"] >= 1
         assert "/discover/book/OL3267304W" in data["top_pages"]
         assert data["by_bot"]["Googlebot"] >= 1
+
+
+def test_discover_overload_spares_home_and_native_api(monkeypatch):
+    # Give the simulated clock its own rate window, isolated from other tests.
+    monkeypatch.setattr(app, "middleware_stack", None)
+    now = 100.0
+    monkeypatch.setattr("app.main.monotonic", lambda: now)
+    with TestClient(app) as client:
+        for _ in range(12):
+            assert client.get("/discover/?ui=en").status_code == 200
+        busy = client.get("/discover/?ui=ja")
+        assert busy.status_code == 503
+        assert busy.headers["retry-after"] == "5"
+        assert busy.headers["cache-control"] == "no-store"
+        assert client.get("/").status_code == 200
+        assert client.get("/discover/api/v1/books?limit=1").status_code == 200
+        now += 1
+        assert client.get("/discover/?ui=en").status_code == 200

@@ -4,6 +4,7 @@ from itertools import islice
 import json
 from pathlib import Path
 import re
+from threading import Lock
 import unicodedata
 
 from starlette.responses import FileResponse, JSONResponse
@@ -14,8 +15,18 @@ DATA = ROOT / "data"
 NO_STORE = {"Cache-Control": "no-store"}
 
 
+_catalog_lock = Lock()
+
+
+def catalog(mtime):
+    # Lock before the cache lookup. Concurrent cold misses otherwise each
+    # retain a decoded copy of the full catalog until their request ends.
+    with _catalog_lock:
+        return _load_catalog(mtime)
+
+
 @lru_cache(maxsize=1)
-def catalog(_mtime):
+def _load_catalog(_mtime):
     books = json.loads((DATA / "books.json").read_bytes())
     return {b["id"]: b for b in books}
 

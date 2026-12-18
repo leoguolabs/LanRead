@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from subprocess import run
 import sys
-from threading import Thread
+from threading import Barrier, Thread
 from types import SimpleNamespace
 from xml.etree import ElementTree
 from zipfile import ZipFile
@@ -17,11 +17,25 @@ from fastapi.testclient import TestClient
 import pytest
 
 from app.discovery import ROOT, site
+from app.discovery_api import catalog
 
 TOOLS = ROOT.parents[3] / "recommendations/scripts"
 sys.path.insert(0, str(TOOLS))
 import guide  # noqa: E402
 from build_book_context import valid_isbn  # noqa: E402
+
+
+def test_concurrent_catalog_readers_share_one_copy_per_revision():
+    ready = Barrier(8)
+
+    def read_catalog(_):
+        ready.wait(timeout=5)
+        return catalog(1)
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        copies = list(pool.map(read_catalog, range(8)))
+    assert all(books is copies[0] for books in copies)
+    assert catalog(2) is not copies[0]
 
 
 def test_public_catalog_and_native_api_use_the_same_work_and_guides():
