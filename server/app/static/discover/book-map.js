@@ -1,6 +1,56 @@
+export const MIN_ZOOM = 0.6;
+export const MAX_ZOOM = 8;
+
+const ATLAS_TICKS = Array.from({ length: 360 }, (_, degree) => {
+  const rad = degree * Math.PI / 180;
+  return [Math.cos(rad), Math.sin(rad), degree % 10 ? 3 : 9];
+});
+
+export function clampZoom(value) {
+  return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, value));
+}
+
+export function panBounds(width, height, zoom) {
+  return {
+    maxX: width * Math.max(0, zoom - 1) / 2 + width * 0.35,
+    maxY: height * Math.max(0, zoom - 1) / 2 + height * 0.35,
+  };
+}
+
+export function clampPan(panX, panY, width, height, zoom) {
+  const { maxX, maxY } = panBounds(width, height, zoom);
+  return {
+    panX: Math.max(-maxX, Math.min(panX, maxX)),
+    panY: Math.max(-maxY, Math.min(panY, maxY)),
+  };
+}
+
+export function computeZoomAt({ zoom, panX, panY, nextZoom, cx, cy, width, height }) {
+  const targetZoom = clampZoom(nextZoom);
+  const factor = targetZoom / zoom;
+  const nextPanX = (cx - width / 2) * (1 - factor) + panX * factor;
+  const nextPanY = (cy - height / 2) * (1 - factor) + panY * factor;
+  const clamped = clampPan(nextPanX, nextPanY, width, height, targetZoom);
+  return { zoom: targetZoom, panX: clamped.panX, panY: clamped.panY };
+}
+
+export function computePinch({
+  startZoom, startPanX, startPanY, startDist, startMidX, startMidY,
+  dist, midX, midY, width, height,
+}) {
+  const scale = dist / Math.max(10, startDist);
+  const targetZoom = clampZoom(startZoom * scale);
+  const factor = targetZoom / startZoom;
+  const nextPanX = midX - width / 2 - (startMidX - width / 2 - startPanX) * factor;
+  const nextPanY = midY - height / 2 - (startMidY - height / 2 - startPanY) * factor;
+  const clamped = clampPan(nextPanX, nextPanY, width, height, targetZoom);
+  return { zoom: targetZoom, panX: clamped.panX, panY: clamped.panY };
+}
+
 // Use the catalog's search index so aliases, pinyin and author searches also work here.
 function setupFinder(page, { searchStars, normalized, searchLink, go }) {
   const finder = page.querySelector(".map-finder");
+  if (!finder) return;
   const input = finder.querySelector("input");
   const popup = finder.querySelector(".map-matches");
   const list = finder.querySelector("[role=listbox]");
@@ -160,8 +210,8 @@ function paintStar(ctx, star, bright) {
   ctx.fill();
 }
 
-function paintSky(ctx, width, height) {
-  // Fine atlas markings and dust stay behind the actual book network.
+function paintDust(ctx, width, height) {
+  // Fine dust stays behind the actual book network.
   let seed = 17;
   function random() {
     seed = seed * 16807 % 2147483647;
@@ -172,34 +222,37 @@ function paintSky(ctx, width, height) {
     ctx.fillStyle = `rgba(197,218,247,${0.08 + random() * 0.38})`;
     ctx.fillRect(random() * width, random() * height, size, size);
   }
+}
+
+function paintAtlas(ctx, width, height, zoom, panX, panY) {
   ctx.save();
-  ctx.translate(width / 2, height / 2);
-  const unit = Math.min(width, height) / 4;
+  ctx.translate(width / 2 + panX, height / 2 + panY);
+  const unit = Math.min(width, height) / 4 * zoom;
   ctx.strokeStyle = "#a7c7f42b";
   ctx.lineWidth = 0.7;
-  for (const radius of [unit, 2 * unit, 3 * unit, 4 * unit]) {
+  for (const mult of [1, 2, 3, 4]) {
     ctx.beginPath();
-    ctx.setLineDash(radius === unit * 2 ? [] : [2, 6]);
-    ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    ctx.setLineDash(mult === 2 ? [] : [2, 6]);
+    ctx.arc(0, 0, unit * mult, 0, Math.PI * 2);
     ctx.stroke();
   }
   ctx.setLineDash([]);
   ctx.beginPath();
-  for (let degree = 0; degree < 360; degree++) {
-    ctx.rotate(Math.PI / 180);
-    ctx.moveTo(unit * 2, 0);
-    ctx.lineTo(unit * 2 + (degree % 10 ? 3 : 9), 0);
+  const ring = unit * 2;
+  for (const [cos, sin, tick] of ATLAS_TICKS) {
+    ctx.moveTo(cos * ring, sin * ring);
+    ctx.lineTo(cos * (ring + tick), sin * (ring + tick));
   }
   ctx.stroke();
   ctx.restore();
 }
 
-function placeLabels(layer, measure, visible, { focus, width, height, group, detail }) {
+function placeLabels(layer, measure, visible, { focus, width, height, group, detail, font }) {
   const compact = width < 540;
   const maxLabels = Math.max(5, Math.round(width * height / (compact ? 26500 : 40000)));
   const occupied = [];
   const limit = compact ? 112 : 210;
-  measure.font = getComputedStyle(layer).font;
+  if (font) measure.font = font;
   for (const star of visible) {
     if (occupied.length >= maxLabels && !focus) break;
     const { px, py, radius } = star;
@@ -218,6 +271,8 @@ function placeLabels(layer, measure, visible, { focus, width, height, group, det
     const spot = positions.find(([x, y]) =>
       x >= 5 && x + w < width - 5 && y >= 6 && y + 22 < height - 48 &&
       !((focus || group) && x < 150 && y < 56) &&
+      !(x + w > width - 64 && y < 60) &&
+      !(x + w > width - 150 && y + 22 > height - 64) &&
       !occupied.some((b) => x < b.right + 12 && x + w > b.x - 12 && Math.abs(y - b.y) < 30) &&
       !visible.some((other) => other !== star && (focus || other.radius > 3.0) &&
         other.px > x - 5 && other.px < x + w + 5 && other.py > y - 4 && other.py < y + 26));
@@ -239,26 +294,91 @@ function placeLabels(layer, measure, visible, { focus, width, height, group, det
 }
 
 export function mountMap(page, options) {
-  const { stars, edges, focus, group, go } = options;
+  const {
+    stars, edges, focus, group, go,
+    fullscreen: initialFullscreen = false,
+    onFullscreenChange,
+    fullscreenLabels = { enter: "Full screen", exit: "Exit full screen" },
+  } = options;
   setupFinder(page, options);
   const sky = page.querySelector(".map-sky");
   const canvas = sky.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const labels = sky.querySelector(".map-labels");
   const tooltip = sky.querySelector(".map-tooltip");
+  const zoomInButton = sky.querySelector('[data-zoom="mapZoomIn"]');
+  const zoomOutButton = sky.querySelector('[data-zoom="mapZoomOut"]');
+  const resetButton = sky.querySelector('[data-zoom="mapReset"]');
+  const fullscreenButton = sky.querySelector("[data-map-fullscreen]");
+  const finderInput = page.querySelector("#map-focus");
   const style = getComputedStyle(page);
   const background = document.createElement("canvas");
-  let width, height, hover, drag, frame;
+  let width = 0, height = 0, hover, drag, pinch, frame, resizeFrame, suppressTimer;
+  let labelFont = "";
   let visible = [];
   let zoom = 1, panX = 0, panY = 0;
+  let suppressClick = false;
+  let isFullscreen = Boolean(initialFullscreen);
+  let nativeFullscreen = document.fullscreenElement === document.documentElement;
+  const pointers = new Map();
+
   stars.forEach((star, index) => {
     star.index = index;
     star.color = style.getPropertyValue("--map-" + star.group).trim();
   });
 
+  function syncControls() {
+    const transformed = Math.abs(zoom - 1) > 0.001 || Math.abs(panX) > 0.5 || Math.abs(panY) > 0.5;
+    sky.classList.toggle("zoomed", zoom > 1.001);
+    if (zoomInButton) zoomInButton.disabled = zoom >= MAX_ZOOM - 0.001;
+    if (zoomOutButton) zoomOutButton.disabled = zoom <= MIN_ZOOM + 0.001;
+    if (resetButton) resetButton.disabled = !transformed;
+  }
+
+  function syncFullscreenUI() {
+    page.classList.toggle("is-fullscreen", isFullscreen);
+    document.documentElement.classList.toggle("map-fullscreen-open", isFullscreen);
+    if (fullscreenButton) {
+      const text = isFullscreen ? fullscreenLabels.exit : fullscreenLabels.enter;
+      fullscreenButton.setAttribute("aria-pressed", String(isFullscreen));
+      fullscreenButton.setAttribute("aria-label", text);
+      fullscreenButton.title = text;
+    }
+  }
+
+  function setFullscreen(next, { skipNative = false } = {}) {
+    const target = Boolean(next);
+    if (isFullscreen === target) {
+      syncFullscreenUI();
+      return;
+    }
+    isFullscreen = target;
+    preview(null);
+    onFullscreenChange?.(isFullscreen);
+    syncFullscreenUI();
+    if (!skipNative) {
+      if (isFullscreen) {
+        if (document.fullscreenElement !== document.documentElement) {
+          const request = document.documentElement.requestFullscreen?.();
+          if (request && typeof request.then === "function") {
+            request
+              .then(() => { nativeFullscreen = document.fullscreenElement === document.documentElement; })
+              .catch(() => { nativeFullscreen = false; });
+          }
+        }
+      } else if (document.fullscreenElement === document.documentElement) {
+        nativeFullscreen = false;
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(resize);
+  }
+
   function paint() {
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(background, 0, 0, width, height);
+    paintAtlas(ctx, width, height, zoom, panX, panY);
     for (const [a, b] of edges) {
       const highlighted = hover === a || hover === b;
       const direct = focus && (a === focus || b === focus);
@@ -278,7 +398,8 @@ export function mountMap(page, options) {
       ctx.stroke();
     }
     for (const star of stars) {
-      if (star.px < -40 || star.px > width + 40 || star.py < -40 || star.py > height + 40) continue;
+      const margin = Math.max(40, star.radius * 6);
+      if (star.px < -margin || star.px > width + margin || star.py < -margin || star.py > height + margin) continue;
       const highlighted = hover === star || hover?.neighbors.includes(star);
       ctx.globalAlpha = hover && !highlighted ? 0.36 : 1;
       paintStar(ctx, star, star === focus || highlighted || star.book.recommendations >= 235);
@@ -302,25 +423,41 @@ export function mountMap(page, options) {
   }
 
   function draw() {
-    const maxX = width * (zoom - 1) / 2, maxY = height * (zoom - 1) / 2;
-    panX = Math.max(-maxX, Math.min(panX, maxX));
-    panY = Math.max(-maxY, Math.min(panY, maxY));
+    if (!width || !height) return;
+    const clamped = clampPan(panX, panY, width, height, zoom);
+    panX = clamped.panX;
+    panY = clamped.panY;
     const density = Math.sqrt(width * height / stars.length);
     const scale = Math.min(1.2, density / 24) * Math.pow(zoom, 0.3);
     for (const star of stars) {
-      star.px = star.left * zoom - maxX + panX;
-      star.py = star.top * zoom - maxY + panY;
+      star.px = width / 2 + (star.left - width / 2) * zoom + panX;
+      star.py = height / 2 + (star.top - height / 2) * zoom + panY;
       star.radius = (0.88 + Math.pow(star.book.recommendations, 0.74) * 0.048) * scale;
     }
     visible = stars.filter(({ px, py }) => px >= 0 && py >= 0 && px <= width && py <= height);
     paint();
-    placeLabels(labels, ctx, visible, { focus, width, height, group, detail: options.detail });
+    placeLabels(labels, ctx, visible, {
+      focus, width, height, group, detail: options.detail, font: labelFont,
+    });
+    syncControls();
+  }
+
+  function scheduleDraw() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
   }
 
   function resize() {
-    width = sky.clientWidth;
-    height = sky.clientHeight;
-    if (!width || !height || !stars.length) return;
+    const nextWidth = sky.clientWidth;
+    const nextHeight = sky.clientHeight;
+    if (!nextWidth || !nextHeight || !stars.length) return;
+    if (width && height) {
+      panX = panX * (nextWidth / width);
+      panY = panY * (nextHeight / height);
+    }
+    width = nextWidth;
+    height = nextHeight;
+    labelFont = getComputedStyle(labels).font;
     hover = null;
     sky.classList.remove("previewing");
     tooltip.hidden = true;
@@ -332,14 +469,14 @@ export function mountMap(page, options) {
     background.height = canvas.height;
     const skyContext = background.getContext("2d");
     skyContext.scale(ratio, ratio);
-    paintSky(skyContext, width, height);
+    paintDust(skyContext, width, height);
     if (focus) layoutFocus(focus, width, height);
     else layoutMap(stars, width, height);
     draw();
   }
 
   function hit(event) {
-    const label = event.target.closest("[data-index]");
+    const label = event.target.closest?.("[data-index]");
     if (label) return stars[label.dataset.index];
     if (event.target !== canvas) return;
     const rect = canvas.getBoundingClientRect();
@@ -376,27 +513,117 @@ export function mountMap(page, options) {
     paint();
   }
 
-  function setZoom(next) {
+  function zoomAt(nextZoom, cx = width / 2, cy = height / 2, { immediate = true } = {}) {
+    if (!width || !height) return;
     preview(null);
-    const factor = next / zoom;
-    panX *= factor;
-    panY *= factor;
-    zoom = next;
-    sky.classList.toggle("zoomed", zoom > 1);
-    sky.querySelector('[data-zoom="mapZoomIn"]').disabled = zoom >= 4;
-    sky.querySelector('[data-zoom="mapZoomOut"]').disabled = zoom <= 1;
+    const next = computeZoomAt({ zoom, panX, panY, nextZoom, cx, cy, width, height });
+    zoom = next.zoom;
+    panX = next.panX;
+    panY = next.panY;
+    syncControls();
+    if (immediate) draw();
+    else scheduleDraw();
+  }
+
+  function resetView() {
+    preview(null);
+    zoom = 1;
+    panX = 0;
+    panY = 0;
+    syncControls();
     draw();
   }
 
-  sky.querySelector(".map-zoom").addEventListener("click", (event) => {
+  function isControlTarget(target) {
+    return Boolean(target?.closest?.(".map-zoom, .map-back, .map-fullscreen"));
+  }
+
+  function beginPinch() {
+    const active = [...pointers.values()];
+    if (active.length < 2) return;
+    const rect = sky.getBoundingClientRect();
+    const [a, b] = active;
+    pinch = {
+      startDist: Math.hypot(b.x - a.x, b.y - a.y),
+      startMidX: (a.x + b.x) / 2 - rect.left,
+      startMidY: (a.y + b.y) / 2 - rect.top,
+      startZoom: zoom,
+      startPanX: panX,
+      startPanY: panY,
+    };
+    if (drag?.captured) {
+      try { sky.releasePointerCapture(drag.pointerId); } catch {}
+    }
+    drag = null;
+    suppressClick = true;
+    sky.classList.add("dragging");
+    preview(null);
+  }
+
+  function finishPointer(event) {
+    if (!pointers.has(event.pointerId) && (!drag || drag.pointerId !== event.pointerId)) return;
+    const wasMoved = Boolean(drag?.moved || pinch);
+    const wasCanvasClick = Boolean(
+      event.type === "pointerup" &&
+      drag &&
+      drag.pointerId === event.pointerId &&
+      !drag.moved &&
+      drag.startedOnCanvas &&
+      !pinch
+    );
+    if (drag?.captured && drag.pointerId === event.pointerId) {
+      try { sky.releasePointerCapture(event.pointerId); } catch {}
+    }
+    pointers.delete(event.pointerId);
+    if (pointers.size >= 2) {
+      beginPinch();
+      return;
+    }
+    if (pointers.size === 1 && pinch) {
+      const [[remainingId, remaining]] = pointers;
+      pinch = null;
+      drag = {
+        pointerId: remainingId,
+        x: remaining.x,
+        y: remaining.y,
+        panX,
+        panY,
+        moved: true,
+        startedOnCanvas: false,
+        captured: false,
+      };
+      return;
+    }
+    drag = null;
+    pinch = null;
+    sky.classList.remove("dragging");
+    if (wasCanvasClick) {
+      const star = hit(event);
+      if (star) go(star === focus ? options.detail : star.href);
+    }
+    if (wasMoved) {
+      clearTimeout(suppressTimer);
+      suppressTimer = setTimeout(() => { suppressClick = false; }, 0);
+    }
+  }
+
+  sky.querySelector(".map-zoom")?.addEventListener("click", (event) => {
     const action = event.target.closest("button")?.dataset.zoom;
-    if (action === "mapZoomIn") setZoom(Math.min(4, zoom * 1.5));
-    if (action === "mapZoomOut") setZoom(Math.max(1, zoom / 1.5));
-    if (action === "mapReset") setZoom(1);
+    if (action === "mapZoomIn") zoomAt(zoom * 1.45);
+    if (action === "mapZoomOut") zoomAt(zoom / 1.45);
+    if (action === "mapReset") resetView();
   });
-  sky.querySelector('[data-zoom="mapZoomOut"]').disabled = true;
+
+  fullscreenButton?.addEventListener("click", () => {
+    setFullscreen(!isFullscreen);
+  });
+
+  finderInput?.addEventListener("focus", () => {
+    if (isFullscreen) setFullscreen(false);
+  });
+
   sky.addEventListener("keydown", (event) => {
-    if (zoom <= 1 || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
     const step = 64;
     switch (event.key) {
       case "ArrowLeft": panX += step; break;
@@ -406,46 +633,177 @@ export function mountMap(page, options) {
       default: return;
     }
     event.preventDefault();
-    if (labels.contains(event.target)) sky.querySelector('[data-zoom="mapReset"]').focus();
+    if (labels.contains(event.target)) resetButton?.focus();
     preview(null);
     draw();
   });
-  canvas.addEventListener("pointerdown", (event) => {
-    if (event.button || !event.isPrimary || !visible.length) return;
-    drag = { x: event.clientX, y: event.clientY, panX, panY, moved: false };
-    canvas.setPointerCapture(event.pointerId);
+
+  function onDocumentKeydown(event) {
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (document.querySelector("dialog[open]")) return;
+    if (event.target?.isContentEditable || event.target?.closest?.("input, textarea, select")) return;
+    if (event.key === "Escape" && isFullscreen) {
+      event.preventDefault();
+      setFullscreen(false);
+      return;
+    }
+    if (event.key === "f" || event.key === "F") {
+      if (event.repeat) return;
+      event.preventDefault();
+      setFullscreen(!isFullscreen);
+      return;
+    }
+    if (event.key === "+" || event.key === "=") {
+      event.preventDefault();
+      zoomAt(zoom * 1.45);
+      return;
+    }
+    if (event.key === "-" || event.key === "_") {
+      event.preventDefault();
+      zoomAt(zoom / 1.45);
+      return;
+    }
+    if (event.key === "0") {
+      event.preventDefault();
+      resetView();
+    }
+  }
+
+  function onDocumentFullscreenChange() {
+    if (document.fullscreenElement === document.documentElement) {
+      nativeFullscreen = true;
+    } else if (nativeFullscreen && isFullscreen) {
+      nativeFullscreen = false;
+      setFullscreen(false, { skipNative: true });
+    }
+  }
+
+  sky.addEventListener("pointerdown", (event) => {
+    if ((event.pointerType === "mouse" && event.button !== 0) || !stars.length) return;
+    if (isControlTarget(event.target)) return;
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, pointerType: event.pointerType });
+    if (pointers.size === 1) {
+      drag = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        panX,
+        panY,
+        moved: false,
+        startedOnCanvas: event.target === canvas,
+        captured: false,
+      };
+      pinch = null;
+    } else if (pointers.size === 2) {
+      beginPinch();
+    }
   });
+
   sky.addEventListener("pointermove", (event) => {
-    if (!event.isPrimary) return;
-    if (drag) {
+    if (pointers.has(event.pointerId)) {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY, pointerType: event.pointerType });
+    }
+    if (pinch && pointers.size >= 2) {
+      const [a, b] = [...pointers.values()];
+      const rect = sky.getBoundingClientRect();
+      const next = computePinch({
+        ...pinch,
+        dist: Math.hypot(b.x - a.x, b.y - a.y),
+        midX: (a.x + b.x) / 2 - rect.left,
+        midY: (a.y + b.y) / 2 - rect.top,
+        width,
+        height,
+      });
+      zoom = next.zoom;
+      panX = next.panX;
+      panY = next.panY;
+      syncControls();
+      scheduleDraw();
+      return;
+    }
+    if (drag && event.pointerId === drag.pointerId) {
       const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
       const tolerance = event.pointerType === "touch" ? 9 : 4;
       if (!drag.moved && Math.hypot(dx, dy) < tolerance) return;
-      drag.moved = true;
-      if (zoom === 1) return;
-      panX = drag.panX + dx;
-      panY = drag.panY + dy;
+      if (!drag.moved) {
+        drag.moved = true;
+        suppressClick = true;
+        sky.classList.add("dragging");
+        try {
+          sky.setPointerCapture(event.pointerId);
+          drag.captured = true;
+        } catch {}
+      }
+      const clamped = clampPan(drag.panX + dx, drag.panY + dy, width, height, zoom);
+      panX = clamped.panX;
+      panY = clamped.panY;
       preview(null);
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(draw);
-    } else if (event.pointerType !== "touch") preview(hit(event));
-  });
-  canvas.addEventListener("pointerup", (event) => {
-    if (!event.isPrimary) return;
-    if (drag && !drag.moved) {
-      const star = hit(event);
-      if (star) go(star === focus ? options.detail : star.href);
+      syncControls();
+      scheduleDraw();
+      return;
     }
-    drag = null;
+    if (!pointers.size && event.pointerType !== "touch") preview(hit(event));
   });
-  canvas.addEventListener("pointercancel", () => { drag = null; });
-  sky.addEventListener("pointerleave", () => preview(null));
+
+  sky.addEventListener("pointerup", finishPointer);
+  sky.addEventListener("pointercancel", finishPointer);
+
+  sky.addEventListener("click", (event) => {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClick = false;
+  }, true);
+
+  sky.addEventListener("dragstart", (event) => {
+    event.preventDefault();
+  });
+
+  sky.addEventListener("wheel", (event) => {
+    if (!width || !height || !stars.length) return;
+    event.preventDefault();
+    let dy = event.deltaY;
+    if (event.deltaMode === 1) dy *= 16;
+    else if (event.deltaMode === 2) dy *= height;
+    const clampedDelta = Math.max(-120, Math.min(120, dy));
+    const sensitivity = event.ctrlKey ? 0.01 : 0.0024;
+    const factor = Math.exp(-clampedDelta * sensitivity);
+    const rect = sky.getBoundingClientRect();
+    zoomAt(zoom * factor, event.clientX - rect.left, event.clientY - rect.top, { immediate: false });
+  }, { passive: false });
+
+  sky.addEventListener("dblclick", (event) => {
+    if (isControlTarget(event.target) || event.target.closest?.(".map-labels a")) return;
+    if (hit(event)) return;
+    const rect = sky.getBoundingClientRect();
+    if (zoom >= MAX_ZOOM - 0.1) resetView();
+    else zoomAt(zoom * 1.8, event.clientX - rect.left, event.clientY - rect.top);
+  });
+
+  sky.addEventListener("gesturestart", (event) => {
+    event.preventDefault();
+  }, { passive: false });
+
+  sky.addEventListener("pointerleave", () => {
+    if (!pointers.size) preview(null);
+  });
   labels.addEventListener("focusin", (event) => preview(hit(event)));
   labels.addEventListener("focusout", () => preview(null));
+
+  document.addEventListener("keydown", onDocumentKeydown);
+  document.addEventListener("fullscreenchange", onDocumentFullscreenChange);
+
+  syncFullscreenUI();
+  syncControls();
+
   const observer = new ResizeObserver(resize);
   observer.observe(sky);
   return () => {
     observer.disconnect();
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(resizeFrame);
+    clearTimeout(suppressTimer);
+    document.removeEventListener("keydown", onDocumentKeydown);
+    document.removeEventListener("fullscreenchange", onDocumentFullscreenChange);
   };
 }

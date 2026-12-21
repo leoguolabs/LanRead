@@ -997,7 +997,7 @@ function mapPanel(star) {
 }
 
 async function mapView(p) {
-  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=1")]);
+  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=2")]);
   const groups = Object.keys(mapGroups);
   function mapStar([id, x, y]) {
     const book = catalog.byID.get(id);
@@ -1052,7 +1052,8 @@ async function mapView(p) {
   }).join("");
   const zoomControl = (action, content) => `<button type="button" data-zoom="${action}"
     title="${t(action)}" aria-label="${t(action)}">${content}</button>`;
-  const html = `<section class="map-page" aria-labelledby="map-title">
+  const fullscreenText = mapFullscreen ? t("mapExitFullscreen") : t("mapFullscreen");
+  const html = `<section class="map-page${mapFullscreen ? " is-fullscreen" : ""}" aria-labelledby="map-title">
     <div class="map-head">
       <div class="map-title">
         <h1 id="map-title">${t("view.map")}</h1>
@@ -1081,6 +1082,15 @@ async function mapView(p) {
           <div class="map-labels"></div>
           <div class="map-tooltip" aria-hidden="true" hidden><strong></strong><span></span></div>
           ${focus || group ? `<a class="map-back" href="${all}">← ${t("mapBack")}</a>` : ""}
+          <button type="button" class="map-fullscreen" data-map-fullscreen aria-pressed="${mapFullscreen ? "true" : "false"}"
+            title="${fullscreenText}" aria-label="${fullscreenText}">
+            <svg class="icon-enter" viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6.5 2.5H2.5v4M11.5 2.5h4v4M15.5 11.5v4h-4M2.5 11.5v4h4"/>
+            </svg>
+            <svg class="icon-exit" viewBox="0 0 18 18" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 6.5h4v-4M15.5 6.5h-4v-4M11.5 15.5v-4h4M6.5 15.5v-4h-4"/>
+            </svg>
+          </button>
           <div class="map-scale"><i></i>${t("mapScale")}</div>
           <div class="map-zoom">
             ${zoomControl("mapZoomIn", "+")}${zoomControl("mapZoomOut", "−")}${zoomControl("mapReset", '<i></i>')}
@@ -1103,6 +1113,9 @@ async function mapView(p) {
       go,
       detail: focus && workLink(focus.book.id),
       searchLink: (q) => link({ view: "search", q }),
+      fullscreen: mapFullscreen,
+      onFullscreenChange: (next) => { mapFullscreen = next; },
+      fullscreenLabels: { enter: msg("mapFullscreen"), exit: msg("mapExitFullscreen") },
     }),
   };
 }
@@ -1142,6 +1155,15 @@ async function loadRankings(ticket, force = false) {
 }
 
 let disposeMap;
+let mapFullscreen = false;
+function leaveMapFullscreen() {
+  if (!mapFullscreen) return;
+  mapFullscreen = false;
+  document.documentElement.classList.remove("map-fullscreen-open");
+  if (document.fullscreenElement === document.documentElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+}
 async function render({ scroll = false } = {}) {
   const ticket = ++navigation,
     p = query(),
@@ -1212,6 +1234,7 @@ async function render({ scroll = false } = {}) {
     if (ticket !== navigation) return;
     activeReader?.dispose();
     disposeMap?.();
+    if (!map) leaveMapFullscreen();
     main.innerHTML = body;
     disposeMap = map?.mount();
     const reader = main.querySelector(".reading");
@@ -1246,6 +1269,7 @@ async function render({ scroll = false } = {}) {
     activeReader = null;
     disposeMap?.();
     disposeMap = null;
+    leaveMapFullscreen();
     main.innerHTML = `<section class="panel"><h1>${t("loadError")}</h1><p>${t("checkConnection")}</p>${button(msg("retry"), "retry")}</section>`;
   }
   // Keep the current page in place until its replacement is on screen.
@@ -1490,6 +1514,10 @@ function openShortcutHelp() {
     row(t("prevChapter") + " / " + t("nextChapter"), ["[", "]"]),
     row(t("contents"), ["T"]),
     row(t("readingLayout"), ["A"]),
+  ] : disposeMap ? [
+    row(t("mapZoomIn") + " / " + t("mapZoomOut"), ["+", "−"]),
+    row(t("mapReset"), ["0"]),
+    row(t("mapFullscreen"), ["F"]),
   ] : [];
   rows.push(row(t("keyboardSearch"), ["/"]), row(t("shortcuts"), ["?"]),
     row(t(activeReader ? "readerEscape" : "keyboardEsc"), ["Esc"]));
