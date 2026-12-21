@@ -71,10 +71,10 @@
         "orders of growth"
       ],
       "inspectionQuestions": [
-        "Which whole subtree appears twice in Figure 1.5?",
+        "When computing Fib(5), which whole subtree appears twice?",
         "Why count one way of making change when the amount left is zero?"
       ],
-      "aiNarrative": "To compute Fib(5) you ask for Fib(4) and Fib(3). Look under Fib(4) and there’s Fib(3) again, complete with all its descendants. Circle the two copies in Figure 1.5. The tree has eight leaves, though on any one trip down you hardly need to keep eight paths in mind.\n\nIf all you want is the next number, carry two neighbors along. Start with 1 and 0. Put their sum first and the old first number second, keeping count of the rounds left. The duplicate branches disappear.\n\nBranches earn their keep when you make change for a dollar with five coin denominations. Separate the ways that use no half dollars from those that use at least one. In the second group, take out one half dollar. You can still use another for the remaining fifty cents. Reaching exactly zero means you’ve completed one solution. The groups together yield 292 ways.",
+      "aiNarrative": "To compute Fib(5) you ask for Fib(4) and Fib(3). Look under Fib(4) and there’s Fib(3) again, complete with all its descendants. Both copies repeat the same smaller calculations. The tree has eight leaves, though on any one trip down you hardly need to keep eight paths in mind.\n\nIf all you want is the next number, carry two neighbors along. Start with 1 and 0. Put their sum first and the old first number second, keeping count of the rounds left. The duplicate branches disappear.\n\nBranches earn their keep when you make change for a dollar with five coin denominations. Separate the ways that use no half dollars from those that use at least one. In the second group, take out one half dollar. You can still use another for the remaining fifty cents. Reaching exactly zero means you’ve completed one solution. The groups together yield 292 ways.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -140,7 +140,7 @@
         "How can using a whole tree twice make a shorter list with more leaves?",
         "Could you discard odd indices first when looking for even Fibonacci numbers?"
       ],
-      "aiNarrative": "Put parentheses around 1 and 2. Set that little parcel alongside 3 and 4. How long is the list? Three items, counting across the top. How many leaves on the tree? Open the parcel, count 1 and 2 separately and you get four. The arrows stay put. Your question changes the route you take.\n\nMake the whole tree the first item of a new list and use it again for the second. The length drops to two, yet there are eight leaves. The counting procedure follows each path, even when both take it to the same tree.\n\nFigure 2.7 lines up the leaves of a tree, filters out the even ones, squares the rest and adds from zero. The other sequence starts with indices, computes Fibonacci numbers and then keeps even values. Try discarding odd indices first. At index 3 you’d throw away a 2, exactly the sort of thing you wanted.",
+      "aiNarrative": "Put parentheses around 1 and 2. Set that little parcel alongside 3 and 4. How long is the list? Three items, counting across the top. How many leaves on the tree? Open the parcel, count 1 and 2 separately and you get four. The arrows stay put. Your question changes the route you take.\n\nMake the whole tree the first item of a new list and use it again for the second. The length drops to two, yet there are eight leaves. The counting procedure follows each path, even when both take it to the same tree.\n\nThe book expresses tree processing as a sequence pipeline: enumerate the leaves, filter odd values, square them and sum from zero. For leaves 1 through 5, the result is 1²+3²+5²=35. Another pipeline enumerates indices, computes their Fibonacci values and then filters even values. Discarding odd indices first would be wrong: the value at index 3 is 2, which is even.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -182,9 +182,9 @@
       ],
       "inspectionQuestions": [
         "Why does Eva get quote when she takes the head of a doubly quoted abracadabra?",
-        "In Figure 2.18, what lets you write B as soon as you’ve read 100?"
+        "In a Huffman tree, code 100 reaches the leaf B. Why can the decoder emit B immediately after reading 100?"
       ],
-      "aiNarrative": "Ask someone to tell you their name. Now ask them to say “their name.” You’ll probably hear two different answers. Eva puts two single quotes in front of abracadabra and takes the first element. Out comes quote. The outer quote has turned even the inner quotation into material she can take apart.\n\nA product can be handled this way too. Differentiate xy with respect to x, holding y constant. The product rule gives x times zero plus one times y. Teach the product constructor about zero and one, let the sum constructor drop zeros and only y remains.\n\nNow read 10001010 in Figure 2.18. Go right for 1 and left for 0. Three moves bring you to a leaf marked B. There’s nowhere further to go. Start over at the root. One zero gives you A and the remaining 1010 gives you C. The letters take different numbers of bits, yet you never guess where to stop.",
+      "aiNarrative": "Ask someone to tell you their name. Now ask them to say “their name.” You’ll probably hear two different answers. Eva puts two single quotes in front of abracadabra and takes the first element. Out comes quote. The outer quote has turned even the inner quotation into material she can take apart.\n\nA product can be handled this way too. Differentiate xy with respect to x, holding y constant. The product rule gives x times zero plus one times y. Teach the product constructor about zero and one, let the sum constructor drop zeros and only y remains.\n\nHuffman coding represents variable-length codes with a binary tree: 0 takes the left branch and 1 the right. On reaching a leaf, the decoder emits its symbol and returns to the root. In the book’s example, 10001010 splits into 100, 0 and 1010, producing B, A and C. The prefix-code structure identifies each boundary even though code lengths differ.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -206,7 +206,7 @@
         "Why does Alyssa report a magnitude of just 3?",
         "If a third representation arrives, what changes in a row of tests and what changes in a table of procedures?"
       ],
-      "aiNarrative": "Ben fills two boxes with 3 and 4. Alyssa fills hers with 3 and 4 as well. Asked how far the complex number lies from the origin, Ben squares both numbers, adds and takes the square root. He gets 5. Alyssa glances at the first box and says 3.\n\nBen wrote down how far across and how far up. Alyssa recorded a distance followed by an angle. Cut the headings off both slips and even their authors might struggle to tell which number was which. Put a coordinate tag on each pair and the magnitude procedure can tell whether a square root is in order.\n\nFigure 2.22 lays out operations in rows and representations in columns. Each programmer fills in a familiar column. A request for magnitude and a tag now lead to a particular cell containing a procedure. A newcomer can add a column and leave both working algorithms alone.",
+      "aiNarrative": "Ben fills two boxes with 3 and 4. Alyssa fills hers with 3 and 4 as well. Asked how far the complex number lies from the origin, Ben squares both numbers, adds and takes the square root. He gets 5. Alyssa glances at the first box and says 3.\n\nBen wrote down how far across and how far up. Alyssa recorded a distance followed by an angle. Cut the headings off both slips and even their authors might struggle to tell which number was which. Put a coordinate tag on each pair and the magnitude procedure can tell whether a square root is in order.\n\nData-directed dispatch uses the operation name and representation type as lookup keys. The rectangular and polar packages each register their own magnitude procedure. A generic magnitude operation reads the argument’s type tag, looks up the matching procedure and passes it the underlying data. Adding a representation means registering its operations without rewriting the existing representations’ procedures.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -269,10 +269,10 @@
         "closures"
       ],
       "inspectionQuestions": [
-        "Why do A and B give different answers for x in Figure 3.1?",
+        "Environment A has x=7 in its current frame; B has no local x but its outer frame has x=3. Why do the lookups differ?",
         "How can one piece of withdrawal code keep track of two balances?"
       ],
-      "aiNarrative": "Figure 3.1 has two entries for x. Start at A and the frame right in front of you says 7. Start at B and there’s no x nearby. Follow the arrow out and you find 3. Knowing where you stand beats searching the whole page for the letter.\n\nNow watch a withdrawal. Creating the procedure W1 with 100 leaves a balance in frame E1. Ask W1 to withdraw 50 and a little frame opens up for the amount of this transaction. To find the 100 it follows a link back to E1, where that entry changes to 50.\n\nWhen the transaction ends, nothing points to the frame for the amount. E1 stays around because W1 still points there. Create W2 with another 100 and the new arrow leads to E2. Both procedures can share their code while one balance has fallen to 50 and the other sits untouched at 100.",
+      "aiNarrative": "Two environments can contain different bindings for x. Start at A and the frame right in front of you says 7. Start at B and there’s no x nearby. Follow the arrow out and you find 3. The starting frame determines which binding is found.\n\nNow watch a withdrawal. Creating the procedure W1 with 100 leaves a balance in frame E1. Ask W1 to withdraw 50 and a little frame opens up for the amount of this transaction. To find the 100 it follows a link back to E1, where that entry changes to 50.\n\nWhen the transaction ends, nothing points to the frame for the amount. E1 stays around because W1 still points there. Create W2 with another 100 and the new arrow leads to E2. Both procedures can share their code while one balance has fallen to 50 and the other sits untouched at 100.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -294,7 +294,7 @@
         "How can changing one a produce two copies of wow on the screen?",
         "Which pointer stays put when you remove the last item from this queue?"
       ],
-      "aiNarrative": "Ben puts a and b into a queue and the machine prints ((a b) b). He removes both items in turn. The paper still says (() b). Going by the printout, you might suspect that b sneaked into line twice.\n\nThe queue has two arrows. From the front you can read a followed by b. The rear points straight to the last pair so the next arrival can be attached quickly. The printer follows both routes. Removal moves only the front pointer. When that reaches the empty list, the queue is empty. The next arrival will get both arrows.\n\nIn another example, two structures look identical in print. Change one a in each. One printout now has two occurrences of wow and the other has just one. Draw the arrows and it becomes clear. In the first structure two routes lead to the very same box that just changed.",
+      "aiNarrative": "Ben puts a and b into a queue and the machine prints ((a b) b). He removes both items in turn. The paper still says (() b). Going by the printout, you might suspect that b sneaked into line twice.\n\nThe queue has two arrows. From the front you can read a followed by b. The rear points straight to the last pair so the next arrival can be attached quickly. The printer follows both routes. Removal moves only the front pointer. When that reaches the empty list, the queue is empty. The next arrival will get both arrows.\n\nIn another example, two structures look identical in print. Change one a in each. One printout now has two occurrences of wow and the other has just one. The pointers reveal why. In the first structure two routes lead to the very same box that just changed.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -404,7 +404,7 @@
         "Who turns 2 times 3 into 6 before addition takes over?",
         "How would Louis’s new order of tests read the definition of x?"
       ],
-      "aiNarrative": "Hand the addition procedure a 1 and a slip of paper saying “2 times 3.” Can it add them? Primitive addition expects numbers. The evaluator must open the slip, recognize multiplication and get 6 before it can offer 1 and 6 to addition. Apply a procedure you defined yourself and the evaluator has to go back to reading expressions in its body.\n\nLouis notices how often programs make calls. Why wait so long to recognize one? Unfortunately the current test is generous. Any pair will do, including the first pair of a list that happens to be a definition. Move the call test ahead of definitions and even (define x 3) looks like a request for a procedure named define.\n\nNow the long sequence of tests makes sense. Give definitions, conditionals and quotations their own rules first. What’s left can be read as an ordinary call. With this little evaluator written in Scheme, one small edit lets you see why order matters.",
+      "aiNarrative": "Hand the addition procedure a 1 and a slip of paper saying “2 times 3.” Can it add them? Primitive addition expects numbers. The evaluator must open the slip, recognize multiplication and get 6 before it can offer 1 and 6 to addition. Apply a procedure you defined yourself and the evaluator has to go back to reading expressions in its body.\n\nLouis notices how often programs make calls. Why wait so long to recognize one? Unfortunately the current test is generous. Any pair will do, including the first pair of a list that happens to be a definition. Move the call test ahead of definitions and even (define x 3) looks like a request for a procedure named define.\n\nThe evaluator therefore recognizes special forms such as definitions, conditionals and quotations before treating remaining matching expressions as ordinary applications. That ordering prevents the broad pair test from catching special forms prematurely.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -492,7 +492,7 @@
         "Which meeting belongs on Alyssa’s calendar before you even know her division?",
         "Why does one blank after computer leave Louis out?"
       ],
-      "aiNarrative": "Ben puts the division meetings and the company meeting into the database. Alyssa is unimpressed. On Wednesday morning she’d like to give her name and find out where she has to be that day. Must she still read through the schedule for every division?\n\nShe proposes a rule. Include every company meeting. Also find the division where she works and include its meetings. Follow the records in the book and you get the computer division at three in the afternoon and the whole company at four. Each appointment has a different reason to be on her calendar.\n\nA single dot matters when looking people up by division. Leave room for just one item after computer in a job title and you get four people, missing Louis. He has two words there, programmer and trainee. Put a dot before the variable so it can take the entire remaining list and the trainee appears alongside his colleagues.",
+      "aiNarrative": "Ben puts the division meetings and the company meeting into the database. Alyssa is unimpressed. On Wednesday morning she’d like to give her name and find out where she has to be that day. Must she still read through the schedule for every division?\n\nShe proposes a rule. Include every company meeting. Also find the division where she works and include its meetings. The query returns the computer-division meeting at three in the afternoon and the company-wide meeting at four. Each appointment has a different reason to be on her calendar.\n\nA single dot matters when looking people up by division. Leave room for just one item after computer in a job title and you get four people, missing Louis. He has two words there, programmer and trainee. Put a dot before the variable so it can take the entire remaining list and the trainee appears alongside his colleagues.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -536,7 +536,7 @@
         "If a takes b before the division, where has the original dividend gone?",
         "Why does the Fibonacci machine save the answer from its first recursive call?"
       ],
-      "aiNarrative": "Put 206 and 40 in registers a and b. You want the next round to start with 40 and the remainder, 6. Copy the 40 into register a too soon and both boxes read 40. The 206 has gone and you still need it for the division.\n\nFollow the marble through the controller diagram. Leave the remainder in a third register, t. Now a can take b and b can take t. Keep going until the pair reads 2 and 0. The answer is in a. Each round can give up its old numbers for good.\n\nThe factorial machine still owes a multiplication when the smaller factorial comes back. It stacks the return address and then the multiplier, taking the multiplier back first. Fibonacci needs one more precaution. The second trip will write its answer in the very same register as the first, so the first answer needs somewhere to wait.",
+      "aiNarrative": "Put 206 and 40 in registers a and b. You want the next round to start with 40 and the remainder, 6. Copy the 40 into register a too soon and both boxes read 40. The 206 has gone and you still need it for the division.\n\nThe controller first places the remainder in a third register, t. Now a can take b and b can take t. Keep going until the pair reads 2 and 0. The answer is in a. Each round can give up its old numbers for good.\n\nThe factorial machine still owes a multiplication when the smaller factorial comes back. It stacks the return address and then the multiplier, taking the multiplier back first. Fibonacci needs one more precaution. The second trip will write its answer in the very same register as the first, so the first answer needs somewhere to wait.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -558,7 +558,7 @@
         "What would each here in Exercise 5.8 put in a, and which does this version choose?",
         "Has a changed yet if you stop just before the fourth instruction after test-b?"
       ],
-      "aiNarrative": "An instruction says to jump to here. Look down the page and two places bear the label here. One puts 3 in register a, the other puts 4 there, and both jump to the end. Exercise 5.8 asks you to resist fixing the mistake long enough to predict the result.\n\nBefore the simulator starts, the assembler has already picked the labels out of the controller text and matched them with destinations. In the table it builds, the first occurrence wins. The machine leaves 3 in a. If you want the machine to complain about the ambiguity, building the table is a good time to do it.\n\nAlyssa would like to pause just before an instruction. Stop before the fourth one after test-b in the greatest common divisor machine. The program counter points at the assignment to a, but the register still holds its old value. One more step makes all the difference.",
+      "aiNarrative": "An instruction says to jump to here. Two places bear the label here. One puts 3 in register a, the other puts 4 there, and both jump to the end. Exercise 5.8 asks you to resist fixing the mistake long enough to predict the result.\n\nBefore the simulator starts, the assembler has already picked the labels out of the controller text and matched them with destinations. In the table it builds, the first occurrence wins. The machine leaves 3 in a. If you want the machine to complain about the ambiguity, building the table is a good time to do it.\n\nAlyssa would like to pause just before an instruction. Stop before the fourth one after test-b in the greatest common divisor machine. The program counter points at the assignment to a, but the register still holds its old value. One more step makes all the difference.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -577,10 +577,10 @@
         "forwarding addresses"
       ],
       "inspectionQuestions": [
-        "Which of p5 and n4 in Figure 5.14 sends you looking for another pair of boxes?",
+        "In pair-storage notation p5 points to pair 5 and n4 represents the number 4. Which requires following another address?",
         "When two paths lead to the same old pair, does the second visit require another copy?"
       ],
-      "aiNarrative": "The list with three items and four leaves is back. Figure 5.14 spreads it across two rows of storage. Follow the outer list through indices 1, 2 and 4. The p5 at the top of column 1 sends you to index 5 for the little list inside. At n4 you can stop looking. Here you have the number 4 itself.\n\nWhen working memory fills up, this collector pauses the computation. All the pairs reachable from the registers have to move to a fresh area. Imagine two arrows pointing to the same pair. Copy it once for each arrow and a shared object quietly becomes two independent ones.\n\nSo a pair leaves something behind. Its first box gets a mark called a broken heart and its second box holds the new address. Follow the other arrow to the broken heart and you can redirect it immediately. A change made through either route will still be visible through the other.",
+      "aiNarrative": "The list with three items and four leaves is back. Its representation spreads it across two rows of storage. Follow the outer list through indices 1, 2 and 4. The p5 at the top of column 1 sends you to index 5 for the little list inside. At n4 you can stop looking. Here you have the number 4 itself.\n\nWhen working memory fills up, this collector pauses the computation. All the pairs reachable from the registers have to move to a fresh area. Imagine two arrows pointing to the same pair. Copy it once for each arrow and a shared object quietly becomes two independent ones.\n\nSo a pair leaves something behind. Its first box gets a mark called a broken heart and its second box holds the new address. Follow the other arrow to the broken heart and you can redirect it immediately. A change made through either route will still be visible through the other.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -646,29 +646,7 @@
         "Why does defining factorial send the machine straight past the multiplication?",
         "The interpreter left the return address on the stack. Where does compiled code expect it?"
       ],
-      "aiNarrative": "Figure 5.17 lays out the instructions for factorial. Yet the machine constructs a procedure, jumps right over all those instructions, installs the name factorial and reports ok. The multiplication can wait until somebody asks for a factorial.\n\nCompilation can also work out directions for finding a name. In another example the innermost frame holds y and z. One frame out come a through e, then x and y. So x has address (2,0). Pass two frames and take the first entry. You can know where to look before you know what value you’ll find there.\n\nBack at the prompt, ask for the factorial of 5. The interpreter moves the return address from the stack into the register the compiled procedure expects and enters the code it skipped earlier. Again the answer is 120. This call took 31 pushes and reached a depth of 14. Interpreting the same procedure took 144 pushes and reached 28.",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Epilogue · What the Stack Remembers for Recursion",
-      "keySentences": [
-        "Recursive factorial saves the old n and return location before a call.",
-        "The Fibonacci machine must preserve the first result while it performs the second recursive call.",
-        "A stack restores pending work in last-in, first-out order."
-      ],
-      "keywords": [
-        "recursion",
-        "factorial",
-        "Fibonacci",
-        "stack",
-        "register machines"
-      ],
-      "inspectionQuestions": [
-        "Why must the factorial machine save the old n and the return location?",
-        "What result must be saved before the second Fibonacci recursion?"
-      ],
-      "aiNarrative": "To calculate a factorial, the machine cannot simply reduce n to one. After each recursive call it still has to multiply by the old n and know where to return. The register machine saves that n and return location on a stack, then restores them in reverse order when the smaller problem is done.\n\nFibonacci adds another complication. After the first recursive call returns, a second call remains. Before setting out again, the machine must preserve the first result; only when the second result returns can the two be added. The stack holds more than numbers: it holds work the computation still owes.\n\nFrom writing a recursive procedure to arranging saves and restores by hand, the book shows one idea at different levels. Look again at a neat function call and ask: when this call finishes, what is waiting for its result?",
+      "aiNarrative": "When compiling a factorial definition, the machine first constructs a procedure object containing a code entry and environment. It skips over the procedure-body instructions, binds the object to factorial and returns ok. Defining the procedure does not perform the factorial multiplications; those run when the procedure is called.\n\nCompilation can also work out directions for finding a name. In another example the innermost frame holds y and z. One frame out come a through e, then x and y. So x has address (2,0). Pass two frames and take the first entry. You can know where to look before you know what value you’ll find there.\n\nThe book then calls compiled factorial(5) through the interpreter. The interpreter moves the return address from the stack into the register expected by the compiled code and enters the body, producing 120. In this example the compiled call makes 31 stack pushes with maximum depth 14; interpreting the same procedure takes 144 pushes and depth 28.",
       "estimatedMinutes": 7,
       "structure": []
     }

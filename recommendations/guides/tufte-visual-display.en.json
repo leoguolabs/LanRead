@@ -4,13 +4,53 @@
   "title": "The Visual Display of Quantitative Information",
   "language": "en",
   "edition": "Edward R. Tufte, The Visual Display of Quantitative Information, second edition, fifth printing (2007)",
-  "summary": "A graphic can reveal the story inside a set of numbers. It can also exaggerate a change or bury the evidence under a heavy grid. Edward Tufte examines maps, newspaper charts, scientific papers, and historical records to show how design shapes what readers see.\n\nThe examples range from the losses of Napoleon’s army in Russia to a scatterplot almost swallowed by its grid. Tufte measures distortions, redraws graphics, and asks how a small space can hold more useful evidence.\n\nThis is a design book with strong opinions. Its historical statistics and judgments about typography belong to their own context. Tufte closes by treating principles as tools for making choices, and invites readers to look for themselves.",
+  "summary": "A graphic can make relationships among numbers visible. In Patrick Wilson’s review, Tufte sets out principles for designing and judging statistical graphics, maps, and tables. He illustrates them with historical examples, both good and bad, as well as new designs.\n\nWilson notes that the book considers a range of forms, from sentences and text tables to tables, semigraphics, and graphics. The designer must decide which form suits the information at hand. The book also examines how words, numbers, and pictures can communicate together.\n\nWords, numbers, and graphics each have their uses. Wilson notes that the choice depends on the task. For a small data set, a table is often preferable to a graphic or prose. For describing, exploring, and summarizing numbers, a graphic can be more effective. Tufte seeks a clear portrayal of complex information rather than an automatic reduction of detail.\n\nTranslated and adapted from Patrick Wilson’s 1991 review in College & Research Libraries: https://crl.acrl.org/index.php/crl/article/view/14648 . The journal licenses the review under CC BY-NC and does not specify a version. The review covers the book’s 1983 first edition and predates the second edition used here.",
   "keyPoints": [
     "Examine how scales, context, and selection affect graphical integrity.",
     "Explore data ink, density, and small multiples through specific examples.",
     "Treat design principles as choices to test against the content and audience."
   ],
   "chapters": [
+    {
+      "chapterTitle": "Preface to the second edition",
+      "keywords": [
+        "second edition",
+        "Playfair color graphics",
+        "page design"
+      ],
+      "inspectionQuestions": [
+        "What happened to Playfair’s color graphics in the second edition?",
+        "How did the author and designer bring graphics into the text?"
+      ],
+      "keySentences": [
+        "The second edition remade Playfair’s color graphics and included revisions.",
+        "Tufte recounts publishing the book himself.",
+        "He and designer Gralla placed graphics directly within the text."
+      ],
+      "aiNarrative": "Tufte recalls how he published the book himself.\n\nHe also describes working with designer Gralla to place graphics directly within the text. Readers can see a graphic alongside the discussion.\n\nFor the second edition, Playfair’s color graphics were remade and revisions were added.",
+      "structure": [],
+      "estimatedMinutes": 3
+    },
+    {
+      "chapterTitle": "Introduction to the original edition",
+      "keywords": [
+        "graphics",
+        "reasoning",
+        "book structure"
+      ],
+      "inspectionQuestions": [
+        "What role does the author give graphics?",
+        "What does each part of the book discuss?"
+      ],
+      "keySentences": [
+        "Tufte treats graphics as tools for reasoning.",
+        "The book has two parts.",
+        "Graphics help readers think about data."
+      ],
+      "aiNarrative": "In the original introduction, Tufte treats graphics as tools for reasoning. They help readers think about data rather than merely decorate the text.\n\nThe book has two parts. The first uses examples to discuss graphical excellence and integrity, and asks why graphics can fall short.\n\nThe second turns to design, including data ink, chartjunk, data density, and graphical aesthetics.",
+      "structure": [],
+      "estimatedMinutes": 3
+    },
     {
       "chapterTitle": "1 Graphical excellence",
       "keywords": [
@@ -47,7 +87,7 @@
         "Mixed scales and unequal intervals can distort a trend.",
         "Inflation, population, and comparison groups matter."
       ],
-      "aiNarrative": "A fuel economy graphic makes a road grow dramatically wider. Tufte calculates that the visual change far exceeds the numerical change, giving a lie factor of 14.8. His redraw adds the mileage of cars already on the road.\n\nA Nobel Prize chart compares a final four-year interval with full decades, creating a false plunge. A New York budget chart uses bulky perspective while leaving inflation and population growth out of the picture. Real spending per person tells a different story. One oil-price graphic changes both the time scale and the price scale. Tufte calculates that the same quantity occupies 15.1 times as much area on one side. Inflation-adjusted curves also show a decline in real oil prices during the years before 1979.\n\nOil barrels, shrinking dollar bills, and a shrinking doctor offer further examples. Check the scale, the area, and the length of each interval. Then ask what comparison is missing. The figures describe the historical cases in the book.",
+      "aiNarrative": "A fuel economy graphic makes a road grow dramatically wider. Tufte calculates that the visual change far exceeds the numerical change, giving a lie factor of 14.8. His redraw adds the mileage of cars already on the road.\n\nA Nobel Prize chart compares a final four-year interval with full decades, creating a false plunge. A New York budget chart uses bulky perspective while leaving inflation and population growth out of the picture. Real spending per person tells a different story. One oil-price graphic changes both the time scale and the price scale. Tufte calculates that the same quantity occupies 15.1 times as much area on one side. Inflation-adjusted curves also show a decline in real oil prices during the years before 1979.\n\nA Connecticut traffic-death chart can tell an overly simple story if it uses only one point before enforcement and one after it. A longer series and neighboring states add context, but the chart alone still cannot establish the policy’s effect. Oil barrels, shrinking dollar bills, and a shrinking doctor offer further examples. Check the scale, the area, and the length of each interval. Then ask what comparison is missing. The figures describe the historical cases in the book.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -67,7 +107,7 @@
         "His historical survey counts a particular kind of relational graphic.",
         "Subject knowledge, statistics, and design all belong in the work."
       ],
-      "aiNarrative": "Tufte asks why a publication might edit its prose carefully while allowing a misleading chart to pass. He looks at the production process, where subject specialists, statisticians, and visual designers may work apart.\n\nHe surveys sampled graphics from publications between 1974 and 1980. His measure counts relational graphics but excludes maps and time series. It is a comparison of one design choice, not a complete measure of graphic quality. Tufte defines relational graphics as displays connecting multiple variables, excluding time series and maps. That narrow definition makes his ranking possible and limits what the ranking can establish.\n\nHe also describes a Japanese children’s graph competition. The children studied family telephone use and the relationship between temperature and cicadas. For Tufte, their work challenges the habit of underestimating an audience.",
+      "aiNarrative": "Tufte asks why a publication might edit its prose carefully while allowing a misleading chart to pass. He looks at the production process, where subject specialists, statisticians, and visual designers may work apart.\n\nHe surveys sampled graphics from publications between 1974 and 1980, counting displays relating multiple variables but excluding maps and time series. This narrow measure compares one design choice; it cannot establish overall graphic quality.\n\nHe also describes a Japanese children’s graph competition. The children studied family telephone use and the relationship between temperature and cicadas. For Tufte, their work challenges the habit of underestimating an audience.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -83,11 +123,11 @@
         "When does repeating information make a graphic easier to use?"
       ],
       "keySentences": [
-        "The data-ink ratio measures the share devoted to nonredundant data.",
+        "The data-ink ratio is the share of all ink used to show nonredundant data.",
         "Editing must preserve cues needed to understand the evidence.",
         "Repeating part of a cycle can help readers follow it."
       ],
-      "aiNarrative": "A scatterplot sits under such a dense grid that its points nearly disappear. A cleaner version brings the data back into view. One later reprint, Tufte notes, kept the grid and forgot the points altogether.\n\nHe calls the marks that carry nonredundant data data ink. A taste experiment chart loses repeated bar outlines through successive edits, while retaining the paired comparisons and values. Once the dense cross marks are removed from the atomic-volume chart, observations that depart from the smooth curves become easier to see. Labels for the alkali metals then mark the beginning of each cycle.\n\nRemoval has limits. Extend a train timetable by half a cycle and an evening journey can be followed without jumping back to the left edge. In a chart of atomic volume, Tufte also keeps curves and labels that help reveal periodic structure.",
+      "aiNarrative": "A scatterplot sits under such a dense grid that its points nearly disappear. A cleaner version brings the data back into view. One later reprint, Tufte notes, kept the grid and forgot the points altogether.\n\nHe calls the marks that carry nonredundant data data ink. A taste experiment chart loses repeated bar outlines through successive edits, while retaining the paired comparisons and values. Once the dense cross marks are removed from the atomic-volume chart, observations that depart from the smooth curves become easier to see. Labels for the alkali metals then mark the beginning of each cycle.\n\nRemoval has limits. Extend a train timetable by half a cycle and an evening journey can be followed without jumping back to the left edge. A world-current map also repeats part of its boundary so readers can follow a current across the edge.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -107,7 +147,7 @@
         "A useful grid should remain subordinate to the data.",
         "Visual display should not overwhelm its subject."
       ],
-      "aiNarrative": "Closely spaced stripes can make a page seem to shimmer. Tufte collects examples of this moiré effect and examines a medical chart where three-dimensional pyramids hide one another.\n\nHe softens the grid on a French population pyramid and revisits the railway timetable. A grid can help readers locate a value. It need not be the darkest thing on the page. The railway timetable still needs a grid for reading times. Tufte shows a pale gray grid that keeps the reference while letting the darker train routes stand out.\n\nA duck-shaped shop gives him a name for graphics whose form calls attention to itself. Some colorful diagrams and computer-generated bars, he argues, display production technique more clearly than their small amount of data.",
+      "aiNarrative": "Closely spaced stripes can make a page seem to shimmer. Tufte collects examples of this moiré effect and examines a medical chart where three-dimensional pyramids hide one another.\n\nHe softens the grids on a French population pyramid and a railway timetable. In the population chart, the gaps left by war become easier to see. The timetable still needs a reference for reading times, but a pale gray grid lets the darker train routes stand out.\n\nA duck-shaped shop gives him a name for graphics whose form calls attention to itself. Some colorful diagrams and computer-generated bars, he argues, display production technique more clearly than their small amount of data.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -147,7 +187,7 @@
         "Some grids record measurements or historical events.",
         "Multiple functions need a clear visual order."
       ],
-      "aiNarrative": "Numbers naming American divisions in France form a staircase over months. Count vertically to see how many divisions were present. Read horizontally to follow the stay of one division.\n\nA stem-and-leaf display makes a distribution from volcano heights. Another graphic reproduces the road markings once used by different states. In Playfair’s debt chart, vertical lines also mark historical events. Playfair’s debt chart aligns irregular vertical lines with events such as wars. Each line is both a time marker and an annotation, so removing it as mere decoration would discard context.\n\nMultiple functions can ask too much of the reader. A county map combines two variables in sixteen colors, forcing repeated trips to the legend. Tufte uses slope charts and a population map to consider how a viewer can move from an overview to detail.",
+      "aiNarrative": "Numbers naming American divisions in France form a staircase over months. Count vertically to see how many divisions were present. Read horizontally to follow the stay of one division.\n\nA stem-and-leaf display makes a distribution from volcano heights. Another graphic reproduces the road markings once used by different states. Playfair’s debt chart aligns irregular vertical lines with events such as wars. Each line is both a time marker and an annotation, so removing it as mere decoration would discard context.\n\nMultiple functions can ask too much of the reader. A county map combines two variables in sixteen colors, forcing repeated trips to the legend. Tufte uses slope charts and a population map to consider how a viewer can move from an overview to detail.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -167,7 +207,7 @@
         "Small multiples repeat a design across related observations.",
         "Rich data still need careful labeling and design."
       ],
-      "aiNarrative": "A year of New York weather fits into a single display. Daily temperatures sit beside normal ranges and precipitation, giving the reader both individual days and a seasonal view.\n\nSmall multiples work like frames in a film. A series of consistent maps shows a Los Angeles pollution model over successive hours. Another sequence follows the age peak of a strong herring cohort through annual catches. Tufte also places distributions from several random samples side by side. Each contains 50 normally distributed observations. Some look as if they have multiple peaks, a reminder that sampling variation can create suggestive shapes.\n\nA repair record arranges car models, years, and trouble spots in a common table. More data alone do not make a good display. Labels, scale, and legibility still matter, and these examples belong to their historical period.",
+      "aiNarrative": "A year of New York weather fits into a single display. Daily temperatures sit beside normal ranges and precipitation, giving the reader both individual days and a seasonal view. Tufte defines data density as the number of entries in a data matrix divided by the area of the graphic; density still needs to serve legibility.\n\nSmall multiples work like frames in a film. A series of consistent maps shows a Los Angeles pollution model over successive hours. Another sequence follows the age peak of a strong herring cohort through annual catches. Tufte also places distributions from several random samples side by side. Each contains 50 normally distributed observations. Some look as if they have multiple peaks, a reminder that sampling variation can create suggestive shapes.\n\nA repair record arranges car models, years, and trouble spots in a common table. More data alone do not make a good display. Labels, scale, and legibility still matter, and these examples belong to their historical period.",
       "structure": [],
       "estimatedMinutes": 5
     },

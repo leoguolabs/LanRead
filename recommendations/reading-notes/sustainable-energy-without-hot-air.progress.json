@@ -132,14 +132,37 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 40,
+  "readingUnits": 43,
   "guideHashes": {
-    "zh-Hans": "b24d6eb73e9c27e720d018f12afd953b198da03f69e4fa3e3e956f0754f31810",
-    "en": "40a7e3db698f11bc69328c06b312c11b2b27a23ac6520dc9e74b0fdd740f71c6",
-    "ja": "f4d21fff2c83d592b67425806ed2c7de8134e29d775401ce0370ee17925e9614",
-    "ko": "c8648b4f677b9894154652bfc6d3968b2832c852118858827b6352cf5fdf9435",
-    "hi": "d272af8dfb8611c6bb9035d88e1304aec14df969f62966d2f484d89fa4a381d0"
+    "zh-Hans": "e4abbeb3e09e72c0b1bed97dda8512a831b303f5690c9028c520f1b0d6874a12",
+    "en": "01a98bf5f4c978b2c92bcd65efbcb28e8094fca0b85d797d42a1e9f603a7f079",
+    "ja": "139c99fb546f3a9331d13be5399ee37fc8d6ad9f081aa1f446db94831dae738c",
+    "ko": "2eacf4906d56ae3edd461249619813649b39a7c079733404a8d1398825057086",
+    "hi": "35df9a946b3e02d5f44b95d54b41f232083510fa4533208bb739a84fd99c8214"
   },
   "status": "published-locally-and-verified",
-  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 200 chapter pages, web and app API content and SHA-256. No remote deployment."
+  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 200 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-19: Reviewed first three units in five languages against existing notes; units 4–40 remain unreviewed, figures and equations not fully verified.",
+    "2026-12-19: Reviewed units 4–10 in five languages against existing notes; units 11–40 remain unreviewed and figures and equations not fully verified.",
+    "2026-12-19: Reviewed units 11–20 in five languages against existing notes; units 21–40 remain unreviewed, figures and equations not fully verified.",
+    "2026-12-19: Reviewed units 21–30 in five languages against existing notes; units 31–40 remain unreviewed, figures and equations not fully verified.",
+    "2026-12-19: Reviewed units 31–40, completing five-language text review against existing notes; historic estimates, figures, equations and external sources not fully verified.",
+    "2026-12-19: Added five-language preface and reference I–L units using existing notes and representative source checks; historical figures and original data not all independently verified.",
+    "2026-12-20: Replaced overview with attributed MacKay author preface, CC BY-NC-SA 2.0 UK, preserving 2008 historical context. Reviewed five-language 43 units against existing notes, clarified assumptions and cross-checked wind farm, charger and aircraft examples against author website. Local API and hashes verified. Full independent figure, table and derivation checking remains incomplete.",
+    "2026-12-20: Expanded attributed five-language overview using the author’s second preface page under CC BY-NC-SA 2.0 UK, then verified local APIs. All figures/tables/derivations remain incompletely verified."
+  ],
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "summary": "五语补充Kira Hamman的CC BY-NC 4.0书评，保留作者前言的独立来源及许可；为全书主题概览，非逐章介绍。",
+    "source": "https://digitalcommons.usf.edu/numeracy/vol9/iss2/art9/",
+    "limitations": "书中历史估算不视为现状；图表、推导、版本对应及独立母语审校待核；未远程部署。",
+    "guideHashes": {
+      "zh-Hans": "2ca379f9448b5cf1f6c66ee872e5f5f953cda913a2a191df1ad8b2f6af97049c",
+      "en": "90bdd70400275d1abd6ccfbb35fce4c412bc189dd2689ab6727b791c0241df0a",
+      "ja": "73ad5c075f312b8c28dd5f82cbbfbab86711396615fc8f2a3074c38971a7e8ca",
+      "ko": "a1322dd3184780ad8b52a87784f016177fa206692e1b5670f1f9687987ef528c",
+      "hi": "abf4739ee5e7058d7e771cabc225f323a651c833c86689dde64b081f1f6930c5"
+    }
+  }
 }

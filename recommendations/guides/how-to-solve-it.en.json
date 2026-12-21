@@ -74,7 +74,7 @@
         "Draw a diagonal across the floor. Which side of the triangle on the floor is it? What happens when you look up?",
         "If you lower the ceiling until the height is zero, does your formula still give the right distance across the floor?"
       ],
-      "aiNarrative": "The teacher points from a corner of the floor to the opposite corner of the ceiling. There’s an awful lot of air in between. How long is that stretch? The students know how to find a side of a right triangle. So far the drawing doesn’t have a single triangle in it.\n\nDraw a line diagonally across the floor. Down there it’s the hypotenuse. Now let your eye travel up the corner of the room. The very same line is a leg of a second right triangle. Call its length y. Once you have y squared, add the square of the height to get the square of the distance across all that air.\n\nKeep your pencil out. Four wires run from a point on a flagpole at the center of a roof to the four corners. Can you see a little room here? The roof measures 21 yards by 16. The pole is 8 yards tall, but the wires start 2 yards short of the top. Which three lengths go into your formula?",
+      "aiNarrative": "A teacher asks for the distance from one floor corner of a rectangular room to the opposite ceiling corner. The room’s length, width and height are known; the students know right triangles, but first have to find one that helps.\n\nLet the dimensions be a, b and c. The diagonal y across the floor satisfies y² = a² + b². That diagonal and the height c form the legs of another right triangle, so the distance through the room is √(a² + b² + c²).\n\nFor the related flagpole problem, a roof is 21 by 16 yards and a pole at its center is 8 yards tall. A wire runs from a point 2 yards below its top to a roof corner. The horizontal components are half the roof dimensions, 10.5 and 8 yards; its vertical component is 6 yards. The wire is √(10.5² + 8² + 6²) = 14.5 yards long.",
       "estimatedMinutes": 11,
       "structure": []
     },
@@ -93,7 +93,7 @@
         "Rate of rise"
       ],
       "inspectionQuestions": [
-        "In the triangle shown, let just three corners of a square touch the sides. Draw several such squares. What path does the fourth corner trace?",
+        "When constructing a square inscribed in a triangle, how can first placing only three corners on the triangle’s sides help locate the fourth?",
         "Water pours into a cone, point down, at a steady rate. As the surface widens, will the depth go up by the same amount each minute?"
       ],
       "aiNarrative": "A student counts the parallelograms in a drawing. Two. Wait, three. On second thought, two. Pólya is rather pleased with this student.\n\nThe angles to be proved equal lie in different planes. Corresponding rays run parallel in the same direction. The student marks off matching lengths on the rays, completes two triangles and joins corresponding vertices. Two of the quadrilaterals have to be parallelograms, given the facts of the problem and the lengths just marked off. The third looks every bit as convincing. That’s the one still waiting for a proof.\n\nIn another example, the fourth corner of a moving square looked as though it followed a straight line. There the teacher was eager for a guess. By the last example even “How fast is it rising?” deserves a second thought. Are you following the volume of water or the depth? This time both are changing.",
@@ -118,7 +118,7 @@
         "Twice the student asks where to start. Both times the teacher sends the student back to the problem. What’s different the second time?",
         "If your idea gets you only as far as finding an auxiliary quantity, what do you know now that you didn’t know at the start?"
       ],
-      "aiNarrative": "Where do I start? Read the problem, says the teacher. A little later the student asks again. Back to the problem. Remember the list of four steps near the front of the book? In this conversation the first step gets two turns.\n\nFirst get the whole thing clear enough to look away from the page without forgetting what you’re up to. Now take it apart. Put two pieces side by side. Swap one for another. Perhaps you’ve seen those two together somewhere before.\n\nThe nicest moment comes when an idea threatens to peter out halfway through the problem. Pólya hates to see it go to waste. If it really does get you that far, go there. You’ll have a different view of the problem and another chance to spot something familiar. Even a finished page of reasoning invites one more question. Can you cut it down until the clever part shows up at a glance?",
+      "aiNarrative": "Where do I start? Read the problem, says the teacher. A little later the student asks again. Back to the problem. Understanding the problem takes two kinds of attention: first grasp the whole, then examine its conditions.\n\nFirst get the whole thing clear enough to look away from the page without forgetting what you’re up to. Now take it apart. Put two pieces side by side. Swap one for another. Perhaps you’ve seen those two together somewhere before.\n\nThe nicest moment comes when an idea threatens to peter out halfway through the problem. Pólya hates to see it go to waste. If it really does get you that far, go there. You’ll have a different view of the problem and another chance to spot something familiar. Even a finished page of reasoning invites one more question. Can you cut it down until the clever part shows up at a glance?",
       "estimatedMinutes": 5,
       "structure": []
     },
@@ -225,7 +225,7 @@
         "Approximation"
       ],
       "inspectionQuestions": [
-        "Cover the diagram. From △ABC∼△EFG alone, can you name a pair of equal angles and two pairs of corresponding sides?",
+        "Given △ABC∼△EFG, which angles are equal and which sides correspond?",
         "If A implies B and you later establish B, what do you still need to get back to A?"
       ],
       "aiNarrative": "The creek rose overnight. In his mind the man on the bank has already walked across on a fallen tree. Now he looks around. No suitable tree lying across the water, plenty still standing on the bank. How might he get a bridge like that? Only when the bridge is there can he do the very first thing he imagined.\n\nAn equation can have the same twist. Spot 4ˣ and 2ˣ and you might try y=2ˣ. Call the sum of y and its reciprocal z and at last you have a familiar quadratic. The arithmetic runs the other way. Find z first, recover y, then get x. Pólya uses those two orders to explain analysis and synthesis.\n\nChange the job to building a dam and even the question is up for discussion. You’ve allowed for irrigation and power. Can boats still get through? You could always collect another geological report. By the river, the classroom question about using all the data becomes a sharper one. What have we overlooked that could actually change the design?",
@@ -250,7 +250,7 @@
         "Keep the same three lengths and ask for a triangle with those altitudes instead of those sides. Which part of the problem has changed?",
         "Multiply the primes on a finite list and add one. Why must every prime factor of that number be missing from the list?"
       ],
-      "aiNarrative": "Use each digit from 0 to 9 once to write a few whole numbers that add up to 100. Pólya gets to 99. Change the 30 in his sum to 31. There! Except now you’ve used the 1 twice and lost the 0.\n\nWatch for a switch in the assignment. A moment ago we wanted a set of numbers. Now we’d like to show that the two conditions can’t both hold. Pólya starts by giving them both the benefit of the doubt. The digits add to 45. Call the sum of the tens digits t. To make 45 + 9t equal 100, t has to be 55/9. How could adding up digits possibly do that?\n\nWhy go through the argument a second time? This time he salvages a bit of arithmetic that holds whatever total you want. Write those ten digits as one- or two-digit numbers and their sum will be a multiple of nine. There was a clue in that 99 all along.",
+      "aiNarrative": "Use each digit from 0 to 9 once to write a few whole numbers that add up to 100. Pólya gets to 99. Change the 30 in his sum to 31. There! Except now you’ve used the 1 twice and lost the 0.\n\nPólya shifts from finding a set of numbers to proving that the conditions cannot both hold. The smallest three-digit number with distinct digits is 102, already above the target, so only one- and two-digit numbers need consideration. Pólya starts by giving them both the benefit of the doubt. The digits add to 45. Call the sum of the tens digits t. To make 45 + 9t equal 100, t has to be 55/9. How could adding up digits possibly do that?\n\nWhy go through the argument a second time? This time he salvages a bit of arithmetic that holds whatever total you want. Write those ten digits as one- or two-digit numbers and their sum will be a multiple of nine. There was a clue in that 99 all along.",
       "estimatedMinutes": 9,
       "structure": []
     },
@@ -299,7 +299,7 @@
       "structure": []
     },
     {
-      "chapterTitle": "Part IV · Twenty problems to try before you peek",
+      "chapterTitle": "Part IV · Bears, land and page numbers",
       "keySentences": [
         "The bear story ends with a question about color, but the route is the first thing to get straight.",
         "For the three friends sharing a two-seater, divide the trip up to their reunion by who’s in the car at each stage.",
@@ -316,12 +316,12 @@
         "If Bob can leave one of his ten pockets empty, what’s the smallest number of silver dollars he needs for every pocket to hold a different amount?",
         "Turn a cube over in your hands. How will you convince someone that you’ve found every axis of rotation?"
       ],
-      "aiNarrative": "A bear walks a mile south, a mile east and a mile north, arriving exactly where it started. What color is the bear? If you’re already smiling because you know the answer, get a pencil and see if you can join up those three stretches of the walk.\n\nNext, Bob wants to buy a plot of land in the US. Each boundary measures exactly 100 feet. Two run due north and south, the other two due east and west. The bear is long gone. Could you still use that sketch? Pólya gives you even less to go on in his hint for problem two.\n\nThere’s a faded bill for turkeys ahead and a car one seat short. I’m partial to the printer in problem four. He’s used 2,989 digits to number the pages of a hefty book. Try a slim volume of 99 pages first. At what point would you feel ready to take on the big job?",
+      "aiNarrative": "A bear walks one mile south, one east and one north and returns to its starting point. The North Pole gives the familiar geometric answer, associated with a white bear. Pólya also notes routes near the South Pole: the eastward mile can complete a whole circle of latitude before the northward leg returns to the start. Geometric possibilities and the animals actually found there are separate questions.\n\nBob wants a plot in the United States with four 100-foot boundaries, two running north–south and two east–west. In the spherical model, equal east–west sides following parallels require the plot to be centered on the equator, so the plot cannot also be in the United States. A square drawn on a flat page conceals the way circles of latitude change length.\n\nA printer uses 2,989 digits to number a book. Through page 999, one-, two- and three-digit numbers use 9, 180 and 2,700 digits: 2,889 in all. The remaining 100 digits make 25 four-digit page numbers, so the last page is 1,024. Breaking the task into smaller cases makes the larger question manageable.",
       "estimatedMinutes": 8,
       "structure": []
     },
     {
-      "chapterTitle": "Part IV · When you see the key step, close the book",
+      "chapterTitle": "Part IV · From a small case to a general method",
       "keySentences": [
         "An axis can meet the cube’s surface at a vertex, inside an edge or inside a face, a short list you can check for omissions.",
         "Bob doubles back to pick up a friend, so at their reunion compare how far each person has advanced along the road.",
@@ -338,7 +338,7 @@
         "What would have to happen on that mile east for the bear to come back along the very meridian it left on?",
         "Why is the column for paying zero cents full of ones from top to bottom?"
       ],
-      "aiNarrative": "You took the bear to be white and put the starting point at the North Pole. Pólya would like another minute of your time. Make the earth a perfect sphere and the bear a point. Could a mile take you all the way around a tiny circle of latitude? Now how much can you infer from the tracks alone?\n\nSome of the solutions are as good a place to stop and think as the questions. Take the regular hexagon cut into little triangles. Count three sides for every triangle. Now trace the perimeter in one color and the interior edges in another. Which lines did you just count twice?\n\nTurn to the table for making change. Remember how coy Pólya was about that letter E in the hint? Now you see rows A through E, each admitting one more kind of coin. He gives you the number of ways to change a dollar but runs the table only to fifty cents. Cover the total and see if you can meet him at a dollar.",
+      "aiNarrative": "You took the bear to be white and put the starting point at the North Pole. Pólya would like another minute of your time. Make the earth a perfect sphere and the bear a point. Could a mile take you all the way around a tiny circle of latitude? Now how much can you infer from the tracks alone?\n\nSome of the solutions are as good a place to stop and think as the questions. Take the regular hexagon cut into little triangles. Count three sides for every triangle. Now trace the perimeter in one color and the interior edges in another. Which lines did you just count twice?\n\nTo count ways of making change, build a table by denomination: start with one kind of coin, then add another at each row. For a given amount, separate combinations that use no coin of the new denomination from those that use at least one; the latter can be calculated from a smaller amount already in the table. Pólya’s table runs only through fifty cents, while the book separately gives 292 combinations for one dollar, so the table itself does not show every step up to that total.",
       "estimatedMinutes": 11,
       "structure": []
     }

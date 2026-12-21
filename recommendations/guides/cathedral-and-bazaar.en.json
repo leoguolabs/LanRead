@@ -13,6 +13,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Forewords: Why care about open source?",
+      "keywords": [
+        "user control",
+        "open development",
+        "peer review"
+      ],
+      "inspectionQuestions": [
+        "How can access to source change the relationship between users and suppliers?",
+        "Why does Raymond describe the essays as a continuing discussion?"
+      ],
+      "keySentences": [
+        "Bob Young connects access to source with user control over technology.",
+        "Raymond argues that open development and distributed review can improve software.",
+        "The essays evolved through feedback, with additions to the 2001 revised edition."
+      ],
+      "aiNarrative": "When a supplier controls what users can inspect or change, who controls the technology? In the foreword, Bob Young argues that access to source gives users more choice. He also expects companies offering open-source tools to develop workable business models.\n\nEric Raymond’s preface introduces another idea: an open development process can invite distributed participants to find problems and propose improvements. He argues that this can reduce costs and improve quality. The outcome is not guaranteed for every project.\n\nThe essays first appeared online and changed through comments and corrections. The 2001 revision added discussion of forks, deadlines, developer motivation and growth in the fetchmail project. Its business claims and forecasts belong to that historical moment.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
       "chapterTitle": "A Brief History of Hackerdom",
       "structure": [],
       "keySentences": [
@@ -31,7 +51,7 @@
         "How do you share a program with a school that owns a different kind of computer?",
         "Once the program gets there, how do the two groups stay in touch about the next version?"
       ],
-      "aiNarrative": "Suppose you’ve written something handy on a PDP at MIT. Somebody else can sit down at the same machine and try it. Now try getting it into the hands of a friend at another university. Even if you can send a copy, what kind of computer is waiting at the other end?\n\nKeep those two machine rooms in mind as you read about Unix and C. How much of your work can make the move? With ARPAnet, UUCP and Usenet there’s another question. If your friend improves the program, how easily can the two of you talk it over? The jargon and habits of a small circle of people get to travel too.\n\nITS fades, GNU gets under way and commercial Unix splinters. By the time Linux starts turning out releases in quick succession, more people have computers of their own and a way to get online. Raymond was there. What might somebody who worked for a commercial Unix vendor want to add to his account?",
+      "aiNarrative": "Suppose you’ve written something handy on a PDP at MIT. Somebody else can sit down at the same machine and try it. Now try getting it into the hands of a friend at another university. Even if you can send a copy, what kind of computer is waiting at the other end?\n\nUnix and C made it easier to carry programs between machines. ARPAnet, UUCP and Usenet gave distant programmers ways to exchange code and discuss improvements. The jargon and habits of a small circle of people get to travel too.\n\nITS fades, GNU gets under way and commercial Unix splinters. By the time Linux starts turning out releases in quick succession, more people have computers of their own and a way to get online. Raymond was there. What might somebody who worked for a commercial Unix vendor want to add to his account?",
       "estimatedMinutes": 4
     },
     {
@@ -53,7 +73,7 @@
         "Does the program that picks up your messages have to put them in your mailbox too?",
         "If nobody else can get the first version running, who can help find its bugs on opening day?"
       ],
-      "aiNarrative": "Raymond wanted to collect his mail. He took over a program called popclient and built up a list of people willing to try his changes and write back. With releases going out so often, somebody who’d just complained about a problem could try the fix while the details were still fresh.\n\nOne of the best suggestions concerned what happened after pickup. Why not forward the messages over SMTP to a server that already knew how to deliver them? It sounds like one more thing for fetchmail to do. It let Raymond drop several awkward ways of handling delivery inside fetchmail.\n\nRead the discussion of Mozilla at the end of the essay while that small triumph is fresh in your mind. A newcomer spends the afternoon struggling to build a working copy. Another gets it running but has no idea what the project needs next. Who’s going to make the first useful suggestion?",
+      "aiNarrative": "Raymond wanted to collect his mail. He took over a program called popclient and built up a list of people willing to try his changes and write back. With releases going out so often, somebody who’d just complained about a problem could try the fix while the details were still fresh.\n\nOne of the best suggestions concerned what happened after pickup. Why not forward the messages over SMTP to a server that already knew how to deliver them? It sounds like one more thing for fetchmail to do. It let Raymond drop several awkward ways of handling delivery inside fetchmail.\n\nMozilla’s early difficulties show another side of the story. A newcomer spends the afternoon struggling to build a working copy. Another gets it running but has no idea what the project needs next. Who’s going to make the first useful suggestion?",
       "estimatedMinutes": 4
     },
     {
@@ -83,7 +103,7 @@
       "structure": [],
       "keySentences": [
         "An extra user of a program consumes very different resources from an extra cow on a pasture.",
-        "Look for shared costs in the Apache case and the risk of losing maintenance support in the Cisco case.",
+        "Apache illustrates shared maintenance costs; Cisco illustrates the risk of losing maintenance support.",
         "Services and hardware can pay bills even when the code brings in little money directly."
       ],
       "keywords": [
@@ -97,7 +117,7 @@
         "If five companies need the same fix, who has the strongest reason to share it first?",
         "Which parts of a game are worth keeping secret on launch day? What about a few years later?"
       ],
-      "aiNarrative": "Imagine your employer pays you to fix a bug. A new release arrives. You have to go over your local changes again. Next year, same job. Getting the original project to accept your patch might be worth a few extra emails today just to save yourself that annual chore.\n\nThat saving belongs on the use side of Raymond’s ledger. Even a program that never sells a copy can be worth funding to the businesses that depend on it. As you read about Apache and Cisco, ask which bills the participants can share and which risks they can spread around.\n\nFor the game Doom, add a column for the date. How much is an early technical advantage worth several years after launch? Set the calendar back to 1999–2001 and you can begin to see where Raymond is describing a business that already exists and where he’s placing a bet.",
+      "aiNarrative": "Imagine your employer pays you to fix a bug. A new release arrives. You have to go over your local changes again. Next year, same job. Getting the original project to accept your patch might be worth a few extra emails today just to save yourself that annual chore.\n\nThat saving belongs on the use side of Raymond’s ledger. Even a program that never sells a copy can be worth funding to the businesses that depend on it. His Apache example concerns shared maintenance costs; the Cisco example considers the risk of losing maintenance support.\n\nDoom brings time into the calculation: technology that offers a competitive advantage at launch may be less valuable to keep secret years later. Raymond’s assessment belongs to the business debates of 1999–2001.",
       "estimatedMinutes": 4
     },
     {
@@ -119,7 +139,7 @@
         "Who might give you another two minutes in a meeting if you changed the name of the idea?",
         "To test a forecast about the desktop, would you look at sales figures or sit down beside a first-time user?"
       ],
-      "aiNarrative": "The narrator of the earlier essays walks onstage. First Linux changes Raymond’s ideas about how to write software. Then, as he remembers it, his articles and talks work their way into discussions at Netscape about releasing source code.\n\nIn 1998 the campaign gets a name, “open source.” Try preparing two talks. One is for a manager worried about costs. The other is for a developer with half a day free at the weekend. How much of the first talk can you use again? When will you have to open the program and show somebody around?\n\nReporters were listening and vendors were lining up. Mozilla still had trouble bringing people into the work. By the end of the essay Raymond is looking ahead to the fortunes of Linux and Windows on ordinary desktops. Give those predictions a column of their own, away from the events he remembers.",
+      "aiNarrative": "The narrator of the earlier essays walks onstage. First Linux changes Raymond’s ideas about how to write software. Then, as he remembers it, his articles and talks work their way into discussions at Netscape about releasing source code.\n\nIn 1998 Raymond and his colleagues adopted the name “open source” to reach business leaders, the media and developers. Defining the term and exploring a certification mark were part of that effort.\n\nReporters and vendors took notice, but Mozilla still struggled to bring outsiders into the work. Raymond’s optimistic predictions about Linux and Windows on ordinary desktops reflect his outlook around 2001.",
       "estimatedMinutes": 4
     },
     {
@@ -141,7 +161,7 @@
         "Who can get today’s correction to someone who bought the book yesterday?",
         "If there will never be another edition, what would a permanent team of proofreaders be able to do?"
       ],
-      "aiNarrative": "A reader writes tonight to tell you there’s a typo in your book. Easy enough to change the file. What about the copies packed in boxes and shipped to the bookshops? And the one that went home in a schoolbag yesterday?\n\nRaymond looks past software to music, books, hardware and even politics. Back in the fetchmail story, somebody using the program today might send a useful report tomorrow. As long as somebody maintains the software, there’s a chance for that exchange to keep going.\n\nChange the work and the answers change. Who can revise it? How will the revision get to people? Will anybody still be working on it in two years? The afterword is short. For now, the case Raymond is prepared to make in public concerns the trade he knows firsthand.",
+      "aiNarrative": "A reader writes tonight to tell you there’s a typo in your book. Easy enough to change the file. What about the copies packed in boxes and shipped to the bookshops? And the one that went home in a schoolbag yesterday?\n\nRaymond considers music, books, hardware and even politics. A fetchmail user can report a problem and later receive a fix; continued maintenance allows that exchange to recur.\n\nChange the work and the answers change. Who can revise it? How will the revision get to people? Will anybody still be working on it in two years? The afterword is short. For now, the case Raymond is prepared to make in public concerns the trade he knows firsthand.",
       "estimatedMinutes": 4
     },
     {
@@ -150,7 +170,7 @@
       "keySentences": [
         "Raymond expects peers to recognize you by the problems you’ve solved.",
         "Writing a familiar program in a different language can show you which habits you’ve been taking for granted.",
-        "Leave the risky joke in the question-and-answer section on the page. Following it could cost you data."
+        "A joke in the book’s question-and-answer section could lead to data loss if followed."
       ],
       "keywords": [
         "Reading code",
@@ -163,7 +183,7 @@
         "Where would you record the contribution of someone who saves a hundred beginners the same wasted afternoon?",
         "Which exercises can you still do once you put away the shopping list from 2001?"
       ],
-      "aiNarrative": "A newcomer spends an afternoon stuck on one page of the manual. Eventually the missing condition dawns on them. Add it to the instructions and the next hundred people may sail straight through. Has the newcomer contributed to the project? Raymond has no trouble answering that one.\n\nHis apprenticeship involves reading other people’s programs, writing your own and trying your hand at more than one language. Pick a passage of code you think you know well and try explaining why it works that way. You’ll soon have something new to learn.\n\nSome people get the tests running. Others keep the machinery the whole group depends on in working order. Count those jobs and there are quite a few ways in. The specific equipment and operating-system recommendations date from 2001.",
+      "aiNarrative": "A newcomer spends an afternoon stuck on one page of the manual. Eventually the missing condition dawns on them. Add it to the instructions and the next hundred people may sail straight through. Has the newcomer contributed to the project? Raymond has no trouble answering that one.\n\nRaymond recommends reading other people’s programs, writing your own and learning more than one language. He also values testing, documentation and maintaining shared infrastructure.\n\nSome people get the tests running. Others keep the machinery the whole group depends on in working order. Count those jobs and there are quite a few ways in. The specific equipment and operating-system recommendations date from 2001.",
       "estimatedMinutes": 4
     },
     {
@@ -183,9 +203,9 @@
       ],
       "inspectionQuestions": [
         "Would you count people waiting for news of a release alongside people writing the next one?",
-        "If old addresses get cleared out twice a year, on what day will those subscribers appear to leave?"
+        "If stale addresses are removed only every six months, how might recorded departure dates differ from when the addresses actually stopped working?"
       ],
-      "aiNarrative": "It takes seconds to add an address to a mailing list. Does this person want to work on fetchmail or just hear about the next release? Before the split, you can stare at the total all day and be none the wiser.\n\nFind 4.3.0 and move your finger to the right. The total climbs in something close to a straight line, yet the developer list levels off. It’s the announcement list that keeps growing. On the other graph the code is growing more slowly too.\n\nThere’s an early peak even the man who drew the graph would like you to treat with caution. A backlog of stale addresses might put a hump in the curve. Raymond can only estimate how many people left. Turn back to the bustle of the bazaar with that quieter page in mind.",
+      "aiNarrative": "It takes seconds to add an address to a mailing list. Does this person want to work on fetchmail or just hear about the next release? Before the split, you can stare at the total all day and be none the wiser.\n\nRaymond’s recorded total subscriptions rise roughly linearly. After the lists split and version 4.3.0, the developer list is broadly stable while the announcement list keeps growing; code size also grows more slowly. More subscribers do not necessarily mean contributors are increasing at the same rate.\n\nRaymond cautions that an early peak may reflect delayed removal of stale addresses: an address can stop working well before the cleanup reduces the recorded count. His estimate of departures is approximate. These figures add context to his account of public collaboration, but subscriber counts and lines of code alone cannot prove that open development caused the project’s success.",
       "estimatedMinutes": 4
     }
   ]

@@ -12,6 +12,66 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "New Millennium Edition preface · Kip Thorne",
+      "aiNarrative": "Kip Thorne tells how the lectures acquired a new electronic foundation: the text and equations were converted to LaTeX and the figures redrawn. The work made corrections easier and supported electronic editions with scalable material and supplementary recordings.\n\nHe recounts the history of corrections: a 2005 edition addressed about 200 errors, while the first New Millennium printing incorporated another 885 previously vetted corrections. He gives the example of a missing condition in an electrostatics statement to show why a seemingly small omission can matter.\n\nThorne also contacted 17 former students in 2005. Many remembered the lectures warmly, while some recalled difficulty with homework and a lack of connected study materials. This small, retrospective selection gives individual memories, not a definitive measurement of the course’s effectiveness.",
+      "keySentences": [
+        "The new edition combined a reworked electronic manuscript with corrections.",
+        "Reader reports and expert scrutiny contributed to the errata effort.",
+        "Thorne’s retrospective conversations were a small, nonrepresentative selection."
+      ],
+      "keywords": [
+        "new edition",
+        "errata",
+        "student recollections"
+      ],
+      "inspectionQuestions": [
+        "Why did converting the lectures to an electronic manuscript matter?",
+        "What can and cannot be inferred from Thorne’s conversations with former students?"
+      ],
+      "structure": [],
+      "estimatedMinutes": 8
+    },
+    {
+      "chapterTitle": "Feynman’s Preface · An experiment in teaching",
+      "aiNarrative": "The lectures grew out of an experiment at Caltech: could an introductory course keep students excited about physics? Around 180 students heard two lectures a week, then met in smaller groups with teaching assistants and attended a weekly laboratory. The book contains edited lectures, not the whole course.\n\nFeynman aimed high, offering applications and side paths for advanced students while hoping that everyone could find a central thread. He tried to distinguish ideas that followed from earlier arguments from genuinely new assumptions. Quantum mechanics was introduced without first requiring partial differential equations.\n\nHis verdict was mixed. He thought many students had struggled and regretted the limited feedback he received; a smaller group, he believed, had thrived. He wanted better problems and saw discussion between student and teacher as central to learning. This is his own assessment, dated June 1963.",
+      "keySentences": [
+        "The published lectures were only one part of a course that also included small-group sessions and laboratory work.",
+        "Feynman sought both a central thread and challenging extensions, while distinguishing deduction from new assumptions.",
+        "His assessment combined concern for struggling students with praise for a smaller engaged group."
+      ],
+      "keywords": [
+        "introductory physics",
+        "course experiment",
+        "student feedback"
+      ],
+      "inspectionQuestions": [
+        "Why did Feynman design the lectures for students at different levels?",
+        "What led him to question the experiment’s success?"
+      ],
+      "structure": [],
+      "estimatedMinutes": 8
+    },
+    {
+      "chapterTitle": "Volume I foreword · Robert Leighton",
+      "aiNarrative": "Robert Leighton describes the redesign of Caltech’s introductory physics course. Faculty wanted to use students’ stronger mathematical preparation and introduce more modern physics; they planned the course around lectures rather than starting with a replacement textbook.\n\nMatthew Sands proposed that Feynman deliver the lectures and that recordings become a text. Turning transcripts into readable, technically sound material proved much harder than expected: Leighton describes a substantial editing effort and a decision to publish a preliminary version promptly.\n\nThe course also needed exercises and laboratory work. Leighton describes separately issued exercises intended for revision and new experiments, including low-friction air-bearing equipment for motion. His July 1963 foreword presents these as work still developing.",
+      "keySentences": [
+        "Sands proposed recording Feynman’s lectures and editing them into a text.",
+        "The editorial work was more demanding than initially expected.",
+        "Exercises and experiments were being developed alongside the lectures."
+      ],
+      "keywords": [
+        "course redesign",
+        "lecture transcription",
+        "laboratory work"
+      ],
+      "inspectionQuestions": [
+        "Why did the editors build the course around lectures?",
+        "What did producing the book require beyond recording Feynman?"
+      ],
+      "structure": [],
+      "estimatedMinutes": 8
+    },
+    {
       "chapterTitle": "Volume I, Chapter 1 · Atoms in a drop of water",
       "aiNarrative": "If you could pass only one sentence to a future generation, what would you choose? Feynman picks the idea that everything is made of atoms in perpetual motion. Before memorizing it, picture the molecules in a drop of water: they crowd together and attract one another, yet resist being pushed too close. Heat the water and their motion becomes more vigorous.\n\nThe surface is busier than it looks, too. Some molecules escape into the air. Others return. When the two flows balance, the water level can stay steady even though the traffic never stops. Departing molecules tend to carry away more energy, helping explain why evaporation cools.\n\nFeynman follows the same atomic picture into dissolving salt, combustion and the scent of a flower. It is not an answer sheet sealed against revision: scientists build approximations and test them with finer experiments. Watch how one small idea earns its keep across very different scenes.",
       "keySentences": [
@@ -48,7 +108,7 @@
       ],
       "inspectionQuestions": [
         "How can watching a chess game help explain how scientists test a proposed law?",
-        "Why does a quantum prediction often describe probabilities?"
+        "What form do predictions take at the quantum scale?"
       ],
       "structure": [],
       "estimatedMinutes": 15
@@ -118,7 +178,7 @@
     },
     {
       "chapterTitle": "Volume I, Chapter 6: Probability",
-      "aiNarrative": "Toss a coin several times. An even split may be the most likely single count, but that does not promise every experiment will produce it. Feynman counts sequences and uses their number to introduce the binomial distribution under assumptions about the tosses.\n\nNow imagine steps chosen independently to the left or right. Across many walks the mean displacement can be zero, while the mean squared displacement grows with the number of steps. “Zero on average” does not mean each walker stays at the starting point.\n\nThe chapter moves from discrete outcomes to probability densities and the probability of intervals, then to diffusion and quantum uncertainty. Feynman presents a way to think about quantum probability. Readers should not assume all interpretations of quantum mechanics give the same account.",
+      "aiNarrative": "Toss a fair coin independently several times. An even split may be the most likely single count, but that does not promise every experiment will produce it. Feynman counts sequences and uses their number to introduce the binomial distribution under assumptions about the tosses.\n\nNow imagine steps chosen independently, with equal probabilities of moving left or right. Across many walks the mean displacement can be zero, while the mean squared displacement grows with the number of steps. “Zero on average” does not mean each walker stays at the starting point.\n\nThe chapter moves from discrete outcomes to probability densities and the probability of intervals, then to diffusion and quantum uncertainty. Feynman presents a way to think about quantum probability. Readers should not assume all interpretations of quantum mechanics give the same account.",
       "keySentences": [
         "The binomial model counts possible sequences under specified assumptions.",
         "An unbiased random walk can have zero mean displacement and increasing mean squared displacement.",
@@ -286,7 +346,7 @@
     },
     {
       "chapterTitle": "Volume I, Chapter 14: More on Work and Potential Energy",
-      "aiNarrative": "Holding a heavy bag can feel exhausting even when the bag does not move. Physical work depends on force and displacement, so the experience of effort and the work done on the bag are different questions. An ideal fixed frictionless constraint similarly does no work along the allowed motion.\n\nFor conservative forces, potential energy tracks work between positions and its zero can be chosen freely. Springs, gravity and an idealized escape calculation give the idea different settings. The force can be related back to how the potential changes with position.\n\nFriction changes the bookkeeping: internal energy must be included rather than treating mechanical energy alone as conserved. The lecture’s broad statements about all fundamental forces and muscle physiology reflect simplifications of its period, not conclusions this guide extends to every case.",
+      "aiNarrative": "Holding a heavy bag can feel exhausting even when the bag does not move. Physical work depends on force and displacement, so the experience of effort and the work done on the bag are different questions. An ideal fixed frictionless constraint similarly does no work along the allowed motion.\n\nFor conservative forces, potential energy tracks work between positions and its zero can be chosen freely. Springs, gravity and an idealized escape calculation give the idea different settings. The force can be related back to how the potential changes with position.\n\nFriction changes the bookkeeping: internal energy must be included rather than treating mechanical energy alone as conserved. The lecture’s broad claims about all fundamental forces and muscle physiology are historical simplifications and should not be assumed to apply in every case.",
       "keySentences": [
         "An ideal fixed frictionless constraint does no work along the allowed displacement.",
         "Potential energy for a conservative force is defined up to an additive constant.",
@@ -811,7 +871,7 @@
     },
     {
       "chapterTitle": "Volume I, Chapter 39: The Kinetic Theory of Gases",
-      "aiNarrative": "Gas pushes on a piston because molecules transfer momentum when they collide with it. Feynman connects that microscopic motion with pressure and average translational kinetic energy in an isotropic ideal-gas model. A fluctuating piston also makes equilibrium a dynamic picture.\n\nSlow insulated compression leads to a relation between pressure and volume under the model’s equilibrium and heat-capacity assumptions. The lecture compares a photon gas, whose pressure–energy relation differs. Choosing a temperature scale then connects the discussion with the ideal gas law.\n\nThe classical sharing of energy among motions is an approximation. Internal molecular modes can require quantum treatment, especially when temperature changes. The derivations and figures have not been independently checked here, so follow the physical assumptions rather than treating the relations as universal.",
+      "aiNarrative": "Gas pushes on a piston because molecules transfer momentum when they collide with it. Feynman connects that microscopic motion with pressure and average translational kinetic energy in an isotropic ideal-gas model. A fluctuating piston also makes equilibrium a dynamic picture.\n\nSlow insulated compression leads to a relation between pressure and volume under the model’s equilibrium and heat-capacity assumptions. The lecture compares a photon gas, whose pressure–energy relation differs. Choosing a temperature scale then connects the discussion with the ideal gas law.\n\nThe classical sharing of energy among motions is an approximation. Internal molecular modes can require quantum treatment, especially when temperature changes. These relations depend on their physical assumptions and should not be treated as universal.",
       "keySentences": [
         "Gas pressure is related to momentum transferred by molecules to a surface.",
         "The ideal-gas and adiabatic relations rely on stated equilibrium and model assumptions.",
@@ -898,7 +958,7 @@
       "aiNarrative": "Molecules move randomly, collide and travel a characteristic distance between collisions. Add a small external force and their random motion can acquire an average drift. Feynman builds approximate descriptions of conductivity and diffusion from that picture.\n\nThe timing of collisions matters. Replacing every unequal waiting time with the same average can introduce a misleading factor, and the time between collisions is not automatically the same as momentum-relaxation time. A concentration gradient also drives diffusion, while drift and diffusion can balance at equilibrium.\n\nThe chapter’s estimate that thermal conductivity can be roughly independent of gas density has a condition: the mean free path must remain small compared with the vessel. Constant collision rates and linear response are model assumptions, not rules for every gas in every regime.",
       "keySentences": [
         "Random collisions and a small drift can be combined in a near-equilibrium model.",
-        "Collision time and momentum-relaxation time are distinct.",
+        "Collision time and momentum-relaxation time need not be the same.",
         "The diffusion and conductivity arguments depend on the model’s assumptions."
       ],
       "keywords": [
@@ -1104,8 +1164,28 @@
       "estimatedMinutes": 15
     },
     {
+      "chapterTitle": "Volume II foreword · Matthew Sands",
+      "aiNarrative": "Sands describes a course with two aims: to present electricity and magnetism from early discoveries through Maxwell’s synthesis and unresolved questions, and to build a mathematical foundation for field theory through vector calculus. Similar equations, he notes, can describe different physical problems.\n\nTwo chapters each on elasticity and fluid flow follow, moving from basic applications to a broader view. The quantum lectures belong to Volume III; Sands says these four chapters are not necessary preparation for it.\n\nThe book is more than a transcript. Some lectures needed minor changes, others extensive rearrangement or additions, with Feynman helping throughout. This is Sands’s account of the course and editorial work from March 1964.",
+      "keySentences": [
+        "The course joined electromagnetic phenomena with mathematical methods for fields.",
+        "Sands did not regard the elasticity and fluid chapters as prerequisites for Volume III.",
+        "Editors rearranged or supplemented some lectures."
+      ],
+      "keywords": [
+        "electromagnetism",
+        "vector fields",
+        "lecture editing"
+      ],
+      "inspectionQuestions": [
+        "What two aims did Sands identify for the electromagnetism course?",
+        "Why did preparing the book require more than transcription?"
+      ],
+      "structure": [],
+      "estimatedMinutes": 8
+    },
+    {
       "chapterTitle": "Volume II, Chapter 1 · Invisible electromagnetic forces",
-      "aiNarrative": "Sitting in a chair, you probably do not think about the enormous amount of electric charge in your body and the chair. Positive and negative contributions almost cancel on a large scale, sparing everyday life from immense forces; the interactions that remain still help bind matter together. Feynman opens the second volume with this balance.\n\nHe asks us to assign two quantities to every point in space: an electric field and a magnetic field. Field lines in a diagram are aids to thought, not tiny physical wires. Fields from multiple sources can be added, and charges and currents respond to the result. The question becomes less ‘how does a distant thing pull me?’ and more ‘what is the field here?’\n\nWhen a capacitor charges, charges move in its wires while the electric field between its plates changes in time. Maxwell included that changing field in the laws, completing an essential part of the connection between electricity and magnetism and making room for electromagnetic waves. Feynman also connects magnetism with relative motion; keep an eye on the difference between a helpful picture and a testable relation.",
+      "aiNarrative": "Sitting in a chair, you probably do not think about the enormous amount of electric charge in your body and the chair. Positive and negative contributions almost cancel on a large scale, sparing everyday life from immense forces; the interactions that remain still help bind matter together. Feynman opens the second volume with this balance.\n\nHe asks us to assign two quantities to every point in space: an electric field and a magnetic field. Field lines in a diagram are aids to thought, not tiny physical wires. Fields from multiple sources can be added, and charges and currents respond to the result. The question becomes less ‘how does a distant thing pull me?’ and more ‘what is the field here?’\n\nWhen a capacitor charges, charges move in its wires while the electric field between its plates changes in time. Maxwell included that changing field in the laws, completing an essential part of the connection between electricity and magnetism and making room for electromagnetic waves. Feynman also connects magnetism with relative motion.\n\nThe same closed loop can bound different surfaces: one cuts through the wire and carries conduction current, while another passes through the gap and carries none. The magnetic circulation cannot depend on that choice; the changing electric-flux term makes the two accounts consistent.",
       "keySentences": [
         "Positive and negative charges in ordinary matter largely cancel, while residual electromagnetic interactions still shape matter.",
         "Electric and magnetic fields assign quantities throughout space and can be combined by superposition.",
@@ -1126,7 +1206,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 2 · Looking at fields with calculus",
-      "aiNarrative": "Mark the temperature at every point in a room and you have a scalar field; draw the direction and strength of heat flow and you have a vector field. The gradient points in the direction of the steepest temperature increase, while heat ordinarily flows downhill. Two arrows pointing in opposite directions help keep the quantities distinct.\n\nFeynman next introduces divergence and curl. The first describes a local tendency for flow outward; the second describes local circulation. Apply these tools to electric and magnetic fields and Maxwell’s equations can be written as relationships at each point in space.\n\nThe symbols may look like a new language, but they serve a concrete question: given a field, what can we say about its behavior nearby? Some claims that move from local properties to global ones require attention to the shape of the region, including holes. Do not just memorize the formula; notice where it applies.",
+      "aiNarrative": "Mark the temperature at every point in a room and you have a scalar field; draw the direction and strength of heat flow and you have a vector field. The gradient points in the direction of the steepest temperature increase, while heat ordinarily flows downhill. Two arrows pointing in opposite directions help keep the quantities distinct.\n\nFeynman next introduces divergence and curl. The first describes a local tendency for flow outward; the second describes local circulation. Apply these tools to electric and magnetic fields and Maxwell’s equations can be written as relationships at each point in space.\n\nThe symbols may look like a new language, but they serve a concrete question: given a field, what can we say about its behavior nearby? Some claims that move from local properties to global ones require attention to the shape of the region, including holes.",
       "keySentences": [
         "Temperature can be a scalar field, while heat flow is a directional vector field.",
         "Gradient, divergence and curl describe different local changes in fields.",
@@ -1147,7 +1227,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 3 · Why the boundaries of little cells disappear",
-      "aiNarrative": "Divide a region into many little cells. Two neighbors share a face: what flows outward from one flows inward to the other. Add all their accounts and the internal faces cancel in pairs, leaving the outer boundary. Feynman uses this picture to bridge local change and total flux.\n\nGauss’s theorem relates the total flux through a closed surface to the integral of divergence inside. Stokes’ theorem brings the curl over a surface together with circulation around its boundary. Both require consistent choices of orientation; otherwise the signs will not add correctly.\n\nThese are more than tricks for rearranging symbols. Combine local conservation of heat with a conduction law and a heat-diffusion equation follows. Integrating a gradient along a path gives the endpoint difference; working backward from a local condition to path independence across a whole region also requires care about its shape, including possible holes.",
+      "aiNarrative": "Divide a region into many little cells. Two neighbors share a face: what flows outward from one flows inward to the other. Add all their accounts and the internal faces cancel in pairs, leaving the outer boundary. Feynman uses this picture to bridge local change and total flux.\n\nGauss’s theorem relates the total flux through a closed surface to the integral of divergence inside. Stokes’ theorem brings the curl over a surface together with circulation around its boundary. Both require consistent choices of orientation; otherwise the signs will not add correctly.\n\nThese are more than tricks for rearranging symbols. In a model with constant thermal conductivity and heat capacity, combine local heat conservation with a conduction law to obtain a heat-diffusion equation. Integrating a gradient along a path gives the endpoint difference; working backward from a local condition to path independence across a whole region also requires care about its shape, including possible holes.",
       "keySentences": [
         "Integrating a gradient along a path gives the scalar’s difference between the endpoints.",
         "Gauss’s theorem relates flux through a closed surface to divergence inside it.",
@@ -1210,7 +1290,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 6 · Image charges and sharp conductors",
-      "aiNarrative": "Bring a positive charge near an ideal, infinite grounded conducting plane and charges on the metal redistribute. Tracking that distribution directly is awkward. Feynman offers a beautiful substitute calculation: put a fictitious negative charge on the other side, chosen so that the potential at the metal satisfies the boundary condition. For the field outside, this image stands in for the complicated distribution; it is not an actual charge placed behind the plate.\n\nBefore that, he examines a dipole made from opposite charges. Far away, their effects partly cancel and the potential falls off faster than for one charge. A water molecule has a permanent electric dipole moment; a symmetric carbon dioxide molecule has no net dipole moment, though higher-order charge structure can remain.\n\nThe chapter also visits parallel-plate capacitors and sharp conductors. How does bringing the plates closer change the relation between stored charge and voltage? Why can the field become strong near a tip? Ideal formulas make the calculation manageable; the actual field near an edge reminds us that geometry remains part of the answer.",
+      "aiNarrative": "Bring a positive charge near an ideal, infinite grounded conducting plane and charges on the metal redistribute. Tracking that distribution directly is awkward. Feynman offers a beautiful substitute calculation: put a fictitious negative charge on the other side, chosen so that the potential at the metal satisfies the boundary condition. For the field outside, this image stands in for the complicated distribution; it is not an actual charge placed behind the plate.\n\nBefore that, he examines a dipole made from opposite charges. Far away, their effects partly cancel and the potential falls off faster than for one charge. A water molecule has a permanent electric dipole moment; a symmetric carbon dioxide molecule has no net dipole moment, though higher-order charge structure can remain.\n\nThe chapter also visits parallel-plate capacitors and sharp conductors. With fixed plate area and dielectric, and ignoring edge effects, bringing the plates closer increases capacitance; at fixed voltage they can store more charge. Why can the field become strong near a tip? Ideal formulas make the calculation manageable; the actual field near an edge reminds us that geometry remains part of the answer.",
       "keySentences": [
         "The potential of an oppositely charged dipole decreases faster with distance than that of a single point charge.",
         "An image charge is a boundary-condition calculation device; induced charge on the conductor is the physical distribution.",
@@ -1231,7 +1311,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 7 · Grids and salt water in an electric field",
-      "aiNarrative": "How much charge appears on a conductor’s surface may be exactly what we are trying to find. Feynman turns the electrostatic problem into a boundary-value problem: first ask what the potential must do at the boundary, then find a solution that fits. In two dimensions, complex functions can also generate families of equipotential and field lines that meet at right angles.\n\nMove to a plasma and displace its lighter electrons together. The electric field pulls them back; they can overshoot equilibrium and produce a collective oscillation. The prediction rests on a simplified model, not a complete description of every plasma.\n\nNow put a charged object in an electrolyte. Nearby ions redistribute in response to its potential, and that redistribution changes the potential in turn; the two must fit together. In the small-potential approximation, the influence decreases over a Debye length. The chapter also examines a periodic metal grid: move away from it and fine spatial variations fade, making the shielding easier to understand.",
+      "aiNarrative": "How much charge appears on a conductor’s surface may be exactly what we are trying to find. Feynman turns the electrostatic problem into a boundary-value problem: first ask what the potential must do at the boundary, then find a solution that fits. In two dimensions, complex functions can also generate families of equipotential and field lines that meet at right angles.\n\nMove to a plasma and displace its lighter electrons together. The electric field pulls them back; they can overshoot equilibrium and produce a collective oscillation. The prediction rests on a simplified model, not a complete description of every plasma.\n\nNow put a charged object in an electrolyte. Nearby ions redistribute in response to its potential, and that redistribution changes the potential in turn; the two must fit together. In the small-potential approximation, the influence decreases over a Debye length. The chapter also examines a periodic metal grid: move away from it and fine spatial variations fade, making the shielding easier to understand.\n\nIn the ideal model of infinitely long, equally spaced parallel wires, the periodic variation above the grid separates into harmonics. Those variations decay with distance; a uniform field component can remain.",
       "keySentences": [
         "When induced surface charge is unknown, electric fields often require a boundary-value solution.",
         "In a simple plasma, electron displacement and a restoring electric force can produce collective oscillations.",
@@ -1294,7 +1374,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 10 · Why a comb can pick up paper",
-      "aiNarrative": "Bring a charged comb near a small piece of paper and the paper can jump toward it, although it has no net charge. The field slightly displaces positive and negative charge within the paper. The near and far sides experience different forces in the nonuniform field, allowing a net attraction. The familiar trick gives polarization a picture you can hold in mind.\n\nInsert an insulating material into a capacitor and its bound charges shift too, changing the field between the plates. Feynman describes polarization as electric dipole moment per unit volume and distinguishes free charge from charge associated with polarization. A uniformly polarized material can have bound surface charge; when polarization varies, bound charge can also appear inside.\n\nThese distinctions help organize the equations using electric displacement. But a material’s response is not always a fixed multiple of the field: it can depend on field strength or frequency. The discussion of a dielectric being pulled into a capacitor also assumes particular conditions. Check those conditions before carrying the result to a different material or environment.",
+      "aiNarrative": "Bring a charged comb near a small piece of paper and the paper can jump toward it, although it has no net charge. The field slightly displaces positive and negative charge within the paper. The near and far sides experience different forces in the nonuniform field, allowing a net attraction. The familiar trick gives polarization a picture you can hold in mind.\n\nInsert an insulating material into a capacitor and its bound charges shift too, changing the field between the plates. Feynman describes polarization as electric dipole moment per unit volume and distinguishes free charge from charge associated with polarization. A uniformly polarized material can have bound surface charge; when polarization varies, bound charge can also appear inside.\n\nThese distinctions help organize the equations using electric displacement. But a material’s response is not always a fixed multiple of the field: it can depend on field strength or frequency. The discussion of a dielectric being pulled into a capacitor also assumes particular conditions. Check those conditions before carrying the result to a different material or environment.\n\nIn the parallel-plate example the dielectric fills the gap and the plate charge is fixed. Bound surface charges from polarization reduce the field and voltage, so the capacitance increases.",
       "keySentences": [
         "Bound charges in a dielectric can shift slightly, producing polarization.",
         "Uniform polarization can produce bound surface charge; nonuniform polarization can also produce bound charge in the bulk.",
@@ -1315,7 +1395,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 11 · Little dipoles inside a dielectric",
-      "aiNarrative": "Some atoms have no permanent electric dipole moment. Apply a field and their positive and negative charge distributions shift slightly apart, inducing a dipole. A water molecule already has a dipole; the field tries to align it while thermal motion keeps disturbing the arrangement. The responses can look alike, but the motions behind them differ.\n\nThe field felt by a molecule need not be only the external field applied in the lab. Polarization of its neighbors changes the local field, and the shape of an imagined cavity affects the calculation. Feynman uses a spherical cavity to introduce a correction useful in certain approximations for nonpolar materials. The same result should not be carried over unchecked to water with its permanent dipoles.\n\nThe chapter ends with electrets, piezoelectricity and ferroelectric behavior in solids. A model of barium titanate makes cooperation among neighboring dipoles a subject of calculation, but its microscopic explanation and open questions reflect the lecture’s era. Follow the move from one dipole to many dipoles influencing one another.",
+      "aiNarrative": "Some atoms have no permanent electric dipole moment. Apply a field and their positive and negative charge distributions shift slightly apart, inducing a dipole. A water molecule already has a dipole; the field tries to align it while thermal motion keeps disturbing the arrangement. In a simple statistical model at fixed density, higher temperature weakens the orientational response. The responses can look alike, but the motions behind them differ.\n\nThe field felt by a molecule need not be only the external field applied in the lab. Polarization of its neighbors changes the local field, and the shape of an imagined cavity affects the calculation. Feynman uses a spherical cavity to introduce a correction useful in certain approximations for nonpolar materials. The same result should not be carried over unchecked to water with its permanent dipoles.\n\nThe chapter ends with electrets, piezoelectricity and ferroelectric behavior in solids. A model of barium titanate makes cooperation among neighboring dipoles a subject of calculation, but its microscopic explanation and open questions reflect the lecture’s era. Follow the move from one dipole to many dipoles influencing one another.",
       "keySentences": [
         "An external field can induce a dipole in a nonpolar atom and partly align permanent dipoles.",
         "Thermal motion competes with field-driven alignment of permanent dipoles.",
@@ -1336,7 +1416,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 12 · Different problems, the same equations",
-      "aiNarrative": "What can an insulated pipe’s heat flow have in common with a coaxial capacitor? They describe different physical things, yet equations of the same form can appear. Feynman treats this meeting as a key: if the variables and boundary conditions correspond too, mathematics solved for one problem can help with another.\n\nPlace a heat source near an insulating plane and a suitable image source can satisfy the boundary condition. A stretched membrane with small deflections can represent certain two-dimensional electric potentials. Elsewhere, neutron diffusion from a spherical source shares a mathematical form with a charged sphere, including a nonuniform distribution inside.\n\nAn analogy has a price of admission. The fluid example assumes ideal, incompressible, inviscid and irrotational flow; if the boundaries do not match, the same formula cannot simply be carried across. Feynman closes by asking why spatial equations recur in different fields, making their shared form a starting point for further inquiry.",
+      "aiNarrative": "What can an insulated pipe’s heat flow have in common with a coaxial capacitor? They describe different physical things, yet equations of the same form can appear. Feynman treats this meeting as a key: if the variables and boundary conditions correspond too, mathematics solved for one problem can help with another.\n\nPlace a heat source near an insulating plane and a same-sign image source makes the heat flow normal to the insulating plane vanish. A stretched membrane with small deflections can represent certain two-dimensional electric potentials. Elsewhere, neutron diffusion from a spherical source shares a mathematical form with a charged sphere, including a nonuniform distribution inside.\n\nAn analogy has a price of admission. The fluid example assumes ideal, incompressible, inviscid and irrotational flow; if the boundaries do not match, the same formula cannot simply be carried across. Feynman closes by asking why spatial equations recur in different fields, making their shared form a starting point for further inquiry.",
       "keySentences": [
         "Different physical phenomena can satisfy differential equations of the same form.",
         "Borrowing a solution requires matching the boundary conditions and model assumptions as well.",
@@ -1357,7 +1437,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 13 · The magnetic field around a current",
-      "aiNarrative": "Send a steady current through a wire and a magnetic field appears around it. If a charged particle passes nearby, the magnetic force on it is perpendicular to its velocity. Feynman uses current density and charge conservation to organize the motion of many charges, then applies Ampère’s law to ideal long wires and solenoids.\n\nTwo parallel current-carrying wires can also attract. Drawn magnetic field lines help show direction, but they are not little material ropes and need not be assigned a universal speed of motion. The quantities to calculate are the field and its action on currents or moving charges.\n\nNow put on another pair of glasses: move with the particle. An interaction described magnetically in one frame can involve an electric field in another. To make the accounts agree, changing the particle’s velocity is not enough; charge and current densities in the wire must be transformed consistently too. The example makes the connection between magnetism and relativity concrete.",
+      "aiNarrative": "Send a steady current through a wire and a magnetic field appears around it. If a charged particle passes nearby, the magnetic force on it is perpendicular to its velocity. Feynman uses current density and charge conservation to organize the motion of many charges, then applies Ampère’s law to ideal long wires and solenoids.\n\nTwo parallel current-carrying wires can also attract. Drawn magnetic field lines help show direction, but they are not little material ropes and need not be assigned a universal speed of motion. The quantities to calculate are the field and its action on currents or moving charges.\n\nNow put on another pair of glasses: move with the particle. An interaction described magnetically in one frame can involve an electric field in another. To make the accounts agree, changing the particle’s velocity is not enough; charge and current densities in the wire must be transformed consistently too. The example makes the connection between magnetism and relativity concrete.\n\nThe magnetic-force law writes this part as q(v×B): the cross product is perpendicular to velocity, and the magnetic force is zero when velocity is parallel to the field. Electric force is separate, so the total force need not be perpendicular.",
       "keySentences": [
         "The magnetic force on a moving charge is perpendicular to its velocity.",
         "Fields from steady currents can be analyzed with Ampère’s law and symmetry.",
@@ -1370,7 +1450,7 @@
         "reference frames"
       ],
       "inspectionQuestions": [
-        "Why is the magnetic force on a moving charge perpendicular to its velocity?",
+        "How does the magnetic-force law relate the direction of force to velocity?",
         "How can the interaction near a current-carrying wire be described in a frame moving with the charge?"
       ],
       "structure": [],
@@ -1378,7 +1458,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 14 · Finding a vector potential for the magnetic field",
-      "aiNarrative": "To describe the magnetic field of steady currents, Feynman introduces another quantity: the vector potential. Taking its curl gives a magnetic field with zero divergence. The potential does not have only one possible form; add a suitable gradient and the magnetic field remains unchanged. That choice is called gauge freedom.\n\nImagine an ideal long solenoid. The local magnetic field outside can be zero, yet the circulation of the vector potential around a closed path enclosing the solenoid still relates to the enclosed magnetic flux. Do not read this as a claim that the local field outside must be nonzero. What the path encloses matters.\n\nThe chapter also looks at a small current loop from far away. At sufficient distance, a magnetic dipole is a useful approximation. Another route is to calculate the field directly from steady currents with the Biot–Savart integral. The useful choice depends on the geometry, boundaries and approximation the problem calls for.",
+      "aiNarrative": "To describe the magnetic field of steady currents, Feynman introduces another quantity: the vector potential. Taking its curl gives a magnetic field with zero divergence. The potential does not have only one possible form; add a suitable gradient and the magnetic field remains unchanged. That choice is called gauge freedom.\n\nImagine an ideal long solenoid. The local magnetic field outside can be zero, yet the circulation of the vector potential around a closed path enclosing the solenoid still relates to the enclosed magnetic flux. Do not read this as a claim that the local field outside must be nonzero. What the path encloses matters.\n\nThe chapter also looks at a small current loop from far away. At sufficient distance, a magnetic dipole is a useful approximation. Another route is to calculate the field directly from steady currents with the Biot–Savart integral. The useful choice depends on the geometry, boundaries and approximation the problem calls for.\n\nThe curl of the gradient of a sufficiently smooth scalar field is zero, so adding that gradient to the vector potential leaves the magnetic field unchanged. Circulation must also be considered with the flux enclosed by the path.",
       "keySentences": [
         "Writing the magnetic field as the curl of a vector potential satisfies the zero-divergence condition.",
         "Different vector potentials can describe the same magnetic field, a freedom called gauge freedom.",
@@ -1483,7 +1563,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 19 · Is least action always least?",
-      "aiNarrative": "Feynman recalls a question from his teacher Bader: you can drive to school at constant speed or vary your speed. Which schedule gives a special value to a quantity built along the trip? This leads to action. Fix the endpoints, compare nearby paths and look for one whose action has no first-order change under a small variation.\n\nThe familiar name is the ‘principle of least action,’ but the chapter corrects it: the required value is stationary and need not be a minimum. Under suitable conditions, starting with a Lagrangian of kinetic minus potential energy yields Newton’s equation. A relativistic charged particle requires a different Lagrangian.\n\nFeynman also uses quantum path amplitudes to picture why contributions near stationary action can reinforce each other. That does not mean a particle chooses a route like a driver. The chapter then uses trial functions for an electrostatic approximation, showing that variational methods are useful beyond finding trajectories.",
+      "aiNarrative": "Feynman recalls a question from his teacher Bader: you can drive to school at constant speed or vary your speed. Which schedule gives a special value to a quantity built along the trip? This leads to action. Fix the endpoints, compare nearby paths and look for one whose action has no first-order change under a small variation.\n\nThe familiar name is the ‘principle of least action,’ but the chapter corrects it: the required value is stationary and need not be a minimum. Under suitable conditions, starting with a Lagrangian of kinetic minus potential energy yields Newton’s equation. A relativistic charged particle requires a different Lagrangian.\n\nFeynman also uses quantum path amplitudes to picture why contributions near stationary action can reinforce each other. That does not mean a particle chooses a route like a driver. The chapter then uses trial functions for an electrostatic approximation, showing that variational methods are useful beyond finding trajectories.\n\nIn the book’s nonrelativistic discussion neglecting spin, each path amplitude has a phase related to its action. In the classical approximation, phases away from a stationary path vary rapidly and contributions tend to cancel; nearby phases change little and can reinforce.",
       "keySentences": [
         "With suitable fixed boundary conditions, stationary action under small path variations can yield an equation of motion.",
         "A stationary value need not be a minimum, despite the familiar name.",
@@ -1525,11 +1605,11 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 21 · Seeing a charge’s past",
-      "aiNarrative": "A distant charge changes its motion, but you do not learn about it instantly. Electromagnetic influence takes time to travel, so the field measured now must be connected with the charge’s state at an earlier event. Feynman calls this the retarded time and shows why merely delaying the familiar static Coulomb field leaves out important motion-dependent terms.\n\nFirst consider a small oscillating dipole. Close by, the dominant field resembles a static dipole field. Far away, the radiation term falls with distance in a different way and depends on transverse acceleration. Different parts of one expression dominate at different distances.\n\nAdd contributions from many moving charges and you can describe potentials due to distributed charge and current. But different source points correspond to different retarded times, so one cannot simply insert the total charge at a single instant. Source velocity also enters the exact result, while boundary conditions determine which propagation solution is chosen.",
+      "aiNarrative": "A distant charge changes its motion, but you do not learn about it instantly. Electromagnetic influence takes time to travel, so the field measured now must be connected with the charge’s state at an earlier event. Feynman calls this the retarded time and shows why merely delaying the familiar static Coulomb field leaves out important motion-dependent terms.\n\nFirst consider a small oscillating dipole whose charges move much more slowly than light. Close by, the dominant field resembles a static dipole field. Far away, the radiation term falls with distance in a different way and depends on transverse acceleration. Different parts of one expression dominate at different distances.\n\nAdd contributions from many moving charges and you can describe potentials due to distributed charge and current. But different source points correspond to different retarded times, so one cannot simply insert the total charge at a single instant. Source velocity also enters the exact result, while boundary conditions determine which propagation solution is chosen.\n\nFor a charge moving much slower than light, the distant radiation field depends mainly on transverse acceleration at retarded time and its amplitude falls as 1/r. Close to a small oscillating dipole, the field resembles a static dipole field.",
       "keySentences": [
         "The field of a moving charge depends on an earlier source event because propagation takes time.",
         "The near and far fields of an oscillating dipole have different dominant terms.",
-        "The exact potential of a moving source is not simply a delayed static Coulomb field."
+        "The electric field of a moving charge is not simply a delayed static Coulomb field."
       ],
       "keywords": [
         "retarded time",
@@ -1546,7 +1626,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 22 · AC circuits and an infinite ladder",
-      "aiNarrative": "Alternating current continually changes direction, and voltage and current peaks need not arrive together. Feynman uses complex impedance to keep amplitude and phase in one calculation, then combines resistors, inductors, capacitors and sources with Kirchhoff’s rules. This compact description relies on conditions such as linear sinusoidal steady state.\n\nIdeal inductors and capacitors can store energy and return it to the circuit; resistance dissipates average power. Now connect inductors and capacitors into an infinite ladder. Its input can look resistive because energy travels away along the ladder indefinitely, not because each element turns it into heat.\n\nThe ladder’s structure can pass some frequencies while suppressing others. Filters and transmission lines thus share a story. Add an active element such as a transistor and the power supply belongs in the system too: amplified energy does not appear from nowhere.",
+      "aiNarrative": "Alternating current continually changes direction, and voltage and current peaks need not arrive together. Feynman uses complex impedance to keep amplitude and phase in one calculation, then combines resistors, inductors, capacitors and sources with Kirchhoff’s rules. This compact description relies on conditions such as linear sinusoidal steady state.\n\nIdeal inductors and capacitors can store energy and return it to the circuit; resistance dissipates average power. In the book’s ideal infinite LC ladder, the input impedance can be real below the cutoff frequency. Source energy travels outward and is stored in later inductors and capacitors, without each element turning it into heat.\n\nThe ladder’s structure can pass some frequencies while suppressing others. Filters and transmission lines thus share a story. Add an active element such as a transistor and the power supply belongs in the system too: amplified energy does not appear from nowhere.",
       "keySentences": [
         "In linear sinusoidal steady state, complex impedance records both amplitude relationships and phase differences.",
         "Ideal inductors and capacitors store and return energy, while resistance dissipates average power.",
@@ -1559,8 +1639,8 @@
         "transmission lines"
       ],
       "inspectionQuestions": [
-        "Why can an infinite circuit made only of ideal inductors and capacitors look resistive at its input?",
-        "How do amplitude and phase change as an AC signal passes through different circuit elements?"
+        "In the ideal infinite LC ladder, when can input impedance be real?",
+        "How does that real input impedance relate to energy traveling along the ladder?"
       ],
       "structure": [],
       "estimatedMinutes": 15
@@ -1588,7 +1668,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 24 · Cutoff frequencies in a waveguide",
-      "aiNarrative": "Along a transmission line, changes in voltage and current can travel as waves. Feynman starts with the inductance and capacitance of each short segment, then joins the segments into a line. Inside a hollow metal waveguide, the walls add boundary conditions that restrict the modes able to propagate.\n\nFor a given mode below its cutoff frequency, the field decays along the guide rather than traveling normally into the distance. Above cutoff, propagation becomes possible. If the far end reflects the wave, outgoing and returning waves can form standing waves whose nodes a probe can detect.\n\nIn the ideal lossless mode discussed in the book, phase can advance faster than light in vacuum while group velocity remains below it. This does not send information faster than light: phase velocity describes motion of phase in a wave, not information speed by itself. Feynman also revisits cutoff through interference of reflected waves and describes different waveguide connections.",
+      "aiNarrative": "Along a transmission line, changes in voltage and current can travel as waves. Feynman starts with the inductance and capacitance of each short segment, then joins the segments into a line. Inside a hollow metal waveguide, the walls add boundary conditions that restrict the modes able to propagate.\n\nFor a given mode below its cutoff frequency, the field decays along the guide rather than traveling normally into the distance. Above cutoff, propagation becomes possible. If the far end reflects the wave, outgoing and returning waves can form standing waves whose nodes a probe can detect.\n\nIn the ideal lossless, vacuum-filled waveguide mode discussed in the book, phase can advance faster than light in vacuum while group velocity remains below it. This does not send information faster than light: phase velocity describes motion of phase in a wave, not information speed by itself. Feynman also revisits cutoff through interference of reflected waves and describes different waveguide connections.",
       "keySentences": [
         "An ideal transmission line can describe voltage and current waves through inductance and capacitance per unit length.",
         "Modes of a hollow waveguide have cutoff frequencies; below cutoff the field decays.",
@@ -1693,7 +1773,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 29 · Guiding particles with fields",
-      "aiNarrative": "Send a charged particle into a magnetic field and the force changes its direction. Under suitable conditions its path can be circular or helical. Measure the bending and you can help infer its momentum. Feynman follows the idea into particle spectrometers and electron lenses, using invisible fields as tools to guide trajectories.\n\nFocusing is not simply pushing every particle toward the middle. An electrostatic lens depends in part on the different times particles spend in field regions; magnetic focusing combines sideways and axial effects. The trajectory depends on the field geometry, speed and approximations.\n\nAn accelerator must control a beam in both transverse directions. One quadrupole focuses one direction and defocuses the other, yet alternating their orientations can produce overall focusing within a stable range. The chapter also considers drift in crossed fields. Its electron-microscope performance figures belong to the lecture’s era, not current specifications.",
+      "aiNarrative": "Send a charged particle into a magnetic field and the force changes its direction. Under suitable conditions its path can be circular or helical. Measure the bending and you can help infer its momentum. Feynman follows the idea into particle spectrometers and electron lenses, using invisible fields as tools to guide trajectories.\n\nFocusing is not simply pushing every particle toward the middle. An electrostatic lens depends in part on the different times particles spend in field regions; magnetic focusing combines sideways and axial effects. The trajectory depends on the field geometry, speed and approximations.\n\nAn accelerator must control a beam in both transverse directions. One quadrupole focuses one direction and defocuses the other, yet alternating their orientations can produce overall focusing within a stable range. The chapter also considers drift in crossed fields. Its electron-microscope performance figures belong to the lecture’s era, not current specifications.\n\nFor small distances from the axis, a quadrupole lens exerts a stronger force farther from the axis. A particle focused by the first lens reaches the second closer to the axis and is defocused less; in the other direction, initial defocusing makes the subsequent focusing stronger. Excessive gradients can still make the motion unstable.",
       "keySentences": [
         "A magnetic field can make a charged particle follow a circular or helical trajectory.",
         "Electric and magnetic fields can focus particles, with results depending on their motion and the apparatus.",
@@ -1756,7 +1836,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 32 · What happens to light in matter",
-      "aiNarrative": "When light enters a material, its electric field drives charges that radiate in turn. Their combined response adds to the incoming wave and changes its phase. Feynman uses this process to explain refractive index and gives absorption a physical mechanism rather than leaving it as a number assigned to glass.\n\nNear a material’s resonance, damping and phase changes become important. The attenuating part of a complex refractive index helps describe the reduction in light. In dense matter, the local field at a molecule also differs from the average field. The correction needs assumptions about isotropy and wavelength and cannot be applied indiscriminately.\n\nFree electrons in a metal produce another response. A simple model illustrates low-frequency skin depth and a threshold near the plasma frequency at higher frequencies. Feynman also compares an approximation with measurements of sugar solution, bringing the formula back to quantities that can be checked.",
+      "aiNarrative": "When light enters a material, its electric field drives charges that radiate in turn. Their combined response adds to the incoming wave and changes its phase. Feynman uses this process to explain refractive index and gives absorption a physical mechanism rather than leaving it as a number assigned to glass.\n\nNear a material’s resonance, damping and phase changes become important. The attenuating part of a complex refractive index helps describe the reduction in light. In dense matter, the local field at a molecule also differs from the average field. The correction needs assumptions about isotropy and wavelength and cannot be applied indiscriminately.\n\nFree electrons in a metal produce another response. A simple model illustrates low-frequency skin depth and a threshold near the plasma frequency at higher frequencies. Feynman also compares an approximation with measurements of sugar solution, bringing the formula back to quantities that can be checked.\n\nIn the simplified driven, damped oscillator model, response can grow near the natural frequency while damping dissipates energy.",
       "keySentences": [
         "Driven charges radiate, and their combined response with the incoming wave determines propagation in matter.",
         "Damping produces a part of the refractive index associated with absorption.",
@@ -1777,7 +1857,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 33 · Is there really nothing beyond total reflection?",
-      "aiNarrative": "A beam meets the boundary between two materials at an angle. Some returns and some changes direction as it enters. Feynman starts with Maxwell’s boundary conditions and requires the fields on both sides to fit together. The directions of reflection and refraction follow; the amplitudes also depend on polarization and the materials.\n\nIncrease the angle until total internal reflection occurs and it seems that all the light has returned. Yet the far side of the boundary need not be empty: an evanescent field can extend there and decay rapidly. It does not by itself carry energy far away like an ordinary traveling wave, but it is part of the field near the interface.\n\nBring a second prism close enough and the evanescent field can couple to it, allowing some energy across the gap. This is frustrated total internal reflection. The chapter also examines strong reflection from metals and dyes, bringing complex refractive index and absorption back into the calculation.",
+      "aiNarrative": "A beam meets the boundary between two materials at an angle. Some returns and some changes direction as it enters. Feynman starts with Maxwell’s boundary conditions and requires the fields on both sides to fit together. The directions of reflection and refraction follow; the amplitudes also depend on polarization and the materials.\n\nIncrease the angle until total internal reflection occurs and it seems that all the light has returned. Yet the far side of the boundary need not be empty: an evanescent field can extend there and decay rapidly. It does not by itself carry energy far away like an ordinary traveling wave, but it is part of the field near the interface.\n\nBring a second prism close enough and the evanescent field can couple to it, allowing some energy across the gap. This is frustrated total internal reflection. The chapter also examines strong reflection from metals and dyes, bringing complex refractive index and absorption back into the calculation.\n\nThe waves must match in frequency and tangential wave number at the interface; this gives the reflected and refracted directions.",
       "keySentences": [
         "Boundary conditions constrain frequency and variation along the interface for incident, reflected and refracted waves.",
         "Reflection amplitudes depend on polarization and the materials at the interface.",
@@ -1798,7 +1878,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 34 · Where magnetism comes from",
-      "aiNarrative": "Put different materials in a magnetic field and they need not respond alike. Weak diamagnets oppose the applied field; permanent moments in a paramagnet tend to align while thermal motion disturbs them. Feynman first uses classical pictures of orbits and precession to build a frame for thinking about these effects.\n\nThat frame soon reaches a limit. Classical equilibrium statistics do not give the net magnetization needed, so quantum mechanics is essential. In a magnetic field, angular-momentum projections take discrete values and corresponding energy levels split.\n\nThe book sometimes compares an electron to a tiny rotating magnet. The picture can help with the relation between magnetic moment and angular momentum, but an electron’s intrinsic spin is not a charged ball literally spinning. Follow the analogy, and notice where to set it down.",
+      "aiNarrative": "Put different materials in a magnetic field and they need not respond alike. Weak diamagnets oppose the applied field; permanent moments in a paramagnet tend to align while thermal motion disturbs them. Feynman first uses classical pictures of orbits and precession to build a frame for thinking about these effects.\n\nThat frame soon reaches a limit. Classical equilibrium statistics do not give the net magnetization needed, so quantum mechanics is essential. In a magnetic field, angular-momentum projections take discrete values and corresponding energy levels split.\n\nThe book sometimes compares an electron to a tiny rotating magnet. The picture can help with the relation between magnetic moment and angular momentum, but an electron’s intrinsic spin is not a charged ball literally spinning. Follow the analogy, and notice where to set it down.\n\nA classical rotation axis can vary continuously, while a spin-one-half particle at rest has only two discrete projections along a chosen axis. The simple spinning analogy has limits.",
       "keySentences": [
         "Diamagnetic response opposes an applied field, while paramagnetic moments compete between field alignment and thermal disorder.",
         "Classical equilibrium statistics cannot fully explain magnetism in matter.",
@@ -1882,7 +1962,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 38 · Bending, twisting and buckling",
-      "aiNarrative": "Stretch a thin bar and it lengthens; its transverse size usually changes too. Young’s modulus and Poisson ratio help describe small deformations. The lecture says Poisson ratio is always positive, but that is not universal: an auxetic material can widen sideways when stretched.\n\nChange the action and twist a rod or bend a beam. Resistance to shear relates to torsional waves, while a beam’s cross-sectional shape affects its bending stiffness. The same amount of material placed differently in the section can make a different structure.\n\nPress down on a slender column and it may bend sideways before the material is crushed. An ideal buckling calculation gives a critical load, but the result depends on length, stiffness and how the ends are constrained. Here the formula’s boundary conditions matter directly to the answer.",
+      "aiNarrative": "Stretch a thin bar and it lengthens; its transverse size usually changes too. Young’s modulus and Poisson ratio help describe small deformations. The lecture says Poisson ratio is always positive, but that is not universal: an auxetic material can widen sideways when stretched.\n\nChange the action and twist a rod or bend a beam. Resistance to shear relates to torsional waves, while a beam’s cross-sectional shape affects its bending stiffness. The same amount of material placed differently in the section can make a different structure.\n\nPress down on a slender column and it may bend sideways before the material is crushed. An ideal buckling calculation gives a critical load, but the result depends on length, stiffness and how the ends are constrained. Here the formula’s boundary conditions matter directly to the answer.\n\nWhen a slender rod bends sideways, axial pressure creates a torque that competes with bending stiffness. The instability threshold also depends on how the ends are held.",
       "keySentences": [
         "Hooke’s law gives an ideal stress–strain relation for small deformations.",
         "A beam’s bending stiffness depends on both material properties and cross-sectional shape.",
@@ -1903,7 +1983,7 @@
     },
     {
       "chapterTitle": "Volume II, Chapter 39 · Reading stress from broken chalk",
-      "aiNarrative": "Twist a piece of chalk and it often breaks along an inclined surface. Feynman uses this fracture to ask about tension and shear in different directions inside a material. First distinguish actual deformation from rotation of the whole object. The small-strain tensor records deformation.\n\nA general crystal may need many coefficients to relate stress and strain. Symmetry reduces the independent constants; an ideal isotropic solid needs two. A simple spring lattice gives predictions, but its assumptions about forces between particles limit them.\n\nThe same mechanics permits longitudinal and transverse waves in solids. Photoelastic patterns in a transparent material offer visible clues to stress. A crumpled plastic sheet that relaxes slowly reminds us that not every material fits the simplest ideal elastic model.",
+      "aiNarrative": "Twist a piece of chalk and it often breaks along an inclined surface. Feynman uses this fracture to ask about tension and shear in different directions inside a material. First distinguish actual deformation from rotation of the whole object. The small-strain tensor records deformation.\n\nA general crystal may need many coefficients to relate stress and strain. Symmetry reduces the independent constants; an ideal isotropic solid needs two. A simple spring lattice gives predictions, but its assumptions about forces between particles limit them.\n\nThe same mechanics permits longitudinal and transverse waves in solids. Photoelastic patterns in a transparent material offer visible clues to stress. A crumpled plastic sheet that relaxes slowly reminds us that not every material fits the simplest ideal elastic model.\n\nChalk is weaker in tension than shear. Twisting creates tension and compression in directions around 45 degrees, and the maximum tensile stress can cause a crack; the fracture angle need not be exactly 45 degrees.",
       "keySentences": [
         "The small-strain tensor describes deformation separately from rigid rotation.",
         "Material symmetry reduces the independent constants needed for elasticity.",
@@ -1986,8 +2066,28 @@
       "estimatedMinutes": 15
     },
     {
+      "chapterTitle": "Volume III foreword · Matthew Sands",
+      "aiNarrative": "Sands calls the early introduction of quantum mechanics a teaching experiment. Seeing some students take to it easily, he judged it successful while acknowledging room for improvement: this is his assessment.\n\nThe twelve lectures originally given at the end of the second year left too little time. Seven more were delivered in May 1964; the book also adjusts the sequence and includes two introductory lectures from Volume I to make the treatment relatively self-contained.\n\nThe approach begins with probability amplitudes, states and superposition, then develops two-state systems, induced transitions, angular momentum and the wave function. Sands treats the superconductivity lecture as a broader seminar rather than part of the course; the original appendix he mentions is absent from the official electronic edition.",
+      "keySentences": [
+        "Sands’s positive assessment also acknowledged room for improvement.",
+        "Seven lectures were added in 1964 and the sequence was adjusted for publication.",
+        "The official electronic edition omits the original Volume III appendix."
+      ],
+      "keywords": [
+        "quantum teaching experiment",
+        "amplitudes and states",
+        "additional lectures"
+      ],
+      "inspectionQuestions": [
+        "Why were seven further lectures added?",
+        "How does Sands distinguish the superconductivity lecture from the course?"
+      ],
+      "structure": [],
+      "estimatedMinutes": 8
+    },
+    {
       "chapterTitle": "Volume III, Chapter 1: Quantum behavior",
-      "aiNarrative": "Feynman compares bullets, water waves and electrons sent toward two holes. Each electron detection leaves one localized mark. Accumulated marks form an interference distribution. The apparatus is a thought experiment designed to clarify the question.\n\nWhen the paths cannot be distinguished, add the complex amplitudes and then take the squared magnitude. Adding the two single-slit probabilities does not predict the double-slit interference pattern. The comparison is not merely about whether impacts arrive one at a time. The distribution changes when information about the alternatives is available in the physical record.\n\nAn apparatus that leaves distinguishable path records changes the situation. A movable screen also illustrates position–momentum uncertainty. Follow the changes to the complete arrangement instead of treating every measurement effect as a literal collision with light. Keeping the complete arrangement in view prevents a misleading explanation that attributes every loss of interference to a literal impact from a photon.",
+      "aiNarrative": "Feynman compares bullets, water waves and electrons sent toward two holes. Each electron detection leaves one localized mark. Accumulated marks form an interference distribution. The apparatus is a thought experiment designed to clarify the question.\n\nWhen the paths cannot be distinguished, add the complex amplitudes and then take the squared magnitude. Adding the two single-slit probabilities does not predict the double-slit interference pattern. The comparison is not merely about whether impacts arrive one at a time. The distribution changes when information about the alternatives is available in the physical record.\n\nAn apparatus that leaves distinguishable path records changes the situation. A movable screen also illustrates position–momentum uncertainty. Follow the changes to the complete arrangement instead of treating every measurement effect as a literal collision with light.\n\nWhen path records are fully distinguishable, probabilities for the different records add and the corresponding interference term vanishes. Partial distinguishability need not remove all interference.",
       "keySentences": [
         "A single detection leaves a localized mark.",
         "Indistinguishable path amplitudes are added before finding probability.",
@@ -2008,7 +2108,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 2: The wave and particle viewpoints",
-      "aiNarrative": "Constrain where a particle passes through a slit and its diffraction pattern spreads sideways. The relation between wavelength and momentum connects the narrower position range with a wider range of transverse momenta.\n\nLayers of atoms in a crystal can diffract particle waves. The scattering angle depends on wavelength and the spacing between planes, allowing an otherwise hidden structure to leave a measurable pattern. The estimate balances the cost of confining an electron against the attraction to the nucleus. It gives an order of magnitude, not a replacement for solving the bound-state problem.\n\nFeynman balances rough kinetic and potential energy estimates to find the scale of hydrogen, then connects discrete energy differences with spectral lines. This estimate is not a full solution. He also cautions against using quantum uncertainty casually to explain free will. Only transitions compatible with the relevant selection rules contribute to a particular spectral line; the simple energy estimate does not provide all transition strengths.",
+      "aiNarrative": "Constrain where a particle passes through a slit and its diffraction pattern spreads sideways. The relation between wavelength and momentum connects the narrower position range with a wider range of transverse momenta.\n\nLayers of atoms in a crystal can diffract particle waves. The scattering angle depends on wavelength and the spacing between planes, allowing an otherwise hidden structure to leave a measurable pattern.\n\nFeynman balances rough kinetic and potential energy estimates to find the scale of hydrogen, then connects discrete energy differences with spectral lines. This order-of-magnitude estimate balances confinement energy against nuclear attraction; it is not a full solution. He also cautions against using quantum uncertainty casually to explain free will. Only transitions compatible with the relevant selection rules contribute to a particular spectral line; the simple energy estimate does not provide all transition strengths.",
       "keySentences": [
         "Momentum is related to wave number.",
         "Localization accompanies a broader momentum distribution.",
@@ -2029,7 +2129,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 3: Probability amplitudes",
-      "aiNarrative": "Feynman uses screens and Dirac notation to organize the basic operations. Multiply amplitudes for successive steps, then add amplitudes for alternative routes that cannot be distinguished.\n\nA scattered photon or flipped nucleus can leave different final records. In that case the outcomes are distinguishable, and their probabilities are added separately. The distinction concerns the final physical records, not simply whether someone happens to look. For identical alpha particles the exchange contributions add. For identical electrons with the same spin they subtract, illustrating how particle identity changes the calculation.\n\nExchanging identical particles adds another possible route. The chapter compares alpha particles with electrons of the same spin: exchange terms may add or subtract. Unpolarized electrons require separate consideration of spin cases.",
+      "aiNarrative": "Feynman uses screens and Dirac notation to organize the basic operations. Multiply amplitudes for successive steps, then add amplitudes for alternative routes that cannot be distinguished.\n\nA scattered photon or flipped nucleus can leave different final records. In that case the outcomes are distinguishable, and their probabilities are added separately. The distinction concerns the final physical records, not simply whether someone happens to look.\n\nExchanging identical particles adds another possible route. The chapter compares alpha particles with electrons of the same spin: exchange terms respectively add or subtract. Unpolarized electrons require separate consideration of spin cases.",
       "keySentences": [
         "Amplitudes for successive steps are multiplied.",
         "Amplitudes for indistinguishable alternatives are added.",
@@ -2134,7 +2234,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 8: The Hamiltonian matrix",
-      "aiNarrative": "Feynman arranges amplitudes as components of a state vector and uses Dirac notation for bases and operators. The useful basis depends on the problem and its approximations. Changing the representation must preserve observable predictions.\n\nConnecting small time steps leads to an evolution equation governed by the Hamiltonian matrix. Its Hermitian property ensures that the total probability is preserved. An initially localized ammonia configuration is a combination of energy states. Their different phases evolve and can make the probability of finding nitrogen on either side oscillate.\n\nIn a two-state ammonia model, nitrogen can lie on either side of the plane of three hydrogen atoms. Tunneling couples the configurations. Symmetric and antisymmetric combinations have different energies, so an initially localized state changes with time. The familiar analogy with coupled pendulums helps picture the oscillation, while the energy splitting is quantum.",
+      "aiNarrative": "Feynman arranges amplitudes as components of a state vector and uses Dirac notation for bases and operators. The useful basis depends on the problem and its approximations. Changing the representation must preserve observable predictions.\n\nConnecting small time steps leads to an evolution equation governed by the Hamiltonian matrix. Its Hermitian property ensures that the total probability is preserved.\n\nIn a two-state ammonia model, nitrogen can lie on either side of the plane of three hydrogen atoms. Tunneling couples the configurations. Symmetric and antisymmetric combinations have different energies, so an initially localized state combines them; their changing relative phase makes the probability of finding nitrogen on either side oscillate. The familiar analogy with coupled pendulums helps picture the oscillation, while the energy splitting is quantum.",
       "keySentences": [
         "A state can be represented by amplitudes in a chosen basis.",
         "A Hermitian Hamiltonian preserves total probability.",
@@ -2197,7 +2297,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 11: More two-state systems",
-      "aiNarrative": "Feynman uses the identity and Pauli matrices to organize two-by-two matrices and spin operations. Ammonia and other systems can share the mathematical form without the molecule literally rotating like a spatial spin.\n\nLinear and circular photon polarization provide another choice of basis. The amplitudes change when the representation changes, but relative phases still carry information about polarization. The same chapter extends the Hamiltonian method beyond two states. Degenerate energy levels need particular care when choosing stationary states and applying symmetry.\n\nNeutral kaon mixing and decay illustrate interference between short- and long-lived components. The lecture’s treatment of matter–antimatter symmetry reflects a historical approximation. Later experiments established CP violation.",
+      "aiNarrative": "Feynman uses the identity and Pauli matrices to organize two-by-two matrices and spin operations. Ammonia and other systems can share the mathematical form without the molecule literally rotating like a spatial spin. The identity and the three Pauli matrices span the complex two-by-two matrices: a linear combination can represent any such matrix.\n\nLinear and circular photon polarization provide another choice of basis. The amplitudes change when the representation changes, but relative phases still carry information about polarization. The same chapter extends the Hamiltonian method beyond two states. Degenerate energy levels need particular care when choosing stationary states and applying symmetry.\n\nNeutral kaon mixing and decay illustrate interference between short- and long-lived components. The lecture’s treatment of matter–antimatter symmetry reflects a historical approximation. Later experiments established CP violation.",
       "keySentences": [
         "Pauli matrices provide a compact two-state representation.",
         "Polarization bases retain relative phase information.",
@@ -2218,7 +2318,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 12: Hyperfine splitting in hydrogen",
-      "aiNarrative": "Hydrogen has one electron, but the electron and proton spins must be considered together. Two spin-half components form three total-spin-one states and one total-spin-zero state.\n\nTheir spin interaction separates the energies slightly. A transition between the resulting levels corresponds to radiation of roughly 21 centimeters. Astronomers use the line to study neutral hydrogen and its motion through frequency shifts. The three spin-one states and one spin-zero state form four combinations of the electron and proton spins. Their splitting connects a microscopic interaction to an astronomical observation.\n\nAn applied magnetic field splits the levels further and mixes some states. At strong fields the description approaches separate electron and proton spin orientations. Historical comparisons of measurement precision belong to their period. The separation is small compared with ordinary electronic energies, yet its radiation can travel through space and serve as a probe of atomic hydrogen.",
+      "aiNarrative": "Hydrogen has one electron, but the electron and proton spins must be considered together. Two spin-half components form three total-spin-one states and one total-spin-zero state.\n\nTheir spin interaction separates the energies slightly. A transition between the resulting levels corresponds to radiation of roughly 21 centimeters. Astronomers use the line to study neutral hydrogen and its motion through frequency shifts.\n\nAn applied magnetic field splits the levels further and mixes some states. At strong fields the description approaches separate electron and proton spin orientations. Historical comparisons of measurement precision belong to their period. The separation is small compared with ordinary electronic energies, yet its radiation can travel through space and serve as a probe of atomic hydrogen.",
       "keySentences": [
         "Electron and proton spins combine to total spin one or zero.",
         "Their interaction splits the corresponding energies.",
@@ -2239,7 +2339,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 13: Propagation in a crystal lattice",
-      "aiNarrative": "Imagine an electron localized at a lattice site and able to hop to its neighbors. Connecting amplitudes across the sites produces waves extended through the crystal and a range of allowed energies.\n\nNear a band minimum, an effective mass describes the motion of a wave packet. In three dimensions the response can depend on direction. A missing electron in a filled band can be described through its contribution as a positively charged hole. A wave packet near a band minimum responds approximately as if it had an effective mass. In three dimensions that response can depend on direction rather than one universal number.\n\nAn impurity can scatter a traveling wave or create a localized state outside the band. The lecture’s biological excitation examples include historical hypotheses, not conclusions established by this model.",
+      "aiNarrative": "Imagine an electron localized at a lattice site and able to hop to its neighbors. Connecting amplitudes across the sites produces waves extended through the crystal and a range of allowed energies.\n\nNear a band minimum, an effective mass describes the motion of a wave packet. In three dimensions the response can depend on direction. A missing electron in a filled band can be described through its contribution as a positively charged hole.\n\nAn impurity can scatter a traveling wave or create a localized state outside the band. The lecture’s biological excitation examples include historical hypotheses, not conclusions established by this model.",
       "keySentences": [
         "Hopping between neighboring sites can form a band.",
         "An effective mass describes wave packets near a band minimum.",
@@ -2260,7 +2360,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 14: Semiconductors",
-      "aiNarrative": "Light, heat or other energy can excite an electron across a band gap and leave a hole. Creation and recombination are related at equilibrium. Scattering also limits the motion of carriers.\n\nDonor and acceptor impurities change the populations of electrons and holes. When p-type and n-type materials meet, diffusion redistributes charge and creates a built-in electric field. That field can separate carriers produced by light. The built-in field separates light-generated carriers, but a junction at equilibrium is not a perpetual source of current. Forward and reverse bias change the balance of carrier flow.\n\nThe junction responds differently to forward and reverse bias. In a bipolar transistor, a thin base allows many injected carriers to reach the collector and supports amplification. Historical device and scattering details should not be generalized to every modern semiconductor. A junction at equilibrium does not supply continuous useful current by itself. Applied bias changes the flow conditions, and illumination can generate carriers for the internal field to separate.",
+      "aiNarrative": "Light, heat or other energy can excite an electron across a band gap and leave a hole. Creation and recombination are related at equilibrium. Scattering also limits the motion of carriers.\n\nDonor and acceptor impurities change the populations of electrons and holes. When p-type and n-type materials meet, diffusion redistributes charge and creates a built-in electric field. That field can separate carriers produced by light. A junction at equilibrium is not a perpetual source of current.\n\nThe junction responds differently to forward and reverse bias. In a bipolar transistor, a thin base allows many injected carriers to reach the collector and supports amplification. Historical device and scattering details should not be generalized to every modern semiconductor.",
       "keySentences": [
         "Excitation can create electrons and holes.",
         "Donors and acceptors change carrier populations.",
@@ -2282,7 +2382,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 15: The independent-particle approximation",
-      "aiNarrative": "Imagine a chain of magnetic atoms with one spin reversed. The change can propagate as a spin wave. A quantum of this excitation is called a magnon.\n\nTwo excitations can interact when they are close. Treating them as independent particles is therefore a conditional approximation, not proof that the interaction has vanished. The ring model makes electron delocalization and level splitting visible. Neglecting electron repulsion is a substantial approximation, so fitted parameters should not be read as exact.\n\nFeynman also places electrons on a finite six-site ring to discuss bonding and absorption in benzene. Ignoring electron repulsion affects model parameters. Filled shells offer a starting picture of stability in atoms, molecules and nuclei. Filled-shell arguments also appear in the discussion of nuclei, but they are a starting approximation rather than proof that the particles cease interacting.",
+      "aiNarrative": "Imagine a chain of magnetic atoms with one spin reversed. The change can propagate as a spin wave. A quantum of this excitation is called a magnon.\n\nTwo excitations can interact when they are close. Treating them as independent particles is therefore a conditional approximation, not proof that the interaction has vanished.\n\nFeynman also places electrons on a finite six-site ring to discuss bonding and absorption in benzene. Ignoring electron repulsion affects model parameters. Filled shells offer a starting picture of stability in atoms, molecules and nuclei.",
       "keySentences": [
         "A flipped spin can form a traveling spin wave.",
         "Nearby excitations can interact.",
@@ -2303,7 +2403,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 16: The dependence of amplitudes on position",
-      "aiNarrative": "A lattice-hopping model motivates the Schrödinger equation in continuous space. The squared magnitude of the position wave function gives the probability density for finding the particle nearby.\n\nA Fourier transform connects position and momentum representations. A more localized position distribution generally accompanies a broader momentum distribution. A Gaussian packet reaches the corresponding uncertainty bound. The lattice argument motivates a continuum equation rather than proving every system obeys the same free-particle form. A potential and boundary conditions must be specified for a particular problem.\n\nTwo interacting particles generally require a joint wave function rather than separate independent functions. The chapter’s bound and scattering examples have different spectral forms. Bound-state energies in the chapter’s example are discrete, whereas its scattering solutions form a continuum. Both conclusions depend on the chosen problem and boundaries.",
+      "aiNarrative": "A lattice-hopping model motivates the Schrödinger equation in continuous space. The squared magnitude of the position wave function gives the probability density for finding the particle nearby. Interaction can produce correlations, so the joint wave function cannot always be written as a product of separate particle wave functions. Interaction does not make every resulting state entangled.\n\nA Fourier transform connects position and momentum representations. A more localized position distribution generally accompanies a broader momentum distribution. A Gaussian packet reaches the corresponding uncertainty bound. The lattice argument motivates a continuum equation rather than proving every system obeys the same free-particle form. A potential and boundary conditions must be specified for a particular problem.\n\nTwo interacting particles generally require a joint wave function rather than separate independent functions. The chapter’s bound and scattering examples have different spectral forms. Bound-state energies in the chapter’s example are discrete, whereas its scattering solutions form a continuum. Both conclusions depend on the chosen problem and boundaries.",
       "keySentences": [
         "The squared wave-function magnitude gives probability density.",
         "Fourier transformation connects position and momentum representations.",
@@ -2345,7 +2445,7 @@
     },
     {
       "chapterTitle": "Volume III, Chapter 18: Angular momentum",
-      "aiNarrative": "Rotational symmetry and parity can constrain the polarization of light emitted or scattered by an atom. Feynman connects these rules with measurable angular distributions in specific examples.\n\nSpin-zero positronium can annihilate into two photons moving in opposite directions. Their polarization outcomes are correlated. Symmetry restricts the corresponding two-photon decay of the spin-one state. For the spin-one positronium state, symmetry forbids the corresponding two-photon channel; its main decay is into three photons. The distinction concerns the complete photon state.\n\nCorrelation does not provide a way to send controllable faster-than-light signals. The lecture also combines spin one with spin one-half, using angular-momentum addition rules to find the possible totals.",
+      "aiNarrative": "Rotational symmetry and parity can constrain the polarization of light emitted or scattered by an atom. Feynman connects these rules with measurable angular distributions in specific examples.\n\nSpin-zero positronium can annihilate into two photons moving in opposite directions. Their polarization outcomes are correlated. For the spin-one positronium state, symmetry forbids the corresponding two-photon channel; its main decay is into three photons. The distinction concerns the complete photon state.\n\nCorrelation does not provide a way to send controllable faster-than-light signals. The lecture also combines spin one with spin one-half, using angular-momentum addition rules to find the possible totals.",
       "keySentences": [
         "Rotation and parity can constrain emission.",
         "Spin-zero positronium can produce polarization-correlated photons.",
@@ -2359,7 +2459,7 @@
       ],
       "inspectionQuestions": [
         "How can symmetry constrain photon emission?",
-        "Does correlation permit faster-than-light communication?"
+        "Can correlated measurement outcomes be used to send arbitrary faster-than-light signals?"
       ],
       "structure": [],
       "estimatedMinutes": 6
@@ -2391,7 +2491,7 @@
       "keySentences": [
         "An operator can be represented by matrices or differential rules.",
         "The position–momentum commutator is nonzero.",
-        "A trial wave function can give an upper bound on ground-state energy."
+        "A normalized trial wave function can give an upper bound on ground-state energy."
       ],
       "keywords": [
         "operator",

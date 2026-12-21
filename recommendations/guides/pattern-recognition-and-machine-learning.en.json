@@ -4,7 +4,7 @@
   "language": "en",
   "title": "Pattern Recognition and Machine Learning",
   "edition": "Christopher M. Bishop; based on the 2006 Springer edition, with all 14 chapters.",
-  "summary": "How do you write a 2? In the opening chapter, Bishop gives a machine handwritten digits on a grid of 28 by 28 pixels. In Chapter 13 he lets it follow the pen. Would it still recognize the 2 if you wrote it twice as fast? What if you traced it backwards?\n\nBetween those two encounters, a dead battery casts doubt on the reading of a fuel gauge, ten dots lead a curve astray and a robot arm misses its target by averaging two good answers. Probability connects these puzzles to classification, regression, neural networks and graphical models. Try predicting what the next figure will show before working through the algebra.\n\nMultivariable calculus, linear algebra and probability help. Before following an equation, look at the figure and make a guess; a well-chosen exercise can reveal the step you need to revisit.",
+  "summary": "In his 2007 review, John Maindonald describes Bishop’s book as a text for advanced undergraduates, graduate students and researchers, with Bayesian decision theory as a central framework. Readers need a solid grasp of calculus and linear algebra, and preferably some probability. The book begins with handwritten digit recognition and polynomial curve fitting, introducing classification and prediction of continuous outcomes.\n\nIt moves from probability distributions to linear models for regression and classification, then to neural networks, kernels, sparse kernel machines, graphical models, mixtures and EM. Later chapters address approximate inference, sampling, latent variables, sequential models and combinations of models. Maindonald values the diagrams and geometric intuition, while cautioning that intuition from two or three dimensions does not always carry over to higher dimensions.\n\nWriting from a statistician’s perspective, he finds the book impressive and suitable for advanced courses or a reading group. He also notes limited discussion of model diagnostics and says the sampling chapter does not directly address checking mixing or deciding when to stop. These are the reviewer’s judgments from 2007.\n\nAdapted from John Maindonald’s review ‘Pattern Recognition and Machine Learning’: https://www.jstatsoft.org/article/view/v017b05 . The original is licensed under CC BY 3.0: https://creativecommons.org/licenses/by/3.0/ . This guide selects and rephrases the review.",
   "keyPoints": [
     "Distinguish fitting the training data from generalizing to new examples.",
     "Use probability, priors and loss functions to reason about uncertainty and decisions.",
@@ -31,7 +31,7 @@
         "Why can a curve that hits every training point predict badly?",
         "How should the cost of an error change a decision?"
       ],
-      "aiNarrative": "Lay two handwritten 2s on top of each other. How much of the ink lines up? Bishop shows a machine some labeled images, then slips it a fresh one. Recognizing the new handwriting is a test of generalization.\n\nIn Figure 1.4, cover up the ten noisy observations. Which curve looks more like a sine wave now, the cubic or the ninth-degree polynomial that hit every point? Extra data, validation and a penalty on large coefficients can help. Even Bayesian predictions can go badly astray with a poor prior.\n\nSuppose you can decline to answer. What would a mistake cost compared with asking for a second look? Weight each loss by its probability to compare the choices. Entropy measures uncertainty about the answer, while KL divergence compares distributions.",
+      "aiNarrative": "Lay two handwritten 2s on top of each other. How much of the ink lines up? Bishop shows a machine some labeled images, then slips it a fresh one. Recognizing the new handwriting is a test of generalization.\n\nTen noisy observations come from a sine curve. A ninth-degree polynomial passes through every point but oscillates between them; in this example a cubic follows the underlying curve more closely. Extra data, validation and a penalty on large coefficients can help. Even Bayesian predictions can go badly astray with a poor prior.\n\nSuppose you can decline to answer. What would a mistake cost compared with asking for a second look? Weight each loss by its probability to compare the choices. Entropy measures uncertainty about the answer, while KL divergence compares distributions.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -97,7 +97,7 @@
         "What happens to the perceptron's convergence guarantee when classes overlap?",
         "How can logistic regression become more confident without moving its decision boundary?"
       ],
-      "aiNarrative": "Drawing a line between two classes is a natural start. With several classes, independently trained boundaries can leave ambiguous regions; Fisher's method weighs separation between class means against spread within each class.\n\nIn Figure 4.8 the early perceptron has a camera. Motors adjust resistors that stand for weights. Each mistake triggers an adjustment, though it might cause other mistakes. If a hyperplane can separate the training examples, the adjustments will eventually stop.\n\nGenerative models ask how each class produces data. Logistic regression and softmax estimate class probabilities directly. On those same separable data, scaling up a binary logistic classifier’s weights can improve the likelihood indefinitely without moving the boundary. For a Bayesian treatment the book approximates the posterior near a peak. What might that local view miss?",
+      "aiNarrative": "Drawing a line between two classes is a natural start. With several classes, independently trained boundaries can leave ambiguous regions; Fisher's method weighs separation between class means against spread within each class.\n\nAn early perceptron used a camera, with motors adjusting resistors that represented weights. Each mistake triggers an adjustment, though that change can introduce other mistakes rather than reduce the total. If a hyperplane separates the training examples, the updates are guaranteed to stop after finitely many steps. Without separation, that guarantee is lost.\n\nGenerative models ask how each class produces data. Logistic regression and softmax estimate class probabilities directly. On those same separable data, without regularization, scaling up a binary logistic classifier’s weights can improve the likelihood indefinitely without moving the boundary. For a Bayesian treatment the book approximates the posterior near a peak. What might that local view miss?",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -141,7 +141,7 @@
         "Why is a plausible similarity score not automatically a valid kernel?",
         "Which assumptions shape a Gaussian process's uncertainty?"
       ],
-      "aiNarrative": "Some predictors must return to training examples when a new case arrives. A kernel encodes similarity as an inner product; its Gram matrix must be positive semidefinite for every finite sample, a different requirement from having only positive entries.\n\nGo back to the ten dots in Chapter 1. To predict a height between two dots, how far along the curve should we look for help? Radial basis functions and kernel regression give nearby observations a say. Narrow the bandwidth too far and a curve may trace every wiggle of the noise.\n\nA Gaussian process describes a distribution over functions. Its kernel specifies how values at different inputs vary together, producing a predictive mean and variance after observing data. Those uncertainties depend on modelling choices, and exact computation becomes costly as data grow.",
+      "aiNarrative": "Some predictors must return to training examples when a new case arrives. A kernel encodes similarity as an inner product; its Gram matrix must be positive semidefinite for every finite sample, a different requirement from having only positive entries.\n\nImagine ten observed points. To predict a height between two of them, how far away should we look for help? Radial basis functions and kernel regression give nearby observations a say. Narrow the bandwidth too far and a curve may trace every wiggle of the noise.\n\nA Gaussian process describes a distribution over functions. Its kernel specifies how values at different inputs vary together, producing a predictive mean and variance after observing data. The predictive variance depends on the chosen kernel and the assumptions about observation noise, and exact computation becomes costly as data grow.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -207,7 +207,7 @@
         "Must a point between two clusters belong wholly to one?",
         "If likelihood never falls, why run EM again from a different starting point?"
       ],
-      "aiNarrative": "Pick one eruption in Figure 9.1. K-means assigns it to the nearest center, then moves each center to the mean of its group. The starting positions, units and outliers can change the outcome. In Figure 9.3 the same idea reduces an image’s palette. Two pixels can be neighbors in color even at opposite ends of the picture.\n\nBack at the geyser, a point between two clusters takes on a blend of colors. In a Gaussian mixture each shade reflects a component’s posterior probability of having generated that point. The E step calculates these responsibilities. The M step uses them as weights to update means, covariances and mixing proportions.\n\nUnder the usual conditions exact EM does not decrease likelihood, yet it can stop at a local solution, and a collapsed Gaussian can create a singularity. A lower-bound argument explains the updates and connects them to missing-data models.",
+      "aiNarrative": "Each eruption of Old Faithful supplies a data point. K-means assigns it to the nearest center, then moves each center to the mean of its group. The starting positions, units and outliers can change the outcome. The same idea can reduce an image’s palette by replacing its colors with a few representative colors. Two pixels can be neighbors in color even at opposite ends of the picture.\n\nBack at the geyser, a point between two clusters takes on a blend of colors. In a Gaussian mixture each shade reflects a component’s posterior probability of having generated that point. The E step calculates these responsibilities. The M step uses them as weights to update means, covariances and mixing proportions.\n\nUnder the usual conditions exact EM does not decrease likelihood, yet it can stop at a local solution, and a collapsed Gaussian can create a singularity. A lower-bound argument explains the updates and connects them to missing-data models.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -295,7 +295,7 @@
         "Why might today's rain matter for tomorrow's forecast?",
         "Why can the most likely state at each time make an impossible path?"
       ],
-      "aiNarrative": "Trace a 2 backwards from the last stroke. The finished image might look just the same to the classifier in Chapter 1. But the pen positions, like speech or rainfall, come in sequence. Bishop’s hidden Markov model lets an evolving hidden state generate each observation. It can tolerate variations in writing speed. Reversing the order is another matter.\n\nForward and backward messages efficiently calculate state probabilities using the sequence. The Viterbi algorithm answers a different question: which complete path is most probable? Picking the strongest state at each instant can produce a forbidden transition.\n\nAveraging noisy readings may help, but if the object keeps moving, which instant does the average describe? In a linear Gaussian model a Kalman filter predicts, then corrects with each measurement. Smoothing can use readings that had yet to arrive at the time. Particle filters use weighted samples for more general models.",
+      "aiNarrative": "Trace a 2 backwards from the last stroke. The finished image might look just the same to a classifier that sees only the completed picture. But the pen positions, like speech or rainfall, come in sequence. Bishop’s hidden Markov model lets an evolving hidden state generate each observation. It can tolerate variations in writing speed. Reversing the order is another matter.\n\nForward and backward messages efficiently calculate state probabilities using the sequence. The Viterbi algorithm answers a different question: which complete path is most probable? Picking the strongest state at each instant can produce a forbidden transition.\n\nAveraging noisy readings may help, but if the object keeps moving, which instant does the average describe? In a linear Gaussian model a Kalman filter predicts, then corrects with each measurement. Smoothing can use readings that had yet to arrive at the time. Particle filters use weighted samples for more general models.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -319,6 +319,106 @@
       ],
       "aiNarrative": "How do you get a second opinion from a single training set? Bagging draws from it with replacement. Some examples turn up several times, others never. A decision tree can change its first question after a small change in data. That instability can help here, provided the trees make different mistakes.\n\nAdaBoost gives misclassified examples more weight in the next round, then combines the votes. But suppose the answer key is wrong. Exponential loss can keep drawing attention to a mislabeled point or an outlier.\n\nWhich model should we trust for the whole data set? Which expert should we trust for this input? Bayesian model averaging addresses the first question. A mixture of experts learns a gate that varies the weights with each input. Even if some separate updates are convex problems, fitting the whole mixture can still lead to local solutions.",
       "estimatedMinutes": 15,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix A: Data Sets",
+      "keySentences": [
+        "The appendix describes datasets used throughout the book.",
+        "Old Faithful pairs eruption duration with time until the next eruption.",
+        "Synthetic examples have specified generating distributions."
+      ],
+      "keywords": [
+        "handwritten digits",
+        "Old Faithful",
+        "synthetic data"
+      ],
+      "inspectionQuestions": [
+        "What do the two Old Faithful measurements record?",
+        "Why does a synthetic example reveal more about its generating process than an observed dataset?"
+      ],
+      "aiNarrative": "Handwritten digits and synthetic oil-flow measurements provide examples for testing pattern-recognition models. Their provenance and the period in which they were collected matter when interpreting results.\n\nThe Old Faithful observations pair the duration of an eruption with the waiting time until the next one. A model can look for a relationship between these two quantities without presuming every eruption behaves identically.\n\nThe appendix also includes synthetic sine and mixture-classification examples. Their generating distributions are specified, unlike those of most observed datasets. Historical error rates in the book are not current benchmarks.",
+      "estimatedMinutes": 10,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix B: Probability Distributions",
+      "keySentences": [
+        "The appendix collects properties of standard probability distributions.",
+        "Parameters and their allowed values are part of each distribution’s definition.",
+        "Student-t moments depend on the distribution’s parameters."
+      ],
+      "keywords": [
+        "Bernoulli",
+        "Gaussian",
+        "Student-t"
+      ],
+      "inspectionQuestions": [
+        "Why do a distribution’s parameter restrictions matter?",
+        "Can every Student-t distribution be assumed to have a finite mean and variance?"
+      ],
+      "aiNarrative": "A Bernoulli distribution describes a binary outcome. The appendix also collects reference properties for related distributions, including the beta and binomial families.\n\nGaussian, gamma and Dirichlet distributions appear alongside the Student-t, von Mises and Wishart families. Each has parameters and an appropriate domain; a formula is meaningful only under its stated conditions.\n\nThe Student-t example illustrates why those conditions matter: the existence of its mean and variance depends on its parameters. The collection is a reference for choosing and checking models, not evidence that every dataset follows one of these distributions.",
+      "estimatedMinutes": 10,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix C: Matrix Properties",
+      "keySentences": [
+        "The appendix reviews matrix identities, derivatives and eigendecompositions.",
+        "Real symmetric matrices have special eigenvalue and definiteness properties.",
+        "An orthogonal determinant may be either +1 or −1."
+      ],
+      "keywords": [
+        "matrix identities",
+        "eigenvalues",
+        "orthogonal matrices"
+      ],
+      "inspectionQuestions": [
+        "What values can the determinant of an orthogonal matrix take?",
+        "When is an eigenvalue test for definiteness applicable?"
+      ],
+      "aiNarrative": "Matrix identities help express transformations and simplify calculations; matrix derivatives connect those expressions to optimization. The appendix collects these tools as a reference.\n\nEigendecomposition is especially useful for real symmetric matrices, whose eigenvalues can be used to characterize definiteness. Such conclusions need the stated matrix conditions; properties of symmetric matrices do not automatically apply to every square matrix.\n\nOrthogonal transformations preserve inner products. Their determinants can be +1 or −1, so reflection is possible as well as rotation. In particular, matrix rank cannot generally be read as the number of nonzero eigenvalues without further assumptions.",
+      "estimatedMinutes": 10,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix D: Calculus of Variations",
+      "keySentences": [
+        "A functional maps a function to a number.",
+        "With fixed endpoints, a perturbation and integration by parts yield a stationarity condition.",
+        "A stationary function is a candidate, not automatically a maximum or minimum."
+      ],
+      "keywords": [
+        "functional",
+        "perturbation",
+        "stationarity"
+      ],
+      "inspectionQuestions": [
+        "How does the input to a functional differ from the input to an ordinary function?",
+        "How do fixed endpoints help derive a stationarity condition?"
+      ],
+      "aiNarrative": "For example, a real-valued function of one real variable takes a number as input. A functional takes an entire function and returns a number. The length of a plane curve is one example; the entropy of a probability density is another.\n\nBishop asks what happens when a curve is perturbed slightly. If its endpoints are fixed, the perturbation vanishes at the boundary. Integration by parts then gives the Euler–Lagrange condition for a stationary function.\n\nFor an integrand made from the square of a function and the square of its derivative, the book obtains a differential equation equating the function to its second derivative. Boundary conditions are still needed to solve it. Optimizing a probability density also requires normalization. A clarification: stationarity identifies candidates and alone does not guarantee a maximum or minimum.",
+      "estimatedMinutes": 10,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix E: Lagrange Multipliers",
+      "keySentences": [
+        "Multipliers combine the objective and equality constraint when finding stationary candidates.",
+        "In the book’s example, the constrained maximum occurs when both variables are one half.",
+        "KKT conditions require applicable assumptions and do not automatically guarantee a global optimum."
+      ],
+      "keywords": [
+        "equality constraints",
+        "Lagrange multiplier",
+        "KKT conditions"
+      ],
+      "inspectionQuestions": [
+        "Why do the gradients of the objective and constraint matter at a constrained stationary point?",
+        "What is the difference between an active and an inactive inequality constraint?"
+      ],
+      "aiNarrative": "How can you maximize an objective while staying on a constraint? Bishop begins with the geometry. Under suitable regularity conditions, the gradient of the objective at a constrained stationary point relates to the normal of the constraint surface. A Lagrange multiplier brings the objective and constraint together to find candidates.\n\nThe book gives a two-variable example. Keep their sum equal to one, and maximize one minus the sum of their squares. The maximum occurs when each variable is one half. The example puts the constrained stationary point in a concrete place.\n\nAn inequality constraint is active when equality holds and inactive when it has slack. Complementarity requires an inactive constraint’s multiplier to be zero. A clarification: KKT necessity needs an appropriate constraint qualification. An active constraint can have a zero multiplier, and satisfying KKT conditions alone does not guarantee a global optimum.",
+      "estimatedMinutes": 10,
       "structure": []
     }
   ]

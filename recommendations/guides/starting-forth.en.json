@@ -12,6 +12,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Introductions: Speaking to the Machine",
+      "keywords": [
+        "extensibility",
+        "marionette analogy",
+        "historical applications"
+      ],
+      "inspectionQuestions": [
+        "Why does Moore connect simplicity with the freedom to extend a language?",
+        "How does a marionette control help explain the relationship between high-level expressions and machine operations?"
+      ],
+      "keySentences": [
+        "Moore recalls shortening FOURTH because the machine allowed only five-character identifiers.",
+        "Brodie uses a marionette control to bridge human expression and machine action.",
+        "The professional introduction describes historical industrial applications and makes period-specific performance claims."
+      ],
+      "aiNarrative": "Charles Moore recalls developing Forth to gain a more flexible programming tool. An early machine limited identifiers to five characters, so the intended FOURTH became FORTH. He treats simplicity and the ability to add new capabilities as central design choices.\n\nLeo Brodie asks beginners to picture a marionette: pulling every string individually resembles working with low-level actions, while a control can combine movements. The image introduces the role of a high-level language in expressing machine operations more conveniently; actual implementations differ.\n\nFor professionals, the introduction presents Forth as an environment where new words can be built into tools suited to a task. Airport controls and parcel trackers illustrate historical uses. Its comparisons of speed, memory and development time are claims from that period, not universal benchmarks for present-day systems.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
       "chapterTitle": "Fundamental Forth",
       "keywords": [
         "dictionary",
@@ -27,7 +47,7 @@
         "A colon definition builds a new word from existing words.",
         "A stack-effect comment shows what a word takes and leaves."
       ],
-      "aiNarrative": "Start with a washing machine. WASHER can call WASH, SPIN and RINSE, while RINSE can itself be broken into filling, agitating and draining. Each name gives a small job a place in a larger one.\n\nSTAR and SPACES then put marks on the screen. The text interpreter searches its dictionary for a word and handles a number by putting it on the data stack. A new definition can collect known words for later use.\n\nThe cartoons send 3 and 4 onto a spring-loaded stack. The addition machine takes them and leaves 7. A stack-effect comment helps you follow the same exchange when the code becomes less playful.",
+      "aiNarrative": "Start with a washing machine. WASHER can call WASH, SPIN and RINSE, while RINSE can itself be broken into filling, agitating and draining. Each name gives a small job a place in a larger one.\n\nSTAR and SPACES then put marks on the screen. The text interpreter first searches its dictionary; if it finds no matching word, it tries to parse the input as a number and puts a successful result on the data stack. A new definition can collect known words for later use.\n\nThe cartoons send 3 and 4 onto a spring-loaded stack. The addition machine takes them and leaves 7. A stack-effect comment helps you follow the same exchange when the code becomes less playful.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -47,7 +67,7 @@
         "DUP, SWAP, OVER, ROT and DROP rearrange stack items.",
         "/MOD leaves both a remainder and a quotient."
       ],
-      "aiNarrative": "Before the division samurai draws his sword, the two numbers are already on the stack. In postfix notation the operation follows its operands, so their order matters.\n\nA value may be needed again. DUP copies the top item, SWAP exchanges two items, OVER copies a deeper item, ROT rotates three, and DROP removes one. The juggling cartoons make the changes easier to follow.\n\nThe exercises move from flight distance to packing eggs. Division gives the number of full cartons, while the remainder accounts for eggs left over. Tracing the stack shows where an answer came from.",
+      "aiNarrative": "Before the division samurai draws his sword, the two numbers are already on the stack. In postfix notation the operation follows its operands, so their order matters.\n\nA value may be needed again. DUP copies the top item, SWAP exchanges the top two, OVER copies the second item to the top, ROT moves the third item to the top, and DROP removes the top item. The juggling cartoons make the changes easier to follow.\n\nThe exercises move from flight distance to packing eggs. Division gives the number of full cartons, while the remainder accounts for eggs left over. Tracing the stack shows where an answer came from.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -147,7 +167,7 @@
         "A double-cell value occupies two cells.",
         "Formatting words build an output string in stages."
       ],
-      "aiNarrative": "A stack contains bits, and a program has to decide how to interpret them. The same pattern can be treated as signed or unsigned. The chapter introduces double-cell values for calculations that need a wider representation.\n\nChanging the numeric base changes how a value is written. Brodie moves through binary, hexadecimal and character codes before turning to telephone numbers, dates, times and money.\n\nWords such as <#, #, HOLD and #> build formatted output in stages. Some diagrams and range descriptions mix assumptions about cell width. Check the documentation for the Forth system you actually use.",
+      "aiNarrative": "A stack contains bits, and a program has to decide how to interpret them. The same pattern can be treated as signed or unsigned. The chapter introduces double-cell values for calculations that need a wider representation.\n\nChanging the numeric base changes how a value is written. Brodie moves through binary, hexadecimal and character codes before turning to telephone numbers, dates, times and money.\n\nWords such as <#, #, HOLD and #> build formatted output in stages. One chart pairs 32-bit patterns with 16-bit limits, so its numeric labels do not match the bits. Check the documentation for the Forth system you actually use.",
       "structure": [],
       "estimatedMinutes": 5
     },

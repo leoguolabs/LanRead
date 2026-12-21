@@ -260,14 +260,31 @@
   ],
   "readingUnits": 23,
   "guideHashes": {
-    "zh-Hans": "f6c0701534dc6519f59dd19c73e2bf4647c71d7316c546b5348315e5282b6e9c",
-    "en": "84784295f9bb88e9baa51290d0c020bd1c2c68dd3746f70777e3b5f522f4ce81",
-    "ja": "1ecbd189d6ad5c1e7f8c9b7322e51311f83f8df4a1432e4bb1465d920dea98f0",
-    "ko": "cf8cb0bead60b31ba46eb0ae65c9a9b33fe495e9b091794869d1457c6b540b4a",
-    "hi": "5bc90a95947d4b7de6ff6580ef51c36e22c19621eb6e18f48c6730f73b17665a"
+    "zh-Hans": "9a3ab9446b52f19b33967c08bad1cef5f63558a6d1f3af1de19176c8cf9a66a9",
+    "en": "7022c0b5b76a8c5dc3faca46c3364395da1cbf71f6a55b93b18851752c56c402",
+    "ja": "2fa2c0f7345f8ea158626608db2be8d2960577c413dec33e36ce3689440c629b",
+    "ko": "d91300469b917ad51b1c31a5633d1d50c0460cee1a825b5254fade2ed784535b",
+    "hi": "e28e386a3cfcbe34da9627d4c4e9a23db1f147e1f70aeaa1dfd2ee83edd06b35"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 115 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
-    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only."
-  ]
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-20: Rechecked 23 five-language units against previous reading notes, restored interface examples and estimation conditions, repaired questions and removed reader action instructions. Added credited Damir Arh review adaptation CC BY-SA 4.0; it covers principal themes but is not a complete chapter-by-chapter guide and its reviewed printing is unspecified. Local API/hashes verified. Source distribution rights, exact review edition, code execution, independent native-speaker review and remote deployment remain unverified.",
+    "2026-12-21: Reviewed 23 five-language units against existing full reading notes, clarified interface and design examples, and cross-checked changes and attributed reviews. Corrected fragment index alignment for introduction. Local API and hashes passed; no new full reread."
+  ],
+  "completionStatus": "partial-overview-needs-comprehensive-licensed-source",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "summary": "新增lochdev读书笔记对深模块、接口及设计债的解释，并与原书评来源分别标明作者和许可。",
+    "source": "https://lochdev.com/p/software-design-notes./",
+    "license": "CC BY-NC-SA 4.0",
+    "limitations": "读书笔记含个人总结，非全书逐章导读；原书托管权、版本及独立母语审校待核；未远程部署。",
+    "guideHashes": {
+      "zh-Hans": "9decc20a991db4a7e0600719a7ccbd8f83b2802cecb9ba826cc00efd3f58d5ce",
+      "en": "9544019bc595cb4d76bf70476b629d9b3d6684ff05a76c5e2334c754d04611f6",
+      "ja": "847f7627f876cebc6c0213cc1f09a17c83e5704850517d528e8ffaa194a4c753",
+      "ko": "7e310ca2f61700efd61b076bd39bbc45a3c83968c6f7a048b9bb64cc65e8952f",
+      "hi": "940a469a655e2af07533eef44bb91ab8d15c168fa57290d9a6ca5343f8559205"
+    }
+  }
 }

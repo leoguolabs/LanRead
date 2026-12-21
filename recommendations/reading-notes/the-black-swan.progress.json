@@ -615,17 +615,37 @@
   ],
   "readingUnits": 21,
   "guideHashes": {
-    "zh-Hans": "3e1f47d16ef45c3170a54e1b7250fa4dd8be1e2821a1231c0ab283fcaf7305e4",
-    "en": "76c0dfdec8acfcbee5387b74b6b68eacc80ffb374cd828fad1397e69e4fca31a",
-    "ja": "85e654881aa5844b934a6729f1f463c09585b46dae5b6b02fac2e3ea8c926647",
-    "ko": "48faa905f08fa73ef8b43de3744ccee0569f44fd06fb73eb90cd109bf654a93b",
-    "hi": "6064dd4d4d8b0ff099c6cbc7fb6d05a098758b74b6b27f6fb031b8aaa2fad3d8"
+    "zh-Hans": "58947ffd3cd3d7d5e2ea48e2658c90f059ebd3ed155fc49590efa5921ddf28f1",
+    "en": "b7f011a278501a7efdcc062cb1635d218862d39898a354ad829f3ffc53721c56",
+    "ja": "f25b69fedf4ff4665dc2e6e4e1baeb2902ba3c0c89099671382d8f0d35493fb1",
+    "ko": "59a0f886f786f8b01c1743ed1cb8b485678ef294eb5a96739b302a0b3bd9925b",
+    "hi": "fa17d11e47c83111591ea7a02f7efe720e2f608c9be10ea7b74cf59e58b578f1"
   },
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 105 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 105 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Rephrased Hindi overview page reference. Local only.",
-    "2026-12-15: Rephrased a closing-page cue while preserving the substantive conclusion. Local only."
-  ]
+    "2026-12-15: Rephrased a closing-page cue while preserving the substantive conclusion. Local only.",
+    "2026-12-19: Checked units 1–3 against prior notes and removed navigation; source not reread and historical claims not independently verified.",
+    "2026-12-19: Checked units 4–21 against existing notes, completing this pass over all 21; source not reread and charts and research not independently verified.",
+    "2026-12-19: Added the forty-language publication detail to chapter 2 in all five languages using existing notes; source not reread. Local publication only.",
+    "2026-12-20: Rechecked 21 units in five languages against prior notes, added missing context and corrected questions and an induction translation. Removed unsupported precise figures from the chapter 16 publishing example; a secondary excerpt supports an assumed model but was not matched to the 2007 US printing. Replaced prior original guide with an attributed Wikipedia thematic adaptation CC BY-SA 4.0, incomplete as a full-book overview. James Iain Gow 2008 review covers further arguments but translation rights were not established and it was not adapted. Local API and hashes verified; source distribution authority, some figures and independent native-language review remain unverified, no remote deployment.",
+    "2026-12-20: All 21 reading units across five languages were edited and independently cross-reviewed against existing full-text reading notes. Clarified statistical assumptions and attribution, aligned questions and key points with narratives, and removed navigation cues. This pass did not reread the book or independently verify studies or statistics. The existing licensed review covers selected themes and refers to multiple editions; a comprehensive authorized overview and edition differences remain to be checked. Native-language review and source distribution rights remain unverified. Local validation, API and SHA-256 passed; no remote deployment.",
+    "2026-12-21: Integrated five-language Sfetcu review adaptations, attributing cited critics and noting the review references both 2007 and 2010 editions. Source coverage is thematic, not chapter-by-chapter. Local guide validation, API and hashes passed; no remote deployment."
+  ],
+  "completionStatus": "partial-overview-needs-comprehensive-licensed-source",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "summary": "五语译改Nicolae Sfetcu 2022书评，保留作者与评论者观点归属及CC BY 4.0署名。",
+    "source": "https://www.researchgate.net/publication/365295296_Black_Swan_an_assumed_risk_-_Is_it_worth_it",
+    "limitations": "书评涉及2007和2010两版但差异未逐项核，非逐章完整梗概；书中数据矛盾与独立母语审校待核；未远程部署。",
+    "guideHashes": {
+      "zh-Hans": "656e28e3cda4f468aa132efae5a5ffa7ea243a77423c1b619448a9f40cfcdcde",
+      "en": "fe2b39d46424f4d025b80d890df9bbdf331a85e0396e92321dfa88bb3afb2610",
+      "ja": "31fd5a0f09c8d5ed76126ed8394eaf66768b3fc047912ac64b5fec1cc0e7910c",
+      "ko": "4eee952cd3175ec1cb7b8b4f03e0058b50f80e7ac8f12729485008f3bcc667c0",
+      "hi": "8e9c1f6c14dae3ff9017920ec0d051b3c28734296c585b12834afeeaf886a1f7"
+    }
+  }
 }

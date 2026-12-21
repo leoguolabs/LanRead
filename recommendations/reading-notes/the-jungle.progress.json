@@ -10,8 +10,8 @@
   "sourceRetained": false,
   "status": "published-locally-and-verified",
   "readingCoverage": {
-    "complete": false,
-    "method": "已顺序阅读 Gutenberg #140 纯文本卷首、31章及尾部许可；纯文本仅标注卷首插图，未查看图像。",
+    "complete": true,
+    "method": "已顺序阅读 Gutenberg #140 纯文本卷首、31章及尾部许可；纯文本仅标注卷首插图，未查看图像。 2026-12-21 补看 Gutenberg HTML 唯一封面图片，见 the-jungle-front-image-overview-audit-2026-12-21.md。",
     "sourceSHA256": "1a28274fdea8c1438ebad3d7d07946b3d8a0779754427ba4a4da3b64882b7514",
     "totalCharacters": 827511,
     "readThroughExclusive": 827511,
@@ -220,11 +220,28 @@
   ],
   "readingUnits": 31,
   "guideHashes": {
-    "zh-Hans": "fece669c5b8714320411eab3f4fabb4aade15573e91a279f8f6f46e41db23044",
-    "en": "be7596a330077c23d11554718ceedfd091ef2fa8722768488141677a84524e10",
-    "ja": "b8b93872f9a1888509d258262fd250b937476639c94e10986b418c9174dd2032",
-    "ko": "c53a984c7fc8e174126e43a5ec45cc4561900a8138f526eae413520727e7339d",
-    "hi": "03a0ce620f185c58788a1060de16f5755e1c7932525956f09e7b8f214b2d8f1d"
+    "en": "c29aa16038e22681744ed02c1c271be48da7ef9aa796c91c25c530aa133ab745",
+    "hi": "3245de9be7ad9aeb6899d0e09c10900a750ad9bca5c5cdb1a414d36d833ad0fc",
+    "ja": "618eb7e30da08094bc89cd5794de130f85f6ed01fa99db7059e81bbe4d29d99f",
+    "ko": "9770147e9677b902744d2df39e9b01433fc15c4453ef3236f18216944e61a8c4",
+    "zh-Hans": "56eab36e3b5d878d619718233da1b0ef0b2b5a2e7696ebe2e0b6d25727c4d216"
   },
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 155 chapter pages, web and app API content and SHA-256. No remote deployment."
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 155 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-19: Reviewed all 31 chapters in five languages against existing Gutenberg 140 text notes; front illustration not viewed and printed edition unconfirmed. Local only; partial review.",
+    "2026-12-19: Checked the dedication in Gutenberg 140 and added its substance to chapter 1 in five languages; the end of the online text was inaccessible during this check.",
+    "2026-12-19: Rechecked all 31 five-language narratives against existing Gutenberg reading notes and corrected a railway detail and missing Hindi events; original text not reread and other fields not comprehensively checked.",
+    "2026-12-19: Checked keywords, questions and points in 31 chapters against prior notes and corrected chronology and unsupported details; source not reread, print edition and illustration unverified.",
+    "2026-12-20: Replaced overview with attributed Wikipedia plot under CC BY-SA 4.0, reviewed 31 units in five languages against existing Gutenberg notes, corrected identified omissions and verified local APIs. Original front illustration and exact print edition not verified.",
+    "2026-12-21: Viewed the sole Gutenberg HTML cover image omitted in plain text; confirmed previous five-language field review and source attribution. Clarified Japanese overview; validated 31 units and hashes via local API."
+  ],
+  "completionStatus": "published-locally-and-verified",
+  "completionEvidence": {
+    "reading": "Existing records report full reading of Gutenberg #140 text and dedication; front illustration was not individually reviewed.",
+    "overview": "Five-language plot adaptation of attributed Wikipedia fixed revision, CC BY-SA 4.0, covering the ending.",
+    "chapters": "Five languages, 31 units; narratives, questions, keywords and points reviewed against existing reading notes; identified gaps corrected.",
+    "sourceLink": "Gutenberg reading URL in book-source-links.csv.",
+    "verification": "Five local guide APIs returned matching SHA-256; no public deployment.",
+    "limitations": "Print edition underlying the electronic text and non-US rights not independently determined; front illustration unreviewed; no independent native-speaker proofreading."
+  }
 }

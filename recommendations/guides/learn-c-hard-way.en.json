@@ -14,6 +14,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Preface: Expect code to fail",
+      "keywords": [
+        "defensive programming",
+        "undefined behavior",
+        "debugging"
+      ],
+      "inspectionQuestions": [
+        "Why does the author put error prevention at the center of learning C?",
+        "How can careful comparison and planning help when a program fails?"
+      ],
+      "keySentences": [
+        "The author uses C to teach a defensive mindset; his sweeping judgments about languages are opinions.",
+        "Undefined behavior does not mean a program must crash.",
+        "Videos and exact transcription are his teaching method, not a guarantee for every learner."
+      ],
+      "aiNarrative": "A program that works today may meet unexpected input tomorrow. Shaw uses C exercises to encourage readers to question assumptions, notice failures and debug deliberately.\n\nHe discusses undefined behavior through examples such as a string without a terminator, but often makes sweeping claims. Undefined behavior does not necessarily produce a crash, and his criticisms of C programmers should not be treated as universal facts.\n\nHe expects readers to know another language and proposes videos, typed exercises, output comparisons and corrections. Attention to detail and planning matter in his approach.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
       "chapterTitle": "Exercises 0–2: Make the compiler speak",
       "keywords": [
         "development environment",
@@ -69,7 +89,7 @@
         "Functions and structures have different forms.",
         "Memory needs practice in actual code."
       ],
-      "aiNarrative": "Shaw suggests writing an operator on one side of a card and its meaning on the other. The symbols for taking an address and dereferencing a pointer are short, but they ask for different actions. The cards also cover comparison, logical, bitwise, and assignment operators.\n\nAnother set covers keywords and forms: loops, function parameters, and fields in a structure. Read a card, then try writing the form yourself. A structure groups fields, while a function describes work that can take arguments.\n\nRemembering a rule is only a beginning. Later exercises put those symbols into programs where their consequences become visible. A memorized symbol becomes useful when you can explain what it does in the surrounding expression.",
+      "aiNarrative": "Shaw suggests writing an operator on one side of a card and its meaning on the other. The symbols for taking an address and dereferencing a pointer are short, but they ask for different actions. The cards also cover comparison, logical, bitwise, and assignment operators. In a declaration such as int *p, the star marks p as a pointer; in an expression, *p dereferences it, while a * b multiplies two values.\n\nAnother set covers keywords and forms: loops, function parameters, and fields in a structure. Read a card, then try writing the form yourself. A structure groups fields, while a function describes work that can take arguments.\n\nRemembering a rule is only a beginning. A symbol becomes useful when you can explain what it does in the surrounding expression and use it in a program.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -89,7 +109,7 @@
         "Conditions select a branch.",
         "A loop needs a starting state and an update."
       ],
-      "aiNarrative": "A fictional count of bugs gives integers, floating-point values, characters, and strings a job. The output puts ordinary decimal notation beside scientific notation. The exercise uses those values to describe a made-up software project, giving the formats something concrete to print.\n\nA program then chooses a branch according to the number of command-line arguments. Count the arguments carefully and follow which cases reach the final else. The argument count tells the program which inputs are available before it tries to use them.\n\nA while loop exposes initialization, condition, and update as separate pieces. Miss the update and the condition may never change. Trace the variable to find the problem. Following one iteration at a time makes the relationship between the test and the changing value easier to see.",
+      "aiNarrative": "A fictional count of bugs gives integers, floating-point values, characters, and strings a job. The output puts ordinary decimal notation beside scientific notation. The exercise uses those values to describe a made-up software project, giving the formats something concrete to print. Integer types represent whole numbers; floating-point types represent numbers with limited precision. A matching output format controls how a value is displayed.\n\nA program then chooses a branch according to the number of command-line arguments. Count the arguments carefully and follow which cases reach the final else. The argument count tells the program which inputs are available before it tries to use them.\n\nA while loop exposes initialization, condition, and update as separate pieces. Miss the update and the condition may never change. Trace the variable to find the problem. Following one iteration at a time makes the relationship between the test and the changing value easier to see.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -109,7 +129,7 @@
         "A C string ends with a null character.",
         "sizeof can help calculate an array’s length."
       ],
-      "aiNarrative": "The switch discussion classifies characters. Several case labels can share code, and leaving out break can carry execution into the next branch. Fall-through can be intentional when more than one label should use the same treatment.\n\nA character array holds Z, e, d, and a terminating null character. The terminator does not print, but string functions use it to know where the text ends. That extra character is part of the array even though it is not part of the visible name.\n\nAnother exercise divides the size of an array by the size of one element. Command-line arguments and state names add another layer: the array elements point to strings. Keep the array itself distinct from the pointer values used to reach its elements.",
+      "aiNarrative": "The switch discussion classifies characters. Several case labels can share code, and leaving out break can carry execution into the next branch. Fall-through can be intentional when more than one label should use the same treatment.\n\nA character array holds Z, e, d, and a terminating null character. The terminator does not print, but string functions use it to know where the text ends. That extra character is part of the array even though it is not part of the visible name.\n\nAnother exercise divides the size of an array by the size of one element. Command-line arguments and state names add another layer: the array elements point to strings. Keep the array itself distinct from the pointer values used to reach its elements. This calculation works where the actual array object is visible; a pointer or an array parameter adjusted to a pointer does not give the array’s total size this way.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -121,7 +141,7 @@
         "structures"
       ],
       "inspectionQuestions": [
-        "How does character data pass between functions?",
+        "How do the functions divide up the work of printing arguments and characters?",
         "What needs freeing after creating a Person?"
       ],
       "keySentences": [
@@ -209,7 +229,7 @@
         "logfind grows one search feature at a time.",
         "Defensive code states assumptions and failure paths."
       ],
-      "aiNarrative": "A simplified input function uses a format string to decide whether to read an integer, character, or string. The caller must honor the agreed types and order of arguments. The implementation uses the va_list family to retrieve values according to that convention.\n\nThe logfind assignment is more open: find logs from a configuration, search for several words, and support AND or OR. Shaw recommends starting with the smallest working version. The project starts by finding log files from configuration and grows toward combining search terms.\n\nOnce a prototype exists, inspect its assumptions. Check input, report failures, and give repeated checks to automated tests. Shaw acknowledges that creative exploration and defensive revision need not happen in rigid, separate stages.",
+      "aiNarrative": "A simplified input function uses a format string to decide whether to read an integer, character, or string. The caller must honor the agreed types and order of arguments. The implementation uses the va_list family to retrieve values according to that convention.\n\nThe logfind assignment asks readers to implement a tool: use configuration to find logs, search for several words, and support AND or OR. Shaw recommends starting with the smallest working version and adding features step by step.\n\nOnce a prototype exists, inspect its assumptions. Check input, report failures, and give repeated checks to automated tests. Shaw acknowledges that creative exploration and defensive revision need not happen in rigid, separate stages.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -361,7 +381,7 @@
         "security testing"
       ],
       "inspectionQuestions": [
-        "How can a client submit a named sample?",
+        "What operations does the statistics server support for named statistics?",
         "What must be considered before mapping URLs to files?"
       ],
       "keySentences": [

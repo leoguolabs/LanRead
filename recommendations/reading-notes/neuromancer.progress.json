@@ -264,14 +264,28 @@
   ],
   "readingUnits": 25,
   "guideHashes": {
-    "zh-Hans": "e041f9b027e1d7e708b4e9671d8b0b5e7623475add2881b6be4967222b28d4f8",
-    "en": "95750468434d1805316c64ddea5bad41931631b421d47c8d85d926216cd36802",
-    "ja": "1dd60b7fcaebdb94e891b16a006225a5637e46d9ace158f76eeb92b0e9134d6f",
-    "ko": "0d9d37bbd4b66e0827e0db9944820329e9d4e8d4b4fd7ef07771ca69a1d51757",
-    "hi": "5dac6e8009c437ae00467c9669b53633ddc3c368de9281b6293595e72525be56"
+    "zh-Hans": "c9b3a7752a2aa33ca3c8a81b18d86dc4f9c00b522b69ccbe08541b3c023ff871",
+    "en": "7f43a17dcd5002ea9176301c104fa9b89b9925c9f8dfea4ec76b5cb7b578e404",
+    "ja": "fd4219c41d39b577820d2d16865f09531057edad4f748243da9231337ea72541",
+    "ko": "ed23763d83ace722afc23ed48f21c28a6820ad2b4d8467ccc3a88e378f033696",
+    "hi": "a2c3b350abc3b449e035efe1b0e12e2758eaa05f6b9b06a32ac07d55318691e2"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 125 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
-    "2026-12-15: Rephrased a closing-page cue while preserving the substantive conclusion. Local only."
-  ]
+    "2026-12-15: Rephrased a closing-page cue while preserving the substantive conclusion. Local only.",
+    "2026-12-20: Replaced five-language overview with attributed Kara Babcock CC BY-NC review; revised plot gaps and a Japanese injury overstatement. Compared Chinese units 13–25 and non-Chinese units 1–6 and 13–25 to prior notes. Review does not cover the entire ending; other ranges and fields remain pending. Local API verified.",
+    "2026-12-20: Compared Chinese units 9–25 with prior reading notes, added the coda visit in five languages and restored the three-second bedside pause after confirming it was distinct from the opening pause. Local API verified; other-language coverage remains incomplete.",
+    "2026-12-20: Compared non-Chinese narratives for units 7–12 and questions/keywords for units 1–12 against prior notes; added the elders assigning Aerol to the tug and revised reader directions. No reusable complete plot overview with ending was confirmed. Local API verified.",
+    "2026-12-20: Added a separately attributed All The Tropes CC BY-SA ending note beside the Kara Babcock CC BY-NC review; corrected question/narrative gaps in units 11, 15, 23 and 25 using prior notes. Reviewed questions in units 13–25; other-language keywords and key points still pending. Local API verified.",
+    "2026-12-20: Replaced the brief ending note with a separately attributed five-language Wikipedia plot synopsis; reviewed keywords, questions and key points across 25 units and revised identified omissions and factual or wording gaps. Verified local API; original upload rights remain unverified."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports complete reading of the source, including the afterword, and deletion of the local book file.",
+    "overview": "Five-language Kara Babcock review adapted under CC BY-NC 4.0, with a separately attributed plot synopsis translated and adapted from Wikipedia under CC BY-SA 4.0.",
+    "chapters": "Five languages, 25 units. Narratives were reviewed against existing reading notes; questions and keywords were checked in all languages, and key points checked against narratives and selected notes. Identified omissions and errors were revised.",
+    "sourceLink": "Reading URL recorded in book-source-links.csv; third-party upload distribution authorization remains unverified.",
+    "verification": "Local guide API returned five documents with matching SHA-256 and required chapter fields. No public deployment.",
+    "limitations": "Editorial review relies on prior full-reading notes; not an independent native-speaker proofread or line-by-line re-reading of the source."
+  }
 }

@@ -256,11 +256,30 @@
   ],
   "readingUnits": 24,
   "guideHashes": {
-    "zh-Hans": "261b97287be69fb1997f2b12113f3924873b22945072e4c1247a53029394cb00",
-    "en": "287c0ba71236c2189de6c72a2f6e351855c723bd377cd0bac6a26bd87971bb77",
-    "ja": "30ac38044f3d2991ff1229b9f9bf024a79f4360a954a39752828ece256588549",
-    "ko": "bf7e934e8569343d03c96d35dd1ddda3d3b2e204cad32a0842339e60b7972ffb",
-    "hi": "ca8614cf0d79619f1d7b5d80028da9ce6b8a379ed9bb9fd6296397f0c0374475"
+    "zh-Hans": "f49adec5bac8ef2e5651f318b24ebc7ee7662eca2c878eec2a385da8240bdbb1",
+    "en": "ce70eea98b4e9fb086eda9062aa5e50df12b10be0dde8305760a6ba24380fe07",
+    "ja": "8288ee70d773628d33c8960b560e77e7e2617e430d56d3f832bb95830c42e0e3",
+    "ko": "4dc77c0a96fb7ddaef26c16eeeead6874b92d98203aa9f219e9605ae64a3a1db",
+    "hi": "e7e2496e920058058575a2ce0c2ef67ecc2332417fb37215afccd57e2758ae0c"
   },
-  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 120 chapter pages, web and app API content and SHA-256. No remote deployment."
+  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 120 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-19: Rechecked units 1–5 against existing Russian-edition notes and restored expedition details; edition identity and final chapter boundaries remain unverified.",
+    "2026-12-19: Rechecked units 6–15 against prior Russian-edition notes and clarified character relationships and the purpose of finding a port; source not reread this time.",
+    "2026-12-19: Rechecked units 16–24 against prior Russian-edition notes, clarified uncertainty and ending details; source not reread this time and edition identity and final chapter boundaries remain unverified.",
+    "2026-12-19: Checked keywords, questions and points in all 24 units against prior Russian-text notes and clarified speculation; original not reread, translator and final chapter boundaries unverified.",
+    "2026-12-20: Clarified Louis Wu’s speculation about the mountain, breach and wind in the final unit in all five languages against existing Russian reading notes. Source not reread; translation identity, edition and native review remain unverified. Local publication only.",
+    "2026-12-20: Clarified Nessus admits puppeteer interference in the human-Kzin wars in unit 13, in five languages, using existing Russian reading notes. Source not reread; edition and native-language review pending. Local publication only.",
+    "2026-12-20: Reviewed five-language 24-unit narratives, questions, keywords and points against existing Russian reading notes; restored key story turns and distinguished character guesses from facts. Local API and hashes verified. Original English comparison, translation attribution and licensed full-book overview remain unresolved.",
+    "2026-12-20: Replaced overview with separately attributed Wikipedia plot and Kara Babcock review, then verified five-language local API. Editorial review relies on uncredited Russian text and existing notes; English original and source distribution rights not verified."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Prior notes report full reading of a Russian web text and deletion of the local source; translator and print edition are not identified.",
+    "overview": "Separately attributed Wikipedia plot adaptation CC BY-SA 4.0 and Kara Babcock review adaptation CC BY-NC 4.0; plot includes ending.",
+    "chapters": "Five languages, 24 units; narratives, questions, keywords and points reviewed against existing Russian reading notes with identified gaps corrected.",
+    "sourceLink": "The reading link is recorded in book-source-links.csv; distribution authority not verified.",
+    "verification": "Five local API guides with matching SHA-256, no public deployment.",
+    "limitations": "Russian translation attribution and edition not verified; English original not compared, including end chapter boundary. No independent native-language review."
+  }
 }

@@ -1,0 +1,248 @@
+{
+  "language": "en",
+  "title": "The Signal and the Noise",
+  "summary": "More information does not automatically produce better judgment. Nate Silver moves from the financial crisis to baseball, weather and earthquakes, asking why predictions fail when people overlook shared risks, trust a beautiful curve or remember only the forecasts that came true.\n\nElection calibration, Bayesian updating, chess and poker offer ways to think about changing evidence. Even a good forecast can miss. To assess it, look at repeated results, underlying assumptions and possibilities that were left out.\n\nPublished in 2012, the book draws on medical, climate and market data available at the time. Its interpretations have limits and should not be treated as current advice or settled answers.",
+  "keyPoints": [
+    "Test probability forecasts across repeated outcomes.",
+    "Separate precise outputs from reliable assumptions.",
+    "Combine evidence and update when new information arrives.",
+    "Consider forecast errors and extreme outcomes in decisions.",
+    "Keep the period, sample and scope of each example in view."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "A Catastrophic Failure",
+      "keywords": [
+        "credit ratings",
+        "correlation",
+        "model risk"
+      ],
+      "inspectionQuestions": [
+        "Why did supposedly safe securities fail together?",
+        "Which common shocks did the model overlook?"
+      ],
+      "keySentences": [
+        "Joint risk depends on how events relate.",
+        "Incentives can shape ratings.",
+        "A range communicates uncertainty better than a single number."
+      ],
+      "aiNarrative": "During the 2008 financial crisis, securities carrying high credit ratings suffered heavy losses. Silver asks what the models missed: a fall in housing prices could affect many borrowers at once, making their defaults dependent.\n\nHe also examines the incentives created when issuers pay rating agencies, and the expectation that house prices would keep rising. A precise output can hide fragile inputs and assumptions.\n\nPost-crisis unemployment forecasts offer another lesson. A single number conceals a range of outcomes, and a forecast error alone cannot establish whether a policy worked."
+    },
+    {
+      "chapterTitle": "Are You Smarter Than a Television Pundit?",
+      "keywords": [
+        "calibration",
+        "multiple perspectives",
+        "elections"
+      ],
+      "inspectionQuestions": [
+        "Does one wrong forecast prove a forecaster is unreliable?",
+        "How can confidence be compared with outcomes?"
+      ],
+      "keySentences": [
+        "Probability forecasts need repeated tests.",
+        "Different sources can complement one another.",
+        "A vivid explanation is not necessarily accurate."
+      ],
+      "aiNarrative": "Television rewards a clear, confident prediction. Silver reviews pundits’ records and borrows Tetlock’s distinction between foxes, who draw on varied perspectives, and hedgehogs, who favor one organizing idea.\n\nElection forecasts offer a different test. A candidate given a high chance of winning can still lose. Calibration becomes visible across many predictions with similar probabilities.\n\nInterviews and local knowledge can add context, but a memorable encounter can also overwhelm broader evidence. The elections and political assessments belong to the period in which the book was written."
+    },
+    {
+      "chapterTitle": "All I Care About Is W’s and L’s",
+      "keywords": [
+        "baseball forecasting",
+        "scouting",
+        "aging curves"
+      ],
+      "inspectionQuestions": [
+        "How can a model estimate a young player’s future?",
+        "What can a scout see that the numbers miss?"
+      ],
+      "keySentences": [
+        "Comparable players suggest a range of outcomes.",
+        "Skill, luck and environment need to be separated.",
+        "Statistics and observation have different blind spots."
+      ],
+      "aiNarrative": "Dustin Pedroia did not fit everyone’s picture of a future star. Silver uses his story to introduce PECOTA, which looks for comparable players in baseball history and estimates a range of possible futures.\n\nThe model considers factors such as age and ballpark, but may miss a player’s swing, ability to learn or response to failure. Scouts can see those details, though their own judgments can carry biases.\n\nSilver acknowledges that the scouts’ list performed better than the model in his selected comparison. Baseball also offers abundant data and frequent feedback, conditions many fields lack."
+    },
+    {
+      "chapterTitle": "For Years You’ve Been Telling Us That Rain Is Green",
+      "keywords": [
+        "weather forecasting",
+        "ensemble models",
+        "communication"
+      ],
+      "inspectionQuestions": [
+        "Why run a weather model many times?",
+        "Why might an accurate warning still leave people exposed?"
+      ],
+      "keySentences": [
+        "Small differences in starting conditions can change a forecast.",
+        "Probability forecasts need calibration checks.",
+        "A warning helps only if people can respond."
+      ],
+      "aiNarrative": "Forecasts warned of Hurricane Katrina, yet evacuation was shaped by transport, poverty, age and access to information. Knowing that danger is coming is not the same as having a safe way to leave.\n\nWeather models divide the atmosphere into a grid and run simulations with slightly different starting conditions. The resulting ensemble shows how sensitive a storm’s path may be to uncertainty at the start.\n\nSilver considers calibration and incentives in commercial forecasts. A hurricane cone describes uncertainty about the storm center’s path; serious hazards can extend well outside it."
+    },
+    {
+      "chapterTitle": "Desperately Seeking Signal",
+      "keywords": [
+        "earthquakes",
+        "overfitting",
+        "false alarms"
+      ],
+      "inspectionQuestions": [
+        "Why is one apparent earthquake prediction not enough?",
+        "How can a complex curve mistake noise for signal?"
+      ],
+      "keySentences": [
+        "A fair assessment counts failures and false alarms.",
+        "An average interval does not set the date of the next earthquake.",
+        "A close fit may predict new data poorly."
+      ],
+      "aiNarrative": "The earthquake swarm near L’Aquila raises a difficult problem. After a disaster, a warning that happened to come close can stand out while many failed warnings fade from memory. A testable prediction must specify its conditions beforehand.\n\nSilver revisits failed forecasts, including those at Parkfield, and distinguishes long-term hazard assessment from predicting an exact date and place. Time elapsed since the last earthquake does not make the next one due.\n\nA flexible curve can cling closely to noisy observations and still fail on new data. The example depends on a particular smoothing choice; the technique itself is not automatically overfitting."
+    },
+    {
+      "chapterTitle": "How to Drown in Three Feet of Water",
+      "keywords": [
+        "economic forecasting",
+        "uncertainty intervals",
+        "data revisions"
+      ],
+      "inspectionQuestions": [
+        "What danger can an average forecast hide?",
+        "How do revisions complicate hindsight?"
+      ],
+      "keySentences": [
+        "A point forecast does not show the full range of risk.",
+        "Searching many variables can produce accidental correlations.",
+        "Real-time data may differ from revised figures."
+      ],
+      "aiNarrative": "A flood forecast for Grand Forks gave residents a water level without adequately conveying the uncertainty around it. The flood exceeded the defenses, even after sandbags were added.\n\nEconomic forecasts can create a similar impression of certainty. Silver examines predictions around the financial crisis and considers how housing losses and leverage might travel through the financial system.\n\nIt is easy to find a striking correlation in a large collection of data, such as a link between the Super Bowl winner and the stock market. Explaining a mechanism and testing it with information available at the time is harder."
+    },
+    {
+      "chapterTitle": "Role Models",
+      "keywords": [
+        "epidemic models",
+        "contact networks",
+        "changing behavior"
+      ],
+      "inspectionQuestions": [
+        "Why can early case counts mislead?",
+        "What happens when people change their behavior?"
+      ],
+      "keySentences": [
+        "Underreporting and case definitions affect early estimates.",
+        "Contacts are not perfectly random.",
+        "Results depend on behavioral and data assumptions."
+      ],
+      "aiNarrative": "From the Fort Dix flu episode to the 2009 H1N1 outbreak, Silver shows officials making decisions before the evidence is complete. Early cases may be missed, and both severity and transmission can be difficult to estimate.\n\nA simple model divides people into susceptible, infected and removed groups. Real people live in households, schools and communities, and news of an outbreak can change whom they meet.\n\nIndividual simulations can incorporate these differences, but they need reliable information about behavior. The book’s medical figures and some claims reflect its period and are not current medical advice."
+    },
+    {
+      "chapterTitle": "Less and Less and Less Wrong",
+      "keywords": [
+        "Bayesian updating",
+        "prior probability",
+        "false positives"
+      ],
+      "inspectionQuestions": [
+        "How should new evidence change an earlier judgment?",
+        "Why does a low base rate complicate a positive test?"
+      ],
+      "keySentences": [
+        "A posterior combines prior belief and evidence.",
+        "A test result must be understood alongside the base rate.",
+        "Conclusions depend on the model and its assumptions."
+      ],
+      "aiNarrative": "Silver begins with basketball bettor Haralabos Voulgaris, whose work illustrates the need to revise a judgment as information arrives. An initial belief should not be protected simply because it came first.\n\nBayes’s rule connects an earlier estimate to new evidence. When a condition is rare, even a useful test can produce a substantial share of false positives among positive results.\n\nThe probabilities and screening example depend on particular assumptions. Some figures in the book conflict with nearby text, and the example cannot replace medical judgment. The prior and the evidence both deserve scrutiny."
+    },
+    {
+      "chapterTitle": "Rage Against the Machines",
+      "keywords": [
+        "chess",
+        "search",
+        "human-computer collaboration"
+      ],
+      "inspectionQuestions": [
+        "Why is prediction hard when chess has clear rules?",
+        "What kinds of information do people and machines handle well?"
+      ],
+      "keySentences": [
+        "The search space makes exhaustive calculation impractical.",
+        "Heuristics help select promising moves.",
+        "Collaboration depends on how human and machine judgments interact."
+      ],
+      "aiNarrative": "Chess has fixed rules, yet each move opens many possible continuations. Silver moves from the Mechanical Turk to Kasparov’s match with Deep Blue to explore how humans and machines navigate that tree.\n\nComputers can search vast numbers of positions quickly. Human players draw on experience to recognize patterns and danger. Both must simplify: a computer also needs an evaluation function to decide which positions merit attention.\n\nThe second game’s ending was once described as a forced draw for Kasparov. A later footnote in the book notes that stronger analysis has cast doubt on that conclusion, so the interpretation remains contested."
+    },
+    {
+      "chapterTitle": "The Poker Bubble",
+      "keywords": [
+        "poker",
+        "probability updates",
+        "luck and skill"
+      ],
+      "inspectionQuestions": [
+        "How should a bet change your estimate of an opponent’s cards?",
+        "Does short-term profit prove a lasting edge?"
+      ],
+      "keySentences": [
+        "An opponent can hold a range of hands.",
+        "Separate decision quality from a single outcome.",
+        "Competition, costs and luck affect returns."
+      ],
+      "aiNarrative": "Hidden cards make uncertainty unavoidable at a poker table. Silver walks through a hand, revising the range of cards an opponent might hold as that player bets and calls.\n\nHe also recounts his own period of profit followed by stronger competition and losses. An apparent advantage can shrink as opponents, fees and a player’s own condition change.\n\nWinning one hand does not prove the decision was sound, and losing does not necessarily prove it was poor. The odds and personal experience in the book do not promise gambling profits."
+    },
+    {
+      "chapterTitle": "If You Can’t Beat ’Em . . .",
+      "keywords": [
+        "efficient markets",
+        "collective judgment",
+        "prices"
+      ],
+      "inspectionQuestions": [
+        "What information does a market price bring together?",
+        "Why can a pricing error still be hard to exploit?"
+      ],
+      "keySentences": [
+        "A consensus can help but may share a bias.",
+        "Forms of market efficiency concern different information sets.",
+        "Costs and execution risks affect results."
+      ],
+      "aiNarrative": "A market price compresses many judgments into one number. Through Fama’s efficient-market ideas, Silver asks how many easy opportunities remain when everyone is looking for them.\n\nHe also considers Shiller’s research on long-term valuations and the career incentives facing analysts and fund managers. A historical relationship can give context without telling an investor the day a market will turn.\n\nThe Palm and 3Com pricing example shows that even an apparent mispricing may be difficult to trade because of short-selling costs and timing risk. These historical samples are not an investment promise."
+    },
+    {
+      "chapterTitle": "A Climate of Healthy Skepticism",
+      "keywords": [
+        "climate models",
+        "emissions scenarios",
+        "uncertainty"
+      ],
+      "inspectionQuestions": [
+        "How can an old climate forecast be tested?",
+        "How do emissions scenarios affect the comparison?"
+      ],
+      "keySentences": [
+        "Distinguish the physical basis of warming from a precise forecast.",
+        "Compare observations with the scenario used.",
+        "Short-term fluctuations alone do not settle a long-term trend."
+      ],
+      "aiNarrative": "Silver begins with Hansen’s climate testimony and early projections, asking how forecasts should be judged against later observations. He distinguishes the physics of the greenhouse effect from uncertainty about the amount and regional pattern of future warming.\n\nA comparison must account for the emissions scenario. A footnote notes that, after adjustment for carbon dioxide growth, observations fell within the range of one early projection. The comparison method matters.\n\nThe book uses evidence available by 2012 and offers the author’s own statistical interpretations. Current climate science and specific risks require more recent expert assessments."
+    },
+    {
+      "chapterTitle": "What You Don’t Know Can Hurt You",
+      "keywords": [
+        "extreme events",
+        "power laws",
+        "hindsight"
+      ],
+      "inspectionQuestions": [
+        "Why are warning signs harder to identify before an event?",
+        "How much can historical events tell us about future risks?"
+      ],
+      "keySentences": [
+        "Real warnings can be buried among many competing signals.",
+        "Extrapolation depends on definitions and data selection.",
+        "Risk reduction requires weighing false alarms and missed threats."
+      ],
+      "aiNarrative": "Pearl Harbor and 9/11 both left clues that looked significant afterward. Silver points out that decision-makers also faced many competing signals, while different agencies held pieces of information that were not always shared.\n\nHe discusses Aaron Clauset’s work on the frequency and scale of attacks, using historical records to think about rare, severe events. The analysis excludes some smaller incidents, and results depend on how the database defines and records events.\n\nExtrapolation can reveal possibilities that deserve attention, but it cannot say when the next event will occur. The discussion of security measures weighs their costs and false alarms alongside potential benefits."
+    }
+  ]
+}

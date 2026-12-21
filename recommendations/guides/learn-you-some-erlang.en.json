@@ -189,7 +189,7 @@
         "Errors, exits and throws have different roles.",
         "An after clause can perform cleanup."
       ],
-      "aiNarrative": "A wrong module name or arity can produce a compiler diagnostic. A logic error is sneakier: the program may return a plausible but wrong answer.\n\nAt runtime, a match or arithmetic operation can fail. The Black Knight example catches specific exception classes and reasons.\n\nAn after clause can perform cleanup. A catch that is too broad may hide the failure that explains what went wrong.",
+      "aiNarrative": "The compiler can report syntax errors and some undefined local calls; a mistaken remote module or function call may not fail until runtime. A logic error is sneakier: the program may return a plausible but wrong answer.\n\nAt runtime, a match or arithmetic operation can fail. The Black Knight example catches specific exception classes and reasons.\n\nAn after clause can perform cleanup. A catch that is too broad may hide the failure that explains what went wrong.",
       "structure": [],
       "estimatedMinutes": 5
     },

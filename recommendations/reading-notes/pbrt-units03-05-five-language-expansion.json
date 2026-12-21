@@ -1,0 +1,327 @@
+{
+  "zh-Hans": {
+    "3": {
+      "aiNarrative": "点表示位置，向量表示位移。平移场景会改变点的坐标，却不改变方向向量。射线从原点 o 沿方向 d 前进，在参数 t 处到达 o + td。\n\n变换既能移动物体，也能改变描述物体的坐标系。非均匀缩放后，若像普通方向一样变换法线，它可能不再垂直表面。对于可逆变换，用逆矩阵的转置处理法线，就能保持它与切线垂直。零向量不能归一化，奇异矩阵也没有逆。\n\n轴对齐包围盒以两个对角点包住形状。射线错过盒子时，便不必检查内部形状。立体角衡量从某处看去占据多少方向，整个球面是 4π。光源方向锥能保守地排除不可能照亮某处的光源。\n\n相邻辅助射线可以估计一个图像样本在纹理上覆盖的范围，帮助过滤细节；使用这个估计之前，必须确认差分数据有效。",
+      "keywords": [
+        "向量与点",
+        "坐标系",
+        "变换",
+        "立体角",
+        "光线差分"
+      ],
+      "inspectionQuestions": [
+        "点和向量都能写成三个数，为什么不能随意互换？",
+        "物体被非均匀拉伸后，法线为什么需要特殊变换？",
+        "方向锥如何排除无法照亮某处的光源？"
+      ],
+      "keySentences": [
+        "坐标值取决于选用的原点和基底。",
+        "光线、包围盒与球面方向为后续求交和采样提供几何语言。",
+        "一般变换下法线需要用逆矩阵的转置处理。",
+        "光线差分可以估计纹理覆盖范围。"
+      ]
+    },
+    "4": {
+      "aiNarrative": "一盏灯的总功率、桌面收到的光和沿某个方向传播的光，需要不同的量描述。辐照度按接收面积衡量功率；辐亮度还考虑投影面积和立体角。光线斜照时，同样的光铺在更大面积上，积分中因此出现余弦权重。\n\nBRDF 描述光在同一表面点如何从入射方向散射到出射方向。皮肤中，光可以从一处进入、另一处出来，需要更广的次表面散射模型。能量守恒限制的是按方向和余弦加权后的总反射，并不要求每个 BRDF 数值都小于一。\n\n不同波长组成光谱。两束光的光谱不同，仍可能让人眼看到相同颜色。pbrt 抽取波长样本计算光，默认每条路径用四个；增加样本能否明显减少噪声，还要看场景里其他误差。仅凭三个 RGB 数值不能唯一还原原始光谱。\n\n书中的基本模型采用几何光学和稳态等假设，不直接模拟偏振、衍射或荧光。黑体光谱与温度的关系也有前提，不能仅凭色温还原任意光源的完整光谱。",
+      "keywords": [
+        "辐亮度",
+        "光谱",
+        "颜色匹配",
+        "能量守恒",
+        "次表面散射"
+      ],
+      "inspectionQuestions": [
+        "光的物理能量和人眼感到的亮度有什么区别？",
+        "为什么颜色看起来一样的两束光，光谱仍可能不同？",
+        "为什么能量守恒不要求每个 BRDF 数值都小于一？"
+      ],
+      "keySentences": [
+        "辐亮度同时描述单位投影面积和单位立体角上的光。",
+        "BRDF 描述局部表面散射，次表面散射还涉及不同位置。",
+        "颜色匹配把光谱压缩成数值，不保证能找回原始光谱。",
+        "不同光谱可能看起来颜色相同。"
+      ]
+    },
+    "5": {
+      "aiNarrative": "相机把胶片上的位置变成场景中的射线。正交投影保持平行方向，透视投影让远处物体显得更小。理想针孔模型容易理解，各距离的物点都不会产生有限光圈造成的离焦模糊。\n\n薄透镜模型先在镜头上选择一个位置，再让射线穿过焦平面上的对应点。焦平面上的点能聚到一起，前后的点则扩成模糊圆；通常光圈越大，虚化越明显。镜头位置样本太少也会产生噪声。\n\n传感器在一定时间和面积内收集光，并对不同波长产生不同响应。相机内部 RGB 未必等于输出色空间的 RGB，需要白平衡和颜色转换。书中的简化传感器没有模拟真实相机所有噪声与读出过程。\n\n多个样本最终通过像素滤波合并。锐利滤波器可能在边缘产生振铃，柔和滤波器则可能抹掉细节；曝光、采样数和滤波方式共同影响结果。",
+      "keywords": [
+        "投影",
+        "景深",
+        "传感器",
+        "薄透镜",
+        "像素滤波"
+      ],
+      "inspectionQuestions": [
+        "针孔相机与有限光圈相机会生成怎样不同的画面？",
+        "传感器测到的颜色为什么不等同于最终显示的 RGB？",
+        "光圈和焦平面怎样共同影响模糊？"
+      ],
+      "keySentences": [
+        "相机把胶片位置映射成场景中的射线。",
+        "有限光圈让焦平面外的点形成模糊区域。",
+        "成像过程需要考虑传感器响应、曝光和像素滤波。",
+        "传感器响应需要转换到输出色空间。"
+      ]
+    }
+  },
+  "en": {
+    "3": {
+      "aiNarrative": "A point marks a position; a vector represents a displacement. Translating a scene moves its points without changing its direction vectors. A ray reaches o + td from origin o along direction d at parameter t.\n\nA transform can move an object or change the frame used to describe it. After nonuniform scaling, treating a normal like an ordinary direction may leave it no longer perpendicular to the surface. For an invertible transform, the inverse transpose preserves its perpendicular relationship with tangent vectors. A zero vector cannot be normalized, and a singular matrix has no inverse.\n\nAn axis-aligned bounding box encloses a shape between two opposite corners. A ray that misses the box need not test the shape inside. Solid angle measures how much of the surrounding directions an object occupies: the whole sphere covers 4π. A light's direction cone can conservatively exclude positions it cannot illuminate.\n\nNeighboring auxiliary rays can estimate an image sample's texture footprint, helping filter fine detail. This estimate requires valid ray differentials.",
+      "keywords": [
+        "points and vectors",
+        "coordinate systems",
+        "transforms",
+        "solid angle",
+        "ray differentials"
+      ],
+      "inspectionQuestions": [
+        "Why do points and vectors have different roles even when each has three coordinates?",
+        "How must a normal change after nonuniform scaling?",
+        "How can a direction cone exclude a light that cannot contribute?"
+      ],
+      "keySentences": [
+        "Coordinates depend on a chosen origin and basis.",
+        "Rays, bounds, and spherical directions support intersection and sampling.",
+        "A normal generally transforms with the inverse transpose.",
+        "Ray differentials can estimate a texture footprint."
+      ]
+    },
+    "4": {
+      "aiNarrative": "A lamp's total power, power arriving at a table, and light traveling in one direction are different quantities. Irradiance measures incident power per area. Radiance also accounts for projected area and solid angle. Oblique light spreads over a larger surface area, which is why a cosine weight appears in the integral.\n\nA BRDF describes scattering between incoming and outgoing directions at one surface point. In skin, light can enter at one place and leave at another, requiring a subsurface model. Energy conservation constrains the directionally integrated, cosine-weighted reflection; it does not require every BRDF value to be below one.\n\nA spectrum describes light across wavelengths. Different spectra can produce the same perceived color. pbrt samples wavelengths and defaults to four per path; whether more help depends on other sources of noise. Three RGB values cannot uniquely recover the original physical spectrum.\n\nThe basic model assumes geometric optics and steady-state transport, and does not directly simulate polarization, diffraction, or fluorescence. Blackbody relations also have conditions: a color temperature cannot reconstruct an arbitrary light's full spectrum.",
+      "keywords": [
+        "radiance",
+        "spectra",
+        "color matching",
+        "energy conservation",
+        "subsurface scattering"
+      ],
+      "inspectionQuestions": [
+        "How does physical light energy differ from perceived brightness?",
+        "How can different spectra produce the same perceived color?",
+        "Why need a BRDF value not be below one?"
+      ],
+      "keySentences": [
+        "Radiance measures power per projected area and solid angle.",
+        "Surface and subsurface scattering describe different paths through a material.",
+        "Color matching compresses a spectrum without uniquely recovering it.",
+        "Different spectra can produce the same perceived color."
+      ]
+    },
+    "5": {
+      "aiNarrative": "A camera maps a film position to a ray in the scene. Orthographic projection preserves parallel directions, while perspective makes distant objects appear smaller. An ideal pinhole model is easy to understand: points at different distances do not acquire the defocus blur caused by a finite aperture.\n\nThe thin-lens model chooses a position on the lens and aims the ray at its corresponding point on the focus plane. Points on that plane come together; points away from it form blur circles. A larger aperture generally produces more blur, and too few lens samples can leave noise.\n\nA sensor collects light over time and area, responding differently across wavelengths. Its internal RGB therefore need not match the output color space; white balance and color conversion connect them. The book's simplified sensor does not simulate every real camera noise or readout effect.\n\nA pixel filter combines samples. A sharp filter may introduce ringing near edges, while a softer one can lose detail. Exposure, sample count, and filtering all affect the image.",
+      "keywords": [
+        "projection",
+        "depth of field",
+        "sensor response",
+        "thin lens",
+        "pixel filtering"
+      ],
+      "inspectionQuestions": [
+        "How does a finite aperture change an image made by a pinhole camera?",
+        "Why is a sensor's RGB response not necessarily the final display RGB?",
+        "How do aperture and the focus plane affect blur?"
+      ],
+      "keySentences": [
+        "A camera maps film positions to rays in the scene.",
+        "A finite aperture blurs points away from the focus plane.",
+        "Exposure, spectral response, and filtering shape the recorded image.",
+        "Sensor responses must be converted to the output color space."
+      ]
+    }
+  },
+  "ja": {
+    "3": {
+      "aiNarrative": "点は位置、ベクトルは移動量を表します。場面を平行移動すると点の座標は変わりますが、方向ベクトルは変わりません。光線は原点 o から方向 d に進み、パラメータ t の位置を o + td と表します。\n\n変換は物体を動かすことにも座標系を変えることにも使えます。不均一な伸縮では、法線を普通のベクトルと同じように変えると表面に垂直でなくなることがあります。逆変換が存在する場合、その転置を法線に使えば接線との垂直関係を保てます。零ベクトルは正規化できず、特異行列には逆行列がありません。\n\n軸に平行な境界箱は二つの対角点で形状を囲みます。光線が箱を外せば中の形状を調べずに済みます。立体角はある位置から見た方向の広がりで、球全体では 4π です。光源の方向錐は照らせない場所を除く助けになりますが、境界は安全側に広めの場合があります。\n\n近くの補助光線から標本がテクスチャ上で覆う範囲を見積もり、細部をフィルターできます。この推定には有効な光線差分が必要です。",
+      "keywords": [
+        "点とベクトル",
+        "座標系",
+        "変換",
+        "立体角",
+        "光線差分"
+      ],
+      "inspectionQuestions": [
+        "点とベクトルはどちらも三つの数で表せるのに、何が違う？",
+        "不均一に伸縮した表面の法線はどう変わる？",
+        "方向錐は寄与できない光源をどう除くか？"
+      ],
+      "keySentences": [
+        "座標値は原点と基底の選び方に依存する。",
+        "光線、境界箱、立体角は求交とサンプリングを支える。",
+        "一般の変換では法線に逆行列の転置を用いる。",
+        "光線差分はテクスチャの覆う範囲を推定できる。"
+      ]
+    },
+    "4": {
+      "aiNarrative": "ランプの総出力、机が受ける光、ある方向へ進む光は別の量です。放射照度は受光面積あたりの出力を表します。放射輝度は投影面積と立体角も考慮します。斜めの光はより広い面積に広がるため、積分に余弦の重みが現れます。\n\nBRDF は同じ表面点で入射方向から出射方向への散乱を表します。皮膚では光が別の場所から出ることもあり、表面下散乱のモデルが必要です。エネルギー保存が制約するのは方向と余弦で重み付けした反射の積分で、個々の BRDF の値が必ず一未満という意味ではありません。\n\nスペクトルは波長ごとの光の分布です。異なるスペクトルでも同じ色に見えることがあります。pbrt は波長をサンプリングし、既定では一経路につき四つ使います。増やす効果は他のノイズにも左右されます。三つの RGB 値だけから元の物理的なスペクトルを一意には戻せません。\n\n基本モデルは幾何光学や定常状態を仮定し、偏光、回折、蛍光を直接は再現しません。黒体放射にも前提があり、色温度から任意の光源の全スペクトルを復元することはできません。",
+      "keywords": [
+        "放射輝度",
+        "スペクトル",
+        "等色",
+        "エネルギー保存",
+        "表面下散乱"
+      ],
+      "inspectionQuestions": [
+        "光の物理的なエネルギーと、人が感じる明るさはどう違う？",
+        "違うスペクトルが同じ色に見えるのはなぜ？",
+        "なぜ BRDF の値は常に一未満とは限らないか？"
+      ],
+      "keySentences": [
+        "放射輝度は投影面積と立体角あたりの光を表す。",
+        "表面散乱と表面下散乱は異なる経路を扱う。",
+        "色の値から元のスペクトルを一意には復元できない。",
+        "異なるスペクトルが同じ色に見えることがある。"
+      ]
+    },
+    "5": {
+      "aiNarrative": "カメラはフィルム上の位置から場面中の光線を作ります。正射影は平行方向を保ち、透視投影では遠い物体が小さく見えます。理想的なピンホールモデルでは、距離の異なる点にも有限の絞りによる焦点ぼけは生じません。\n\n薄いレンズのモデルではレンズ上の位置を選び、焦点面の対応する点へ光線を向けます。焦点面の点は集まり、そこから外れた点はぼけの円になります。一般に絞りが大きいほどぼけは強く、レンズの標本が少ないとノイズも出ます。\n\nセンサーは一定の時間と面積に届く光を集め、波長ごとに異なる反応を示します。内部の RGB と出力色空間の RGB は同じとは限らず、ホワイトバランスと色変換が両者をつなぎます。簡略化されたモデルは実際のカメラの全ノイズや読み出しを再現しません。\n\n画素フィルターは複数の標本をまとめます。鋭いフィルターは輪郭付近にリンギングを生む場合があり、柔らかいものは細部をぼかします。露光、標本数、フィルターが結果に影響します。",
+      "keywords": [
+        "投影",
+        "被写界深度",
+        "センサー",
+        "薄いレンズ",
+        "画素フィルター"
+      ],
+      "inspectionQuestions": [
+        "有限の絞りはピンホールカメラの画像をどう変える？",
+        "センサーの RGB が表示用 RGB と同じとは限らないのはなぜ？",
+        "絞りと焦点面はぼけにどう影響するか？"
+      ],
+      "keySentences": [
+        "カメラはフィルム上の位置を場面中の光線に変える。",
+        "有限の絞りは焦点面以外の点をぼかす。",
+        "露光、波長応答、フィルターが画像を形作る。",
+        "センサーの応答は出力色空間へ変換する。"
+      ]
+    }
+  },
+  "ko": {
+    "3": {
+      "aiNarrative": "점은 위치를, 벡터는 변위를 나타냅니다. 장면을 평행 이동하면 점의 좌표는 바뀌지만 방향 벡터는 바뀌지 않습니다. 광선은 원점 o에서 방향 d로 나아가며 매개변수 t에서 o + td에 도달합니다.\n\n변환은 물체를 움직이거나 좌표계를 바꾸는 데 쓰입니다. 비균일하게 크기를 바꿀 때 법선을 보통 벡터처럼 변환하면 표면과 수직이 아니게 될 수 있습니다. 역변환이 존재하면 그 전치 행렬을 법선에 적용해 접선과의 수직 관계를 유지합니다. 영벡터는 정규화할 수 없고 특이 행렬에는 역행렬이 없습니다.\n\n축에 평행한 경계 상자는 두 대각점 사이에 형상을 감쌉니다. 광선이 상자를 빗나가면 안의 형상은 검사하지 않아도 됩니다. 입체각은 한 위치에서 보이는 방향의 크기이며 구 전체는 4π입니다. 광원의 방향 원뿔은 빛이 닿을 수 없는 곳을 걸러 주지만 경계는 보수적으로 넓을 수 있습니다.\n\n인접한 보조 광선으로 이미지 표본이 텍스처에서 차지하는 범위를 추정하면 세부 무늬를 필터링하는 데 도움이 됩니다. 이를 위해서는 유효한 광선 미분 정보가 필요합니다.",
+      "keywords": [
+        "점과 벡터",
+        "좌표계",
+        "변환",
+        "입체각",
+        "광선 미분"
+      ],
+      "inspectionQuestions": [
+        "점과 벡터가 모두 세 숫자로 표현되어도 역할이 다른 이유는?",
+        "비균일하게 늘어난 표면의 법선은 어떻게 변환해야 할까?",
+        "방향 원뿔은 기여할 수 없는 광원을 어떻게 걸러낼까?"
+      ],
+      "keySentences": [
+        "좌표는 원점과 기저의 선택에 따라 달라진다.",
+        "광선, 경계 상자와 입체각은 교차와 샘플링을 돕는다.",
+        "일반적인 변환에서 법선은 역행렬의 전치를 사용한다.",
+        "광선 미분은 텍스처의 표본 범위를 추정할 수 있다."
+      ]
+    },
+    "4": {
+      "aiNarrative": "램프의 전체 출력, 책상에 도착하는 빛, 한 방향으로 가는 빛은 서로 다른 양입니다. 복사조도는 받는 면적당 입사 출력을 나타냅니다. 복사휘도는 투영 면적과 입체각도 고려합니다. 비스듬한 빛은 더 넓은 면적에 퍼지므로 적분에 코사인 가중치가 들어갑니다.\n\nBRDF는 한 표면점에서 입사 방향의 빛이 출사 방향으로 어떻게 산란하는지 나타냅니다. 피부에서는 빛이 한곳으로 들어가 다른 곳에서 나올 수 있어 표면 아래 산란 모델이 필요합니다. 에너지 보존은 방향과 코사인으로 가중한 반사 적분을 제한하며, BRDF의 모든 값이 1보다 작아야 한다는 뜻은 아닙니다.\n\n스펙트럼은 파장별 빛의 분포입니다. 서로 다른 스펙트럼도 같은 색으로 보일 수 있습니다. pbrt는 파장을 표본으로 뽑으며 경로마다 기본 네 개를 씁니다. 더 많이 뽑는 효과는 장면의 다른 노이즈에도 달려 있습니다. RGB 세 값만으로 원래 물리적 스펙트럼을 유일하게 복원할 수는 없습니다.\n\n기본 모델은 기하광학과 정상 상태 등을 가정하며 편광, 회절, 형광을 직접 재현하지 않습니다. 흑체 관계에도 조건이 있으므로 색온도만으로 임의 광원의 전체 스펙트럼을 되살릴 수 없습니다.",
+      "keywords": [
+        "복사휘도",
+        "스펙트럼",
+        "색 일치",
+        "에너지 보존",
+        "표면 아래 산란"
+      ],
+      "inspectionQuestions": [
+        "빛의 물리적 에너지와 사람이 느끼는 밝기는 어떻게 다를까?",
+        "서로 다른 스펙트럼이 같은 색으로 보일 수 있는 이유는?",
+        "BRDF 값이 항상 1보다 작을 필요가 없는 이유는?"
+      ],
+      "keySentences": [
+        "복사휘도는 투영 면적과 입체각당 빛의 양을 나타낸다.",
+        "표면 산란과 표면 아래 산란은 서로 다른 경로를 다룬다.",
+        "색 값만으로 원래 스펙트럼을 유일하게 복원할 수 없다.",
+        "다른 스펙트럼이 같은 색으로 보일 수 있다."
+      ]
+    },
+    "5": {
+      "aiNarrative": "카메라는 필름의 위치를 장면 속 광선으로 바꿉니다. 직교 투영은 평행 방향을 보존하고 원근 투영은 먼 물체를 작게 보이게 합니다. 이상적인 핀홀 모델에서는 거리가 다른 점에도 유한한 조리개로 인한 초점 흐림이 생기지 않습니다.\n\n얇은 렌즈 모델은 렌즈 위 위치를 고른 뒤 초점면의 대응점으로 광선을 보냅니다. 초점면의 점은 한곳에 모이고 그 밖의 점은 흐림 원이 됩니다. 보통 조리개가 클수록 흐림이 커지고 렌즈 표본이 너무 적으면 노이즈가 생깁니다.\n\n센서는 일정 시간과 면적에 도착한 빛을 모으며 파장마다 다르게 반응합니다. 내부 RGB는 출력 색 공간과 다를 수 있어 화이트 밸런스와 색 변환으로 연결합니다. 책의 단순화한 센서는 실제 카메라의 모든 노이즈와 판독 효과를 재현하지 않습니다.\n\n픽셀 필터는 여러 표본을 합칩니다. 날카로운 필터는 가장자리 주변에 링잉을 만들 수 있고 부드러운 필터는 세부를 흐릴 수 있습니다. 노출, 표본 수와 필터가 모두 결과에 영향을 줍니다.",
+      "keywords": [
+        "투영",
+        "피사계 심도",
+        "센서 응답",
+        "얇은 렌즈",
+        "픽셀 필터"
+      ],
+      "inspectionQuestions": [
+        "유한한 조리개는 핀홀 카메라의 이미지를 어떻게 바꿀까?",
+        "센서의 RGB가 최종 출력 RGB와 같지 않을 수 있는 이유는?",
+        "조리개와 초점면은 흐림에 어떤 영향을 줄까?"
+      ],
+      "keySentences": [
+        "카메라는 필름 위치를 장면의 광선으로 변환한다.",
+        "유한한 조리개는 초점면 밖의 점을 흐리게 만든다.",
+        "노출, 파장 응답과 필터가 기록 이미지를 결정한다.",
+        "센서 응답은 출력 색 공간으로 변환한다."
+      ]
+    }
+  },
+  "hi": {
+    "3": {
+      "aiNarrative": "एक ही कुर्सी को उसके अपने निर्देशांकों में, कमरे में या कैमरे के सामने देखा जा सकता है। निर्देशांक बदलते हैं, वस्तु नहीं। बिंदु स्थान बताता है, जबकि सदिश दिशा या विस्थापन। इसलिए स्थानांतरण बिंदु को बदलता है, दिशा को नहीं।\n\nअसमान स्केलिंग में सतह को एक दिशा में दूसरी से अधिक खींचा जाता है। उसके अभिलंब को साधारण दिशा की तरह बदलने पर वह सतह से लंबवत न रह जाए। सामान्य स्थिति में उलटे रूपांतरण का ट्रांसपोज यह लंबवत संबंध बनाए रखता है। शून्य सदिश को सामान्यीकृत करने और जिस मैट्रिक्स का प्रतिलोम मौजूद नहीं, उसे उलटने में अलग सावधानी चाहिए।\n\nकिरण अपने उद्गम और दिशा से बिंदु o + td तक पहुँचती है। बाउंडिंग बॉक्स उन वस्तुओं को जल्दी हटाने में मदद करता है जिनसे किरण नहीं मिल सकती। गोलाकार दिशाएँ और ठोस कोण बताते हैं कि किसी बिंदु से प्रकाश कितने दिशात्मक क्षेत्र में दिखता है।\n\nरेंडरर आस-पास की सहायक किरणों से यह भी आँक सकता है कि एक नमूना टेक्सचर पर कितना क्षेत्र ढकता है। ऐसे अंतर तभी उपयोगी हैं जब सहायक किरणों का डेटा उपलब्ध हो।",
+      "keywords": [
+        "बिंदु और सदिश",
+        "निर्देशांक तंत्र",
+        "अभिलंब",
+        "ठोस कोण",
+        "किरण अंतर"
+      ],
+      "inspectionQuestions": [
+        "बिंदु और दिशा को अलग तरह से क्यों बदलते हैं?",
+        "सतह के अभिलंब को बदलते समय क्या सावधानी चाहिए?",
+        "दिशा शंकु से अनुपयोगी प्रकाश स्रोत कैसे हटते हैं?"
+      ],
+      "keySentences": [
+        "बिंदु स्थान बताता है और सदिश दिशा या विस्थापन।",
+        "रूपांतरण दृश्य को अलग निर्देशांक तंत्रों में ले जाते हैं।",
+        "अभिलंब के रूपांतरण में उलटे मैट्रिक्स का ट्रांसपोज काम आता है।",
+        "किरण अंतर टेक्सचर पर नमूने का क्षेत्र आँक सकता है।"
+      ]
+    },
+    "4": {
+      "aiNarrative": "दीपक की कुल शक्ति, मेज पर पहुँचती रोशनी और किसी दिशा में जाती रोशनी अलग राशियाँ हैं। रेडियोमेट्री इन्हें अलग नाम और इकाइयाँ देती है। रेडिएंस प्रकाश को प्रक्षेपित क्षेत्रफल और ठोस कोण के हिसाब से मापता है। सतह पर तिरछी आती रोशनी का हिसाब लगाते समय कोण का कोसाइन भी आता है।\n\nBRDF एक ही सतह बिंदु पर आने और जाने वाली दिशाओं के बीच प्रकाश का बँटवारा बताता है। त्वचा में प्रकाश एक जगह घुसकर दूसरी जगह निकल सकता है, जिसके लिए सतह के भीतर फैलाव का व्यापक मॉडल चाहिए। ऊर्जा संरक्षण पूरे भारित समाकल पर शर्त लगाता है; हर BRDF मान का एक से छोटा होना जरूरी नहीं।\n\nअलग स्पेक्ट्रम आँख में एक जैसा रंग पैदा कर सकते हैं। pbrt तरंगदैर्ध्य के नमूने लेकर प्रकाश की गणना करता है और उसे रंग में बदलता है। पुस्तक में एक पथ के लिए चार तरंगदैर्ध्य डिफ़ॉल्ट चुनाव हैं, हर दृश्य के लिए सर्वोत्तम संख्या की गारंटी नहीं। तीन RGB मानों से मूल भौतिक स्पेक्ट्रम एक ही तरीके से वापस नहीं मिलता।\n\nकिताब का आधार ज्यामितीय प्रकाशिकी का मॉडल है। उसमें ध्रुवण, विवर्तन और फ्लोरेसेंस जैसे प्रभाव सीधे शामिल नहीं हैं। इसलिए उसका परिणाम इन मान्यताओं के भीतर समझना चाहिए।",
+      "keywords": [
+        "रेडिएंस",
+        "स्पेक्ट्रम",
+        "रंग मिलान",
+        "ऊर्जा संरक्षण",
+        "सतह के नीचे प्रकीर्णन"
+      ],
+      "inspectionQuestions": [
+        "किसी दिशा में जा रही रोशनी को कैसे मापा जाता है?",
+        "अलग स्पेक्ट्रम एक जैसा रंग क्यों दिखा सकते हैं?",
+        "हर BRDF मान एक से कम होना जरूरी क्यों नहीं है?"
+      ],
+      "keySentences": [
+        "रेडियोमेट्री प्रकाश की अलग भौतिक राशियों को अलग रखती है।",
+        "स्पेक्ट्रम तरंगदैर्ध्य के अनुसार ऊर्जा का वितरण है।",
+        "सेंसर की प्रतिक्रिया से स्पेक्ट्रम का रंग रूप मिलता है।",
+        "अलग स्पेक्ट्रम एक ही रंग दिखा सकते हैं।"
+      ]
+    },
+    "5": {
+      "aiNarrative": "कैमरा तय करता है कि फिल्म के किसी नमूने से दृश्य में कौन-सी किरण जाएगी। ऑर्थोग्राफिक प्रक्षेपण समानांतर दिशाएँ बनाए रखता है; परिप्रेक्ष्य में दूर की वस्तुएँ छोटी दिखती हैं।\n\nसीमित एपर्चर वाले पतले लेंस के मॉडल में किरणें लेंस की अलग जगहों से निकलकर फोकस तल के एक ही बिंदु की ओर जाती हैं। उस तल से हटे बिंदु फिल्म पर फैले हुए दिख सकते हैं। बड़ा एपर्चर आम तौर पर अधिक धुंधलापन देता है, जबकि कम लेंस नमूनों से शोर दिख सकता है।\n\nसेंसर समय और क्षेत्र में आने वाले प्रकाश को जमा करता है। उसकी तरंगदैर्ध्य के अनुसार प्रतिक्रिया से बने RGB मान अंतिम प्रदर्शन के रंग स्थान से अलग हो सकते हैं। व्हाइट बैलेंस और रंग परिवर्तन दोनों को जोड़ते हैं। पुस्तक का सेंसर मॉडल सरल है: वह असली कैमरे के हर शोर और रीडआउट प्रभाव की नकल नहीं करता।\n\nअंत में पिक्सेल फिल्टर कई नमूनों को जोड़ता है। तेज किनारे बचाने वाला फिल्टर कभी अवांछित छल्ले पैदा कर सकता है; नरम फिल्टर बारीक विवरण धुंधला कर सकता है।",
+      "keywords": [
+        "प्रक्षेपण",
+        "क्षेत्र की गहराई",
+        "सेंसर",
+        "पतला लेंस",
+        "पिक्सेल फिल्टर"
+      ],
+      "inspectionQuestions": [
+        "कैमरे का प्रक्षेपण दृश्य का रूप कैसे बदलता है?",
+        "फोकस से बाहर की चीजें धुंधली क्यों दिखती हैं?",
+        "एपर्चर और फोकस तल धुंधलापन कैसे बदलते हैं?"
+      ],
+      "keySentences": [
+        "कैमरा फिल्म के नमूनों से दृश्य में किरणें बनाता है।",
+        "एपर्चर और फोकस क्षेत्र की गहराई को प्रभावित करते हैं।",
+        "फिल्म नमूनों का योगदान जोड़कर पिक्सेल तैयार करती है।",
+        "सेंसर प्रतिक्रिया को आउटपुट रंग स्थान में बदलना पड़ता है।"
+      ]
+    }
+  }
+}

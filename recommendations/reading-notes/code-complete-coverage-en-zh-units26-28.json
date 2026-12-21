@@ -1,0 +1,94 @@
+{
+  "zh-Hans": {
+    "26": {
+      "chapterTitle": "第22章 · 发薪程序为什么要试第十回",
+      "keySentences": [
+        "六个初始用例来自对循环、判断和逻辑与的计数。",
+        "走过每一行，也可能漏掉某次赋值和某次使用的组合。",
+        "上限以下和以上都试过，恰好等于上限仍值得单独测试。"
+      ],
+      "keywords": [
+        "开发者测试",
+        "控制流",
+        "数据流",
+        "边界值",
+        "等价类"
+      ],
+      "inspectionQuestions": [
+        "六个例子走过了主要分支，还有哪些数据没走到该去的地方？",
+        "上限少一、多一都试了，正好等于上限还值得试吗？"
+      ],
+      "aiNarrative": "一张工资单，先看几种代表性的测试情形。有正常发薪，也有一个人都没有、已经到了缴款上限、自己不想参加、想参加却没资格的情形。麦康奈尔从一开始数，算上循环、三处判断和一个逻辑与，正好给了他六个起点。\n\n眼睛从分支挪到钱上，题目就变了。公司缴款沿用起初定的数，还是中途重新算过？拿这个数先去算个人计划，还是先拿去算实发额？把赋值和第一次使用连起来，又添了三个例子。\n\n第十回留给一个特别老实的数。比上限少一和多一都已经试过，偏偏没人正好踩在上面。把小于写成小于等于，前九回也许照样过关。后面一直添到十七例，才把几种平常到容易忽略的发薪情况也请回来。 测试用来发现错误，调试则继续追查错误的原因。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "28": {
+      "chapterTitle": "第23章 · 第二次打印，名单自己排对了",
+      "keySentences": [
+        "Fruit-Loop 和 Hardcase 分别加入时，得到不同的打印结果。",
+        "录入时粗排，保存时细排，第一份名单印在两者之间。",
+        "换个标点可检验猜测，修复后应重跑出错和正常的例子。"
+      ],
+      "keywords": [
+        "调试",
+        "复现",
+        "假说",
+        "对照",
+        "回归测试"
+      ],
+      "inspectionQuestions": [
+        "加进 Fruit-Loop 和 Hardcase，为什么两次试验缺一不可？",
+        "只怪名字里的连字符，怎么解释原样再印一次就好了？"
+      ],
+      "aiNarrative": "雇员名单上，Modula 跑到 Many-Loop 前头去了。再印一张，顺序又对了。把新来的雇员拆开试，单加 Fruit-Loop 也先错后对，换成 Hardcase 却好好的。眼睛很容易就盯上了那个连字符。\n\n可是第二次打印时，连字符也还在呀。麦康奈尔让程序员把经过讲给詹妮弗听。讲着讲着，想起录入资料时只做了一遍粗排，标点不算数。等到保存才会仔细排一遍。第一份名单正巧在两次排序之间印了出来。\n\n照这个说法，还能换个标点再试一回。跟只给一个怪名字单开例外相比，多花一点工夫把先后次序弄明白，手上就多了几样东西。既有能重现问题的例子，也有本来就该排对的例子，改完两边都能再验一次。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "26": {
+      "chapterTitle": "Chapter 22 · Why Payroll Needs a Tenth Test",
+      "keySentences": [
+        "The six starting cases follow a count of the loop, decisions and logical AND.",
+        "Executing every line can still miss a pairing of an assignment and a use.",
+        "Testing below and above a limit does not replace testing equality."
+      ],
+      "keywords": [
+        "developer testing",
+        "control flow",
+        "data flow",
+        "boundaries",
+        "equivalence classes"
+      ],
+      "inspectionQuestions": [
+        "What journeys can a value still make after six tests have covered the main decisions?",
+        "If you’ve tried one below and one above the limit, why test equality?"
+      ],
+      "aiNarrative": "Start with representative payroll cases. There’s an ordinary run, an empty payroll, a limit already reached and employees who decline a plan or want in but lack eligibility. Starting at one and counting a loop, three decisions and a logical AND gives McConnell six places to begin.\n\nNow follow the money. Does the company contribution keep its initial value or get calculated again? Is the first use of that value in an individual plan calculation or in take-home pay? Pair the sources of values with their first uses and three more tests suggest themselves.\n\nSave the tenth for a particularly well-behaved number. Someone has tried one below the limit and one above, yet nobody has landed right on it. A less-than sign changed to less-than-or-equal might survive all nine earlier tests. By the time the list reaches seventeen, some surprisingly ordinary payrolls have finally had a turn too. Testing exposes errors; debugging then investigates their causes.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "28": {
+      "chapterTitle": "Chapter 23 · The List Sorts Itself on the Second Printing",
+      "keySentences": [
+        "Fruit-Loop and Hardcase produced different results when added separately.",
+        "A rough sort happens at entry and a finer sort at save; the first print falls between them.",
+        "Another punctuation mark can test the hypothesis, followed by failing and passing regression cases."
+      ],
+      "keywords": [
+        "debugging",
+        "reproduction",
+        "hypothesis",
+        "comparison",
+        "regression test"
+      ],
+      "inspectionQuestions": [
+        "What did adding Fruit-Loop and Hardcase separately reveal?",
+        "If the hyphen caused it, why did a second printing come out right?"
+      ],
+      "aiNarrative": "Modula appears ahead of Many-Loop on the employee list. Print it again and the order is right. Try the new employees separately. Fruit-Loop alone produces the same wrong-then-right sequence. Hardcase gives no trouble. It’s awfully tempting to blame the hyphen.\n\nBut the hyphen is still there on the second printing. McConnell has the programmer talk Jennifer through the sequence. In the telling, a detail comes back. Entering names triggers a rough sort that ignores punctuation. Saving the data does a finer sort. The first printout slipped between the two.\n\nThat account makes a prediction you can try with another punctuation mark. A special case for one odd name would leave you with very little to go on next time. Working out the sequence has given you examples that reproduce the trouble and examples that ought to sort correctly all along. Both sets can be rerun after the fix.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

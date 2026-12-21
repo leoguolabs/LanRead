@@ -14,6 +14,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Preface: Writing Perl in a different way",
+      "keywords": [
+        "programming habits",
+        "first-class functions",
+        "tests and corrections"
+      ],
+      "inspectionQuestions": [
+        "How can familiar habits hide possibilities in a language?",
+        "What does testing the examples reveal about technical books?"
+      ],
+      "keySentences": [
+        "Dominus traces some early Perl habits to C and Unix scripting.",
+        "He draws on Lisp ideas, including first-class functions, to explore Perl.",
+        "Tests before publication exposed example errors, and the second printing added corrections."
+      ],
+      "aiNarrative": "Why can the same language produce such different programs? Dominus jokes that programmers often carry familiar habits into a new language. Many early Perl users came from Unix administration and brought patterns from C and scripting with them.\n\nReading about Lisp showed him that Perl also had features such as first-class functions and automatic memory management. He wanted to bring ideas developed in the Lisp community to Perl programmers, using a language they already knew.\n\nThe acknowledgments offer a candid production story. When Dominus began testing examples shortly before publication, he found many errors and received help correcting them. Further corrections went into the second printing. The examples still deserve checking against the environment in which they run.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
       "chapterTitle": "Chapter 1: Recursion and callbacks",
       "keywords": [
         "recursion",
@@ -129,7 +149,7 @@
         "Memoizing a tail avoids repeating the same work.",
         "Sorting streams and numerical approximation depend on their assumptions."
       ],
-      "aiNarrative": "A stream can offer its first item and leave a promise to produce the rest. When a caller asks for the tail, the promise is forced. An infinite sequence is therefore useful without being built in full.\n\nThe powers of two begin with 1, followed by the same stream doubled. Without caching, asking for later values repeats earlier work. Storing each computed tail avoids that repetition. Hamming numbers provide a richer example, merging the sequence multiplied by 2, 3 and 5.\n\nThe chapter uses streams for regex strings, log sorting and numerical approximations. Its regex matcher is an illustration that can be very inefficient. Newton’s method depends on the function and starting guess, and floating-point rounding can make successive approximations oscillate.",
+      "aiNarrative": "A stream can offer its first item and leave a promise to produce the rest. When a caller asks for the tail, the promise is forced. An infinite sequence is therefore useful without being built in full.\n\nThe powers of two begin with 1, followed by the same stream doubled. Without caching, asking for later values repeats earlier work. Storing each computed tail avoids that repetition. Hamming numbers provide a richer example, merging the sequence multiplied by 2, 3 and 5.\n\nThe chapter uses streams for regex strings, log sorting and numerical approximations. Its regex matcher is an illustration that can be very inefficient. Newton’s method depends on the function and starting guess, and floating-point rounding can make successive approximations oscillate. Power series can likewise be represented as streams of coefficients. Their product combines coefficients by convolution, not pairwise multiplication; convergence depends on the series and the values used.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -149,7 +169,7 @@
         "A fold needs an appropriate initial value.",
         "Combining query results requires consistent ordering and identity."
       ],
-      "aiNarrative": "A traversal that extracts HTML headings needs a test for interesting tags. Dominus makes a function factory that accepts that test and returns the callback the traversal needs. Which argument to fix first depends on what the caller expects to reuse.\n\nA fold combines a running value with each item. The natural starting value for a sum is 0, while a product starts at 1. Making that choice explicit also permits a single pass to accumulate more than one result, such as length and product.\n\nThe flat-file database returns to show AND, OR and set difference over query iterators. The streams need a common order, and record identifiers let the program recognize the same row. NOT requires a universe to subtract from, so the complete database must also be available.",
+      "aiNarrative": "A traversal that extracts HTML headings needs a test for interesting tags. Dominus makes a function factory that accepts that test and returns the callback the traversal needs. Currying fixes an argument in advance to produce a more specific function; the order depends on what the caller expects to reuse.\n\nA fold combines a running value with each item. The natural starting value for a sum is 0, while a product starts at 1. Making that choice explicit also permits a single pass to accumulate more than one result, such as length and product.\n\nThe flat-file database returns to show AND, OR and set difference over query iterators. The streams need a common order, and record identifiers let the program recognize the same row. NOT requires a universe to subtract from, so the complete database must also be available.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -161,7 +181,7 @@
         "backtracking"
       ],
       "inspectionQuestions": [
-        "Why might print be an incomplete token when input arrives in blocks?",
+        "Why can a token be incomplete when input arrives in blocks?",
         "What does 8−4−3 reveal about associativity?"
       ],
       "keySentences": [
@@ -169,7 +189,7 @@
         "A grammar must express precedence and associativity.",
         "A locally successful match can still require backtracking."
       ],
-      "aiNarrative": "A calculator first recognizes numbers, names and operators. When input arrives in blocks, the characters print might be a keyword or the beginning of a longer identifier. The lexer needs enough context before it commits.\n\nSmall parsers combine into an expression parser. Multiplication must bind more tightly than addition, and repeated subtraction must associate to the left. Otherwise 8−4−3 becomes 8−(4−3). A directly left-recursive grammar can send a recursive-descent parser into an endless call, so the grammar is rewritten.\n\nA different example shows a choice that matches now but prevents the rest of the input from matching. Continuations and lazy streams of possible parses offer ways to revisit that choice. The calculator, a limited regex parser, outlines and database queries exercise the tools on different inputs.",
+      "aiNarrative": "A calculator first recognizes numbers, names and operators. When input arrives in blocks, a token can cross a boundary. Later characters may change the longest match or the result of a lookahead, so the lexer must account for incomplete input.\n\nSmall parsers combine into an expression parser. Multiplication must bind more tightly than addition, and repeated subtraction must associate to the left. Otherwise 8−4−3 becomes 8−(4−3). A directly left-recursive grammar can send a recursive-descent parser into an endless call, so the grammar is rewritten.\n\nA different example shows a choice that matches now but prevents the rest of the input from matching. Continuations and lazy streams of possible parses offer ways to revisit that choice. The calculator, a limited regex parser, outlines and database queries exercise the tools on different inputs.",
       "structure": [],
       "estimatedMinutes": 5
     },

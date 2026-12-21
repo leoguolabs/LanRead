@@ -1,0 +1,112 @@
+{
+  "zh-Hans": {
+    "15": {
+      "chapterTitle": "Donald Knuth",
+      "keywords": [
+        "文艺编程",
+        "测试",
+        "开放黑盒"
+      ],
+      "inspectionQuestions": [
+        "为什么 Knuth 会同时用自然语言和代码解释程序？",
+        "共享库方便可靠，什么时候还需要打开黑盒？"
+      ],
+      "keySentences": [
+        "文艺编程按人理解问题的顺序组织解释与代码。",
+        "简单实现可以作为优化版本的对照。",
+        "形式验证增加信心，规格和工具本身仍可能有错。"
+      ],
+      "aiNarrative": "Knuth 早年写过质因数程序，经历了一百多次修错。后来设计 TeX，他先在纸上工作数月，再上机调试；他在访谈中回顾了这两段不同时期的经历。\n\n文艺编程让他把解释和代码放在一起，按解决问题的顺序讲清思路。调试时，他还会加入代价很高的一致性检查，例如重新核对引用计数，让错误在最终崩溃之前现身。\n\n他希望能够打开并修改软件黑盒。Seibel 反问，共享库修好一个错误，所有使用者都能受益；Knuth 也承认，自己重写二分查找可能出错。他重视的，是能看见里面发生了什么，并在需要时调整它。",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "en": {
+    "15": {
+      "chapterTitle": "Donald Knuth",
+      "keywords": [
+        "literate programming",
+        "testing",
+        "open black boxes"
+      ],
+      "inspectionQuestions": [
+        "Why does Knuth combine prose and code when explaining a program? ",
+        "When might someone need to open a reusable black box?"
+      ],
+      "keySentences": [
+        "Literate programming arranges code and explanation for human understanding.",
+        "A simple implementation can check an optimized one.",
+        "Formal verification increases confidence while specifications and tools can also contain errors."
+      ],
+      "aiNarrative": "Knuth recalled making more than a hundred corrections to an early prime-factor program. Years later, he spent months designing the first TeX on paper before debugging it on a machine. He recounts these experiences from different stages of his career.\n\nLiterate programming lets him present explanation and code in the order that makes sense to a reader. For debugging, he also adds expensive consistency checks, such as recounting references, so a defect can appear before the final crash.\n\nHe wants to open and adapt software black boxes. Seibel points out that a fix to a shared library can benefit all its users. Knuth also acknowledges that handwritten binary search is easy to get wrong, while maintaining the value of seeing inside a component when adaptation is needed.",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "ja": {
+    "15": {
+      "chapterTitle": "15 Donald Knuth：人に説明するためのプログラム",
+      "keywords": [
+        "文芸的プログラミング",
+        "仕様",
+        "検証"
+      ],
+      "inspectionQuestions": [
+        "コードを説明する順序を変えると何が見えるか？",
+        "証明やテストを行っても、なぜ疑問は残るか？"
+      ],
+      "keySentences": [
+        "人間の理解に沿って説明を組み立てる",
+        "単純な解を比較対象にする",
+        "仕様と検証道具も誤り得る"
+      ],
+      "aiNarrative": "Knuth は初期の TeX を数か月にわたって紙の上で設計してから実装しました。構造と不変条件が自信を与える一方、大きなソフトウェアには労力と見積もりの難しさがあると実感します。\n\n文芸的プログラミングでは、実行可能なコードと人向けの説明を、問題を理解する順序に沿って組み合わせます。通常のコードでも良いコメントがあれば読めると認め、自分には複雑さを管理する助けになったと話します。\n\n単純な解を最適化版の比較対象にし、小さな範囲を網羅して検査することもあります。形式的な検証は信頼を高めますが、仕様や道具にも誤りはあり得ます。彼は読者に自分に必要なところから本へ入ってほしいと考えています。\n\nKnuth は再利用するブラックボックスを開き、必要なら修正できることも重視します。Seibel は共有ライブラリの修正が多くの利用者に役立つと問い返し、Knuth も自分で二分探索を書けば間違えやすいと認めます。",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "ko": {
+    "15": {
+      "chapterTitle": "15장: Donald Knuth: 설명하며 프로그램 만들기",
+      "keywords": [
+        "문예적 프로그래밍",
+        "검증",
+        "TeX"
+      ],
+      "inspectionQuestions": [
+        "사람을 위한 설명은 코드의 순서를 어떻게 바꿀까?",
+        "증명이나 테스트도 왜 절대적 보증이 아닐까?"
+      ],
+      "keySentences": [
+        "설명과 코드를 이해하기 좋은 순서로 조직한다",
+        "단순한 해법이 최적화의 대조군이 된다",
+        "명세와 검증 도구도 틀릴 수 있다"
+      ],
+      "aiNarrative": "도널드 커누스는 IBM 650에서 프로그램을 여러 번 고치며 배웠고, 초기 TeX는 몇 달 동안 종이 위에서 설계한 뒤 구현했다. 큰 소프트웨어를 만드는 데 드는 시간과 에너지도 체감했다.\n\n문예적 프로그래밍은 실행 코드와 사람을 위한 설명을 함께 두되, 기계가 요구하는 순서 대신 독자가 이해하기 좋은 순서로 조직한다. 그는 좋은 주석을 가진 일반 코드도 읽을 수 있음을 인정한다.\n\n단순한 완전 탐색은 빠른 구현의 대조군이 될 수 있다. 형식 검증은 확신을 높이지만 명세나 도구도 틀릴 수 있다. 반례를 찾고 오류를 기록하는 일은 그 한계를 이해하는 과정이다.\n\n커누스는 재사용하는 블랙박스의 내부를 열어 보고 필요하면 고칠 수 있기를 바란다. 자이벌은 공유 라이브러리를 고치면 모든 사용자가 혜택을 얻는다고 반문한다. 커누스도 이분 탐색을 직접 만들다 실수하기 쉽다는 점을 인정한다.",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "hi": {
+    "15": {
+      "chapterTitle": "अध्याय 15: Donald Knuth: समझाते हुए प्रोग्राम बनाना",
+      "keywords": [
+        "साहित्यिक प्रोग्रामिंग",
+        "सत्यापन",
+        "TeX"
+      ],
+      "inspectionQuestions": [
+        "इंसान के लिए स्पष्टीकरण कोड की व्यवस्था कैसे बदलता है?",
+        "प्रमाण या परीक्षण पूर्ण गारंटी क्यों नहीं है?"
+      ],
+      "keySentences": [
+        "कनुथ व्याख्या और कोड को समझने योग्य क्रम में रखते हैं।",
+        "सरल हल अनुकूलित संस्करण का तुलना आधार बन सकता है।",
+        "विशिष्टता और सत्यापन औजार भी गलत हो सकते हैं।"
+      ],
+      "aiNarrative": "डोनाल्ड कनुथ ने IBM 650 पर प्रोग्राम बार-बार सुधारते हुए सीखा। शुरुआती TeX उन्होंने लागू करने से पहले कई महीने कागज पर डिजाइन किया और बड़े सॉफ्टवेयर की समय व ऊर्जा लागत भी महसूस की।\n\nसाहित्यिक प्रोग्रामिंग में कोड और इंसान के लिए व्याख्या साथ रखी जाती है, ऐसे क्रम में जो पाठक को समझने में मदद करे। वे स्वीकारते हैं कि अच्छी टिप्पणियों वाला सामान्य कोड भी पढ़ने योग्य हो सकता है।\n\nसरल पूरा खोज समाधान तेज संस्करण से तुलना का आधार दे सकता है। औपचारिक सत्यापन भरोसा बढ़ाता है, लेकिन विशिष्टता या औजार भी गलत हो सकते हैं। प्रतिउदाहरण खोजना और गलतियाँ दर्ज करना इसी सीमा को समझने का हिस्सा है।\n\nकनुथ चाहते हैं कि दोबारा इस्तेमाल होने वाले ब्लैक बॉक्स को खोलकर ज़रूरत पड़ने पर बदला जा सके। साइबेल कहते हैं कि साझा लाइब्रेरी का एक सुधार सभी उपयोगकर्ताओं की मदद कर सकता है। कनुथ मानते हैं कि खुद बाइनरी सर्च लिखते समय गलती करना भी आसान है।",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  }
+}

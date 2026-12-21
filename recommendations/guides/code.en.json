@@ -4,7 +4,7 @@
   "title": "Code",
   "edition": "Charles Petzold, Code: The Hidden Language of Computer Hardware and Software, Microsoft Press, paperback edition, 2000",
   "language": "en",
-  "summary": "After lights-out, two friends still have things to say. Their bedroom windows face each other, so they reach for flashlights. Drawing letters in the air is hard to follow; counting blinks takes so long that even a greeting becomes work.\n\nCharles Petzold follows that small problem into telegraphs, relays and circuits that make decisions. Piece by piece, he builds a computer on paper: first an adder, then memory, then a machine that can follow a program. Numbers, writing, pictures and sound all become things a machine can represent.\n\nThe first edition comes from a time when personal computers looked quite different. Its pleasure lies in seeing each part earn its place in the next construction. Treat descriptions of contemporary hardware and software as a snapshot of that era, and give yourself time to follow the circuits.",
+  "summary": "Tyler Cipriani sees Code as the story of how a computer becomes possible, one step at a time. Charles Petzold begins with Morse code and binary data representation, then introduces number bases, telegraphs, electromagnets and relays. A flip-flop can hold a single bit temporarily. These pieces come together in a chapter Cipriani especially enjoys, where the reader can imagine building a complete computer from them.\n\nThe book then moves to von Neumann architecture, high-level languages, object-oriented programming and graphical interfaces. For Cipriani, it has the momentum of a story and reads more like history than a handbook. He detects a tendency in the later chapters to treat object-oriented programming, graphical interfaces and IDEs as the natural endpoint of computing, though he finds that bias relatively light.\n\nHis main reservation concerns the chapters after the computer-building climax. Their connections feel loose, and he misses a conclusion that gathers the threads. He still finds subjects such as object-oriented programming and IEEE 754 floating-point numbers interesting, even if their organization disappoints him. Overall, he enjoyed the book and recommends it to readers at any level of computer literacy.\n\nSource: Tyler Cipriani, “Book Review: CODE By Charles Petzold” (2016), https://tylercipriani.com/blog/2016/12/12/book-review--code-by-charles-petzold/. Adapted from the review under CC BY-SA 4.0; adaptations must be shared under the same license. The review does not specify the edition reviewed.",
   "keyPoints": [
     "How can two simple signal states carry letters, numbers and images?",
     "How do switches and relays combine to calculate and remember?",
@@ -89,10 +89,10 @@
       ],
       "keySentences": [
         "A working lamp needs a complete circuit.",
-        "a battery supplies a potential difference through chemical reactions.",
-        "a switch opens or closes the path."
+        "A battery supplies a potential difference through chemical reactions.",
+        "A switch opens or closes the path."
       ],
-      "aiNarrative": "Take the flashlight apart in your mind: batteries, a bulb, wires and a switch. Break the path at any point and the bulb goes out. Close it and the battery's chemical reactions can drive charge around the circuit.\n\nPetzold uses this familiar object to introduce voltage, current, resistance and power. He also points out a practical wrinkle: a filament's resistance changes as it heats, so a cold measurement does not tell the whole story of a glowing bulb. Ohm’s law expresses the relationship among voltage, current and resistance.\n\nReturn now to the humble switch. It has two useful states, open and closed. Earlier, two kinds of signal helped friends communicate; here is an electrical device whose two states can be put to work.",
+      "aiNarrative": "A flashlight brings together batteries, a bulb, wires and a switch. Break the path at any point and the bulb goes out. Close it and the battery's chemical reactions can drive charge around the circuit.\n\nVoltage, current and resistance have a calculable relationship: I = V / R. With resistance fixed, increasing voltage increases current; with voltage fixed, increasing resistance reduces it. A filament’s resistance changes as it heats, so a cold measurement does not describe the glowing bulb. Petzold also uses voltage and current to explain the power the bulb consumes.\n\nThe humble switch has an important role. It has two useful states, open and closed. Earlier, two kinds of signal helped friends communicate; here is an electrical device whose two states can be put to work.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -127,15 +127,15 @@
         "repeater"
       ],
       "inspectionQuestions": [
-        "How does a telegraph receiver turn a signal into something an operator can hear?",
+        "How do electromagnetic devices help a telegraph message travel?",
         "How can a weak incoming signal control a fresh outgoing one?"
       ],
       "keySentences": [
         "Electric current can control an electromagnet.",
-        "operators distinguish Morse signals by timing.",
-        "a relay uses one circuit to switch another."
+        "Operators distinguish Morse signals by timing.",
+        "A relay uses one circuit to switch another."
       ],
-      "aiNarrative": "Imagine being hired at a lonely telegraph station between two distant cities. You hear a message from the east and send it west. With practice you can nearly do both at once, but your fingers still have to follow every click.\n\nNow imagine linking the moving receiver to the sending key. A real relay uses an electromagnet and contacts: current in one circuit moves a switch that controls another circuit with its own supply. The message can continue with a renewed signal. The incoming line and the outgoing line need not share a power supply. The first only has to operate the relay; a local supply drives the next stretch.\n\nA relay is a switch, but electricity can operate it. Petzold puts it aside for the moment; once we can express numbers in binary, that little device will return as a building block for calculation.",
+      "aiNarrative": "At a telegraph station between distant cities, an operator hears a message from the east and sends it west. With practice the two tasks can nearly overlap, but the operator’s fingers still follow every click.\n\nPetzold imagines linking the moving receiver to the sending key. In a real relay, incoming current operates an electromagnet that moves a contact in another circuit. A local supply can drive the next stretch, so the weak incoming current does not have to power it directly. At the receiving end, an electromagnetic device produces clicks whose timing lets the operator recognize the message.\n\nA relay is a switch, but electricity can operate it. Petzold puts it aside for the moment; once we can express numbers in binary, that little device will return as a building block for calculation.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -156,7 +156,7 @@
         "decimal places correspond to powers of ten.",
         "zero preserves an empty place."
       ],
-      "aiNarrative": "Four ducks can be recorded with four little pictures or with a single numeral. After a look at Roman numerals, Petzold returns to the familiar decimal system and asks what makes its compact notation work.\n\nPosition matters. In 4825, the 4 counts thousands, the 8 hundreds, the 2 tens and the 5 ones. Zero keeps an empty place visible, so 25, 205 and 250 do not collapse into the same writing. For example, 0.25 is two tenths plus five hundredths. The decimal point extends the same place-value rule to quantities smaller than one.\n\nThe places to the right of the decimal point follow the same pattern in the other direction: tenths, hundredths and so on. Once place value feels comfortable, changing the base becomes much less mysterious.",
+      "aiNarrative": "Four ducks can be recorded with four little pictures or with a single numeral. After a look at Roman numerals, Petzold returns to the familiar decimal system and asks what makes its compact notation work.\n\nPosition matters. In 4825, the 4 counts thousands, the 8 hundreds, the 2 tens and the 5 ones. Zero keeps an empty place visible, so 25, 205 and 250 do not collapse into the same writing. For example, 0.25 is two tenths plus five hundredths. The decimal point extends the same place-value rule to quantities smaller than one.\n\nOnce place value feels comfortable, changing the base becomes much less mysterious.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -178,7 +178,7 @@
         "place values grow as powers of the base.",
         "binary states can be represented by electrical states."
       ],
-      "aiNarrative": "Suppose cartoon characters, with four fingers on each hand, found it natural to count in eights. After 7 they would write 10. Those two familiar marks would represent a different quantity from decimal ten.\n\nPetzold then invites dolphins to count with only two digits, 0 and 1. Binary numbers become long quickly, but the rule is consistent: from right to left, the places count ones, twos, fours, eights and onward. For example, binary 101 means one four, no twos and one one: five in decimal. Changing the base changes the weight of each position.\n\nLook back at the flashlight. Its switch can be open or closed. Agree which state means 0 and which means 1, and a collection of such circuits can represent a binary number.",
+      "aiNarrative": "Suppose cartoon characters, with four fingers on each hand, found it natural to count in eights. After 7 they would write 10. Those two familiar marks would represent a different quantity from decimal ten.\n\nPetzold then invites dolphins to count with only two digits, 0 and 1. Binary numbers become long quickly, but the rule is consistent: from right to left, the places count ones, twos, fours, eights and onward. For example, binary 101 means one four, no twos and one one: five in decimal. Changing the base changes the weight of each position.\n\nA flashlight circuit has two switch states: open and closed, with the bulb off or on. Once the states are assigned to 0 and 1, several circuits can represent the bits of a binary number.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -214,7 +214,7 @@
         "parallel"
       ],
       "inspectionQuestions": [
-        "How can a long list of conditions for choosing a cat become a logical expression?",
+        "How do AND and OR combine conditions for choosing a cat?",
         "What do switches in series and parallel each test?"
       ],
       "keySentences": [
@@ -264,7 +264,7 @@
         "AND produces their carry.",
         "a full adder also accepts a carry from the previous column."
       ],
-      "aiNarrative": "The interesting case in binary addition is 1 plus 1: write 0 and carry 1. Petzold separates those two outputs and finds that XOR gives the sum bit while AND gives the carry.\n\nTogether they make a half adder. It adds two bits but cannot accept a carry arriving from the previous column. Combining two half adders with another gate produces a full adder that handles all three inputs. For 1 plus 1, the sum bit is 0 and the carry is 1. For 1 plus 0, the sum is 1 and the carry is 0: the circuit must produce both outputs separately.\n\nLine up eight full adders and pass each carry to its neighbor: an eight-bit adder takes shape. The carry has to ripple through the chain, so the author also mentions faster designs that look ahead.",
+      "aiNarrative": "The interesting case in binary addition is 1 plus 1: write 0 and carry 1. Petzold separates those two outputs and finds that XOR gives the sum bit while AND gives the carry.\n\nTogether they make a half adder. It adds two bits but cannot accept a carry arriving from the previous column. Combining two half adders with another gate produces a full adder that handles all three inputs. For 1 plus 1, the sum bit is 0 and the carry is 1. For 1 plus 0, the sum is 1 and the carry is 0: the circuit must produce both outputs separately. An OR gate combines the carry outputs from the two half adders to produce the final carry.\n\nLine up eight full adders and pass each carry to its neighbor: an eight-bit adder takes shape. The carry has to ripple through the chain, so the author also mentions faster designs that look ahead.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -286,7 +286,7 @@
         "an adder can use control signals for subtraction.",
         "fixed width makes overflow significant."
       ],
-      "aiNarrative": "Borrowing makes subtraction awkward to wire. Petzold first takes a detour through decimal complements, then applies the idea in binary: invert the number being subtracted, add it to the first number and add one.\n\nXOR gates get a new assignment. In one control state they let the input pass unchanged; in the other they flip every bit. The same adder can therefore participate in both addition and subtraction. In eight-bit two’s complement, signed integers range from −128 to 127. An out-of-range calculation still leaves eight result bits, so overflow needs attention.\n\nIf eight-bit values are interpreted using two's complement, their signed range differs from the unsigned range. A bit pattern needs an interpretation before it has a numerical meaning, and an out-of-range result needs careful attention.",
+      "aiNarrative": "Borrowing makes subtraction awkward to wire. Petzold first takes a detour through decimal complements, then applies the idea in binary: invert the number being subtracted, add it to the first number and add one.\n\nXOR gates get a new assignment. In one control state they let the input pass unchanged; in the other they flip every bit. The same adder can therefore participate in both addition and subtraction. In eight-bit two’s complement, signed integers range from −128 to 127. An out-of-range calculation still leaves eight result bits, so overflow needs attention.\n\nThe meaning of those bits depends on whether they are read as signed or unsigned.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -305,10 +305,10 @@
       ],
       "keySentences": [
         "Feedback can create oscillation or stable states.",
-        "a latch can retain one bit.",
-        "clocked flip-flops can be combined into a counter."
+        "A latch can retain one bit.",
+        "Clocked flip-flops can be combined into a counter."
       ],
-      "aiNarrative": "A relay turns itself off, its contact springs back, and the circuit turns on again. Repeat the motion quickly and you have a buzzer; electrically, it is an oscillator.\n\nWire feedback differently and the lamp can remember. Press and release one switch and it stays on; press the other and it stays off. The switch positions are the same afterward, but the outcome depends on what happened before. Feed an inverted output back to a flip-flop and it can toggle on each clock edge. Connect several stages and their outputs form a count, with some delay between stages.\n\nPetzold extends one stored bit into a latch, compares level and edge triggering, and connects flip-flops so they change in sequence. Their outputs trace out binary numbers: the circuit has learned to count.",
+      "aiNarrative": "A relay turns itself off, its contact springs back, and the circuit turns on again. Repeat the motion quickly and you have a buzzer; electrically, it is an oscillator.\n\nWire feedback differently and the lamp can remember. Press and release one switch and it stays on; press the other and it stays off. The switch positions are the same afterward, but the outcome depends on what happened before. Feed an inverted output back to a flip-flop and it can toggle on each clock edge. Connect several stages and their outputs form a count, with some delay between stages.\n\nPetzold compares level-sensitive latches with edge-triggered flip-flops, then combines stored bits into multi-bit storage.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -358,9 +358,9 @@
     {
       "chapterTitle": "Chapter 17: Automation",
       "keywords": [
-        "accumulator",
+        "operation code",
         "instruction",
-        "program counter",
+        "shared memory",
         "conditional jump",
         "loop"
       ],
@@ -370,10 +370,10 @@
       ],
       "keySentences": [
         "Operation codes select actions in the same hardware.",
-        "addresses allow data to be revisited.",
-        "conditional jumps control repetition."
+        "Addresses allow data to be revisited.",
+        "Conditional jumps control repetition."
       ],
-      "aiNarrative": "An adder that automatically reads a list of numbers sounds convenient, until it keeps going and eventually adds the list a second time. Petzold gives it a way to stop, then adds operations to load, add, subtract and store.\n\nOperation codes tell the hardware what to do. Addresses let later instructions return to data or reuse a result. Code and data eventually share the same memory, so what a byte means depends on how it is being used. The multiplication routine fails on a second run because the first run changed data it relied on. Sharing memory makes it essential to track which locations a program overwrites.\n\nA jump sends execution elsewhere; a conditional jump first checks a flag. The author uses repeated addition to multiply, then reveals a bug when the program is run a second time. Designing the instructions has become as important as wiring the machine.",
+      "aiNarrative": "An adder that automatically reads a list of numbers sounds convenient, until it keeps going and eventually adds the list a second time. Petzold gives it a way to stop, then adds operations to load, add, subtract and store.\n\nOperation codes tell the hardware what to do. Addresses let later instructions return to data or reuse a result. Code and data eventually share the same memory, so what a byte means depends on how it is being used.\n\nA jump sends execution elsewhere; a conditional jump first checks a flag. The author uses repeated addition to multiply, then reveals a bug on the second run: the first run changed data the program needed again. Designing the instructions has become as important as wiring the machine.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -395,7 +395,7 @@
         "tubes and transistors can form logic circuits.",
         "integrated circuits combine components on a chip."
       ],
-      "aiNarrative": "The camera pulls back from our paper computer. Abaci, mechanical calculators, Babbage's designs and census punch cards each solved a problem and left others behind.\n\nVacuum tubes and transistors could perform switching after relays. A smaller transistor did not by itself eliminate the work of wiring everything together; integrated circuits made it possible to fabricate components and connections together. Punched cards, for example, placed information in patterns of holes that a machine could read. They addressed input and record keeping as well as the calculations that followed.\n\nThe chapter turns to chip manuals and processors from the 1970s. Their prices, capacities and speeds belong to that period. Follow the trade-offs among performance, power and cost instead of treating those figures as current.",
+      "aiNarrative": "The camera pulls back from our paper computer. Abaci, mechanical calculators, Babbage's designs and census punch cards each solved a problem and left others behind.\n\nVacuum tubes and transistors could perform switching after relays. A smaller transistor did not by itself eliminate the work of wiring everything together; integrated circuits made it possible to fabricate components and connections together. Punched cards, for example, placed information in patterns of holes that a machine could read. They addressed input and record keeping as well as the calculations that followed.\n\nThe chapter turns to chip manuals and processors from the 1970s. Their prices, capacities and speeds belong to that period. Those figures show the trade-offs among performance, power and cost at the time.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -439,7 +439,7 @@
         "control characters perform functions such as line movement.",
         "exchanging text requires an agreed encoding."
       ],
-      "aiNarrative": "The digit 2 in a sentence is a character, stored alongside letters and spaces. The numerical value 2 used in a calculation has a different job. Their appearance on screen does not guarantee the same internal representation.\n\nAn early telegraph code reused positions by shifting between letter and figure modes. If a message ended without shifting back, the next message could begin as nonsense. ASCII instead assigned codes to English letters, digits and control functions. Decoding is not always a lookup in isolation. With a shifted telegraph code, the receiver must remember the last shift; lose that state and following codes may be interpreted incorrectly.\n\nThe book also raises the difficulty of supporting many languages. Its claim that Unicode always uses two bytes is outdated: Unicode's code space is larger, and UTF-8 and UTF-16 use variable-length encodings. Read the original problem alongside the later solution.",
+      "aiNarrative": "The digit 2 in a sentence is a character, stored alongside letters and spaces. The numerical value 2 used in a calculation has a different job. Their appearance on screen does not guarantee the same internal representation.\n\nAn early telegraph code reused positions by shifting between letter and figure modes. If a message ended without shifting back, the next message could begin as nonsense. ASCII instead assigned codes to English letters, digits and control functions. Decoding is not always a lookup in isolation. With a shifted telegraph code, the receiver must remember the last shift; lose that state and following codes may be interpreted incorrectly.\n\nThe book also raises the difficulty of supporting many languages. Its claim that Unicode always uses two bytes is outdated: Unicode's code space is larger, and UTF-8 and UTF-16 use variable-length encodings. Sender and receiver still need to agree on an encoding, or the same bytes may be interpreted incorrectly.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -454,14 +454,14 @@
       ],
       "inspectionQuestions": [
         "How can several devices share data lines with a processor?",
-        "What happens between pressing a key and identifying it?"
+        "What roles do keyboard scanning and interrupts play?"
       ],
       "keySentences": [
         "A bus connects the processor and peripherals.",
-        "address and control signals select operations.",
-        "displays, keyboards and storage use different interfaces."
+        "Address and control signals select operations.",
+        "Tri-state outputs let unselected devices release the shared bus."
       ],
-      "aiNarrative": "A processor needs memory, a display, a keyboard and a disk. Petzold connects them through a bus: addresses select destinations, data lines carry values and control signals say what should happen.\n\nWhen several devices share a line, they cannot all drive conflicting values at once. A tri-state output lets an unselected device effectively step aside while the selected device responds. A text display can use character codes to look up letter shapes, while a graphics display can store values for individual pixels.\n\nA display turns character codes or pixel values into an image. A keyboard scans for a pressed key; a disk keeps information after power is removed. Familiar input and output depend on all of these parts cooperating.",
+      "aiNarrative": "A processor needs memory, a display, a keyboard and a disk. Petzold connects them through a bus: addresses select destinations, data lines carry values and control signals say what should happen.\n\nWhen several devices share a line, they cannot all drive conflicting values at once. A tri-state output lets an unselected device effectively step aside while the selected device responds. A text display can use character codes to look up glyphs, while a graphics display can store pixel values directly. Keyboard scanning identifies the pressed key. An interrupt alerts the processor that an event needs attention.\n\nThe disk can retain information after power is removed. Even familiar input and output depend on the processor, bus and devices working together.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -483,7 +483,7 @@
         "a file system tracks named data and locations.",
         "operating-system interfaces provide common services."
       ],
-      "aiNarrative": "Switch on the newly assembled computer and the display fills with random characters. Memory is not yet prepared. The author starts there, adding a bootstrap, keyboard handling and commands one step at a time.\n\nAs programs multiply, keeping a handwritten list of disk sectors becomes a chore. A file system lets people name their work and records where the pieces are stored. CP/M offers a concrete example of directories and allocation. A directory does not require every part of a file to sit together on disk. The system can record which blocks belong to a name and find them when needed.\n\nAn operating system also offers services to applications. A program can request a file or display text while system components handle the particular hardware. The chapter follows these ideas through DOS, Unix and multitasking.",
+      "aiNarrative": "Switch on the newly assembled computer and the display fills with random characters. Memory is not yet prepared. The author starts there, adding a bootstrap, keyboard handling and commands one step at a time.\n\nAs programs multiply, keeping a handwritten list of disk sectors becomes a chore. A file system lets people name their work and records where the pieces are stored. CP/M offers a concrete example of directories and allocation. A directory does not require every part of a file to sit together on disk. The system can record which blocks belong to a name and find them when needed. At startup, a bootstrap loader in ROM guides the machine in loading the next program to run.\n\nAn operating system also offers services to applications. A program can request a file or display text while system components handle the particular hardware. The chapter follows these ideas through DOS, Unix and multitasking.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -527,7 +527,7 @@
         "high-level languages offer more abstract expressions.",
         "languages develop around different needs."
       ],
-      "aiNarrative": "Translating every instruction into a number by hand and setting switches soon becomes tedious. An assembler takes over that translation, leaving a programmer able to work with mnemonics and labels.\n\nA high-level language raises the view again. Petzold uses ALGOL to introduce variables, conditions and loops, then follows a sieve for finding primes. Watch the program begin with candidates and progressively cross out their multiples. For example, cross out multiples of 2, then move to the next number that remains. The program’s loops spell out that repeated work for the machine.\n\nCOBOL, BASIC, Pascal and C arrive with different histories and audiences. Each gives people a way to express an idea; running it still depends on an implementation suited to the target machine.",
+      "aiNarrative": "Translating every instruction into a number by hand and setting switches soon becomes tedious. An assembler takes over that translation, leaving a programmer able to work with mnemonics and labels.\n\nA high-level language raises the view again. Petzold uses ALGOL to introduce variables, conditions and loops, then follows a sieve for finding primes. The program begins with candidates and progressively crosses out their multiples.  The program’s loops spell out that repeated work for the machine. A compiler translates a high-level program into a program for the target machine. In the sieve, keep 2 and cross out its other multiples; repeat with the next number that remains.\n\nCOBOL, BASIC, Pascal and C arrive with different histories and audiences. Each gives people a way to express an idea; running it still depends on an implementation suited to the target machine.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -546,10 +546,10 @@
       ],
       "keySentences": [
         "Graphical interfaces make the screen an interactive two-dimensional space.",
-        "images and sound need representations and sometimes compression.",
-        "network protocols allow machines to exchange information."
+        "Images and sound need representations and sometimes compression.",
+        "Network protocols allow machines to exchange information."
       ],
-      "aiNarrative": "The screen changes from lines arriving on a teletype to windows, buttons and a mouse on machines such as the Alto and Macintosh. Petzold places that change alongside faster hardware and more affordable memory.\n\nAn image can be described with lines and curves or broken into pixels. Sound can be sampled over time and stored as numbers. Compression saves space; a lossy method does so by discarding some information. To turn continuous sound into numbers, a system measures it at a sequence of times and records the values. Playback reconstructs sound from those samples, whose choice affects the detail retained.\n\nThe web connects information through links, while network protocols carry data between machines. The book ends with light traveling through optical fiber and returns us to those two friends signaling across the street. The medium has changed; the need for an agreed code remains.",
+      "aiNarrative": "The screen changes from lines arriving on a teletype to windows, buttons and a mouse on machines such as the Alto and Macintosh. Petzold places that change alongside faster hardware and more affordable memory.\n\nAn image can be described with lines and curves or broken into pixels. To store sound, a system samples its value at a series of times and records the numbers. Playback reconstructs sound from those samples, whose choice affects the detail retained. Compression saves space; a lossy method discards some information.\n\nThe web connects information through links, while network protocols carry data between machines. The book ends with light traveling through optical fiber and returns us to those two friends signaling across the street. The medium has changed; the need for an agreed code remains.",
       "estimatedMinutes": 7,
       "structure": []
     }

@@ -1,0 +1,72 @@
+{
+  "zh-Hans": {
+    "5": {
+      "aiNarrative": "从一句套话里抽个主语，往后接上另一句的谓语。这个专造陈词滥调的程序可以没完没了地说下去。换成按语法造句，程序每一步都从几条规则里抽一条。要是抽中的规则又把自己请了回来，一句话也能拖得老长。\n\n词频程序去掉部分标点，用关联数组分别统计大写与小写不同的词。KWIC 将每个词轮流移到行首排序，再恢复上下文。制作索引的六道工序包括排序、汇总定位信息和排版。\n\n为一本书制作索引，作者区分了概念选择与机械处理：人先确定读者可能查找的概念，再由工具完成排序、汇总定位信息和排版。\n\n问答程序用带首尾限制的正则表达式接受不同答案。交叉引用先保留符号名，再按图表和文献各自的序列填入编号。 要让展开有机会结束，规则需要能选到不再递归的结果；某些语法还需要限制展开长度。"
+    },
+    "6": {
+      "aiNarrative": "汇编器处理引用位置之后才定义的标签：第一遍登记标签地址，第二遍填入对应数字。示例机器只有少数指令和一个累加器。\n\n排序生成器把近似英文的要求转换成命令后停止，供人审查，不自动执行。作者说明它很容易误解输入。\n\n后缀计算器先把数字入栈，再由运算符取数。中缀计算器用表达式、项和因子对应的函数处理括号与优先级，使乘法先于加法。\n\n字符画图工具能从数据推算范围，但所有值相同时范围为零，还需另行处理。递归下降翻译器只覆盖部分 AWK，错误输入的处理也不完整。"
+    },
+    "7": {
+      "aiNarrative": "作者用空数组、单个值、随机、正序、倒序及相等值测试排序程序。书中这版快速排序把相等值留在同一侧，可能使工作量增长到平方级；这一结果只针对该实现。\n\n只检查输出顺序的检查器可能漏掉数据遗失或重复。分析器按左花括号插入计数，但注释、字符串和正则表达式也可能含有这种符号。\n\n拓扑排序能识别依赖关系中的环；深度优先搜索沿依赖向下遍历。教学用 make 先检查目标依赖，再决定是否重建目标。\n\n分析器记录执行次数而非耗时。拓扑排序后未移走的节点可能在环中，也可能只是依赖环中的节点；不能把它们全说成环的一部分。简化版 make 会执行构建命令，书中的实现是教学模型。"
+    },
+    "8": {
+      "aiNarrative": "1977 年，三位作者心目中的 AWK 程序往往只有一两行，随手敲完就用。后来第一次看见有人用 AWK 写大程序，连他们都吃了一惊。书中的数据库和语言翻译器，都远不止是一条随手敲的命令。\n\n短程序里，变量不用声明就有初值，字符串和数字也能按需要互换。等代码长起来，拼错的变量名可能就这么悄悄变成了一个新变量。原来替你省下几行字的规矩，现在也能让你费半天工夫找错。\n\n作者建议先分别测量排序和排版等阶段，再决定改用其他算法、工具或重写。书中耗时数字属于当时的机器。\n\n1985 年的扩展加入了函数等能力。在这版写法里，未传入实参的额外形参可用作局部变量。"
+    }
+  },
+  "en": {
+    "5": {
+      "aiNarrative": "The first program borrows a subject from one cliché and a predicate from another. It can carry on talking forever. The grammar-based generator draws a rule each time it needs to expand part of a sentence. If the rule calls for another round of the same thing, even a single sentence can go on for quite a while.\n\nThe frequency program removes selected punctuation and counts different letter cases separately in an associative array. KWIC rotates each word to the front for sorting and restores its context.\n\nFor a book index, the authors distinguish choosing concepts from mechanical work: a person identifies likely search terms, then tools sort, collect location references and format them.\n\nThe quiz accepts alternative answers with regular expressions anchored at both ends. Cross-references retain symbolic names until figures and references have been numbered in their separate sequences. An expansion needs a nonrecursive choice to have a chance to stop; some grammars also need limits on length."
+    },
+    "6": {
+      "aiNarrative": "The assembler handles a forward label reference by recording label addresses on its first pass and filling in the corresponding numbers on its second. The example machine has a few instructions and one accumulator.\n\nThe sort generator translates an English-like request into a command and stops for human review; it does not execute the command. The authors note that its interpretation is easy to fool.\n\nThe postfix calculator stacks numbers until an operator uses them. The infix calculator uses expression, term and factor functions to handle parentheses and precedence, placing multiplication before addition.\n\nThe character-plotting tool can infer a range from data, but equal values leave a zero range requiring further handling. The recursive-descent translator covers only part of AWK and handles malformed input incompletely."
+    },
+    "7": {
+      "aiNarrative": "The authors test sorting on empty, single-element, random, sorted, reverse and equal-value inputs. This particular quicksort leaves equal values on one side and can take quadratic work; the result is specific to that implementation.\n\nA checker that tests order alone can miss lost or duplicated values. The profiler inserts counters at opening braces, but braces also appear in comments, strings and regular expressions.\n\nTopological sorting can reveal a dependency cycle; depth-first search follows dependencies. The teaching version of make checks dependencies before deciding whether to rebuild a target.\n\nThe profiler counts executions, not elapsed time. Nodes left after topological sorting may be in a cycle or merely depend on one. The miniature make runs build commands and is a teaching model."
+    },
+    "8": {
+      "aiNarrative": "In 1977 the authors had in mind a line or two of AWK, typed in and used on the spot. They were astonished when they first saw someone use it for a much larger program. The book’s database and translator both grew well beyond a quick command.\n\nIn a little program the variables start out with useful values, strings turn into numbers as needed and nobody asks for a declaration. As the code grows, a spelling mistake can quietly create a new variable. The convention that saved you a few lines now costs you an afternoon of hunting.\n\nThe authors recommend measuring stages such as sorting and formatting separately before choosing a different algorithm or tool, or rewriting. Their timing figures belong to the machines of their era.\n\nThe 1985 extensions added features including functions. In this edition, extra formal parameters with no supplied arguments can serve as local variables."
+    }
+  },
+  "ja": {
+    "5": {
+      "aiNarrative": "決まり文句から主語を借り、別の決まり文句の述語をくっつける。最初のプログラムはこの調子でいつまでもしゃべり続ける。文法に従って文を作るほうは、句を展開するたびに規則を一つくじ引きで選ぶ。自分を呼び戻す規則を引き続けたら、一文だけでもずいぶん長くなる。\n\n単語頻度プログラムは一部の句読点を除き、大文字と小文字を区別して連想配列に数える。KWIC は各語を行頭へ回してソートし、文脈を戻す。索引作成の六工程には並べ替え、位置情報の整理、組版がある。\n\n本の索引作成では、人が読者の探す概念を選び、その後に道具が並べ替え、位置情報の整理、組版などを行う。\n\nクイズは正規表現の両端を固定し、答え全体を照合しながら別解も受け付ける。相互参照は記号名のまま残し、図や文献の系列ごとに番号が決まってから置き換える。 展開を終えるには再帰しない選択肢が必要で、文法によっては長さの制限も要る。"
+    },
+    "6": {
+      "aiNarrative": "アセンブラは参照箇所より後で定義されるラベルを、プログラムを二度読むことで扱う。一度目にラベルの番地を控え、二度目に対応する数値を入れる。例の機械は少数の命令と一つの累算器を持つ。\n\n並べ替え生成器は英語に近い要求からコマンドを作り、人の確認を待って停止する。自動実行はしない。著者たちは解釈を誤りやすいと認める。\n\n後置計算機は数をスタックに積み、演算子が来ると取り出す。中置計算機は式、項、因子の関数で括弧と優先順位を扱い、加算より乗算を先にする。\n\n文字グラフの道具はデータから範囲を求められるが、値がすべて同じなら幅はゼロになり、別の対処が必要だ。再帰下降の翻訳器が扱うのは AWK の一部で、不正な入力への対応も不十分だ。"
+    },
+    "7": {
+      "aiNarrative": "著者たちは空、一要素、乱数、整列済み、逆順、同値の入力でソートを試す。本書のクイックソートは同値を一方に残し、処理量が二乗に増える場合がある。これはその実装についての結果だ。\n\n順序だけを見る検査器は値の欠落や重複を見逃すことがある。プロファイラは開き波括弧に計数を入れるが、コメントや文字列、正規表現にも同じ記号がある。\n\nトポロジカルソートは依存関係の循環を検出でき、深さ優先探索は依存先をたどる。教材用 make は依存先を調べてから目標を再生成するか決める。\n\nプロファイラが数えるのは実行回数で、経過時間ではない。トポロジカルソートで残る点には、循環そのものと、それに依存して待つだけの点がある。簡易 make は構築コマンドを実行する教材用のモデルだ。"
+    },
+    "8": {
+      "aiNarrative": "1977年に著者たちが思い描いたのは、その場で一、二行書いてすぐに使う AWK だった。大きなプログラムを初めて見たときは、さすがに驚いたそうだ。本書のデータベースや翻訳プログラムも、ちょっとした一行の命令からはずいぶん大きくなった。\n\n短いうちは変数を宣言せずに使え、初期値も入っている。文字列も必要に応じて数値になる。コードが大きくなると、つづりを間違えただけで別の変数がそっと生まれる。数行書かずにすんだおかげで、間違い探しに半日かかるかもしれない。\n\n著者たちはソートや整形などの各段階を別々に計測し、その結果をもとに算法や道具の変更、書き直しを選ぶよう勧める。本書の計時は当時の機械によるものだ。\n\n1985年の拡張では関数などが加わった。この版では、実引数を渡さない余分な仮引数を局所変数として使える。"
+    }
+  },
+  "ko": {
+    "5": {
+      "aiNarrative": "흔히 듣는 말 하나에서 주어를 빌려 다른 말의 서술부를 붙인다. 첫 프로그램은 이러고도 끝없이 떠들 수 있다. 문법에 따라 문장을 만드는 쪽은 구를 하나씩 풀어낼 때마다 규칙 하나를 무작위로 뽑는다. 같은 규칙을 또 부르는 선택이 이어지면 한 문장만으로도 한참 길어진다.\n\n단어 빈도 프로그램은 일부 문장 부호를 지우고 대소문자를 구분해 연관 배열에 센다. KWIC는 각 단어를 앞으로 옮겨 정렬한 뒤 문맥을 복원한다. 색인 제작의 여섯 단계에는 정렬, 위치 정보 수집과 조판이 있다.\n\n책 색인에서 사람은 독자가 찾을 개념을 먼저 고르고, 도구는 정렬과 위치 정보 수집, 조판 같은 기계적 단계를 맡는다.\n\n퀴즈는 정규식의 앞뒤를 고정해 답 전체를 비교하면서 여러 답을 허용한다. 상호 참조는 기호로 남겨 두었다가 그림과 문헌을 각각 번호 매긴 뒤 채운다. 전개가 끝날 기회를 가지려면 재귀하지 않는 선택지가 필요하며, 문법에 따라 길이 제한도 필요하다."
+    },
+    "6": {
+      "aiNarrative": "어셈블러는 프로그램을 두 번 읽어 나중에 정의되는 레이블 참조를 처리한다. 첫 번째로 주소를 기록하고 두 번째로 해당 숫자를 채운다. 예제 기계는 적은 수의 명령과 누산기 하나를 쓴다.\n\n정렬 생성기는 영어에 가까운 요청으로 명령을 만든 뒤 사람의 검토를 위해 멈추며 자동 실행하지 않는다. 저자들은 해석이 쉽게 틀어질 수 있다고 밝힌다.\n\n후위 계산기는 숫자를 스택에 쌓아 연산자가 오면 꺼낸다. 중위 계산기는 식, 항, 인수 함수로 괄호와 우선순위를 처리해 곱셈을 덧셈보다 먼저 한다.\n\n문자 그래프 도구는 자료에서 범위를 구하지만 모든 값이 같으면 범위가 0이므로 별도 처리가 필요하다. 재귀 하강 번역기는 AWK 일부만 다루며 잘못된 입력 처리도 불완전하다."
+    },
+    "7": {
+      "aiNarrative": "저자들은 빈 배열, 원소 하나, 난수, 정렬된 값, 역순과 같은 값으로 정렬을 시험한다. 책의 퀵 정렬은 같은 값을 한쪽에 남겨 작업량이 제곱으로 늘 수 있다. 이는 해당 구현의 결과다.\n\n순서만 검사하는 도구는 값의 누락과 중복을 놓칠 수 있다. 프로파일러는 여는 중괄호마다 계수를 넣지만 주석, 문자열과 정규식에도 같은 기호가 있다.\n\n위상 정렬은 의존 관계의 순환을 발견할 수 있고 깊이 우선 탐색은 의존 대상을 따라간다. 교육용 make는 의존 파일을 먼저 확인하고 목표를 다시 만들지 결정한다.\n\n프로파일러는 실행 횟수를 셀 뿐 걸린 시간을 재지 않는다. 위상 정렬 뒤 남은 점은 순환에 속할 수도, 순환에 의존해 기다리기만 할 수도 있다. 간이 make는 빌드 명령을 실행하는 교육용 모델이다."
+    },
+    "8": {
+      "aiNarrative": "1977년 세 저자가 생각한 AWK 프로그램은 그 자리에서 한두 줄 써서 바로 돌리는 정도였다. 큰 프로그램을 처음 보고는 저자들부터 깜짝 놀랐다고 한다. 책에 실린 데이터베이스와 번역기는 모두 간단한 명령에서 훌쩍 자랐다.\n\n짧게 쓸 때는 변수를 선언할 필요도 없이 초깃값이 들어 있고 문자열도 필요에 따라 숫자로 바뀐다. 코드가 길어지면 철자를 틀린 자리에 슬그머니 새 변수가 생긴다. 몇 줄 덜 쓴 덕에 틀린 곳을 찾느라 반나절을 보낼 수도 있다.\n\n저자들은 정렬과 출력 같은 단계를 따로 측정한 뒤 알고리즘이나 도구를 바꾸거나 다시 작성할지 판단하라고 권한다. 책의 시간 수치는 당시 기계의 결과다.\n\n1985년 확장에는 함수 등이 추가됐다. 이 판에서는 실제 인수를 받지 않은 추가 매개변수를 지역 변수로 쓸 수 있다."
+    }
+  },
+  "hi": {
+    "5": {
+      "aiNarrative": "एक घिसे-पिटे वाक्य से कर्ता लिया और दूसरे से उसके बारे में कही गई बात जोड़ दी। पहला प्रोग्राम इस तरह अनंत काल तक बोल सकता है। व्याकरण से वाक्य बनाने वाला प्रोग्राम हर अगले हिस्से के लिए पर्ची निकालने की तरह कोई एक नियम चुनता है। ऐसा नियम बार-बार निकल आए जो ख़ुद को फिर बुलाता हो, तो एक ही वाक्य काफ़ी लंबा खिंच सकता है।\n\nशब्द-गणना प्रोग्राम कुछ विरामचिह्न हटाकर बड़े और छोटे अक्षरों वाले रूप अलग शब्द मानकर ऐरे में गिनता है। KWIC हर शब्द को आगे लाकर सॉर्ट करता है और संदर्भ लौटाता है। अनुक्रमणिका के छह चरणों में क्रम, स्थान की जानकारी और स्वरूपण शामिल हैं।\n\nकिताब की अनुक्रमणिका में पहले कोई व्यक्ति पाठक के खोजने योग्य विचार चुनता है। फिर औज़ार क्रम, स्थान की जानकारी और स्वरूपण जैसे यांत्रिक चरण पूरे करता है।\n\nक्विज़ रेगुलर एक्सप्रेशन के दोनों छोर बाँधकर पूरे जवाब का मिलान करता है और अलग जवाब भी स्वीकारता है। चित्र और संदर्भ की अलग गिनती तय होने पर सांकेतिक नामों की जगह नंबर भरे जाते हैं। विस्तार को रुकने का अवसर देने के लिए ऐसा विकल्प चाहिए जो आगे और विस्तार न माँगे। कुछ व्याकरणों को लंबाई की सीमा भी चाहिए।"
+    },
+    "6": {
+      "aiNarrative": "असेंबलर प्रोग्राम को दो बार पढ़कर बाद में परिभाषित लेबल का पता तय करता है। पहले दौर में वह लेबल के पते दर्ज करता है, दूसरे में उनकी संख्या भरता है। उदाहरण की मशीन में कुछ निर्देश और एक अक्यूमुलेटर हैं।\n\nसॉर्ट जनरेटर अंग्रेज़ी जैसे अनुरोध से कमांड बनाकर मानव जाँच के लिए रुकता है; उसे अपने आप चलाता नहीं। लेखक मानते हैं कि वह अनुरोध आसानी से गलत समझ सकता है।\n\nपोस्टफ़िक्स कैलकुलेटर संख्याएँ स्टैक में रखकर ऑपरेटर आने पर निकालता है। इनफ़िक्स कैलकुलेटर व्यंजक, पद और गुणनखंड के फ़ंक्शनों से कोष्ठक और प्राथमिकता संभालता है; गुणा जोड़ से पहले होता है।\n\nअक्षरों वाला ग्राफ़ डेटा से सीमा निकाल सकता है। सारे मान बराबर हों तो सीमा शून्य होती है और अलग प्रबंध चाहिए। रिकर्सिव डिसेंट अनुवादक AWK का केवल हिस्सा समझता है और ग़लत इनपुट पूरी तरह नहीं सँभालता।"
+    },
+    "7": {
+      "aiNarrative": "लेखक खाली, एक तत्व, बेतरतीब, क्रमबद्ध, उलटे और समान मान वाले इनपुट से सॉर्ट जाँचते हैं। किताब का यह क्विकसॉर्ट समान मान एक ओर छोड़ता है, जिससे काम वर्ग के अनुपात में बढ़ सकता है। यह निष्कर्ष इसी संस्करण के लिए है।\n\nसिर्फ़ क्रम जाँचने वाला औज़ार गुम या दोहराए मान पकड़ने से चूक सकता है। प्रोफ़ाइलर खुलते ब्रेस पर गिनती जोड़ता है, लेकिन वही निशान टिप्पणी, स्ट्रिंग और रेगुलर एक्सप्रेशन में भी आते हैं।\n\nटोपोलॉजिकल सॉर्ट निर्भरताओं का चक्र खोज सकता है और डेप्थ-फ़र्स्ट खोज निर्भरताओं पर आगे बढ़ती है। पढ़ाने वाला छोटा make पहले निर्भर फ़ाइलें देखता है, फिर लक्ष्य दोबारा बनाने का फ़ैसला करता है।\n\nप्रोफ़ाइलर चलने की संख्या गिनता है, लगा हुआ समय नहीं। टोपोलॉजिकल सॉर्ट में बचे बिंदु चक्र में हो सकते हैं या सिर्फ़ उस पर निर्भर हो सकते हैं। छोटा make बिल्ड कमांड चलाता है और पढ़ाने का मॉडल है।"
+    },
+    "8": {
+      "aiNarrative": "1977 में लेखकों के दिमाग़ में AWK का प्रोग्राम एक या दो पंक्तियों का था। वहीं लिखा, वहीं चला लिया। पहली बार किसी को बड़ा प्रोग्राम लिखते देखा तो वे ख़ुद चौंक गए। किताब के डेटाबेस और अनुवादक, दोनों एक झटपट कमांड से कहीं बड़े हैं।\n\nछोटे प्रोग्राम में वेरिएबल को पहले से घोषित नहीं करना पड़ता, शुरुआती मान मिल जाता है और ज़रूरत पर स्ट्रिंग संख्या बन जाती है। कोड बड़ा होने पर नाम की वर्तनी चूकी तो चुपचाप एक नया वेरिएबल बन सकता है। कुछ पंक्तियाँ लिखने से बचीं और ग़लती खोजने में आधा दिन निकल गया।\n\nलेखक सॉर्ट और सजावट जैसे चरणों का समय अलग मापकर फिर एल्गोरिदम, दूसरे औज़ार या दोबारा लिखने का चुनाव करने की सलाह देते हैं। किताब के समय उस दौर की मशीनों के हैं।\n\n1985 के विस्तार में फ़ंक्शन जैसी सुविधाएँ जुड़ीं। इस संस्करण में बिना वास्तविक मान वाले अतिरिक्त पैरामीटर स्थानीय वेरिएबल की तरह इस्तेमाल होते हैं।"
+    }
+  }
+}

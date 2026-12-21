@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL4617640W",
   "title": "The C Programming Language",
-  "edition": "Brian W. Kernighan and Dennis M. Ritchie. Prentice-Hall, 1978, first edition, ISBN 0-13-110163-3. This 236-page scan goes from the half-title to the copyright page. It includes Chapters 0–8, Appendix A and the index. Page references are to the PDF unless marked as print.",
+  "edition": "Brian W. Kernighan and Dennis M. Ritchie. Prentice-Hall, 1978, first edition, ISBN 0-13-110163-3. Includes Chapters 0–8, Appendix A and the index.",
   "language": "en",
   "summary": "Give a sorter four numbers: 70, 72, 75 and 150. Compare them as text and 150 comes first, because 1 precedes 7. Compare their numeric values and the order changes. Exercise 5-14 asks readers to handle index words and numbers differently, a problem the authors encountered while preparing the book.\n\nThis 1978 book invites you to experiment. Once the machine says hello, remove something and see how it complains. After writing a longest-line program, ask what happens with a tie, a line longer than its buffer, or a file without a final newline.\n\nThe familiar getchar delivers one character at a time, even when input is read in batches behind the scenes. The authors typeset the book on a PDP-11/70 using UNIX and C software.",
   "keyPoints": [
@@ -30,7 +30,7 @@
         "How could the authors cut out one opportunity for a typing mistake?",
         "What does this book expect a beginner to know already?"
       ],
-      "aiNarrative": "Suppose the copy of a program on your desk has a parenthesis too many. You leave it out when you type the program into the computer. It runs beautifully. The publisher prints the copy on your desk.\n\nKernighan and Ritchie had a considerable advantage here. The computer could read their manuscript. They say in the preface that they tested the programs straight from that text. Go back a few leaves and you'll even find the model of the computer they used to drive the phototypesetter. The software that set the type for this book on C was itself written in C.\n\nYou get an assignment in the preface. It helps to have met variables, assignments and loops before, and a knowledgeable friend within earshot would be a luxury. But you can start on your own. Change something small and guess what'll happen. Soon they'll be asking you to make a mistake on purpose.",
+      "aiNarrative": "Suppose the copy of a program on your desk has a parenthesis too many. You leave it out when you type the program into the computer. It runs beautifully. The publisher prints the copy on your desk.\n\nKernighan and Ritchie had a considerable advantage here. The computer could read their manuscript. They say in the preface that they tested the programs straight from that text. The publication details name the computer used to drive the phototypesetter. The software that set the type for this book on C was itself written in C.\n\nYou get an assignment in the preface. It helps to have met variables, assignments and loops before, and a knowledgeable friend within earshot would be a luxury. But you can start on your own. Change something small and guess what'll happen. Soon they'll be asking you to make a mistake on purpose.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -96,7 +96,7 @@
         "What line and word counts would you expect for a single letter with no newline?",
         "Three spaces and a letter go by. When does the word counter stir?"
       ],
-      "aiNarrative": "Give the program a lowercase a and end the file right there. Don't hit Return. One character, no lines, one word. Before you accuse it of losing a line, take a look at what each counter was hired to do.\n\nThe line counter has eyes only for a newline. The word counter has a little memory. It knows it's outside a word. Three spaces can go by without disturbing it. Along comes a letter and up goes the count. Another five letters? It remembers giving this word credit already. A blank puts it back outside.\n\nTake a second look at the test in the earlier copying program. Lose a pair of parentheses and it'll still be busily reading away, but the variable will get only the zero or one that comes out of the comparison. In the next example you're supposed to give each digit its own pigeonhole. How will you know which digit you had?",
+      "aiNarrative": "Give the program a lowercase a and end the file right there. Don't hit Return. One character, no lines, one word. Before you accuse it of losing a line, take a look at what each counter was hired to do.\n\nThe line counter has eyes only for a newline. The word counter has a little memory. It knows it's outside a word. Three spaces can go by without disturbing it. Along comes a letter and up goes the count. Another five letters? It remembers giving this word credit already. A blank puts it back outside.\n\nThe character-copying program has a test that is easy to get wrong. Lose a pair of parentheses and it'll still be busily reading away, but the variable will get only the zero or one that comes out of the comparison. In the next example you're supposed to give each digit its own pigeonhole. How will you know which digit you had?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -162,7 +162,7 @@
         "How can n go from 5 to 6 twice and give x a 5 on one occasion?",
         "Can a table of precedence tell you which of two functions speaks first?"
       ],
-      "aiNarrative": "Write 5 on your palm. Increase it by one and call out the number to a friend across the table. She writes down 6. Start over, call out the number, then increase it. She has 5. Open your hand at the end of either round and there's a 6. Moving the two plus signs across the n changes what your friend hears.\n\nTry the two kinds of AND on 1 and 2. Write them as 01 and 10 and there's no position where both bits are lit. Bitwise AND gives zero. Are both numbers nonzero? Absolutely. Logical AND gives one. An extra mark changes the question.\n\nThe precedence table can tell you where the parentheses belong. Add the results of two function calls, though, and you won't find an entry saying which call happens first. If one changes something the other will read, give the first job a statement of its own.",
+      "aiNarrative": "Write 5 on your palm. Increase it by one and call out the number to a friend across the table. She writes down 6. Start over, call out the number, then increase it. She has 5. Open your hand at the end of either round and there's a 6. Moving the two plus signs across the n changes what your friend hears.\n\nTry the two kinds of AND on 1 and 2. Write them as 01 and 10 and there's no position where both bits are lit. Bitwise AND gives zero. Are both numbers nonzero? Absolutely. Logical AND gives one. An extra mark changes the question.\n\nOperator precedence determines how an expression is grouped; it does not guarantee that function calls run from left to right. If one call modifies shared data and another must read the updated value, writing both in the same addition expression does not establish their order. When the order matters, put the modification and the read in separate statements in the intended sequence; do not assume a unique result from the book’s side-effect example.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "Where does the 3 wait while somebody prints the rest of 123?",
         "How might a function supplied to a maximum macro get a second turn?"
       ],
-      "aiNarrative": "Printing 123 starts with an easy find, the 3. In the last chapter you could take a piece of paper, write the digits out and reverse them. Here the writer postpones the 3 and asks the very same function to print 12. The new arrival promptly puts off printing 2 and asks for a 1.\n\nBy the time 1 appears, two jobs are still open. One call is waiting to print 2 and the other owes you a 3. Each has a number of its own under exactly the same name. You've saved the piece of paper. The waiting calls take up room too.\n\nNow take the maximum macro, which looks so much like a function. Substitute the arguments on paper. Each shows up in the comparison and the winner gets another turn. If you supplied a function that delivers a fresh number every time you ask, will the winning number still be there to collect?",
+      "aiNarrative": "Printing 123 starts with an easy find, the 3. One approach writes the digits on a piece of paper and reverses them. Here the writer postpones the 3 and asks the very same function to print 12. The new arrival promptly puts off printing 2 and asks for a 1.\n\nBy the time 1 appears, two jobs are still open. One call is waiting to print 2 and the other owes you a 3. Each has a number of its own under exactly the same name. You've saved the piece of paper. The waiting calls take up room too.\n\nNow take the maximum macro, which looks so much like a function. Substitute the arguments on paper. Each shows up in the comparison and the winner gets another turn. If you supplied a function that delivers a fresh number every time you ask, will the winning number still be there to collect?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -316,7 +316,7 @@
         "Must a long sentence and a single word trade storage to change places?",
         "Do find and sort hear the same request when you give them -n?"
       ],
-      "aiNarrative": "A long sentence takes up half a page. The next line contains a single word. Think of all the copying involved in getting that word to the top. The authors leave each line right where it is and keep a list of starting addresses. Exchange two entries on the list. Whoever prints from it will find the word first.\n\nWhich line belongs first, though? As text, 10 comes before 2. As a number, 2 wins. The function in charge of the sort invites you to supply the referee along with the contestants. Look closely at the declaration. A pair of parentheses makes all the difference between a pointer to a function and a function that hands back a pointer.\n\nFor find, the option -n calls for line numbers. For sort, it calls for numeric comparison. At the end of Exercise 5-14 you get to see two rules sharing a line. The authors used -df for the terms in their index and reserved -n for the pages.",
+      "aiNarrative": "A long sentence takes up half a page. The next line contains a single word. Think of all the copying involved in getting that word to the top. The authors leave each line right where it is and keep a list of starting addresses. Exchange two entries on the list. Whoever prints from it will find the word first.\n\nWhich line belongs first, though? As text, 10 comes before 2. As a number, 2 wins. The function in charge of the sort invites you to supply the referee along with the contestants. Look closely at the declaration. A pair of parentheses makes all the difference between a pointer to a function and a function that hands back a pointer.\n\nThe same option letter can mean different things in different programs: find uses -n to display line numbers, while sort uses -n for numeric comparison. The authors describe their book index as an example of choosing rules by field: terms use the text-ordering options -df, while the page numbers use -n. An option’s meaning depends on both the program and the part of the data it acts on.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -338,7 +338,7 @@
         "Both a birthday and a hiring date have a month. How do you tell which you're filling in?",
         "Who counts the entries for the search routine when a keyword joins the table?"
       ],
-      "aiNarrative": "July fourth, you say. The payroll clerk stops writing. Were we talking about your birthday or your first day at work? Both little calendars live in the same employee record. Pick the date and then the month within it. The trail of dots in the program follows the clerk's finger across the headings.\n\nThe first date card the book fills out is for July 4, 1776. February had an extra day that year, so the card also says day 186. Jul is only three letters long. Notice the four cells set aside for it. Our quiet friend from the chapter on strings has moved in too.\n\nRead across the keyword table. Each word has its tally beside it. Add a word in alphabetical order and the binary search will need to know how long the table is now. The compiler knows the size of the whole array and of a row. One division saves you another count.",
+      "aiNarrative": "July fourth, you say. The payroll clerk stops writing. Were we talking about your birthday or your first day at work? Both little calendars live in the same employee record. Pick the date and then the month within it. The trail of dots in the program follows the clerk's finger across the headings.\n\nThe first date card the book fills out is for July 4, 1776. February had an extra day that year, so the card also says day 186. Jul is only three letters long. Notice the four cells set aside for it. The fourth cell holds the string terminator.\n\nThe keyword-counting example keeps each word and its tally in the same row. Add a word in alphabetical order and the binary search will need to know how long the table is now. The compiler knows the size of the whole array and of a row. One division saves you another count.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -360,7 +360,7 @@
         "What shape will a stream of distinct words in alphabetical order give the tree?",
         "If two names land in one slot, how do you recognize the one you came for?"
       ],
-      "aiNarrative": "With C keywords you can draw up a guest list in advance. Hand me a novel and I can't even tell you the first unfamiliar word. Give the first word a card with a count and two places for forwarding addresses. Lesser words to the left, greater to the right. An old acquaintance earns another tally.\n\nRead the left branch, the card itself and the right branch, in that order throughout, and out comes an alphabetized dictionary. Now feed in a dictionary already in order, each word appearing just once. Every new card goes off to the right. Your lovely tree has grown one long twig.\n\nAnother example assigns a slot to each macro name. Several tenants can share a slot, so follow the chain and check their full names. By the end of the chapter several members are sharing the very same storage in a union. Is it holding an integer or an address today? Keep a note somewhere else.",
+      "aiNarrative": "With C keywords you can draw up a guest list in advance. Hand me a novel and I can't even tell you the first unfamiliar word. Give the first word a card with a count and two places for forwarding addresses. Lesser words to the left, greater to the right. An old acquaintance earns another tally.\n\nRead the left branch, the card itself and the right branch, in that order throughout, and out comes an alphabetized dictionary. Now feed in a dictionary already in order, each word appearing just once. Every new card goes off to the right. Your lovely tree has grown one long twig.\n\nAnother example hashes macro names into table slots. Different names can land in the same slot, so the program follows a chain and compares full names to find the right entry. A union shares something different: members such as an integer, a floating-point value or a character pointer use the same storage. The program must separately track which kind of value is currently stored so it can use the appropriate member.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -423,10 +423,10 @@
         "First read"
       ],
       "inspectionQuestions": [
-        "If a 515-byte file delivers 512 on the first read, how many should be copied on the second?",
+        "After the first read returns 512 bytes of a 515-byte file, how many should the next write use?",
         "What does this version of fopen put off until the first read?"
       ],
-      "aiNarrative": "Try a file of 515 bytes on the little copying program. Suppose the first request brings in a full 512. That leaves three. Write the usual 512 now and where would the extra material come from? The program lets just those three through, asks once more and gets the zero that tells it the file has ended.\n\nThere's similar bookkeeping inside getchar. You keep coming back for single characters. In the buffered version a pointer marks the next one to hand over and a count says how many remain. As long as there's stock on hand, nobody needs to bother the operating system for one more letter.\n\nAt last you can take apart the file pointer's destination. There sits the small integer issued by the system, along with a place for the buffer address. This fopen registers the file and leaves getting a big buffer to the first reader. If the request fails, there's even a one-character fallback.",
+      "aiNarrative": "Try a file of 515 bytes on the little copying program. Suppose the first request brings in a full 512. That leaves three bytes in the file. The next read may return fewer than three, so the program writes the count actually returned and keeps reading until it gets zero. Writing a full 512 would include bytes not supplied by that read. The book’s example does not fully handle read errors or short writes.\n\nThere's similar bookkeeping inside getchar. You keep coming back for single characters. In the buffered version a pointer marks the next one to hand over and a count says how many remain. As long as there's stock on hand, nobody needs to bother the operating system for one more letter.\n\nAt last you can take apart the file pointer's destination. There sits the small integer issued by the system, along with a place for the buffer address. This fopen registers the file and leaves getting a big buffer to the first reader. If the request fails, there's even a one-character fallback.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -448,7 +448,7 @@
         "Does the number beside a directory add up the sizes of its contents?",
         "Why would morecore turn a fresh piece of storage straight over to free?"
       ],
-      "aiNarrative": "Add a slash to a directory name, tack on a filename and ask fsize to get its size. Another directory? Down you go again. By the time this directory reports its own size all the names inside have had their turn. Resist the temptation to read that last figure as a subtotal. Trim the path on your way out so you can visit the neighbors.\n\nIn the storage allocator the authors find another use for an old hand. Free blocks form a ring in address order. Find a block that's a bit too large and cut off the tail for the customer. The head stays put. Just change its size.\n\nIf a trip around the ring yields nothing big enough, morecore goes to the system for more. It records the size of the new acquisition and promptly hands it to free. That routine already knows where the block belongs between two neighbors and whether there's a piece on either side it can join.",
+      "aiNarrative": "fsize joins directory and file names into a path and asks for each entry’s size. When an entry is a subdirectory, it visits that directory first and reports the directory’s own size after its contents. It does not add the contents into a subtotal. On return, it trims the added path before visiting other entries.\n\nIn the storage allocator the authors find another use for an old hand. Free blocks form a ring in address order. Find a block that's a bit too large and cut off the tail for the customer. The head stays put. Just change its size.\n\nIf a trip around the ring yields nothing big enough, morecore goes to the system for more. It records the size of the new acquisition and promptly hands it to free. That routine already knows where the block belongs between two neighbors and whether there's a piece on either side it can join.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -470,7 +470,7 @@
         "Which machine might confuse two external names that first differ at letter seven?",
         "Where does a single char get nine bits to itself?"
       ],
-      "aiNarrative": "Two programmers have settled on seven-letter names for their functions. The first six letters match, but they've taken care to make the last ones different. In the manual, the entry for the Honeywell 6000 gives external names just six characters. So much for that precaution.\n\nThe same machine is quite generous in another department. A character gets nine bits and a plain integer thirty-six. Over in the PDP-11 column the figures are eight and sixteen. You can see why somebody back in the tutorial was so keen to have sizeof do the measuring.\n\nNext the manual asks you to put two questions to a name. How long will that patch of storage be there? How should we read the bits it contains? When you hit the ungainly word lvalue, try pointing. Can this expression actually pick out the place for you?",
+      "aiNarrative": "Two programmers have settled on seven-letter names for their functions. The first six letters match, but they've taken care to make the last ones different. In the manual, the entry for the Honeywell 6000 gives external names just six characters. So much for that precaution.\n\nThe same machine is quite generous in another department. A character gets nine bits and a plain integer thirty-six. Over in the PDP-11 column the figures are eight and sixteen. These differences show why sizeof is useful for measuring an object.\n\nNext the manual asks you to put two questions to a name. How long will that patch of storage be there? How should we read the bits it contains? When you hit the ungainly word lvalue, try pointing. Can this expression actually pick out the place for you?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -492,7 +492,7 @@
         "How can a call contain three commas and have only three arguments?",
         "How would you fill just the first column of a four-by-three table?"
       ],
-      "aiNarrative": "The manual puts a at one end of a call and c at the other, with a little trick in the middle. Assign 3 to t, write a comma, then write t plus 2. Put parentheses around that pair of operations. You can count three commas across the line, yet the function gets just three arguments. The middle one has the value 5.\n\nThe promise about order has a boundary too. Inside the parentheses the assignment happens before the addition. Don't assume the whole procession marches in order from a to c. Nothing in the precedence table gave you that assurance.\n\nOn the page about initialization it's braces that do the work. Supply 1, 2, 3 and 4 to a table with four rows and three columns. Give each number its own inner pair of braces. Each gets a row, lining up down the left with zeros to spare. Remove those inner braces and the first three numbers crowd into the top row.",
+      "aiNarrative": "The manual puts a at one end of a call and c at the other, with a little trick in the middle. Assign 3 to t, write a comma, then write t plus 2. Put parentheses around that pair of operations. You can count three commas across the line, yet the function gets just three arguments. The middle one has the value 5.\n\nThe promise about order has a boundary too. Inside the parentheses the assignment happens before the addition. Don't assume the whole procession marches in order from a to c. Nothing in the precedence table gave you that assurance.\n\nBraces mark subarrays during array initialization. In the book’s four-by-three example, giving the rows {1}, {2}, {3}, {4} places those values in the first column and fills the remaining elements with zero. With a single flat sequence 1, 2, 3, 4, the first three fill the first row and 4 starts the second, with the rest zero. This is the book’s aggregate example; its first-edition restrictions on automatic arrays should not be treated as general rules for modern C.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -514,29 +514,7 @@
         "How does distance turn from a name for a type into a variable inside a block?",
         "Which two passages disagree with the syntax summary about nested conditionals?"
       ],
-      "aiNarrative": "Outside the block, distance has just become a name for a type. Inside, somebody wants the same name for an integer variable. The authors spell out int and put a little joke in the footnote about the thinness of the ice. Elsewhere, in an older spelling of compound assignment, putting two signs together could cost you a subtraction when you meant to assign minus one.\n\nOne summary groups the conditional operator with operators said to associate left to right;\n\nthe detailed section and precedence table both specify right association. Group nested conditionals from the right; execution still tests the first condition first.",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Index · Two places to find a calculator",
-      "keySentences": [
-        "A reader can reach the same example from either end of its name.",
-        "The index separates different uses of one mark.",
-        "Text and numeric values require different comparison rules."
-      ],
-      "keywords": [
-        "cross-references",
-        "operators",
-        "index sorting",
-        "calculator",
-        "comparison rules"
-      ],
-      "inspectionQuestions": [
-        "What does & do in its address and bitwise-AND uses?",
-        "Why can string sorting and numeric sorting produce different orders?"
-      ],
-      "aiNarrative": "The index separates the address and bitwise-AND uses of &, just as it distinguishes subtraction from negation. One mark can ask two different things.\n\nYou can find the calculator program under either calculator or program. It grows from a small adding machine into an example with a stack and helpers, later using a library to read numbers.\n\nSort 70, 72, 75 and 150 as text and 150 comes first; sort numerically and it does not. The Chapter 5 sorter gains an option to handle the different comparisons.",
+      "aiNarrative": "Outside the block, distance has just become a name for a type. Inside, somebody wants the same name for an integer variable. The authors spell out int and put a little joke in the footnote about the thinness of the ice.\n\nElsewhere, in an older spelling of compound assignment, putting two signs together could cost you a subtraction when you meant to assign minus one.\n\nOne summary groups the conditional operator with operators said to associate left to right; the detailed section and precedence table both specify right association. Group nested conditionals from the right; execution still tests the first condition first.",
       "estimatedMinutes": 7,
       "structure": []
     }

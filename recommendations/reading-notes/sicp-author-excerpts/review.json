@@ -1,0 +1,45 @@
+{
+  "workID": "OL3267304W",
+  "status": "review-only",
+  "title": "Structure and Interpretation of Computer Programs",
+  "authors": ["Harold Abelson", "Gerald Jay Sussman", "Julie Sussman"],
+  "edition": "Second edition, MIT Press, 1996; first- and second-edition prefaces as included in this edition",
+  "license": "CC BY-SA 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseEvidenceURL": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html",
+  "scope": "Two distinct short excerpts and their translations, not a complete book overview. The first describes an instructional method; the second describes additions in the 1996 second edition.",
+  "changes": "Excerpts selected and translated from English into Simplified Chinese, Japanese, Korean, and Hindi. No factual content added to the quotations.",
+  "excerpts": [
+    {
+      "id": "first-edition-preface-abstraction",
+      "sourceTitle": "Preface to the First Edition",
+      "sourceURL": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-7.html",
+      "scope": "One complete sentence about the authors' approach to managing complexity.",
+      "translations": {
+        "en": "We control complexity by building abstractions that hide details when appropriate.",
+        "zh-Hans": "我们通过构建抽象，在适当的时候隐藏细节，以控制复杂性。",
+        "ja": "私たちは、必要に応じて細部を隠す抽象を構築することで、複雑さを制御します。",
+        "ko": "우리는 적절할 때 세부 사항을 감추는 추상화를 구축해 복잡성을 다룹니다.",
+        "hi": "हम ऐसे अमूर्तन बनाकर जटिलता को नियंत्रित करते हैं, जो उचित होने पर विवरणों को छिपा देते हैं।"
+      }
+    },
+    {
+      "id": "second-edition-preface-new-sections",
+      "sourceTitle": "Preface to the Second Edition",
+      "sourceURL": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-6.html",
+      "scope": "One complete sentence on topics newly added to the 1996 second edition; the referenced theme is approaches to time in computational models.",
+      "translations": {
+        "en": "We have included new sections on concurrency and nondeterminism, and we have tried to integrate this theme throughout the book.",
+        "zh-Hans": "我们新增了并发和非确定性计算的章节，并努力让这一主题贯穿全书。",
+        "ja": "並行性と非決定性を扱う新たな節を加え、この主題を本書全体に織り込むよう努めました。",
+        "ko": "우리는 동시성과 비결정성을 다루는 새 절을 추가하고, 이 주제를 책 전체에 녹여내고자 했습니다.",
+        "hi": "हमने समवर्ती और अनियतात्मक गणना पर नए खंड जोड़े हैं और इस विषय को पूरी पुस्तक में पिरोने का प्रयास किया है।"
+      }
+    }
+  ],
+  "limitations": [
+    "The excerpts do not summarize all five chapters, the interpreter, the register machine, or the compiler.",
+    "The first sentence of the second excerpt refers to additions to the 1996 edition, not to a present-day update.",
+    "Illustrations and the third-party quotations appearing elsewhere in the prefaces are excluded."
+  ]
+}

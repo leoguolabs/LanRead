@@ -1,0 +1,27 @@
+{
+  "zh-Hans": {
+    "4": {
+      "aiNarrative": "假如问候卡的右边框凸出去了一截，让你来找错，先别忙着一颗颗数星星。去看程序印完问候的那一步。一次写出去十几个字，计数器要是只往前走一格，它还以为右边有一大片空白等着填。\n\n书里的列号有个很具体的意思。每回程序停下来问这一行写完没有，列号都该和已经写出的字符数对得上。刚印完字、还没来得及记账的那一瞬间，对不上也无妨。下次问之前补齐就行。这就是循环不变量。\n\n作者最后整理了这段程序。他们把整句问候挪到最前面判断。剩下两种情况，一颗星也好，一个空格也好，占的都是一格。原来分开写的两笔账，这下可以合成一笔了。"
+    }
+  },
+  "en": {
+    "4": {
+      "aiNarrative": "Suppose the right edge of your card bulges out by a dozen spaces. Before you start counting stars, watch what happens when the program writes the greeting. If a single operation prints a whole sentence and the counter ticks up by one, the program thinks it still has acres of white space to fill.\n\nThe column counter has a very particular meaning. Every time the program stops to ask whether it has finished the row, the count should match the number of characters already written. For a moment, just after the words come out, it can be wrong. Settle the account before the next check. There’s your loop invariant.\n\nThe authors then tidy up the code. They test first for the one spot where the whole greeting goes. That leaves two possibilities, a star or a space. Either takes up a single column. Two bits of bookkeeping have just turned into one."
+    }
+  },
+  "ja": {
+    "4": {
+      "aiNarrative": "カードの右の縁が十数文字分、ぽこんと飛び出したとしよう。星を数え直す前に、挨拶を書き出したところを見てほしい。一度に十数文字出たのにカウンタが一つしか進まなかったら、プログラムはまだ右側にたっぷり空白が要ると思い込む。\n\n列のカウンタには決まった意味がある。行をもう書き終えたかと確かめるたびに、その行にすでに書いた文字数と一致すること。書いた直後で、まだ帳尻を合わせていない一瞬は、違っていてもかまわない。次に確かめるまでに合わせておく。これがループ不変条件だ。\n\n二人は最後にコードを整理する。まず、挨拶をまとめて出す場所かどうかを調べる。残るのは星か空白、どちらも一文字だ。二か所にあったカウンタの更新が一か所で済むようになった。"
+    }
+  },
+  "ko": {
+    "4": {
+      "aiNarrative": "인사 카드의 오른쪽 테두리가 열 칸 넘게 툭 튀어나왔다고 하자. 별부터 하나하나 세지 말고 인사말을 쓰는 순간을 보자. 한꺼번에 열 글자가 넘게 찍혔는데 열 번호가 하나만 늘었다면 프로그램은 오른쪽에 아직 빈칸을 잔뜩 채워야 한다고 여긴다.\n\n열 번호에는 분명한 뜻이 하나 있다. 이 줄을 다 썼는지 물을 때마다 그 줄에 이미 쓴 글자 수와 맞아야 한다. 막 글자를 찍고 아직 셈을 고치지 못한 순간엔 잠시 틀려도 좋다. 다음번에 묻기 전에 맞춰 놓으면 된다. 이게 루프 불변식이다.\n\n두 저자는 마지막에 코드를 정리한다. 인사말을 통째로 쓸 자리인지를 맨 먼저 묻는다. 남은 건 별 하나 아니면 공백 하나다. 둘 다 한 칸이니 따로 두 군데에서 하던 셈을 한 군데에서 끝낼 수 있다."
+    }
+  },
+  "hi": {
+    "4": {
+      "aiNarrative": "मान लीजिए कि कार्ड का दायाँ किनारा दर्जन भर ख़ानों जितना बाहर निकल आया है। तारे गिनने से पहले उस पल को देखिए जब प्रोग्राम अभिवादन लिखता है। एक बार में इतने अक्षर छापकर गिनती सिर्फ़ एक बढ़ाई तो प्रोग्राम को लगेगा कि अभी दाईं तरफ़ काफ़ी ख़ाली जगह भरनी है।\n\nकॉलम की गिनती का एक सटीक मतलब है। हर बार जब प्रोग्राम पूछे कि पंक्ति पूरी हुई या नहीं, गिनती उतनी होनी चाहिए जितने अक्षर इस पंक्ति में लिखे जा चुके हैं। अक्षर छपे और हिसाब अभी सुधारा नहीं, उस पल भर का फ़र्क़ चल जाएगा। अगली जाँच से पहले हिसाब मिला लीजिए। यही लूप का अपरिवर्ती गुण है।\n\nआख़िर में दोनों लेखक प्रोग्राम को व्यवस्थित करते हैं। सबसे पहले पूछते हैं कि क्या पूरी पंक्ति का अभिवादन यहीं लिखना है। अब दो ही सूरतें बचीं, एक तारा या एक ख़ाली जगह। दोनों एक ख़ाना लेते हैं। दो जगह का हिसाब अब एक ही जगह हो गया।"
+    }
+  }
+}

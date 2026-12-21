@@ -1,0 +1,54 @@
+{
+  "zh-Hans": {
+    "15": {
+      "aiNarrative": "一条路径走到玻璃，另一条走进烟雾，第三条则直接碰到光源。让 GPU 中相邻线程各做完全不同的事，可能使并行硬件难以充分工作。\n\n波前路径追踪器把工作拆成阶段。射线先进入相交队列，命中后再按介质或材质类型进入不同队列。每一轮处理一批相似工作，路径状态随队列一起保存。\n\n这种组织方式也有代价：数据要在阶段之间传递，队列需要空间，某些工作仍会不均匀。作者展示的是特定实现和基准，效果会随场景与硬件变化。\n\n具体流程从一批扫描线生成相机射线开始。每个路径深度，程序清空相关队列，再依次处理求交、介质、材质和阴影等工作；射线逃出场景时还要累计环境光，最后把样本写入胶片。队列不仅存射线，也带着路径权重和后续计算需要的状态。\n\n为了让相邻线程访问更连续的数据，书中使用结构数组组织工作项，并用原子计数分配队列位置。GPU 内核的启动与 CPU 可以异步，因此 CPU 读取最终结果前需要同步。队列按可容纳的活动样本分配空间，实际工作少时也可能浪费内存。"
+    },
+    "16": {
+      "aiNarrative": "作者回头比较不同渲染系统的选择：有的节省内存，有的预先计算着色，有的重排射线以提高相干性。每种选择都会把成本推到不同地方，场景和工作流程也会影响结果。\n\n逆渲染从另一头出发：给定一张目标图，调整材质、几何或灯光，让渲染结果靠近它。问题是，多种场景可能生成相似图像。初始猜测、先验信息和优化方法都会影响答案。\n\n作者还讨论可微渲染和机器学习。例如降噪器可以利用颜色、反照率和法线等信息处理低样本图像。示例显示了噪声减少，也提醒读者留意细节与计算成本。\n\n可微渲染把场景参数与图像误差连起来：程序计算参数变化对图像和损失的影响，再用它调整参数。物体轮廓随参数移动时，可见性会突然改变，直接把求导移入积分可能漏掉边界贡献。反向计算还要权衡保存中间状态与重新计算的成本。\n\n书中展示的神经降噪示例把低样本图像与反照率、法线特征一起送入 NVIDIA OptiX 7.3 降噪器。噪声更少并不保证所有细节都恢复。相关研究和软件示例反映第四版写作时的情况，而不是对今日方法的完整盘点。"
+    }
+  },
+  "en": {
+    "15": {
+      "aiNarrative": "One path reaches glass while another enters smoke and a third hits a light. If neighboring GPU threads all do different work, the hardware may be used inefficiently.\n\nThe wavefront tracer separates work into stages. Rays enter intersection queues, then move into material or medium queues according to what they encounter. Each path carries the state needed for later stages.\n\nThe organization has costs too: data moves between stages, queues occupy memory, and work can remain uneven. The authors' measurements depend on their particular hardware and scenes.\n\nThe implementation starts by generating camera rays for a batch of scanlines. At each path depth it resets the relevant queues and processes intersections, media, materials, and shadow work. Escaped rays can contribute environment light, and completed samples are written to the film. Queue entries carry path weights and other state needed by later stages, not just rays.\n\nThe book uses a structure-of-arrays layout to help neighboring threads access adjacent data, and atomic counters to allocate queue entries. GPU kernel launches can run asynchronously with the CPU, so the CPU must synchronize before reading final results. Queues sized for possible active samples can also waste memory when actual work is sparse."
+    },
+    "16": {
+      "aiNarrative": "The authors compare ways to manage memory, preprocess shading, and reorganize rays. Each moves work and storage to a different place. The best choice depends on the scene and workflow.\n\nInverse rendering starts from an image and adjusts geometry, lighting, or materials to reproduce it. Different scenes may produce similar images, so starting guesses and prior information matter.\n\nDifferentiable rendering and machine learning offer further tools. A denoiser can use color, albedo, and normal information to process a noisy image. The example reduces noise, while detail and computation still deserve attention.\n\nDifferentiable rendering connects scene parameters to image error. The program computes how changes affect the image and loss, then uses that information to adjust parameters. When an object edge moves, visibility can change abruptly. Moving differentiation inside the integral can then miss a boundary contribution. Reverse computation also trades storage of intermediate states against recomputing them.\n\nThe neural denoising example sends a low-sample image and albedo and normal feature buffers to NVIDIA OptiX 7.3. Less noise does not guarantee that every detail is recovered. These research and software examples reflect the fourth edition’s period, not a complete survey of current methods."
+    }
+  },
+  "ja": {
+    "15": {
+      "aiNarrative": "ある経路はガラスに当たり、別の経路は煙に入り、また別の経路は光源に着きます。GPU の隣り合うスレッドが別々の仕事をすると、並列ハードウェアを十分に使えないことがあります。\n\n波面パストレーサーは仕事を段階に分けます。光線は交差判定のキューに入り、結果に応じて媒質や材質のキューへ移ります。後の段階に必要な経路の状態も一緒に運びます。\n\nこの構成にも費用があります。段階間でデータを移し、キューの領域を確保し、偏った仕事量を扱わなければなりません。著者の測定値は、その場面と機器に依存します。\n\n実装は数本の走査線をまとめ、カメラ光線を生成するところから始まります。経路の深さごとに関連キューを初期化し、交差、媒質、材質、影などを順に処理します。場面から出た光線は環境光に寄与することがあり、最後に標本をフィルムへ書きます。キューは光線だけでなく、経路の重みなど後続処理に必要な状態も運びます。\n\n隣り合うスレッドが連続したデータにアクセスしやすいよう、書中の実装は構造体の配列ではなく項目ごとの配列を使い、アトミックカウンタでキューの位置を確保します。GPU カーネルの起動は CPU と非同期になり得るため、CPU が結果を読む前に同期が必要です。最大の活動標本数に備えたキューは、仕事が少ないときにメモリを余らせることもあります。"
+    },
+    "16": {
+      "aiNarrative": "著者はメモリを節約する方法、着色を前もって計算する方法、光線を並べ替える方法を比較します。それぞれ負担を別の場所へ移すため、場面や制作工程に合う選択が変わります。\n\n逆レンダリングは目標画像から出発し、形状、材質、照明を調整します。異なる場面が似た画像を作ることもあるので、初期値や事前情報が結果に影響します。\n\n微分可能レンダリングや機械学習も取り上げます。ノイズ除去器は色、反射率、法線などを使って少ない標本の画像を処理できます。例ではノイズが減りますが、細部と計算費用にも注意が必要です。\n\n微分可能レンダリングは、場面のパラメータと画像の誤差を結びます。パラメータの変化が画像と損失に与える影響を計算し、調整に使います。物体の輪郭が動くと可視性が急に変わるため、積分の内側だけを微分すると境界の寄与を見落とすことがあります。逆向きの計算では中間状態を保存する費用と再計算する費用も比較します。\n\nニューラルノイズ除去の例では、少ない標本の画像と反射率・法線の特徴を NVIDIA OptiX 7.3 に渡します。ノイズが減っても、すべての細部が戻る保証はありません。研究やソフトウェアの例は第4版執筆時のもので、現在の手法を網羅するものではありません。",
+      "keywords": [
+        "設計上のトレードオフ",
+        "逆レンダリング",
+        "ニューラルノイズ除去"
+      ]
+    },
+    "13": {
+      "keySentences": [
+        "パストレーシングは異なる長さの経路の寄与を推定する。",
+        "複数重点サンプリングは光源と材質の方法を組み合わせる。",
+        "重みを補正したロシアンルーレットは早期終了による偏りを避けるが、正則化はノイズを減らす代わりに偏りを生む。"
+      ]
+    }
+  },
+  "ko": {
+    "15": {
+      "aiNarrative": "한 경로는 유리에 닿고 다른 경로는 연기로 들어가며 또 다른 경로는 광원에 도착합니다. GPU의 이웃한 스레드가 서로 다른 일을 하면 병렬 하드웨어를 충분히 활용하지 못할 수 있습니다.\n\n웨이브프런트 경로 추적기는 작업을 단계로 나눕니다. 광선은 교차 큐에 들어가고 결과에 따라 재질이나 매질 큐로 이동합니다. 다음 단계에 필요한 경로 상태도 함께 전달합니다.\n\n이 방식에도 비용이 있습니다. 단계 사이로 데이터를 옮기고 큐에 메모리를 쓰며 불균일한 작업량을 처리해야 합니다. 저자의 측정 결과는 사용한 장면과 기기의 조건에 달려 있습니다.\n\n구현은 여러 주사선의 카메라 광선을 한 묶음으로 만드는 데서 시작합니다. 경로 깊이마다 관련 큐를 초기화하고 교차, 매질, 재질과 그림자 작업을 차례로 처리합니다. 장면을 벗어난 광선은 환경광에 기여할 수 있고, 완료된 표본은 필름에 기록됩니다. 큐 항목은 광선뿐 아니라 경로 가중치와 다음 단계에 필요한 상태도 담습니다.\n\n이웃한 스레드가 연속된 데이터에 접근하기 쉽도록 책의 구현은 항목별 배열 구조를 쓰고, 원자 카운터로 큐 위치를 확보합니다. GPU 커널 실행은 CPU와 비동기일 수 있으므로 CPU가 최종 결과를 읽기 전에 동기화해야 합니다. 가능한 활성 표본 수에 맞춘 큐는 실제 작업이 적을 때 메모리를 낭비할 수도 있습니다."
+    },
+    "16": {
+      "aiNarrative": "저자는 메모리 절약, 음영 사전 계산, 광선 재정렬 같은 선택을 비교합니다. 각 방법은 비용을 다른 곳으로 옮기므로 장면과 작업 흐름에 따라 적합성이 달라집니다.\n\n역렌더링은 목표 이미지에서 출발해 형상, 재질과 조명을 조정합니다. 서로 다른 장면이 비슷한 이미지를 만들 수 있으므로 초기 추정과 사전 정보가 결과에 영향을 줍니다.\n\n미분 가능 렌더링과 머신러닝도 살펴봅니다. 노이즈 제거기는 색, 반사율과 법선 정보를 이용해 적은 표본의 이미지를 처리할 수 있습니다. 예제에서 노이즈는 줄지만 세부와 계산 비용도 살펴야 합니다.\n\n미분 가능 렌더링은 장면 매개변수와 이미지 오차를 연결합니다. 프로그램은 매개변수 변화가 이미지와 손실에 주는 영향을 계산해 값을 조정합니다. 물체 윤곽이 움직이면 가시성이 갑자기 바뀔 수 있어, 적분 안쪽만 미분하면 경계의 기여를 놓칠 수 있습니다. 역방향 계산에서는 중간 상태를 저장하는 비용과 다시 계산하는 비용도 절충합니다.\n\n신경망 노이즈 제거 예제는 적은 표본 이미지와 반사율·법선 특징을 NVIDIA OptiX 7.3에 전달합니다. 노이즈가 줄어도 모든 세부가 복원된다는 보장은 없습니다. 이 연구와 소프트웨어 예시는 제4판 집필 당시의 내용이며 현재 기법을 모두 망라하지 않습니다."
+    }
+  },
+  "hi": {
+    "15": {
+      "aiNarrative": "एक किरण काँच से मिलती है, दूसरी धुएँ में जाती है और तीसरी प्रकाश तक पहुँचती है। यदि पास-पास चल रहे GPU कार्यों को बहुत अलग काम करने पड़ें, तो मशीन की क्षमता पूरी तरह उपयोग नहीं हो सकती।\n\nवेवफ्रंट रेंडरर समान चरण वाले काम कतारों में इकट्ठा करता है: कहीं प्रतिच्छेदन, कहीं पदार्थ का मूल्यांकन, कहीं नई किरणों की तैयारी।\n\nयह व्यवस्था मुफ्त नहीं मिलती। कतारों, स्मृति और काम को बाँटने का खर्च भी है; वास्तविक लाभ दृश्य और हार्डवेयर पर निर्भर करता है।\n\nकार्यान्वयन कुछ स्कैन लाइनों के लिए कैमरा किरणें बनाने से शुरू होता है। पथ की हर गहराई पर संबंधित कतारें रीसेट होती हैं और प्रतिच्छेदन, माध्यम, पदार्थ तथा छाया का काम क्रम से चलता है। दृश्य से बाहर निकली किरण पर्यावरण प्रकाश का योगदान दे सकती है और पूरे नमूने अंत में फिल्म पर लिखे जाते हैं। कतार में किरण के साथ पथ का भार और अगले चरण के लिए जरूरी स्थिति भी रहती है।\n\nपास के थ्रेड लगातार डेटा तक पहुँच सकें, इसके लिए किताब अलग-अलग गुणों की सरणियाँ इस्तेमाल करती है और कतार में जगह परमाणु काउंटर से तय करती है। GPU कर्नेल CPU के साथ अतुल्यकालिक चल सकता है, इसलिए अंतिम परिणाम पढ़ने से पहले CPU को समकालित करना पड़ता है। संभावित सक्रिय नमूनों के लिए बनी कतार वास्तविक काम कम होने पर स्मृति भी व्यर्थ कर सकती है।"
+    },
+    "16": {
+      "aiNarrative": "अब तक की यात्रा के बाद हर डिजाइन चुनाव का दूसरा पहलू भी दिखता है। कुछ काम पहले करने या किरणों को फिर व्यवस्थित करने से गति बढ़ सकती है, लेकिन स्मृति या जटिलता की कीमत आती है।\n\nइनवर्स रेंडरिंग दिशा उलटती है: तस्वीर देखकर प्रकाश, पदार्थ या ज्यामिति का अनुमान लगाना। एक ही तस्वीर के कई संभावित कारण हो सकते हैं, इसलिए उत्तर हमेशा सीधा नहीं होता।\n\nन्यूरल डीनॉइजिंग जैसी विधियाँ नए अवसर खोलती हैं। उनके अपने प्रशिक्षण, मान्यताएँ और सीमाएँ हैं; भौतिक मॉडल समझने की जरूरत बनी रहती है।\n\nअवकलनीय रेंडरिंग दृश्य के पैरामीटर को चित्र की त्रुटि से जोड़ती है। प्रोग्राम गणना करता है कि पैरामीटर बदलने पर चित्र और त्रुटि कैसे बदलते हैं, फिर उसी जानकारी से समायोजन करता है। वस्तु की सीमा खिसकने पर दृश्यता अचानक बदल सकती है; ऐसे में केवल समाकलन के भीतर अवकलन करने से सीमा का योगदान छूट सकता है। उलटी दिशा की गणना में बीच के परिणाम सहेजने और उन्हें फिर गिनने की लागत भी तौली जाती है।\n\nन्यूरल डीनॉइजिंग के उदाहरण में कम नमूनों वाला चित्र और सतह की परावर्तन तथा अभिलंब जानकारी NVIDIA OptiX 7.3 को दी जाती है। शोर कम होना हर बारीकी लौटने की गारंटी नहीं है। ये शोध और सॉफ्टवेयर उदाहरण चौथे संस्करण के लेखन काल के हैं; वे आज की सभी विधियों का पूरा सर्वेक्षण नहीं हैं।"
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "title": "Pride and Prejudice",
   "source": "https://www.gutenberg.org/cache/epub/1342/pg1342-images.html",
   "edition": "George Allen illustrated edition, preface by George Saintsbury, illustrations by Hugh Thomson, Gutenberg #1342",
-  "status": "five_language_published_locally",
+  "status": "published-locally-and-verified",
   "readingCoverage": {
     "complete": false,
     "readThroughExclusive": 720440,
@@ -25,5 +25,31 @@
   ],
   "apiValidation": "5 overviews and 305 chapter pages and downloads, SHA-256 verified",
   "independentNativeLanguageReview": false,
-  "remoteDeployed": false
+  "remoteDeployed": false,
+  "editorialUpdates": [
+    "2026-12-19: Reviewed 61 chapters in five languages against existing Gutenberg 1342 text notes; illustrations and native-language review remain outstanding. Local only; partial review.",
+    "2026-12-19: Re-read and added Saintsbury preface in five languages; applies to this edition, non-US rights and illustrations remain to be checked.",
+    "2026-12-19: Checked chapter 33 against Gutenberg 1342 and restored the shared guardianship detail in five languages; illustrations and native-language review remain unverified.",
+    "2026-12-19: Checked chapters 1–30 against prior reading notes and clarified travel companions in Chinese and English; original not reread in this pass.",
+    "2026-12-19: Checked chapters 31–61 and the edition preface against prior notes, completing this pass over all 61 chapters and preface; original not reread, illustrations and native-language review remain outstanding.",
+    "2026-12-20: Replaced overview with attributed Wikipedia plot summary under CC BY-SA 4.0, reviewed 62 units in five languages against prior Gutenberg notes, corrected identified errors and verified local APIs. Illustration, edition and independent native-language limitations remain.",
+    "2026-12-21: Viewed all 164 image elements of Gutenberg 1342 illustrated version at thumbnail level; confirmed previous five-language review and attributed overview. Validated current 62 units and hashes via local API."
+  ],
+  "readingUnits": 62,
+  "guideHashes": {
+    "zh-Hans": "eebdbeba86f5499fbf45911a43c628c4cea032fc70b4ad09bf80d679abef4698",
+    "en": "f84cb05a4628569ca962e2e1a2dae1dae1af4d5c2a2a65722bf1d1b6cc5e0227",
+    "ja": "ed7320e4cbcd4f545f8cee182feb7d6a6c97d53ec1f8be6aacf7879a2197cc44",
+    "ko": "36730d95d13a0d479c16ff40b6ab373c349c54a97382d4fe1ff3d7e59827f530",
+    "hi": "153c186f39b1471fae9699fecaeeec5fbc9f6d80b073e4c606727c7a01416853"
+  },
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports reading all 61 chapters and Saintsbury preface of Gutenberg #1342; illustrations not individually checked.",
+    "overview": "Five-language plot adapted from attributed Wikipedia fixed revision under CC BY-SA 4.0, including both couples’ conclusions.",
+    "chapters": "Five languages, 62 units; narratives, questions, keywords and points reviewed against existing Gutenberg reading notes and identified issues revised.",
+    "sourceLink": "Gutenberg reading URL recorded in book-source-links.csv.",
+    "verification": "Five local guide APIs returned matching SHA-256; no public deployment.",
+    "limitations": "Illustrations not individually reviewed, exact print edition and rights outside the US not confirmed; no independent native-speaker review."
+  }
 }

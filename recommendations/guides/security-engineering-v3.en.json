@@ -493,7 +493,7 @@
         "When a call appears on an old phone bill, which party can see the original charging records?",
         "After getting a number back, why might a customer still have questions about other accounts?"
       ],
-      "aiNarrative": "There’s a call on your bill you never made. The person at the telephone company can pull up a string of charging records. All you have is the bill. Anderson begins with payphones and soon you can feel the difference in the evidence available to two people arguing over the same charge.\n\nOn a smartphone the number has acquired a second job. Other services recognise it and may rely on it to help you recover an account. By the time the carrier gets your calls working again, the trouble elsewhere may only just be coming to light.\n\nLook again at the small line of text asking for permission on the screen. Who wrote the app, and whose services are running behind it? The handsets in this edition will date. The customer at the counter still has a good question. Who owns this problem?",
+      "aiNarrative": "There’s a call on your bill you never made. The person at the telephone company can pull up a string of charging records. All you have is the bill. Anderson begins with payphones and soon you can feel the difference in the evidence available to two people arguing over the same charge.\n\nOn a smartphone the number has acquired a second job. Other services recognise it and may rely on it to help you recover an account. By the time the carrier gets your calls working again, the trouble elsewhere may only just be coming to light.\n\nApp permissions involve developers, platforms and the services behind an app. Anderson argues for requesting only what is needed and explaining why, so users can understand the choice. Device updates also depend on manufacturers, operating-system providers and other parties; support periods vary by model.",
       "estimatedMinutes": 5
     },
     {
@@ -600,10 +600,10 @@
         "updates"
       ],
       "inspectionQuestions": [
-        "The table gives a loss of $250,000 and an annual frequency of 0.2. Does your annual figure agree with the printed one?",
+        "A risk has a loss of $250,000 per incident and an average frequency of 0.2 a year. What is the expected annual loss, and what does that average leave out?",
         "When a fix ships, who knows how many affected users are still waiting for it?"
       ],
-      "aiNarrative": "Cover the last column of Figure 27.1 with your hand. Find the row for a large ATM fraud. A loss of $250,000 at an average frequency of 0.2 a year comes to $50,000 a year. Lift your hand. The table says $100,000.\n\nA pencil will catch that discrepancy. Move one column to the left and the job gets harder. Once every five years, on average. Did somebody work through years of records, or did a few experienced people settle on a number in a meeting? If you’re planning next year’s work, it’s worth asking.\n\nAnderson goes from risk registers to software releases. A team can finish a fix long before the last customer gets it. Trace one change from the person who reported the fault to the person who installed the update. Did anyone own the stretch in between?",
+      "aiNarrative": "One large ATM-fraud risk in the book has a loss of $250,000 per incident and an average frequency of 0.2 a year. Multiplying gives an expected annual loss of $50,000, although the printed table says $100,000.\n\nArithmetic catches that discrepancy, but the frequency itself is harder to establish. Does once every five years come from a long record or from people’s estimates in a meeting? Data for rare, costly events can be sparse, and an average does not describe the worst case.\n\nAnderson goes from risk registers to software releases. A team can finish a fix long before the last customer gets it. Trace one change from the person who reported the fault to the person who installed the update. Did anyone own the stretch in between?",
       "estimatedMinutes": 5
     },
     {
@@ -622,10 +622,10 @@
         "usability"
       ],
       "inspectionQuestions": [
-        "What hypothesis can you form from the keypad photographs, and what else would you need to establish the cause of an incident?",
+        "What risk could arise when two similar infusion pumps have different keypad layouts, and what evidence would establish the cause of an incident?",
         "If a device outlasts the team that updates it, who should have asked about continuing support when it was bought?"
       ],
-      "aiNarrative": "The two pumps in Figure 28.1 look much alike. Even the model markings are similar. Now look at the keypads. The buttons are in different places. Imagine someone who knows the pump on the left by touch reaching for the other in a busy ward. Where would their hand go first?\n\nThe picture suggests a possible source of error. It tells us nothing about how often anyone made that mistake. Read a certificate with the same care. What version was tested, in what setting and against which goal? Did the evaluation cover switching between devices on a ward?\n\nEquipment may stay in use for years after the software team has moved on. Who hears from staff about a problem and gets a fix to the machines still in service? Some regulatory claims in this edition need correction. Check the official material for the place and period in question.",
+      "aiNarrative": "Two infusion pumps look much alike and have similar model markings, but their keypads differ. If someone used to one switches to the other in a busy ward, where will their hand go first?\n\nThe layout difference suggests a possible source of error; it does not establish how often an incident occurred or what caused one. A certificate also has a scope: which version was tested, in what setting and against which goals? Did the evaluation cover switching devices in a ward?\n\nEquipment may remain in use for years after its software team moves on. Who hears from staff about a problem and gets a fix to machines still in service? The book claims the US FDA does not cover usability, but the FDA issued medical-device human-factors and usability engineering guidance in 2016 and revised it in 2026. Guidance does not mean every device follows the same test procedure.",
       "estimatedMinutes": 5
     },
     {

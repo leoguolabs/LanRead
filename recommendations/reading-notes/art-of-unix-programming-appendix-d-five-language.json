@@ -1,0 +1,102 @@
+{
+  "zh-Hans": {
+    "chapterTitle": "附录 D：Foo 大师的 Unix 寓言",
+    "keywords": [
+      "工具组合",
+      "边界条件",
+      "度量",
+      "Unix 文化",
+      "用户"
+    ],
+    "inspectionQuestions": [
+      "为什么一条管道能让精通 C 的程序员改变看法？",
+      "简化实现、处理边界和衡量工作之间有哪些取舍？"
+    ],
+    "keySentences": [
+      "组合已有工具可以省去大量重复实现。",
+      "边界处理需要权衡，容易测量的东西未必就是需要解决的问题。",
+      "技术传统和使用界面都不应成为轻视他人的理由。"
+    ],
+    "aiNarrative": "Foo 大师遇到一位自豪的 C 程序员，后者不信一条 shell 命令能比万行 C 更体现 Unix。徒弟 Nubi 写下一条管道，问他用 C 重写并调试需要多久。程序员承认，放着现成工具不用才是浪费。另一位来客想学入侵，Foo 给了他一个地址。他入侵后被捕入狱；多年后 Foo 再递地址，他再也不肯干了。\n\nNubi 发现两种简单可能打架：少写边界处理，异常时行为可能失控；事先照顾所有情况，代码又可能复杂脆弱。Foo 没给公式，只用禅语回应。另一则里，顾问把持续衡量生产率比作性能调优。Foo 讲渔夫把网掉进湖里，却在船里找，因为他不会游泳。这个笑话让容易衡量的东西显得可疑。\n\n一位程序员嘲笑命令行，Foo 用手势回应，最后把他扔进垃圾桶；狗还在他身上撒尿。另一个故事里，Unix 狂热者听见 Foo 批评先驱便生气，却不得不承认自己的代码也有缺陷。Foo 的讽刺把先驱从神坛请回了人间。\n\n学生问 SCO 的代码权利与 Open Group 的名称权利如何并存，Foo 以禅语谈一种超越代码和名称的 Unix 精神；这是书中写作年代的观点，不是权利现状说明。最后，一名用户嫌现有软件既不可靠又不好用，想学 Unix，却因不懂命令行遭新手嘲笑。Foo 问那个嘲笑得最凶的人写过什么代码、做过什么设计，他答不上来；用户却说镇上许多房子由自己主持建造。Foo 拿家猫嘲笑老虎打比方，点醒了那个新手。"
+  },
+  "en": {
+    "chapterTitle": "Appendix D: Master Foo's Unix fables",
+    "keywords": [
+      "composing tools",
+      "edge cases",
+      "measurement",
+      "Unix culture",
+      "users"
+    ],
+    "inspectionQuestions": [
+      "Why does a pipeline change the C programmer's mind?",
+      "What tradeoffs arise around edge cases and measuring work?"
+    ],
+    "keySentences": [
+      "Combining existing tools can avoid a large amount of duplicate work.",
+      "Edge cases and measurement call for judgment about the actual problem.",
+      "Technical tradition and interface preferences are poor reasons to belittle people."
+    ],
+    "aiNarrative": "A proud C programmer doubts that one shell command can say more about Unix than ten thousand lines of C. Nubi writes a pipeline and asks how long a C version would take to write and debug. The visitor admits it would be a waste. Another visitor wants to break into computers. Foo gives him an address. He is caught and jailed; years later Foo offers another, and the chastened visitor refuses.\n\nNubi sees a conflict between two kinds of simplicity. Omit edge cases and behavior can become erratic; anticipate every case and the implementation can grow brittle. Foo answers with a koan, not a formula. A consultant compares measuring productivity with profiling code. Foo tells of a fisherman searching his boat for a net dropped in the lake because he cannot swim. The joke questions whether convenient measurements address the real problem.\n\nA programmer mocks the command line. Foo answers with gestures, then puts him in a trash can, where a dog urinates on him. In another fable, a Unix zealot fumes when Foo criticizes the pioneers, but admits his own code has flaws too. The satire brings revered inventors back down to earth.\n\nA student asks about SCO's claims over code and the Open Group's control of the name. Foo speaks in riddles about a Unix spirit beyond either. This is a view from the book's historical setting, not an account of current rights. Finally, a user unhappy with unreliable, awkward software wants to learn Unix but is mocked for not understanding the command line. Foo asks the loudest novice about his code and designs; he falls silent. The user is a builder under whose direction many houses in town were made. Foo compares the novice to a housecat mocking a tiger, and the novice is humbled."
+  },
+  "ja": {
+    "chapterTitle": "付録 D：Foo 導師の Unix 寓話",
+    "keywords": [
+      "道具の組み合わせ",
+      "境界条件",
+      "計測",
+      "Unix の文化",
+      "利用者"
+    ],
+    "inspectionQuestions": [
+      "一本のパイプラインは C プログラマーの考えをどう変えたか？",
+      "境界条件や仕事の計測にはどんな難しさがあるか？"
+    ],
+    "keySentences": [
+      "既存の道具を組み合わせれば重複した実装を省ける。",
+      "境界条件と計測には問題に即した判断が要る。",
+      "技術の伝統や好みを理由に人を見下すべきではない。"
+    ],
+    "aiNarrative": "C に自信のあるプログラマーは、一本のシェル命令が一万行の C より Unix らしいとは信じない。弟子の Nubi がパイプラインを書き、C で作ってデバッグする時間を尋ねる。訪問者は、それは無駄だと認める。別の訪問者は侵入を学びたがり、Foo に渡されたアドレスのコンピューターに侵入して逮捕される。数年後、再びアドレスを渡されると、もう侵入しないと拒む。\n\nNubi は二つの単純さの衝突に気づく。境界条件を省けば予期せぬ動作が起き、すべてに備えようとすれば実装が複雑で壊れやすくなる。Foo は公式ではなく禅問答で答える。別の話では、生産性を測るべきだというコンサルタントに、湖に落とした網を船の中で探す漁師の話をする。漁師は泳げないのだ。測りやすいものが問題の核心とは限らない。\n\nコマンドラインを笑うプログラマーに、Foo は身振りで応じ、最後にはごみ箱へ放り込む。犬まで彼に小便をかける。別の熱狂的な Unix 信奉者は先駆者への批判に怒るが、自分のコードにも欠陥があると認める。先駆者も間違う人間だった。\n\n学生が SCO のコードに関する権利と Open Group の名称について尋ねると、Foo はどちらにも尽きない Unix の精神を禅語で語る。これは執筆当時の見解だ。最後の話では、使いにくく不安定なソフトに不満を持つ利用者が Unix を学ぼうとするが、コマンドラインがわからないと新米たちに笑われる。Foo が一番声高に笑った新米に、どんなコードや設計を手がけたか尋ねると、彼は黙ってしまう。利用者は町の多くの家の建設を率いた建築業者だった。Foo が家猫が虎を笑うようなものだとたとえると、新米は悟る。"
+  },
+  "ko": {
+    "chapterTitle": "부록 D: 푸 스승의 유닉스 우화",
+    "keywords": [
+      "도구 조합",
+      "경계 조건",
+      "측정",
+      "유닉스 문화",
+      "사용자"
+    ],
+    "inspectionQuestions": [
+      "파이프라인 하나가 C 프로그래머의 생각을 어떻게 바꾸었을까?",
+      "경계 조건 처리와 업무 측정에는 어떤 판단이 필요할까?"
+    ],
+    "keySentences": [
+      "기존 도구를 조합하면 중복 구현을 줄일 수 있다.",
+      "경계 조건과 측정은 실제 문제에 맞춰 판단해야 한다.",
+      "기술 전통이나 인터페이스 취향으로 남을 얕보아서는 안 된다."
+    ],
+    "aiNarrative": "C에 자부심이 강한 프로그래머는 셸 명령 한 줄이 C 만 줄보다 유닉스답다는 말을 믿지 않는다. 제자 누비가 파이프라인을 쓰고 C로 다시 만들고 디버깅하는 데 걸릴 시간을 묻자, 그는 그 일이 낭비라고 인정한다. 다른 방문객은 침입을 배우고 싶어 한다. 푸가 준 주소의 컴퓨터에 침입한 그는 체포되어 감옥에 간다. 몇 년 뒤 푸가 다른 주소를 건네자 그는 다시는 침입하지 않겠다며 거절한다.\n\n누비는 두 가지 단순함이 충돌할 수 있음을 본다. 경계 조건을 빼면 예상 밖의 상황에서 동작이 흔들리고, 모든 경우를 미리 처리하면 구현이 복잡하고 취약해질 수 있다. 푸는 정답 공식 대신 선문답으로 답한다. 다른 이야기에서 생산성 측정을 성능 분석에 비유하는 컨설턴트에게, 그는 호수에 떨어진 그물을 배 안에서 찾는 어부를 이야기한다. 어부가 수영을 못하기 때문이다. 측정하기 쉬운 것과 필요한 것이 같지는 않다는 풍자다.\n\n명령행을 비웃는 프로그래머에게 푸는 몸짓으로 답하다가 그를 쓰레기통에 넣는다. 개까지 그에게 오줌을 눈다. 또 다른 우화의 유닉스 광신자는 선구자들을 비판하자 화를 내지만, 자기 코드에도 결함이 있음을 인정한다. 선구자들도 실수하는 사람이었다.\n\n한 제자가 SCO의 코드 권리와 Open Group의 이름 권리를 묻자 푸는 둘로 다 담을 수 없는 유닉스 정신을 선문답으로 말한다. 이는 책이 쓰인 당시의 관점이다. 마지막에는 믿음직하지도 쓰기 편하지도 않은 소프트웨어에 불만을 품은 사용자가 유닉스를 배우러 왔다가 명령행을 모른다는 이유로 초보자들의 비웃음을 산다. 푸가 가장 심하게 조롱한 초보자에게 어떤 코드와 설계를 만들었는지 묻자 그는 말문이 막힌다. 사용자는 마을의 여러 집을 책임지고 지은 건축업자였다. 푸는 집고양이가 호랑이를 비웃는다고 비유하고, 초보자는 깨닫는다."
+  },
+  "hi": {
+    "chapterTitle": "परिशिष्ट D: मास्टर फ़ू की यूनिक्स कथाएँ",
+    "keywords": [
+      "औज़ारों का मेल",
+      "सीमांत स्थितियाँ",
+      "माप",
+      "यूनिक्स संस्कृति",
+      "उपयोगकर्ता"
+    ],
+    "inspectionQuestions": [
+      "एक पाइपलाइन ने C प्रोग्रामर की सोच कैसे बदली?",
+      "सीमांत स्थितियों और काम को मापने में किन बातों का संतुलन चाहिए?"
+    ],
+    "keySentences": [
+      "मौजूदा औज़ारों को जोड़ने से दोबारा बहुत सा काम लिखने से बचा जा सकता है।",
+      "सीमांत स्थितियों और माप का चुनाव असली समस्या देखकर करना चाहिए।",
+      "तकनीकी परंपरा या इंटरफ़ेस की पसंद किसी को नीचा दिखाने का कारण नहीं है।"
+    ],
+    "aiNarrative": "C पर गर्व करने वाले एक प्रोग्रामर को यक़ीन नहीं होता कि एक शेल कमांड दस हज़ार पंक्तियों के C से ज़्यादा यूनिक्स का सार दिखा सकती है। शिष्य नूबी एक पाइपलाइन लिखता है और पूछता है कि उसे C में बनाकर जाँचने में कितना समय लगेगा। मेहमान मान लेता है कि ऐसा करना समय की बर्बादी होगी। दूसरा आगंतुक कंप्यूटरों में घुसना सीखना चाहता है। फ़ू उसे एक पता देते हैं। वह घुसपैठ करता है, पकड़ा जाता है और जेल जाता है। बरसों बाद फ़ू दूसरा पता देते हैं तो वह फिर ऐसा करने से इनकार कर देता है।\n\nनूबी देखता है कि सादगी के दो अर्थ टकरा सकते हैं। सीमांत स्थितियाँ छोड़ देने पर व्यवहार बिगड़ सकता है। हर स्थिति पहले से सँभालने पर कोड जटिल और नाज़ुक हो सकता है। फ़ू कोई फ़ॉर्मूला देने के बजाय पहेली में जवाब देते हैं। एक सलाहकार उत्पादकता मापने की तुलना प्रोग्राम के धीमे हिस्से खोजने से करता है। फ़ू उस मछुआरे की कहानी सुनाते हैं जो झील में गिरा जाल नाव में खोजता है, क्योंकि उसे तैरना नहीं आता। आसानी से मापी जाने वाली चीज़ ही असली समस्या हो, यह तय नहीं।\n\nकमांड लाइन का मज़ाक उड़ाने वाले प्रोग्रामर को फ़ू इशारों से जवाब देते हैं और आख़िर में कूड़ेदान में डाल देते हैं। एक कुत्ता भी उस पर पेशाब कर देता है। दूसरी कथा में यूनिक्स का कट्टर प्रशंसक संस्थापकों की आलोचना सुनकर भड़कता है, फिर मानता है कि उसके अपने कोड में भी खामियाँ हैं। महान प्रोग्रामर भी गलती करते हैं।\n\nएक शिष्य SCO के कोड संबंधी और Open Group के नाम संबंधी अधिकारों के बारे में पूछता है। फ़ू ऐसी यूनिक्स भावना की बात करते हैं जो दोनों से बड़ी है। यह किताब के समय का विचार है। आख़िर में एक उपयोगकर्ता अविश्वसनीय और इस्तेमाल में असुविधाजनक सॉफ़्टवेयर से परेशान होकर यूनिक्स सीखना चाहता है, पर कमांड लाइन न समझने पर नए लोग उसका मज़ाक उड़ाते हैं। फ़ू सबसे अधिक हँसने वाले से पूछते हैं कि उसने कौन-सा कोड या डिज़ाइन बनाया है; वह चुप हो जाता है। उपयोगकर्ता एक निर्माणकर्ता है, जिसकी देखरेख में कस्बे के कई घर बने हैं। फ़ू उसकी तुलना बाघ से और उपहास करने वाले की घरेलू बिल्ली से करते हैं; तब वह नया व्यक्ति अपनी भूल समझता है।"
+  }
+}

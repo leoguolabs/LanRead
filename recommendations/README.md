@@ -152,23 +152,33 @@ uv run --frozen uvicorn app.discovery:site --host 127.0.0.1 --port 8762
 
 App 通过 LanRead 服务的 `/discover/api/v1/` 浏览书单。列表接口 `books` 支持 `q`、`ready`、`offset` 和 `limit`，默认每页 60 本。`books/{作品编号}` 返回这本书的简介、讨论和相关书目。浏览数据和网络封面仅保存在内存。只有选择概览或章节阅读时，App 才通过 `guides/{SHA-256}` 获取导读，校验后存入书库。读者可以从书库离线打开已保存的导读，继续阅读和做笔记。为 App 提供接口需运行 Python 服务。若另用域名托管独立站，在 Xcode 的 `LANREAD_DISCOVERY_SITE_URL` 构建设置中填入该站的 HTTPS 根地址。站点域名也用于 RSS 和站点地图，重建时通过 `build_catalog.py --base-url` 指定。书页的「在 LanRead 中阅读」使用已注册的 `lanread://recommendation/` 链接，可携带语言和当前章节。未安装 App 的读者可以直接在网页读完。
 
-## 用本地模型生成一本导读
+## 制作一本书的导读
 
 1. 在独立站找到书，在网址的 `book=` 后复制作品编号。例如《计算机程序的构造和解释》是 `OL3267304W`。
-2. 确定要解读的版本。只给书号和版本时，本地模型会先辨认该版的完整目录，按章生成草稿。如果模型对目录或内容没有把握，生成器会提示补充材料。也可以直接传入自己的目录或有权处理的书稿。
+2. 确定要解读的版本，阅读完整书稿，并按章准备 EPUB 或 JSON。另从网络查找与作品、版本对应且可以使用的现成全书导读；核对内容和使用条件。找不到对应语言时，可忠实翻译现有导读。可做必要的小幅措辞和事实修正，并按使用条件标明来源及修改。
 3. 启动兼容 OpenAI Chat Completions 协议的本地服务。把命令中的模型名和版本替换为实际值。默认端点为 `http://127.0.0.1:11434/v1`，也可通过 `--endpoint` 指定局域网模型。如果模型服务启用了鉴权，使用环境变量 `LANREAD_LOCAL_MODEL_KEY`。
 
 ```sh
 python3 recommendations/scripts/guide.py generate \
   --work OL3267304W --language zh-Hans \
   --edition 'MIT Press 第二版，Scheme 版' \
+  --source /path/to/full-book.epub \
+  --overview /path/to/sourced-overview.json \
   --model YOUR_LOCAL_MODEL \
   --output build/guides/OL3267304W.zh-Hans.json
 ```
 
-有现成目录时，加上 `--toc /path/to/contents.json`，文件格式为按顺序排列的章名，例如 `["第一章 起点","第二章 变化"]`。有本地书稿时，加上 `--source /path/to/edition.epub`，也支持含有 `{"chapters":[{"title":"章名","text":"本章正文"}]}` 的 JSON。长章节会分段处理。
+`--source` 也支持含 `{"chapters":[{"title":"章名","text":"本章正文"}]}` 的 JSON。`--overview` 是现成导读的 JSON，包含 `summary`、`keyPoints`（字符串数组）、`sourceURL` 和 `attribution`；署名及许可信息放在导读末尾。它必须来自已核实、可使用的网络来源，不由生成器编写。长章节会分段处理，生成后仍需对照原书审校，避免遗漏重要细节。
 
-输出包含全书快速导读、核心观点及各章的阅读目标、章节脉络、概览、关键词和思考题。网页和 App 都注明这份导读依据的是书稿、指定目录，还是模型对指定版本的了解。模型直接连接选定的本地端点。发布器只接受导读字段，发送至 AWS 的内容限于这份导读。
+选择来源时，应核对是否允许翻译，并遵守署名、许可及相同方式共享等条件；未经允许改编的来源不能直接用于译文。对外部内容做小幅修改不会自动转移原作者的权利。
+
+将书源的下载或在线阅读链接、作品与版本、阅读状态及已知授权情况记录在 `recommendations/book-source-links.csv`。链接不可用或版本、授权未确认时如实标记。书稿读完并核验后删除临时文件，保留链接和阅读记录。
+
+使用 `reading-notes/assemble-current-books.py` 组装新导读或更换全书导读时，还需在对应草稿目录的 `overview-sources.json` 中按语言记录 `sourceURL` 和 `attribution`，并将链接及署名放在该语言的导读末尾。只修订已入库书目的章节、且全书导读与当前版本完全相同时，可以沿用现有内容；这不表示该旧导读已完成来源替换。
+
+输出包含现成全书导读、核心观点及各章概览、关键词和思考题。章节内容应直接讲述本章，不要求读者跳转章节或页面。模型直接连接选定的本地端点。发布器只接受导读字段，发送至 AWS 的内容限于这份导读。
+
+章节写作和翻译复审使用 `ste80-humanizer`：先核对人物、事实、条件和不确定性，再检查生硬套话及句子结构。小说要交代本单元的重要事件和结果；非虚构内容要解释观点、例子和必要的因果关系。
 
 ## 季度推荐与年度推荐
 

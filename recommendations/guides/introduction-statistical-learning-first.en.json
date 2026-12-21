@@ -14,6 +14,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Preface: Bringing statistical learning to data",
+      "keywords": [
+        "statistical learning",
+        "applications and theory",
+        "R labs"
+      ],
+      "inspectionQuestions": [
+        "Why write an introduction alongside The Elements of Statistical Learning?",
+        "How can an R lab help explain a method?"
+      ],
+      "keySentences": [
+        "The authors introduce statistical learning with fewer mathematical details.",
+        "The preface names sparse regression, trees, boosting and support vector machines.",
+        "Chapter labs demonstrate methods in R; use elsewhere depends on data and software context."
+      ],
+      "aiNarrative": "Complex data can invite both explanation and prediction. The authors introduce statistical learning as a collection of modeling tools, including sparse regression, tree methods, boosting and support vector machines.\n\nTheir earlier The Elements of Statistical Learning was written for readers with advanced mathematical training. This introduction covers many related subjects with more attention to applications and less mathematical detail, making them accessible to a wider quantitative audience.\n\nR labs show how to implement methods in practice. An example illustrates a method in a particular dataset and software environment. Applying it elsewhere still requires checking the data, assumptions and software version.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
       "chapterTitle": "1 A first look at statistical learning",
       "keywords": [
         "Prediction",
@@ -21,15 +41,15 @@
         "Data"
       ],
       "inspectionQuestions": [
-        "What can a dataset tell us?",
-        "Why might prediction and explanation lead to different models?"
+        "What can the wage data reveal, and what can they not establish?",
+        "How should similarities among cell lines be understood when cancer labels were not used for clustering?"
       ],
       "keySentences": [
-        "The authors introduce wages, cars, and credit as examples.",
-        "Statistical learning uses observed data to predict or understand relationships.",
-        "The question determines how to judge a model."
+        "The wage sample covers men in the US Mid-Atlantic; association with education is not by itself causal.",
+        "The stock-direction example reports a historical test result, not a promise of future returns.",
+        "NCI60 explores similarity among cell lines, while a two-dimensional projection loses information."
       ],
-      "aiNarrative": "A wage table contains age, education, and year. Before fitting a curve, decide what you want to know. Are you predicting wages or investigating how they relate to a particular variable?\n\nCars and credit-card balances bring other kinds of outcomes into view. The available measurements shape which questions the data can answer. A clear pattern alone does not establish its cause.\n\nThe chapter sets up a question that returns throughout the book: will a model that looks convincing on observed data still work on new cases?",
+      "aiNarrative": "A wage table records age, education and year. The authors find a nonlinear relationship with age and differences among education groups. But the sample consists of men in the US Mid-Atlantic: these associations do not automatically describe everyone, and the graph alone cannot establish a causal effect of education.\n\nAnother example turns to stock-market direction. A model is fitted on earlier years and evaluated on a later year. The book reports roughly 60% correct direction for quadratic discriminant analysis in 2005; that is one historical result, not a guarantee of future returns.\n\nNCI60 shifts to exploration without a ready-made answer: 64 cancer cell lines have measurements for thousands of genes. The authors first seek similarity without cancer labels, then compare a two-dimensional principal-component display with known types. Projection loses information, and closeness on the plot is not a clinical diagnosis.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -69,7 +89,7 @@
         "Correlated predictors change the interpretation of individual coefficients.",
         "Interactions and diagnostics reveal patterns missed by a straight line."
       ],
-      "aiNarrative": "A line through television advertising and sales captures a broad trend. Add radio and newspaper spending, and the newspaper coefficient nearly disappears. The example shows how correlated predictors can share credit; it does not establish an advertising effect by itself.\n\nPredicting average sales and predicting one city call for different intervals. Individual outcomes vary around the average. Residual plots then help reveal curvature, unequal variance, unusual responses, and high-leverage observations.\n\nAn interaction lets the association of television spending vary with radio spending. A squared term can follow the curve between horsepower and fuel economy. The chapter closes by comparing linear regression with K-nearest neighbors, whose nearby observations become scarce in high dimensions.",
+      "aiNarrative": "A line through television advertising and sales captures a broad trend. Add radio and newspaper spending, and the newspaper coefficient nearly disappears. The example shows how correlated predictors can share credit; it does not establish an advertising effect by itself.\n\nPredicting average sales and predicting one city call for different intervals. Individual outcomes vary around the average. Residual plots then help reveal curvature, unequal variance, unusual responses, and high-leverage observations.\n\nAn interaction lets the association of television spending vary with radio spending. A squared term can follow the curve between horsepower and fuel economy. K-nearest-neighbor regression takes another approach, whose nearby observations become scarce in high dimensions.",
       "structure": [],
       "estimatedMinutes": 5
     },

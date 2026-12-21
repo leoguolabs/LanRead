@@ -697,11 +697,30 @@
   ],
   "readingUnits": 72,
   "guideHashes": {
-    "zh-Hans": "b62f37d119efd0e03726c1e9e0397b827995242fc942f303963a677941ba21f6",
-    "en": "8d025be96b205f81870f1838c6a3d8eace8bd6b6b7e62e5ceddf48d1bf170be1",
-    "ja": "89363b5532b8ea4cae441f21edafe3bb30e4cc6a853c324cdd65d87e73887bad",
-    "ko": "d71905527d407eec6a37e4d166aa8f6ffa7eb13bc2c4c382660763982879a38e",
-    "hi": "71df76b9c652ab3d237577fb50e041e6b9a04b68fba21486a6d2cdfe26496b0d"
+    "zh-Hans": "6fe8a0bcd15562348f477733e88941fbe8e4ded7ba79afae1c59ede688d536c0",
+    "en": "2e4039fad6dd88bc965a66c06b41080ba4e70f2cfff1a7ca1c2f12dd048560f0",
+    "ja": "b5cafbe9d418e0ba190c3bd4c3edb0ac76f046130e21f898e08c9566497671c1",
+    "ko": "8c8cb1d2e955729ce41946c836384a9f9ea5d39abbcb6429c6438bfa655c955b",
+    "hi": "a138f4f2a2aba354c129c2f51409945c1211d67a6e97bc0b5ecc8c9729f45d4d"
   },
-  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 360 chapter pages, web and app API content and SHA-256. No remote deployment."
+  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 360 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-20: Replaced five-language overview with attributed, adapted Kara Babcock CC BY-NC review; reviewed first six chapter units against prior reading notes and revised reader directions. Local API verified; remaining chapter review pending.",
+    "2026-12-20: Compared Chinese units 7–10 and 29–72 with prior reading notes; added selected missing events to five languages. Checked unit 40 directly online and retained the ballistic-vest detail; no source file was downloaded. Other-language comprehensive review remains incomplete.",
+    "2026-12-20: Compared Chinese units 11–28 and selected other-language passages with prior notes; clarified scene directions and added indicated details. Local API verified. Full non-Chinese coverage remains incomplete.",
+    "2026-12-20: Compared five-language units 17–24 against prior reading notes; corrected partial English 11–16 and Hindi/Japanese details, and removed identified reader directions. Local API verified; coverage outside the stated checks remains incomplete.",
+    "2026-12-20: Compared five-language units 41–48 and Japanese/Korean units 33–40 with existing notes; added selected plot details in all languages and reordered them. Other units/languages remain partially unchecked. Local API verified.",
+    "2026-12-20: Compared English/Hindi units 33–40 and all five languages units 49–56 to prior reading notes; revised identified English, Korean and Hindi directions and restored a Korean plot detail. Review of other ranges remains incomplete; local API verified.",
+    "2026-12-20: Compared non-Chinese narratives for units 1–8, 25–32 and 57–72 against prior notes. Corrected Japanese/Korean trillion-note detail and added delivery background. Unit 61 checked against the online text; no source downloaded. Local API verified; other ranges/fields remain pending.",
+    "2026-12-20: Completed local five-language editorial review of 72 units using existing full-reading notes; corrected identified story gaps, questions and Korean grammar, and verified local API and source ledger."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports complete reading of the English transcription, including the 71 chapters, acknowledgments and author information, and deletion of the local source.",
+    "overview": "Five-language overview adapted from attributed Kara Babcock review under CC BY-NC 4.0; review does not specify an ISBN, as recorded.",
+    "chapters": "Five languages, 72 units each. Narratives were compared in batches with prior reading notes; questions, keywords and key points were read and checked against narratives or selected notes. Identified gaps and wording were revised.",
+    "sourceLink": "The recorded reading URL is in book-source-links.csv; the third-party upload’s distribution rights remain unverified.",
+    "verification": "Local guide API returned five valid documents with matching SHA-256; no public deployment in this task.",
+    "limitations": "Editorial completion based on recorded full reading and review; not independent native-speaker proofreading or verification of every historical allusion."
+  }
 }

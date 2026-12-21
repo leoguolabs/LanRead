@@ -1,0 +1,34 @@
+# In Defense of Food: source and reading progress
+
+- Work OL3296482W. Downloaded through the readable PDF viewer at https://bdebooks.com/en/books/in-defense-of-food-by-michael-pollan/ on 2026-12-19; the site's distribution authorization is unknown. Temporary direct download link is tokenized and can expire. A separate CUNY candidate returned HTTP 403; no bypass was attempted.
+- PDF has 260 pages. Title and copyright pages identify Michael Pollan, The Penguin Press, first published 2008, ISBN 978-1-59420-145-5; PDF metadata says 2007, so the printed copyright page is the stronger evidence. The book declares all rights reserved. Catalog-to-edition correspondence is not independently confirmed.
+- Contents list an introduction, three parts with 10, 3 and 4 chapters, five subdivisions within part II chapter 3, acknowledgments, sources, resources and index. Last page reaches the end of the index. This structural inspection does not by itself prove all intervening text is complete.
+- Actually read PDF pages 1–38: front matter, contents, introduction, and the beginning of part I chapter 1. Pollan contrasts his mother's changing cooking with her parents' food and argues that nutrition discourse can focus on isolated nutrients while ignoring culture and meals. He cites the 2006 Women's Health Initiative and disputed dietary-fat studies as part of his 2008 argument. He explicitly calls one link between dietary worry and health an untested hypothesis. His examples, historical claims, nutritional interpretations and medical conclusions have not been independently verified or updated; they are not individualized dietary advice.
+- Initial reading checkpoint: the temporary PDF and remaining chapters were still unread at that point. See the completion entry below for the final reading range and source-file deletion.
+- Continued PDF pages 39–46: Part I chapter 1 describes changes in the wording of the 1977 US dietary goals and the 1982 National Academy report, with Pollan's interpretation of industry influence and nutrient-focused language. Chapter 2 begins with Gyorgy Scrinis's term nutritionism: Pollan distinguishes the ideology he criticizes from nutrition science, and contrasts nutrient-centered thinking with eating for pleasure and community. The historical causal story, claimed scientific certainty and all health comparisons are Pollan's 2008 account, not independently checked current guidance.
+
+### 续读：第一部分第2–4章与第5章开头（PDF 47–64）
+- 第2章收束：作者批评将脂肪分成不断变化的善恶对立，并以配方奶的历史说明只衡量已知营养素可能遗漏食物中尚未理解的关系；他援引 Scrinis 指出，这种看法可能使添加了指定营养素的加工食品被视为优于完整食物。
+- 第3章：作者借人造黄油从廉价替代品成为健康营销对象，再因氢化产生反式脂肪而重新配方，说明加工品如何适应不断变化的营养叙事。他叙述 1973 年美国食品标签规则修改：与既有标准食品相比不被认定为营养不足的仿制品，不必使用“仿制”标签；这是作者对规则和产业影响的解读，不将其作为对现行法规的说明。
+- 第4章：1977 年饮食目标之后，低脂、低胆固醇与高纤维商品兴起，1988 年燕麦麸热潮蔓延到各种加工食品；瘦肉育种与饲料也随之改变。作者认为加工食品容易调整配方、添加健康宣称，完整食物则难以跟随周期性营养潮流；他以水果、坚果及含糖早餐谷物广告作对照。
+- 第5章读至中途：作者以 Hu 等人 2001 年综述讨论低脂运动、不同脂肪与心脏病的证据；注意该综述并非完全否定脂质假说，书中亦记录其关于脂肪种类比例及替换脂肪的结论。作者引入 Enig、Kummerow、Yudkin 和记者 Taubes 的不同异议，并质疑以国家饮食变化、战时心脏病变化及相关性直接推断单一原因。以上是作者在 2008 年的论证和对研究的诠释，未经独立核查，不代表现行医学共识或个人医疗建议。
+- 第5章结尾（PDF 65–66）：作者批评政策在证据仍存争议时便推动大规模饮食调整，以细胞结构和脂溶性维生素说明脂肪有多种生理作用；他将这一政策变化概括为饮食权威从传统转向他所称的营养主义。
+- 第6章（PDF 66–69）：作者指出 1977–1995 年脂肪占总热量比例下降不等于脂肪绝对摄入减少；他认为消费者将低脂信息理解为可以多吃，SnackWell 饼干与带健康宣称的薯片成为例子。产业关于利润与需求的解释属于作者分析，饮食变化和疾病同时发生不能单独证明因果。
+- 第7章（PDF 69–74）：作者将吃饭焦虑与美国饮食史相连，援引 Levenstein、Shapiro 讨论清教伦理、工业化饮食及对移民饮食的偏见；Kellogg 疗养院和 Fletcher 过度咀嚼的流行体现他所批评的伪科学与失去餐桌乐趣。这些历史和社会解释属于作者及其引用学者的论述。
+- 第8章（PDF 74–77）：作者区分低脂实践失误与理论问题，讨论精制碳水假说，并明确批评 Taubes 把单一营养素当成万病原因、以未经证实假说替代另一种简化。他同时列出 Willett 将心脏病死亡下降归功于脂肪替换的观点，再引研究提出医疗改善和戒烟等其他解释；死亡率变化不能直接等同发病率变化。
+- 第9章开始（PDF 77–80）：作者说明单独研究营养素有方法学价值，但可能脱离食物、整体饮食及生活方式；人体差异也令结果难以直接类推。他以胡萝卜素补充剂研究为例提出多种可能解释，明确承认原因未明；不能将其推测写成定论。
+- 第9章续完（PDF 81–94）：作者讨论食物搭配和替代物、难以盲法的干预试验、生活方式混杂因素；以克里特居民体力劳动及宗教禁食、素食复临信徒不吸烟饮酒说明跨人群比较的局限。他介绍病例对照、前瞻队列及干预研究，详述妇女健康倡议的干预组未达到低脂目标、对照组也改变、依赖回忆问卷等局限。作者亲自填写问卷时难以回忆三个月前烹饪用油或食物份量；问卷设计者 Gladys Block 指出工具更适于估计人群中的相对排序，反对过度解读。上述批评是书中观点，不能推导出营养研究一律无效。
+- 第10章（PDF 94–97）：心理学家 Rozin 的调查中，美国人与法国人对巧克力蛋糕的联想不同；荒岛食物情景显示受访者对脂肪与健康的直觉可能不可靠。作者将食物焦虑归因于他称作营养主义的意识形态及媒体、产业和政策的共同放大；调查和诊断分类均有时代背景。
+- 第二部分第1章开始（PDF 101–104）：作者叙述营养研究者 Kerin O’Dea 1982 年与十名澳大利亚原住民共同进行为期七周的传统生活实验，参与者先在海岸捕食海鲜、后到河边补充乌龟、鳄鱼、薯蓣及无花果等；作者报告体重、血糖调节和血脂等指标改善，并承认原研究未报告后续以及无法辨别饮食、热量、活动等各项改变哪个起作用。小样本、短期及多因素共同变化限制了因果归因和推广。
+- 第二部分第1章完，第2章（PDF 105–117）：作者认为以单一营养素切入的试验往往保留西式饮食总体模式；介绍早期研究者观察传统饮食与慢性病差异，各人对原因并不一致。他讨论寿命、移民及年龄调整等反驳，同时承认早期心脏病数据不完整。牙医 Weston Price 旅行记录不同群体的牙齿、食物与土壤，提出工业加工和农耕与健康的联系，作者也指出 Price 使用冒犯性的种族称谓并将过多社会问题归于饮食。观察性历史材料受选择、诊断及混杂因素限制，不能写成因果证明或断言某群体没有疾病。
+- 第3章开头（PDF 117–120）：作者提出将食物看作土壤、植物、动物与人的生态关系，并举乳糖耐受和果实吸引传播者作为协同演化例子；他认为食物结构影响人体对其中成分的吸收，比较整粒玉米与工业糖浆。这些是书中论述，时间、机制与健康效果均未独立核验。
+- 第二部分第3章第一至第三小节读至中途（PDF 121–136）：作者将饮食工业化概括为五种转变。第一种由完整食物转向精制：叙述滚筒磨粉去除麦胚、提升保质期与运输能力，以及脚气病等营养缺乏与后续强化；他引 Jacobs 与 Steffen 的研究讨论单一已知成分难解释全谷物关联，机制并未确立。第二种由复杂走向简单：作者认为生产链与食谱的多样性下降，以爱荷华农场由多品种转向玉米和大豆及其加工用途作例。第三种由质量转向数量：引 2007 年有机产业背景机构报告与 USDA 数据讨论作物产量和部分营养含量的变化，并介绍土壤管理和品种选择两种可能解释。书中关于肥料、碳水和有机食品的概括及机制有争议，属于作者及引述来源的历史性主张，不可写成普适结论；报告来源可能存在利益相关性。
+- 第二部分第3章续（PDF 137–144）：作者以旧新品种、粮食供应量和 20 世纪 70 年代廉价粮政策解释数量与质量的取舍；引 Bruce Ames 的细胞研究和有关缺微量营养素影响食欲的尚未证实假说，不能将细胞研究结果直接当作临床结论。第四小节由叶到种子：作者认为谷物、大豆及畜禽饲料的变化改变了脂肪组成，讨论 omega-3 与 omega-6 的生理作用及比例，并引用人群观察与当时试验。关于比例、机制和疾病效果都是作者2008年的论述，具体健康结论需结合后续证据审慎处理。
+- 第二部分第3章完（PDF 145–152）：作者承认 omega-3 相关疾病假说容易变成包打天下的理论，列出研究者对 omega-6 的不同看法，以及动物实验不能直接等同人体结果。第五种转变是饮食文化让位于食品科学与营销：作者认为传统知识受到广告、新产品与专家信息的挤压，并质疑依赖人体自然适应和医疗系统应对工业饮食后果。书中有关群体疾病、精神健康、疾病治疗或自然选择的广泛表述，均属其时代立论和推测，不能未经核查当作确定事实。
+- 第三部分第1章（PDF 155–162）：作者承认本书也运用单一营养素研究，认为它是有用但不完整的工具；他指出脂肪、碳水和 omega-3 等解释互相竞争，反对把任何单一理论奉为全部真相。针对如何改变饮食，他承认完整食品与工业生产之间的边界并不简单，以饲料场牛肉为例，提出环境、餐桌和社会关系共同构成食物系统；个人规则不是科学实验的替代品。
+- 第三部分第2章读至中途（PDF 163–176）：作者借营养学者 Joan Gussow 的“吃食物”提出识别高度加工产品的个人经验法则：想象曾祖母是否认识、查看配料、警惕健康营销、利用超市分区或农贸市场与社区支持农业。他明确承认陌生或超过五种配料本身不必然有害；这些仅是其启发式做法，不是经过验证的安全判据。以长配料面包、带限定条件的玉米油健康宣称为例批评包装营销，并讨论当地采购可能增加季节变化与生产者交流；作者对本地、有机食品品质和安全性的普遍化判断不能无条件照搬。
+- 第2章完、第3章开始（PDF 177–184）：作者把与农民建立关系看作缩短食物链和支持特定农业价值的方式，也承认需要更多金钱和精力。其“以植物为主”部分讨论植物、适量肉类和动物饲养方式，援引营养学者观点并承认不同饮食都可能满足需求。书中声称可从沾土、腐败或发酵农产品获得维生素 B12；该说法不应作为可靠摄入建议，草稿须省略并绝不重复为健康事实。不同饲养方式的成分和健康影响也不能一概而论。
+- 第3章续（PDF 185–192）：作者提倡物种多样性、关注种植土壤并区分有机标签与整体食物品质；讨论野生食物时同时承认过度捕捞和生态限制。他以补充剂使用者与较健康生活方式相关为例说明混杂因素，但又提出某些人服用补充剂的个人看法：不要将其写作普遍建议或声称无风险。传统饮食段落以玉米与豆类组合、石灰处理玉米和豆腐加工说明饮食文化与食物组合；他也承认部分传统习惯未必有益。其对各国饮食、野生食品、豆制品及营养效果的笼统表述需要限定，不当作现行临床指导。
+- 第3章结尾和第4章开头（PDF 193–200）：作者反对在传统饮食中寻找唯一“神奇成分”，引用饮食模式研究与研究者对整体模式优点和无法确定单一成分的限制；他认为饮酒是传统餐食的一部分并作了健康推荐，但这是2008年有争议的说法，不能转化为饮酒建议或保证健康益处。第4章引 Rozin 比较巴黎与费城餐馆的份量、用餐时间和“单位偏差”，作者建议重视餐食质量，也承认高质量食物的经济门槛；其通过动物实验推广热量限制的看法不能泛化为对个人的节食建议。
+- 第4章余下与结尾（PDF 201–217）：作者认为用餐环境和外部份量提示影响进食，讨论便利食品、共享餐桌、慢食运动及其社会关系；他承认金钱和时间是现实限制。文中引用 Brian Wansink 的相关研究，鉴于其研究可靠性存在严重争议，不应以该实验数据作定论。最后回到作者自家庭院：采收果蔬、料理、与种植者及共餐者的联系，把食物描述为生态和社会关系；作者对自己种植食物的成本、健康效果等判断不可泛化，也不应照搬野外采菇建议。
+- 正文阅读完成：已顺序阅读 PDF 第1–217页的正文与前置材料（空白页除外），另阅读致谢第218–221页和来源页222–224的开头；后续参考书目与索引没有逐条阅读。致谢说明该书从《纽约时报杂志》文章《Unhappy Meals》发展而来，作者称研究员和科学顾问曾审阅，但这不等于本次独立验证所有健康主张。

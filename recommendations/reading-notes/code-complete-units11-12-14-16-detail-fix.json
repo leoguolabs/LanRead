@@ -1,0 +1,452 @@
+{
+  "zh-Hans": {
+    "11": {
+      "chapterTitle": "第7章 · 一行算式也值得单写吗",
+      "keySentences": [
+        "名字应让人猜得中调用后的结果。",
+        "输入参数若遭改写，调用者很容易看漏。",
+        "长度能提醒人多看一眼，还得查里面的事情是否相干。"
+      ],
+      "keywords": [
+        "子程序",
+        "内聚",
+        "单位换算",
+        "参数",
+        "副作用"
+      ],
+      "inspectionQuestions": [
+        "分散在十二处的换算公式，遇到零值要补多少行？",
+        "每十五行切一段，能解决 HandleStuff 的问题吗？"
+      ],
+      "aiNarrative": "HandleStuff 收下十一个参数，算利润、摆弄颜色，还去碰数据库。两个屏幕坐标根本没用，标作输入的记录倒给改了。要是学作者遇到过的那位程序员，每十五行切一段，依次叫第一段、第二段，谁能指出哪一段会动自己的记录？\n\n另一个极端是一行算式。把设备单位换成磅的公式散在大约十二处，麦康奈尔把它收进一个小函数。后来才发现，有些设备偶尔会报出一条怪消息，说每英寸有零个单位，照原式一除就出事。\n\n现在只消在函数里添三行，换回旧写法差不多得添三十六行，还得一处不落。小函数起初省下的是大家反复认公式的功夫。等到要改，所有用它的人还多得了一样好处，谁也不用单独记住设备的这个怪脾气。\n\n子程序还要让人放心调用。作者见过打印报表的函数顺手重置传入的数据；调用者想再用这份数据时，才发现它已经变了。把报表打印和重置分开，函数名和实际后果才更容易对得上。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "第8章 · 上一次的答案还能用吗",
+      "keySentences": [
+        "来自外面的值可能不合要求，程序得有应对办法。",
+        "开发时可用断言核对内部约定。",
+        "把错误交给上层，应当用上层能理解的说法。"
+      ],
+      "keywords": [
+        "防御式编程",
+        "断言",
+        "错误处理",
+        "健壮性",
+        "异常"
+      ],
+      "inspectionQuestions": [
+        "每秒量一百次温度，坏了一次怎么办？换成取款机呢？",
+        "关掉断言，怎么会连原本要做的事也停了？"
+      ],
+      "aiNarrative": "温度计每秒送来一百个读数，偶尔坏一个。若温度变得很慢，也许可以暂且沿用上次的数，或者干脆等下一次。现在把这个颇通情理的办法搬到取款机上。上一次成功读出的账号，可是上一位顾客的。\n\n遇到自己确信绝不会发生的事，开发者常用断言叫程序停下来看看。书里有人把执行动作和检查动作成功与否写在同一条断言里。交付时一关断言，连动作也没了。把动作先做完，留下结果再查，才分得开两者。\n\n还有一位用户打来电话，把程序员在出错提示里留下的骂人话念给他听。幸好她开得起玩笑。查雇员资料的人最想知道的，恐怕是这回资料没取到。文件读到了末尾这样的解释，留给能处理它的人才有用。\n\n外部输入出错是需要处理的情况，不能指望断言替它兜底。断言更适合核对程序内部本应成立的约定；两者可以一起用，各管一件事。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "14": {
+      "chapterTitle": "第10章 · 把清零的那行搬近一点",
+      "keySentences": [
+        "声明、赋值和第一次使用尽量靠近，方便读者核对。",
+        "作用域说明哪一处能引用这个变量。",
+        "窗口颜色何时确定，影响用户能否立刻看见新设置。"
+      ],
+      "keywords": [
+        "初始化",
+        "作用域",
+        "跨度",
+        "存活时间",
+        "绑定"
+      ],
+      "inspectionQuestions": [
+        "变量行行都用，平均跨度怎么会是零？",
+        "done 早早清了零，再套一层循环为什么会出事？"
+      ],
+      "aiNarrative": "三十二个词，认识几个数据类型就得几分。麦康奈尔开玩笑说，拿到三十分以上的人恐怕没有如实回答。原来有三个词是他混进去充数的。另一个例子区分了按行衡量变量使用情况的两种方法。\n\n一个变量从第一行用到第二十五行，行行都用。相邻两次引用之间没隔别的行，平均跨度自然是零。可是从头到尾，读者仍要惦记它整整二十五行。两个数答的各是一个问题。\n\ndone 只在末尾那段用，开头就清零，看起来万无一失。给末尾那段再套一层循环，第二回进来可未必是零了。书里把下标、合计和结束标志的初值移到各自用处附近，三者平均要挂在心上的长度从大约五十四行缩到了七行。\n\n作用域说的是哪些地方能引用变量；值何时确定是另一回事。窗口颜色若在每次绘制时读取，与编译时就固定下来，设置变化的反映时机会不同。\n\n作用域和变量存续时间也不是一回事：前者管什么地方能引用，后者管它存在多久。把名字藏在较小范围，不等于它的值一定在离开那个范围时消失。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "第12章 · 一百万怎么算成了负七百二十七",
+      "keySentences": [
+        "表达式每走一步，结果都得装得进当时的类型。",
+        "浮点数允许差多少，要看所比的量。",
+        "有名字的选项能帮读者看清参数的用途。"
+      ],
+      "keywords": [
+        "整数溢出",
+        "类型转换",
+        "浮点数",
+        "枚举",
+        "具名常量"
+      ],
+      "inspectionQuestions": [
+        "两个一百万相乘再除以一百万，哪一步已经算错了？",
+        "颜色编号为 1、2、4、8，从头数到尾会碰上什么？"
+      ],
+      "aiNarrative": "心算一百万乘一百万，再除以一百万，答案当然还是一百万。书里的 Java 程序却算出负七百二十七。盯着最后装答案的变量看，很容易错过出事的那一刻。\n\n两个 int 相乘，一万亿早就越了界，乘积变成了负 727379968。拿它再去做整数除法，小数部分一丢，怪答案就有了。要换能装下大数的类型，得赶在乘法发生以前。等最后接结果才换，已经迟了。\n\n类型还替人说话。一串真假假真，谁能看出工资资料里哪一项说的是在职，哪一项问家属算不算在内？换成有名字的选项，一眼就能看清工资资料该怎么取。可要挨个走遍这些选项，还得留神。颜色若编成 1、2、4、8，数到 3 就已经没名字可叫了。\n\n浮点数也有另一种误差：把 0.1 累加十次，结果可能略小于 1。比较时允许的误差要结合数值的量级和用途。涉及钱时，书中还建议考虑以分为单位表示金额。\n\n字符串也有边界。C 字符串若内容占 n 个字节，还要为结尾的空字符留一个字节。只限制复制的长度，并不自动保证结果有结束符。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "11": {
+      "chapterTitle": "Chapter 7 · Does One Line Deserve a Routine?",
+      "keySentences": [
+        "A routine’s name should help callers anticipate the result.",
+        "An unexpected change to an input can easily escape notice.",
+        "Length is a reason to look more closely at how the work fits together."
+      ],
+      "keywords": [
+        "routine",
+        "cohesion",
+        "conversion",
+        "parameters",
+        "side effects"
+      ],
+      "inspectionQuestions": [
+        "How many lines would a zero reading cost if the formula still appeared in twelve places?",
+        "Would cutting HandleStuff into fifteen-line pieces solve its problem?"
+      ],
+      "aiNarrative": "HandleStuff accepts eleven parameters, calculates profit, deals with colors and dips into a database. Two screen coordinates go unused. A record marked as input gets changed. McConnell once met a programmer who cut routines every fifteen lines and numbered the pieces. Which piece would you trust with your record?\n\nAt the other extreme there’s a single line that converts device units to points. The formula appeared in about a dozen places. McConnell collected it in a tiny function. Later he discovered that some devices occasionally claimed to have zero units per inch. That made the division a problem.\n\nThree extra lines in the function took care of it. The old arrangement would have taken about thirty-six, assuming someone remembered every occurrence. At first the little function saved readers the trouble of recognizing the formula over and over. Now it saved every caller from having to know about a quirk of the equipment.\n\nA routine also needs to be safe to call. McConnell describes a report printer that quietly resets the data passed into it. A caller who needs that data afterward gets a nasty surprise. Separate printing from resetting so the name gives a fair account of what will happen.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "Chapter 8 · Can We Use the Last Good Answer?",
+      "keySentences": [
+        "An unexpected external value needs an explicit response.",
+        "Assertions can check internal agreements during development.",
+        "Report a failure in terms the receiving layer understands."
+      ],
+      "keywords": [
+        "defensive programming",
+        "assertions",
+        "error handling",
+        "robustness",
+        "exceptions"
+      ],
+      "inspectionQuestions": [
+        "What can a thermometer sampling a hundred times a second get away with that a cash machine can’t?",
+        "Why did an operation disappear when someone turned off assertions?"
+      ],
+      "aiNarrative": "A sensor supplies a hundred temperatures a second and occasionally sends a bad one. If the temperature changes slowly, perhaps the previous reading will do. Or wait for the next one. Now try that sensible little policy at a cash machine. The last account number it read successfully belonged to the previous customer.\n\nDevelopers use assertions to catch things they feel certain can’t happen. In one example the programmer tucks an operation inside the assertion that checks its success. Switch assertions off for delivery and the operation disappears too. Do the work first, save the result, then check it.\n\nOne customer actually called to read a programmer’s colorful error message back to him. Luckily she could take a joke. Someone looking up an employee’s details probably wants to hear that the information is unavailable. The news that a file ended belongs with someone who can do something about it.\n\nBad external input needs an actual response; an assertion is no substitute for handling it. Assertions are better suited to checking internal assumptions. A program can use both, for different jobs.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "14": {
+      "chapterTitle": "Chapter 10 · Moving the Zero Closer",
+      "keySentences": [
+        "Keeping declarations, assignments and first uses together makes them easier to check.",
+        "Scope determines where the code can refer to a variable.",
+        "When a window color is bound affects how soon a user can see a new choice."
+      ],
+      "keywords": [
+        "initialization",
+        "scope",
+        "span",
+        "live time",
+        "binding"
+      ],
+      "inspectionQuestions": [
+        "How can a variable used on every line have an average span of zero?",
+        "Why might a flag set to zero at the top cause trouble inside a new loop?"
+      ],
+      "aiNarrative": "Thirty-two terms, one point for each data type you recognize. McConnell jokes that anyone scoring thirty or more has not answered honestly. He slipped in three impostors. A later example separates two ways to count a variable’s use across lines.\n\nA variable appears on every line from the first through the twenty-fifth. With no intervening lines between references, its average span is zero. Yet a reader has to keep track of it for twenty-five lines. The two numbers answer different questions.\n\nA flag called done gets used near the end. Setting it to zero up front looks conscientious until someone puts a loop around that last stretch. What resets it on the second trip? Moving initial values for an index, a total and a flag closer to their uses cuts the average distance from first to last use in the example from roughly fifty-four lines to seven.\n\nScope describes where a variable can be referenced. Binding time asks when a value is chosen: a window color read on each redraw can respond differently from one fixed at compilation.\n\nScope and storage lifetime are different too. Scope says where a name can be used; lifetime says how long the variable exists. A smaller scope does not by itself mean the value disappears when execution leaves it.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "Chapter 12 · How a Million Became Minus 727",
+      "keySentences": [
+        "Each intermediate result needs room in the type used at that step.",
+        "A useful tolerance for floating-point comparisons depends on scale.",
+        "Named options can tell a caller what an argument selects."
+      ],
+      "keywords": [
+        "integer overflow",
+        "conversion",
+        "floating point",
+        "enumeration",
+        "named constants"
+      ],
+      "inspectionQuestions": [
+        "Multiply a million by a million and divide by a million. At what point does the calculation go wrong?",
+        "What happens if you count through colors numbered 1, 2, 4 and 8?"
+      ],
+      "aiNarrative": "A million times a million divided by a million ought to leave a million. The Java program comes up with minus 727. Inspecting the variable that holds the final answer can take your attention away from the moment things went wrong.\n\nBoth operands are int values. Their product, a trillion, is already out of range. The multiplication yields −727379968, and integer division drops the fractional part. If you want a wider type to help, get it involved before the multiplication. There’s little a roomy destination can do afterward.\n\nTypes can explain things too. In a string of true, false, false, true, which choice means the employee is active and which includes dependents? Names make the payroll request easier to read. Just take care when visiting every option. For colors numbered 1, 2, 4 and 8, there’s no name for the 3 you’ll encounter along the way.\n\nFloating-point arithmetic has a different trap: adding 0.1 ten times can yield slightly less than 1. A useful comparison tolerance depends on the scale and purpose of the values. For money, the book also considers representing amounts in cents.\n\nStrings have boundaries too. In C, content occupying n bytes needs one more byte for the terminating null character. Limiting a copy’s length does not by itself guarantee that the result is terminated.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "11": {
+      "chapterTitle": "第7章 · 一行の式にもルーチンは要るか",
+      "keySentences": [
+        "名前を読んで呼び出し後の結果が見当づくとよい。",
+        "入力のつもりで渡した値の書き換えは見落としやすい。",
+        "長さが気になったら、中の仕事同士の関係も見る。"
+      ],
+      "keywords": [
+        "ルーチン",
+        "凝集度",
+        "単位換算",
+        "引数",
+        "副作用"
+      ],
+      "inspectionQuestions": [
+        "換算式が十二か所に残っていたら、ゼロの対処に何行用意することになるか？",
+        "HandleStuff を十五行ごとに切り分けたら困りごとは消えるか？"
+      ],
+      "aiNarrative": "HandleStuff は引数を十一個受け取り、利益の計算から色の変更、データベースの操作まで引き受ける。画面の座標二つは使わず、入力と書かれたレコードには手を加える。著者が出会った人のように十五行ずつ切って第一部、第二部と名づけたら、どの部がレコードを変えるかわかるだろうか。\n\nもう一方の端には、機器の単位をポイントに直す一行の式がある。十二か所ほどに散らばっていた式をマコネルは小さな関数にまとめた。後で、一部の機器がときどき1インチ当たりの単位数をゼロと答えることがわかった。そのまま割ると困る。\n\n関数に三行加えれば済んだ。前のままなら、一か所も忘れなかったとして約三十六行だ。当初は式をいちいち読み解く手間が省けた。今度は機器の妙な癖まで呼び出す人が覚えずに済む。\n\n呼び出し元が安心できることも大切だ。著者が見た帳票印刷のルーチンは、渡されたデータまで黙って初期化していた。印刷後にそのデータを使おうとすると困る。印刷と初期化を分ければ、名前から動作を予想しやすくなる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "第8章 · 前の答えをもう一度使えるか",
+      "keySentences": [
+        "外部から想定外の値が来たときの対応を決めておく。",
+        "開発時のアサーションで内部の約束を確認できる。",
+        "失敗は受け取る側がわかる言葉で知らせたい。"
+      ],
+      "keywords": [
+        "防御的プログラミング",
+        "アサーション",
+        "エラー処理",
+        "堅牢性",
+        "例外"
+      ],
+      "inspectionQuestions": [
+        "毎秒百回温度を測るときに許せる処置が、現金自動預払機ではなぜ危ないか？",
+        "アサーションを切ったら、本来の処理まで止まったのはなぜか？"
+      ],
+      "aiNarrative": "温度計が毎秒百回値を送ってきて、たまに一つおかしい。温度がゆっくり変わるなら、前の値でしばらく代用できそうだ。次の一回を待ってもいい。この気の利いたやり方を現金自動預払機に持ち込んでみよう。前回正しく読めた口座番号といえば、前のお客さんのものだ。\n\n起きるはずのないことを見つけるために、開発者はアサーションを使う。ところが例の一つでは、成功を確かめる式の中に動作そのものを入れてある。出荷時に検査を切ると動作まで消えた。先に仕事を済ませ、結果をとっておいて調べれば両者を分けられる。\n\nプログラマーがエラー表示に仕込んだ悪態を、電話で読み上げてくれた利用者もいる。冗談の通じる人で助かった。社員情報が欲しい人には今回それが取れなかったと伝えたい。ファイルの末尾に達したという話は、対処できる人に届けよう。\n\n外部から不正な入力が来たときは、実際のエラー処理が要る。アサーションではその代わりにならない。内部で成り立つはずの約束を確かめる検査と、役割を分けて使える。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "14": {
+      "chapterTitle": "第10章 · ゼロに戻す行を引き寄せる",
+      "keySentences": [
+        "宣言、代入、最初の使用が近いと確認しやすい。",
+        "スコープを見れば変数を参照できる範囲がわかる。",
+        "窓の色をいつ決めるかで設定変更の反映時期も変わる。"
+      ],
+      "keywords": [
+        "初期化",
+        "スコープ",
+        "スパン",
+        "生存期間",
+        "束縛"
+      ],
+      "inspectionQuestions": [
+        "毎行使う変数の平均スパンがゼロになるのはなぜか？",
+        "冒頭で done をゼロにしてあっても、ループを一つ加えるとなぜ困るか？"
+      ],
+      "aiNarrative": "三十二の用語のうち、知っているデータ型一つにつき一点。三十点以上なら正直に答えていないのでは、とマコネルは冗談を言う。実は三つ、にせものを紛れ込ませてある。別の例では、変数の使用を行数で測る二つの方法を比べる。\n\n一行目から二十五行目まで毎行使う変数がある。参照と次の参照の間にほかの行は挟まらないから、平均スパンはゼロ。ところが使い始めから使い終わりまで、読者は二十五行にわたってその変数を気にかける。二つの数字は別々の問いに答えている。\n\n終盤にしか使わない done を冒頭でゼロにしておく。終盤をループで囲んだ途端、二巡目は誰がゼロに戻すのかが気になってくる。添字、合計、終了フラグの初期値を使い道のそばに移すと、この例の使用範囲の平均行数は約五十四行から七行に縮んだ。\n\nスコープは変数をどこから参照できるかを表す。値をいつ決めるかは別の話で、窓の色を毎回描画時に読むか、コンパイル時に固定するかで変更の反映が変わる。\n\nスコープと変数の存続期間も別だ。前者はどこから名前を使えるか、後者は変数がいつまで存在するかを表す。見える範囲が狭いからといって、そこを抜けた瞬間に値が必ず消えるわけではない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "第12章 · 百万がマイナス727になるまで",
+      "keySentences": [
+        "途中の値もその時点の型に収まる必要がある。",
+        "浮動小数点の比較で許せる差は値の大きさによる。",
+        "選択肢に名前があれば引数の役割を伝えられる。"
+      ],
+      "keywords": [
+        "整数オーバーフロー",
+        "型変換",
+        "浮動小数点",
+        "列挙型",
+        "名前付き定数"
+      ],
+      "inspectionQuestions": [
+        "百万に百万を掛けて百万で割ると、どの段階でおかしくなるか？",
+        "色の番号を1、2、4、8とつけて順に数えたらどうなるか？"
+      ],
+      "aiNarrative": "百万に百万を掛けて百万で割る。暗算なら百万に決まっている。ところが Java の例ではマイナス727になる。最後の答えを受け取る変数ばかり見ていると、肝心の瞬間を見逃す。\n\n掛ける数も掛けられる数も int 型だ。一兆はすでに範囲外で、積は −727379968 になっている。それを整数で割って小数部分を切り捨てると、あの答えが出る。もっと広い型を使うなら、掛け算に間に合わせよう。最後に広い入れ物を用意しても手遅れだ。\n\n型には説明の仕事もある。真、偽、偽、真と並んだ給与計算の引数で、在職中を示すのはどれか。家族を含むか聞いているのはどれか。選択肢に名があると読める。ただし、全項目を巡るときは要注意。色に1、2、4、8と番号を振れば、3まで来たところでもう該当する色がない。\n\n浮動小数点には別の落とし穴もある。0.1を十回足すと、結果が1よりわずかに小さくなることがある。比較に許す誤差は値の大きさと用途に合わせて決める。金額はセント単位で表す方法も本書で検討します。\n\n文字列にも境界がある。C では内容が n バイトなら、終端のヌル文字にもう1バイト必要だ。コピーする長さを制限しただけでは、終端文字が入るとは限らない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "11": {
+      "chapterTitle": "7장 · 한 줄짜리 식에도 루틴이 필요할까",
+      "keySentences": [
+        "호출한 뒤 일어날 일을 이름에서 짐작할 수 있으면 좋다.",
+        "입력값이 몰래 바뀌면 호출자가 놓치기 쉽다.",
+        "길이가 눈에 걸리면 그 안의 일들이 서로 어떤 관계인지 살필 때다."
+      ],
+      "keywords": [
+        "루틴",
+        "응집도",
+        "단위 환산",
+        "인자",
+        "부수 효과"
+      ],
+      "inspectionQuestions": [
+        "열두 곳에 남아 있던 환산식에 0을 처리할 코드까지 넣었다면 몇 줄이 필요할까?",
+        "HandleStuff를 열다섯 줄씩 자르면 난처한 점이 사라질까?"
+      ],
+      "aiNarrative": "HandleStuff는 인자 열한 개를 받아 이익을 계산하고 색을 바꾸고 데이터베이스까지 건드린다. 화면 좌표 두 개는 쓰지도 않고 입력이라고 해 놓은 레코드는 바꿔 버린다. 저자가 본 어느 프로그래머처럼 열다섯 줄씩 잘라 첫째 부분, 둘째 부분이라 이름을 붙이면 누가 내 레코드를 바꾸는지 알 수 있을까?\n\n반대쪽 끝에는 장치의 단위를 포인트로 환산하는 한 줄짜리 식이 있다. 열두 군데쯤 흩어져 있던 식을 매코널이 작은 함수 하나로 모았다. 나중에 보니 가끔 1인치당 단위 수가 0이라고 알려 오는 장치가 있었다. 그 값으로 나누면 큰일이다.\n\n함수 안에 세 줄을 보태자 해결됐다. 예전대로라면 한 곳도 빼먹지 않았을 때 서른여섯 줄쯤 더 썼을 것이다. 처음에는 매번 식을 알아보는 수고를 덜었다. 이제는 함수를 쓰는 사람마다 장치의 묘한 버릇까지 기억할 필요도 없어졌다.\n\n호출자가 안심하고 쓸 수 있는지도 중요하다. 저자가 본 보고서 출력 루틴은 전달받은 데이터까지 몰래 초기화했다. 출력한 뒤 그 데이터를 다시 쓰려던 사람은 곤란해진다. 출력과 초기화를 나누면 이름과 실제 동작을 맞추기 쉽다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "8장 · 저번에 받은 값으로 대신해도 될까",
+      "keySentences": [
+        "밖에서 예상치 못한 값이 왔을 때 어떻게 할지 정해 두어야 한다.",
+        "개발 중에는 단언문으로 내부 약속을 확인할 수 있다.",
+        "실패를 윗단에 알릴 때는 받는 사람이 이해할 말로 전한다."
+      ],
+      "keywords": [
+        "방어적 프로그래밍",
+        "단언문",
+        "오류 처리",
+        "견고성",
+        "예외"
+      ],
+      "inspectionQuestions": [
+        "초당 백 번 재는 온도에 쓸 수 있는 방법을 현금 인출기에 옮기면 무슨 일이 벌어질까?",
+        "단언문을 껐는데 정작 해야 할 일까지 멈춰 버린 이유는 뭘까?"
+      ],
+      "aiNarrative": "온도계가 1초에 백 번 값을 보내는데 어쩌다 한 번 틀린다. 온도가 천천히 변한다면 직전 값을 잠시 대신 써도 괜찮을지 모른다. 다음 값을 기다릴 수도 있다. 꽤 융통성 있는 이 방법을 현금 인출기로 가져가 보자. 직전에 제대로 읽은 계좌 번호라면 바로 앞 손님 것이다.\n\n개발자는 절대 일어날 리 없다고 믿는 일이 생겼을 때 알아채려고 단언문을 쓴다. 그런데 책에 나온 코드 하나는 일이 잘됐는지 확인하는 식에 일 자체를 집어넣었다. 제품을 내놓을 때 단언문을 끄자 그 일까지 사라졌다. 먼저 할 일을 하고 결과를 남겨 따로 확인하면 둘이 분리된다.\n\n프로그래머가 오류 메시지에 남긴 욕을 전화로 읽어 준 사용자도 있었다. 농담으로 받아 줘서 다행이었다. 직원 정보를 찾는 사람에게는 이번에 자료를 가져오지 못했다고 알리고 싶다. 파일 끝에 닿았다는 소식은 그 말로 뭔가 할 수 있는 사람에게 보내자.\n\n외부에서 잘못된 입력이 들어오면 실제 오류 처리가 필요하다. 단언문으로 그 일을 대신할 수는 없다. 단언문은 내부에서 성립해야 하는 약속을 확인하는 데 쓰고, 입력 오류 처리는 따로 맡길 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "14": {
+      "chapterTitle": "10장 · 0을 대입한 줄을 가까이 옮겨 보자",
+      "keySentences": [
+        "선언과 대입, 처음 쓰는 곳이 모여 있으면 확인하기 편하다.",
+        "유효 범위를 보면 어디서 변수를 가리킬 수 있는지 안다.",
+        "창 색을 결정하는 시점에 따라 설정이 화면에 반영되는 때가 달라진다."
+      ],
+      "keywords": [
+        "초기화",
+        "유효 범위",
+        "참조 간격",
+        "사용 기간",
+        "바인딩"
+      ],
+      "inspectionQuestions": [
+        "줄마다 쓰이는 변수의 평균 참조 간격이 왜 0일까?",
+        "처음에 done을 0으로 뒀는데 반복문을 하나 더 씌우면 왜 문제가 될까?"
+      ],
+      "aiNarrative": "서른두 용어 중 아는 자료형마다 1점이다. 매코널은 30점 이상 받았다면 정직하게 답하지 않은 게 아니냐고 농담한다. 슬쩍 끼워 둔 가짜가 세 개나 된다. 이어지는 예에서는 변수가 쓰이는 줄을 재는 두 방법을 비교한다.\n\n첫 줄부터 스물다섯째 줄까지 매번 등장하는 변수가 있다. 한 번 쓰고 다음에 쓸 때까지 끼어든 줄이 없으니 평균 간격은 0이다. 그런데 처음 쓰는 데서 마지막까지 독자는 꼬박 스물다섯 줄을 읽으며 그 변수를 신경 써야 한다. 두 숫자가 답하는 질문은 다르다.\n\n끝에 가서야 쓰는 done을 처음부터 0으로 두면 마음이 놓인다. 마지막 부분에 반복문을 씌워 보자. 둘째 바퀴에 누가 다시 0으로 돌려놓을까? 책에서는 첨자와 합계, 종료 표시의 초깃값을 쓸 곳 가까이 옮겼더니 세 변수를 눈여겨볼 기간이 평균 약 쉰네 줄에서 일곱 줄로 줄었다.\n\n유효 범위는 변수를 어디서 참조할 수 있는지 뜻한다. 값을 언제 정하는지는 별개다. 창 색을 그릴 때마다 읽는지 컴파일할 때 고정하는지에 따라 변경 반영이 달라진다.\n\n유효 범위와 변수의 존속 기간도 다르다. 전자는 어디서 이름을 쓸 수 있는지, 후자는 변수가 얼마나 오래 존재하는지 말한다. 보이는 범위가 좁다고 그 범위를 벗어날 때 값이 반드시 사라지는 것은 아니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "12장 · 백만이 마이너스 727이 되기까지",
+      "keySentences": [
+        "계산 도중의 값도 그때 쓰는 자료형에 담겨야 한다.",
+        "부동소수점 비교에서 허용할 차이는 수의 크기에 달려 있다.",
+        "선택지에 이름을 붙이면 인자가 무얼 고르는지 보인다."
+      ],
+      "keywords": [
+        "정수 오버플로",
+        "형 변환",
+        "부동소수점",
+        "열거형",
+        "이름 붙인 상수"
+      ],
+      "inspectionQuestions": [
+        "백만에 백만을 곱하고 다시 백만으로 나눌 때 어디서부터 잘못됐을까?",
+        "색 번호가 1, 2, 4, 8일 때 처음부터 하나씩 세면 무슨 일이 생길까?"
+      ],
+      "aiNarrative": "백만에 백만을 곱했다가 다시 백만으로 나눈다. 암산으로는 당연히 백만이다. 그런데 자바 프로그램은 마이너스 727이라고 한다. 마지막 답을 받아 놓는 변수만 들여다보면 정작 일이 벌어진 순간을 놓치기 쉽다.\n\n곱하는 두 수의 자료형은 모두 int다. 1조는 그 범위를 이미 넘어섰다. 곱셈 결과는 −727379968이고 여기에 정수 나눗셈을 해 소수점 아래를 버리면 그 이상한 답이 나온다. 더 큰 수를 담는 형으로 바꾼다면 곱하기 전에 바꿔야 한다. 마지막에 큰 그릇을 대 봐야 늦다.\n\n자료형이 설명을 해 주기도 한다. 급여 자료를 청하면서 참, 거짓, 거짓, 참을 넘기면 어디가 재직 중이라는 뜻이고 어디가 가족 포함 여부일까? 선택지에 이름을 붙이면 읽기 쉬워진다. 다만 모든 항목을 순서대로 돌 땐 조심하자. 색에 1, 2, 4, 8을 매겼다면 3에 닿는 순간 부를 이름이 없다.\n\n부동소수점에는 다른 함정이 있다. 0.1을 열 번 더해도 결과가 1보다 조금 작을 수 있다. 비교에 허용할 오차는 값의 크기와 용도에 맞춰 정한다. 돈은 센트 단위로 나타내는 방법도 책에서 살핍니다.\n\n문자열에도 경계가 있다. C 문자열의 내용이 n바이트라면 끝을 나타내는 널 문자에 한 바이트가 더 필요하다. 복사 길이를 제한하는 것만으로 끝 문자가 들어간다고 보장되지는 않는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "11": {
+      "chapterTitle": "अध्याय 7 · क्या एक पंक्ति का भी रूटीन बनता है",
+      "keySentences": [
+        "नाम से बुलाने के बाद का नतीजा भाँप सकें तो अच्छा है।",
+        "इनपुट के तौर पर दिया मान बदल जाए तो आसानी से नज़र चूक सकती है।",
+        "लंबाई देखकर भीतर के कामों का रिश्ता भी जाँचना चाहिए।"
+      ],
+      "keywords": [
+        "रूटीन",
+        "एकजुटता",
+        "इकाई बदलना",
+        "पैरामीटर",
+        "अनचाहा असर"
+      ],
+      "inspectionQuestions": [
+        "बारह जगह सूत्र रहता तो शून्य के लिए कितनी पंक्तियाँ जोड़नी पड़तीं?",
+        "HandleStuff को पंद्रह-पंद्रह पंक्तियों में काटने से मुश्किल हल हो जाती क्या?"
+      ],
+      "aiNarrative": "HandleStuff ग्यारह मान लेता है। मुनाफ़ा निकालता है, रंग बदलता है और डेटाबेस भी छूता है। स्क्रीन के दो निर्देशांक धरे रहे। जिस रिकॉर्ड पर इनपुट लिखा था, उसे बदल दिया। लेखक एक प्रोग्रामर से मिले थे जो हर पंद्रह पंक्तियों पर टुकड़े करके पहला हिस्सा, दूसरा हिस्सा नाम रखता था। कैसे बताएँगे कि आपका रिकॉर्ड किसने बदला?\n\nदूसरी तरफ़ उपकरण की इकाइयों को पॉइंट में बदलने का एक पंक्ति का सूत्र था। क़रीब बारह जगह बिखरे सूत्र को मैकॉनेल ने एक छोटे फ़ंक्शन में समेटा। बाद में पता चला कि कुछ उपकरण कभी-कभी प्रति इंच इकाइयों की संख्या शून्य बताते हैं। अब उससे भाग कैसे दें?\n\nफ़ंक्शन में तीन पंक्तियों से काम बन गया। पहले कोई जगह छूटती नहीं तो भी क़रीब छत्तीस लगतीं। शुरू में फ़ंक्शन ने बार-बार सूत्र पहचानने की मेहनत बचाई। अब हर इस्तेमाल करने वाले को उपकरण की अजीब आदत याद रखने से भी छुट्टी मिली।\n\nरूटीन पर भरोसा करना भी ज़रूरी है। लेखक ने रिपोर्ट छापने वाला ऐसा रूटीन देखा जो दिए गए डेटा को चुपके से रीसेट कर देता था। बाद में वही डेटा चाहिए तो बुलाने वाला चौंक जाएगा। छपाई और रीसेट को अलग रखने से नाम और काम का मेल साफ़ रहता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "अध्याय 8 · क्या पिछला जवाब चलेगा",
+      "keySentences": [
+        "बाहर से अनपेक्षित मान आए तो प्रोग्राम को उससे निपटना होगा।",
+        "बनाते समय असर्शन से अंदर की शर्त जाँच सकते हैं।",
+        "नाकामी की ख़बर पाने वाले की समझ में आने वाली भाषा में दें।"
+      ],
+      "keywords": [
+        "रक्षात्मक प्रोग्रामिंग",
+        "असर्शन",
+        "त्रुटि प्रबंधन",
+        "सहनशीलता",
+        "अपवाद"
+      ],
+      "inspectionQuestions": [
+        "सेकंड में सौ बार तापमान नापते वक़्त जो उपाय चले, एटीएम में उससे क्या होगा?",
+        "असर्शन हटाया तो असली काम भी क्यों रुक गया?"
+      ],
+      "aiNarrative": "थर्मामीटर हर सेकंड सौ बार तापमान भेजता है। कभी एक मान ग़लत आ गया। अगर तापमान धीरे बदलता है तो कुछ देर पिछला मान रख सकते हैं। या अगली रीडिंग का इंतज़ार कर लें। अब यह समझदार तरकीब एटीएम पर लगाइए। पिछली बार जो खाता नंबर सही पढ़ा गया था वह पिछले ग्राहक का था।\n\nजिस बात का होना नामुमकिन समझते हैं, प्रोग्रामर उसे पकड़ने को असर्शन लगाते हैं। एक मिसाल में काम सफल हुआ या नहीं, इसकी जाँच के भीतर ही काम रख दिया। ग्राहकों को देने के वक़्त असर्शन बंद किया तो काम भी ग़ायब। पहले काम करके नतीजा रख लें, फिर जाँचें तो दोनों अलग रहते हैं।\n\nएक ग्राहक ने फ़ोन पर प्रोग्रामर को उसके त्रुटि संदेश की गालियाँ पढ़ सुनाईं। ग़नीमत थी कि वह मज़ाक समझती थी। कर्मचारी का ब्यौरा खोजने वाले को जानना है कि सूचना नहीं मिली। फ़ाइल ख़त्म होने की बात उसे बताएँ जो उसका कुछ कर सके।\n\nबाहर से ग़लत इनपुट आए तो उसके लिए सचमुच त्रुटि प्रबंधन चाहिए। असर्शन उसका विकल्प नहीं है। असर्शन से प्रोग्राम के भीतर मानी गई शर्तें जाँच सकते हैं; दोनों के काम अलग हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "14": {
+      "chapterTitle": "अध्याय 10 · शून्य रखने वाली पंक्ति पास लाइए",
+      "keySentences": [
+        "चर की घोषणा, पहला मान और पहला इस्तेमाल पास हों तो जाँच आसान है।",
+        "दायरा बताता है कि कहाँ से इस चर का नाम ले सकते हैं।",
+        "खिड़की का रंग कब तय होता है, इससे तय होता है कि बदलाव कब दिखेगा।"
+      ],
+      "keywords": [
+        "शुरुआती मान",
+        "दायरा",
+        "उपयोग का अंतर",
+        "उपयोग की अवधि",
+        "मान तय करना"
+      ],
+      "inspectionQuestions": [
+        "हर पंक्ति में इस्तेमाल होने वाले चर का औसत अंतर शून्य कैसे है?",
+        "शुरू में done को शून्य रखा, फिर लूप जोड़ने से क्या मुश्किल आई?"
+      ],
+      "aiNarrative": "बत्तीस शब्द हैं। जितने डेटा टाइप पहचानते हैं, उतने अंक। मैकॉनेल मज़ाक करते हैं कि तीस या अधिक अंक पाने वाले ने शायद ईमानदारी से जवाब नहीं दिया। तीन नक़ली शब्द उन्होंने ख़ुद मिलाए थे। आगे के उदाहरण में चर के इस्तेमाल को पंक्तियों में मापने के दो तरीके हैं।\n\nपहली से पच्चीसवीं तक हर पंक्ति में एक चर आता है। दो इस्तेमालों के बीच कोई पंक्ति नहीं बची, औसत अंतर शून्य हुआ। फिर भी पढ़ने वाले को पहली से आख़िरी बार तक पच्चीस पंक्तियों में उसका ध्यान रखना है। दोनों अंक अलग सवालों के जवाब हैं।\n\ndone की ज़रूरत आख़िर में है। पहले ही शून्य रख दिया तो तसल्ली हुई। आख़िरी हिस्से को लूप में डालें तो दूसरी बार कौन वापस शून्य करेगा? किताब में सूचकांक, कुल और समाप्ति के संकेत के शुरुआती मान इस्तेमाल के पास लाते हैं। तीनों पर नज़र रखने की औसत अवधि क़रीब चौवन से घटकर सात पंक्तियों की रह जाती है।\n\nदायरा बताता है कि चर को कहाँ संदर्भित किया जा सकता है। मान कब तय होता है, यह अलग सवाल है: हर बार खिड़की चित्रित करते समय रंग पढ़ने और उसे कंपाइल पर तय करने का असर अलग होगा।\n\nदायरा और चर के बने रहने का समय भी अलग बातें हैं। दायरा बताता है कि नाम कहाँ इस्तेमाल कर सकते हैं; जीवनकाल बताता है कि चर कितनी देर मौजूद रहता है। छोटा दायरा अपने आप यह तय नहीं करता कि उसे छोड़ते ही मान मिट जाएगा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "अध्याय 12 · दस लाख से माइनस 727 तक",
+      "keySentences": [
+        "बीच के हिसाब को भी उस वक़्त के डेटा टाइप में समाना है।",
+        "दशमलव वाले दो मानों में कितने अंतर की छूट दें, यह उनके आकार पर निर्भर करता है।",
+        "विकल्पों के नाम से पैरामीटर का काम समझ आता है।"
+      ],
+      "keywords": [
+        "पूर्णांक की सीमा",
+        "टाइप का बदलाव",
+        "फ़्लोटिंग पॉइंट",
+        "गिनाए गए विकल्प",
+        "नाम वाले स्थिरांक"
+      ],
+      "inspectionQuestions": [
+        "दस लाख को दस लाख से गुणा कर फिर दस लाख से भाग दें तो ग़लती किस क़दम पर हुई?",
+        "रंगों को 1, 2, 4, 8 नंबर दें तो गिनते हुए कौन सा नंबर पहले अटकाएगा?"
+      ],
+      "aiNarrative": "दस लाख गुणा दस लाख और फिर दस लाख से भाग। मन में करें तो दस लाख ही बचते हैं। जावा का प्रोग्राम माइनस 727 निकालता है। आख़िरी जवाब रखने के लिए चुने चर पर ही नज़र रही तो गड़बड़ी का असली पल निकल जाएगा।\n\nगुणा की दोनों संख्याएँ int हैं। दस खरब पहले ही सीमा से बाहर है। गुणा का नतीजा −727379968 आता है। पूर्णांक का भाग दशमलव के बाद का हिस्सा छोड़ देता है और वही अजीब जवाब मिलता है। बड़े टाइप की मदद चाहिए तो गुणा से पहले लीजिए। आख़िर में बड़ा बर्तन रखने से देर हो चुकी है।\n\nटाइप बात भी समझाते हैं। सही, ग़लत, ग़लत, सही में से कौन बताता है कि कर्मचारी अभी नौकरी में है और कौन पूछता है कि परिवार भी शामिल है? नामों से पढ़ना आसान होगा। मगर हर विकल्प पर जाना है तो सँभलें। रंगों के नंबर 1, 2, 4 और 8 रखे तो 3 का नाम कहाँ है?\n\nफ्लोटिंग-पॉइंट गणना में अलग परेशानी है: 0.1 को दस बार जोड़ने पर नतीजा 1 से थोड़ा कम हो सकता है। तुलना में कितनी छूट दें, यह संख्याओं के आकार और उपयोग पर निर्भर है। पैसे के लिए किताब राशि को सेंट में रखने पर भी विचार करती है।\n\nस्ट्रिंग की सीमा भी देखनी पड़ती है। C में सामग्री n बाइट की हो तो अंत के नल अक्षर के लिए एक बाइट और चाहिए। कॉपी की लंबाई सीमित करने से अपने आप अंत का अक्षर जुड़ने की गारंटी नहीं मिलती।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

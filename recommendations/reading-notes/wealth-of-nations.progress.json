@@ -95,8 +95,8 @@
       "ko",
       "hi"
     ],
-    "readingUnitsPerLocale": 40,
-    "checks": "All five source hashes and guide APIs and all 200 chapter pages verified locally; each unit has 3 paragraphs, 5 keywords, 2 questions and an empty structure."
+    "readingUnitsPerLocale": 41,
+    "checks": "2026-12-20 local guide APIs and SHA-256 verified for five locales; each contains 41 units with required fields. No public deployment."
   },
   "guideLanguages": [
     "zh-Hans",
@@ -105,13 +105,13 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 40,
+  "readingUnits": 41,
   "guideHashes": {
-    "zh-Hans": "831859ff5f7ab91b2f4930e81c27430e669a5d4a74eb9fa69f6bf7cce02517b2",
-    "en": "28cdbe368d7ae2d28f5f51161f91303d2c705c795a0d147a31f4089b9633da54",
-    "ja": "795f3bfae06efa131f7cfa9ed9ccc1cd31c96fd293b16b4b7eade887e536478f",
-    "ko": "dfd5b2f26532bd5e50939769fa67d3ada64558f3b3c07d9927e21e37850bb92f",
-    "hi": "4a0da8050cee57276c8fbbe43a6f1e4464c2739606d3b6d3ff339f91d214546b"
+    "zh-Hans": "e1a1b27a685b07e3a51bebe926e6c2cbc4ce4d95f4abb25d4e4c259cf4a48161",
+    "en": "1b854b8705ea8abed58907914baba723f2a8a9cb56c2720c6c45c5e4dfaba6ba",
+    "ja": "e67b99c08c7c907de692a33c56af56f3bb85474b009af78883aa43cb79687df8",
+    "ko": "7bf14cbfe41abbd66f2da322778e73f617b636086de56666685371f17d1d6d97",
+    "hi": "d9bced964f95bd5d22584813adba267ee6a4e7e028c47fa3dea1e686b4f144ed"
   },
   "editorialReview": "2026-12-13 · ste80-humanizer S1, S6, S9. Rewrote the guide, five questions, and units 28 and 38 for all five languages. Verified 5 local guide pages, 200 chapter pages, API and SHA-256. Revisited the 15 changed pages in Ego Lite. No remote deployment.",
   "editorialReviewUnits": {
@@ -148,5 +148,21 @@
       "note": "补查第一卷第一章和第八章、第四卷第二章及第七章、第五卷第一章教育部分和第二章的地税与窗户税。逐条比对原版数字与斯密所设条件。",
       "sourceRetained": false
     }
-  ]
+  ],
+  "editorialUpdates": [
+    "2026-12-19: Re-read the author introduction in Gutenberg 3300 and added one five-language unit; underlying printing and non-US rights unverified.",
+    "2026-12-20: Revised Chinese unit 21 for direct narration and verified local API.",
+    "2026-12-20: Reviewed all five-language 41-unit narratives, questions, keywords and points against prior notes and corrected identified historical framing and answerability gaps. Updated stale publication unit count and checked local API. Source edition and comprehensive existing overview remain unresolved.",
+    "2026-12-20: Read all of Garnier’s historical introduction and guide in the 1852 Gutenberg text; added separately attributed five-language extracts. It does not fully cover all Book V conclusions, and rights outside the US and the English translator remain unverified. Local API validated; work not marked fully complete.",
+    "2026-12-20: Read Hirst 1904 Book V tax and public debt commentary; added separately attributed five-language excerpts beside existing sources. Verified 41-unit local API. US public-domain status sourced to Gutenberg; other regions and underlying Smith print edition unresolved."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing notes report reading Gutenberg #3300 including five books, appendices and tables; no source book retained. The precise underlying print edition remains unconfirmed.",
+    "overview": "Separately attributed extracts from Smith, Cartwright, Garnier (1852 English edition) and Hirst (1904), including tax and public debt; historical texts are US public domain per Gutenberg, other regions unverified.",
+    "chapters": "Five languages, 41 units; narratives, questions, keywords and points were checked against existing reading notes, with identified issues corrected.",
+    "sourceLink": "Book and reading-source links recorded in book-source-links.csv.",
+    "verification": "Local API served five guides with matching SHA-256; no public deployment.",
+    "limitations": "Historic claims not independently verified; the overview sources offer selected commentary rather than every conclusion; edition, some rights outside the US and independent native-language proofreading remain unresolved."
+  }
 }

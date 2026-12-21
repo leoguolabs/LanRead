@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL16802291W",
   "title": "The Princeton Companion to Mathematics",
-  "edition": "Edited by Timothy Gowers, with associate editors June Barrow-Green and Imre Leader. Princeton University Press, 2008. References use the printed page numbers.",
+  "edition": "Edited by Timothy Gowers, with associate editors June Barrow-Green and Imre Leader. Princeton University Press, 2008.",
   "language": "en",
   "summary": "A word in defense of the ballplayer in row fifteen. He hit .222 in his first 45 at-bats. Asked to predict his average for the rest of the season, you could have copied down .222 and missed by just .004. A statistician took the other players into account, wrote down .256 and missed by .030. Add up the scores for the whole table, though, and the statistician wins.\n\nTurn to VII.10. Cover the rows above our man with a sheet of paper, then slide it up two lines. The player in row thirteen got off to exactly the same start and went on to hit .304. Whose average were we trying to get right? Were we trying to keep the sum of eighteen squared errors as small as possible? A few minutes ago you might have been indignant on behalf of one ballplayer. Now you have to say what you mean by a good prediction.\n\nFor the editors of a book this big, Gowers and his colleagues have a tender spot for the person at the back of a lecture hall too shy to ask a question. Missed a definition? Try the examples in part III. Know the definition but wonder why anyone cares? Follow a reference into a longer essay in part IV. Take manifolds. In IV.7, run a finger around a circle. The angle jumps from 359 degrees back to zero. Your finger doesn't jump. In VIII.3, head west from Lisbon, circle the globe and see what day it is when you get back.\n\nI would spend some time with Dusa McDuff in part VIII. She'd done very well with her doctoral thesis. Then someone handed her a paper and she couldn't have told you what four of the terms in its subject meant. Next time a speaker uses a word everyone else seems to know, you might find it a little easier to put up your hand.",
   "keyPoints": [
@@ -30,7 +30,7 @@
         "What might a student who knows the definition of a ring gain from an essay on algebraic numbers?",
         "What can an expert contribute by admitting that a passage makes no sense to them?"
       ],
-      "aiNarrative": "The speaker has just mentioned Sobolev spaces again. You would love to know what one is. A glance around the room suggests that everyone else already knows. Your hand stays down. Timothy Gowers has considerable sympathy for the listener in this predicament.\n\nSometimes you know the definition perfectly well. A student might recite the rules for a ring and still wonder why anyone would bother studying rings. Look up some familiar examples in III.81, then follow the reference to IV.1. What went wrong in the arithmetic of algebraic numbers that made all those rules worth spelling out?\n\nThe editors put their hands up on the reader’s behalf. They told colleagues when they couldn’t follow an explanation, sometimes asking for a complete rewrite. Early in 2004 they thought they were nearly done. In retrospect, Gowers says, they were barely getting started.",
+      "aiNarrative": "The speaker has just mentioned Sobolev spaces again. You would love to know what one is. A glance around the room suggests that everyone else already knows. Your hand stays down. Timothy Gowers has considerable sympathy for the listener in this predicament.\n\nKnowing the rules of a ring does not by itself explain why one would study it. Integers and integer-coefficient polynomials are rings. Adjoin √−5 to the integers and 6 has two irreducible factorizations: 2×3 and (1+√−5)(1−√−5). The failure of uniqueness shows why mathematicians need a common language for comparing number systems.\n\nThe editors put their hands up on the reader’s behalf. They told colleagues when they couldn’t follow an explanation, sometimes asking for a complete rewrite. Early in 2004 they thought they were nearly done. In retrospect, Gowers says, they were barely getting started.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -360,7 +360,7 @@
         "Can the heights of two boxes tell you which holds more?",
         "When you integrate by parts on each side of zero, does a boundary term survive there?"
       ],
-      "aiNarrative": "The V traced by the absolute value function has slope −1 to the left of zero and 1 to the right. The two sides disagree, so there’s no ordinary derivative at zero. Our hesitant listener from the preface will meet this familiar example in Terence Tao’s discussion of Sobolev spaces.\n\nWork on the interval from −1 to 1. Take a smooth test function that vanishes near both ends. Multiply its derivative by the absolute value function and integrate separately on the two halves. Integration by parts transfers differentiation to the arms of the V and introduces a minus sign. At the corner the V has height zero, so the boundary terms disappear.\n\nThe weak derivative that passes this test is −1 on the left and 1 on the right. Its value at zero makes no difference to the integral. Both the function and its first weak derivative are bounded. The corner can stay.",
+      "aiNarrative": "The V traced by the absolute value function has slope −1 to the left of zero and 1 to the right. The two sides disagree, so there’s no ordinary derivative at zero. Terence Tao uses this example to explain weak derivatives in Sobolev spaces.\n\nWork on the interval from −1 to 1. Take a smooth test function that vanishes near both ends. Multiply its derivative by the absolute value function and integrate separately on the two halves. Integration by parts transfers differentiation to the arms of the V and introduces a minus sign. At the corner the V has height zero, so the boundary terms disappear.\n\nThe weak derivative that passes this test is −1 on the left and 1 on the right. Its value at zero makes no difference to the integral. Both the function and its first weak derivative are bounded. The corner can stay.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -624,7 +624,7 @@
         "Why keep an eye on the crossing even when the rest of the path is allowed to slide?",
         "What are the two winding numbers after following ab and then retracing ba?"
       ],
-      "aiNarrative": "Trace a figure eight lying on its side. Start in the middle, go counterclockwise around the left loop a, return to the crossing, then go counterclockwise around the right loop b. Do it again on another sheet, taking the right loop first. Hold the drawings up to the light. Even the arrows agree.\n\nTotaro lets you slide the path around, provided you stay on the figure eight and keep both ends pinned to the crossing. Can you turn ab into ba? Follow the first route and then retrace the second. The letters read a, b, a⁻¹, b⁻¹. There’s no adjacent pair of opposite trips to cross out.\n\nIf you’re keeping a tally, the left loop scores one and loses one. So does the right. Four letters remain in the fundamental group, yet the total in first homology is zero. The order of the trips was invisible in the drawings.",
+      "aiNarrative": "Two circles meet at a base point to form a figure eight. The loop ab goes around the left circle a and returns to the base point before going around the right circle b; ba traverses the same circles in the opposite order. The paths cover the same places in the same directions, but their order differs.\n\nTotaro considers continuous deformations that stay on the two circles and keep both ends fixed at the base point. Following ab and then reversing ba gives a, b, a⁻¹, b⁻¹. No adjacent inverse pair cancels, so the loops are distinct in the fundamental group.\n\nCounting only net winding, each circle gains one turn and loses one, giving zero for both. The path remains nontrivial in the fundamental group but represents zero in first homology, which does not preserve the order of the trips here.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -976,7 +976,7 @@
         "If zero in the top row goes to the last place below, where does seven go?",
         "Which position makes an order-preserving match impossible?"
       ],
-      "aiNarrative": "Write the natural numbers in a row starting with zero. Repeat underneath, adding a symbol ω that comes after every natural number. The dots in the book’s diagram skip over the hardest part to imagine. The lower row has a last place. The upper one has none. How can the rows be the same size?\n\nDeal with the awkward place first. Match zero on top to ω below. Now match one on top to zero below, two to one, and so on. Point to any natural number in the bottom row and the number one larger claims it from above. Every place has exactly one partner.\n\nAdd a single requirement. Whoever came first must still come first after the pairing. Our very first line breaks the rule. Try sending someone else to ω. Whoever you pick has a successor in the top row. Down below there’s nowhere left for that successor to go.",
+      "aiNarrative": "The natural numbers in their usual order have no last element. Adding a new element ω after every natural number gives the order type ω+1. Despite the extra last element, the two sets can still be paired by a bijection.\n\nOne pairing sends 0 to the new last element ω, and sends each n+1 to n in the other set. Every element gets exactly one partner, so the sets have the same cardinality.\n\nThis pairing does not preserve order: 0 is sent to the last position even though it has successors in the original sequence. Any order-preserving pairing faces the same obstacle, because the natural numbers have no last element while ω+1 does. Equal cardinality therefore does not imply equal order type.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1196,7 +1196,7 @@
         "What does dividing the stakes according to the score overlook when a match ends early?",
         "When the prize doubles, what happens to the chance of winning exactly that amount?"
       ],
-      "aiNarrative": "A match breaks up before either player has won. Would it be fair to divide the stakes according to the score? In their correspondence Fermat and Pascal had to think through the rounds the two players never got to play.\n\nNicolaus Bernoulli sets another pricing puzzle. Toss a fair coin until it comes up heads. Heads on the first toss earns one gold ducat. Wait until the second and you get two. One toss later you get four. How much would you pay for the right to play once?\n\nA half chance of one ducat, a quarter chance of two, an eighth chance of four. Each possibility adds half a ducat to the expected winnings, and there’s no last one. Turn back to the family tree and find Nicolaus’s cousin Daniel. He has a question about the buyer. How much money was in that pocket to begin with?",
+      "aiNarrative": "A match breaks up before either player has won. Would it be fair to divide the stakes according to the score? In their correspondence Fermat and Pascal had to think through the rounds the two players never got to play.\n\nNicolaus Bernoulli sets another pricing puzzle. Toss a fair coin until it comes up heads. Heads on the first toss earns one gold ducat. Wait until the second and you get two. One toss later you get four. How much would you pay for the right to play once?\n\nA half chance of one ducat, a quarter chance of two, an eighth chance of four. Each possibility adds half a ducat to the expected winnings, and there’s no last one. Nicolaus’s cousin Daniel considered the player’s existing wealth: the same gain need not have the same value to people in different circumstances.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1218,7 +1218,7 @@
         "Whose account of a vibrating string runs into trouble if you lift it at the midpoint?",
         "What would Cauchy want to check as you add more and more waves?"
       ],
-      "aiNarrative": "Lift a taut string by the middle, leaving both ends fixed. Before you even let go, there’s a corner to draw on the page. Suppose you use one formula to draw the left half and another for the right. Does that shape qualify as a starting point for the vibration problem?\n\nD’Alembert and Euler couldn’t agree on which shapes to admit. Lagrange gave himself what sounds like extra work. He imagined the string as a row of particles, calculated how a finite row would move, then let the number grow. He thought Euler was right to let more shapes in.\n\nFourier used series of waves to describe heat spreading through a solid. This time Lagrange had reservations. For a clue to what’s still missing, sit in on Cauchy’s class. Each time we add a few terms we get another number. What reason have we to think these numbers approach a limit?",
+      "aiNarrative": "A string fixed at both ends and lifted at its midpoint has an initial shape with a corner, describable by different formulas on its two halves. D’Alembert and Euler disagreed about whether such shapes should be admitted as initial conditions for vibration.\n\nD’Alembert and Euler couldn’t agree on which shapes to admit. Lagrange gave himself what sounds like extra work. He imagined the string as a row of particles, calculated how a finite row would move, then let the number grow. He thought Euler was right to let more shapes in.\n\nFourier used trigonometric series to describe heat spreading through solids, while Lagrange had reservations about such series. Cauchy emphasized understanding a series through the limit of its partial sums: adding more terms does not by itself establish that a limit exists.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1240,7 +1240,7 @@
         "Many lines through an outside point miss the given line. Which two stand out?",
         "What did father and son each hear when Gauss said he had thought of much of this himself?"
       ],
-      "aiNarrative": "A father warned his son away from the parallel postulate that had occupied him for years. Later the son’s new geometry appeared as an appendix to his father’s book. Twenty-eight pages. The Bolyais sent the book to an old friend of the father’s, Carl Friedrich Gauss.\n\nThe younger Bolyai had changed the question. What if we drop the requirement that exactly one line through an outside point misses the original line? Imagine a line pivoting about that point. Turn from intersection toward nonintersection in either direction and you reach a limiting position on each side. Look back at Lobachevsky’s life. He found the same two lines independently.\n\nGauss replied that praising the work would amount to praising himself. Much of it had occurred to him over the years. The father was thrilled to hear his friend endorse his son’s mathematics. The son was furious. Had you just published those twenty-eight pages, which part would you have heard first?",
+      "aiNarrative": "A father warned his son away from the parallel postulate that had occupied him for years. Later the son’s new geometry appeared as an appendix to his father’s book. It was a short work with a new geometry. The Bolyais sent the book to an old friend of the father’s, Carl Friedrich Gauss.\n\nThe younger Bolyai had changed the question. What if we drop the requirement that exactly one line through an outside point misses the original line? Imagine a line pivoting about that point. Turn from intersection toward nonintersection in either direction and you reach a limiting position on each side. Lobachevsky also independently studied these two limiting parallels.\n\nGauss replied that praising the work would amount to praising himself. Much of it had occurred to him over the years. The father was thrilled to hear his friend endorse his son’s mathematics. The son was furious. The same letter offered recognition and a hard-to-ignore comparison with Gauss himself.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1306,7 +1306,7 @@
         "Does a station need a new spot on the map when tomorrow’s temperature changes?",
         "Can you compare two wind arrows pointing up on paper if the stations are half a world apart?"
       ],
-      "aiNarrative": "Spread out a blank weather map. Put a finger on one station. Temperature, pressure and wind direction can all go here. Tomorrow the figures will change and your finger can stay put. What would you get if you collected all the observations that could possibly go there?\n\nThe biography of Élie Cartan uses this question to introduce a fiber bundle. Earth’s surface is the base space. In this analogy the fiber over a place holds the full range of possible readings there. Today’s weather picks out just one combination.\n\nTake the wind arrows. Two look parallel on paper. But how would you carry one along Earth’s surface to the other location without letting it turn? We need a rule for transport along the way. Now look back at Minkowski placing pairs of integers on a lattice. Suddenly a search for suitable integers can begin by asking how much room a region takes up.",
+      "aiNarrative": "Spread out a blank weather map. Put a finger on one station. Temperature, pressure and wind direction can all go here. Tomorrow the figures will change and your finger can stay put. What would you get if you collected all the observations that could possibly go there?\n\nThe biography of Élie Cartan uses this question to introduce a fiber bundle. Earth’s surface is the base space. In this analogy the fiber over a place holds the full range of possible readings there. Today’s weather picks out just one combination.\n\nTake the wind arrows. Two look parallel on paper. But how would you carry one along Earth’s surface to the other location without letting it turn? We need a rule for transport along the way. Minkowski, meanwhile, represented integer pairs as lattice points and used the geometry of convex regions to investigate questions about integers.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1372,12 +1372,12 @@
         "How did a plan to replace an analysis textbook produce a summary of set theory first?",
         "Who deserves the byline after years of rewrites by different hands?"
       ],
-      "aiNarrative": "Turn to the last of the mathematical lives. Nicolas Bourbaki, born in Paris in 1935. Oddly enough, several young teachers had already met in Paris in December 1934, before the author’s birth, to discuss the book he would write.\n\nAndré Weil and Henri Cartan thought the French analysis textbooks at hand were showing their age. Starting afresh meant first agreeing on matters everyone would need, such as sets, groups and fields. One person brought a draft. The rest picked it apart line by line. Someone else took it home to rewrite. Sometimes it took ten drafts to get everyone’s assent. One name went on the cover.\n\nA summary of set theory duly reached readers first. How much room did that course in analysis eventually get? Consider the foundations Kolmogorov laid for probability. You’ll have a harder time finding a place for that subject in Bourbaki’s list of titles.",
+      "aiNarrative": "In December 1934, several young teachers met in Paris to discuss rewriting an analysis textbook. The following year they settled on the collective pen name N. Bourbaki; the full name Nicolas Bourbaki came later. One apparent author stood for a group.\n\nAndré Weil and Henri Cartan thought the French analysis textbooks at hand were showing their age. Starting afresh meant first agreeing on matters everyone would need, such as sets, groups and fields. One person brought a draft. The rest picked it apart line by line. Someone else took it home to rewrite. Sometimes it took ten drafts to get everyone’s assent. One name went on the cover.\n\nA summary of set theory reached readers first. The project began with an analysis textbook and expanded into broader mathematical structures. In the book’s account, probability did not gain a comparably prominent place in Bourbaki’s works.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
-      "chapterTitle": "VII.1 · Before You Turn the Carbon Cage Around",
+      "chapterTitle": "VII.1 · Twelve Pentagons in a Carbon Cage",
       "keySentences": [
         "Every edge belongs to two faces, and three edges meet at every vertex.",
         "For a spherical mesh of this kind, the numbers of sides by which the faces fall short of six add up to twelve.",
@@ -1394,7 +1394,7 @@
         "Would a larger cage of the same kind need more pentagons?",
         "How can a molecule with 174 modes of vibration show just four lines in this infrared spectrum?"
       ],
-      "aiNarrative": "Try counting the pentagons in the carbon cage in figure 3. The little balls in front get in the way of the ones at the back. Before looking for another view, consider what we know. The cage has the shape of a sphere with no hole through it. Every carbon atom has three neighbors. The faces are all pentagons or hexagons.\n\nWalk around every face and you’ll traverse each edge twice. Count the edges meeting at each vertex and you’ll count each one twice again. Put both tallies into Euler’s formula and simplify. Subtract the number of sides of each face from six. The answers add up to twelve.\n\nEvery hexagon contributes zero. Each pentagon contributes one, so there must be twelve pentagons in all. The same cage gives us another count. Its 174 modes of vibration yield just four infrared lines. This time the question is which vibrations interact with the light.",
+      "aiNarrative": "A fullerene cage can be modeled as a closed spherical surface with no hole. Each carbon atom has three neighbors, and every face is a pentagon or hexagon. Those conditions are enough to derive the number of pentagons, including any hidden on the far side.\n\nWalk around every face and you’ll traverse each edge twice. Count the edges meeting at each vertex and you’ll count each one twice again. Put both tallies into Euler’s formula and simplify. Subtract the number of sides of each face from six. The answers add up to twelve.\n\nEach hexagon contributes zero to the sum, and each pentagon contributes one, so there are exactly twelve pentagons. C60 also has 174 vibrational modes, yet only four infrared lines; which vibrations interact with light determines what appears.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1413,10 +1413,10 @@
         "ecological models"
       ],
       "inspectionQuestions": [
-        "At X in figure 1, which horizontal direction gives the steeper climb?",
+        "Near X a trait barely changes along gene A’s axis but changes markedly along B’s; near Y the steep direction reverses. How can the two teams reach different local conclusions?",
         "What part of the relationship would we miss if all our observations came from near X?"
       ],
-      "aiNarrative": "One team finds a close link between a trait and the activity of gene B. Gene A seems to have little to do with it. Another team reports just the opposite. Reed gives these imaginary researchers a drawing with two white dots on different sides of a hillside.\n\nStand at X in figure 1. A short walk parallel to the A axis is nearly level. Go the same distance parallel to B and the height changes noticeably. Over at Y the steep direction has switched. If each team stays near its own white dot, the same surface can furnish two quite different reports.\n\nNow it’s harder to take scissors to the picture. Earlier, isolating a little piece of a cell for study could leave the loop that regulates it outside the frame. Later, in the forest, if we keep only the average wind speed, where do we put the effect of gusts on a seed’s flight?",
+      "aiNarrative": "One team finds a close link between a trait and the activity of gene B. Gene A seems to have little to do with it. Another team reports just the opposite. Reed gives these imaginary researchers a drawing with two white dots on different sides of a hillside.\n\nConsider the neighborhood of X. A short walk parallel to the A axis is nearly level. Go the same distance parallel to B and the height changes noticeably. Over at Y the steep direction has switched. If each team stays near its own white dot, the same surface can furnish two quite different reports.\n\nNow it’s harder to take scissors to the picture. Earlier, isolating a little piece of a cell for study could leave the loop that regulates it outside the frame. Later, in the forest, if we keep only the average wind speed, where do we put the effect of gusts on a seed’s flight?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1435,10 +1435,10 @@
         "biorthogonal wavelets"
       ],
       "inspectionQuestions": [
-        "Which square in figure 2 gives away the substitution first?",
-        "Both reconstructions in figure 11 keep only the largest 5% of coefficients by magnitude. Why can you still see blocks on the left?"
+        "If the sky and a sail’s numeral are each replaced by their average gray, which loses important detail more visibly?",
+        "Keeping the largest 5% of coefficients in each case, why does the Haar reconstruction show more block edges in the background than the 9–7 wavelet?"
       ],
-      "aiNarrative": "Two squares, each 36 pixels on a side. One frames a patch of sky, the other a number on a sail. Daubechies fills each square with its own average gray. The sky still looks like sky. The number is gone. If the photograph can have only a handful of numbers back, which ones deserve a place?\n\nFigure 5 gives a separate example with four little squares. Their mean gray level is 160. The row averages differ by 80, the column averages by 16. Group the squares along the two diagonals and the difference is −32. Those four numbers even give you back the original 176 at top right. Hang on. Still four numbers. Where’s the saving?\n\nLook back at the sky. Neighboring shades are so close that many differences can become runs of zeros. At the edge of a digit, even tiny squares distinguish black from white. Keep that detail. Now see where the mast emerges from the gray in figure 10.",
+      "aiNarrative": "Two squares, each 36 pixels on a side. One frames a patch of sky, the other a number on a sail. Daubechies fills each square with its own average gray. The sky still looks like sky. The number is gone. If the photograph can have only a handful of numbers back, which ones deserve a place?\n\nA separate example uses four little squares. Their mean gray level is 160. The row averages differ by 80, the column averages by 16. Group the squares along the two diagonals and the difference is −32. Those four numbers even give you back the original 176 at top right. Hang on. Still four numbers. Where’s the saving?\n\nConsider the patch of sky again. Neighboring shades are so close that many differences can become runs of zeros. At the edge of a digit, even tiny squares distinguish black from white. Keep that detail. After the image is broken into scales, an edge such as the mast can emerge in the details while much of the flat background detail is discarded.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1457,10 +1457,10 @@
         "decentralized control"
       ],
       "inspectionQuestions": [
-        "With traffic frozen as in the left panel of figure 3, how much time would the new link save you?",
+        "The original east and west routes each carry flow 3 and take 83; the new link initially offers 30+10+30. Why can’t every driver count on saving 13 after traffic adjusts?",
         "How might drivers choose if they also paid for the extra delay they caused everyone else?"
       ],
-      "aiNarrative": "On the way home from the south of town to the north, either route takes 83 units of time. Total flow is 6, split equally between west and east. The city opens a link from west to east. At yesterday’s traffic levels, going northwest, crossing over and heading north costs 30 plus 10 plus 30. A saving of 13.\n\nThe trouble is that everyone can do the arithmetic. Traffic settles at 2 on each of three routes. The shortcut shares the start of the western route and the end of the eastern one. Flow on both stretches rises to 4. Your trip now costs 40, 12 and 40, a total of 92.\n\nBack to the western route? The first stretch still costs 40 and the rest costs 52. Same total out east. Everyone would get home sooner if nobody took the shortcut. But once everyone else agrees to stay away, read that first sum again.",
+      "aiNarrative": "On the way home from the south of town to the north, either route takes 83 units of time. Total flow is 6, split equally between west and east. The city opens a link from west to east. At yesterday’s traffic levels, going northwest, crossing over and heading north costs 30 plus 10 plus 30. A saving of 13.\n\nThe trouble is that everyone can do the arithmetic. Traffic settles at 2 on each of three routes. The shortcut shares the start of the western route and the end of the eastern one. Flow on both stretches rises to 4. Your trip now costs 40, 12 and 40, a total of 92.\n\nBack to the western route? The first stretch still costs 40 and the rest costs 52. Same total out east. Everyone would get home sooner if nobody took the shortcut. But once everyone else stays away, one driver has an incentive to take the shortcut again.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1482,7 +1482,7 @@
         "Why does the builder pass up the road of length 14 when 7 plus 11 is longer?",
         "How can you guarantee a trip at most twice as long as the shortest tour before you know its length?"
       ],
-      "aiNarrative": "There’s a road of length 14 at the bottom right of figure 1. The salesman puts it on his itinerary. The builder leaves it off. Somebody points out that the detour costs 7 plus 11, fully 4 extra. He knows. Those two roads are already paved. The detour costs him no more pavement.\n\nThe builder considers the shortest candidates first and skips any road whose ends are already connected. When all seven cities are linked, the six roads total 68. Kleinberg calls the salesman back. Follow this tree and turn around at each dead end. Once each way along every road comes to 136.\n\nThat walk visits some cities twice or more. If going directly never costs more than a detour, skipping repeat visits can only help. Here’s the lovely part. Every tour connects all seven cities, so it must cost at least 68. Even before finding the shortest tour, we know 136 is at most twice its length.",
+      "aiNarrative": "Seven cities are connected by candidate roads of different lengths. The travelling salesperson seeks a short tour that visits each city and returns to the start; the road builder seeks a connected network with the least total road length. In the book’s example, the shortest tour uses a road of length 14, but the minimum spanning tree omits it because roads of lengths 7 and 11 already connect its endpoints.\n\nThe builder considers the shortest candidates first and skips any road whose ends are already connected. When all seven cities are linked, the six roads total 68. Kleinberg calls the salesman back. Follow this tree and turn around at each dead end. Once each way along every road comes to 136.\n\nThat walk visits some cities twice or more. If going directly never costs more than a detour, skipping repeat visits can only help. Here’s the lovely part. Every tour connects all seven cities, so it must cost at least 68. Even before finding the shortest tour, we know 136 is at most twice its length.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1548,7 +1548,7 @@
         "If both families go without a little today, do they get the same amount back next year?",
         "How much help can neighbors offer if their harvests all fail together, compared with failures in different years?"
       ],
-      "aiNarrative": "How much can one cow cost? More than Desta’s family has managed to put away. They spend all their savings and borrow the rest from relatives and friends. Remember the mortgage on Becky’s house? The two ten-year-olds live a long way apart, yet both families have spent money they’ve still to earn.\n\nDasgupta sets out their accounts in equations (3) and (7). Find the amount carried over from the previous period and look at what multiplies it. Interest adds to the money in one family’s account. Mice and damp take their share of the other family’s maize.\n\nNow go back to the day Desta spends helping her mother. She and her sister collect firewood, a job their mother says keeps taking longer. The family hasn’t paid a penny more for fuel. Try fitting the extra walk into the girls’ day. What gets squeezed out?",
+      "aiNarrative": "Desta’s family spends its savings on a cow and borrows the rest from relatives and friends. Far away in the United States, Becky’s family has a mortgage. Both plan for the future, but their resources and choices differ.\n\nTheir savings also change differently over time. Money in Becky’s family account may earn interest, while mice and damp consume some of Desta’s family’s maize before the next season. Setting something aside for later does not have the same result in both households.\n\nDesta and her sister also help their mother gather firewood. As nearby wood becomes harder to find, they must walk farther. The family pays no extra money for fuel, but the task takes time the children could have spent on something else.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1570,7 +1570,7 @@
         "At expiry, how do the gains in value compare for share price rises from 80 to 90 and from 110 to 120?",
         "Why does volatility survive the calculation when the expected growth rate of the share price drops out?"
       ],
-      "aiNarrative": "A slip of paper gives you the right to buy one share for 100 today. The market price is 80. Why pay 100? If the market price is 120 instead, the slip saves you 20. Try every possible price and you get the line in figure 1. It runs along the floor until it reaches 100, then turns sharply upward.\n\nTurn the calendar back a day. The share price is 99 and the right expires tomorrow. A little early to declare the paper worthless, surely. The smooth curves in the figure come closer and closer to that sharp corner as the last day approaches.\n\nJoshi asks whether a holding of shares and cash, continually adjusted, could deliver exactly that final payoff. In his first model it can. When you get to the passage on jumps, imagine the price leaping over 100 in one go. When could those intermediate adjustments have taken place?",
+      "aiNarrative": "Suppose a call option gives its holder the right, but not the obligation, to buy one share for 100 at expiry. If the share is worth 80 at expiry, the payoff is zero; at 120, it is 20. In general the payoff is the larger of the share price minus 100 and zero, before the cost of buying the option.\n\nBefore expiry, an option is not necessarily worthless just because the share currently trades at 99: the price can still change. In the model discussed by Joshi, the smooth option-value curve approaches the kinked expiry payoff as the expiry date draws nearer.\n\nJoshi then asks whether continuously adjusting a portfolio of shares and cash can replicate that payoff. The derivation works in his initial continuous-price model; if prices jump suddenly, the assumption that adjustments can be made continuously needs reconsideration. This is a model illustration, not a trading recommendation.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1614,7 +1614,7 @@
         "When a tick lies close to a step down, which marks the event?",
         "Does a level stretch mean the denominator will stay the same for the next calculation?"
       ],
-      "aiNarrative": "Trace the staircase in figure 1 to the right. Stop at the first short vertical tick. Your finger passes it without moving down a step. In these historical records from Seattle, that’s where we lose track of someone. We have no entry for what happened next.\n\nThrow out that person’s record and we lose all the days we did observe. Count the tick as a death and we’ve added an event nobody saw. The Kaplan–Meier calculation includes the person in earlier counts and leaves them out of the next count after their final observation.\n\nThat makes a difference you can easily miss. The curve runs level for a while, yet the denominator in the next fraction may have shrunk. Spiegelhalter has another question for us. What grounds have we for expecting similar outcomes among the people we lost touch with and those we could keep following?",
+      "aiNarrative": "In a set of historical Seattle records, follow-up ended early for some people. Researchers know they survived at least until their last observation, but not what happened afterward. This is right censoring: losing contact is not the same as observing a death.\n\nDiscard the whole record and the time actually observed is lost too; count the loss of contact as a death and an event is invented. The Kaplan–Meier method retains the earlier observations and removes the person from the risk set after their final observation.\n\nThat makes a difference you can easily miss. The curve runs level for a while, yet the denominator in the next fraction may have shrunk. Spiegelhalter has another question for us. What grounds have we for expecting similar outcomes among the people we lost touch with and those we could keep following?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1656,14 +1656,14 @@
       ],
       "inspectionQuestions": [
         "Which gives the higher frequency, multiplying by 3/2 twelve times or doubling seven times?",
-        "Read the lower part of figure 6 from right to left. What passage in the upper part do you recognize?"
+        "In Bach’s crab canon, one voice plays the other backward from its end. What symmetry does that demonstrate?"
       ],
-      "aiNarrative": "Start on the same C on two imaginary keyboards. On one, climb a pure fifth at a time, multiplying the frequency by 3/2. On the other, take bigger leaps, doubling the frequency with every octave. Twelve steps on the first, seven on the second. Count the keys and both have covered eighty-four semitones. Shouldn’t they meet?\n\nTry it on a calculator. The fifths leave you about 1.36% higher. A tuner might nod with satisfaction after getting each fifth just right, only to hear the accumulated difference on coming back to the same note name.\n\nEqual temperament trims every fifth a little, bringing the ratio down from 1.5 to about 1.4983. Now the paths meet. Nolan has another meeting in store in figure 6. Follow the lower of the two parts in Bach’s Musical Offering backward from the last note. Who’s coming toward you from the other end?",
+      "aiNarrative": "Start on the same C on two imaginary keyboards. On one, climb a pure fifth at a time, multiplying the frequency by 3/2. On the other, take bigger leaps, doubling the frequency with every octave. Twelve steps on the first, seven on the second. Count the keys and both have covered eighty-four semitones. Shouldn’t they meet?\n\nTry it on a calculator. The fifths leave you about 1.36% higher. A tuner might nod with satisfaction after getting each fifth just right, only to hear the accumulated difference on coming back to the same note name.\n\nEqual temperament trims every fifth a little, bringing the ratio down from 1.5 to about 1.4983. Now the paths meet. Nolan also discusses the crab canon in Bach’s Musical Offering: one voice plays the other backward from its end, turning melodic reversal into an encounter between two voices.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
-      "chapterTitle": "VII.14 · Which Cube Lets the Light In?",
+      "chapterTitle": "VII.14 · Giving Shape to Lines and Space",
       "keySentences": [
         "Gabo shows two ways to define a volume, enclosing it from outside and building it up from within.",
         "Taut threads on mathematical teaching models gave sculptors ideas for materials and techniques.",
@@ -1677,10 +1677,10 @@
         "minimal surface"
       ],
       "inspectionQuestions": [
-        "Why do you see a whole cube on the right in figure 3 when the edges of the panels stand exposed?",
-        "How can the straight threads in figure 5 show us a curved surface?"
+        "When a few panels intersect inside an open structure, why might a viewer still perceive a complete cube?",
+        "How can Olivier’s mathematical model of straight, taut threads show the shape of a curved surface?"
       ],
-      "aiNarrative": "Close the six faces of the cube on the left in figure 3 and you can’t see what’s inside. The one on the right has a few panels intersecting in its interior and stands wide open. You can look straight in. Curiously, your eyes still supply the missing box.\n\nTurn to figure 5. Each thread on Olivier’s teaching model runs perfectly straight. Side by side they trace a curve. In another work Henry Moore stretches strings across a piece of cherrywood. Look at the hollow in the wood, then at the points the strings connect. The gap itself takes shape.\n\nFerguson wants to go the other way, from the easy curves of a soap film to stone you can touch. Knowing the Costa surface exists gets him only so far. He needs Gray’s help finding equations that will tell him where to put the chisel next.",
+      "aiNarrative": "A closed cube hides its interior behind six faces. Another work leaves the outside open and lets a few panels intersect within. The eye can look through the gaps yet still supply the missing outer box.\n\nOlivier’s mathematical teaching model combines straight, taut threads into the appearance of a curved surface. Henry Moore stretches strings across cherrywood; the hollow wood and the points joined by the strings give shape to the empty space.\n\nFerguson wants to go the other way, from the easy curves of a soap film to stone you can touch. Knowing the Costa surface exists gets him only so far. He needs Gray’s help finding equations that will tell him where to put the chisel next.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1834,29 +1834,7 @@
         "When a name appears alone in the chronology, what does the year measure?",
         "Would two publication dates tell you when Newton and Leibniz began thinking about calculus?"
       ],
-      "aiNarrative": "Write down three plus four equals seven in as few strokes as possible. Take your equation to the chronology. The plus and minus signs turn up in print in 1489. Read on. Copernicus has published his book and we’re still waiting for the equals sign. It arrives in 1557.\n\nAdrian Rice tucked some useful instructions at the top. Treat the year beside a lone name as a birthday and you could make someone decades too young. The entry for the Rhind papyrus even has two ages, one for the copy we have and one for the older document it was copied from.\n\nFollow calculus down the page. There’s Newton’s early work in 1664–72, a publication by Leibniz in 1684 and an appendix Newton published in 1704. If somebody plants two fingers on the page to settle who came first, ask what race we’re timing. Starting work? Getting the idea? Seeing it in print?",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Index · Look for Fibonacci under L",
-      "keySentences": [
-        "The index offers separate leads for a person and a mathematical object.",
-        "An author can have an entry under another name.",
-        "The references for a person and for the numbers that bear his name only partly overlap."
-      ],
-      "keywords": [
-        "cross-reference",
-        "Leonardo of Pisa",
-        "Fibonacci numbers",
-        "rabbit problem",
-        "modular arithmetic"
-      ],
-      "inspectionQuestions": [
-        "Why does the index send a reader from Fibonacci to Leonardo of Pisa?",
-        "For a puzzle about whether an expression can be a Fibonacci number, would you want the biography or the exercise?"
-      ],
-      "aiNarrative": "Look up Fibonacci and the index sends you to Leonardo of Pisa. One line down, Fibonacci numbers has an entry of its own. Who or what did you come looking for?\n\nBoth trails lead to Leonardo’s rabbit problem. The pairs you had last month are still around. Add one new pair for each pair old enough to breed. Count in pairs and the two previous months’ totals add up to this month’s.\n\nFollow the person and you can read how merchants and bookkeepers learned arithmetic. Follow the numbers and you meet an enticing puzzle in modular arithmetic that the author leaves you to solve. The two trails meet and then part company again.",
+      "aiNarrative": "Familiar symbols did not enter print at the same time: the chronology lists plus and minus in 1489 and the equals sign in 1557.\n\nAdrian Rice tucked some useful instructions at the top. Treat the year beside a lone name as a birthday and you could make someone decades too young. The entry for the Rhind papyrus even has two ages, one for the copy we have and one for the older document it was copied from.\n\nThe chronology separately lists Newton’s early work in 1664–72, Leibniz’s publication in 1684 and an appendix Newton published in 1704. Those dates describe different events; publication dates alone cannot establish when each began thinking about calculus.",
       "estimatedMinutes": 7,
       "structure": []
     }

@@ -4,7 +4,7 @@
   "title": "The Art of Unix Programming",
   "edition": "The Art of Unix Programming, Eric S. Raymond, revision 1.1, 15 January 2019 reformatted from revision 1.0, 19 September 2003; Carnegie Mellon University mirror",
   "language": "en",
-  "summary": "Why should one program quietly pass its results to another? Why can't an email fetcher always be split into a neat one-way pipeline? Eric S. Raymond takes you into the workshop behind Unix, from an old Bell Labs machine to editors, mail tools and graphics software, to see how a set of engineering habits grew—and where they run into limits.\n\nThe book’s software examples, performance claims and legal discussion reflect their historical setting. Keep that setting in mind, and check current documentation when applying an idea today.",
+  "summary": "Reviewer Diomidis Spinellis sees The Art of UNIX Programming as a book about more than commands or code. Eric S. Raymond sets out to explain the design choices and shared engineering habits behind Unix's durability and adaptability.\n\nThe book begins with Unix philosophy, history and comparisons with other systems. It then brings principles such as modularity and clear interfaces into practical design, discussing text protocols, small languages, user interfaces and tools. Spinellis notes the many case studies and Raymond's willingness to call some technologies dead ends.\n\nThe final part turns to the community: portability, standards, documentation and open-source development, followed by challenges to Unix's design, environment and culture. Spinellis praises the clarity and perception of the writing. The judgments belong to the period in which the book and review were written.\n\nAdapted from Diomidis Spinellis's book review: https://www.spinellis.gr/pubs/Breview/2003-CR-AUP/html/review.html",
   "keyPoints": [
     "Explore composition, clarity and separation through working tools.",
     "Use mail and editor examples to test the limits of design principles.",
@@ -28,9 +28,9 @@
       "keySentences": [
         "Raymond begins by acknowledging a drawback: more choices can mean more decisions for the user.",
         "He then brings in McIlroy, Pike and others to connect pipes, clear interfaces and measurement before optimization into a family of practices.",
-        "These are not slogans to memorize."
+        "McIlroy warned that tolerating different malformed inputs can make implementations incompatible."
       ],
-      "aiNarrative": "Raymond begins by acknowledging a drawback: more choices can mean more decisions for the user. He then brings in McIlroy, Pike and others to connect pipes, clear interfaces and measurement before optimization into a family of practices.\n\nPicture two small programs connected by a pipe: one writes a simple text stream, and the next reads and transforms it. You can inspect each step or replace one link. When nothing unusual happens, a program need not keep interrupting; when an error cannot be repaired, it should say so clearly and early. Silence and prompt failure are not opposites.\n\nThese are not slogans to memorize. Being forgiving of input sounds friendly, for instance, but McIlroy warns that incompatible interpretations of errors can leave a mess. The rules become interesting when they pull against one another.",
+      "aiNarrative": "Raymond begins by acknowledging a drawback: more choices can mean more decisions for the user. He then brings in McIlroy, Pike and others to connect pipes, clear interfaces and measurement before optimization into a family of practices.\n\nTwo small programs can be connected by a pipe: one writes a simple text stream, and the next reads and transforms it. Each step can be inspected separately, and either link can be replaced. When nothing unusual happens, a program need not keep interrupting; when an error cannot be repaired, it should say so clearly and early. Silence and prompt failure are not opposites.\n\nThe principles can pull in different directions. Being forgiving of input sounds friendly, for instance, but McIlroy warns that incompatible interpretations of errors can leave a mess. The rules become interesting when they pull against one another.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -118,7 +118,7 @@
         "PNG provides a counterexample.",
         "Images can be large, making binary storage useful, while chunk types and lengths leave room to extend the format."
       ],
-      "aiNarrative": "Password files and newsreader records show the convenience of text: ordinary tools can inspect, search and edit them. PNG provides a counterexample. Images can be large, making binary storage useful, while chunk types and lengths leave room to extend the format.\n\nA format should fit the shape of its data: some information is naturally one record per line, while other information needs nesting. The author suggests examining established formats first, then handling escaping and extension carefully instead of inventing a new syntax merely because it looks simple.\n\nSMTP, POP3 and IMAP take the question across a network: how are requests, replies and message boundaries represented? The book's plaintext authentication examples are historical; use current standards and security guidance for real systems.",
+      "aiNarrative": "Password files and newsreader records show the convenience of text: ordinary tools can inspect, search and edit them. PNG provides a counterexample. Images can be large, making binary storage useful, while chunk types and lengths leave room to extend the format.\n\nA format should fit the shape of its data: some information is naturally one record per line, while other information needs nesting. The author suggests examining established formats first, then handling escaping and extension carefully instead of inventing a new syntax merely because it looks simple.\n\nSMTP, POP3 and IMAP take the question across a network: how are requests, replies and message boundaries represented? The book's plaintext authentication examples are historical; real systems require current standards and security guidance.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -184,7 +184,7 @@
         "Along a spectrum from data to declarations to programs, little languages let tools handle repeated low-level work.",
         "There is a trap: adding one feature after another can turn a configuration file into an accidental, hard-to-maintain language."
       ],
-      "aiNarrative": "Regular expressions describe searches compactly, Glade's XML describes widgets, and make declares dependencies. Along a spectrum from data to declarations to programs, little languages let tools handle repeated low-level work.\n\nThe author likes specialized notation for specialized tasks, but points out that declarative does not automatically mean simple. Once a little language carries control flow and complicated transformations, it needs the same care in design, testing and errors as any other program.\n\nThere is a trap: adding one feature after another can turn a configuration file into an accidental, hard-to-maintain language. If you need a language, design its syntax, boundaries and errors deliberately. Check current documentation for the syntax of particular tools.",
+      "aiNarrative": "Regular expressions describe searches compactly, Glade's XML describes widgets, and make declares dependencies. Along a spectrum from data to declarations to programs, little languages let tools handle repeated low-level work.\n\nThe author likes specialized notation for specialized tasks, but points out that declarative does not automatically mean simple. Once a little language carries control flow and complicated transformations, it needs the same care in design, testing and errors as any other program.\n\nThere is a trap: adding one feature after another can turn a configuration file into an accidental, hard-to-maintain language. A purpose-built language needs deliberate design of its syntax, boundaries and errors. The syntax of particular tools can change over time.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "This little calculator comparison exposes tradeoffs among ease, expressiveness and scriptability.",
         "Start with the user's task before picking a style."
       ],
-      "aiNarrative": "Xcalc's buttons are easy to recognize; a bc expression is easier to review and combine. This little calculator comparison exposes tradeoffs among ease, expressiveness and scriptability. Start with the user's task before picking a style.\n\nAnother reminder concerns powerful configuration: it needs sensible defaults and a way for beginners to get started. An interface that can do many things does not necessarily show a new user where to begin; consider both first use and expert work.\n\nSeparating engine from interface can give a GUI, command line and scripts access to the same capability. But a long-running engine must report progress and errors clearly; a silent back end alone does not make a usable interface.",
+      "aiNarrative": "Xcalc's buttons are easy to recognize; a bc expression is easier to review and combine. This little calculator comparison exposes tradeoffs among ease, expressiveness and scriptability. Start with the user's task before picking a style.\n\nAnother reminder concerns powerful configuration: it needs sensible defaults and a way for beginners to get started. An interface that can do many things does not necessarily show a new user where to begin; Both first use and expert work matter.\n\nSeparating engine from interface can give a GUI, command line and scripts access to the same capability. But a long-running engine must report progress and errors clearly; a silent back end alone does not make a usable interface.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -272,7 +272,7 @@
         "Profiling results can also be distorted by measurement overhead, network delays and call relationships.",
         "Repeated observations under representative workloads reveal more than a single number."
       ],
-      "aiNarrative": "Intuition often points at the wrong bottleneck. Profiling results can also be distorted by measurement overhead, network delays and call relationships. Repeated observations under representative workloads reveal more than a single number.\n\nPerformance is not a single number. A system may process many jobs per second while an individual request waits a long time; network round trips and overlapping requests also affect experience. Decide whether throughput or latency matters before choosing what to measure.\n\nReducing round trips, batching work or caching results may help, but a cache introduces another state to keep consistent. The book's optimism about hardware costs is historical; measure on the system you actually use.",
+      "aiNarrative": "Intuition often points at the wrong bottleneck. Profiling results can also be distorted by measurement overhead, network delays and call relationships. Repeated observations under representative workloads reveal more than a single number.\n\nPerformance is not a single number. A system may process many jobs per second while an individual request waits a long time; the book discusses IMAP request tags that distinguish responses and allow multiple requests to overlap, reducing time spent waiting for round trips. The choice of measurement depends on whether throughput or latency matters.\n\nReducing round trips, batching work or caching results may help, but a cache introduces another state to keep consistent. The book's optimism about hardware costs is historical; measure on the system you actually use.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -290,7 +290,7 @@
         "What can a large program buy?"
       ],
       "keySentences": [
-        "Ed, vi, Sam, Emacs and Wily act like five mirrors.",
+        "Ed, vi, Sam, Emacs and Wily use different approaches to editing and extension.",
         "Their different choices about modes, mouse selection, extensions and subprocesses help the author separate implementation complexity, interface complexity and code size.",
         "A tiny editor can leave the user carrying context among separate tools; a larger framework may earn its size by sharing that context."
       ],
@@ -360,7 +360,7 @@
         "Every failure demands a workaround.",
         "Building a personal toolkit starts to feel easier, even though repeated reinvention can waste effort across projects."
       ],
-      "aiNarrative": "Raymond invents a newcomer working under a deadline with poorly documented, opaque components. Every failure demands a workaround. Building a personal toolkit starts to feel easier, even though repeated reinvention can waste effort across projects.\n\nEven when a library offers the right feature, inspect its documentation, maintenance and the feedback available when problems arise. The author values readable, modifiable source, but open source alone cannot replace a real quality and security review.\n\nHe argues for inspectable, modifiable source and clear documentation and maintenance information. The licensing discussion reflects the author's views and legal setting in 2003; check the applicable license version and current requirements in practice.",
+      "aiNarrative": "Raymond invents a newcomer working under a deadline with poorly documented, opaque components. Every failure demands a workaround. Building a personal toolkit starts to feel easier, even though repeated reinvention can waste effort across projects.\n\nEven when a library offers the right feature, inspect its documentation, maintenance and the feedback available when problems arise. The author values readable, modifiable source, but open source alone cannot replace a real quality and security review.\n\nHe argues for inspectable, modifiable source and clear documentation and maintenance information. The licensing discussion reflects the author's views and legal setting in 2003; actual use depends on the applicable license version and current requirements.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -382,7 +382,7 @@
         "Portability also depends on libraries, external commands, paths and versions.",
         "One encoding claim in the book needs correction: UTF-8 preserves ASCII bytes, but non-ASCII Latin-1 characters do not retain the same single-byte encoding."
       ],
-      "aiNarrative": "From the evolution of C and Unix standards to X's specification-driven tests, the author shows how shared agreements let independent implementations cooperate. Portability also depends on libraries, external commands, paths and versions.\n\nA specification is not necessarily correct forever once written. An example from X compatibility testing shows how implementations and tests can expose problems in the specification itself. Portability calls for checking shared agreements against real behavior.\n\nOne encoding claim in the book needs correction: UTF-8 preserves ASCII bytes, but non-ASCII Latin-1 characters do not retain the same single-byte encoding. Use current specifications and tool documentation for practical work.",
+      "aiNarrative": "From the evolution of C and Unix standards to X's specification-driven tests, the author shows how shared agreements let independent implementations cooperate. Portability also depends on libraries, external commands, paths and versions.\n\nA specification is not necessarily correct forever once written. An example from X compatibility testing shows how implementations and tests can expose problems in the specification itself. Portability calls for checking shared agreements against real behavior.\n\nOne encoding claim in the book needs correction: UTF-8 preserves ASCII bytes, but non-ASCII Latin-1 characters do not retain the same single-byte encoding. Current specifications and tool documentation may differ from the book.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -426,7 +426,7 @@
         "A patch should explain its purpose and risks, and carry the relevant documentation so a maintainer can assess what changed and what remains.",
         "Archives, a README, tests and version information are part of that communication."
       ],
-      "aiNarrative": "The author favors small releases and quick feedback: an initial version should at least build, run and show its direction. A patch should explain its purpose and risks, and carry the relevant documentation so a maintainer can assess what changed and what remains.\n\nThe author also wants a clear entry point in a release: an archive should unpack into one directory, and a README should tell the next person how to begin. These details do not replace testing, but they reduce needless guessing on a first attempt.\n\nArchives, a README, tests and version information are part of that communication. The book's recommendation of MD5 for security is outdated; use current security methods and verify provenance when checking a release.",
+      "aiNarrative": "The author favors small releases and quick feedback: an initial version should at least build, run and show its direction. A patch should explain its purpose and risks, and carry the relevant documentation so a maintainer can assess what changed and what remains.\n\nThe author also wants a clear entry point in a release: an archive should unpack into one directory, and a README should tell the next person how to begin. These details do not replace testing, but they reduce needless guessing on a first attempt.\n\nArchives, a README, tests and version information are part of that communication. The book's recommendation of MD5 for security is outdated; release verification requires current security methods and attention to provenance.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -450,6 +450,28 @@
       ],
       "aiNarrative": "Plan 9 explores a more uniform system of file services and per-process namespaces. Raymond uses it to question metadata, deletion, permissions and graphical interfaces, while recognizing how hard a new design finds it to displace an existing ecosystem.\n\nThe author asks readers to distinguish lasting design principles from accidental forms left by old hardware. A constraint that once helped need not bind every new design unchanged; at the same time, people who rely on the existing ecosystem cannot simply be ignored.\n\nThe final reflection is about people. Builders of reliable infrastructure also need to listen to those who do not know a command line. The technical and business predictions remain in 2003; the questions can still sharpen how we assess designs today.",
       "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix D: Master Foo's Unix fables",
+      "keywords": [
+        "composing tools",
+        "edge cases",
+        "measurement",
+        "Unix culture",
+        "users"
+      ],
+      "inspectionQuestions": [
+        "Why does a pipeline change the C programmer's mind?",
+        "What tradeoffs arise around edge cases and measuring work?"
+      ],
+      "keySentences": [
+        "Combining existing tools can avoid a large amount of duplicate work.",
+        "Edge cases and measurement call for judgment about the actual problem.",
+        "Technical tradition and interface preferences are poor reasons to belittle people."
+      ],
+      "aiNarrative": "A proud C programmer doubts that one shell command can say more about Unix than ten thousand lines of C. Nubi writes a pipeline and asks how long a C version would take to write and debug. The visitor admits it would be a waste. Another visitor wants to break into computers. Foo gives him an address. He is caught and jailed; years later Foo offers another, and the chastened visitor refuses.\n\nNubi sees a conflict between two kinds of simplicity. Omit edge cases and behavior can become erratic; anticipate every case and the implementation can grow brittle. Foo answers with a koan, not a formula. A consultant compares measuring productivity with profiling code. Foo tells of a fisherman searching his boat for a net dropped in the lake because he cannot swim. The joke questions whether convenient measurements address the real problem.\n\nA programmer mocks the command line. Foo answers with gestures, then puts him in a trash can, where a dog urinates on him. In another fable, a Unix zealot fumes when Foo criticizes the pioneers, but admits his own code has flaws too. The satire brings revered inventors back down to earth.\n\nA student asks about SCO's claims over code and the Open Group's control of the name. Foo speaks in riddles about a Unix spirit beyond either. This is a view from the book's historical setting, not an account of current rights. Finally, a user unhappy with unreliable, awkward software wants to learn Unix but is mocked for not understanding the command line. Foo asks the loudest novice about his code and designs; he falls silent. The user is a builder under whose direction many houses in town were made. Foo compares the novice to a housecat mocking a tiger, and the novice is humbled.",
+      "estimatedMinutes": 5,
       "structure": []
     }
   ]

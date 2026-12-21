@@ -1,0 +1,168 @@
+{
+  "zh-Hans": {
+    "1": {
+      "aiNarrative": "作者先承认 Unix 的不便：选择权多，有时也意味着用户必须自己做选择。接着他请 McIlroy、Pike 等人出场，从管道、简洁接口到先测量再优化，归纳出一组彼此支撑的设计习惯。\n\n两个小程序可以接成一条管道：前一个输出简单的文本流，后一个只管读入并处理。每一步都可以单独查看，其中一环也可以替换。若一切正常，程序不必反复打扰；真遇到无法修复的错误，却应尽早说清楚。安静和及时报错并不矛盾。\n\n这些原则并非互不冲突的口号。比如“宽容输入”看似友善，McIlroy 却提醒：各家各自容忍不同错误，最后可能得到一团难以互通的混乱。原则真正派上用场，往往是在互相拉扯的时候。"
+    },
+    "2": {
+      "aiNarrative": "Thompson 为了实验文件系统，也为了让 Space Travel 有地方运行，使用了一台 PDP-7。后来专利部门的文字处理工作让团队获得更好的机器，C 语言重写又帮助 Unix 离开最初的硬件。\n\n游戏之外，专利部门需要处理文字，团队得以把新系统用于一项实实在在的工作。早期文字排版程序也从这里长出来。研究机器上的一次尝试，开始有了每天等着它的人。\n\n作者把 Berkeley 的 TCP/IP、厂商分裂、GNU 与 Linux 放进同一段故事。他也是开源运动的参与者，叙述带有鲜明立场；他将技术选择与背后的组织和经济力量联系起来。"
+    },
+    "12": {
+      "aiNarrative": "作者提醒，直觉常常猜错瓶颈；分析结果也会受采样开销、网络等待和调用关系影响。用有代表性的负载反复观察，比盯住一次数字更能看出规律。\n\n性能也不只有一个数字。一个系统可能每秒处理很多任务，却让单次请求等待很久；例如书中讨论 IMAP 用请求标签区分响应，让多个请求可以重叠，减少等待往返的空闲时间。吞吐量和延迟衡量不同的性能目标，因此测量方法也要与目标相配。\n\n减少网络往返、合并工作或缓存结果都可能有帮助，但缓存多了一份状态，就要面对过期与一致性。书中对硬件成本持续下降的乐观推断属于当年背景，不应替代现在的实测。"
+    },
+    "17": {
+      "aiNarrative": "从 C 和 Unix 标准的形成，到 X 规范驱动的测试，作者展示共同约定如何让不同实现协作。移植不仅是处理字节序，还涉及库、外部命令、路径和版本差异。\n\n规范并不是写完就永远正确。书中借 X 的兼容性测试说明，实现与测试有时也会暴露规范自身的问题；可移植性需要在共同约定与真实运行之间不断核对。\n\n书里的一处编码说法需要纠正：UTF-8 的 ASCII 部分与 ASCII 字节兼容，但非 ASCII 的 Latin-1 字符并不保留同样的单字节编码。具体标准和工具的现行资料可能与书中描述不同。"
+    },
+    "5": {
+      "aiNarrative": "密码文件和新闻阅读记录展示了文本格式的方便：普通工具就能查看、搜索和修改。作者也拿 PNG 作反例——图像数据体积大，二进制更合理，而分块类型和长度给未来扩展留了空间。\n\n格式还应当适合数据的形状：有的资料是一行一条记录，有的需要嵌套结构。作者建议先看已有格式能否表达，再认真处理转义和扩展，而不是只为了显得简单就发明一种新写法。\n\nSMTP、POP3 和 IMAP 则把讨论带到网络另一端：请求、响应和消息边界如何约定？书中的旧式明文认证只是历史例子；当今协议实现需要遵循现行规范和安全要求。"
+    },
+    "11": {
+      "aiNarrative": "xcalc 的按钮一眼就懂，bc 的表达式却更容易回看和组合。作者用这个小小计算器比较易学性、表达力和脚本化能力，提醒我们先看用户正在做什么，再选界面。\n\n书里还有一个值得留意的提醒：功能强大的配置需要合理默认值和入门路径。界面能做很多事，不代表新用户马上知道从哪里开始；作者同时重视初次接触和熟练使用。\n\n把引擎和界面分开，还能让图形前端、命令行和脚本共享同一套能力。可长任务不能只靠一个沉默的后端：进度、错误以及必要的确认，都需要清楚地传回界面。"
+    }
+  },
+  "en": {
+    "1": {
+      "aiNarrative": "Raymond begins by acknowledging a drawback: more choices can mean more decisions for the user. He then brings in McIlroy, Pike and others to connect pipes, clear interfaces and measurement before optimization into a family of practices.\n\nTwo small programs can be connected by a pipe: one writes a simple text stream, and the next reads and transforms it. Each step can be inspected separately, and either link can be replaced. When nothing unusual happens, a program need not keep interrupting; when an error cannot be repaired, it should say so clearly and early. Silence and prompt failure are not opposites.\n\nThe principles can pull in different directions. Being forgiving of input sounds friendly, for instance, but McIlroy warns that incompatible interpretations of errors can leave a mess. The rules become interesting when they pull against one another."
+    },
+    "5": {
+      "aiNarrative": "Password files and newsreader records show the convenience of text: ordinary tools can inspect, search and edit them. PNG provides a counterexample. Images can be large, making binary storage useful, while chunk types and lengths leave room to extend the format.\n\nA format should fit the shape of its data: some information is naturally one record per line, while other information needs nesting. The author suggests examining established formats first, then handling escaping and extension carefully instead of inventing a new syntax merely because it looks simple.\n\nSMTP, POP3 and IMAP take the question across a network: how are requests, replies and message boundaries represented? The book's plaintext authentication examples are historical; real systems require current standards and security guidance."
+    },
+    "8": {
+      "aiNarrative": "Regular expressions describe searches compactly, Glade's XML describes widgets, and make declares dependencies. Along a spectrum from data to declarations to programs, little languages let tools handle repeated low-level work.\n\nThe author likes specialized notation for specialized tasks, but points out that declarative does not automatically mean simple. Once a little language carries control flow and complicated transformations, it needs the same care in design, testing and errors as any other program.\n\nThere is a trap: adding one feature after another can turn a configuration file into an accidental, hard-to-maintain language. A purpose-built language needs deliberate design of its syntax, boundaries and errors. The syntax of particular tools can change over time."
+    },
+    "11": {
+      "aiNarrative": "Xcalc's buttons are easy to recognize; a bc expression is easier to review and combine. This little calculator comparison exposes tradeoffs among ease, expressiveness and scriptability. Start with the user's task before picking a style.\n\nAnother reminder concerns powerful configuration: it needs sensible defaults and a way for beginners to get started. An interface that can do many things does not necessarily show a new user where to begin; Both first use and expert work matter.\n\nSeparating engine from interface can give a GUI, command line and scripts access to the same capability. But a long-running engine must report progress and errors clearly; a silent back end alone does not make a usable interface."
+    },
+    "12": {
+      "aiNarrative": "Intuition often points at the wrong bottleneck. Profiling results can also be distorted by measurement overhead, network delays and call relationships. Repeated observations under representative workloads reveal more than a single number.\n\nPerformance is not a single number. A system may process many jobs per second while an individual request waits a long time; the book discusses IMAP request tags that distinguish responses and allow multiple requests to overlap, reducing time spent waiting for round trips. The choice of measurement depends on whether throughput or latency matters.\n\nReducing round trips, batching work or caching results may help, but a cache introduces another state to keep consistent. The book's optimism about hardware costs is historical; measure on the system you actually use."
+    },
+    "17": {
+      "aiNarrative": "From the evolution of C and Unix standards to X's specification-driven tests, the author shows how shared agreements let independent implementations cooperate. Portability also depends on libraries, external commands, paths and versions.\n\nA specification is not necessarily correct forever once written. An example from X compatibility testing shows how implementations and tests can expose problems in the specification itself. Portability calls for checking shared agreements against real behavior.\n\nOne encoding claim in the book needs correction: UTF-8 preserves ASCII bytes, but non-ASCII Latin-1 characters do not retain the same single-byte encoding. Current specifications and tool documentation may differ from the book."
+    },
+    "19": {
+      "aiNarrative": "The author favors small releases and quick feedback: an initial version should at least build, run and show its direction. A patch should explain its purpose and risks, and carry the relevant documentation so a maintainer can assess what changed and what remains.\n\nThe author also wants a clear entry point in a release: an archive should unpack into one directory, and a README should tell the next person how to begin. These details do not replace testing, but they reduce needless guessing on a first attempt.\n\nArchives, a README, tests and version information are part of that communication. The book's recommendation of MD5 for security is outdated; release verification requires current security methods and attention to provenance."
+    },
+    "16": {
+      "aiNarrative": "Raymond invents a newcomer working under a deadline with poorly documented, opaque components. Every failure demands a workaround. Building a personal toolkit starts to feel easier, even though repeated reinvention can waste effort across projects.\n\nEven when a library offers the right feature, inspect its documentation, maintenance and the feedback available when problems arise. The author values readable, modifiable source, but open source alone cannot replace a real quality and security review.\n\nHe argues for inspectable, modifiable source and clear documentation and maintenance information. The licensing discussion reflects the author's views and legal setting in 2003; actual use depends on the applicable license version and current requirements."
+    }
+  },
+  "ja": {
+    "3": {
+      "aiNarrative": "VMS、旧 MacOS、MVS、VM/CMS を並べ、並行処理、通信、ファイル、開発への参入障壁を比較します。バッチ処理と個人向け操作では、優先するものも道具の形も違いました。\n\nファイルを見ると違いが手に取れる。本書によれば VMS には豊かなレコード型の仕組みがあり、Unix の道具はしばしば内容をバイト列としてプログラムへ渡す。一方は構造の一部をシステムに任せ、もう一方は汎用の道具やパイプにつなぎやすい。便利さを選ぶと、引き受ける仕事も変わる。\n\nこれは 2003 年の断面であり、現在の製品評価ではありません。高価で不便な操作を別の方法で代用すると、別の複雑さが生じることもあります。"
+    },
+    "4": {
+      "aiNarrative": "良い API は内部をのぞかなくても役割を説明できる境界です。ファイルを自分で開く代わりにハンドルを受け取るパーサーなら、ディスク、パイプ、ネットワークに同じ処理を使えます。\n\nパーサー自身が名前を受け取ってディスクのファイルを開く場合を考える。パイプから入力したくなれば、パーサーの変更が要るかもしれない。呼び出し側が入力元を開き、開いたハンドルを渡せば、解析の規則はそのままでよい。二つの決定を分けると、組み合わせ直す余地が生まれる。\n\n小さければ常に良いわけではなく、境界にも理解のコストがあります。欠陥密度の図は中間の大きさを示唆しますが、著者自身が測定方法の違いに注意しています。行数の絶対規則ではありません。"
+    },
+    "5": {
+      "aiNarrative": "パスワードファイルやニュースの既読記録は、普通の道具で調べたり直したりできます。一方、大きな画像を扱う PNG はバイナリを選び、チャンクの型と長さで拡張に備えました。\n\n形式はデータの形にも合っている必要がある。一行一件の記録に向く資料もあれば、入れ子が必要な資料もある。著者は、簡単そうだからと新しい書式を作る前に既存形式を検討し、エスケープと拡張を丁寧に扱うよう勧める。\n\nSMTP、POP3、IMAP では要求、応答、本文の区切りをネットワーク越しに考えます。本書の平文認証は歴史的な例です。実際の実装には現在の仕様と安全な方法が必要です。"
+    },
+    "8": {
+      "aiNarrative": "正規表現は検索条件を短く表し、Glade の XML は部品の階層を表し、make は依存関係を宣言します。データからプログラムまでの間に、小さな言語の幅広い居場所があります。\n\n著者は専用の記法を評価する一方、宣言的だから自動的に簡単になるわけではないと指摘する。小さな言語が制御フローや複雑な変換を担うなら、普通のプログラムと同じく設計、テスト、エラー表示に注意が必要だ。\n\n機能を継ぎ足した設定が、知らぬ間に読みにくい言語になることもあります。言語を作る場合は構文、境界、エラーを意識した設計が必要です。個々の道具の構文は時とともに変わります。"
+    },
+    "11": {
+      "aiNarrative": "xcalc のボタンは分かりやすく、bc の式は見直しや組み合わせに向いています。小さな電卓を通して、覚えやすさと表現力、自動化の間にある選択が見えてきます。\n\n強力な設定には妥当な初期値と入門経路が必要だという指摘もある。多くのことができる画面でも、新しい利用者がどこから始めればよいかわかるとは限らない。初回の利用と熟練後の作業の両方が大切だ。\n\nエンジンと画面を分ければ、GUI、コマンド、スクリプトで機能を共有できます。ただし長い処理では、進捗やエラーを画面に返す仕組みも必要です。裏側が動くだけでは使いやすくなりません。"
+    },
+    "12": {
+      "aiNarrative": "勘で探したボトルネックは外れることがあります。計測にも計測自体の負荷、通信待ち、呼び出し関係による偏りがあります。代表的な負荷で繰り返し観察すると、単一の数値より多くのことが分かります。\n\n性能は一つの数字ではない。毎秒多くの仕事を処理していても、一回の要求は長く待つかもしれない。本書では IMAP のタグで応答を区別し、複数の要求を重ねて往復待ちを減らす例も扱う。スループットと遅延のどちらを重視するかによって測り方も変わる。\n\n往復を減らす、まとめて処理する、結果を保存する。どれも有効な場合がありますが、キャッシュは整合性を保つ状態を増やします。ハードウェア価格への楽観的な予測は当時の背景です。",
+      "keySentences": [
+        "勘で探したボトルネックは外れることがあります。",
+        "計測にも計測自体の負荷、通信待ち、呼び出し関係による偏りがあります。",
+        "代表的な負荷で繰り返し観察すると、単一の数値より多くのことが分かります。"
+      ]
+    },
+    "16": {
+      "aiNarrative": "著者が描く新人は、期限に追われながら文書不足のブラックボックスに苦しみます。問題のたびに回避策を重ね、やがて自分の道具を作り始めます。短期の安心が、長期の重複につながることもあります。\n\n機能が合うライブラリを見つけても、文書、保守状況、問題時に得られるフィードバックを調べたい。著者は読めて変更できるソースを重視するが、オープンソースであること自体は品質や安全性の実際の検査に代わらない。\n\nそこで著者は、調べて修正できるソースと、明確な文書や保守情報を重視します。ライセンスの議論は 2003 年の状況と著者の見解です。実際の利用では対象の版と現在の条件が重要です。"
+    },
+    "17": {
+      "aiNarrative": "C と Unix の標準化から X の仕様に基づくテストまで、共有された約束が独立した実装をつなぐ様子を見ます。移植にはバイト順だけでなく、ライブラリ、外部コマンド、パス、版の違いも関わります。\n\n仕様は一度書けば永久に正しいとは限らない。X の互換性テストの例では、実装とテストが仕様そのものの問題を見つけることもある。移植性には共通の約束と実際の動作を照らし合わせる作業が必要だ。\n\n本書の符号化の説明には訂正が必要です。UTF-8 が同じバイトを保つのは ASCII 範囲で、非 ASCII の Latin-1 文字は同じ一バイト表現にはなりません。実務では現行仕様が書中の説明と異なる場合があります。"
+    },
+    "2": {
+      "aiNarrative": "Thompson はファイルシステムの実験と Space Travel のために PDP-7 を使いました。特許部門の文書処理がより良い機械の導入を支え、C による書き直しが別の機械への道を開きます。\n\nゲームの外では、特許部門が文書処理を必要としていた。新しいシステムに実際の仕事ができ、初期の文章整形プログラムもそこから育つ。研究用の機械での試みを、毎日待つ人たちが現れた。\n\nBerkeley の TCP/IP、ベンダー間の分裂、GNU と Linux が同じ物語に置かれます。著者自身も運動の当事者です。著者は技術を組織や経済の話と結び付けています。"
+    },
+    "10": {
+      "aiNarrative": "サイト全体の設定、長く使う個人設定、一回限りの変更。それぞれの寿命に合わせてシステムファイル、ユーザーファイル、環境変数やコマンドラインを選びます。通常は後の、より局所的な設定が前の値を上書きします。\n\n環境変数はエディターやページャーのような複数のプログラムに共通する好みを渡すのに向き、コマンドラインは今回の呼び出しに向く。選択肢が一つ増えるたび、説明とテストが必要な組み合わせも増える。\n\n著者は fetchmail のコマンドラインに多くのオプションを追加したことを反省します。ほとんど使われなくても、文書とテストは必要です。平文のパスワード例は現在の安全な管理方法とは異なります。"
+    },
+    "14": {
+      "aiNarrative": "fetchmail は長年検証された C の中心部を残し、設定画面に Python を使います。画像ライブラリ PIL は重い処理を C、組み立てを Python に任せました。役割分担を考えるための例です。\n\n本書は xmlto を使い、shell が仕事を振り分けて別々のツールに希望する形式を作らせる組み合わせも示す。既存の道具に役割を分けられるが、自分のプロジェクトに合うかは依存関係、保守、エラー処理次第だ。\n\nPerl、Java、C++ や GUI の評価には著者の強い好みと 2003 年の事情があります。現在のチームの制約、利用できる道具、実測結果は当時と異なります。"
+    },
+    "15": {
+      "aiNarrative": "make の出発点は、ソースを直しても古いオブジェクトが再コンパイルされなかった苦い経験でした。依存関係を記しておけば、忘れがちな手順を実行できます。\n\nバージョン管理の価値はバックアップだけではない。変更理由を追い、以前の状態に戻り、古い不具合を再現することも著者は論じる。本書で比較する古い道具が変わっても、これらの問いは残る。\n\nlex と yacc は字句と文法を分担し、バージョン管理は変更と理由を残し、デバッガーは実行状態を見せます。CVS や RCS は Git 以前の歴史例です。道具の組み合わせは単純作業を減らす助けになります。"
+    }
+  },
+  "ko": {
+    "1": {
+      "aiNarrative": "저자는 선택지가 많으면 사용자도 직접 결정해야 한다는 약점부터 인정합니다. 이어 McIlroy와 Pike 등의 이야기를 통해 파이프, 명확한 경계, 측정 후 최적화를 하나의 설계 전통으로 엮습니다.\n\n작은 프로그램 둘을 파이프로 이을 수 있다. 앞 프로그램은 단순한 텍스트 흐름을 내보내고 뒤 프로그램은 그것을 읽어 처리한다. 각 단계를 따로 살피거나 한 부분만 바꿀 수 있다. 별일 없으면 자꾸 알릴 필요가 없지만, 고칠 수 없는 오류는 빨리 분명하게 알려야 한다. 조용함과 제때 실패를 알리는 일은 서로 모순되지 않는다.\n\n이 원칙들은 서로 충돌할 수도 있습니다. 입력에 관대하더라도 구현마다 다른 오류를 받아들이면 호환성이 깨질 수 있다고 McIlroy는 지적합니다. 원칙들이 부딪히는 지점에서 판단이 필요합니다."
+    },
+    "3": {
+      "aiNarrative": "VMS와 옛 MacOS부터 MVS, VM/CMS까지 멀티태스킹, 통신, 파일과 개발 진입 장벽을 비교합니다. 일괄 처리 시스템과 개인용 컴퓨터는 목표가 달랐고, 그 차이는 도구에도 남았습니다.\n\n파일을 보면 차이가 손에 잡힌다. 책에 따르면 VMS에는 더 풍부한 레코드 유형이 있고, Unix 도구는 흔히 내용을 바이트 스트림으로 프로그램에 넘긴다. 한쪽은 일부 구조를 시스템에 맡기고 다른 쪽은 범용 도구와 파이프를 연결하기 쉽다. 어떤 편의를 택하느냐에 따라 프로그래머가 맡을 일도 달라진다.\n\n이 비교는 2003년의 단면이지 현재 제품의 평가가 아닙니다. 비싸거나 어려운 작업을 우회하는 방법은 또 다른 복잡성을 가져올 수 있습니다."
+    },
+    "4": {
+      "aiNarrative": "좋은 인터페이스는 내부를 들여다보지 않고도 역할을 설명할 수 있는 경계입니다. 파일을 직접 여는 대신 핸들을 받는 파서는 디스크, 파이프, 네트워크에 같은 로직을 쓸 수 있습니다.\n\n파서가 이름을 받아 디스크 파일을 직접 열 수도 있다. 파이프에서 입력을 받으려면 파서를 고쳐야 할 수 있다. 호출하는 쪽이 입력원을 열고 열린 핸들을 건네면 파싱 규칙은 그대로 둘 수 있다. 두 결정을 분리하면 다시 조합할 여지가 생긴다.\n\n작은 조각이 언제나 좋은 것은 아닙니다. 경계 자체를 이해하는 비용도 있으니까요. 책의 결함 밀도 그래프는 중간 크기를 제시하지만 저자도 측정 방식의 차이를 경고합니다. 보편적인 줄 수 규칙은 아닙니다."
+    },
+    "5": {
+      "aiNarrative": "암호 파일과 뉴스 읽음 기록은 일반 도구로 살펴보고 고칠 수 있는 텍스트의 장점을 보여줍니다. 반면 PNG는 큰 이미지에 이진 형식을 쓰면서 청크의 종류와 길이로 확장할 자리를 남겼습니다.\n\n형식은 데이터의 모양에도 맞아야 한다. 한 줄에 한 기록이 자연스러운 자료가 있고 중첩이 필요한 자료도 있다. 저자는 단순해 보인다는 이유로 새 문법을 만들기 전에 기존 형식을 살피고 이스케이프와 확장을 신중히 다루라고 한다.\n\nSMTP, POP3, IMAP에서는 요청과 응답, 본문 경계를 네트워크 너머에서 어떻게 표현할지 살핍니다. 책의 평문 인증은 과거 사례입니다. 실제 구현에는 현재 표준과 안전한 방법이 필요합니다."
+    },
+    "8": {
+      "aiNarrative": "정규식은 검색을 간결하게 표현하고 Glade XML은 화면 구성 요소의 계층을, make는 의존 관계를 선언합니다. 데이터와 프로그램 사이의 여러 작은 언어가 반복적인 저수준 작업을 도구에 맡깁니다.\n\n저자는 특정 작업을 위한 표기법을 높이 평가하면서도 선언형이라고 자동으로 단순해지는 것은 아니라고 지적한다. 작은 언어가 제어 흐름과 복잡한 변환을 맡으면 일반 프로그램처럼 설계, 테스트, 오류 안내에 신경 써야 한다.\n\n기능을 계속 덧붙이다 보면 설정이 어느새 이해하기 힘든 언어가 되기도 합니다. 언어를 만들 때는 문법과 경계, 오류를 고려한 설계가 필요합니다. 개별 도구의 문법은 현재 문서로 확인해야 합니다."
+    },
+    "11": {
+      "aiNarrative": "xcalc의 버튼은 알아보기 쉽고 bc의 수식은 검토하고 조합하기 쉽습니다. 작은 계산기 비교에서 익히기 쉬움과 표현력, 자동화 사이의 선택이 드러납니다. 사용자가 하려는 일부터 이해하는 것이 중요합니다.\n\n강력한 설정에는 적절한 기본값과 입문 경로가 필요하다는 지적도 나온다. 할 수 있는 일이 많은 인터페이스라도 새 사용자가 어디서 시작할지 바로 알 수 있는 것은 아니다. 처음 쓰는 순간과 숙련된 작업을 함께 생각해야 한다.\n\n엔진과 화면을 나누면 GUI, 명령줄, 스크립트가 같은 기능을 쓸 수 있습니다. 다만 오래 걸리는 작업은 진행 상황과 오류를 화면에 알려야 합니다. 뒤에서 동작하기만 해서는 좋은 인터페이스가 되지 않습니다.",
+      "keySentences": [
+        "xcalc의 버튼은 알아보기 쉽고 bc의 수식은 검토하고 조합하기 쉽습니다.",
+        "작은 계산기 비교에서 익히기 쉬움과 표현력, 자동화 사이의 선택이 드러납니다.",
+        "사용자가 하려는 일부터 이해하는 것이 중요합니다."
+      ]
+    },
+    "12": {
+      "aiNarrative": "직감은 병목을 잘못 짚을 수 있습니다. 측정 자체의 부담, 네트워크 지연, 호출 관계도 결과를 왜곡합니다. 대표적인 부하를 반복해 살펴보면 한 번의 숫자보다 더 많은 것을 알 수 있습니다.\n\n성능은 숫자 하나가 아니다. 초당 많은 작업을 처리해도 개별 요청은 오래 기다릴 수 있다. 책은 IMAP의 요청 태그로 응답을 구별하고 여러 요청을 겹쳐 왕복 대기를 줄이는 사례도 다룬다. 처리량과 지연 중 어느 쪽을 중시하는지에 따라 측정 방법도 달라진다.\n\n왕복을 줄이고 작업을 묶거나 결과를 캐시하면 도움이 될 수 있습니다. 하지만 캐시는 일관성을 유지할 상태를 하나 더 만듭니다. 하드웨어 비용에 대한 책의 낙관은 당시의 배경이며, 현재 시스템을 직접 측정해야 합니다."
+    },
+    "16": {
+      "aiNarrative": "저자가 그린 신입은 촉박한 일정 속에서 문서가 부족하고 내부를 볼 수 없는 구성 요소와 씨름합니다. 오류마다 우회책을 더하다가 직접 도구를 만들기 시작합니다. 당장은 편해도 반복 작업이 누적될 수 있습니다.\n\n기능이 맞는 라이브러리를 찾아도 문서, 유지보수 상태, 문제가 생겼을 때 받을 수 있는 피드백을 살펴야 한다. 저자는 읽고 수정할 수 있는 소스를 중시하지만 오픈 소스라는 사실만으로 실제 품질과 보안 검토를 대신할 수는 없다.\n\n저자는 그래서 읽고 고칠 수 있는 소스, 명확한 문서와 유지보수 정보를 강조합니다. 라이선스 논의는 2003년의 법적 상황과 저자의 견해입니다. 실제 사용에는 해당 판과 현재 조건이 중요합니다."
+    },
+    "17": {
+      "aiNarrative": "C와 유닉스 표준의 발전부터 X 명세에 기반한 테스트까지, 공동의 약속이 독립적인 구현들을 연결하는 과정을 봅니다. 이식에는 바이트 순서뿐 아니라 라이브러리, 외부 명령, 경로와 버전도 중요합니다.\n\n명세는 한번 쓰면 영원히 정확한 것이 아니다. X 호환성 테스트 사례는 구현과 테스트가 명세 자체의 문제를 드러낼 수 있음을 보여 준다. 이식성을 위해 공통 약속과 실제 동작을 계속 대조해야 한다.\n\n책의 인코딩 설명 한 곳은 바로잡아야 합니다. UTF-8이 같은 바이트를 보존하는 범위는 ASCII이며, 비 ASCII Latin-1 문자는 같은 단일 바이트가 아닙니다. 실무에서 쓰는 현재 명세는 책의 설명과 다를 수 있습니다."
+    }
+  },
+  "hi": {
+    "1": {
+      "aiNarrative": "लेखक पहले कमी मानते हैं: विकल्प अधिक हों तो फैसले भी उपयोगकर्ता को लेने पड़ते हैं। फिर McIlroy और Pike के विचारों से पाइप, साफ़ सीमाओं और मापने के बाद अनुकूलन को एक साथ जोड़ते हैं।\n\nदो छोटे प्रोग्राम एक पाइप से जुड़ सकते हैं। पहला सरल टेक्स्ट स्ट्रीम लिखता है, दूसरा उसे पढ़कर बदलता है। हर क़दम अलग जाँच सकते हैं या बीच का एक हिस्सा बदल सकते हैं। सब ठीक हो तो बार-बार टोकने की ज़रूरत नहीं; जिस ग़लती को सुधारा न जा सके, उसे जल्दी और साफ़ बताना चाहिए। चुप्पी और समय पर त्रुटि बताना विरोधी नहीं।\n\nये सिद्धांत आपस में टकरा भी सकते हैं। इनपुट में उदारता अच्छी लगती है, लेकिन McIlroy चेताते हैं कि हर प्रोग्राम अलग गलतियाँ स्वीकार करे तो तालमेल बिगड़ सकता है। असली निर्णय तब आता है जब नियम आपस में खिंचते हैं।"
+    },
+    "2": {
+      "aiNarrative": "Thompson ने फ़ाइल सिस्टम के प्रयोग और Space Travel चलाने के लिए PDP-7 इस्तेमाल किया। पेटेंट विभाग के दस्तावेज़ों ने बेहतर मशीन खरीदने का कारण दिया; C में दोबारा लिखने से Unix मूल हार्डवेयर से आगे जा सका।\n\nखेल से अलग, पेटेंट विभाग को दस्तावेज़ सँभालने थे। टीम को नए सिस्टम पर एक वास्तविक काम मिला और वहीं से शुरुआती टेक्स्ट फ़ॉर्मैटिंग प्रोग्राम विकसित हुआ। शोध मशीन का प्रयोग अब ऐसे लोगों तक पहुँचा जिन्हें रोज़ उसके काम करने की ज़रूरत थी।\n\nलेखक Berkeley TCP/IP, विक्रेताओं के मतभेद, GNU और Linux को एक कहानी में रखते हैं। वे स्वयं ओपन सोर्स आंदोलन के भागीदार थे, उनकी व्याख्या तकनीक को संगठन और अर्थव्यवस्था से जोड़ती है।"
+    },
+    "3": {
+      "aiNarrative": "VMS और पुराने MacOS से MVS और VM/CMS तक, लेखक मल्टीटास्किंग, संचार, फ़ाइलों और विकास में प्रवेश की तुलना करते हैं। बैच सिस्टम और निजी कंप्यूटर की प्राथमिकताएँ अलग थीं; उनके औज़ारों पर भी यह असर पड़ा।\n\nफ़ाइलों में यह अंतर साफ़ दिखता है। किताब के अनुसार VMS में रिकॉर्ड के प्रकारों की अधिक विस्तृत व्यवस्था है; Unix औज़ार प्रायः सामग्री को बाइट स्ट्रीम की तरह प्रोग्राम तक भेजते हैं। एक तरीका कुछ संरचना सिस्टम को सौंपता है, दूसरा सामान्य औज़ारों और पाइप को जोड़ना आसान करता है। हर सुविधा के साथ अलग काम भी आता है।\n\nयह 2003 की तस्वीर है, मौजूदा उत्पादों की समीक्षा नहीं। किसी महँगे या कठिन काम का दूसरा रास्ता निकालने पर अपनी अलग जटिलताएँ पैदा हो सकती हैं।"
+    },
+    "4": {
+      "aiNarrative": "अच्छा इंटरफ़ेस ऐसी सीमा है जिसका काम भीतर देखे बिना समझाया जा सके। निश्चित फ़ाइल खोलने के बजाय फ़ाइल हैंडल लेने वाला पार्सर डिस्क, पाइप या नेटवर्क पर वही तर्क चला सकता है।\n\nमान लें पार्सर फ़ाइल का नाम लेकर डिस्क से उसे ख़ुद खोलता है। पाइप से इनपुट देने पर उसे बदलना पड़ सकता है। स्रोत खोलने का काम बुलाने वाला करे और पार्सर को खुला हैंडल मिले, तो पार्सिंग के नियम वही रह सकते हैं। फ़ैसले अलग हुए तो दोबारा जोड़ने की गुंजाइश बढ़ी।\n\nछोटे टुकड़े हमेशा बेहतर नहीं होते; उनके बीच की सीमाएँ भी समझनी पड़ती हैं। दोष-घनत्व का ग्राफ़ बीच के आकार की ओर संकेत करता है, पर लेखक मापन के अंतर से सावधान भी करते हैं। यह पंक्तियों की सार्वभौमिक सीमा नहीं है।"
+    },
+    "5": {
+      "aiNarrative": "पासवर्ड फ़ाइल और समाचार पढ़ने का रिकॉर्ड दिखाते हैं कि साधारण औज़ारों से पाठ देखना, खोजना और बदलना आसान है। PNG दूसरा उदाहरण है: बड़ी छवियों के लिए बाइनरी उपयोगी है, और चंक का प्रकार व लंबाई विस्तार का रास्ता छोड़ते हैं।\n\nफ़ॉर्मैट डेटा की बनावट के अनुकूल होना चाहिए। कुछ जानकारी एक पंक्ति में एक रिकॉर्ड के रूप में ठीक बैठती है, कुछ को नेस्टिंग चाहिए। लेखक केवल सरल दिखने के लिए नया सिंटैक्स बनाने से पहले मौजूदा फ़ॉर्मैट देखने और एस्केपिंग व विस्तार ध्यान से सँभालने को कहते हैं।\n\nSMTP, POP3 और IMAP में वही सवाल नेटवर्क तक जाता है: अनुरोध, जवाब और संदेश की सीमा कैसे बताई जाए? पुस्तक का सादा-पाठ प्रमाणीकरण ऐतिहासिक उदाहरण है; वास्तविक काम में वर्तमान मानक और सुरक्षा उपाय ज़रूरी हैं।"
+    },
+    "8": {
+      "aiNarrative": "रेगुलर एक्सप्रेशन खोज को संक्षेप में बताते हैं, Glade का XML स्क्रीन के हिस्सों का ढाँचा बताता है और make निर्भरताएँ घोषित करता है। डेटा और प्रोग्राम के बीच छोटी भाषाएँ दोहराया काम औज़ारों को सौंपती हैं।\n\nलेखक ख़ास काम के लिए बनी संकेतन भाषा को पसंद करते हैं, लेकिन घोषणात्मक होना अपने आप सरल होना नहीं है। छोटी भाषा में नियंत्रण प्रवाह और जटिल बदलाव आने पर सामान्य प्रोग्राम की तरह डिज़ाइन, परीक्षण और त्रुटि संदेशों की देखभाल चाहिए।\n\nएक-एक सुविधा जोड़ते हुए सेटिंग अनजाने में कठिन भाषा बन सकती है। जब भाषा सचमुच चाहिए, तब उसके व्याकरण, सीमाओं और त्रुटियों पर सोच-समझकर डिज़ाइन करना ज़रूरी है। अलग औज़ारों का syntax समय के साथ बदल सकता है।"
+    },
+    "11": {
+      "aiNarrative": "xcalc के बटन पहचानना आसान है; bc का लिखा हुआ व्यंजक दोबारा देखना और जोड़ना आसान है। छोटे कैलकुलेटर से सीखने की सहजता, अभिव्यक्ति और स्वचालन के बीच चुनाव दिखाई देता है। उपयोगकर्ता का काम समझना पहला कदम है।\n\nशक्तिशाली कॉन्फ़िगरेशन के साथ समझदार डिफ़ॉल्ट और शुरुआती रास्ता भी चाहिए। इंटरफ़ेस बहुत कुछ कर सकता हो, तब भी नए उपयोगकर्ता को शुरुआत अपने आप नहीं दिखती। पहली बार और अनुभवी उपयोग, दोनों की ज़रूरतें महत्वपूर्ण हैं।\n\nइंजन और इंटरफ़ेस अलग हों तो GUI, कमांड लाइन और स्क्रिप्ट एक ही क्षमता इस्तेमाल कर सकते हैं। लेकिन लंबा काम प्रगति और त्रुटियाँ भी लौटाए; पर्दे के पीछे सिर्फ चलना पर्याप्त नहीं।",
+      "keySentences": [
+        "xcalc के बटन पहचानना आसान है; bc का लिखा हुआ व्यंजक दोबारा देखना और जोड़ना आसान है।",
+        "छोटे कैलकुलेटर से सीखने की सहजता, अभिव्यक्ति और स्वचालन के बीच चुनाव दिखाई देता है।",
+        "उपयोगकर्ता का काम समझना पहला कदम है।"
+      ]
+    },
+    "12": {
+      "aiNarrative": "अंदाज़ा अक्सर गलत बाधा चुनता है। मापन का अपना असर, नेटवर्क इंतज़ार और कॉल संबंध भी आँकड़े बिगाड़ सकते हैं। प्रतिनिधि काम पर बार-बार देखना एक अकेले अंक से अधिक बताता है।\n\nप्रदर्शन एक संख्या नहीं है। सिस्टम हर सेकंड कई काम कर सकता है, फिर भी एक अनुरोध लंबा इंतज़ार कर सकता है। पुस्तक में IMAP के अनुरोध टैग से जवाब पहचानकर कई अनुरोध साथ चलाने और नेटवर्क इंतजार घटाने का उदाहरण है। थ्रूपुट और लेटेंसी अलग लक्ष्य हैं, इसलिए माप का चुनाव भी लक्ष्य पर निर्भर करता है।\n\nनेटवर्क के चक्कर घटाना, काम जोड़ना या परिणाम कैश करना मदद कर सकता है। मगर कैश एक और स्थिति है जिसे सही रखना होगा। हार्डवेयर लागत पर पुस्तक का आशावाद उस समय का है; आज की प्रणाली का प्रदर्शन अलग हो सकता है।"
+    },
+    "16": {
+      "aiNarrative": "लेखक एक नए डेवलपर की कहानी बताते हैं जो कम समय में अधूरे दस्तावेज़ और अदृश्य आंतरिक हिस्सों वाले घटकों से जूझता है। हर त्रुटि पर नया रास्ता बनाते-बनाते वह अपना औज़ार बनाने लगता है; तत्काल राहत के साथ काम दोहरने लगता है।\n\nसही सुविधा देने वाली लाइब्रेरी में भी दस्तावेज़, रखरखाव और समस्या आने पर मिलने वाली प्रतिक्रिया महत्वपूर्ण हैं। लेखक पढ़े और बदले जा सकने वाले स्रोत को महत्व देते हैं, लेकिन ओपन सोर्स होना वास्तविक गुणवत्ता और सुरक्षा जाँच का विकल्प नहीं है।\n\nइसीलिए लेखक पढ़े और सुधारे जा सकने वाले स्रोत, स्पष्ट दस्तावेज़ और रखरखाव जानकारी पर ज़ोर देते हैं। लाइसेंस चर्चा 2003 की कानूनी स्थिति और लेखक की राय है; वास्तविक उपयोग में लागू संस्करण और वर्तमान शर्तें महत्वपूर्ण हैं।"
+    },
+    "17": {
+      "aiNarrative": "C और Unix मानकों से X के विनिर्देश-आधारित परीक्षण तक लेखक दिखाते हैं कि साझा समझौते स्वतंत्र implementations को कैसे जोड़ते हैं। पोर्टेबिलिटी में बाइट क्रम के साथ लाइब्रेरी, बाहरी कमांड, पथ और संस्करण भी आते हैं।\n\nस्पेसिफ़िकेशन एक बार लिख देने पर हमेशा सही नहीं रहता। X संगतता परीक्षण का उदाहरण दिखाता है कि कार्यान्वयन और टेस्ट स्वयं स्पेसिफ़िकेशन की समस्या भी पकड़ सकते हैं। पोर्टेबिलिटी के लिए साझा समझौते को वास्तविक व्यवहार से मिलाते रहना पड़ता है।\n\nकिताब की एक encoding बात सुधारनी चाहिए: UTF-8 केवल ASCII हिस्से के बाइट समान रखता है; गैर-ASCII Latin-1 अक्षर उसी एक-बाइट रूप में नहीं रहते। व्यावहारिक काम में वर्तमान मानक पुस्तक से अलग हो सकते हैं।"
+    },
+    "6": {
+      "aiNarrative": "Audacity ध्वनि को हाथ से बदली जा सकने वाली तरंग में दिखाता है। fetchmail का विस्तृत मोड पासवर्ड छिपाते हुए प्रोटोकॉल की बातचीत दिखाता है। दोनों का तरीका अलग है, उद्देश्य एक: इंसान समझ सके कि हो क्या रहा है।\n\nवह एक बीच का रास्ता भी बताते हैं: इंसान के संपादन योग्य टेक्स्ट को मुख्य डेटा बनाया जाता है और उससे तेज़ बाइनरी कैश बनता है। रखरखाव में पढ़ने योग्य स्रोत मिल जाता है और रनटाइम पर पूरा काम दोहराना नहीं पड़ता; दोनों के रिश्ते को बनाए रखना ज़रूरी है।\n\nFreeciv नियम डेटा फ़ाइलों में रखता है, इसलिए इंजन बदले बिना विस्तार संभव है। लेकिन अनजान फ़ील्ड छोड़ देने पर वर्तनी की गलती भी छिपती है। लेखक अलग सत्यापन औज़ार से विस्तार और गलती पकड़ने में संतुलन खोजते हैं।"
+    },
+    "7": {
+      "aiNarrative": "mutt संपादन उपयोगकर्ता के चुने संपादक को सौंपता है; कई कमांड पाइप से वही पेजर साझा करते हैं। हर हिस्सा अपने काम पर ध्यान देता है और नए संयोजनों में भी लग सकता है।\n\nनेटवर्क संचार विभाजन में अनिश्चितता जोड़ता है। भेजते समय त्रुटि हो तो पता न भी चले कि दूसरी ओर डेटा पहुँचा या नहीं। प्रोग्राम बाँटने के बाद हर हिस्से के काम के साथ पुष्टि और विफलता का रास्ता भी डिज़ाइन करना होगा।\n\nfetchmail की मुश्किल अलग है: स्थानीय डिलीवरी की पुष्टि से पहले दूर का संदेश मिटाना सुरक्षित नहीं। एकतरफ़ा पाइप में पुष्टि का रास्ता जोड़ने से पूरा तंत्र अधिक उलझ सकता है। थ्रेड और RPC पर पुस्तक की व्यापक राय लेखक की है; उनका मूल्यांकन संदर्भ पर निर्भर करता है।"
+    }
+  }
+}

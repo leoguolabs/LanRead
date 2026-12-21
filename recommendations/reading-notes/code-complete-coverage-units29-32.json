@@ -1,0 +1,232 @@
+{
+  "zh-Hans": {
+    "29": {
+      "chapterTitle": "第24章 · 四个参数该合还是该分",
+      "keySentences": [
+        "参数合成对象还是拆开，要看调用者手头已有的数据。",
+        "只为一次调用临时组装再拆开对象，可能徒增步骤。",
+        "修改前保存原版、分步编译和测试，一行改动也可能出错。"
+      ],
+      "keywords": [
+        "重构",
+        "参数",
+        "调用者",
+        "可观察行为",
+        "小步修改"
+      ],
+      "inspectionQuestions": [
+        "客户号、余额、金额和日期，什么时候值得合成一个对象？",
+        "只动一行，还有必要留下改动前的版本吗？"
+      ],
+      "aiNarrative": "麦康奈尔列出的重构方法中，有一对看似相反。把几项参数合成一个对象。另一种则把对象拆开，直接传几项参数。现在要改的是一段取款程序，到底听哪一句？重构改变程序内部结构，同时保持外部可观察的行为。\n\n看看柜台这一头原来有什么。客户号、余额、金额、日期已经各自在手，只为了叫一次子程序，非得临时凑出一个对象，回来又拆开，传四项倒省心。若每次拿到的本来就是一笔完整的取款记录，偏要拆成四项才能交出去，费事的就变成另一头。\n\n作者建议换接口之前保留原版并列出步骤，每次修改后编译和测试。书里一张图颇煞风景，旧研究中只动一到五行也有不小的出错风险。别看只改了一行，叫得上这段程序的人，都可能跟着受影响。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "32": {
+      "chapterTitle": "第26章 · 同一个除数，提前算几回",
+      "keySentences": [
+        "只记得上一次输入的做法，很看重接连重复的机会。",
+        "与本次循环无关的计算可以考虑提前。",
+        "书中的计时结果反映了当时的测试环境。"
+      ],
+      "keywords": [
+        "缓存",
+        "预计算",
+        "循环不变量",
+        "查表",
+        "性能复测"
+      ],
+      "inspectionQuestions": [
+        "相同的一对输入再次出现，保存上次结果有什么作用？",
+        "同样提前算除数，为什么建表和移出循环得到了相反结果？"
+      ],
+      "aiNarrative": "直角三角形的两条直角边刚刚报过，何必再算一回斜边？小程序记住上回的两个数和答案。相同的一对输入再次出现时，可以使用保存的结果。书里计时还特地交代，每存一次能用上两回。这个例子按顺序比较两条边；把它们交换位置仍会重新计算。\n\n另一个例子把分期付款算式里跟本金无关的除数抽了出来。利率和月数各有六十一种选择，先算好存进表。书里那套 Python 环境原来花 3.86 秒，改查表反倒花了 4.63 秒。\n\n换一批条件，整批用同一利率、同一期限，只需在进循环前算一回除数，时间从 5.00 秒降到 1.69 秒。两批的起点各不相同。该问的是眼前这批数据里，究竟有多少东西能共用。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "29": {
+      "chapterTitle": "Chapter 24 · One Withdrawal or Four Arguments?",
+      "keySentences": [
+        "Whether to group arguments depends on what the caller already has.",
+        "Creating and unpacking an object for one call may add needless steps.",
+        "Save a baseline and compile and test in small steps; even a one-line change can fail."
+      ],
+      "keywords": [
+        "refactoring",
+        "parameters",
+        "caller",
+        "observable behavior",
+        "small steps"
+      ],
+      "inspectionQuestions": [
+        "When do a customer number, balance, amount and date belong together in an object?",
+        "Is it worth saving a copy before changing just one line?"
+      ],
+      "aiNarrative": "McConnell describes a pair of refactorings that point in opposite directions. Combine several parameters into an object. Break an object apart and pass its fields directly. Which instruction should you follow for a withdrawal? Refactoring changes a program’s internal structure while preserving its observable behavior.\n\nSee what’s on hand at the counter. A customer number, balance, amount and date are already available separately. If somebody has to build an object for one call and take it apart on return, four arguments look quite reasonable. If the caller always starts with a complete withdrawal record, pulling four fields out for every call puts the inconvenience at the other end.\n\nHe recommends saving the starting version, listing the steps, and compiling and testing after each change. One graph offers a sobering reminder. In the older data cited here, even edits of one to five lines carried a substantial risk of error. A line in an interface can reach every client it has.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "32": {
+      "chapterTitle": "Chapter 26 · How Often Should You Calculate a Divisor?",
+      "keySentences": [
+        "A cache holding only the last input depends on immediate repeats.",
+        "A quantity unchanged throughout a loop may be worth calculating beforehand.",
+        "The book’s timing results reflect the environments used at the time."
+      ],
+      "keywords": [
+        "cache",
+        "precomputation",
+        "loop invariant",
+        "lookup table",
+        "remeasurement"
+      ],
+      "inspectionQuestions": [
+        "What can the routine do when the same pair of inputs appears again?",
+        "Why did a table and a calculation outside a loop produce such different timing results?"
+      ],
+      "aiNarrative": "Someone just gave you those two sides of a right triangle. Why work out the hypotenuse again? A small routine keeps the last pair of inputs and the answer. When the same pair of inputs appears again, it can reuse the saved result. The timing assumes two hits for every result stored. In this example the two sides are compared in order, so swapping them causes a fresh calculation.\n\nAnother example separates out a divisor in the payment formula that doesn’t depend on the principal. There are sixty-one choices each for interest rate and term. Work out the divisors beforehand and put them in a table. In the Python environment used here, 3.86 seconds grew to 4.63.\n\nNow take a batch with a single rate and term. One calculation before the loop suffices. This time 5.00 seconds fell to 1.69. The trials started from different baselines. What matters for your particular batch is how much of the work the items actually share.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "29": {
+      "chapterTitle": "第24章 · 引数四つをまとめるか、ばらすか",
+      "keySentences": [
+        "引数をまとめるか分けるかは呼び出し側が持つデータによる。",
+        "一回の呼び出しだけのためにオブジェクトを作って分解すると手間が増えうる。",
+        "元の版を保存し小刻みにコンパイルとテストをする。一行の変更も誤りうる。"
+      ],
+      "keywords": [
+        "リファクタリング",
+        "引数",
+        "呼び出し側",
+        "外から見える動作",
+        "小さな変更"
+      ],
+      "inspectionQuestions": [
+        "顧客番号、残高、金額、日付を一つのオブジェクトにすると助かるのは誰か？",
+        "一行変えるだけでも元の版を残す値打ちはあるか？"
+      ],
+      "aiNarrative": "マコネルが挙げるリファクタリングには、互いに逆向きの二つの方法がある。引数をまとめて一つのオブジェクトにする。オブジェクトをばらして項目を直接渡す。出金処理を直すなら、どちらの言うことを聞こうか。リファクタリングは外から観察できる振る舞いを保ったまま、内部の構造を変える。\n\n窓口の手元をのぞいてみる。顧客番号、残高、金額、日付を別々に持っている。一度呼ぶためだけに箱を用意し、戻ってきたらまた取り出すくらいなら、四つ渡したほうが楽だ。毎回すでに一件分の出金記録があるなら、今度はわざわざ四つ取り出す人が苦労する。\n\n著者は変更前の版を保存して手順を書き出し、変更ごとにコンパイルとテストをするよう勧める。古い調査のグラフにどきっとする。一行から五行の変更でも間違いは意外に多い。入り口のたった一行が利用者全員に響くこともある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "32": {
+      "chapterTitle": "第26章 · 割る数は何回求めればいいか",
+      "keySentences": [
+        "前回の入力だけ覚える方法は続けて同じ値が来るときに役立つ。",
+        "一周ごとに変わらない値は先に求められることがある。",
+        "本の計測結果は当時の実行環境を反映している。"
+      ],
+      "keywords": [
+        "キャッシュ",
+        "事前計算",
+        "ループ不変式",
+        "表引き",
+        "再測定"
+      ],
+      "inspectionQuestions": [
+        "同じ二つの入力が再び来たとき、前回の答えを保存しておくと何ができるか？",
+        "割る数を前もって求めるのに、表を作る手とループの外に出す手で結果が違ったのはなぜか？"
+      ],
+      "aiNarrative": "直角三角形の二辺なら今言ったばかりだ。どうしてまた斜辺を計算するのか。小さなルーチンが前回の入力二つと答えを覚えてくれる。同じ二つの入力が再び来たときは、保存した答えを使える。計測では一度保存するごとに二度当たると仮定している。この例では二辺を順番に比較するため、入れ替えると再計算になる。\n\n別の例では分割払いの式から元金に左右されない除数を取り出す。利率と月数が各六十一通り。前もって計算して表に入れたところ、この Python 環境では3.86秒が4.63秒に延びた。\n\nでは、同じ利率、同じ期間のものをひとまとめに処理したらどうか。ループの前に一度だけ計算すればよく、5.00秒が1.69秒になった。二つの計測は出発点から違う。手元のデータには一緒に使い回せる計算がどれだけあるのか、そこが知りたい。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "29": {
+      "chapterTitle": "24장 · 인자 네 개를 합칠까 나눌까",
+      "keySentences": [
+        "인자를 묶거나 나눌지는 호출자가 이미 가진 자료에 달려 있다.",
+        "한 번 호출하려고 객체를 만들고 다시 풀면 불필요한 단계가 생길 수 있다.",
+        "이전 버전을 남기고 작게 컴파일과 테스트를 반복한다. 한 줄도 오류가 날 수 있다."
+      ],
+      "keywords": [
+        "리팩터링",
+        "인자",
+        "호출자",
+        "관찰 가능한 동작",
+        "작은 변경"
+      ],
+      "inspectionQuestions": [
+        "고객 번호와 잔액, 금액, 날짜를 언제 객체 하나에 합치면 좋을까?",
+        "한 줄 바꿀 때도 이전 버전을 챙길 이유가 있을까?"
+      ],
+      "aiNarrative": "매코널은 서로 반대 방향을 가리키는 두 가지 리팩터링 방법을 소개한다. 몇 가지 인자를 객체 하나로 합친다. 객체를 풀어서 각 항목을 직접 넘긴다. 출금 프로그램을 고친다면 어느 말을 들어야 할까? 리팩터링은 밖에서 관찰할 수 있는 동작을 유지하면서 내부 구조를 바꾼다.\n\n창구 쪽에 뭐가 있는지 들여다보자. 고객 번호, 잔액, 금액, 날짜가 따로 있다. 한 번 호출하려고 굳이 객체를 만들어 담았다가 돌아와 다시 풀어야 한다면 네 개를 넘기는 게 편하다. 반면 애초에 매번 완전한 출금 기록을 손에 들고 있다면 호출할 때마다 네 항목을 꺼내는 쪽이 고생이다.\n\n저자는 인터페이스를 바꾸기 전 원래 버전과 작업 순서를 남기고, 한 번 고칠 때마다 컴파일과 테스트를 하라고 권한다. 책의 그래프 하나가 뜨끔하다. 예전 조사 자료에서 불과 한 줄에서 다섯 줄만 고쳐도 잘못될 위험은 꽤 컸다. 입구의 한 줄이 이 프로그램을 쓰는 사람 모두에게 영향을 줄 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "32": {
+      "chapterTitle": "26장 · 분모는 몇 번이나 계산해야 할까",
+      "keySentences": [
+        "직전의 입력만 기억한다면 같은 값이 연달아 나올 기회가 중요하다.",
+        "반복하는 내내 일정한 값은 먼저 계산할 수 있을지 본다.",
+        "책의 시간 측정 결과는 당시의 실행 환경을 반영한다."
+      ],
+      "keywords": [
+        "캐시",
+        "미리 계산하기",
+        "반복문 불변식",
+        "표 조회",
+        "재측정"
+      ],
+      "inspectionQuestions": [
+        "같은 두 입력이 다시 들어오면 저장해 둔 답을 어떻게 쓸 수 있을까?",
+        "나눗셈에 필요한 수를 미리 구했는데 표와 반복문 밖 계산에서 왜 반대 결과가 나왔을까?"
+      ],
+      "aiNarrative": "직각삼각형의 두 변을 방금 알려 줬는데 왜 빗변을 또 구해야 할까? 작은 루틴이 지난번 두 수와 답을 기억해 둔다. 같은 두 입력이 다시 들어오면 저장한 답을 쓸 수 있다. 시간 측정 때는 한 번 저장할 때마다 두 번 꺼내 쓸 수 있다고 가정했다. 이 예제는 두 변을 순서대로 비교하므로 위치를 바꾸면 다시 계산한다.\n\n다른 예에서는 할부금 계산식에서 원금과 무관한 부분을 찾아 나눗셈의 분모로 쓴다. 금리와 개월 수를 각각 예순한 가지씩 고를 수 있다. 미리 계산해 표에 넣었더니 당시 파이썬 환경에서 3.86초 걸리던 일이 4.63초로 늘었다.\n\n이번엔 한 묶음 전부 금리와 기간이 같다. 반복에 들어가기 전 분모를 딱 한 번 구하면 된다. 5.00초가 1.69초로 줄었다. 두 실험은 출발점부터 다르다. 지금 손에 든 자료에서 여러 항목이 함께 쓸 수 있는 계산이 얼마나 되는지가 궁금해진다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "29": {
+      "chapterTitle": "अध्याय 24 · एक निकासी या चार अलग मान",
+      "keySentences": [
+        "मानों को ऑब्जेक्ट में जोड़ना या अलग रखना इस पर निर्भर है कि कॉल करने वाले के पास क्या है।",
+        "एक कॉल के लिए ऑब्जेक्ट बनाकर फिर खोलना अतिरिक्त काम हो सकता है।",
+        "पुराना संस्करण बचाकर छोटे कदमों में कंपाइल और टेस्ट करें; एक पंक्ति भी गलती कर सकती है।"
+      ],
+      "keywords": [
+        "रीफ़ैक्टरिंग",
+        "पैरामीटर",
+        "कॉल करने वाला",
+        "दिखने वाला व्यवहार",
+        "छोटे बदलाव"
+      ],
+      "inspectionQuestions": [
+        "ग्राहक नंबर, बक़ाया, रक़म और तारीख़ कब एक ऑब्जेक्ट में रखनी चाहिए?",
+        "एक ही पंक्ति बदलने से पहले भी पुराना संस्करण बचाकर क्यों रखें?"
+      ],
+      "aiNarrative": "मैकॉनेल रीफ़ैक्टरिंग के दो उलटे तरीके बताते हैं। कई पैरामीटर एक ऑब्जेक्ट में रखे जा सकते हैं, या ऑब्जेक्ट खोलकर उसके मान सीधे दिए जा सकते हैं। पैसे निकालने वाला प्रोग्राम सुधारते समय किसकी सुनें? रीफ़ैक्टरिंग बाहरी तौर पर दिखने वाला व्यवहार बनाए रखते हुए प्रोग्राम की भीतरी संरचना बदलती है।\n\nखिड़की के उस तरफ़ क्या रखा है, देखिए। ग्राहक नंबर, बची रक़म, निकासी की रक़म और तारीख़ अलग-अलग हैं। एक बार रूटीन बुलाने के लिए डिब्बा बनाकर सब रखें, लौटकर फिर खोलें, इससे तो चार मान देना सुविधाजनक है। अगर हर बार निकासी का पूरा रिकॉर्ड ही हाथ लगता है तो चार चीज़ें निकालने वाले की मेहनत बढ़ी।\n\nलेखक इंटरफ़ेस बदलने से पहले पुराना रूप सहेजने और क़दम लिखने की सलाह देते हैं। हर बदलाव के बाद कंपाइल और परीक्षण किया जाता है। पुराने आँकड़ों का एक ग्राफ़ चौंकाता है। एक से पाँच पंक्तियों तक के बदलाव में भी ग़लती का ख़तरा ख़ासा था। इंटरफ़ेस में बदली हुई एक ही पंक्ति हर आने वाले पर असर डाल सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "32": {
+      "chapterTitle": "अध्याय 26 · एक ही भाजक कितनी बार निकालें",
+      "keySentences": [
+        "पिछली एक ही जोड़ी याद रखने में लगातार वही इनपुट मिलने की संभावना अहम है।",
+        "हर चक्कर में एक सा रहने वाला मान पहले निकाल सकते हैं।",
+        "किताब में दिए समय उस दौर के परीक्षण माहौल को दर्शाते हैं।"
+      ],
+      "keywords": [
+        "कैश",
+        "पहले गणना",
+        "लूप में स्थिर मान",
+        "तालिका से उत्तर",
+        "दोबारा माप"
+      ],
+      "inspectionQuestions": [
+        "वही दोनों इनपुट फिर आएँ तो पिछला जवाब सहेजने से क्या फ़ायदा है?",
+        "भाजक पहले निकालने के लिए तालिका और लूप के बाहर के हिसाब से उलटे नतीजे क्यों मिले?"
+      ],
+      "aiNarrative": "समकोण त्रिभुज की दो भुजाएँ अभी तो बताई थीं। कर्ण फिर क्यों निकालना? छोटा रूटीन पिछली दोनों संख्याएँ और जवाब याद रखता है। वही दोनों इनपुट दोबारा आएँ तो सहेजा हुआ जवाब काम आ सकता है। समय नापते वक़्त माना कि एक बार सहेजने पर दो बार काम आता है। इस उदाहरण में दोनों भुजाओं की तुलना क्रम से होती है, इसलिए उन्हें उलटने पर फिर गणना होती है।\n\nक़िस्त की दूसरी मिसाल में मूलधन से आज़ाद भाजक अलग किया। ब्याज दर और महीनों की संख्या के इकसठ-इकसठ विकल्प थे। पहले निकालकर तालिका में रख दिया। उस ज़माने के पाइथन में 3.86 सेकंड का काम 4.63 का हो गया।\n\nअब एक खेप में सबकी दर और अवधि एक ही है। लूप से पहले एक बार भाजक निकालना काफ़ी। 5.00 सेकंड घटकर 1.69 रह गए। दोनों प्रयोगों की शुरुआत अलग थी। अपने आँकड़ों में असल सवाल है कि कितनी गणना सबके काम एक साथ आ सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

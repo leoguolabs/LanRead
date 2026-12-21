@@ -1,0 +1,27 @@
+{
+  "zh-Hans": {
+    "5": {
+      "aiNarrative": "练习里有两个 int，a 是 3，b 是 4。接着添两个名字 c 和 d，都用 a 来初始化。给 c 定类型时写的是 decltype(a)，给 d 写的却是 decltype((b))。各自加一后，四个名字读出来竟然全是 4。\n\n先给 c 加一。c 是个整数，起初拿到 a 的一份副本。现在 c 是 4，a 还是 3。轮到 d 加一时，a 才跟着变成 4。\n\n多出的括号让编译器把 b 当作一个左值表达式，推得的类型是整数引用。至于这个引用究竟给谁当别名，得看初始化时交给它的是谁。这里交给它的是 a。整个过程中，b 提供了推导类型的线索，自己的值一次也没动过。"
+    }
+  },
+  "en": {
+    "5": {
+      "aiNarrative": "Two integers start out a single step apart. In exercise 2.36, a holds 3 and b holds 4. Two more names enter the picture, c and d, both initialized from a. The type of c comes from decltype(a). For d, the book uses decltype((b)). Increment c and d once each and all four names show 4.\n\nIncrementing c alone leaves a unchanged. It has reached 4 on its own. It started with a copy of the number in a, which still holds 3. Increment d and now a changes too.\n\nThe extra parentheses make the compiler consider b as an expression. It’s an lvalue, so the type deduced here is a reference to an int. Which int? The initializer settles that question. It binds d to a. All the compiler needed from b was information about its type and value category."
+    }
+  },
+  "ja": {
+    "5": {
+      "aiNarrative": "練習問題に登場する二つの int は、a が 3 で b が 4。そこへ c と d を加え、どちらも a で初期化する。c の型は decltype(a) で、d の型は decltype((b)) で決める。c と d を一つずつ増やし、四つの名前で値を読んでみると、どれも 4 だ。\n\nまず c だけを増やす。c は a の値をコピーして作った整数だから、単独で 4 になる。a はまだ 3 のまま。次に d を一つ増やすと、ここで初めて a が 4 になる。\n\n括弧が一組増えたため、コンパイラは b を左辺値の式として扱い、整数への参照という型を導く。どの整数を参照するかは初期化子のほうで決まる。ここで d に与えたのは a だから、d は a の別名だ。型を調べるのに使った b の値は一度も変わらない。"
+    }
+  },
+  "ko": {
+    "5": {
+      "aiNarrative": "연습 문제에 int 변수 두 개가 나온다. a는 3이고 b는 4다. 여기에 c와 d라는 이름을 더하고 둘 다 a로 초기화한다. c의 타입은 decltype(a)로, d의 타입은 decltype((b))로 정한다. c와 d를 각각 1씩 늘리고 나니 네 이름으로 읽은 값이 신기하게도 전부 4다.\n\n먼저 c만 1 늘린다. c는 a의 값을 복사해서 만든 정수라 혼자 4가 된다. a는 여전히 3이다. 그다음에 d를 1 늘려야 비로소 a도 4로 바뀐다.\n\n괄호가 한 겹 더 있는 덕에 컴파일러는 b를 좌측값 식으로 보고 정수에 대한 참조 타입을 얻는다. 그러면 어느 정수를 참조할까? 그건 초기화할 때 무엇을 건넸느냐에 달려 있다. 여기서는 a를 건넸으니 d는 a의 별명이다. 타입을 알아볼 때만 쓰인 b의 값은 한 번도 바뀌지 않았다."
+    }
+  },
+  "hi": {
+    "5": {
+      "aiNarrative": "अभ्यास में दो int हैं। a का मान 3 है और b का 4। अब दो नाम और आए, c और d। दोनों को a से आरंभ किया। c का टाइप तय करने के लिए लिखा decltype(a) और d के लिए decltype((b))। दोनों को एक बार बढ़ाया तो चारों नामों से 4 मिला।\n\nपहले सिर्फ़ c को एक बढ़ाया जाता है। उसे a के मान की नक़ल मिली थी। वह अकेला 4 हो गया। a अब भी 3 है। जब d को एक बढ़ाते हैं, तभी a भी 4 होता है।\n\nअतिरिक्त कोष्ठकों के कारण कम्पाइलर b को एक एलवैल्यू व्यंजक मानता है। इससे पता चलता है कि d किसी पूर्णांक का रेफ़रेंस होगा। लेकिन कौन सा पूर्णांक? यह आरंभ में दिए गए a से तय होता है। d उसी का दूसरा नाम है। टाइप जानने में काम आए b का मान एक बार भी नहीं बदला।"
+    }
+  }
+}

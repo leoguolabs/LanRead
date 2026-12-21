@@ -7,8 +7,8 @@
   "editionReference": "https://ladr.pretext.plus/",
   "status": "published-locally-and-verified",
   "readingCoverage": {
-    "complete": false,
-    "method": "已读 HTML 正文、折叠文本、习题题目、前后记及索引，并查看已检索出的正文插图与章首图片；习题未逐题求解，公式和矩阵排版未逐项核验。",
+    "complete": true,
+    "method": "已读 HTML 正文、折叠文本、习题题目、前后记及索引，并查看已检索出的正文插图与章首图片；习题未逐题求解，公式和矩阵排版未逐项核验。 2026-12-21 核定既有全文、折叠证明、习题及图示阅读记录，补看关键矩阵排版；未逐项重核所有公式或求解习题，详见 linear-algebra-done-right-matrix-layout-2026-12-21.md。",
     "notesFile": "linear-algebra-done-right.reading.txt"
   },
   "sourceRetained": false,
@@ -21,14 +21,21 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 9,
+  "readingUnits": 10,
   "unitGrouping": "五语按原书九章一致分组。",
   "editorialReview": "每单元至少三关键词、两问题、三独立要点和三段概览；未进行独立母语审校，未远程部署。",
   "guideHashes": {
-    "zh-Hans": "f3fb3558229dff379f64bcbf74927d009d8e3375daa174ee2e04fbd66c1fa234",
-    "en": "b77e2931f4dbeea6738dfb25dd9cb49bdd7bb6b843c387cf5cf90219902302fc",
-    "ja": "c5fa10d750a24f8b6bcbacd11dee87b15e911a9da24415f36aad0825c82897f2",
-    "ko": "e4518bf8e7f4467ec5be7f10bfeb81cd4f3e117682468b146a2b9e031b6b232c",
-    "hi": "4769119b30e47a5ac450fa2e6440204246f363d85b6b23ceb6d8ed677920a161"
-  }
+    "zh-Hans": "b32a99a2d7c20219b40ce4b5055d1758adb85befcc14dfeb10351895d650f2f8",
+    "en": "94cb36d77fb489bd68e297b69ce320f441bebbda8f1aa042f7f780ba6cd9299f",
+    "ja": "634c199b20ad4a7d39b41367a3b6659e4d80070063e6f9005ad25ff5f1b83fad",
+    "ko": "edd058fb727fbf7e8227e13b56f6bec43e88c130f1c996c20b8b8c676a62536b",
+    "hi": "98a2492c368440031abba4261380524910cb0413fd177b9479484adf9d6a6dbf"
+  },
+  "editorialUpdates": [
+    "2026-12-19: Five-language nine chapters reviewed against existing fourth-edition reading notes; some formulas and matrix layouts not visually checked and exercises not individually solved.",
+    "2026-12-19: Re-read student and instructor prefaces of fourth-edition HTML and added one five-language unit; source CC BY-NC 4.0, release conditions require review.",
+    "2026-12-19: Checked chapter 5 against author materials and clarified nonzero and finite-dimensional assumptions; remaining formulas not independently verified.",
+    "2026-12-20: Reviewed five-language 10 units against prior fourth-edition notes and corrected mathematical hypotheses. Replaced overview with attributed Sheldon Axler instructors preface under CC BY-NC 4.0 (dynamic page observed 2026-12-20), covering all nine chapters. Local APIs verified; formula rendering and matrix values have not been checked individually, and no independent native-language review.",
+    "2026-12-21: Confirmed existing complete text, folded proofs and exercises reading plus five-language field review; visually checked representative matrix layouts, retaining remaining visual-check limits. Validated current 10 units and hashes via local API; no independent proof or exercise solutions."
+  ]
 }

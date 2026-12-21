@@ -4,7 +4,7 @@
   "title": "The Architecture of Open Source Applications, Volume 1",
   "edition": "Amy Brown and Greg Wilson, eds., The Architecture of Open Source Applications, Volume 1, 2011, official online edition (CC BY 3.0).",
   "language": "en",
-  "summary": "What happens between picking up a phone and hearing someone answer? How does a spreadsheet recalculate only the cells affected by a change? The people who built these open-source systems take us behind familiar interfaces and show how their components fit together.\n\nTheir accounts include decisions they would make again and mistakes that became harder to undo as users arrived. Each chapter offers a different view of the practical trade-offs behind an architecture.\n\nThe book records projects as they stood around 2011. The software has moved on; read the specific implementations as history and the design questions as invitations to think.",
+  "summary": "Writing code and designing a whole software system call for different kinds of thinking. Should an application be extensible? Would scripts or plugins suit it? Which work belongs on the client and which on the server? Editors Amy Brown and Greg Wilson open with questions like these.\n\nIn their view, most software developers come to know only a handful of large programs and seldom get to study experienced practitioners’ accounts of their design. This book sets out to offer that opportunity.\n\nIn Volume 1, published in 2011, people who know open-source projects explain how the software is structured, how its parts interact, why it took that shape, and what they learned. The examples range from drawing programs and web spreadsheets to compiler toolkits and large visualization packages, with projects of different sizes and ages.\n\nExcerpted and adapted from the Volume 1 introduction by Amy Brown and Greg Wilson: https://aosabook.org/en/v1/intro1.html . License: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/ .",
   "keyPoints": [
     "What does a component need to know about its neighbours?",
     "When does a cache save work, and when can it hide a problem?",
@@ -12,6 +12,26 @@
     "Which design decisions change when the surrounding world changes?"
   ],
   "chapters": [
+    {
+      "chapterTitle": "Editors’ introduction · From code to architecture",
+      "keywords": [
+        "architecture",
+        "component interaction",
+        "design choices"
+      ],
+      "inspectionQuestions": [
+        "How do the editors distinguish programming craft from architecture?",
+        "Why learn the reasons behind a design?"
+      ],
+      "keySentences": [
+        "Amy Brown and Greg Wilson distinguish local implementation from whole-system design.",
+        "Extension mechanisms and client-server responsibilities are architectural choices.",
+        "Project practitioners explain component relationships and lessons."
+      ],
+      "aiNarrative": "Carpentry demands skill, but a building also needs decisions such as where to put the stairs. Editors Amy Brown and Greg Wilson use this comparison to distinguish implementing code from organizing a whole software system.\n\nThey ask whether an application should be extensible through scripts, plugins or another mechanism, and how responsibilities should be divided between client and server. Such choices shape the way components interact.\n\nThe editors invite people familiar with the projects to explain structure, reasons and lessons. Their comparison of how many large systems developers encounter is their observation, not a statistic independently verified here.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
     {
       "chapterTitle": "1 · Asterisk: The Journey of a Call",
       "keywords": [
@@ -21,7 +41,7 @@
         "codec"
       ],
       "inspectionQuestions": [
-        "Why does a call need two channels?",
+        "When connecting two people, why does Asterisk create and bridge two channels?",
         "What does a native bridge save compared with the general path?"
       ],
       "keySentences": [
@@ -71,7 +91,7 @@
         "Quoting affects expansion, splitting and pathname matching.",
         "Temporary redirections of builtins must be restored."
       ],
-      "aiNarrative": "Pressing Enter is the beginning of a command’s journey. Bash breaks the input into words and parses them in context: a word that has special meaning in one position may be an ordinary argument in another.\n\nNext come expansions, including variables and command substitution. Quoting changes which expansions, splitting and wildcard matching occur. Try tracing a command you know: what arguments does the program actually receive?\n\nExecution brings its own work, from finding a program to creating processes and managing jobs. A built-in runs inside the shell, so a temporary redirection often needs to be undone before the next command.",
+      "aiNarrative": "Pressing Enter is the beginning of a command’s journey. Bash breaks the input into words and parses them in context: a word that has special meaning in one position may be an ordinary argument in another.\n\nNext come expansions, including variables and command substitution. Quoting changes which expansions, splitting and wildcard matching occur. For example, if a variable contains two words, unquoted $value can become two arguments under the default splitting rules; \"$value\" keeps it as one.\n\nExecution brings its own work, from finding a program to creating processes and managing jobs. A built-in runs inside the shell, so a temporary redirection often needs to be undone before the next command.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -92,7 +112,7 @@
         "Logging precedes corresponding data-page writes for recovery.",
         "Locks and transactions coordinate concurrent operations."
       ],
-      "aiNarrative": "Berkeley DB lives inside the application rather than behind a separate server. Access methods sit above managers for buffers, locks, logs and transactions, each with a role in what looks like a simple database operation.\n\nModified pages need not immediately go back to the data file. The system records the necessary log information first; locks coordinate concurrent work so that operations do not trample one another.\n\nAfter a crash, recovery examines the log around a checkpoint, identifies completed and unfinished transactions, and applies the necessary redo and undo. The authors also describe how a mistaken interface boundary can become expensive to repair once other code depends on it.",
+      "aiNarrative": "Berkeley DB lives inside the application rather than behind a separate server. Access methods sit above managers for buffers, locks, logs and transactions, each with a role in what looks like a simple database operation.\n\nModified pages need not immediately go back to the data file. The system records the necessary log information first; locks coordinate concurrent work so that operations do not trample one another. The relevant log must reach disk before a dirty page is written to the data file. After a failure, the saved records let recovery undo unfinished transactions and redo committed work.\n\nAfter a crash, recovery examines the log around a checkpoint, identifies completed and unfinished transactions, and applies the necessary redo and undo. The authors also describe how a mistaken interface boundary can become expensive to repair once other code depends on it.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -126,7 +146,7 @@
         "compatibility"
       ],
       "inspectionQuestions": [
-        "How does one plug-in discover what another offers?",
+        "What mechanisms let Eclipse plug-ins contribute features and work together?",
         "Why can a public API become a promise lasting years?"
       ],
       "keySentences": [
@@ -134,7 +154,7 @@
         "Lazy activation avoids loading everything at startup.",
         "Public APIs create long-term compatibility obligations."
       ],
-      "aiNarrative": "Eclipse began with a platform on which many teams could build tools. Plug-ins contribute through extension points, often starting only when needed. The Java tooling also uses incremental compilation to limit work after an edit.\n\nAs the platform grew, OSGi bundles, version declarations and services gave its modules more explicit boundaries. Developers began using pieces of the platform for applications beyond an IDE.\n\nExtensibility carries a long memory: once others build against an API, changing it can break their work. The chapter follows the tension between improving the platform and keeping those existing extensions alive.",
+      "aiNarrative": "Eclipse began with a platform on which many teams could build tools. Plug-ins contribute through extension points, often starting only when needed. The Java tooling also uses incremental compilation to limit work after an edit.\n\nAs the platform grew, OSGi bundles, version declarations and services gave its modules more explicit boundaries. Developers began using pieces of the platform for applications beyond an IDE. Plug-ins contribute through extension points; with OSGi, dynamic services also provide a way for modules to work together.\n\nExtensibility carries a long memory: once others build against an API, changing it can break their work. The chapter follows the tension between improving the platform and keeping those existing extensions alive.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -173,7 +193,7 @@
       ],
       "keySentences": [
         "The NameNode manages the namespace and block locations.",
-        "DataNodes store multiple block replicas.",
+        "A block’s replicas are usually stored on different DataNodes.",
         "Many small files put pressure on metadata memory."
       ],
       "aiNarrative": "The HDFS described here divides files into blocks. The NameNode manages the namespace and block locations; DataNodes hold the replicas. Once a client has location information, it transfers data directly with the data nodes.\n\nWrites travel through a pipeline of replicas. Heartbeats, block reports and checksums help reveal missing or damaged copies, while rack-aware placement weighs failure isolation against network costs.\n\nExperience at scale exposed new limits: many small files consumed metadata memory, and failures were not always independent. This chapter describes the 2011 architecture; its single-NameNode account should not be mistaken for a current deployment guide.",
@@ -197,7 +217,7 @@
         "Locks, cancellation and progress displays each have coordination costs.",
         "The right tradeoff depends on contributors and use cases."
       ],
-      "aiNarrative": "After a change is submitted, where should the build and tests run? This chapter compares systems that centrally schedule workers with systems where clients run jobs and report results, along with hybrid approaches.\n\nCentral control helps with progress reporting and shared-resource locks, but requires communication with workers. Client-initiated reporting accommodates intermittent machines, while timely cancellation and coordination become harder.\n\nThe authors do not crown a universal winner. An architecture changes the cost of features; the team’s needs and contributors also influence which features eventually get built.",
+      "aiNarrative": "After a change is submitted, where should the build and tests run? This chapter compares systems that centrally schedule workers with systems where clients run jobs and report results, along with hybrid approaches.\n\nCentral control helps with progress reporting and shared-resource locks, but requires communication with workers. Client-initiated reporting accommodates intermittent machines, while timely cancellation and coordination become harder. Build configurations can execute code, so a team needs to consider whether it trusts their source and contents.\n\nThe authors do not crown a universal winner. An architecture changes the cost of features; the team’s needs and contributors also influence which features eventually get built.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -237,7 +257,7 @@
       "keySentences": [
         "An intermediate representation links language frontends to machine backends.",
         "An optimizer must establish that a transformation preserves semantics.",
-        "Composable passes still create interface maintenance costs."
+        "Passes can be combined; frequent C++ API changes burden projects that depend on them."
       ],
       "aiNarrative": "A compiler carries a program from a source language to a machine. Building a separate complete compiler for every language and processor would duplicate enormous amounts of work. LLVM connects frontends and backends through a shared intermediate representation.\n\nOptimisation passes recognise patterns, check whether a transformation is safe and then rewrite the program. Rules valid for integers do not automatically hold for floating-point arithmetic. Clients can choose the passes they need.\n\nThe shared representation also helps with cross-file optimisation and focused tests. Modularity has a cost too: changes to a C++ interface can burden downstream users. The chapter’s comparisons reflect 2011.",
       "structure": [],
@@ -260,7 +280,7 @@
         "Indexes and compressed deltas balance access time against space.",
         "A commit links file records, a manifest and a changeset."
       ],
-      "aiNarrative": "In a distributed version-control system, each copy carries history. Mercurial represents relationships as a directed graph. Content and parent information contribute to identity, while local revision numbers can differ between copies.\n\nThe revlog combines an index, compressed data and deltas to balance space and reconstruction work. File records, manifests and changesets are written in an order that keeps visible references pointing to existing data.\n\nThe working-directory state helps identify possible changes; branches and tags offer ways to name history. Follow the trade-offs among lookup speed, space and consistency as the authors explain the storage design.",
+      "aiNarrative": "In a distributed version-control system, each copy carries history. Mercurial represents relationships as a directed graph. Content and parent information contribute to identity, while local revision numbers can differ between copies. Each copy assigns increasing local numbers as it receives history. If copies receive changes in a different order, the same changeset can have a different number.\n\nThe revlog combines an index, compressed data and deltas to balance space and reconstruction work. It writes file records first, then the manifest, then the changeset, so a visible reference does not point to data that has not yet been written.\n\nWorking-directory state helps identify possible changes, while branches and tags give history names.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -281,7 +301,7 @@
         "Partitioning and replication affect routing and failure handling.",
         "Read and write counts alone do not prove linearizability."
       ],
-      "aiNarrative": "Key-value, document, column-family and graph systems organise data differently. A new model may simplify some operations while moving query or schema responsibilities into the application.\n\nOnce data is spread across machines, the system must decide how to partition it, preserve updates and reconcile replicas. Range partitions and consistent hashing make different trade-offs in distribution and querying.\n\nThe chapter surveys products as they stood in 2011. Its simplified CAP discussion needs care: do not infer linearizability from a read/write count alone, because the protocol and its handling of concurrency and failures matter too.",
+      "aiNarrative": "Key-value, document, column-family and graph systems organise data differently. A new model may simplify some operations while moving query or schema responsibilities into the application.\n\nOnce data is spread across machines, the system must decide how to partition it, preserve updates and reconcile replicas. Range partitions and consistent hashing make different trade-offs in distribution and querying. For example, when a read finds replicas with different versions, read repair can use a newer result to update a lagging replica. The way versions are judged and combined depends on the system.\n\nThe chapter surveys products as they stood in 2011. Its simplified CAP discussion needs care: do not infer linearizability from a read/write count alone, because the protocol and its handling of concurrency and failures matter too.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -302,7 +322,7 @@
         "Shared dependencies and isolated environments have different costs.",
         "The chapter describes the tool ecosystem of 2011."
       ],
-      "aiNarrative": "Working on the developer’s machine is only the start. Another machine needs compatible dependencies, metadata, installed files and a way to find application data. System packages and self-contained applications make different choices.\n\nSharing dependencies saves space and eases updates, but one update can affect several applications. Isolation helps preserve a chosen combination, at the cost of managing more environments.\n\nThe chapter captures a 2011 ecosystem, including proposals that were still in progress. Its lasting question is how standards, tools and existing habits evolve together without leaving users behind.",
+      "aiNarrative": "Working on the developer’s machine is only the start. Another machine needs compatible dependencies, metadata, installed files and a way to find application data. System packages and self-contained applications make different choices.\n\nSharing dependencies saves space and eases updates, but one update can affect several applications. Isolation helps preserve a chosen combination, at the cost of managing more environments. In that era, setup.py mixed metadata, building and installation in executable scripts. Even reading metadata could run project code and cause side effects.\n\nThe chapter captures a 2011 ecosystem, including proposals that were still in progress. Its lasting question is how standards, tools and existing habits evolve together without leaving users behind.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -316,14 +336,14 @@
       ],
       "inspectionQuestions": [
         "How can a synchronous call help regulate load?",
-        "What determines the scope of a restart after a worker fails?"
+        "How does a supervisor handle a failed worker according to its configured strategy?"
       ],
       "keySentences": [
         "Lightweight processes coordinate through messages and local state.",
         "Supervision trees handle worker failures according to policy.",
         "Consistent hashing and gossip coordinate partitions and membership."
       ],
-      "aiNarrative": "Riak uses lightweight Erlang processes that keep their own state and communicate by message. OTP supplies reusable patterns for servers, state machines and event handling; developers provide the application-specific callbacks.\n\nSupervisors restart children according to configured strategies and can escalate repeated failures. Synchronous calls also make a producer wait for work to finish, helping prevent an uncontrolled buildup in a mailbox.\n\nAcross nodes, consistent hashing assigns partitions and gossip spreads membership information. Some examples and terminology in the chapter contain errors, so consult the relevant OTP documentation before implementing them.",
+      "aiNarrative": "Riak uses lightweight Erlang processes that keep their own state and communicate by message. OTP supplies reusable patterns for servers, state machines and event handling; developers provide the application-specific callbacks.\n\nSupervisors restart children according to configured strategies and can escalate repeated failures. Synchronous calls also make a producer wait for work to finish, helping prevent an uncontrolled buildup in a mailbox.\n\nAcross nodes, consistent hashing assigns partitions and gossip spreads membership information. The chapter reverses two child restart types: transient children restart after abnormal termination, while temporary children are never restarted. A callback return example also contains an error.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -366,7 +386,7 @@
         "Address rewriting aided compatibility but complicated configuration.",
         "Filtering extensions and privilege separation addressed later risks."
       ],
-      "aiNarrative": "Sendmail’s predecessor was glue between incompatible networks. Existing mail programs and local stores could stay in place. Later, SMTP and a queue moved into the core as the job became more complicated.\n\nAddress rewriting helped mail cross networks with different conventions. As configuration expanded, the compact syntax became difficult to understand. The author recalls missing an early chance to improve it because he did not want to disturb existing users.\n\nSpam, forgery and privilege concerns changed the meaning of reliable delivery. Separate filter processes offered an extension point, while a formerly useful tolerance for malformed input needed reconsideration.",
+      "aiNarrative": "Sendmail’s predecessor was glue between incompatible networks. Existing mail programs and local stores could stay in place. Later, SMTP and a queue moved into the core as the job became more complicated.\n\nAddress rewriting helped mail cross networks with different conventions. As configuration expanded, the compact syntax became difficult to understand. The author recalls missing an early chance to improve it because he did not want to disturb existing users.\n\nSpam, forgery and privilege concerns changed the meaning of reliable delivery. Separate filter processes offered an extension point, while a formerly useful tolerance for malformed input needed reconsideration. If receivers always repair malformed input, senders may have less reason to fix their own implementations, allowing the errors to persist.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -422,7 +442,7 @@
       ],
       "inspectionQuestions": [
         "Who chooses which application handles a requested chat?",
-        "Why did treating contact lists as channels make clients harder to write?"
+        "What abstraction did early contact lists use, and what interface replaced it?"
       ],
       "keySentences": [
         "Protocol connections and channel dispatch run in separate processes.",
@@ -442,7 +462,7 @@
         "persistence"
       ],
       "inspectionQuestions": [
-        "Why do AI players use the same protocol as human clients?",
+        "How do the server, human clients and AI clients communicate?",
         "What can excessive flexibility cost a framework?"
       ],
       "keySentences": [
@@ -526,7 +546,7 @@
         "multiplayer"
       ],
       "inspectionQuestions": [
-        "Why accept an implementation some programmers find inelegant?",
+        "How does WML give contributors a way to add game content?",
         "What happens to the AI if contributors can define arbitrary new abilities?"
       ],
       "keySentences": [

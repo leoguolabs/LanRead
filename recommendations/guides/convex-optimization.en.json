@@ -13,6 +13,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Preface: Recognizing the shape of a problem",
+      "keywords": [
+        "modeling",
+        "convexity",
+        "applications"
+      ],
+      "inspectionQuestions": [
+        "Why identify structure before choosing a solver?",
+        "What do modeling and algorithms each contribute?"
+      ],
+      "keySentences": [
+        "Least squares and linear programming are examples within convex optimization.",
+        "Recognizing or reformulating a convex problem can be difficult.",
+        "The book emphasizes modeling and applications, with simplified algorithm descriptions."
+      ],
+      "aiNarrative": "A solver can search for an answer, but it cannot decide what problem you meant to pose. The authors begin with least squares and linear programming, then place them inside the broader family of convex optimization.\n\nSome problems are not convex, while others need a change of formulation before their structure becomes visible. The authors want readers to recognize, formulate and solve convex models. Problem size, accuracy and implementation still affect the work involved.\n\nThe intended readers are scientists and engineers who use computational mathematics, with advanced calculus and linear algebra as background. The authors select a few algorithms to explain rather than attempting a complete survey.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
       "chapterTitle": "Chapter 1: What do you get to choose?",
       "keySentences": [
         "Least squares and linear programming are both examples of convex optimization.",
@@ -140,7 +160,7 @@
         "The slope of the squared loss doubles as an error goes from ten to twenty. If both errors exceed the Huber threshold, does the slope of the Huber loss double too?",
         "How can you smooth away the noise without rubbing out a step that really belongs in the signal?"
       ],
-      "aiNarrative": "Forty-two points on the page, and two off in the distance manage to pull the least-squares line askew. An error ten times as big costs a hundred times as much when you square it. Even a crowd of points packed close together may struggle to hold the line in place.\n\nDraw a second fit. Keep the quadratic penalty for small errors. Beyond a threshold, let the cost follow the tangent. Under this Huber loss the distant points still count, but moving them farther away no longer steepens the penalty. In this example the line swings back toward the crowd.\n\nTurn to the signal reconstruction plots and you have a different worry. You’d like to lose the jagged noise and keep the abrupt jump. Compare summing the squares of neighboring differences with summing their absolute values. Which is kinder to the step? Turn the smoothing up and check what happens to the gentle slopes, too.",
+      "aiNarrative": "Forty-two points on the page, and two off in the distance manage to pull the least-squares line askew. An error ten times as big costs a hundred times as much when you square it. Even a crowd of points packed close together may struggle to hold the line in place.\n\nFit the same data with a different loss. Keep the quadratic penalty for small errors. Beyond a threshold, let the cost follow the tangent. Under this Huber loss the distant points still count, but moving them farther away no longer steepens the penalty. In this example the line swings back toward the crowd.\n\nSignal reconstruction balances noise reduction against preserving a real abrupt jump. In the book’s example, penalizing the sum of absolute neighboring differences preserves the step better than penalizing their squared differences. Excessive smoothing can still flatten gradual changes.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -184,7 +204,7 @@
         "How could repeating a constraint shift the analytic center without moving a single edge?",
         "How does a correctly classified point still run up a bill in a soft-margin model?"
       ],
-      "aiNarrative": "Fit the largest disk you can inside the polygon in the book. Mark its center. Now allow yourself to stretch a disk into an ellipse and go after the greatest possible area. The center has moved. To answer a question about the middle of this plot of land you have to ask what you intend to put on it.\n\nFor another center, multiply the amounts of slack in the inequalities and find where the product is greatest. Copy out one inequality twice. The drawing hasn’t changed a bit. The product has an extra factor, though, and the analytic center can shift.\n\nWith two clouds of samples, try sliding a ruler between them. How wide a clear strip can you make? A soft margin lets points stray into the strip at a price. A point can be on the correct side of the dividing line and still pay for coming too close.",
+      "aiNarrative": "For a bounded convex region with nonempty interior, the center of a largest inscribed disk is its Chebyshev center. Allow the shape to stretch differently in different directions and seek the largest-area inscribed ellipse: its center can differ. The book illustrates this with a single polygon.\n\nThe analytic center answers another question: among interior points, maximize the product of the inequalities’ slacks. Repeat one inequality and the feasible region stays the same, but its slack enters the product twice. The analytic center can therefore move.\n\nWith two clouds of samples, try sliding a ruler between them. How wide a clear strip can you make? A soft margin lets points stray into the strip at a price. A point can be on the correct side of the dividing line and still pay for coming too close.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -206,7 +226,7 @@
         "Why would the steepest direction at every turn send you bouncing between the walls of a narrow valley?",
         "One method takes ten steps, the other a hundred. What’s missing from a comparison of running times?"
       ],
-      "aiNarrative": "Follow the path with your finger. Left, right, left. Each step covers plenty of ground, but look how little progress you’ve made along the long axis of the ellipse. By the usual Euclidean measure of distance the negative gradient points straight down the steepest slope. Who says we have to measure distance that way?\n\nStretch one coordinate and redraw the contours. You can make the ellipses rounder. Newton’s method goes further. It uses the local slope and curvature to fit a temporary quadratic surface underfoot. When that surface has a unique minimum, the direction to it gives the next move.\n\nClose enough to the solution and under the book’s curvature assumptions, Newton’s method can hit its stride with quadratic convergence. After looking at the iteration counts, turn to implementation. Each step means solving a system of linear equations. All those zeros you can skip in a sparse matrix are suddenly worth a great deal.",
+      "aiNarrative": "Follow the path with your finger. Left, right, left. Each step covers plenty of ground, but look how little progress you’ve made along the long axis of the ellipse. By the usual Euclidean measure of distance the negative gradient points straight down the steepest slope. Who says we have to measure distance that way?\n\nStretch one coordinate and redraw the contours. You can make the ellipses rounder. Newton’s method goes further. It uses the local slope and curvature to fit a temporary quadratic surface underfoot. When that surface has a unique minimum, the direction to it gives the next move.\n\nClose enough to the solution and under the book’s curvature assumptions, Newton’s method can hit its stride with quadratic convergence. Iteration count is only part of the cost: each step requires solving a linear system. Exploiting sparse structure can reduce work, though fill-in during factorization and the implementation affect the actual cost.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -253,6 +273,66 @@
       "aiNarrative": "The objective pulls a particle downhill. The closer the particle gets to the boundary, the harder the boundary pushes back. The forces balance and it comes to rest. Turn up the pull of the objective a little and wait for it to settle again. These resting places trace the central path.\n\nIn the equations the push comes from a logarithmic barrier. The last resting place makes a useful starting point for the next search. Increase the parameter too slowly and you’ll be stopping all the time. Turn it up too fast and it may take a good many Newton steps just to find the next balance point.\n\nWith m ordinary inequalities and parameter t, exact centering under the book’s assumptions gives an upper bound of m/t on the gap to optimality. In a primal-dual iteration, either side may still be infeasible. Even a tiny surrogate gap needs to be read alongside the primal and dual residuals.",
       "estimatedMinutes": 6,
       "structure": []
+    },
+    {
+      "chapterTitle": "Appendix A: Mathematical tools",
+      "keywords": [
+        "norms",
+        "derivatives",
+        "matrices"
+      ],
+      "inspectionQuestions": [
+        "How do different norms measure distance?",
+        "What does the pseudoinverse provide in least squares?"
+      ],
+      "keySentences": [
+        "Norms on a finite-dimensional space give the same notion of convergence.",
+        "The log-determinant example uses positive-definite matrices.",
+        "The pseudoinverse gives the minimum-norm least-squares solution."
+      ],
+      "aiNarrative": "The same error can be measured by adding absolute differences or by taking the largest one. The appendix compares norms and dual norms, then explains their shared convergence behavior in finite dimensions.\n\nOpen and closed sets, function domains and gradients give the analysis a common language. The log-determinant example works on positive-definite matrices, so the domain is part of the calculation.\n\nThe matrix review moves through eigenvalues, singular values and the pseudoinverse. The latter supplies a minimum-norm least-squares solution. Schur complements help with block matrices, subject to invertibility or the conditions for singular blocks.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix B: Two quadratic functions",
+      "keywords": [
+        "quadratic constraint",
+        "strong duality",
+        "ellipsoid containment"
+      ],
+      "inspectionQuestions": [
+        "When can a nonconvex quadratic problem have strong duality?",
+        "How can one test whether one ellipsoid contains another?"
+      ],
+      "keySentences": [
+        "The stated single-constraint problem has strong duality under strict feasibility.",
+        "The S-procedure turns a particular quadratic implication into a matrix condition.",
+        "The result does not extend automatically to arbitrary numbers of quadratic constraints."
+      ],
+      "aiNarrative": "A quadratic objective with a quadratic constraint need not form a convex problem. For the single-inequality problem studied here, the primal and dual optimal values nevertheless agree when a strictly feasible point exists.\n\nThe S-procedure examines an implication between two quadratic inequalities. It expresses the condition through a matrix and a nonnegative multiplier. The strict-feasibility assumption matters.\n\nOne example asks whether every point of one ellipsoid lies inside another. Under the stated conditions, a matrix test answers that question. The result relies on particular structure and does not automatically carry over to arbitrary numbers of quadratic constraints.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix C: Numerical linear algebra",
+      "keywords": [
+        "matrix structure",
+        "factorization reuse",
+        "sparse fill"
+      ],
+      "inspectionQuestions": [
+        "How does matrix structure change the work of solving equations?",
+        "Why can a sparse matrix have denser factors?"
+      ],
+      "keySentences": [
+        "A matrix factorization can be reused for multiple right-hand sides.",
+        "Cholesky applies to positive-definite matrices; reordering affects sparse fill.",
+        "Operation counts approximate scaling, while implementation and hardware affect time."
+      ],
+      "aiNarrative": "Optimization algorithms often solve linear systems repeatedly. When the matrix stays the same and the right-hand side changes, a factorization can be reused instead of computed from scratch each time.\n\nStructure matters too. The book uses Cholesky factorization for positive-definite matrices. Even a sparse matrix can produce additional nonzero entries in its factors, and the ordering of variables affects that fill.\n\nOperation counts help compare how work grows with size, but caches and implementation affect actual time. The appendix focuses on direct methods and structure, leaving a full treatment of numerical stability, parallelism and iterative methods to other sources.",
+      "structure": [],
+      "estimatedMinutes": 5
     }
   ]
 }

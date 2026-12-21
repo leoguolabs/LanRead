@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL5742702W",
   "title": "Working Effectively with Legacy Code",
-  "edition": "Michael C. Feathers. Prentice Hall PTR, first printing September 2004, copyright 2005. ISBN 0-13-117705-2. Page references follow the 458-page PDF. Add 23 to the printed Arabic page numbers.",
+  "edition": "Michael C. Feathers. Prentice Hall PTR, first printing September 2004, copyright 2005. ISBN 0-13-117705-2.",
   "language": "en",
   "summary": "Suppose you inherit a page generator. You make a fresh one, give it no data and ask for a page. What will come back? In chapter 13 Michael Feathers types four letters into the box we might call the answer key. Lowercase fred. Who’s Fred?\n\nAnyone will do. Feathers is counting on the test to fail. The failure report tells him what the generator actually returned. An empty string. Fine. He changes the expected result to an empty string. Hang on. If you copy a pupil’s answers onto your marking sheet and award full marks, what sort of exam is that?\n\nGive the same pupil the paper again tomorrow. Suppose you’ve just moved a bit of code and now a stray space appears on the page. Yesterday’s test has something to tell you. Whether the space belongs there is a separate conversation. What if yesterday’s answer looked suspicious, too? Keep the test, flag it and find out promptly. Somewhere out there a customer may have built a perfectly good working day around the very quirk you’re itching to fix.\n\nIn the preface Feathers phones a friend on a new assignment. The team, his friend reports, is busy writing legacy code. Fresh off the keyboard? By the author’s working definition, anything without tests qualifies. Of course, sometimes the price of trying out one tiny part is having to wake up half the system. Meet the seam in chapter 4. Then open Part II and look for the chapter heading closest to something you’ve muttered at work today. If it’s the one about feeling overwhelmed, you’re in luck. Chapter 24 considers how to start with a manageable step.",
   "keyPoints": [
@@ -17,7 +17,7 @@
       "keySentences": [
         "Gears and rows of digits fill the cover.",
         "Martin expects customers to change their minds during development.",
-        "Part II sorts problems by predicament and Part III lists techniques alphabetically."
+        "A long method and hard-to-separate dependencies can make safe changes difficult."
       ],
       "keywords": [
         "gears",
@@ -28,9 +28,9 @@
       ],
       "inspectionQuestions": [
         "How much machinery went into the little computer Martin kept for forty years?",
-        "If you can’t get a class to run by itself, where would you look first?"
+        "How can tests help a team split a long method without losing track of its behavior?"
       ],
-      "aiNarrative": "Robert Martin was in sixth grade when his mother ordered him a plastic computer from a catalog. It had three flip-flops and six AND gates. Forty years later, as he wrote the foreword, the Digi-Comp I still had a place on his bookshelf.\n\nTry getting a customer to hold still for that long. Just when the programmers have figured out what somebody wants, that person has a better idea. Martin knows how readily even a good team can make a mess. What interests him is how they manage to tidy up while they keep delivering software.\n\nConsider the contents. Part II reads like a roomful of colleagues airing grievances. One has a method too long to tackle. Another can’t even get hold of the class she needs to test. Pick the complaint you recognize. Once you’ve got a name for a promising technique, the alphabet in Part III starts earning its keep.",
+      "aiNarrative": "Robert Martin was in sixth grade when his mother ordered him a plastic computer from a catalog. It had three flip-flops and six AND gates. Forty years later, as he wrote the foreword, the Digi-Comp I still had a place on his bookshelf.\n\nTry getting a customer to hold still for that long. Just when the programmers have figured out what somebody wants, that person has a better idea. Martin knows how readily even a good team can make a mess. What interests him is how they manage to tidy up while they keep delivering software.\n\nA team may face a method too long to understand, or a class it cannot construct in isolation. Feathers approaches these problems through dependencies and tests: make existing behavior observable, then change the code in small steps while keeping useful feedback.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -52,7 +52,7 @@
         "Feathers bought a compiler. Why did the editor get all his attention?",
         "What good are unit tests that seldom run?"
       ],
-      "aiNarrative": "As a boy Michael Feathers was afraid he’d get hooked on computers. At college he borrowed his roommate’s machine and bought a C compiler. What kept him up late was an extra that came in the package. He could read the source of the Emacs editor.\n\nNow suppose you have to change a stranger’s program by tomorrow and everybody else has to keep working. However elegant the code, how will you find out what changed? At a financial firm the team had something they called unit tests. They made so many trips to the database that hardly anyone bothered to run them often.\n\nThat leaves us with an awkward first move. To change the program with confidence we need tests we’ll run frequently. Getting those tests to run may take a change to the program. The introduction directs us to seams in Chapter 4. By Part III we’ll be counting how much code each technique disturbs before that first test runs.",
+      "aiNarrative": "As a boy Michael Feathers was afraid he’d get hooked on computers. At college he borrowed his roommate’s machine and bought a C compiler. What kept him up late was an extra that came in the package. He could read the source of the Emacs editor.\n\nNow suppose you have to change a stranger’s program by tomorrow and everybody else has to keep working. However elegant the code, how will you find out what changed? At a financial firm the team had something they called unit tests. They made so many trips to the database that hardly anyone bothered to run them often.\n\nThat leaves us with an awkward first move. To change the program with confidence we need tests we’ll run frequently. Getting those tests to run may take a change to the program. Feathers calls a place where behavior can be changed without editing that spot a seam. A seam can let a test replace a dependency that is hard to control. Each technique still has a cost: how much existing code must change before the first test runs?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -74,7 +74,7 @@
         "What occupied the space to the right of the logo yesterday?",
         "Will listeners notice a new method that nobody calls?"
       ],
-      "aiNarrative": "The manager wants the logo moved from the left side of a web page to the right. Next release, it ought to move about. Is that a fix or a feature? Someone who signed a contract might care a great deal. The programmer has two more questions. What was on the right, and what happens to the space on the left?\n\nGive a CD player a new method for replacing the track list. As long as nobody calls it, a listener can’t tell the difference. Hook it to a button and suddenly there’s a display to consider and perhaps a wait after you press.\n\nAlmost the entire strip in Figure 1.1 is gray. New behavior gets a sliver at the right. Someone still has to look after all that gray. And if every little request goes into an existing method to spare a few lines today, imagine the size of the method someone will have to change next year.",
+      "aiNarrative": "The manager wants the logo moved from the left side of a web page to the right. Next release, it ought to move about. Is that a fix or a feature? Someone who signed a contract might care a great deal. The programmer has two more questions. What was on the right, and what happens to the space on the left?\n\nGive a CD player a new method for replacing the track list. As long as nobody calls it, a listener can’t tell the difference. Hook it to a button and suddenly there’s a display to consider and perhaps a wait after you press.\n\nEven when a new feature is small, existing behavior still needs to keep working. Feathers asks three related questions: what must change, how will we know the change is correct, and how will we know it did not break something else? Repeatedly stuffing requirements into one method to avoid touching other code can leave a method that is increasingly difficult to understand and change.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -118,7 +118,7 @@
         "Why does the test need to read a line back when the sales program doesn’t?",
         "Can the correct price in the test tell you whether the screen lit up?"
       ],
-      "aiNarrative": "At the checkout somebody scans item 1. Milk, $3.99. A customer can check that price at a glance. For the person writing a test in another room there’s a catch. Once the sales program has sent that line to the display, it has nothing to show for it.\n\nIn the drawings a particular model of display first gets a class of its own. Bring in a real screen and the test still has no eyes. Then a tiny interface appears. Anyone who can take a line of text can do the job. The fake display takes the line and keeps it for the test to read back later.\n\nThe sales program has no idea that anyone can read the line back. One little object has solved two problems. The code runs without the equipment and the test can inspect the exact message it sent. For evidence that the screen at the counter actually lit up, we’ll need a trip to the counter.",
+      "aiNarrative": "At the checkout somebody scans item 1. Milk, $3.99. A customer can check that price at a glance. For the person writing a test in another room there’s a catch. Once the sales program has sent that line to the display, it has nothing to show for it.\n\nFeathers first separates a particular display model from the sales program, then extracts an interface whose job is to receive a line of text. Both the real screen and a fake can implement it. The fake keeps the line it receives so the test can read and check it later.\n\nThe sales program has no idea that anyone can read the line back. One little object has solved two problems. The code runs without the equipment and the test can inspect the exact message it sent. For evidence that the screen at the counter actually lit up, we’ll need a trip to the counter.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -360,7 +360,7 @@
         "What happens if we ask for a description twice and each request opens a window?",
         "Where can a testing subclass volunteer a symbol on the user’s behalf?"
       ],
-      "aiNarrative": "Click once and up comes another window asking for a symbol. Type it in and eventually some words appear in the account details box. The programmer writing a test goes to the end of the method handling the click. There isn’t so much as a return value to check.\n\nFeathers first gives the command behind the click a name that describes the job. Then he sorts out who asks for a symbol, who turns it into a description and who puts the words in the box. A testing subclass can now volunteer SYM, keep the text it receives and look for a description of a basic account.\n\nOne thing still bothers him. Suppose a method sounds as though it simply fetches a description but opens a window in the bargain. Ask again to double-check and the user has to type twice. The separate display and symbol source in the drawings begin to look quite useful.",
+      "aiNarrative": "Click once and up comes another window asking for a symbol. Type it in and eventually some words appear in the account details box. The programmer writing a test goes to the end of the method handling the click. There isn’t so much as a return value to check.\n\nFeathers first gives the command behind the click a name that describes the job. Then he sorts out who asks for a symbol, who turns it into a description and who puts the words in the box. A testing subclass can now volunteer SYM, keep the text it receives and look for a description of a basic account.\n\nOne thing still bothers Feathers. A method that sounds like it merely fetches a description may also open a window; call it twice to check and the user must enter the symbol twice. Giving display and symbol collection separate objects lets each responsibility stay in its proper place.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -492,7 +492,7 @@
         "If the list tag is there already, what happens on the next trip through?",
         "With a fake sender in place, which library objects does the forwarder still know?"
       ],
-      "aiNarrative": "A message goes through a mailing list and acquires a tag on its subject line. Send it round again. Will it get two? The rule is short enough to remember. Leave an existing tag alone. Finding that rule in a page of calls to a mail library takes a little longer.\n\nIn Figure 15.1 the jobs have found separate homes. Wake up on schedule, fetch the mail, prepare outgoing messages for the list and send them. Give the forwarder a fake sender and we can examine a subject line without delivering mail to anybody. The forwarder still recognizes a message from the library.\n\nFor a small library, a wrapper modeled on its interface might put the whole thing at arm’s length. With a larger one we may have less to move if we follow the work of forwarding first. We can still wrap the few stubborn calls left beside a rule we’d like to test.",
+      "aiNarrative": "A message goes through a mailing list and acquires a tag on its subject line. Send it round again. Will it get two? The rule is short enough to remember. Leave an existing tag alone. Finding that rule in a page of calls to a mail library takes a little longer.\n\nFeathers gives the jobs separate homes. Wake up on schedule, fetch the mail, prepare outgoing messages for the list and send them. Give the forwarder a fake sender and we can examine a subject line without delivering mail to anybody. The forwarder still recognizes a message from the library.\n\nFor a small library, a wrapper modeled on its interface might put the whole thing at arm’s length. With a larger one we may have less to move if we follow the work of forwarding first. We can still wrap the few stubborn calls left beside a rule we’d like to test.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -514,7 +514,7 @@
         "Why can a drawing that helped two people leave a third completely lost?",
         "What could we learn from half an hour of edits that never get saved?"
       ],
-      "aiNarrative": "Figure 16.1 recreates a drawing from the back of a memo. A few lines join scheduling with local, remote and offline work. The two people sitting there figured it out. Stare at the drawing in the book, with the names changed, and your first question might be what on earth those lines mean.\n\nSometimes the most useful move a reader can make is to pick up a pen. Print the listing. Find the first closing brace and work back to its mate. Color the different jobs and count how many values would have to go in and come out if you moved this little piece.\n\nStill puzzled? Feathers will take a copy and spend half an hour pulling it apart. Once you see which pieces insist on traveling together, throw the draft away. When you return to the real code you know where to look, with no obligation to defend a single untested edit.",
+      "aiNarrative": "Two people sketch on the back of a memo, drawing lines between scheduling and local, remote and offline work. The sketch helps them understand each other. Someone who was not there may still need to ask what those lines mean.\n\nSometimes the most useful move a reader can make is to pick up a pen. Print the listing. Find the first closing brace and work back to its mate. Color the different jobs and count how many values would have to go in and come out if you moved this little piece.\n\nStill puzzled? Feathers will take a copy and spend half an hour pulling it apart. Once you see which pieces insist on traveling together, throw the draft away. When you return to the real code you know where to look, with no obligation to defend a single untested edit.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -580,7 +580,7 @@
         "Why look again at a buffer passed to a function that returns nothing?",
         "Must a message go out before we can check its wording?"
       ],
-      "aiNarrative": "A C function has finished its work and returned nothing. Look back at the buffer you handed it. The records inside have changed. With no class in sight and no method to override, there’s already a place for a test to look.\n\nNow a message has to go out with a number, a name and some text. Feathers gives the assembly job a function of its own and starts with an example of what he wants to read. Check the order, spaces and spelling right there. A little code on the outside can take care of sending the result.\n\nSometimes the sequence of actions is the very thing we care about. A loan routine fetches two records and makes an update. Which happened first? A group of function pointers in one structure gives the test a way to keep a running account. Once we see which data and operations travel together, we can consider giving them an object of their own.",
+      "aiNarrative": "A C function has finished its work and returned nothing. The buffer passed to it now contains changed records. With no class in sight and no method to override, there’s already a place for a test to look.\n\nNow a message has to go out with a number, a name and some text. Feathers gives the assembly job a function of its own and starts with an example of what he wants to read. Check the order, spaces and spelling right there. A little code on the outside can take care of sending the result.\n\nSometimes the sequence of actions is the very thing we care about. A loan routine fetches two records and makes an update. Which happened first? A group of function pointers in one structure gives the test a way to keep a running account. Once we see which data and operations travel together, we can consider giving them an object of their own.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -621,10 +621,10 @@
         "job control"
       ],
       "inspectionQuestions": [
-        "If everything inside the circle adds up to a reservation, what should move outside?",
+        "If dates, customers and the base fee belong to a reservation, which work might move elsewhere?",
         "Does a client that pauses a job need to know how the job allocates resources?"
       ],
-      "aiNarrative": "What’s the natural name for those jobs we circled? Reservation. Unfortunately the big, unwieldy class already has it. Feathers moves the circle to the other side. The date, customer and calculation of the base fee stay where they are. A fee calculator can take the amount and add the extra charges.\n\nThe class in charge of a job seems to do everything. But some clients need little more than a way to start, pause and resume the job and ask if it’s running. Give them that narrow interface and it gets easier to imagine a separate controller handling those requests.\n\nThere’s some freedom in the order of the move. Keep the existing methods in view and give away the actual work a piece at a time. Before moving a field, look in subclasses for another with the same name. A previously hidden name can come back into view without a word of protest from the compiler.",
+      "aiNarrative": "Dates, customers and the base fee naturally belong under “reservation.” Unfortunately the big, unwieldy class already has that name. Feathers moves the circle to the other side. The date, customer and calculation of the base fee stay where they are. A fee calculator can take the amount and add the extra charges.\n\nThe class in charge of a job seems to do everything. But some clients need little more than a way to start, pause and resume the job and ask if it’s running. Give them that narrow interface and it gets easier to imagine a separate controller handling those requests.\n\nThere’s some freedom in the order of the move. Keep the existing methods in view and give away the actual work a piece at a time. Before moving a field, look in subclasses for another with the same name. A previously hidden name can come back into view without a word of protest from the compiler.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -778,7 +778,7 @@
         "Why deal with twenty-odd methods just to fill in one field?",
         "After the drawing work moves, what does the renderer still ask the brush to do?"
       ],
-      "aiNarrative": "Filling in a record takes one question at a time. What’s the first value under this name? Yet the request interface in the book declares about twenty-three methods of its own, before we count the inherited ones. Feathers gives a parameter source just that one question. The real one looks up the first value or returns null if there’s none. A test can supply the answer directly.\n\nDrawing presents the difficulty from the other end. The method we want to try belongs to a brush that’s hard to make. Give the job a renderer of its own, complete with points, color matrix and selection. Move the work over and something inside still asks the brush to draw a point.\n\nLook again at Figure 25.1. The renderer now asks an interface that only needs to handle drawing points. The real brush still qualifies. At last a test can leave that awkward brush outside and see which dots the renderer requests.",
+      "aiNarrative": "Filling in a record takes one question at a time. What’s the first value under this name? Yet the request interface in the book declares about twenty-three methods of its own, before we count the inherited ones. Feathers gives a parameter source just that one question. The real one looks up the first value or returns null if there’s none. A test can supply the answer directly.\n\nDrawing presents the difficulty from the other end. The method we want to try belongs to a brush that’s hard to make. Give the job a renderer of its own, complete with points, color matrix and selection. Move the work over and something inside still asks the brush to draw a point.\n\nThe renderer instead depends on an interface that only needs to handle drawing points. The real brush still qualifies. At last a test can leave that awkward brush outside and see which dots the renderer requests.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -844,7 +844,7 @@
         "What if the node already has ancestors and descendants?",
         "A log records both transactions and errors. How much does our first test need?"
       ],
-      "aiNarrative": "There’s an attractive way to make room for a substitute node. Move the data and working methods to a production class and let the interface keep the old name. Most people using nodes can go on as before. Those making nodes need the new name. But if the node sits midway down a hierarchy, look at those parallel columns in the drawings. A separate name for a smaller interface begins to look cheap.\n\nTo compare a paycheck with a sample, Feathers needs to deal with a transaction log. Start with an empty interface and let the real log and a fake implement it. The compiler points out that transactions need somewhere to go. Add that operation. Recording errors? Nobody here has asked for it yet.\n\nA caution for C++ readers follows. A base and derived class might happen to have methods with matching signatures. Introduce virtual dispatch and a call through a base pointer may quietly start reaching the derived method.",
+      "aiNarrative": "To make room for a substitute node, move its data and working methods to a production class and leave the old name with the interface. Most node users can keep their existing name, while code creating a node must use the new implementation. But a node in the middle of an inheritance chain brings its parent and child relationships along, creating parallel hierarchies. A separately named interface containing only what the client needs may be simpler.\n\nTo compare a paycheck with a sample, Feathers needs to deal with a transaction log. Start with an empty interface and let the real log and a fake implement it. The compiler points out that transactions need somewhere to go. Add that operation. Recording errors? Nobody here has asked for it yet.\n\nA caution for C++ readers follows. A base and derived class might happen to have methods with matching signatures. Introduce virtual dispatch and a call through a base pointer may quietly start reaching the derived method.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -910,7 +910,7 @@
         "With the dialog out of the way, can we tell what follows a click on Retry?",
         "Must the whole store share the checkout test’s fake inventory?"
       ],
-      "aiNarrative": "Imagine laying a translucent sheet over a listing of the account class. In Figure 25.6 a few methods disappear under the new sheet. Most of the original is still visible. That’s how Feathers pictures overrides in a testing subclass. Cover more and there’s less you can say about the page underneath.\n\nA transaction check gets stuck on a Windows dialog. Push that job down to a specialized subclass and the test version can run without a window. What follows a real click on Retry needs another check. In C, function pointers can give substitutes a group of database jobs without any subclasses.\n\nA checkout looking up a barcode used to go straight to global inventory. Ask a local getter first and a testing subclass can supply its own stockroom without disturbing anyone else. One more caution comes from the mail forwarder. A fake message may establish that something changed hands yet say nothing about the words on the page.",
+      "aiNarrative": "To test an account class, create a test-specific subclass that overrides only the few methods triggering external dependencies; the remaining methods still run their original implementation. This lets a test bypass hard-to-control operations while exercising the behavior left intact. The more methods it overrides, the less it can establish about the original implementation, so choose the smallest useful set.\n\nA transaction check gets stuck on a Windows dialog. Push that job down to a specialized subclass and the test version can run without a window. What follows a real click on Retry needs another check. In C, function pointers can give substitutes a group of database jobs without any subclasses.\n\nA checkout looking up a barcode used to go straight to global inventory. Ask a local getter first and a testing subclass can supply its own stockroom without disturbing anyone else. One more caution comes from the mail forwarder. A fake message may establish that something changed hands yet say nothing about the words on the page.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -955,28 +955,6 @@
         "The new method can’t see the amount or the total. Why pass only one?"
       ],
       "aiNarrative": "For a reservation under 100, compute the base handling fee. At 100 switch to a premium rate and add a surcharge. Now somebody elsewhere needs that second calculation. Copying a few lines would be quick. Who’ll remember both copies when the rate changes?\n\nFeathers comments out the old lines, names a new method, calls it from the old location and moves the calculation over. The compiler immediately complains about the missing amount and running total. Does the new method really need both? Give it the amount and have it return this one fee. The original method can go right on adding to the total.\n\nBy the glossary’s reckoning, one value in and one out give a coupling count of two. Run the tests and clear away the old comments if they pass. The glossary also offers two sketches worth comparing. One asks what a change could affect. The other asks who uses whom inside a class.",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Index · One method name leads back to a whole change",
-      "keySentences": [
-        "The index offers routes from a familiar difficulty back to an example.",
-        "Reducing duplication can move responsibilities between classes.",
-        "Choose a dependency-breaking technique for the particular testing obstacle."
-      ],
-      "keywords": [
-        "subject index",
-        "duplication",
-        "dependencies",
-        "writeBody",
-        "tests"
-      ],
-      "inspectionQuestions": [
-        "What work moves into the superclass in the write and writeBody examples?",
-        "Why consider how much code must change before the first test runs?"
-      ],
-      "aiNarrative": "Remember the record with the annual salary? Follow the write and writeBody examples to see work move from the employee command into its superclass as duplication is reduced.\n\nWhen unfamiliar code is hard to follow, try changing a copy first. Feathers describes spending half an hour pulling code apart to learn how its pieces fit. The experiment is for understanding, not a patch that has to be kept; discard the copy once it has done its job.\n\nGetting a class into a test harness can be blocked by long parameter lists, hidden dependencies or sprawling chains of headers. The book gathers twenty-four dependency-breaking techniques. Which one will get the first test running while touching only the old code you need to change?",
       "estimatedMinutes": 7,
       "structure": []
     }

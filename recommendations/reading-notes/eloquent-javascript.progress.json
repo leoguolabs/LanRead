@@ -490,13 +490,13 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 36,
+  "readingUnits": 35,
   "guideHashes": {
-    "zh-Hans": "128ba3bf2bd3dcf54c8d784387e2503c8a10530df68822d94e4e57730126f90f",
-    "en": "835e87d0ce17226615f44013c0833682ba4700e2050ce9a40bafdfece7f6eaf9",
-    "ja": "1a80440edd9a238464cbcf694bdf80a1f672adf467f959de86c4fbd80fdf7db6",
-    "ko": "28511f44d23d656c513a608f4a18bd9d52384386369d992ebdd7278ca66c2ef6",
-    "hi": "bca3727b53090829cd26b2968c798559a681c6db18d59bb92f4d70c442a7bd75"
+    "zh-Hans": "294411adb1f7cc78b9f95e265fc8f642bd6f133e9bf7d3a9ac8dc019fc044c0e",
+    "en": "d328f7c99cecb6722727fdd157ce518b2f556cb320be9cf60caccba7b6e14891",
+    "ja": "ca70c76003266455d88bcd8a3c050b901f47c5e1caa5f72127bf8d25c3bfb0c3",
+    "ko": "f7be6055708bca736fa493f06257a1cbc93ce72d0a9bf4cf7e6e56c78e214515",
+    "hi": "91986cb2472b6506ab56b6e2701a2e537cecf785e37669a1035450e0147dab10"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 180 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
@@ -506,6 +506,23 @@
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Rephrased source-page references while preserving the examples. Local only.",
     "2026-12-15: Rephrased source-page references while preserving the original examples. Local only.",
-    "2026-12-15: Replaced index and spelling details with a five-language synthesis of the squirrel journal, correlation and work lists in routing and filling. Local only."
-  ]
+    "2026-12-15: Replaced index and spelling details with a five-language synthesis of the squirrel journal, correlation and work lists in routing and filling. Local only.",
+    "2026-12-20: Rechecked 35 five-language units against prior fourth-edition notes, clarified closure, UTF-16 and game timing conditions and removed identified reader instructions. Added author Marijn Haverbeke’s attributed CC BY-NC 3.0 fourth-edition overview. Old 36th unit was an artificial synthesis; current 35 include introduction, 21 chapters and selected exercise hints, not a complete hint-by-hint inventory. Author website confirms book-text license; code MIT and image rights distinct. Local API/hashes verified; independent native-speaker review, complete exercise coverage and code execution remain unverified; no remote deployment.",
+    "2026-12-21: Reviewed all 35 units in five languages against existing fourth-edition full reading notes; added concrete language, browser and Node examples and cross-checked changes. Author-sourced overview checked. Local API, structure and hashes passed. No new full reread."
+  ],
+  "completionStatus": "partial-exercise-coverage-and-review-outstanding",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "edition": "作者官网2024在线第四版；纸本额外章节未读",
+    "exerciseReview": "官网1–21章练习题面已逐项核对，选择补充关键理解，并未将全部练习逐题展开。",
+    "limitations": "未逐图逐段核对、未运行全书代码、未独立母语审校；官网动态内容与曾读PDF未逐字对照。18章表单静态截图差异未解释，21章error/err代码不一致；相关具体细节不在当前指南中。",
+    "guideHashes": {
+      "zh-Hans": "a143c11f60ab5cbc73e3bf33990316ab96023800963b2ba29fd40dddfbbed2e4",
+      "en": "7a61ea7cc80f1ce814fe71910015a037a54b82911da7f1a346cb0af9dcd40f66",
+      "ja": "6cc33ef69b7fca8399780576f9420015c48e38f6899f49bce5abd0a383cfeece",
+      "ko": "3b6ffe612d8f4405135970c7b95a948f9f17355be3fe9481f88586f14d441fea",
+      "hi": "1c22091ba264c145575addb059a4adc7f601ee60fea00520c2c5fc3a1968dbac"
+    },
+    "deployment": "仅本地，未远程部署"
+  }
 }

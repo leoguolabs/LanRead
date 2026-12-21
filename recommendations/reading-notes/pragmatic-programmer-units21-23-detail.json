@@ -1,0 +1,166 @@
+{
+  "zh-Hans": {
+    "21": {
+      "chapterTitle": "附录A · 书堆底下快压出钻石了",
+      "keySentences": [
+        "本附录把学会、期刊、书和网上资源按不同用途列出。",
+        "加入专业组织、参加会议或专题小组，可以和同行交换经验。",
+        "网上资料会随时间变化，链接和工具仍需核对。"
+      ],
+      "keywords": [
+        "专业学会",
+        "行业周报",
+        "设计模式",
+        "WikiWikiWeb",
+        "参考文献"
+      ],
+      "inspectionQuestions": [
+        "既然行业周报多是改写的企业消息，两位作者为什么还读？",
+        "选择一本技术书或一个在线资源时，怎样判断它能否解答眼下的问题？"
+      ],
+      "aiNarrative": "旧杂志舍不得扔，一直往上摞，最底下的眼看要给压成钻石了。两位作者拿自己的书架开了句玩笑，才说该挑哪几本留下。连满是公司通稿的行业周报他们也看，想知道谁跟谁刚结了盟，又有谁散了伙，倒很合适。\n\n团队管理的书单里有布鲁克斯的《人月神话》，设计难题的部分收录了四人帮的二十三个模式。作者还关注 WikiWikiWeb，那里既有模式讨论，也有人们共同编辑文章的实验。\n\n附录还列出网上资料。作者提醒，网址会过期，资料和工具也可能随时间变化。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "23": {
+      "chapterTitle": "附录B · 候补的乘客还想登机吗",
+      "keySentences": [
+        "满座和出现空位可以分别通知关心它们的人。",
+        "同时占着栈空间的调用数取决于递归走了多深。",
+        "窗口可以把面积和重叠判断交给自己持有的形状对象。"
+      ],
+      "keywords": [
+        "候补通知",
+        "共享队列",
+        "递归深度",
+        "委托",
+        "四点谜题"
+      ],
+      "inspectionQuestions": [
+        "有了空位，为什么不一定要立刻把候补乘客加上去？",
+        "一百万个节点，打印时怎么只算了大约二十一份缓冲区？"
+      ],
+      "aiNarrative": "等了好久的航班空出一个座位，乘客也许已经另作打算。原来的程序见空就补，参考解把消息先送出来。有的人照旧自动补位，有的人由客服打个电话问一声。统计满座航班的报表另订一份通知，也省得每次花几小时从头翻记录。\n\n打印一棵有百万个节点的平衡二叉树，每进一层就留一千字节。按书中约二十层估算，再加叶子下面那次空调用，忽略别的栈开销，最深处约用两万一千字节。若一路传下同一块缓冲区，单是这部分便只需一千字节。\n\n四点谜题的解法出人意料。左边那条线越过左上点，底边也伸过右下点，两端一连，斜线正好经过右上点。盯了半天的正方形，原来可以藏在三角形里。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "21": {
+      "chapterTitle": "Appendix A · Diamonds at the Bottom of the Pile",
+      "keySentences": [
+        "The authors make quite different uses of journals, societies, books, and online discussions.",
+        "Professional societies, conferences, and special-interest groups offer places to exchange experience with peers.",
+        "Online addresses and tools can change, so their current availability needs checking."
+      ],
+      "keywords": [
+        "professional societies",
+        "trade weeklies",
+        "design patterns",
+        "WikiWikiWeb",
+        "bibliography"
+      ],
+      "inspectionQuestions": [
+        "Why read trade papers full of rewritten press releases?",
+        "How would you choose a technical book or online resource for the problem in front of you?"
+      ],
+      "aiNarrative": "Keep enough back issues of magazines and the pressure on the bottom ones ought to turn them into diamonds. After a joke at the expense of their own shelves, the authors get down to choosing what to keep. Even a trade weekly full of recycled press releases is handy for finding out who’s just teamed up and who’s split up.\n\nThe list includes Fred Brooks’s The Mythical Man-Month for team management and the Gang of Four’s 23 patterns for design problems. On WikiWikiWeb the authors follow discussions of patterns and watch many people edit the same pages.\n\nThe appendix also lists online resources. The authors warn that addresses can become outdated, and resources and tools can change.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "21": {
+      "chapterTitle": "付録A · 雑誌の山の下にダイヤモンド",
+      "keySentences": [
+        "学会、雑誌、書籍、ネット上の議論と、使い道ごとに選択肢が並ぶ。",
+        "学会や会議、専門分野の集まりでは、同業者と経験を交換できる。",
+        "オンライン資料のアドレスや道具は変わるため、今も使えるか確かめたい。"
+      ],
+      "keywords": [
+        "専門学会",
+        "業界週刊紙",
+        "デザインパターン",
+        "WikiWikiWeb",
+        "参考文献"
+      ],
+      "inspectionQuestions": [
+        "企業発表の焼き直しが多い業界紙を、二人は何のために読むのか？",
+        "技術書やオンライン資料を、目の前の疑問に合わせてどう選ぶ？"
+      ],
+      "aiNarrative": "古い雑誌を捨てられずに積み上げていると、一番下のほうは重みでそろそろダイヤモンドになりそうだ。自分たちの本棚をひとしきり笑ってから、二人は何を残すかを考える。企業の発表を書き直したような記事ばかりの業界紙も、どことどこが手を組み、どこが手を切ったかを知るには役に立つ。\n\nチーム運営の書籍にはブルックスの『人月の神話』、設計の資料には四人組の23のパターンがある。WikiWikiWebでは、パターンの議論と多くの人が同じページを編集する実験に著者たちは注目した。\n\n付録にはオンライン資料も並ぶ。著者たちはアドレスが古くなり、資料や道具が変わることもあると注意している。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "23": {
+      "chapterTitle": "付録B · 空席を待っていた人はまだ乗りたいだろうか",
+      "keySentences": [
+        "満席になった知らせと空席ができた知らせは別々に購読できる。",
+        "同時にスタックを使う呼び出しの数は再帰の深さで決まる。",
+        "ウィンドウは自分が持つ図形に面積や重なりの判定を任せられる。"
+      ],
+      "keywords": [
+        "空席通知",
+        "共有キュー",
+        "再帰の深さ",
+        "委譲",
+        "四点のパズル"
+      ],
+      "inspectionQuestions": [
+        "空席ができたとき、候補の乗客によっては電話で確かめるのはなぜ？",
+        "百万個の節を印刷するとき、バッファーを約21個分と見積もる根拠は何か？"
+      ],
+      "aiNarrative": "ようやく一席空いた頃には、待っていた人は別の旅程を組んだかもしれない。元の仕組みではすぐに席を埋めた。解答例ではまず空席を知らせる。そのまま自動で席を割り当てる場合も、係が電話で確かめる場合もある。満席の通知を別に受け取れば、集計のたびに何時間も記録を調べ直さずに済む。\n\n百万個の節を持つ平衡二分木を印刷する例では、呼び出すたびに千バイトのバッファーを取る。約二十段と見積もり、葉の下で空の子を調べる一回を足す。ほかのスタック使用分を除いて、最深部で約二万一千バイト。同じバッファーを引数で渡せば、バッファーの分は千バイトだけでいい。\n\n四点のパズルには意外な解き方がある。左の辺は左上の点を越えて上へ、底辺は右下の点を越えて右へ延ばす。両端を結ぶ斜めの線が右上の点を通る。じっと見つめていた正方形は、三角形の中にすっぽり収まる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "21": {
+      "chapterTitle": "부록 A · 잡지 더미 밑에서 다이아몬드가 나올라",
+      "keySentences": [
+        "학회와 잡지, 책, 온라인 토론을 쓰임새에 따라 골라 소개한다.",
+        "전문 학회와 학술 모임, 관심 분야 모임은 동료들과 경험을 나눌 기회를 준다.",
+        "온라인 자료의 주소와 도구는 바뀔 수 있으니 지금도 쓸 수 있는지 확인해야 한다."
+      ],
+      "keywords": [
+        "전문 학회",
+        "업계 주간지",
+        "디자인 패턴",
+        "위키위키웹",
+        "참고 문헌"
+      ],
+      "inspectionQuestions": [
+        "기업 보도 자료를 고쳐 쓴 기사가 많다면서 두 사람은 왜 업계 주간지를 읽을까?",
+        "기술 서적이나 온라인 자료가 지금 풀려는 문제에 도움이 되는지 어떻게 고를까?"
+      ],
+      "aiNarrative": "지난 잡지를 차마 못 버리고 쌓아 두다 보면 맨 밑에 깔린 건 짓눌리다 못해 다이아몬드가 될 지경이다. 자기네 책장부터 한 번 놀리고 나서 두 사람은 무엇을 남길지 얘기한다. 기업 보도 자료를 다시 쓴 기사로 가득한 업계 주간지도 누가 누구랑 손을 잡고 또 헤어졌는지 알기엔 꽤 쓸 만하다.\n\n팀 운영에 관한 책으로 프레드 브룩스의 《맨먼스 미신》이, 설계 자료로 네 저자의 스물세 가지 패턴이 나온다. 두 저자는 위키위키웹의 패턴 논의와 여러 사람이 한 글을 고치는 실험에도 주목했다.\n\n부록에는 온라인 자료도 나온다. 저자들은 주소가 오래되고 자료와 도구도 바뀔 수 있다고 알린다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "21": {
+      "chapterTitle": "परिशिष्ट A · पत्रिकाओं के ढेर तले हीरे",
+      "keySentences": [
+        "संस्थाओं, पत्रिकाओं, किताबों और ऑनलाइन चर्चाओं का अलग-अलग उपयोग बताया है।",
+        "पेशेवर संस्थाएँ, सम्मेलन और विशेष रुचि वाले समूह साथियों से अनुभव बाँटने की जगह दे सकते हैं।",
+        "ऑनलाइन पते और औज़ार समय के साथ बदल सकते हैं; उनका आज उपलब्ध होना जाँचना होगा।"
+      ],
+      "keywords": [
+        "पेशेवर संस्थाएँ",
+        "साप्ताहिक पत्र",
+        "डिज़ाइन पैटर्न",
+        "विकीविकीवेब",
+        "ग्रंथ सूची"
+      ],
+      "inspectionQuestions": [
+        "कंपनियों की जारी ख़बरों से भरे साप्ताहिक पत्र भी दोनों क्यों पढ़ते थे?",
+        "तकनीकी किताब या ऑनलाइन स्रोत चुनते वक़्त कैसे तय करेंगे कि वह आपके सवाल में काम आएगा?"
+      ],
+      "aiNarrative": "पुरानी पत्रिकाएँ फेंकने को जी न चाहे और रखे जाएँ तो सबसे नीचे वाली अब तक दबकर हीरा बन रही होंगी। अपनी अलमारी का थोड़ा मज़ाक़ उड़ाकर दोनों लेखक चुनते हैं कि क्या रखें। कंपनियों की जारी ख़बरें घुमा-फिराकर छापने वाले साप्ताहिक पत्र से भी ख़ूब पता चलता है कि किसने किससे हाथ मिलाया और कौन अलग हो गया।\n\nटीम चलाने की पुस्तकों में फ़्रेड ब्रूक्स की द मिथिकल मैन-मंथ है और डिज़ाइन सामग्री में चार लेखकों के 23 पैटर्न। लेखक विकीविकीवेब पर पैटर्न की चर्चा और एक पन्ने पर कई लोगों के मिलकर लिखने के प्रयोग को भी देखते हैं।\n\nपरिशिष्ट में ऑनलाइन स्रोत भी हैं। लेखक याद दिलाते हैं कि पते पुराने पड़ सकते हैं और स्रोत व औज़ार समय के साथ बदल सकते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

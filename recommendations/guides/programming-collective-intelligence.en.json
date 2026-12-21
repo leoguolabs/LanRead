@@ -4,7 +4,7 @@
   "title": "Programming Collective Intelligence",
   "language": "en",
   "edition": "Toby Segaran, Programming Collective Intelligence, first edition (2007), ISBN 9780596529321",
-  "summary": "A film rating, a saved bookmark, a click on a search result: each action is ordinary on its own. Together, they can help the next person find something useful. Toby Segaran uses those familiar moments to build a hands-on introduction to recommendations, search, classification, and prediction.\n\nThe journey goes beyond a list of algorithms. The Glass family must coordinate flights from different cities, blogs gather into branches according to the words they use, and a news article can carry several themes at once. Each example asks what becomes visible when human activity is turned into data—and what can disappear in the process.\n\nThe book reflects the technology of 2007. Its Python examples and historical web interfaces illuminate the ideas, but need checking before practical reuse. Every model remains bounded by its data, features, and evaluation.",
+  "summary": "Can movie ratings help someone find a film they might enjoy? Can the words used by a group of blogs reveal which ones belong together? In his review of Toby Segaran's Programming Collective Intelligence, Doug Hellmann describes a book that uses Python to turn contributions from many people into recommendations, classifications, and predictions.\n\nA movie recommender begins by finding people with similar tastes, then compares recommendations based on users with those based on items. Blogs are grouped by their words. A search example combines page content, links, and clicks to rank results. A flight-scheduling problem introduces optimization, alongside the limits of different approaches.\n\nDocument filtering, decision trees, and price models tackle other questions. What features can a program draw from an article? How can known outcomes help build classification rules? How might nearby examples help estimate a price? Later examples explore nonlinear classification, themes in news, and programs represented as trees that can be changed and tested. The closing survey revisits the techniques with fresh examples.\n\nHellmann likes the way Segaran builds Python examples gradually and finds the exercises useful for exploring further. He describes the mathematical explanations as clear and the book as dense but enjoyable. He also finds some variable names and parts of the code presentation less clear, making certain examples harder to follow.\n\nThe review was written in 2007. Its software and website APIs belong to that period and may no longer work as described.\n\nTranslated and adapted from Doug Hellmann's review, shared under the same license: https://doughellmann.com/posts/book-review-programming-collective-intelligence/. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/",
   "keyPoints": [
     "Turn ratings, clicks, and text into comparable observations before looking for patterns.",
     "Similarity measures, features, and cost functions shape the answers a system can produce.",
@@ -49,7 +49,7 @@
         "Ratings from more similar critics receive more weight.",
         "Precomputed item similarities can make recommendations faster."
       ],
-      "aiNarrative": "Toby wants a film to watch, and a handful of critics have already rated several titles. The chapter compares their shared ratings using distance and Pearson correlation, then lets the critics whose tastes resemble Toby’s contribute more to his predicted scores.\n\nTurn the table around and the question changes: which films are liked by similar people? Item similarities can be calculated ahead of time. Bookmark data and MovieLens show how a recommendation engine can be fed by larger collections of behavior.\n\nThe measures do not mean the same thing, and sparse ratings can leave little overlap to compare. The del.icio.us API is a historical example; the code and service should not be assumed to work unchanged today.",
+      "aiNarrative": "Toby wants a film to watch, and a handful of critics have already rated several titles. The chapter compares their shared ratings using distance and Pearson correlation, then lets the critics whose tastes resemble Toby’s contribute more to his predicted scores. This user-based example uses only critics with positive similarity. For each candidate film, it divides their weighted ratings by the sum of those critics’ similarities.\n\nTurn the table around and the question changes: which films are liked by similar people? Item similarities can be calculated ahead of time. Bookmark data and MovieLens show how a recommendation engine can be fed by larger collections of behavior.\n\nThe measures do not mean the same thing, and sparse ratings can leave little overlap to compare. The del.icio.us API is a historical example; the code and service should not be assumed to work unchanged today. The book’s distance illustration takes the square root of the squared differences, but its example code does not; the two formulas can produce different values.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -69,7 +69,7 @@
         "K-means needs a chosen number of groups and depends on its starting points.",
         "Multidimensional scaling approximates relationships in fewer dimensions."
       ],
-      "aiNarrative": "Collect words from blog feeds and arrange their counts in a table: each row is a blog, each column a word. A tree can bring search-engine blogs together, although writing style or the day’s sample can also create misleading neighbors.\n\nHierarchical clustering builds a nested family of groups. K-means starts with a fixed number of centers and repeatedly assigns each blog to its nearest center. A second example groups desired possessions by overlap among the people who want them.\n\nFinally, multidimensional scaling places the items on a flat page while trying to preserve their original distances. The picture makes structure easier to see, but compression loses information and the result depends on the distance measure.",
+      "aiNarrative": "Collect words from blog feeds and arrange their counts in a table: each row is a blog, each column a word. A tree can bring search-engine blogs together, although writing style or the day’s sample can also create misleading neighbors.\n\nHierarchical clustering builds a nested family of groups. K-means starts with a fixed number of centers and assigns each blog to its nearest center, then updates the centers from the groups’ means and repeats. A second example groups desired possessions by overlap among the people who want them.\n\nFinally, multidimensional scaling places the items on a flat page while trying to preserve their original distances. The picture makes structure easier to see, but compression loses information and the result depends on the distance measure.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -129,7 +129,7 @@
         "Smoothing tempers extreme estimates from rare words.",
         "A threshold can leave uncertain cases undecided."
       ],
-      "aiNarrative": "A rigid spam rule can catch the wrong person: some people write in capitals, while others discuss medicines for work. Instead, the classifier learns from examples its user labels.\n\nNaive Bayes combines the evidence associated with words and categories. An assumed starting probability keeps a single encounter from producing absolute certainty. The chapter also explains the simplifying independence assumption: words often do appear together for a reason.\n\nAn RSS example separates Python the snake from the language and the comedy troupe, then experiments with titles, word pairs, and publishers. Different thresholds reflect different costs of mistakes; old service interfaces and code should be checked before use.",
+      "aiNarrative": "A rigid spam rule can catch the wrong person: some people write in capitals, while others discuss medicines for work. Instead, the classifier learns from examples its user labels.\n\nNaive Bayes combines the evidence associated with words and categories. An assumed starting probability keeps a single encounter from producing absolute certainty. Naive Bayes assumes words are conditionally independent given the category, an assumption that real text may not satisfy.\n\nAn RSS example separates Python the snake from the language and the comedy troupe, then experiments with titles, word pairs, and publishers. Different thresholds reflect different costs of mistakes; old service interfaces and code should be checked before use.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -141,7 +141,7 @@
         "missing data"
       ],
       "inspectionQuestions": [
-        "Which trial users might choose a paid service?",
+        "Which visitor details does the decision tree use to divide trial users?",
         "Why prune a tree that fits its training examples?"
       ],
       "keySentences": [
@@ -149,7 +149,7 @@
         "Pruning can reduce reliance on accidental details.",
         "Missing information calls for an explicit treatment."
       ],
-      "aiNarrative": "A site records where trial users came from, how many pages they viewed, whether they read the FAQ, and what service they chose. A decision tree tries possible questions and puts useful divisions near the top.\n\nFollow a branch and you can see how the model reached its answer. Yet a tree that keeps splitting can memorize quirks in a small sample. Pruning folds weak branches back together to reduce that apparent certainty.\n\nHouse-price and website-rating examples extend the idea to numerical outcomes and missing fields. These are associations in particular data, not evidence of universal causes; the first-edition implementation also deserves scrutiny.",
+      "aiNarrative": "A site records where trial users came from, how many pages they viewed, whether they read the FAQ, and what service they chose. A decision tree tries possible questions and puts useful divisions near the top.\n\nThe branches show how the model reached its answer. Yet a tree that keeps splitting can memorize quirks in a small sample. Pruning folds weak branches back together to reduce that apparent certainty.\n\nHouse-price and website-rating examples extend the idea to numerical outcomes and missing fields. These are associations in particular data, not evidence of universal causes; the first-edition implementation also deserves scrutiny.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -209,7 +209,7 @@
         "Non-negative factorization approximates data using features and weights.",
         "The resulting patterns still need interpretation."
       ],
-      "aiNarrative": "News articles become a matrix of word counts. Clustering can place similar reports together, but a story may cover politics, a place, and an economic event at once; assigning it to just one bucket can miss that overlap.\n\nNon-negative matrix factorization approximates the large table with two smaller ones: word weights for each feature and feature weights for each article. Election stories provide a recognizable pattern, while an isolated story may fit none of the discovered themes particularly well.\n\nThe chapter also applies the method to stock trading volumes, looking for patterns affecting one or several companies. A pattern can suggest a date to investigate; it cannot by itself establish the event’s cause or predict an investment return.",
+      "aiNarrative": "News articles become a matrix of word counts. Clustering can place similar reports together, but a story may cover politics, a place, and an economic event at once; assigning it to just one bucket can miss that overlap.\n\nNon-negative matrix factorization approximates the large table with two smaller ones: word weights for each feature and feature weights for each article. Election stories provide a recognizable pattern, while an isolated story may fit none of the discovered themes particularly well.\n\nThe chapter also applies the method to stock trading volumes, looking for patterns affecting one or several companies. A pattern can suggest a date to investigate; it cannot by itself prove that an event caused the change in trading volume or predict an investment return.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -229,7 +229,7 @@
         "Mutation and crossover produce candidates selected by a fitness measure.",
         "Diversity helps exploration but does not guarantee an optimum."
       ],
-      "aiNarrative": "A small program becomes a tree: test whether x is greater than 3, then return either y+5 or y−2. Branches can be replaced or exchanged, giving randomly generated programs a way to vary across generations.\n\nThe first challenge asks them to recover a hidden formula from input-output examples. An evolved tree can fit every example yet express the answer far more awkwardly than a human would. Correctness and simplicity are separate questions.\n\nThe second challenge is Grid War, where pieces chase each other and repeating a direction loses the game. Programs play tournaments and successful ones reproduce, but opponents evolve too: last generation’s champion is not guaranteed to remain one.",
+      "aiNarrative": "A small program becomes a tree: test whether x is greater than 3, then return either y+5 or y−2. Branches can be replaced or exchanged, giving randomly generated programs a way to vary across generations.\n\nThe first challenge asks them to recover a hidden formula from input-output examples. An evolved tree can fit every example yet express the answer far more awkwardly than a human would. Correctness and simplicity are separate questions. Fitting the given examples does not guarantee correct answers for unseen inputs.\n\nThe second challenge is Grid War, where pieces chase each other and repeating a direction loses the game. Programs play tournaments and successful ones reproduce, but opponents evolve too: last generation’s champion is not guaranteed to remain one.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -249,7 +249,7 @@
         "Methods differ in interpretability, computation, and updating.",
         "Every model is limited by its training examples and representation."
       ],
-      "aiNarrative": "The final chapter lays the methods side by side. A Bayesian classifier accumulates evidence from features, a decision tree exposes its questions, and neural networks and support-vector machines can represent more complicated relationships.\n\nFruit, basketball players, and camera prices bring the comparisons back to concrete cases. A tree may confidently call a huge unfamiliar object an apple; a nearest-neighbor estimate changes when the scale or number of neighbors changes.\n\nClustering, scaling, and matrix factorization explore unlabeled data, while optimization searches for a low-cost solution. The useful starting question is what you need: an explainable decision, a numerical prediction, or a first look at hidden structure?",
+      "aiNarrative": "The final chapter lays the methods side by side. A Bayesian classifier accumulates evidence from features, a decision tree exposes its questions, and neural networks and support-vector machines can represent more complicated relationships. A decision tree shows its path of splits, while neural-network weights are usually harder to interpret.\n\nFruit, basketball players, and camera prices bring the comparisons back to concrete cases. A tree may confidently call a huge unfamiliar object an apple; a nearest-neighbor estimate changes when the scale or number of neighbors changes.\n\nClustering, multidimensional scaling, and matrix factorization explore unlabeled data, while optimization searches for a low-cost solution. The useful starting question is what you need: an explainable decision, a numerical prediction, or a first look at hidden structure?",
       "structure": [],
       "estimatedMinutes": 5
     }

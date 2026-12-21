@@ -7,8 +7,8 @@
   "editionReference": "https://namdu.uz/media/Books/pdf/2024/06/30/NamDU-ARM-9044-CODE.pdf",
   "status": "published-locally-and-verified",
   "readingCoverage": {
-    "complete": false,
-    "method": "顺读前言、25章正文、致谢及索引文字，抽看12处关键电路及编码图；其他图表、公式和程序未逐项核验。提取文本遗漏部分符号，关键历史与技术更正见阅读笔记。",
+    "complete": true,
+    "method": "顺读前言、25章正文、致谢及索引文字，抽看12处关键电路及编码图；其他图表、公式和程序未逐项核验。提取文本遗漏部分符号，关键历史与技术更正见阅读笔记。 2026-12-21 对同版PDF 1–400页逐页目视补看图表，见 code-petzold-2000-in-progress.md；未逐格独立复算表格或执行代码。",
     "notesFile": "code-petzold-2000-in-progress.md"
   },
   "sourceRetained": false,
@@ -22,5 +22,17 @@
   ],
   "readingUnits": 25,
   "unitGrouping": "按第一版25章对应，五语导读已本地入库并验证。",
-  "verification": "五语导读、125章页面及详情和下载接口 SHA-256 校验通过；未远程部署，未进行独立母语审校。"
+  "verification": "五语导读、125章页面及详情和下载接口 SHA-256 校验通过；未远程部署，未进行独立母语审校。",
+  "guideHashes": {
+    "en": "be3ad259c3c579882475d521e072a1bc36a2b7a794fe185766c9c0a63e54f67d",
+    "hi": "8163ee290751f535c6df2d50e5362e0be26b758360f9501cbc02893fab429640",
+    "ja": "b8c96f26d5d15ee01c508fccdcc6e2cd0c5c6008cd8f30d2145b73bbe9be7f23",
+    "ko": "228b528eacc1aedbe19d4d245320be9a795acec4c471394c43537ea6cc9cb46c",
+    "zh-Hans": "0e178f08de9915ab41a5158078657845345d762d4b3ed96fd0c181a246ea7929"
+  },
+  "editorialUpdates": [
+    "2026-12-20: Replaced self-written overview with separately attributed Tyler Cipriani review under CC BY-SA 4.0, review edition unspecified. Reviewed five-language 25 units against prior notes and corrected identified detail and wording gaps; verified local API. Candidate original edition figures, subscripts, formulas and source distribution rights remain incompletely verified.",
+    "2026-12-21: Reviewed all 25 five-language units against existing complete reading notes, refined circuits, storage and examples and cross-checked changes. Existing credited review verified. Local API, structure and hashes passed; no new full reread.",
+    "2026-12-21: Visually read all 400 pages of the 2000-edition scan including diagrams, supplementing existing full text and five-language review. Revalidated current 25 units and hashes via local API; no independent program or circuit execution."
+  ]
 }

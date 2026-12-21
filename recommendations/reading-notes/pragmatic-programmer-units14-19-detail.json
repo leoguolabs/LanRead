@@ -1,0 +1,232 @@
+{
+  "zh-Hans": {
+    "14": {
+      "chapterTitle": "第6章 · 屏幕亮了，哪一句起的作用",
+      "keySentences": [
+        "接口没有答应的行为可能随下次升级消失。",
+        "增长阶相同的算法，实际耗时仍可能相差很大。",
+        "重构时先备好回归测试，每一步尽量只改一件事。"
+      ],
+      "keywords": [
+        "偶然成功",
+        "大 O 记号",
+        "基数排序",
+        "交换空间",
+        "重构"
+      ],
+      "inspectionQuestions": [
+        "弗雷德终于画出了东西，为什么反而不敢删掉多余的调用？",
+        "作者的奔腾电脑排到七百多万个数时，哪项条件变了？"
+      ],
+      "aiNarrative": "弗雷德想让屏幕画出点东西，于是画一次，催它刷新，再换种方式叫它重画。画面终于出现了，他却不敢删掉那些自己不明白作用的调用。隔了几周再出问题，他连当初为什么能画出来都讲不清。\n\n觉得程序够快也可能只因试过的数据太少。大 O 记号让人估一估规模变大时工作量会怎么长，却没写明桌上这台机器有多少内存。作者用一台配了 64 MB 内存的奔腾电脑测基数排序，数据超过七百万个数后用上了交换空间，速度陡然掉下来。\n\n知道哪里碍事，才好修剪。作者偏爱拿园子比软件，昨天栽得恰到好处的两株，今天可能已经互相遮光。移开一株，先跑一遍测试。若还想添点新功能，留待下一趟。\n\n大 O 描述的是输入变大时的增长上界，通常不计常数和低阶项；它也可以用来估算空间。数据少的时候，简单办法未必比理论上增长更慢的办法吃亏。换几种数据规模和分布，在实际环境里量一量，才知道瓶颈在哪里。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "第8章 · 一百万种输入，只漏一种就够了",
+      "keySentences": [
+        "测试模块如何合作，也要看真实用户能否完成手头的事。",
+        "人为构造的数据可以专门挑平常很少碰到的边界。",
+        "人发现过一次的缺陷，下一回应有测试替他守着。"
+      ],
+      "keywords": [
+        "状态覆盖",
+        "集成测试",
+        "合成数据",
+        "可用性",
+        "回归测试"
+      ],
+      "inspectionQuestions": [
+        "每一行都运行过了，哪对整数仍然可能让程序出错？",
+        "模拟自然现象的画面每次都不同，还能逐像素验收吗？"
+      ],
+      "aiNarrative": "书里有个三行函数，接收两个从零到九百九十九之间的整数，用第一个数除以两数之和。普通输入可能跑过每一行，却仍漏掉两个数都是零的情况。\n\n一百万种搭配里，只有两个数都是零时分母才为零。作者还提出检验测试本身：在另存的程序副本里故意放回已知错误，看测试能否发现。\n\n安迪做过一个模拟自然现象的图形系统，每次画面都该略有不同。拿上次存的图逐点比对，正确的结果也会被判错。自动化要连结果一起判，判不了的地方，就得给人留出认真看的时间。\n\n测试不只问一段代码能不能算对，还要看几个部件合起来能否完成用户的工作。资源不够、系统承受负载或从故障中恢复时会怎样，也需要安排测试。把用户做过的真实操作和专门构造的难题都放进来，各有机会揪出不同的毛病。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "14": {
+      "chapterTitle": "Chapter 6 · Which Call Made the Picture Appear?",
+      "keySentences": [
+        "Behavior outside the promises of an interface can change at the next upgrade.",
+        "Algorithms with the same order of growth can take quite different times.",
+        "Regression tests let you check the effect of each small change during refactoring."
+      ],
+      "keywords": [
+        "accidental success",
+        "Big O",
+        "radix sort",
+        "swapping",
+        "refactoring"
+      ],
+      "inspectionQuestions": [
+        "Why is Fred afraid to remove any of the calls now that his drawing finally appears?",
+        "What happened to the authors’ Pentium at around seven million numbers?"
+      ],
+      "aiNarrative": "Fred wants something to appear on the screen. He draws, asks the screen to refresh, then tries another call to make it redraw. The picture appears, but he dares not remove calls he does not understand. A few weeks later the code breaks and he cannot explain why it ever worked.\n\nA program can also seem fast simply because you haven’t given it enough work yet. Big O notation helps estimate how the work grows with the input. It says nothing about how much memory your machine has. The authors timed a radix sort on a Pentium with 64 MB of memory. Beyond seven million numbers, the machine started swapping and performance fell sharply.\n\nOnce you know what’s getting in the way, you can start pruning. The authors like gardening as a model for software work. Two plants that fitted beautifully last year may now shade each other. Move one. Run the tests. Save any new features for another pass.\n\nBig O describes an upper bound on growth as input increases, usually leaving out constants and lower-order terms. It can describe space as well as time. On a small input, a simpler method may still be faster. Try different sizes and distributions in the real environment before deciding where the bottleneck lies.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "Chapter 8 · One Pair in a Million",
+      "keySentences": [
+        "A test plan has to cover both cooperation between modules and the work users actually do.",
+        "Deliberately chosen inputs can expose a boundary that everyday data rarely reaches.",
+        "A bug found by a person deserves a test that will catch it next time."
+      ],
+      "keywords": [
+        "state coverage",
+        "integration tests",
+        "synthetic data",
+        "usability",
+        "regression tests"
+      ],
+      "inspectionQuestions": [
+        "Which two integers can still trip up a function after every line has run?",
+        "Can you compare pictures pixel by pixel when a simulation should look different every time?"
+      ],
+      "aiNarrative": "A three-line function accepts two integers from zero through 999 and divides the first by their sum. An ordinary pair can run every line while missing the case where both values are zero.\n\nOf the million possible pairs, only two zeros make the denominator zero. The authors also check the test itself by restoring a known error in a separate copy of the program and seeing whether the test catches it.\n\nAndy worked on a graphics system that simulated natural effects. Each run was meant to look a little different. A comparison with the previous picture, pixel by pixel, could reject a perfectly good result. Where the machine can’t judge the outcome, somebody needs time to look.\n\nA test has more to ask than whether one piece of code gets an answer right. Can the parts work together to do what a user needs? What happens when resources run short, the system is under load, or it has to recover from a failure? Real user tasks and deliberately constructed troublesome cases can reveal different faults.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "14": {
+      "chapterTitle": "第6章 · 画面に絵が出た。どの一行が効いた？",
+      "keySentences": [
+        "インターフェースが保証していない挙動は、次の版で消えるかもしれない。",
+        "計算量の増え方が同じでも実行時間には大きな差が出る。",
+        "リファクタリングに先立って回帰テストを用意し、一度に変えることを絞る。"
+      ],
+      "keywords": [
+        "偶然の成功",
+        "オーダー記法",
+        "基数ソート",
+        "スワップ",
+        "リファクタリング"
+      ],
+      "inspectionQuestions": [
+        "ようやく絵が出たのに、フレッドが余計な呼び出しを一つも消せないのはなぜ？",
+        "七百万個を超える数を並べ替えたとき、著者たちのPentiumで何が起きた？"
+      ],
+      "aiNarrative": "フレッドは描画、画面の更新、別の方法での再描画を次々に頼んだ。絵は出たが、役割のわからない呼び出しを消す勇気はない。数週間後に動かなくなると、初めになぜ動いたかも説明できなかった。\n\n速く感じたのも、試したデータが少なかっただけかもしれない。ビッグO記法で、入力を増やすと仕事がどう増えるかは見当がつく。手元のマシンのメモリ容量まではわからない。二人がメモリ64MBのPentiumで基数ソートを測ると、七百万個を超えたところでスワップが始まり、急に遅くなった。\n\n何が邪魔かわかれば、はさみを入れられる。二人はソフトを庭にたとえる。昨日までちょうどよく並んでいた二株が、今日は互いに日を遮る。一株移したらテストする。新しい機能を足すのは次の機会だ。\n\nビッグOは入力が増えたときの増え方の上界を表し、通常は定数や低次の項を省く。時間だけでなく必要な領域にも使える。少ないデータなら、より単純な方法のほうが速いこともある。規模や分布を変え、実際の環境で測って初めて、どこが足を引っ張るかわかる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "第8章 · 百万通りのうちたった一組",
+      "keySentences": [
+        "部品同士の連携も、利用者が目的を果たせるかどうかも試す必要がある。",
+        "データを自分で作れば、普段はめったに出ない境界を狙える。",
+        "人が一度見つけた不具合は、次にはテストで見つかるようにする。"
+      ],
+      "keywords": [
+        "状態の網羅",
+        "結合テスト",
+        "合成データ",
+        "使いやすさ",
+        "回帰テスト"
+      ],
+      "inspectionQuestions": [
+        "すべての行を一度通っても、見落としかねない整数の組は？",
+        "毎回違うはずの自然現象の画像を、一画素ずつ比較して判定できるだろうか？"
+      ],
+      "aiNarrative": "三行の関数はゼロから999までの整数を二つ受け取り、一つ目を二つの和で割る。普通の組で全行を通っても、両方がゼロになる場合は見落としうる。\n\n百万通りのうち、分母がゼロになるのは両方がゼロの一組だけ。著者たちはテスト自体の腕前も調べる。別のプログラムのコピーに既知の誤りを戻し、テストが見つけるか確かめる。\n\nアンディが手がけた自然現象のシミュレーションでは、画面が毎回少しずつ違うのが正しい。前の絵と一画素ずつ比べたら、せっかくの正解が不合格になる。合否まで機械に任せられないところには、誰かがじっくり見る時間を取っておきたい。\n\nテストで確かめたいのは、一つの部品が正しく計算できるかだけではない。部品を組み合わせ、利用者の仕事を最後までできるか。資源が足りないとき、負荷がかかったとき、故障から回復するときはどうか。実際の利用場面と、わざと作った難しいケースの両方に、それぞれ見つけられる不具合がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "14": {
+      "chapterTitle": "6장 · 화면에 그림이 떴다. 어느 줄 덕일까?",
+      "keySentences": [
+        "인터페이스에서 약속하지 않은 동작은 다음 판에서 사라질 수 있다.",
+        "계산량의 증가 차수가 같아도 실제 걸리는 시간은 크게 다를 수 있다.",
+        "회귀 테스트를 준비하고 한 번에 한 가지만 바꾸면 리팩터링의 영향을 확인하기 쉽다."
+      ],
+      "keywords": [
+        "우연한 성공",
+        "빅오 표기법",
+        "기수 정렬",
+        "스와핑",
+        "리팩터링"
+      ],
+      "inspectionQuestions": [
+        "프레드는 그림이 나타난 뒤에 왜 군더더기 호출을 하나도 못 지울까?",
+        "칠백만 개가 넘는 수를 정렬할 때 두 사람의 펜티엄에서 무엇이 달라졌을까?"
+      ],
+      "aiNarrative": "프레드는 화면에 그림을 그리게 하고 새로 고친 뒤 다른 방법으로 다시 그리라고 했다. 그림은 나왔지만 무슨 역할인지 모르는 호출은 지우지 못한다. 몇 주 뒤 다시 안 되자 처음에 왜 됐는지도 설명하지 못했다.\n\n프로그램이 빠르다고 느낀 것도 적은 자료로만 시험한 덕인지 모른다. 빅오 표기법으로는 입력이 늘면 일감이 어떻게 불어날지 짐작할 수 있다. 내 컴퓨터에 메모리가 얼마나 있는지는 안 나온다. 저자들이 메모리 64MB짜리 펜티엄에서 기수 정렬 시간을 쟀다. 수가 칠백만 개를 넘자 스와핑이 시작되며 속도가 뚝 떨어졌다.\n\n어디가 걸리는지 알면 가지를 칠 수 있다. 두 사람은 소프트웨어를 정원에 빗댄다. 어제 딱 좋게 심은 두 포기가 오늘은 서로 햇빛을 가릴 수 있다. 한 포기 옮기고 테스트를 돌린다. 새 기능을 넣는 건 다음 차례다.\n\n빅오는 입력이 커질 때 증가하는 양의 상한을 나타내며, 보통 상수와 낮은 차수의 항은 빼고 본다. 시간뿐 아니라 필요한 공간도 따질 수 있다. 입력이 작다면 단순한 방법이 오히려 빠를 수 있다. 크기와 분포를 바꿔 실제 환경에서 재 봐야 어디가 병목인지 알 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "8장 · 백만 가지에서 딱 한 쌍",
+      "keySentences": [
+        "모듈끼리 손발이 맞는지와 사용자가 원하는 일을 해낼 수 있는지를 함께 살핀다.",
+        "직접 자료를 만들면 평소에 좀처럼 만나지 못하는 경곗값도 골라 볼 수 있다.",
+        "사람이 한 번 발견한 버그는 다음번에 테스트가 잡도록 해 둔다."
+      ],
+      "keywords": [
+        "상태 커버리지",
+        "통합 테스트",
+        "합성 데이터",
+        "사용성",
+        "회귀 테스트"
+      ],
+      "inspectionQuestions": [
+        "모든 줄을 한 번씩 거쳤어도 어느 두 수가 들어오면 문제가 생길까?",
+        "매번 달라야 하는 자연 현상 모의실험 결과를 픽셀 하나씩 대조해도 좋을까?"
+      ],
+      "aiNarrative": "세 줄짜리 함수는 0부터 999까지의 정수 두 개를 받아 첫째를 두 수의 합으로 나눈다. 보통 숫자 쌍으로 모든 줄을 거쳐도 둘 다 0인 경우는 놓칠 수 있다.\n\n백만 가지 조합 중 분모가 0이 되는 것은 두 수가 모두 0인 경우뿐이다. 저자들은 테스트 자체도 살핀다. 별도 프로그램 사본에 알려진 오류를 되돌려 놓고 테스트가 잡아내는지 확인한다.\n\n앤디가 맡았던 자연 현상 시뮬레이션은 그림이 매번 조금씩 달라야 했다. 지난번 그림을 저장해 뒀다가 픽셀 하나씩 비교하면 멀쩡한 결과도 틀렸다고 나온다. 합격 여부까지 기계가 판단할 수 없는 곳에는 사람이 찬찬히 볼 시간이 필요하다.\n\n테스트할 때 한 조각의 코드가 답을 맞히는지만 보지는 않는다. 여러 부품이 함께 사용자의 일을 끝낼 수 있는지도 봐야 한다. 자원이 모자라거나 부하가 커질 때, 고장 뒤에 복구할 때는 어떨까? 실제 사용 사례와 일부러 만든 까다로운 사례는 서로 다른 문제를 찾아낼 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "14": {
+      "chapterTitle": "अध्याय 6 · तस्वीर आ गई, काम किस पंक्ति ने किया",
+      "keySentences": [
+        "इंटरफ़ेस ने जिस बर्ताव का वादा नहीं किया वह अगले संस्करण में जा सकता है।",
+        "काम बढ़ने का क्रम समान हो तब भी असल समय में ख़ूब फ़र्क़ हो सकता है।",
+        "रीफ़ैक्टरिंग से पहले पुराने नतीजे परखने वाले टेस्ट तैयार हों तो एक-एक बदलाव का असर देख सकते हैं।"
+      ],
+      "keywords": [
+        "संयोग",
+        "बिग ओ",
+        "रेडिक्स सॉर्ट",
+        "स्वैपिंग",
+        "रीफ़ैक्टरिंग"
+      ],
+      "inspectionQuestions": [
+        "तस्वीर आ गई तो फ़्रेड किस डर से फ़ालतू कॉल नहीं हटा पाता?",
+        "सत्तर लाख से ज़्यादा संख्याएँ क्रम में लगाते वक़्त लेखकों के पेंटियम पर क्या बदला?"
+      ],
+      "aiNarrative": "फ़्रेड ने चित्र बनाने, स्क्रीन ताज़ा करने और दूसरे तरीक़े से फिर बनाने की कॉल लगाईं। चित्र दिख गया, मगर जिन कॉल का काम वह नहीं समझता, उन्हें हटाने की हिम्मत नहीं हुई। कुछ हफ़्तों बाद प्रोग्राम फिर बंद हुआ तो वह पहली सफलता भी नहीं समझा पाया।\n\nरफ़्तार भी शायद इसलिए अच्छी लगी कि कभी बहुत सारा काम देकर देखा ही नहीं। बिग ओ से अंदाज़ा होता है कि आँकड़े बढ़ने पर काम कैसे बढ़ेगा। उसमें अपनी मशीन की मेमोरी कहाँ लिखी है? लेखकों ने 64 एमबी मेमोरी वाले पेंटियम पर रेडिक्स सॉर्ट का समय मापा। सत्तर लाख संख्याओं के पार स्वैपिंग शुरू हुई और रफ़्तार एकदम गिर गई।\n\nपता चल जाए कि अड़चन कहाँ है तो छँटाई कर सकते हैं। लेखकों को सॉफ़्टवेयर में बाग़ दिखता है। कल ठीक फ़ासले पर लगे दो पौधे आज एक दूसरे की धूप रोक रहे हैं। एक हटाकर दूसरी जगह लगाया। टेस्ट चलाए। नई सुविधा अगली बार जोड़ेंगे।\n\nबिग ओ इनपुट बढ़ने पर बढ़त की ऊपरी सीमा बताता है। आम तौर पर इसमें स्थिर गुणक और छोटे क्रम वाले पद छोड़ दिए जाते हैं। इससे समय और स्मृति की ज़रूरत, दोनों के बढ़ने का अनुमान लगाया जा सकता है। छोटे इनपुट पर सरल तरीका फिर भी तेज़ हो सकता है। अलग आकार और बँटवारे वाले डेटा को असली माहौल में मापने पर ही पता चलेगा कि अड़चन कहाँ है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "अध्याय 8 · दस लाख जोड़ियों में बस एक",
+      "keySentences": [
+        "हिस्से आपस में कैसे चलते हैं और ग्राहक अपना काम कर पाता है या नहीं, दोनों आज़माना पड़ता है।",
+        "ख़ुद आँकड़े गढ़कर सीमा पर आने वाले वे मान भी आज़मा सकते हैं जो आम तौर पर नहीं मिलते।",
+        "जो ख़राबी एक बार आदमी ने पकड़ी उसे अगली बार पकड़ने के लिए एक टेस्ट रख सकते हैं।"
+      ],
+      "keywords": [
+        "स्थितियों की जाँच",
+        "एकीकरण परीक्षण",
+        "गढ़े हुए आँकड़े",
+        "इस्तेमाल में आसानी",
+        "रिग्रेशन टेस्ट"
+      ],
+      "inspectionQuestions": [
+        "हर पंक्ति से गुज़र आने के बाद भी किन दो संख्याओं पर फ़ंक्शन अटक सकता है?",
+        "प्राकृतिक दृश्य हर बार थोड़ा बदले तो पुरानी तस्वीर से पिक्सेल मिलाने पर क्या होगा?"
+      ],
+      "aiNarrative": "तीन पंक्तियों का फ़ंक्शन शून्य से 999 तक के दो पूर्णांक लेता है और पहले को दोनों के योग से भाग देता है। किसी सामान्य जोड़ी से हर पंक्ति चल सकती है, फिर भी दोनों के शून्य होने का मामला छूट सकता है।\n\nदस लाख जोड़ियों में दोनों संख्याएँ शून्य हों तभी हर शून्य होता है। लेखक टेस्ट को भी परखते हैं। प्रोग्राम की अलग नक़ल में जानी हुई भूल वापस डालकर देखते हैं कि टेस्ट उसे पकड़ता है या नहीं।\n\nऐंडी ने एक सिस्टम बनाया था जिसमें प्रकृति की नक़ल करते हुए हर बार थोड़ा अलग चित्र निकलना चाहिए था। पिछली तस्वीर से एक-एक पिक्सेल मिलाएँ तो सही नतीजा भी ख़ारिज हो जाए। जहाँ मशीन नतीजा नहीं परख सकती वहाँ किसी को ग़ौर से देखने का वक़्त भी देना होगा।\n\nटेस्ट में सिर्फ़ यह नहीं देखना कि कोड का एक टुकड़ा सही जवाब देता है या नहीं। क्या सारे हिस्से मिलकर उपयोगकर्ता का काम पूरा करते हैं? संसाधन कम पड़ें, लोड बढ़े या गड़बड़ी के बाद सिस्टम को सँभलना पड़े तो क्या होगा? असली उपयोग के काम और जानबूझकर बनाए मुश्किल मामले अलग-अलग कमियाँ पकड़ सकते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

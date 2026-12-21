@@ -121,16 +121,31 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 14,
+  "readingUnits": 19,
   "guideHashes": {
-    "zh-Hans": "35276575b320234e3e8e2df26f5bee1f7ead44c8fef22c6fab6cfdcffd6b579c",
-    "en": "31fa060b6c6749e115293529543b15354f456879fff33bb44fef2bbcc62690bd",
-    "ja": "ab1a50611f7fa647fb310394633453a6c18aaca31fa683c89c4877c8638e2492",
-    "ko": "dce950a595a12b207fcb8d07755143dadf74ef66380d09d2cd499159aae36068",
-    "hi": "922acf0a5bdacd45cd5ec128621003a967e56353132528999108dcf0f4ae9ec2"
+    "en": "8e09cced0983d6a6e3f0436709ea02b15c616416a655972777635f0613c65502",
+    "hi": "d4fd19e5943a9e8cf94c570ca1ec2aabd0b9e5c973878cca3378d22162630289",
+    "ja": "63f1bcfaf1b98b4470a3e2ba6c729dd2ac316f589d050362e3f29e66ea375284",
+    "ko": "c2d30aab8466748d8ee080f71f88cea364ac24c17fa6fa20a63cffdab6c307c4",
+    "zh-Hans": "f48ea549ceffdab4308432bc6226b354cedb3794b5f459c932b62f02106f513b"
   },
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 70 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 70 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
-    "2026-12-15: Removed source edition/location details from the guide while retaining technical and historical qualifications. Local only."
-  ]
+    "2026-12-15: Removed source edition/location details from the guide while retaining technical and historical qualifications. Local only.",
+    "2026-12-19: Reviewed 14 chapters in five languages against existing notes. Appendices A-E remain absent pending source verification; partial review only. Local only.",
+    "2026-12-19: Added appendices A–C using existing detailed notes; D–E remain missing because recorded detail and accessible authorized source were insufficient.",
+    "2026-12-20: Reviewed five-language narratives, questions, keywords and key points for the existing 17 units against prior notes; corrected model assumptions, optimization timing, soft-margin conditions and other wording. Local API and hashes verified. Appendices D/E, source file equivalence and licensed existing overview remain unresolved.",
+    "2026-12-20: Re-read appendices D/E from recorded third-party 758-leaf candidate; added five-language units with examples and explicitly distinguished modern necessary-condition clarifications. Source metadata matches 2006 edition; candidate and author file not fully hash-compared, distribution authorization unverified, source file deleted. Local API and hashes verified; attributed existing overview remains outstanding.",
+    "2026-12-20: Replaced overview with attributed Maindonald CC BY 3.0 review. Independently reviewed new D/E narratives and corrected examples and active/inactive constraint explanations. Local 19-unit five-language API verified; figure, formula visual and source-rights limitations remain.",
+    "2026-12-21: Confirmed prior complete reading and five-language field review; visually checked Appendix E inequality symbols and figures, retaining source and limitations. Current 19 units and hashes validated via local API; no research reproduction."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing records report a full text read of the 2006 candidate including appendices; D/E were re-read this session and the temporary file deleted.",
+    "overview": "Five-language adaptation of John Maindonald’s 2007 Journal of Statistical Software review, attributed and licensed CC BY 3.0.",
+    "chapters": "Five-language 19 units (14 chapters and appendices A–E); narratives, questions, keywords and key points were reviewed against prior notes, and D/E reviewed with recorded source evidence.",
+    "sourceLink": "Original candidate and author source links are recorded in book-source-links.csv; full byte equivalence and third-party distribution authority not verified.",
+    "verification": "Local API served five guides with matching SHA-256; no public deployment.",
+    "limitations": "Illustrations and exercises not comprehensively independently verified; some inequality notation was extracted without visual confirmation. No independent native-speaker review."
+  }
 }

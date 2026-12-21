@@ -697,12 +697,32 @@
     "editorialReview": "五语33章均通过结构门禁；依据阅读笔记检查核心论点及限定条件，英文、印地文补充具体细节并移除部分重复，中文对较短章节补足背景；ste80-humanizer 检查英文并处理分号和模板化句式。未完成逐句跨语审校；仅对部分图表抽查，第一卷图表与希腊语未全部核验，第二三卷未读。未正式发布。 此为第一卷候选稿原始复审记录；之后第二卷正文已通读并加入本地指南，图表仍部分核验，第三卷正文已通读且指南制作中。"
   },
   "guideHashes": {
-    "zh-Hans": "32c4c333c2dc4064af5585f614ac4eebc95d83c8485104077afaa40d13a7e979",
-    "en": "e50475dae58136c711e2e07ac1f3d9b2d4c27dc7231af1e11af439d01d609925",
-    "ja": "e59a5f7cd64b63b86fbc024e3a75128caf76f6509660dc80c583f6d00298ac0a",
-    "ko": "7389d0bd5bbf459dda0c493cea77043c34b8b199e7c70faae1ccad98b82a9c7f",
-    "hi": "d430228a1b158d7b2a517efc462433d1ecbb3fa2c357de69e7a88db74dd32067"
+    "en": "448d8b170c69a51fd20802abf0db9442761de1559a17557041ca4e2bb074ed23",
+    "hi": "0623a16ed7ba9b03aea31413ed0cfbe876edf0881656071440ce971320746fbe",
+    "ja": "f1ca8774afb9ded825dcc59b7922a526b5c6631639e81906a7659af3ac3c610a",
+    "ko": "3ac91240bd900f362fa0e5558382f5e817988924c641790318634f747cc4e2bc",
+    "zh-Hans": "4971b3f643804dd664ac01e732ee9ab8343c2b1d1f78e3f2a825b835140377c3"
   },
   "readingUnits": 106,
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 530 chapter pages, web and app API content and SHA-256. No remote deployment."
+  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 530 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-19: Reviewed first three units in five languages against existing first-volume notes; units 4–106 remain unreviewed; volumes II and III not read.",
+    "2026-12-19: Reviewed units 4–20 in five languages against existing first-volume notes; units 21–106 remain unreviewed; volumes II and III not read.",
+    "2026-12-19 correction: Separate reading records exist for volumes II and III; their completeness is false and their match to the combined guide still requires review.",
+    "2026-12-19: Reviewed units 21–33, completing first-volume chapter review; volumes II and III have separate incomplete reading records requiring edition matching and review.",
+    "2026-12-19: Combined-guide volume II chapters 1–10 reviewed against separate 1910 draft record; remaining chapters and figures not fully checked.",
+    "2026-12-19: Second-volume chapters 11–21 reviewed against existing notes; third volume remains pending.",
+    "2026-12-19: Combined guide volume III chapters 1–15 reviewed against its incomplete existing reading record; later chapters pending.",
+    "2026-12-19: Combined guide volume III chapters 16–30 reviewed against existing notes; later chapters pending.",
+    "2026-12-19: Combined-guide volume III chapters 31–45 reviewed against existing record; chapters 46 onward pending.",
+    "2026-12-19: Completed review of volume III chapters 46–52 against existing notes; all three volumes reviewed, but source completeness, formulas, tables and edition limits remain.",
+    "2026-12-20: Revised first-volume questions and selected Chinese and Hindi wording; republished and verified the combined 106-unit local guide. Three-volume source, formulas, tables, and editorial review remain incomplete.",
+    "2026-12-20: Revised combined guide units 53, 54, 80, 88, 95, 98 and Korean/Hindi 103 using existing notes and targeted Econlib readings. Local five-language API and hashes verified. Econlib and recorded edition not checked word-for-word or table-by-table; full source and licensed overview review remain incomplete.",
+    "2026-12-20: Targeted volume I readings corrected unit 5 chronological framing and clarified unit 18 worked comparison. Original formula GIFs and some source tables remain unverified. Five-language local API and hashes verified.",
+    "2026-12-20: Replaced the self-written overview with a five-language adaptation of Untermann’s attributed 1907 introduction. Revised volume I wording, volume II units 39, 43, 49 and volume III units 60, 66, 67. Verified local five-language API; formulas, tables, wider editorial review and non-US rights remain unresolved.",
+    "2026-12-20: Reviewed volume III units 71–94 against existing notes, revised identified omissions and wording, and verified five-language local API. Chapter figures, formula comparison, other-language proofreading and source-rights checks remain incomplete.",
+    "2026-12-20: Compared chapter 18 with CUNY Manifold’s 1887 translation: formulas I and II were visually seen; formula III and examples were read from semantic/DOM text only because screenshots stopped responding. This edition differs from the recorded Kerr/Untermann edition, and the latter’s formula images and small tables remain unverified. CUNY source is recorded in book-source-links.csv.",
+    "2026-12-20: Checked five-language chapter questions, keywords and points against existing notes; corrected detected gaps in units 34, 65, 95, 97–99, 101–103 and 106. Local API, required fields and SHA-256 verified. Original edition formula images and some tables remain unchecked; third-party language proofreading and non-US guide-source rights remain open.",
+    "2026-12-20: Corrected unsupported attribution in unit 71 English and Japanese against the recorded 1909 Liberty Fund edition; local API verified. No claim of full formula or table review."
+  ]
 }

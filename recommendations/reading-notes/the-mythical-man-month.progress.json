@@ -201,16 +201,31 @@
   ],
   "readingUnits": 15,
   "guideHashes": {
-    "zh-Hans": "7e76445554f9fe0097bd2b41c3c20f889302a733c665e1c6e9301e88bee6d1c1",
-    "en": "039fb09ac0182f0bc605c499b4e5d9afc13cc487fd42cb0d4cca8cfef42630b5",
-    "ja": "a4ab680223d1bb6b958c840253fa9a6a9e443c38585263d0a6193a50280e2e54",
-    "ko": "1681be9635344a2f7040acbc60b05af9b1bd836a9588d07bb997b45679afa05a",
-    "hi": "2fbe653fe65c40b892a9361de966a940bdb594c2356203c9119379e6b2ecdde8"
+    "zh-Hans": "219cebe3b69360425a146a4d76560da672697d306a1bbd86fe8d3874d2d92d67",
+    "en": "ddc10ce721d9264045503e58ddd4f3590d2338ada2da7614f5ee6665f3abb20a",
+    "ja": "381ca48eb3ebff29b8d80651f289cb487dc100280f1fb4a1978f88a3e673cec1",
+    "ko": "620766d577a9159a47c20ff60e15082ccddbab3a1b52a490302acd7b7a7b2057",
+    "hi": "d0b1ffb3fab6a3e3f882428f377bc5687497b3a8ede6e1094541acb6cedbcaa8"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 75 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Removed page-turn directions from overview in affected languages. Local only.",
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
-    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only."
-  ]
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-19: Checked all 15 units against existing 1975 edition notes; source not reread, sample code and distribution rights unverified.",
+    "2026-12-19: Removed an unsupported example in chapter 1 and clarified dependency and debugging details in all five languages against existing reading notes; source not reread. Local publication only.",
+    "2026-12-20: Reviewed existing notes and added key resource, organizational, environment, progress and documentation details in five languages. Local index verified; source text not reread this round.",
+    "2026-12-20: Reviewed all five language guide units against existing reading notes in three ranges, revised identified reading instructions, and rechecked the attributed open-license overview and local API. Original book was not reread in this pass.",
+    "2026-12-20: Refined five-language overview from the attributed CC BY-SA review and reviewed all fifteen five-language narratives against existing full-reading notes. Corrected identified language and evidence issues; local API and hashes verified. The 1995 review and 1975 reading edition differ as disclosed. This pass did not reread the book or perform independent native-speaker review.",
+    "2026-12-20: Completed local five-language editorial review, repaired four question-to-narrative gaps using prior reading notes, and verified source ledger and local API."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports complete reading of the 1975 edition, including all 15 essays, epilogue, notes and index, and deletion of the source file.",
+    "overview": "Five-language overview adapted from attributed Thibauld Nion review under CC BY-SA 4.0; review discusses 1995 edition and chapters follow 1975 edition, as disclosed.",
+    "chapters": "Five languages, 15 units each; narratives, questions, keywords and key points reviewed against existing reading notes, and four question-to-narrative gaps repaired.",
+    "sourceLink": "The recorded source URL is in book-source-links.csv; the third-party upload’s distribution rights remain unverified.",
+    "verification": "Local API returned five valid documents with matching SHA-256; no public deployment in this task.",
+    "limitations": "Editorial completion based on existing reading notes; not independent verification of every historical claim or native-speaker proofreading."
+  }
 }

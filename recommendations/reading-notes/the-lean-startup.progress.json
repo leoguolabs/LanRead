@@ -298,17 +298,39 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 19,
+  "readingUnits": 18,
   "guideHashes": {
-    "zh-Hans": "a12caa4f0768f055c964518f81e09bd9dfc1edf1f37dfffa56a54adacf0af64d",
-    "en": "6dc5764f1c2537e8f34da9e2391e4aebda331c8622fb239dc045b6d9916b34da",
-    "ja": "f885e612f5f1a0a8895cf6b52bca97ff67ec13c8c3c85030894739fbaaaab435",
-    "ko": "ddb83a4c04bba8e90f482cba2ab6d72dee6cc9fdc5f914b44bdb0c7b46f2464e",
-    "hi": "d650e3711d86450936aba5e78c2fdcc1a9e0932beea9919fd36f15eefead258a"
+    "zh-Hans": "ac1a13856518a80e266e24af5ddb35ac288f7c1463dae27a56fc03d109e997cc",
+    "en": "382b9d0ac9624eaf49d43ab59eb7c9818ca2f12ff44fca51f3aa509c40a7f8b2",
+    "ja": "723007cf57b3466c2e37ee7f3b7bb61207c2d8e8c559becf3ce5c90cf21f7fa9",
+    "ko": "3ab8f027bcb16e94bdee74bb6b608659e2c02b545366ce3af71ec4af640383dc",
+    "hi": "6790d9c66318cea0f296c8b775aab85250f22b34bbac3148e0419f0aebadd997"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 95 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Rewrote edition-specific page references in five-language overview and chapter guides; kept metrics and examples. Local only.",
-    "2026-12-15: Reframed the ending around growth versus value, the dated login statistic and author disclosures; removed cover-design emphasis. Local only."
-  ]
+    "2026-12-15: Reframed the ending around growth versus value, the dated login statistic and author disclosures; removed cover-design emphasis. Local only.",
+    "2026-12-19: Checked units 1–10 against existing notes and corrected Japanese metric attribution; source not reread or business outcomes independently verified.",
+    "2026-12-19: Checked units 11–18 against prior notes, completing this pass over all 18; source not reread, business outcomes and distribution rights not independently verified.",
+    "2026-12-20: Rechecked five-language 18 units against prior reading notes, clarified example details and approximate numbers, repaired unsupported questions, and verified local API/hashes. Replaced prior original whole-book guide with a separately credited thematic adaptation of Sacha Chua review CC BY 4.0. It does not cover the whole book. Corrected stale 19-unit count to 18. Source distribution authority and native-speaker review unverified; no independent reproduction of business claims or remote deployment.",
+    "2026-12-21: Verified the existing five-language local API, content hashes, 18 units per language and required chapter fields. Updated stale top-level guideHashes to match the authoritative local index. Prior notes document complete reading and five-language review; this pass did not reread the book or assess all chapter prose.",
+    "2026-12-21: Corrected a key point in reading unit 15 across five languages to match its QuickBooks narrative, based on existing reading notes. Local guide validation, API and hashes passed. Remaining units still need editorial review.",
+    "2026-12-21: Edited and cross-reviewed units 1, 2, 6, 9, 12 and 17 in five languages against existing notes; aligned key points with narratives. Local API and hashes passed. Remaining units need editorial review.",
+    "2026-12-21: Edited units 3–5 and 7–8 across five languages against existing reading notes, preserving the case details and aligning key points with narratives. Local API and hashes passed; remaining units need review.",
+    "2026-12-21: Reviewed all 18 units in five languages against existing reading notes, aligning key points and questions with chapter narratives and preserving important case details. Existing Avik Sanyal review attribution verified. Local API, structure and SHA-256 passed. Original book not reread this pass."
+  ],
+  "completionStatus": "partial-overview-needs-comprehensive-licensed-source",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "summary": "五语导读译改 Avik Sanyal 书评主要主题，书评章序错误未沿用；来源CC BY-NC 4.0。",
+    "source": "https://rpm.ndimdelhi.org/pages/table-of-contents/fulltext/?id=609&title=Book+Review",
+    "limitations": "书评未覆盖全部内容；同版ISBN和第三方原书传播权未核，未独立母语审校或远程部署。",
+    "guideHashes": {
+      "zh-Hans": "171ebb7007ac1ce12288ed4daa3d7f0fb84bc4b91892f802408784370d7d4b23",
+      "en": "7625cdaae62954b7880631771ba226002378a51b209054944199ca78f02fbedb",
+      "ja": "42858487b9fda86f857a6f91817be3c4c8ed7e8c4946b1154e796056579bb6b4",
+      "ko": "8bc142ff9df32ec02b9fe26fd9ffbd112200ac32aab6a3fb79db48ab9e9709df",
+      "hi": "155436086dd9049f9e9508bf9cfb8d866ecf84ba6f037f60d93fd2fd34303d87"
+    }
+  }
 }

@@ -50,10 +50,10 @@
         "head-of-line blocking"
       ],
       "inspectionQuestions": [
-        "How many rounds does it take the congestion window in Figure 2-4 to catch up with the receiver?",
+        "In an example the receiver window holds about 45 segments, while the congestion window starts at 10. If it doubles each round trip, how many rounds are needed to reach or exceed the receiver window?",
         "How can one lost packet delay data that arrived after it?"
       ],
-      "aiNarrative": "Trace the three arrows of the handshake. There’s a trip back and forth before the application gets much done. Now the sender faces two limits. How much can the receiver take? How much does the network seem able to carry? Flow control deals with the first, congestion control with the second.\n\nFigure 2-4 allows 56 milliseconds for a London to New York round trip. The receiver has room for roughly 45 segments. The congestion window starts at ten. Even doubling each round, it needs three rounds, about 168 milliseconds, to catch up. A small file might be done by then.\n\nMultiply bandwidth by round-trip time to estimate how much data would keep the path busy. Now take a segment out of the middle. Even bytes already at the receiver may have to wait. Which waits could reusing a connection spare?",
+      "aiNarrative": "Trace the three arrows of the handshake. There’s a trip back and forth before the application gets much done. Now the sender faces two limits. How much can the receiver take? How much does the network seem able to carry? Flow control deals with the first, congestion control with the second.\n\nThe book’s example assumes a 56 ms London–New York round trip, a receiver window of about 45 segments and an initial congestion window of 10. Under the simplifying assumption that it doubles each round, reaching or exceeding the receiver window takes three rounds, about 168 ms. A small file may finish sooner; these values are illustrative.\n\nBandwidth times round-trip time estimates how much data must be in flight to keep a path busy. TCP delivers bytes in order, so later bytes already received may wait for a missing earlier segment. Reusing a connection can spare a new handshake, but not this wait.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -75,14 +75,14 @@
         "When a message is lost, how can an application decide whether to retry?",
         "When might two devices on private networks need a relay?"
       ],
-      "aiNarrative": "You’ve just learned where another player is standing. Would you ask for a missing report about where she stood a moment ago? Suppose the gap were in a file instead. UDP keeps messages distinct but leaves decisions about order and retries to the layers above it.\n\nLook at the short UDP header. A lot remains for the application to consider, including how to slow down on a congested path. Preserving message boundaries has limits too. IP may fragment a datagram in transit. A short buffer at the receiving end can cut off its tail.\n\nNow put each player on a separate private network. Address translation complicates the meeting. STUN helps discover candidate addresses, ICE checks possible paths and TURN offers a relay when a direct route fails. You’ll meet all three again on a video call.",
+      "aiNarrative": "You’ve just learned where another player is standing. Would you ask for a missing report about where she stood a moment ago? Suppose the gap were in a file instead. UDP keeps messages distinct but leaves decisions about order and retries to the layers above it.\n\nUDP has a small header; higher layers must address reliability, ordering and congestion according to the application’s needs. Datagram boundaries are preserved, but IP can still fragment a datagram, and an undersized receive buffer can truncate it.\n\nWhen endpoints are on separate private networks, address translation can complicate a direct connection. STUN helps discover candidate addresses, ICE checks possible paths, and TURN can relay traffic if a direct route fails. Video calls can use these mechanisms to establish a path.",
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 4: Transport Layer Security",
       "keySentences": [
-        "Mark every trip across the network on the handshake diagram.",
+        "Handshake round trips add delay before application data can flow.",
         "Encryption protects the conversation. Checking credentials helps establish whom you are talking to.",
         "The timing diagrams here predate TLS 1.3."
       ],
@@ -97,7 +97,7 @@
         "By the time the certificate arrives, what still has to happen before the first page data can travel?",
         "How can session resumption reduce repeated setup work?"
       ],
-      "aiNarrative": "Put a finger on the browser’s side of the diagram. Follow an arrow to the server and the next one back. On paper that’s a couple of inches. On an ocean crossing each exchange can leave the reader waiting. How many times did you cross before reaching the first application data?\n\nThe two ends need to agree on how to communicate. Keeping content private, preserving it intact and establishing who’s at the other end are distinct jobs. Trace a chain of certificates upward to see where the browser’s trust comes from.\n\nLay the full handshake beside the one for a resumed session. Which trips disappeared? Even after setup, the receiver may wait to collect a whole record. These diagrams date from before TLS 1.3. Their counts belong to those earlier handshakes.",
+      "aiNarrative": "Before application data can flow, the browser and server exchange handshake messages. On an ocean crossing each round trip can leave the reader waiting.\n\nThe two ends need to agree on how to communicate. Keeping content private, preserving it intact and establishing who’s at the other end are distinct jobs. Trace a chain of certificates upward to see where the browser’s trust comes from.\n\nLay the full handshake beside the one for a resumed session. Which trips disappeared? Even after setup, the receiver may wait to collect a whole record. These diagrams date from before TLS 1.3. Their counts belong to those earlier handshakes.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -163,7 +163,7 @@
         "Why might the first request wait even though the phone is connected?",
         "Where do the clock for an idle phone and the clock for a packet in transit each start?"
       ],
-      "aiNarrative": "The phone has shown signal bars all along. Why should the first request after a long pause take longer than the second? Find the radio resource control diagrams. An idle handset can save power and release resources. It takes time to be ready to send again.\n\nTwo design targets in Table 7-9 are easy to mix up. LTE aimed for under 100 milliseconds to move from idle to connected. The target of under five milliseconds for one-way user-plane delay starts with a connection ready for data. Use the latter to predict a page load and you’ve missed the beginning.\n\nOnce past the base station there’s still the backhaul, the carrier core and the wider internet. On the maps from early cellular service through 3G and LTE, where would you look for a busy link? Where would you look for a change of state?",
+      "aiNarrative": "A phone can show signal bars throughout an idle period, yet its first request afterward may be slower than the next. To save power, the device can release some radio resources while idle; becoming ready to send again takes time.\n\nThe book distinguishes two historical LTE design targets: under 100 milliseconds from idle to connected, and under five milliseconds one-way user-plane delay once the connection is ready for data. Neither figure guarantees a page-load time.\n\nBeyond the base station, a request still crosses backhaul, the carrier’s core and the wider internet. Radio-state transitions and congestion occur at different points, and either can add to a user’s wait.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -185,7 +185,7 @@
         "Why can many tiny requests consume substantial energy?",
         "What might prefetching waste even when it makes a page feel faster?"
       ],
-      "aiNarrative": "Imagine a weather app checking every few seconds while nobody has it open. All morning the answer is much the same. No news. There’s little to show on the data bill, but the battery is running down.\n\nMark each check on one of the book’s power curves. The transfer ends and the radio keeps drawing extra power for a while. Just as it’s about to settle down, another check comes along. Group a few routine updates and the savings can come from those apparently empty intervals.\n\nMake an urgent warning wait for the next batch and the trade changes. The server might send news when it breaks. The app could fetch tomorrow’s map early while the radio is awake. Who pays for that map if nobody opens it? The energy figures describe particular devices. Try drawing the curve for your own.",
+      "aiNarrative": "Imagine a weather app checking every few seconds while nobody has it open. All morning the answer is much the same. No news. There’s little to show on the data bill, but the battery is running down.\n\nAfter a transfer finishes, the radio may stay in a higher-power state for a while: the energy tail. If another check arrives before it settles, frequent small requests can repeatedly extend that period. Batching nonurgent updates can reduce wakeups and tail energy, though the effect depends on the device and network.\n\nWaiting for a batch can make an urgent alert late. Sending news when it arrives or prefetching a weather map while connected offers alternatives, each with costs; a map nobody opens still consumes data and energy. The book’s measurements describe devices of its time, so the tradeoff depends on current devices, networks and needs.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -229,7 +229,7 @@
         "Where did the blue download bars go in the Yahoo waterfall?",
         "What can controlled tests and real-user measurements reveal about different problems?"
       ],
-      "aiNarrative": "Figure 10-5 is a WebPageTest run against the Yahoo home page in March 2013. Count 15 DNS lookups and 30 TCP handshakes. Many responses are so small you can barely find the blue download bars. The green stretches are plain enough. That’s time spent waiting for the first byte.\n\nPick a line of text the reader wants. The browser needs to work out the structure of the document and assemble the style rules in the CSSOM. It still has to lay out the page and paint. A busy main thread can leave the screen unchanged long after a download finishes.\n\nGrigorik’s experiments let him change bandwidth or latency and run the test again. Real visitors won’t hold their equipment or connections steady for you. Their measurements can answer another question. Which readers actually saw the improvement?",
+      "aiNarrative": "The author cites a March 2013 load test of the Yahoo home page: it involved 15 DNS lookups and 30 TCP handshakes. Many responses were small and downloaded quickly, yet waiting for the first byte was conspicuous. The historical example shows that page delay is not determined by file size alone; its counts should not be assumed for present-day sites.\n\nPick a line of text the reader wants. The browser needs to work out the structure of the document and assemble the style rules in the CSSOM. It still has to lay out the page and paint. A busy main thread can leave the screen unchanged long after a download finishes.\n\nGrigorik’s experiments let him change bandwidth or latency and run the test again. Real visitors won’t hold their equipment or connections steady for you. Their measurements can answer another question. Which readers actually saw the improvement?",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -251,7 +251,7 @@
         "Why can requests on a shared connection still wait for one another?",
         "If one of ten scripts changes daily, what will returning visitors have to fetch?"
       ],
-      "aiNarrative": "Ask for a large picture first and a small stylesheet second on the same connection. With HTTP/1.1 pipelining the browser can ask for both without waiting for the first reply. But even if the server has the stylesheet ready, it has to answer in order. The little file waits for the picture.\n\nSites of the period often spread requests across hostnames to get more connections working at once. That meant more names to resolve and more connections to open. Another approach was to ask fewer times. Pack little pictures into a sprite. Bundle ten scripts together.\n\nTomorrow a one-line edit might cost a returning visitor the whole bundle again. And how much memory does that compact sprite occupy once decoded? Revisit these costs when responses can take turns in the next chapter.",
+      "aiNarrative": "Ask for a large picture first and a small stylesheet second on the same connection. With HTTP/1.1 pipelining the browser can ask for both without waiting for the first reply. But even if the server has the stylesheet ready, it has to answer in order. The little file waits for the picture.\n\nSites of the period often spread requests across hostnames to get more connections working at once. That meant more names to resolve and more connections to open. Another approach was to ask fewer times. Pack little pictures into a sprite. Bundle ten scripts together.\n\nTomorrow a one-line edit might cost a returning visitor the whole bundle again. And how much memory does that compact sprite occupy once decoded? HTTP/2 can interleave frames from different responses, easing that response-order bottleneck; packet loss in the underlying TCP connection can still delay multiple streams.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -260,7 +260,7 @@
       "keySentences": [
         "Image and stylesheet frames can take turns on a single connection.",
         "A missing piece of the TCP stream can stall several HTTP/2 streams together.",
-        "Read the push and priority examples in the context of early implementations."
+        "The server-push and priority examples reflect early implementations; browser support later changed."
       ],
       "keywords": [
         "frames",
@@ -273,7 +273,7 @@
         "With bits of a stylesheet mixed in, how does the receiver put a picture back together?",
         "Why can a lost TCP packet still affect multiple HTTP/2 streams?"
       ],
-      "aiNarrative": "Back to the big picture and the small stylesheet. Divide each response into frames and mark the frames with their stream identifiers. Now the stylesheet can slip in while the picture is on its way and even finish first. Follow just one stream number through the diagram to assemble a response.\n\nAnother saving hides in the headers. Visit the same site repeatedly and some fields turn up almost unchanged. HPACK lets both sides refer to familiar entries by a short index. Flow control gives the receiver a say in how much more data to send.\n\nUnderneath, several streams still share one ordered flow of TCP bytes. A single gap can hold up several files. The chapter also sketches early designs for server push and priority. Browser support for those ideas has changed since then.",
+      "aiNarrative": "A large picture and a small stylesheet both need to travel. Each response is divided into frames labeled with a stream identifier, so the frames can interleave on one connection. The stylesheet may finish first even while the picture is still arriving; the receiver uses the identifiers to distinguish and reconstruct the two responses.\n\nAnother saving hides in the headers. Visit the same site repeatedly and some fields turn up almost unchanged. HPACK lets both sides refer to familiar entries by a short index. Flow control gives the receiver a say in how much more data to send.\n\nUnderneath, several streams still share one ordered flow of TCP bytes. A single gap can hold up several files. The chapter also sketches early designs for server push and priority. Browser support for those ideas has changed since then.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -317,7 +317,7 @@
         "Why does a browser restrict a script from reading some cross-origin responses?",
         "Which needs a two-way conversation, a fixture list, live scores or a chat with other fans?"
       ],
-      "aiNarrative": "Ask for two things in quick succession and the second request may finish in a fraction of the time. The browser might have a fresh copy in its cache. Even if it has to go out for one, a connection may be waiting in the pool.\n\nKeep two columns as you read about origins. Did the request reach the server? Could the page’s script read the answer? For some cross-origin requests the first answer is yes and the second is no. Whether the server knows who’s asking is another question again.\n\nPick a match. Before kickoff you check the schedule. Once it starts you want the score as it changes. Your friends want to talk through every play. Who speaks first each time? These needs outlast the connection limits of the browsers in the book.",
+      "aiNarrative": "Ask for two things in quick succession and the second request may finish in a fraction of the time. The browser might have a fresh copy in its cache. Even if it has to go out for one, a connection may be waiting in the pool.\n\nThe same-origin policy separates two questions. Some cross-origin requests can reach a server even when the page’s script is not allowed to read the response. Whether the server authenticated the requester is a separate matter; a request may already have been processed even if the script cannot read its result.\n\nPick a match. Before kickoff you check the schedule. Once it starts you want the score as it changes. Your friends want to talk through every play. Who speaks first each time? These needs outlast the connection limits of the browsers in the book.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -405,7 +405,7 @@
         "How can peers on private networks find a usable path?",
         "Why might chat messages and live game positions need different delivery guarantees?"
       ],
-      "aiNarrative": "You can see yourself on camera. The other person can’t see you yet. First the two ends exchange session details through signaling. STUN, back from Chapter 3, helps discover candidate addresses. ICE looks for a working path. A TURN relay can carry traffic when a direct connection fails.\n\nThe browser encodes media, protects the traffic and adapts to changing conditions. A DataChannel can carry messages alongside it. You might want every line of chat in order. In a game, one fresh position could replace a dozen old ones.\n\nDraw a call with four people, each sending to the other three. That’s six pairs, or twelve paths counting directions. Put a forwarding server in the middle. Whose upload gets lighter? Who has to provide the extra capacity? The APIs and bitrates in this chapter date from an earlier web. The drawing is still worth making.",
+      "aiNarrative": "You can see yourself on camera. The other person can’t see you yet. First the two ends exchange session details through signaling. STUN helps discover candidate addresses. ICE looks for a working path. A TURN relay can carry traffic when a direct connection fails.\n\nThe browser encodes media, protects the traffic and adapts to changing conditions. A DataChannel can carry messages alongside it. You might want every line of chat in order. In a game, one fresh position could replace a dozen old ones.\n\nDraw a call with four people, each sending to the other three. That’s six pairs, or twelve paths counting directions. Put a forwarding server in the middle. Whose upload gets lighter? Who has to provide the extra capacity? The APIs and bitrates in this chapter date from an earlier web. The drawing is still worth making.",
       "estimatedMinutes": 12,
       "structure": []
     }

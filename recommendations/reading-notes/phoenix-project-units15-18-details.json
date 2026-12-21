@@ -1,0 +1,312 @@
+{
+  "zh-Hans": {
+    "15": {
+      "chapterTitle": "第 28–29 章：又一次发布",
+      "keywords": [
+        "生产环境",
+        "隐藏变更",
+        "小批次"
+      ],
+      "inspectionQuestions": [
+        "为什么测试通过后仍出现数据库冲突？",
+        "团队如何同时面对稳定性和交付速度？"
+      ],
+      "keySentences": [
+        "未记录的生产变更阻碍凤凰部署",
+        "团队连夜修复并通知门店准备预案",
+        "新小组计划优先交付能产生业务价值的功能"
+      ],
+      "aiNarrative": "经过一段时间的改进，事故和积压有所下降。但万圣节的凤凰发布仍出了问题：此前布伦特做的生产数据库变更没有记录下来，与新迁移发生冲突。\n\n约翰还发现，莎拉部门另行启动的供应商项目绕过了既有流程，可能涉及客户隐私和数据完整性。比尔承认业务部门已经等得太久，也提出让莎拉、克里斯和 IT 定期协调，先弄清实际风险。\n\n团队连夜修改代码，压缩测试，提前通知门店准备手工预案。早晨部署完成，大家却知道，不能把每次成功都建立在通宵抢救上。\n\n埃里克主张缩小批次、让反馈更早回来。克里斯担心发布太频繁会拖垮团队，史蒂夫又急需业务收益。于是大家讨论组建一个小组，先交付推荐和促销功能。",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "18": {
+      "chapterTitle": "第 34–35 章：新的挑战",
+      "keywords": [
+        "促销高峰",
+        "持续改进",
+        "职业选择"
+      ],
+      "inspectionQuestions": [
+        "促销暴露了网站和门店的哪些障碍？",
+        "比尔的新机会意味着什么？"
+      ],
+      "keySentences": [
+        "订单高峰暴露网站和门店缺货问题",
+        "团队继续改进系统并考虑收回关键能力",
+        "故事在新消息到来时留下开放结尾"
+      ],
+      "aiNarrative": "感恩节促销带来大量流量，网站一度撑不住；黑色星期五，顾客拿着优惠券涌进门店，热门商品却很快售罄。团队一面稳定网站，一面帮助门店从仓库安排发货。\n\n网站承受不住流量时，团队暂时关闭实时推荐，优化处理并分流图片。门店缺货后，玛吉推动简化仓库发货，让顾客还有机会收到商品。\n\n竞争对手开始提供定制套件，团队发现受外包合同限制的旧制造系统成了新障碍，于是提出收回相关能力。此后，他们继续做改进和故障演练，但小说里的具体实验仍需放在它的情境中理解。\n\n在庆祝聚会上，史蒂夫提出让比尔跨业务轮岗，未来有机会成为运营负责人。比尔还要和佩吉商量；同事送他一台镀色的旧笔记本作为纪念。就在大家庆祝时，手机又响了，帕蒂走过来问他想先听好消息还是坏消息。",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "10": {
+      "chapterTitle": "第 17–19 章：回来之后重新建立信任",
+      "keywords": [
+        "回归",
+        "坦诚",
+        "减少在制品"
+      ],
+      "inspectionQuestions": [
+        "史蒂夫为什么改变了态度？",
+        "团队如何为已经超载的工作腾出空间？"
+      ],
+      "keySentences": [
+        "史蒂夫承认自己的管理责任",
+        "团队分享经历并重新讨论成功",
+        "团队限定两周内的新项目和部署以减轻拥堵"
+      ],
+      "aiNarrative": "辞职后，比尔终于陪儿子去看火车。帕蒂和韦斯打来电话，说库存系统也出了问题，责怪他在团队最需要他时离开。史蒂夫随后道歉，请他回来，并承认自己曾忽略警告。\n\n回归后的领导层会议上，大家谈起各自的经历。比尔讲起酗酒的父亲，以及自己离家时留下的兄弟姐妹：最小的妹妹那时只有八岁。同事第一次看见他不愿示人的一面。\n\n谈到工作时，团队发现“开发按时完成任务”不等于客户真正得到可用产品。他们决定两周不接新项目，运营只处理凤凰相关工作，开发暂停其他部署；约翰担心审计整改受影响，史蒂夫同意先观察一周。",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "en": {
+    "15": {
+      "chapterTitle": "28–29: Another release",
+      "keywords": [
+        "production",
+        "hidden changes",
+        "small batches"
+      ],
+      "inspectionQuestions": [
+        "Why does a deployment conflict after tests have passed?",
+        "How can the team address stability and delivery speed together?"
+      ],
+      "keySentences": [
+        "An undocumented production change obstructs Phoenix",
+        "The team repairs the release and warns stores",
+        "A small team plans to deliver valuable features first"
+      ],
+      "aiNarrative": "Incidents and backlogs have declined, but the Halloween Phoenix deployment still fails. Brent previously made an undocumented production database change, and the new migration conflicts with it.\n\nJohn also finds that a vendor project started by Sarah’s department bypassed the usual process and may affect customer privacy and data integrity. Bill acknowledges that the business has waited too long, then proposes regular coordination with Sarah, Chris, and IT to assess the actual risks.\n\nThe team works overnight, changes code, reduces testing, and warns stores to prepare manual alternatives. They keep support available after deployment. Deployment finishes in the morning. Nobody can assume that one recovery has solved the release problem.\n\nErik argues for smaller batches and earlier feedback. Chris fears that frequent releases will overwhelm the team, while Steve needs business results. They discuss a small group focused first on recommendations and promotions.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "18": {
+      "chapterTitle": "34–35: A new set of challenges",
+      "keywords": [
+        "promotion surge",
+        "continuous improvement",
+        "career choice"
+      ],
+      "inspectionQuestions": [
+        "What problems does the promotion expose at the website and stores?",
+        "What does Steve’s offer mean for Bill?"
+      ],
+      "keySentences": [
+        "Traffic and store shortages expose new problems",
+        "The team keeps improving and considers bringing key work back inside",
+        "The celebration ends with an open question"
+      ],
+      "aiNarrative": "Thanksgiving traffic overwhelms the website for a time. On Black Friday, customers bring coupons into stores, but popular items sell out. The team stabilizes the site and helps stores arrange warehouse shipments.\n\nWhen traffic overwhelms the site, the team temporarily switches off real-time recommendations, optimizes the system, and serves images separately. After stores run short, Maggie pushes for simpler warehouse fulfillment so customers can still receive products.\n\nA competitor offers customized kits, and an outsourced manufacturing system becomes an obstacle to responding. The team proposes bringing the capability back, with finance and legal involved. The story presents a particular contract and its consequences.\n\nAt a celebration, Steve offers Bill rotations across the business and a possible future operations leadership role. Bill needs to discuss it with Paige. Colleagues give him a plated old laptop, then phones ring and Patty asks whether he wants the good news or the bad news first.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "10": {
+      "chapterTitle": "17–19: Returning and rebuilding trust",
+      "keywords": [
+        "return",
+        "candor",
+        "less work in progress"
+      ],
+      "inspectionQuestions": [
+        "Why does Steve change his approach?",
+        "How does the team make room in an overloaded system?"
+      ],
+      "keySentences": [
+        "Steve acknowledges his management role",
+        "The leaders share experiences and redefine success",
+        "A temporary freeze reduces competing work"
+      ],
+      "aiNarrative": "After resigning, Bill takes his son to see trains. Patty and Wes call to say the inventory system is also down and are angry that he left. Steve later apologizes and asks Bill to return for 90 days, admitting he ignored warnings.\n\nAt a leadership meeting, people share painful experiences. Bill speaks about his alcoholic father and the siblings he left behind when he ran away; his youngest sister was only eight. His colleagues see a part of him he usually hides.\n\nThe group recognizes that development finishing its tasks is not the same as customers receiving a usable product. They temporarily freeze new projects and non-Phoenix deployments. John worries about audit work, and Steve agrees to review the effect. For two weeks, operations is to handle only Phoenix-related work.",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "ja": {
+    "15": {
+      "chapterTitle": "第28〜29章：もう一度の公開",
+      "keywords": [
+        "本番環境",
+        "隠れた変更",
+        "小さなバッチ"
+      ],
+      "inspectionQuestions": [
+        "テストを通った後でなぜ移行が衝突したか？",
+        "安定性と提供速度をどう両立するか？"
+      ],
+      "keySentences": [
+        "記録されていない本番変更が公開を妨げる",
+        "チームは夜通し修正し店舗に備えを伝える",
+        "小さなチームが事業価値の高い機能を先に計画する"
+      ],
+      "aiNarrative": "障害と滞留は減りましたが、ハロウィーンのフェニックス公開でも問題が起きます。以前ブレントが行い、記録していなかった本番データベース変更が、新しい移行と衝突したのです。\n\nジョンは、サラの部門が通常の手続きを通さず始めた外部業者の案件にも気づきます。顧客のプライバシーやデータの正確さに影響する可能性があります。ビルは事業側を長く待たせたことを認め、サラ、クリス、IT が定期的に話し合って実際のリスクを確かめるよう提案します。\n\nチームは徹夜でコードを修正し、テストを縮め、店舗に手作業の準備を知らせます。朝には公開できましたが、一度切り抜けたからといって問題が根絶したわけではありません。\n\nエリックは小さなバッチと早いフィードバックを勧めます。クリスは頻繁な公開がチームを圧迫すると心配し、スティーブは事業成果を急ぎます。そこで推薦と販促を先に届ける小チームを検討します。",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "18": {
+      "chapterTitle": "第34〜35章：新たな課題",
+      "keywords": [
+        "販促の混雑",
+        "継続的な改善",
+        "キャリアの選択"
+      ],
+      "inspectionQuestions": [
+        "販促によってサイトと店舗にどんな問題が表れたか？",
+        "ビルへの新しい提案は何を意味するか？"
+      ],
+      "keySentences": [
+        "大量のアクセスと店舗の欠品が新たな問題を示す",
+        "改善を続け、重要な業務能力の内製化を検討する",
+        "祝いの場に新しい知らせが届く"
+      ],
+      "aiNarrative": "感謝祭の販促でアクセスが急増し、サイトは一時耐えられなくなります。ブラックフライデーにはクーポンを持つ客が店舗に押し寄せますが、人気商品がすぐに売り切れます。チームはサイトを安定させ、倉庫からの発送も支援します。\n\nアクセスに耐えられなくなると、チームはいったんリアルタイム推薦を止め、処理を改善して画像の配信を分けます。店舗で品切れが起きた後は、マギーが倉庫からの発送を簡単にするよう働きかけます。\n\n競合がカスタムキットを提供し始めると、外部委託された古い製造システムが対応の障害になります。チームは財務と法務の協力を得て能力を社内に戻す案を出します。これは特定の契約をめぐる物語です。\n\n祝賀会でスティーブはビルに事業横断の異動と、将来の運用責任者候補という機会を提案します。ビルはペイジと相談する必要があります。仲間がメッキされた古いノートパソコンを贈った後、携帯が鳴り、パティが良い知らせと悪い知らせのどちらから聞くか尋ねます。",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "10": {
+      "chapterTitle": "第17〜19章：戻って信頼を築き直す",
+      "keywords": [
+        "復帰",
+        "率直さ",
+        "仕掛品の削減"
+      ],
+      "inspectionQuestions": [
+        "スティーブはなぜ態度を変えたか？",
+        "過負荷の仕事にどう余地を作るか？"
+      ],
+      "keySentences": [
+        "スティーブは自らの管理責任を認める",
+        "チームは経験を語り成功を考え直す",
+        "一時的に新規作業を止めて混雑を減らす"
+      ],
+      "aiNarrative": "辞職後、ビルは息子と列車を見に行きます。パティとウェスから在庫システムも止まったと電話があり、二人は彼が去ったことに怒っています。その後スティーブは警告を無視したと認め、謝罪して90日間の復帰を求めます。\n\n復帰後の会議で、リーダーたちはそれぞれの経験を話します。ビルはアルコール依存の父親と、家出した際に残してきたきょうだいのことを語ります。末の妹はまだ八歳でした。同僚は彼の隠していた一面を知ります。\n\n開発が期限内に作業を終えることと、顧客が使える製品を受け取ることは違います。チームは新規案件とフェニックス以外の公開を一時停止します。ジョンは監査対応を心配し、スティーブは効果を見て判断すると約束します。 この措置は二週間の予定で、運用チームはその間、フェニックスに関わる仕事だけを扱います。",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "ko": {
+    "15": {
+      "chapterTitle": "28–29장: 또 한 번의 출시",
+      "keywords": [
+        "운영 환경",
+        "숨은 변경",
+        "작은 배치"
+      ],
+      "inspectionQuestions": [
+        "시험을 통과해도 왜 데이터베이스가 충돌했을까?",
+        "안정성과 전달 속도를 어떻게 함께 다룰까?"
+      ],
+      "keySentences": [
+        "기록되지 않은 변경이 배포를 막는다",
+        "팀이 밤새 수정하고 매장에 대비를 알린다",
+        "작은 팀이 중요한 기능을 먼저 만드는 방안을 논의한다"
+      ],
+      "aiNarrative": "핼러윈 피닉스 출시는 또 막힌다. 브렌트가 이전에 한 운영 데이터베이스 변경이 기록되지 않아 새 마이그레이션과 충돌했다.\n\n존은 사라의 부서가 기존 절차를 거치지 않고 시작한 외부 업체 프로젝트도 발견한다. 고객 개인정보와 데이터 무결성에 영향을 줄 수 있는 일이었다. 빌은 사업 부서가 너무 오래 기다렸음을 인정하고, 사라와 크리스, IT가 정기적으로 만나 실제 위험을 살피자고 제안한다.\n\n팀은 밤새 코드를 고치고 테스트를 줄였으며 매장에 수동 대응을 준비해 달라고 알렸다. 아침에 배포를 마쳤지만 매번 밤샘 구조에 의지할 수는 없다.\n\n에릭은 작은 묶음과 빠른 피드백을 주장한다. 크리스는 잦은 배포를 걱정하고 스티브는 성과를 원한다. 팀은 추천과 판촉 기능부터 만드는 작은 조직을 논의한다.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "18": {
+      "chapterTitle": "34–35장: 다음 문제",
+      "keywords": [
+        "판촉",
+        "지속적인 개선",
+        "새 역할"
+      ],
+      "inspectionQuestions": [
+        "판촉은 웹사이트와 매장에 어떤 문제를 드러냈을까?",
+        "빌에게 제안된 기회는 무엇일까?"
+      ],
+      "keySentences": [
+        "주문 급증이 웹사이트와 재고 문제를 드러낸다",
+        "팀이 핵심 역량과 개선을 다시 살핀다",
+        "이야기는 새로운 소식과 함께 열린 채 끝난다"
+      ],
+      "aiNarrative": "추수감사절 판촉으로 방문자가 몰려 사이트가 흔들린다. 다음 날 쿠폰을 든 고객이 매장에 몰렸지만 인기 상품은 금세 동났다. 팀은 사이트를 안정시키고 창고 배송을 돕는다.\n\n사이트가 몰린 방문자를 감당하지 못하자 팀은 실시간 추천을 잠시 끄고 처리를 개선하며 이미지 전송을 분산한다. 매장에서 물건이 떨어진 뒤에는 매기가 창고 배송 절차를 단순하게 만들자고 밀어붙인다.\n\n경쟁사의 맞춤형 제품 앞에서 외주로 맡긴 오래된 생산 시스템이 새 걸림돌이 된다. 팀은 관련 역량을 다시 회사로 가져오는 방안을 제안하고 개선과 장애 훈련을 계속한다.\n\n축하 파티에서 스티브는 빌에게 사업 부문을 거쳐 장차 운영 책임자가 될 기회를 제안한다. 빌은 페이지와 상의해야 한다. 동료들이 낡은 노트북을 기념품으로 준 뒤 전화가 울리고 패티가 다가와 좋은 소식과 나쁜 소식 중 무엇부터 들을지 묻는다.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "10": {
+      "chapterTitle": "17–19장: 돌아와 신뢰 쌓기",
+      "keywords": [
+        "복귀",
+        "솔직한 대화",
+        "작업 제한"
+      ],
+      "inspectionQuestions": [
+        "스티브는 왜 태도를 바꿨을까?",
+        "팀은 과부하에서 어떻게 숨 쉴 공간을 만들까?"
+      ],
+      "keySentences": [
+        "스티브가 자신의 책임을 인정한다",
+        "동료들이 개인의 경험을 나눈다",
+        "일부 작업을 잠시 제한한다"
+      ],
+      "aiNarrative": "사직한 빌은 아들과 기차를 보러 간다. 패티와 웨스는 재고 시스템도 멈췄다며 그가 떠난 데 실망했다고 말한다. 스티브는 경고를 무시한 일을 사과하고 돌아와 달라고 요청한다.\n\n복귀 후 회의에서 사람들은 자신의 이야기를 나눈다. 빌은 술에 의존하던 아버지와 집을 뛰쳐나오며 남겨 둔 형제자매 이야기를 한다. 막내 여동생은 겨우 여덟 살이었다. 동료들은 그의 새로운 면을 본다.\n\n팀은 개발 부서가 기한을 맞춘 것과 고객이 쓸 수 있는 제품을 받은 것이 다르다고 인정한다. 새 프로젝트와 피닉스 외 배포를 일시적으로 멈추고 진행 중인 일의 양을 줄인다. 존은 2주간의 중단이 감사 시정 작업에 미칠 영향을 걱정하고 스티브는 일주일간 지켜본 뒤 판단하기로 한다. 이 조치는 2주 동안 적용하며 운영팀은 그 기간에 피닉스 관련 일만 처리한다.",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  },
+  "hi": {
+    "15": {
+      "chapterTitle": "अध्याय 28–29: एक और रिलीज",
+      "keywords": [
+        "उत्पादन वातावरण",
+        "छिपा बदलाव",
+        "छोटे बैच"
+      ],
+      "inspectionQuestions": [
+        "परीक्षण पास होने के बाद डेटाबेस में टकराव क्यों हुआ?",
+        "स्थिरता और तेज डिलीवरी साथ कैसे देखें?"
+      ],
+      "keySentences": [
+        "बिना दर्ज उत्पादन बदलाव तैनाती रोकता है",
+        "टीम रात भर सुधार कर दुकानों को चेताती है",
+        "छोटी टीम पहले जरूरी फीचर बनाने का प्रस्ताव चर्चा में रखती है"
+      ],
+      "aiNarrative": "हैलोवीन की फीनिक्स रिलीज फिर रुकती है। ब्रेंट ने पहले उत्पादन डेटाबेस में बदलाव किया था, पर वह दर्ज नहीं हुआ और नए माइग्रेशन से टकरा गया।\n\nजॉन को यह भी पता चलता है कि सारा के विभाग ने सामान्य प्रक्रिया से बाहर एक सप्लायर परियोजना शुरू की है। उससे ग्राहक की गोपनीयता और डेटा की सही स्थिति पर खतरा हो सकता है। बिल मानता है कि व्यापार पक्ष को बहुत देर इंतज़ार करना पड़ा और सारा, क्रिस व IT के बीच नियमित बातचीत से असली जोखिम जाँचने का प्रस्ताव देता है।\n\nटीम रात भर कोड बदलती है, परीक्षण घटाती है और दुकानों को हाथ से काम करने की तैयारी बताती है। सुबह रिलीज पूरी होती है, लेकिन हर बार रात भर की आपात मेहनत पर भरोसा नहीं किया जा सकता।\n\nएरिक छोटे बैच और जल्दी प्रतिक्रिया की बात करते हैं। क्रिस लगातार रिलीज को लेकर चिंतित है और स्टीव को परिणाम चाहिए। टीम सिफारिश और प्रचार सुविधाओं के लिए छोटा समूह बनाने पर चर्चा करती है।",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "18": {
+      "chapterTitle": "अध्याय 34–35: अगली चुनौती",
+      "keywords": [
+        "बिक्री का दबाव",
+        "लगातार सुधार",
+        "नया अवसर"
+      ],
+      "inspectionQuestions": [
+        "प्रचार से वेबसाइट और दुकानों की कौन सी समस्याएँ सामने आईं?",
+        "बिल के लिए नया अवसर क्या है?"
+      ],
+      "keySentences": [
+        "भीड़ वेबसाइट और दुकानों की कमियाँ दिखाती है",
+        "टीम मुख्य क्षमताओं और सुधार पर काम करती है",
+        "नई खबर के साथ कहानी खुली रहती है"
+      ],
+      "aiNarrative": "थैंक्सगिविंग प्रचार से वेबसाइट पर इतनी भीड़ आती है कि वह डगमगा जाती है। अगले दिन कूपन लेकर दुकानों में पहुँचे ग्राहकों के लिए लोकप्रिय सामान खत्म हो जाता है। टीम वेबसाइट सँभालती है और गोदाम से डिलीवरी में मदद करती है।\n\nवेबसाइट भीड़ नहीं सँभाल पाती तो टीम कुछ समय के लिए तुरंत सिफारिशें बंद करती है, कामकाज सुधारती है और तस्वीरें अलग रास्ते से भेजती है। दुकानों में माल खत्म होने पर मैगी गोदाम से भेजने की प्रक्रिया सरल बनाने पर ज़ोर देती है।\n\nप्रतिद्वंद्वी के अनुकूलित उत्पाद के सामने आउटसोर्स किया पुराना उत्पादन सिस्टम नई अड़चन बनता है। टीम संबंधित क्षमता वापस लाने का प्रस्ताव देती है और सुधार व अभ्यास जारी रखती है।\n\nजश्न में स्टीव बिल को अलग-अलग व्यापार भूमिकाओं से गुजरकर भविष्य में संचालन प्रमुख बनने का अवसर देते हैं। बिल को पेज से बात करनी है। सहकर्मी पुराना लैपटॉप यादगार बनाकर देते हैं, तभी फोन बजता है और पैटी पूछती है कि वह पहले अच्छी खबर सुनना चाहेगा या बुरी।",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    "10": {
+      "chapterTitle": "अध्याय 17–19: वापसी और भरोसा",
+      "keywords": [
+        "वापसी",
+        "खुली बातचीत",
+        "काम सीमित करना"
+      ],
+      "inspectionQuestions": [
+        "स्टीव का रवैया क्यों बदलता है?",
+        "टीम भीड़ कम करने के लिए क्या करती है?"
+      ],
+      "keySentences": [
+        "स्टीव अपनी जिम्मेदारी मानते हैं",
+        "सहकर्मी व्यक्तिगत अनुभव साझा करते हैं",
+        "कुछ काम अस्थायी रूप से रोके जाते हैं"
+      ],
+      "aiNarrative": "इस्तीफे के बाद बिल बेटे को ट्रेन दिखाने ले जाता है। पैटी और वेस बताते हैं कि इन्वेंटरी सिस्टम भी बंद है और उसके जाने से वे निराश हैं। स्टीव अपनी गलतियाँ मानकर उसे वापस बुलाते हैं।\n\nबैठक में लोग अपनी कहानियाँ सुनाते हैं। बिल अपने शराबी पिता और घर से भागते समय पीछे छूट गए भाई-बहनों की बात करता है। सबसे छोटी बहन तब सिर्फ़ आठ साल की थी। सहकर्मी उसका वह पक्ष देखते हैं जिसे वह आम तौर पर छिपाता है।\n\nटीम मानती है कि विकास विभाग की समय पर समाप्ति और ग्राहक को काम करने वाला उत्पाद मिलना अलग बातें हैं। नए प्रोजेक्ट और फीनिक्स के अलावा तैनाती अस्थायी रूप से रोककर भीड़ घटाने का फैसला होता है। जॉन को दो सप्ताह की रोक से ऑडिट सुधार पर असर की चिंता है; स्टीव एक सप्ताह नतीजे देखकर फैसला करने को कहते हैं। यह व्यवस्था दो सप्ताह के लिए है। इस दौरान संचालन टीम केवल फीनिक्स से जुड़ा काम करती है।",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  }
+}

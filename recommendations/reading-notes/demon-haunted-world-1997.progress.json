@@ -470,13 +470,13 @@
   ],
   "readingUnits": 25,
   "guideHashes": {
-    "zh-Hans": "53df67e9fbc99396881bb916d03216abf4086acda89438778f7290db8bc9e8fd",
-    "en": "6119bbbb63a8e9bbfe56a6a6d121ae7233cf21c76a2a5352e4593409f9260e5f",
-    "ja": "25dd4e1e4b29e913d1aee92fc4314e5967f92f8161da6f5785c87d1650786ddc",
-    "ko": "b6c9f6eece83051006a415932ad32729a39a1051fa878c3305bbd1431f7d2bb1",
-    "hi": "44055674f106eb7a93e9e2904b4e21faecb0d9f3e5520d48d456473642de75a1"
+    "zh-Hans": "05197d781d88901a24ceeb4752d2ca9601d49ca62e36815742618469161f988f",
+    "en": "cabe4ecbb5a62f457fc8ae517890a635904b59c3ca04f954e8ef04c0e7446592",
+    "ja": "fa8e880479464224af835340046e7560c2aacdaeb41e31b713b703ce57e7a139",
+    "ko": "1409bd5a1d453b15023c27eb17a97785b070a24170c35415f04dc7f68d096374",
+    "hi": "3de934970d93cd921e42a2f539ecc157592f384f3ddbdcf33066089dd97553ab"
   },
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 125 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 125 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialReviewUnits": {
     "zh-Hans": [
       9
@@ -484,6 +484,25 @@
   },
   "editorialUpdates": [
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
-    "2026-12-15: Rephrased final-page references while preserving the candle image and discussion of evidence. Local only."
-  ]
+    "2026-12-15: Rephrased final-page references while preserving the candle image and discussion of evidence. Local only.",
+    "2026-12-19: Reviewed five-language 25 chapters against existing 1997 edition OCR notes; index missing, OCR not fully collated, underlying research and current science not independently verified.",
+    "2026-12-20: Reviewed five-language 25 units against existing OCR notes, revised answerability and author attribution, and replaced self-written overview with an attributed Wikipedia CC BY-SA 4.0 thematic introduction. The source is not a full chapter overview and cites a Ballantine edition differing from the read Headline edition. Local API verified; printed index, preface unit, visual details and source rights remain unresolved.",
+    "2026-12-21: Rechecked all five-language chapter fields against the existing reading notes for available OCR text, including front matter and 25 chapters; clarified examples and removed navigation. The OCR lacked the index. Retained attributed source for overview. Validated 26 units and hashes through the local API."
+  ],
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "review": "五语补作者前言，依据既有1997版通读记录并对照同ISBN可读文件和作者1994文章。",
+    "sources": [
+      "https://math.uprag.edu/DemonHauntedWorld.pdf",
+      "https://www.washingtonpost.com/archive/entertainment/books/1994/11/06/in-praise-of-the-great-teachers/9829d3da-efb9-474c-817f-6568c742a48c/"
+    ],
+    "limitations": "PDF托管传播许可未核，国会图书馆手稿本轮未完整核读；未独立母语审校或远程部署。",
+    "guideHashes": {
+      "zh-Hans": "ee779123663000108b5415f2d83ddb706672c1d03049972be8743b29ade0344f",
+      "en": "a11dbd013a2c4506d619744c5d3db997b28560f03b05876fd4806406ec448a45",
+      "ja": "21a5393cbc1f5625ae2f4d439b6d8e61b864c35bc7ab1c05425f8aad67dcb6e3",
+      "ko": "c258302fed8778414c042ca258a1e7412341d508b4b0cc60a955e82c59484d74",
+      "hi": "edfaf34327183633fb04b19b5b61fbe6c79c804637d05a7ffef1230c5ff875a1"
+    }
+  }
 }

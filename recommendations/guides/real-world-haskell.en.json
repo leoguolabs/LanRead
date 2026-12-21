@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL16526040W",
   "title": "Real World Haskell",
-  "edition": "Bryan O'Sullivan, John Goerzen and Don Stewart, author-hosted prepublication review draft, 30 August 2008.",
+  "edition": "Bryan O'Sullivan, John Goerzen and Don Stewart, author-hosted prepublication review draft, 2008.",
   "language": "en",
   "summary": "What can a function's type tell you about whether it touches a file? Why might a modest-looking list keep a large amount of memory alive? This book follows those questions into real programs, from text processing and JSON to databases, networking and concurrency.\n\nThe authors keep asking what happens at the edges: how errors travel, when a resource is released, and how two threads coordinate. Types, laziness and pure functions become tools for reasoning about those situations rather than vocabulary to memorize.\n\nThe examples use older Haskell tools and libraries, and a few contain mistakes. Check current documentation and test code before applying an idea.",
   "keyPoints": [
@@ -28,7 +28,7 @@
         "An infinite list can supply a finite prefix on demand.",
         "Asking for an expression's type is distinct from evaluating it."
       ],
-      "aiNarrative": "Open GHCi and try arithmetic, Boolean values and parentheses. Familiar operations soon reveal Haskell's own rules for function application and infix operators.\n\nStrings turn out to be lists of characters. List construction and ranges lead to a surprising experiment: define an endless sequence, then ask for only the first few values. The whole sequence need not be sitting in memory.\n\nThe chapter closes with type queries and a small line-counting program. Look at an expression's type as well as its result; that habit makes later function signatures much easier to read. The installation versions are historical.",
+      "aiNarrative": "GHCi is a scratchpad for arithmetic and Boolean values, but familiar symbols obey Haskell's own rules. Functions stand before their arguments, operators usually sit between them, and parentheses matter especially when a negative number is passed as an argument.\n\nStrings live in the same world as lists. Construction, concatenation and enumeration lead to a list with no final element: take can still demand a finite prefix. The infinite sequence is not sitting fully formed in memory; its values are produced as needed.\n\nAsking GHCi for a type is different from evaluating an expression. A small line-counting program then joins pure list processing to input and output. Numeric literals can have more than one type and the interpreter may default a choice; the installation and tool versions described belong to the 2008 setting.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -49,7 +49,7 @@
         "A function can receive arguments one at a time and return a partially applied function.",
         "Types distinguish pure computation from IO but do not prevent every logic error."
       ],
-      "aiNarrative": "Lists, tuples and functions offer different shapes for data. A list holds elements of one type; a tuple can place different types in fixed positions. A type signature tells you what a function accepts and returns.\n\nFollow the arrows and a multi-argument function can be understood one argument at a time. Give it fewer arguments and you get another function. A recursive drop example also shows how evaluation can wait until a result is needed.\n\nTypes distinguish pure computation from IO, but they cannot rule out every failure. A partial function such as head can still fail on an empty list, and a well-typed program can still contain a logic error.",
+      "aiNarrative": "Lists and tuples both hold collections, but their rules differ. A list has one element type, while the fixed positions of a tuple may have different types. A function signature places its input and output on opposite sides of an arrow, with inference filling in many signatures for us.\n\nA function that appears to take several arguments can accept one and leave another function waiting for the rest. The recursive myDrop example adds laziness to the picture: when the requested count is no longer positive, it need not keep taking the list apart.\n\nTypes also distinguish pure calculation from IO, but they are not insurance against every failure. head can still fail on an empty list; logic mistakes and unsafe foreign interfaces remain possible. A signature is a useful clue, not a substitute for checking those boundaries.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -70,7 +70,7 @@
         "Maybe represents absence as a case in the type.",
         "Pattern matches need attention to both ordering and missing cases."
       ],
-      "aiNarrative": "A bookshop provides the raw material for new types: books and magazines share some details but not necessarily every field. Constructors and records let the shape of that data appear in the code.\n\nPattern matching opens a value by checking its constructor and binding the parts inside. Maybe gives absence an explicit representation, while recursive lists and trees extend the same ideas to nested data.\n\nThe chapter also introduces let, where, guards and layout. A convex-hull exercise puts the pieces to work. Keep an eye on match order and missing cases: defining a type does not automatically handle every value it permits.",
+      "aiNarrative": "A bookshop provides the raw material for new types: books and magazines share some details but not necessarily every field. Constructors and records let the shape of that data appear in the code. A type synonym gives an existing type another name; a data declaration introduces its own constructors.\n\nPattern matching opens a value by checking its constructor and binding the parts inside. Maybe gives absence an explicit representation, while recursive lists and trees extend the same ideas to nested data.\n\nThe chapter also introduces let, where, guards and layout. A convex-hull exercise puts the pieces to work. Keep an eye on match order and missing cases: defining a type does not automatically handle every value it permits.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -91,7 +91,7 @@
         "map, filter and folds capture recurring patterns of list recursion.",
         "foldl' forces only the accumulator's outer layer; its fields may remain unevaluated."
       ],
-      "aiNarrative": "The authors put line-ending processing in a pure function and leave file IO around it. The boundary lets the core be checked with ordinary values while the outer layer deals with the filesystem.\n\nRecurring list patterns become map, filter and folds. A right fold can produce parts of a result incrementally; a lazy left fold can accumulate a long chain of deferred calculations. foldl' evaluates its accumulator earlier.\n\nStrictness is not a universal speed switch. foldl' forces the accumulator only to its outer constructor, so fields inside a tuple may remain unevaluated. The chapter also uses local functions and composition without treating brevity as an end in itself.",
+      "aiNarrative": "The authors put line-ending processing in a pure function and leave file IO around it. The boundary lets the core be checked with ordinary values while the outer layer deals with the filesystem. To check whether a list is empty, null need not traverse it the way length does.\n\nRecurring list patterns become map, filter and folds. A right fold can produce parts of a result incrementally; a lazy left fold can accumulate a long chain of deferred calculations. foldl' evaluates its accumulator earlier.\n\nStrictness is not a universal speed switch. foldl' forces the accumulator only to its outer constructor, so fields inside a tuple may remain unevaluated. The chapter also uses local functions and composition without treating brevity as an end in itself.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -175,7 +175,7 @@
         "A glob can be translated into a regular expression for matching filenames.",
         "Char8 treats characters as bytes; it is not Unicode decoding."
       ],
-      "aiNarrative": "Strict ByteStrings store compact contiguous bytes; lazy ByteStrings work in chunks. Char8 is a byte-oriented interface, not a substitute for Unicode decoding.\n\nThe authors translate filename globs into regular expressions and search for matches. Returning an error with Either makes malformed patterns easier for a caller to handle than an abrupt failure.\n\nThe examples also inspect ELF signatures and stock data. Their value lies in tracing representations and failure boundaries; check the input format carefully, since the draft's CSV column description is inconsistent.",
+      "aiNarrative": "Strict ByteStrings store compact contiguous bytes; lazy ByteStrings work in chunks. Char8 is a byte-oriented interface, not a substitute for Unicode decoding.\n\nThe authors translate filename globs into regular expressions and search for matches. Returning an error with Either makes malformed patterns easier for a caller to handle than an abrupt failure.\n\nThe examples also inspect ELF signatures and stock data. The draft calls the closing price the fourth column, but its sample and code use the fifth; the input format needs checking.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -196,7 +196,7 @@
         "A traversal can skip a subtree or stop early instead of visiting every path.",
         "bracket arranges cleanup; turning every error into an empty result can hide its cause."
       ],
-      "aiNarrative": "The authors separate IO that obtains file metadata from pure predicates that decide which paths match. That separation makes the selection rules easier to reuse and check.\n\nA small predicate language combines comparisons. A controlled traversal can reorder entries, skip subtrees or stop as soon as it has an answer.\n\nbracket arranges resource acquisition and release. One recursive path example in the draft warrants checking, and real filesystem code must also account for permissions, links and changes during traversal.",
+      "aiNarrative": "The authors separate IO that obtains file metadata from pure predicates that decide which paths match. That separation makes the selection rules easier to reuse and check.\n\nA small predicate language combines comparisons. A controlled traversal can reorder entries, skip subtrees or stop as soon as it has an answer.\n\nbracket arranges resource acquisition and release. Converting an exception to an empty result or Nothing loses the reason for failure. In foldTree, a nested path appears to use the outer root rather than the current subdirectory; that example needs checking.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -259,7 +259,7 @@
         "Parity patterns and a check digit help rule out impossible digit combinations.",
         "The draft's check-digit code contains an error and needs independent verification."
       ],
-      "aiNarrative": "The authors break barcode recognition into stages: read an image, select a scanline, turn brightness into black and white, then measure the lengths of runs.\n\nWidths are rarely perfect, so the parser keeps candidate digits and uses parity patterns and the checksum to narrow them down. Persistent structures help share intermediate work instead of copying every possibility from scratch.\n\nThe draft contains errors in its checksum and some list-processing examples, and its figures were not individually inspected. Follow the decomposition, then independently verify any implementation and the format rules.",
+      "aiNarrative": "The authors break barcode recognition into stages: read an image, select a scanline, turn brightness into black and white, then measure the lengths of runs.\n\nWidths are rarely perfect, so the parser keeps candidate digits and uses parity patterns and the checksum to narrow them down. Persistent structures help share intermediate work instead of copying every possibility from scratch.\n\nThe prepublication draft has a concrete checksum error: when the weighted sum is divisible by 10, its code returns 10 instead of the correct check digit, 0. Some list-processing examples also contain errors, so an implementation still needs verification against the algorithm and format rules.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -273,7 +273,7 @@
       ],
       "inspectionQuestions": [
         "Why can a stored function retain an old name after a record field changes?",
-        "What makes repeated list concatenation expensive?"
+        "How do difference lists represent concatenation, and when can they be useful?"
       ],
       "keySentences": [
         "Maps can index the same records in more than one way.",
@@ -301,7 +301,7 @@
         "Maybe, lists and state share an interface but behave differently.",
         "The identity and associativity laws constrain composition; the compiler does not prove them."
       ],
-      "aiNarrative": "Starting with Maybe and a parser, the authors find a repeated pattern: take the previous result, decide whether to continue, and feed a value to the next step. Bind captures that connection.\n\nThe same structure supports different behavior. Maybe carries failure, lists represent alternatives, and State threads state through a computation. do notation makes the sequence easier to read.\n\nIdentity and associativity laws explain which rearrangements should preserve meaning, though a compiler does not prove that an instance obeys them. The draft's Monad and fail APIs are historical.",
+      "aiNarrative": "Starting with Maybe and a parser, the authors find a repeated pattern: take the previous result, decide whether to continue, and feed a value to the next step. Bind captures that connection.\n\nThe same structure supports different behavior. Maybe carries failure, lists represent alternatives, and State threads state through a computation. do notation makes the sequence easier to read. The pure Logger carries a result together with its log. The order of log entries does not establish strict evaluation order.\n\nIdentity and associativity laws explain which rearrangements should preserve meaning, though a compiler does not prove that an instance obeys them. The draft's Monad and fail APIs are historical.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -444,11 +444,11 @@
         "Why can a query parameter stand for a value but not a table name?"
       ],
       "keySentences": [
-        "A transaction groups related changes, committing on success and rolling back on an exception.",
+        "In the book, withTransaction wraps related changes, committing on success and rolling back on an exception.",
         "Parameterized queries keep data separate from the SQL statement.",
         "With lazy results, the connection must remain available until the data is consumed."
       ],
-      "aiNarrative": "Using SQLite and HDBC, the authors connect, create tables and modify data. commit, rollback and withTransaction give related changes a shared transaction boundary.\n\nPlaceholders keep values separate from SQL syntax, and prepared statements can be reused. SqlValue and Maybe help convert result fields while accounting for NULL.\n\nLazy database results can reduce upfront memory use but tie consumption to the connection's lifetime. Strict or row-by-row processing can make that boundary easier to see. Driver and database defaults in the draft belong to its era.",
+      "aiNarrative": "Using SQLite and HDBC, the authors connect, create tables and modify data. commit, rollback and withTransaction give related changes a shared transaction boundary.\n\nPlaceholders keep values separate from SQL syntax, and prepared statements can be reused. SqlValue and Maybe help convert result fields while accounting for NULL. In the HDBC interface shown, placeholders stand for values. A table name is an SQL identifier, not a value to substitute through such a placeholder.\n\nLazy database results can reduce upfront memory use but tie consumption to the connection's lifetime. Strict or row-by-row processing can make that boundary easier to see. Driver and database defaults in the draft belong to its era.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -490,7 +490,7 @@
         "Moving a slow download to a worker lets the event loop keep responding.",
         "Cancellation and cross-thread interface updates require clear handling rules."
       ],
-      "aiNarrative": "The podcast downloader gains a window. Glade describes widgets; the program loads the interface and registers callbacks for buttons and dialogs.\n\nThe event loop must remain responsive, so the example runs long downloads in a thread and displays progress and cancellation in a status window. Database and download logic can be reused with a new interface.\n\nThreaded UI work raises further questions: which thread may update a widget, and what state remains after cancellation? The example uses the gtk2hs environment of its day and needs modern review.",
+      "aiNarrative": "The podcast downloader can interact with users through a window. Glade describes widgets; the program loads the interface and registers callbacks for buttons and dialogs.\n\nThe event loop must remain responsive, so the example runs long downloads in a thread and displays progress and cancellation in a status window. Database and download logic can be reused with a new interface.\n\nThreaded UI work raises further questions: which thread may update a widget, and what state remains after cancellation? The example uses the gtk2hs environment of its day and needs modern review.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -511,7 +511,7 @@
         "A lazy value crossing a thread boundary may be evaluated by its receiver.",
         "Tasks that are too small can lose their parallel gains to scheduling overhead."
       ],
-      "aiNarrative": "Threads can communicate through an MVar, a box that is either full or empty. A thread manager illustrates waiting and exception cleanup; inconsistent acquisition order shows how deadlock can arise.\n\nA lazy value may cross a thread boundary before it has actually been computed. Parallel sorting therefore needs attention to evaluation depth and task size: too many tiny tasks can cost more to schedule than they save.\n\nThe authors apply strategies to log processing and discuss file handles and chunks. Their benchmarks describe a particular historical runtime; one draft claim about forcing list elements does not match the shown spine-only force function.",
+      "aiNarrative": "Threads can communicate through an MVar, a box that is either full or empty. A thread manager illustrates waiting and exception cleanup; inconsistent acquisition order shows how deadlock can arise.\n\nA lazy value may cross a thread boundary before it has actually been computed. Parallel sorting therefore needs attention to evaluation depth and task size: too many tiny tasks can cost more to schedule than they save.\n\nThe authors apply strategies to log processing and discuss file handles and chunks. Their benchmarks describe a particular historical runtime; the draft says one example evaluates list elements ahead of time, but the shown force function traverses only the list spine.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -553,7 +553,7 @@
         "ST permits local mutation before returning an immutable result.",
         "Capacity, hash count and target false-positive rate must be considered together; some draft figures contain errors."
       ],
-      "aiNarrative": "A Bloom filter sets several bit positions for each inserted value. An unset bit proves the queried value is absent; all bits set can mean either presence or a false positive.\n\nMutable and immutable APIs share an implementation using ST for local mutation. Capacity, desired false-positive rate and hash choices determine the space required; FFI and packaging bring in further design decisions.\n\nQuickCheck checks properties such as inserted values remaining discoverable, and profiling points to expensive code. The draft contains hash-count and size-unit mistakes; its code was not executed for this guide.",
+      "aiNarrative": "A Bloom filter sets several bit positions for each inserted value. An unset bit proves the queried value is absent; all bits set can mean either presence or a false positive. Several elements can share a bit, so clearing it directly can make another inserted element appear absent.\n\nMutable and immutable APIs share an implementation using ST for local mutation. Capacity, desired false-positive rate and hash choices determine the space required; FFI and packaging bring in further design decisions.\n\nQuickCheck checks properties such as inserted values remaining discoverable, and profiling points to expensive code. The two versions generate different numbers of hashes, so their performance figures are not a like-for-like comparison.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -595,7 +595,49 @@
         "retry waits for relevant state changes, while orElse offers an alternative transaction.",
         "A transaction can be retried, so external IO belongs outside it."
       ],
-      "aiNarrative": "Two game players trade an item for money. If the two updates commit separately, another thread can observe an incomplete trade. STM groups related TVar operations inside atomically.\n\nretry waits for relevant state to change when a transaction cannot proceed; orElse offers another transactional choice. A link checker then combines a fixed worker pool, queues and completion tracking.\n\nTransactions can run again, so external side effects require care: decide inside STM and perform IO afterward when possible. STM cannot repair a badly chosen transaction boundary, and a condition that never changes can leave a thread waiting indefinitely. The draft's inventory-removal function has an error.",
+      "aiNarrative": "Two game players trade an item for money. If the two updates commit separately, another thread can observe an incomplete trade. STM groups related TVar operations inside atomically.\n\nretry waits for relevant state to change when a transaction cannot proceed; orElse offers another transactional choice. A link checker then combines a fixed worker pool, queues and completion tracking.\n\nTransactions can run again, so external side effects require care: decide inside STM and perform IO afterward when possible. STM cannot repair a badly chosen transaction boundary, and a condition that never changes can leave a thread waiting indefinitely. The draft’s removeInv mistakenly discards the prefix before an item and does not correctly remove the target.",
+      "structure": [],
+      "estimatedMinutes": 8
+    },
+    {
+      "chapterTitle": "Appendix A · Installing GHC and Haskell libraries",
+      "keywords": [
+        "GHC",
+        "Cabal",
+        "dependencies",
+        "installation scope"
+      ],
+      "inspectionQuestions": [
+        "Why might installing one library require other packages first?",
+        "How does a user-only installation differ from a system-wide one?"
+      ],
+      "keySentences": [
+        "The instructions describe the authors’ late-2008 experience.",
+        "Cabal helps retrieve and build packages and handle dependencies.",
+        "Manual installation separates configuration, build and installation, with a choice of scope."
+      ],
+      "aiNarrative": "The authors prepare GHC on several systems: a Windows installer, an Intel Mac setup with the Xcode of its day, distribution packages on Linux, and a source build through FreeBSD ports. Getting GHCi running gives the examples a place to start.\n\nLibraries bring another question: where do their dependencies come from? Hackage hosts packages, and the cabal tool can fetch and build them together. In the 2008 setup, cabal-install itself first had to be built after its own dependencies.\n\nFor a manual build, configure, build and install are separate stages, with a choice between a user-only and a system-wide installation. Missing dependencies can stop configuration; that friction explains the authors’ preference for automation. These versions and procedures are historical.",
+      "structure": [],
+      "estimatedMinutes": 8
+    },
+    {
+      "chapterTitle": "Appendix B · Characters, strings and escapes",
+      "keywords": [
+        "Char",
+        "Unicode",
+        "numeric escapes",
+        "empty escape"
+      ],
+      "inspectionQuestions": [
+        "How do character and string literals differ?",
+        "How can a numeric escape be separated from a following digit?"
+      ],
+      "keySentences": [
+        "Single-quoted characters have type Char; double-quoted strings represent character lists.",
+        "Escapes include control characters and numeric forms in several bases.",
+        "The empty escape \\& adds no character and separates a numeric escape from a following digit."
+      ],
+      "aiNarrative": "A single character uses single quotes; a string uses double quotes. The authors compare a string with an explicit list of characters to show that String is another name for [Char]. Characters use Unicode.\n\nQuotes, backslashes, newlines and tabs have escape forms; numeric escapes can use decimal, hexadecimal or octal notation. A string literal can also span source lines by placing whitespace between two backslashes.\n\nA digit immediately after a numeric escape could otherwise be consumed as part of that number. An empty escape marks the boundary without adding a character, so it cannot stand alone as a character literal. The draft’s text-I/O and encoding discussion reflects its 2008 context. The empty escape is written as a backslash followed by & (\\&).",
       "structure": [],
       "estimatedMinutes": 8
     }

@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "workID": "OL15943909W",
+  "title": "Physically Based Rendering: From Theory to Implementation, Fourth Edition",
+  "language": "en",
+  "edition": "Physically Based Rendering: From Theory to Implementation, Fourth Edition (2023)",
+  "summary": "How does a three-dimensional scene become an image? In the fourth-edition preface, Matt Pharr, Wenzel Jakob and Greg Humphreys introduce rendering through that question. Models, materials and animation need a rendering process before they can appear in an image.\n\nThe authors explain algorithms through the source code of a complete renderer, pbrt. Prose and implementation are woven together, and the system produced almost all the images in the book. The authors argue that implementation often reveals details an abstract description can hide. The design of interfaces and abstractions also affects how a system can be extended.\n\npbrt uses ray tracing and focuses on photorealism. Its three stated goals are completeness, clarity and a physical basis. Completeness includes antialiasing, numerical precision, robustness and efficient handling of complex scenes. Clarity can compete with completeness, so the design uses extensible interfaces and sometimes favors readable code over low-level optimization.\n\nThe intended audience includes students with introductory college-level graphics knowledge, researchers and industry developers. A physical model also gives a way to test results, such as comparing a simple scene with a known analytic answer.\n\nAdapted from the fourth-edition preface by Matt Pharr, Wenzel Jakob and Greg Humphreys: https://www.pbr-book.org/4ed/Preface.html",
+  "keyPoints": [
+    "Follow a camera ray through geometry, materials, lighting, and image formation.",
+    "Use probability densities and Monte Carlo estimators to understand noise and sampling choices.",
+    "Separate physical assumptions from the approximations used in the renderer.",
+    "See how numerical error, data structures, and parallel work affect an implementation.",
+    "Read performance comparisons in the context of their scenes and hardware."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Chapter 1: From rays to images",
+      "keywords": [
+        "ray tracing",
+        "light transport",
+        "random walk"
+      ],
+      "inspectionQuestions": [
+        "How does a camera ray find the surface it sees?",
+        "Why does a simple random walk struggle with small lights and mirrors?"
+      ],
+      "keySentences": [
+        "The renderer finds intersections and estimates the light arriving at the camera.",
+        "Emission, scattering, and visibility contribute to the result.",
+        "A simple random walk exposes both the idea and the cost of poor sampling."
+      ],
+      "aiNarrative": "A camera sends a ray into the scene. The renderer finds the nearest surface and estimates the light returning along the ray. pbrt separates cameras, geometry, materials and integrators into interfaces, with code presented beside its explanation.\n\nThe chapter's simple random walk chooses a direction uniformly on the sphere, with density 1/(4π). Each recursive step weights scattering by the density and accumulates emitted or environment light when reached. One sample can be far from the answer, so many are averaged to estimate it.\n\nRandom directions may repeatedly miss a small light and cannot reliably hit the single direction of a perfect mirror. A direct-lighting algorithm can use shadow rays to test visibility; this simple walk instead follows random directions to find light. A maximum path depth truncates the calculation, so a property of one estimation step does not guarantee an unbiased truncated image.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 2: Estimating integrals with random samples",
+      "keywords": [
+        "probability density",
+        "importance sampling",
+        "variance"
+      ],
+      "inspectionQuestions": [
+        "How can a better sampling distribution make the same samples more useful?",
+        "Why can Russian roulette improve efficiency while increasing variance?"
+      ],
+      "keySentences": [
+        "A Monte Carlo estimator divides each contribution by its sampling density.",
+        "Stratification and importance sampling redistribute effort.",
+        "Efficiency depends on both error and computational cost."
+      ],
+      "aiNarrative": "A surface receives light from many directions. Monte Carlo integration samples a finite number of them and weights contributions by their sampling density. The distribution must cover regions that contribute.\n\nSuppose a bright direction is rarely chosen. Dividing its contribution by a small density can produce a large value and visible noise. Stratification and importance sampling redistribute work. Multiple importance sampling combines strategies suited to lights and to narrow material highlights. Their weights must match their densities, and the techniques together must cover the nonzero integrand.\n\nRussian roulette sometimes stops work early and compensates surviving paths. It can increase the variance of an individual estimate, but save enough time to improve efficiency under a fixed budget.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 3: Geometry and transformations",
+      "keywords": [
+        "points and vectors",
+        "coordinate systems",
+        "transforms",
+        "solid angle",
+        "ray differentials"
+      ],
+      "inspectionQuestions": [
+        "Why do points and vectors have different roles even when each has three coordinates?",
+        "How must a normal change after nonuniform scaling?",
+        "How can a direction cone exclude a light that cannot contribute?"
+      ],
+      "keySentences": [
+        "Coordinates depend on a chosen origin and basis.",
+        "Rays, bounds, and spherical directions support intersection and sampling.",
+        "A normal generally transforms with the inverse transpose.",
+        "Ray differentials can estimate a texture footprint."
+      ],
+      "aiNarrative": "A point marks a position; a vector represents a displacement. Translating a scene moves its points without changing its direction vectors. A ray reaches o + td from origin o along direction d at parameter t.\n\nA transform can move an object or change the frame used to describe it. After nonuniform scaling, treating a normal like an ordinary direction may leave it no longer perpendicular to the surface. For an invertible transform, the inverse transpose preserves its perpendicular relationship with tangent vectors. A zero vector cannot be normalized, and a singular matrix has no inverse.\n\nAn axis-aligned bounding box encloses a shape between two opposite corners. A ray that misses the box need not test the shape inside. Solid angle measures how much of the surrounding directions an object occupies: the whole sphere covers 4π. A light's direction cone can conservatively exclude positions it cannot illuminate.\n\nNeighboring auxiliary rays can estimate an image sample's texture footprint, helping filter fine detail. This estimate requires valid ray differentials.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 4: Radiometry, spectra, and color",
+      "keywords": [
+        "radiance",
+        "spectra",
+        "color matching",
+        "energy conservation",
+        "subsurface scattering"
+      ],
+      "inspectionQuestions": [
+        "How does physical light energy differ from perceived brightness?",
+        "How can different spectra produce the same perceived color?",
+        "Why need a BRDF value not be below one?"
+      ],
+      "keySentences": [
+        "Radiance measures power per projected area and solid angle.",
+        "Surface and subsurface scattering describe different paths through a material.",
+        "Color matching compresses a spectrum without uniquely recovering it.",
+        "Different spectra can produce the same perceived color."
+      ],
+      "aiNarrative": "A lamp's total power, power arriving at a table, and light traveling in one direction are different quantities. Irradiance measures incident power per area. Radiance also accounts for projected area and solid angle. Oblique light spreads over a larger surface area, which is why a cosine weight appears in the integral.\n\nA BRDF describes scattering between incoming and outgoing directions at one surface point. In skin, light can enter at one place and leave at another, requiring a subsurface model. Energy conservation constrains the directionally integrated, cosine-weighted reflection; it does not require every BRDF value to be below one.\n\nA spectrum describes light across wavelengths. Different spectra can produce the same perceived color. pbrt samples wavelengths and defaults to four per path; whether more help depends on other sources of noise. Three RGB values cannot uniquely recover the original physical spectrum.\n\nThe basic model assumes geometric optics and steady-state transport, and does not directly simulate polarization, diffraction, or fluorescence. Blackbody relations also have conditions: a color temperature cannot reconstruct an arbitrary light's full spectrum.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 5: Cameras and film",
+      "keywords": [
+        "projection",
+        "depth of field",
+        "sensor response",
+        "thin lens",
+        "pixel filtering"
+      ],
+      "inspectionQuestions": [
+        "How does a finite aperture change an image made by a pinhole camera?",
+        "Why is a sensor's RGB response not necessarily the final display RGB?",
+        "How do aperture and the focus plane affect blur?"
+      ],
+      "keySentences": [
+        "A camera maps film positions to rays in the scene.",
+        "A finite aperture blurs points away from the focus plane.",
+        "Exposure, spectral response, and filtering shape the recorded image.",
+        "Sensor responses must be converted to the output color space."
+      ],
+      "aiNarrative": "A camera maps a film position to a ray in the scene. Orthographic projection preserves parallel directions, while perspective makes distant objects appear smaller. An ideal pinhole model is easy to understand: points at different distances do not acquire the defocus blur caused by a finite aperture.\n\nThe thin-lens model chooses a position on the lens and aims the ray at its corresponding point on the focus plane. Points on that plane come together; points away from it form blur circles. A larger aperture generally produces more blur, and too few lens samples can leave noise.\n\nA sensor collects light over time and area, responding differently across wavelengths. Its internal RGB therefore need not match the output color space; white balance and color conversion connect them. The book's simplified sensor does not simulate every real camera noise or readout effect.\n\nA pixel filter combines samples. A sharp filter may introduce ringing near edges, while a softer one can lose detail. Exposure, sample count, and filtering all affect the image.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 6: Intersecting shapes",
+      "keywords": [
+        "intersection",
+        "triangle meshes",
+        "rounding error"
+      ],
+      "inspectionQuestions": [
+        "How can a ray avoid slipping through the shared edge of two triangles?",
+        "Why is a fixed offset for a new ray not always reliable?"
+      ],
+      "keySentences": [
+        "Spheres, triangles, patches, and curves need different intersection methods.",
+        "Clipping, degeneracy, and rounding affect results.",
+        "Conservative error bounds help place the origins of subsequent rays."
+      ],
+      "aiNarrative": "Spheres, cylinders and triangle meshes each need an intersection test. A sphere leads to a quadratic equation. For a triangle, the ray is transformed into a convenient frame and edge functions test which side of each edge contains the intersection. Consistent rounding near a shared edge helps prevent rays slipping between adjacent triangles.\n\nFour non-coplanar vertices can define a bilinear patch. Thin curves represent hair, with part of their cylindrical appearance supplied by shading approximations. Sampling some clipped shapes also has limitations.\n\nFloating-point error can place a computed intersection on the wrong side of the surface. A new ray may then strike that same surface. pbrt estimates error bounds and offsets the origin accordingly, rather than relying on a fixed distance; the book notes remaining limitations in some error handling.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 7: Bounding volumes and intersection acceleration",
+      "keywords": [
+        "primitives",
+        "BVH",
+        "construction cost"
+      ],
+      "inspectionQuestions": [
+        "Why can testing a box save work?",
+        "What does a more carefully built hierarchy cost?"
+      ],
+      "keySentences": [
+        "A primitive connects geometry with material and other scene properties.",
+        "A BVH lets rays skip groups whose bounds they miss.",
+        "Construction strategies balance build time and traversal work."
+      ],
+      "aiNarrative": "A forest can contain thousands of plants. Testing every leaf against every ray quickly becomes impractical. A bounding volume hierarchy groups objects so a ray that misses a box can skip everything inside it.\n\nThe renderer combines shapes with materials into primitives, divides them into a tree, and flattens the result for traversal. Instances share geometry while using different transforms.\n\nThe surface-area heuristic estimates traversal and intersection costs under simplifying assumptions. A more parallel construction method can build a tree faster, but the resulting rendering speed depends on the scene and implementation.\n\nThe BVH implementation in this chapter is for the CPU. Under simplified random-ray assumptions, the surface-area heuristic estimates how likely a ray is to hit each child bound, then compares the cost of splitting with keeping a leaf. HLBVH first uses Morton codes of primitive centroids to build small trees in parallel, then uses the surface-area heuristic for the upper levels. Looking only at centroids can overlook differences in primitive size. The GPU path uses different representations and interfaces.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 8: Sampling and reconstruction",
+      "keywords": [
+        "aliasing",
+        "low-discrepancy sequences",
+        "filters"
+      ],
+      "inspectionQuestions": [
+        "Why can a regular grid turn fine detail into false stripes?",
+        "How do sample coverage and reconstruction sharpness trade off?"
+      ],
+      "keySentences": [
+        "Sampling and reconstruction redistribute signal frequencies and error.",
+        "Stratified, Halton, and Sobol methods place samples differently.",
+        "Filters trade sharpness against blur and ringing."
+      ],
+      "aiNarrative": "A pixel grid can turn fine lines into stripes absent from the scene. Fourier analysis describes aliasing as overlap between copies of the sampled spectrum. Exact ideal reconstruction requires a band-limited signal and a sufficiently high regular sampling rate; the ideal sinc filter has infinite extent.\n\nRandom, stratified and low-discrepancy patterns place samples differently. Halton uses different bases, while Sobol uses binary generator matrices. Scrambling can disrupt visible patterns, but no distribution is best for every problem.\n\nA filter controls how samples contribute to pixels. In Figure 8.48 the gold edge is visibly jagged with a box filter, softer with Gaussian and sharper with Mitchell; windowed sinc offers another tradeoff. Sharpness, blur and ringing all matter. These visual results belong to that example scene.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 9: How materials scatter light",
+      "keywords": [
+        "reflection and refraction",
+        "microfacets",
+        "hair"
+      ],
+      "inspectionQuestions": [
+        "Why do metal and glass respond differently to the same light?",
+        "How do many tiny surface orientations produce a highlight?"
+      ],
+      "keySentences": [
+        "Fresnel relations describe reflection and transmission at an interface.",
+        "Microfacet models approximate rough surfaces with a normal distribution and masking.",
+        "Measured materials and hair need representations suited to their data and geometry."
+      ],
+      "aiNarrative": "Light striking glass may reflect or pass through it. Angle and refractive indices affect the direction and proportion, and total internal reflection occurs under particular conditions. In a conductor, transmitted light is absorbed rapidly.\n\nA rough surface can be modeled as many tiny facets with different orientations. Some hide others, so only visible facets contribute from a given direction. Sampling visible normals and converting their density to reflected directions avoids wasting many samples.\n\nThe authors also use measured reflectance data and separate the paths light can take through a hair fiber. Each model has assumptions; a single simple curve cannot describe every material perfectly.\n\nFor ideal diffuse reflection, the book uses reflectance divided by π as the BRDF and samples directions with a cosine-weighted hemisphere. Glass selects reflection or transmission using Fresnel weights; under total internal reflection there is no real transmitted direction. The thin-dielectric model assumes two closely spaced parallel interfaces. It sums repeated internal reflections and ignores lateral displacement.\n\nHair involves more than one surface glint. Light may reflect directly or enter a fiber, reflect internally, and leave again. The model groups paths by their number of internal reflections, estimates attenuation and directional distributions, and samples according to their weights. It fits measured behavior rather than reconstructing every microscopic feature of a hair.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 10: Textures and materials",
+      "keywords": [
+        "texture mapping",
+        "filtering",
+        "material parameters"
+      ],
+      "inspectionQuestions": [
+        "Why can reading one texture value produce artifacts on a distant surface?",
+        "What does changing a shading normal leave out?"
+      ],
+      "keySentences": [
+        "Textures provide spatially varying material values.",
+        "Filtering considers the area covered by an image sample.",
+        "Materials turn texture values into scattering parameters."
+      ],
+      "aiNarrative": "A wooden wall need not model every grain geometrically. A texture can supply color, roughness, or another value at the surface. Mapping determines where the pattern lands and where seams or stretching appear.\n\nAt a distance, one pixel may cover many texture details. Reading only one point can cause flicker or false patterns, so the renderer estimates a footprint and filters. Image and procedural textures have different ways to handle that footprint.\n\nMaterials evaluate textures and construct scattering models. Normal and bump maps change shading directions, but they do not move the true geometry or create an actual silhouette.\n\nThe renderer uses neighboring auxiliary rays to estimate how surface position and texture coordinates change across the screen. This estimates the texture footprint of a pixel. For an image texture, a MIP map stores several resolutions in advance and the renderer selects a level from that footprint. Elliptical weighted filtering combines texels in an elliptical region and limits excessive anisotropy.\n\nA material evaluates texture values and builds a scattering model. A normal map changes the direction used for shading; bump mapping estimates adjusted shading tangents and normals from displacement changes. Neither moves the actual surface used for intersection, so these maps alone cannot create a new silhouette.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 11: Light in participating media",
+      "keywords": [
+        "absorption",
+        "phase function",
+        "transmittance"
+      ],
+      "inspectionQuestions": [
+        "What removes light from a beam, and what adds light to it?",
+        "Why can virtual null-scattering events help with a heterogeneous medium?"
+      ],
+      "keySentences": [
+        "A medium can absorb, scatter out, emit, and scatter light into a direction.",
+        "Transmittance describes attenuation along a path.",
+        "Null-scattering methods use a valid extinction majorant to sample the medium."
+      ],
+      "aiNarrative": "Light changes inside fog, milk, and smoke as well as at surfaces. A medium can absorb it or scatter it away; light arriving from another direction can scatter into the path.\n\nA phase function describes the distribution of scattering directions. A strongly forward-scattering medium tends to keep light moving near its original direction. Transmittance describes the loss along a segment, without including light added by emission or in-scattering.\n\nSpatially varying density makes exact transmittance difficult. Null scattering introduces virtual events under a suitable majorant so that sampling becomes manageable. Those events do not represent physical changes in direction.\n\nBoth absorption and scattering remove light from its original direction, but they do different things. Absorption removes it, while scattering redirects it. The book’s cloud examples show the difference: an absorbing cloud looks dark, while a cloud with scattering alone has a different pattern of brightness. A phase-function parameter controls the preference for forward or backward scattering, which can change the appearance under backlighting.\n\nFor a homogeneous medium, transmittance follows from the optical thickness along the segment; transmittances of consecutive segments multiply. In a heterogeneous medium, a piecewise majorant can generate candidate collisions. The relationship between that bound and actual extinction determines the event. A null collision continues the path, and the bound must not fall below actual extinction. Transmittance describes loss from the original beam, excluding emission and light scattered into it.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 12: Light sources",
+      "keywords": [
+        "area lights",
+        "environment maps",
+        "light sampling"
+      ],
+      "inspectionQuestions": [
+        "How can a renderer choose among thousands of lights?",
+        "How can a window help sample outdoor illumination in a room?"
+      ],
+      "keySentences": [
+        "Different light types provide different sampling interfaces.",
+        "Environment maps and portals guide direction sampling.",
+        "A randomly selected light's contribution must account for its selection probability."
+      ],
+      "aiNarrative": "A point light, the distant sun, and a glowing surface can all illuminate a scene, but they are sampled differently. An area light has a position and orientation. An environment light describes illumination over directions around the scene.\n\nIn a room with one small window, most directions toward the sky hit a wall. Portal sampling uses the opening to focus samples on directions that can pass through it. The sampling density must match that choice.\n\nA small lamp near a surface can matter more than a brighter distant one. Light samplers estimate which sources deserve attention and correct each contribution for the probability of selecting it.\n\nPoint, directional, area, and environment lights each need their own sampling rules. An area light samples a position on its shape and accounts for which side emits. On the same dragon model, a larger disk light produces softer shadows and a broader highlight. Ideal point and directional lights involve delta distributions, so their sampling conventions cannot simply be compared with ordinary continuous densities.\n\nAn environment map assigns image locations to directions and can distribute samples according to brightness. In the book’s dragon example, importance sampling makes the result cleaner than uniform direction sampling; the reported error ratios apply to that scene. With many lights, a light tree estimates importance from position and directional bounds. The renderer must still account for the actual selection probability, and every contributing light needs a chance of selection.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 13: Surface light transport",
+      "keywords": [
+        "path tracing",
+        "direct illumination",
+        "multiple importance sampling"
+      ],
+      "inspectionQuestions": [
+        "How can paths from the camera estimate indirect light?",
+        "When are light sampling and material sampling each useful?"
+      ],
+      "keySentences": [
+        "Path tracing estimates contributions from paths of different lengths.",
+        "Multiple importance sampling combines light and material sampling.",
+        "Termination and regularization trade computation, variance, and possible bias."
+      ],
+      "aiNarrative": "A path can leave the camera, strike a table, bounce from a cup, and finally connect to a light. Each interaction changes its contribution. Paths of different lengths account for direct and indirect illumination.\n\nA simple tracer can sample material directions and, depending on its settings, try direct connections to lights. Sampling a small lamp can work well for a rough surface; a material distribution can be more useful for a sharp highlight under a large light. MIS combines the two.\n\nLong paths cost time. Russian roulette can save work, while path regularization may suppress bright outliers at the cost of changing material appearance. The reported comparisons belong to the examples shown.\n\nAt each bounce, the tracer updates the path weight with the scattering value and cosine, divided by the probability density used to choose the direction. A direct connection also includes the probability of selecting that light and a visibility test. Specular events use a different measure and cannot be treated as ordinary continuous direction densities.\n\nRussian roulette gives a long path a chance to stop early. A surviving path is reweighted by its survival probability to preserve the expectation. This can increase variance, but the time saved can improve overall efficiency. The four examples in the book improve by different amounts, so the result is not a promise for every scene.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 14: Volume transport and layered materials",
+      "keywords": [
+        "equation of transfer",
+        "null scattering",
+        "layered materials"
+      ],
+      "inspectionQuestions": [
+        "How can one path handle both surfaces and scattering in a volume?",
+        "What routes can light take through a coating and the layer beneath it?"
+      ],
+      "keySentences": [
+        "The transfer equation combines emission, scattering, and attenuation along a ray.",
+        "Volume path tracing samples positions, event types, and directions.",
+        "A simplified layered-medium model captures repeated interface scattering."
+      ],
+      "aiNarrative": "A camera looking through smoke may see light from a surface behind it and light scattered or emitted inside the smoke. Each segment is attenuated. The equation of transfer brings these contributions together.\n\nA volume tracer samples a position and decides whether absorption, real scattering, or a null event occurs. Probabilities can vary by wavelength, so the spectral weights must reflect the sampling choices.\n\nA layered material reduces the problem to variation through its thickness. Light can cross an interface, scatter inside, and leave after further interactions. The implementation has explicit simplifying assumptions and does not describe every layered material.\n\nNull scattering starts with a majorant that is at least as large as the true extinction. The tracer samples a candidate position from that majorant, then chooses absorption, real scattering, or a null event with the corresponding probabilities. A null event continues the path without physically changing its direction. For shadow rays, the book also uses ratio tracking to estimate transmittance. The estimate requires a valid majorant and sampling probabilities that cover contributing events.\n\nThe book’s simple volume integrator retains only the first wavelength and does not support surface scattering. The full integrator handles spectral weights, surface reflection, and direct lighting, combining different sampling strategies. In the colored-smoke example, spectral multiple importance sampling reduces noise; the reported comparison applies to that scene. The layered model also assumes no emission inside the medium and extinction that does not vary with wavelength.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 15: Wavefront rendering on GPUs",
+      "keywords": [
+        "wavefront rendering",
+        "work queues",
+        "parallelism"
+      ],
+      "inspectionQuestions": [
+        "Why can a path-by-path CPU design be inefficient on a GPU?",
+        "How do queues preserve the state of each path?"
+      ],
+      "keySentences": [
+        "Wavefront rendering groups work by stage.",
+        "Queues carry camera, intersection, material, and shadow work.",
+        "Memory traffic, branching, and queue overhead remain tradeoffs."
+      ],
+      "aiNarrative": "One path reaches glass while another enters smoke and a third hits a light. If neighboring GPU threads all do different work, the hardware may be used inefficiently.\n\nThe wavefront tracer separates work into stages. Rays enter intersection queues, then move into material or medium queues according to what they encounter. Each path carries the state needed for later stages.\n\nThe organization has costs too: data moves between stages, queues occupy memory, and work can remain uneven. The authors' measurements depend on their particular hardware and scenes.\n\nThe implementation starts by generating camera rays for a batch of scanlines. At each path depth it resets the relevant queues and processes intersections, media, materials, and shadow work. Escaped rays can contribute environment light, and completed samples are written to the film. Queue entries carry path weights and other state needed by later stages, not just rays.\n\nThe book uses a structure-of-arrays layout to help neighboring threads access adjacent data, and atomic counters to allocate queue entries. GPU kernel launches can run asynchronously with the CPU, so the CPU must synchronize before reading final results. Queues sized for possible active samples can also waste memory when actual work is sparse.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Chapter 16: Retrospective and emerging topics",
+      "keywords": [
+        "design tradeoffs",
+        "inverse rendering",
+        "neural denoising"
+      ],
+      "inspectionQuestions": [
+        "Why might two fast renderers use different architectures?",
+        "Why can more than one scene explain a target image?"
+      ],
+      "keySentences": [
+        "Renderers trade memory, parallelism, preprocessing, and image quality.",
+        "Inverse rendering adjusts scene parameters and may have nonunique solutions.",
+        "Learning methods can support sampling, representation, and denoising."
+      ],
+      "aiNarrative": "The authors compare ways to manage memory, preprocess shading, and reorganize rays. Each moves work and storage to a different place. The best choice depends on the scene and workflow.\n\nInverse rendering starts from an image and adjusts geometry, lighting, or materials to reproduce it. Different scenes may produce similar images, so starting guesses and prior information matter.\n\nDifferentiable rendering and machine learning offer further tools. A denoiser can use color, albedo, and normal information to process a noisy image. The example reduces noise, while detail and computation still deserve attention.\n\nDifferentiable rendering connects scene parameters to image error. The program computes how changes affect the image and loss, then uses that information to adjust parameters. When an object edge moves, visibility can change abruptly. Moving differentiation inside the integral can then miss a boundary contribution. Reverse computation also trades storage of intermediate states against recomputing them.\n\nThe neural denoising example sends a low-sample image and albedo and normal feature buffers to NVIDIA OptiX 7.3. Less noise does not guarantee that every detail is recovered. These research and software examples reflect the fourth edition’s period, not a complete survey of current methods.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix A: Sampling algorithms",
+      "keywords": [
+        "inverse transform",
+        "rejection sampling",
+        "discrete distributions"
+      ],
+      "inspectionQuestions": [
+        "How can uniform random numbers generate another distribution?",
+        "Why must a distribution be renormalized when restricted to an interval?"
+      ],
+      "keySentences": [
+        "Inverse CDF, rejection, and alias methods fit different situations.",
+        "Truncation changes the normalization of a density.",
+        "A multidimensional distribution can be sampled through marginal and conditional distributions."
+      ],
+      "aiNarrative": "A renderer samples many kinds of quantities, from a discrete light to a direction on a hemisphere. The appendix starts with discrete choices, including the alias method, and turns to rejection sampling when direct inversion is inconvenient.\n\nThe authors construct densities and sampling methods for exponential, normal, logistic, and piecewise functions. Restricting a distribution to an interval requires the remaining probability to be normalized again.\n\nA two-dimensional distribution can be sampled by first drawing from a marginal, then from the corresponding conditional distribution. Summed-area tables help evaluate totals over rectangular regions. Sampling and probability density evaluation must follow the same rules.\n\nThe alias method normalizes discrete weights and pairs underfull bins with overfull ones. After setup, a random choice selects a bin, then its threshold chooses the original item or its alias. Reservoir sampling keeps a sample as items arrive and uses accumulated weights to decide whether to replace it; an empty stream or zero total weight has no valid sample. Rejection sampling requires a valid bound covering the target distribution.\n\nFor a two-dimensional distribution, the renderer samples a row from the marginal and a position from that row’s conditional distribution. Choosing disk radius uniformly crowds points near the center; the book presents both correctly transformed polar sampling and concentric mapping, which can each sample the disk uniformly.\n\nInverse-transform sampling starts with the cumulative distribution and maps a uniform random number back to a value. Flat or zero-probability intervals need the appropriate inverse convention.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix B: Mathematics and infrastructure",
+      "keywords": [
+        "numerical precision",
+        "parallelism",
+        "memory"
+      ],
+      "inspectionQuestions": [
+        "Why can algebraically equivalent floating-point expressions differ?",
+        "Which shared operations need coordination across threads?"
+      ],
+      "keySentences": [
+        "Mathematical utilities must handle precision and degenerate inputs.",
+        "Parallel queues, atomics, and allocators have distinct requirements.",
+        "Performance choices depend on the platform and workload."
+      ],
+      "aiNarrative": "Vector operations, random numbers, interpolation, and floating-point arithmetic run throughout a renderer. A tiny error can change an intersection decision near a boundary, so basic functions need careful handling of unusual inputs.\n\nThe appendix also covers parallel work, atomic variables, and allocation. Threads can make progress independently, but access to shared state must follow the relevant synchronization rules.\n\nThese utilities support cameras, geometry, and integrators throughout the book. Some implementation details are omitted from the printed discussion, so an excerpt should not be mistaken for the complete source.\n\nNumerical details can change a result. The direct quadratic formula can lose precision when nearby numbers are subtracted, so the book uses a more stable calculation. Online mean and variance update as data arrive; interval arithmetic rounds outward to keep bounds. A bracketed root finder depends on the interval and function meeting its conditions.\n\nParallel work uses queues and atomic operations for shared counters. Threads can accumulate statistics separately and merge them later to reduce contention. Atomic operations alone do not fix the order of floating-point additions.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix C: Parsing and building a scene",
+      "keywords": [
+        "scene description",
+        "resource loading",
+        "scene construction"
+      ],
+      "inspectionQuestions": [
+        "How do camera, material, and shape descriptions become renderer objects?",
+        "Why does parallel loading still need coordination?"
+      ],
+      "keySentences": [
+        "Parsing organizes parameters and named resources.",
+        "Scene construction creates the objects used by the renderer.",
+        "CPU and GPU paths use different scene representations."
+      ],
+      "aiNarrative": "Before rendering begins, the program needs to know what is in the scene. A scene file supplies camera, light, material, and shape parameters; the parser organizes the descriptions and named resources.\n\nA builder loads images and geometry, creates materials and instances, and connects them. Some work can run in parallel, while shared data still needs appropriate synchronization.\n\nCPU and GPU backends use different representations, so scene preparation follows different paths. The book presents the main structure and leaves some parsing and resource details to the full source.\n\nThe parser recognizes strings, arrays, and comments, then passes commands to the scene builder through callbacks. File locations support error reports; later stages check parameter validity. WorldBegin separates global settings from scene entities, while attribute blocks save and restore material, transform, and other state.\n\nDuring construction, cameras, samplers, and media can be created asynchronously and awaited when needed. Reused images avoid repeated loading, while shared resources still need coordination such as locks. A new object type must be connected to construction, the type list, and factory dispatch. The book does not print all parser source code.",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  ]
+}

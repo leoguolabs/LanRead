@@ -541,19 +541,24 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 40,
+  "readingUnits": 38,
   "guideHashes": {
-    "zh-Hans": "2658f96d7122b1d036a530021e1789d1c098af79ca0d06d4ffe912481a679231",
-    "en": "31d06e0349f4b23add571c5757967addeed868a6a11199b09d2c80e7bbbeb6ab",
-    "ja": "06442bb1b5903065b0d5a11f4bab5fed65246a36bbf82a81dad9afae95942a04",
-    "ko": "a97f42910b66c9a82861f990d24e6fdfb50ef1047f873cefeba75fe4eecec826",
-    "hi": "605e3ee8a8687fd8229021ed097f2605f18c97856c1d3d07b7eb81473eb1f55f"
+    "zh-Hans": "80d9f189434019576a9ff4e3a1b1694907701806762c40b04f762c5815b10412",
+    "en": "1d593fb12de7fff50f7e94d560e567889ee6b070870f836aa60b8076ed96089d",
+    "ja": "1ca353b88f60a9e13d38ed14392e30aa6ab593bc951bd3b87eaea6f9db0970db",
+    "ko": "c78918c61152467eaa4a6755f04d1a2fc049fa2018f50a8df6c34fccd971ee9f",
+    "hi": "9f7b32b1440447992a4d80f482113bcbf971795f740bd035c0fceb7dd72d6789"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 200 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "supplementaryChecks": [
     {
       "url": "https://books.google.com/books?id=7zzZzQEACAAJ",
       "note": "本册为 2021 年英国 Ad Astra 平装本，按版权页和目录核对，沿用刘宇昆 2014 年英译的章序。封底有条码遮住部分信息。正文 35 章。第 33 章分两节，作者和译者后记分别成节。第 443–452 页中的《黑暗森林》序章节选由乔尔·马丁森译，不作第二册通读。核对第 5 章球桌搬了四次、试验五次和第 6 章不同家人用同一台相机的结果。",
+      "sourceRetained": false
+    },
+    {
+      "url": "https://archive.org/stream/the-three-body-problem_202512/The%20Three-Body%20Problem_djvu.txt",
+      "note": "2026-12-19 在线定向复核英文原书第23章：监听员警告、叶文洁接收消息与回信及其先后顺序。社区上传，分发授权未确认。未保存书籍文件。",
       "sourceRetained": false
     }
   ],
@@ -562,6 +567,28 @@
     "2026-12-15: Recast five-language translator-note discussion without page navigation. Local only.",
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
-    "2026-12-15: Rephrased source-page references while retaining the examples. Local only."
-  ]
+    "2026-12-15: Rephrased source-page references while retaining the examples. Local only.",
+    "2026-12-19: Checked all 39 narratives against prior Ken Liu translation notes and removed repetition and navigation; source not reread and other fields not comprehensively reviewed.",
+    "2026-12-19: Removed cover and publication metadata pseudo-chapter from all five guides; restored relevant family relationship within the text. Clarified Bai Mulin’s accusation, organizational disputes and Ye’s appointment using existing reading notes; independently reread chapter 23 online to verify the warning and reply. 38 units per language; local publication only. Other fields not comprehensively reviewed.",
+    "2026-12-20: Rechecked and edited five-language ordinary-story units 1–12, 14–30 and 32–38 against existing reading notes; units 13 and 31 were not reviewed or changed. Added attributed Wikipedia plot adaptation CC BY-SA 4.0, which does not cover all ending scenes. Corrected guide unit count to 38, excluding sequel preview; existing source record uses a different reading-unit count. Local API and hashes verified; source distribution rights, exact overview edition, native-speaker review, and complete ending remain unverified. No remote deployment.",
+    "2026-12-21: Revised selected units based on existing reading notes; for Three-Body unit 31 a contributor checked same-source original text and another cross-checked plot against reference. Local API and hashes passed. Remaining coverage under review.",
+    "2026-12-21: Edited selected five-language units 4, 6, 16, 18, 22, 24, 26, 29, 33, 34 and 37 against existing full reading notes and cross-checked additions; unit 4 attribution checked against same-source original. Local API and hashes passed. Remaining coverage under review.",
+    "2026-12-21: Revised selected units or sourced overview against existing full reading notes and independently checked changes; local API and hashes passed.",
+    "2026-12-21: Reviewed all 38 five-language narratives against existing full reading notes and corrected relationships and motivation in units 1, 2 and 14, preserving attribution and chronology; cross-reviewed changes. Local API, structure and hashes passed. No new full book reread."
+  ],
+  "completionStatus": "partial-incomplete-overview-and-two-units-unreviewed",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "summary": "五语导读依据法语维基固定版补小说结尾，未断言叶文洁死亡；与原英文维基来源分别署名。",
+    "source": "https://fr.wikipedia.org/w/index.php?title=Le_Probl%C3%A8me_%C3%A0_trois_corps&oldid=235322581",
+    "license": "CC BY-SA 4.0 for Wikipedia original text",
+    "limitations": "部分章节仍未复核；法维所依据译本与所读版本对应待核；未独立母语审校或远程部署。",
+    "guideHashes": {
+      "zh-Hans": "33038b0f01214e49c07e1855e341cafdce87aad8d95af74d868000aeb63100e4",
+      "en": "0be2f349c3c16869e9564252162a320ebf06bcd12dcde668d880d49e42dde101",
+      "ja": "b99a88099bca5d4462348c980fa266f37e1d217cc8de3a682047c4f228ae7f67",
+      "ko": "37ff1785c3dab98ca61c5b850ed6c9715713fb8783b12f1deab0b09cda935c4a",
+      "hi": "ca4bc49e49a2a4d942a13c345a8a019a09c746886fee6abddccdd51909b9d67a"
+    }
+  }
 }

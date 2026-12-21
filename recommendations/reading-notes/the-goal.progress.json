@@ -363,14 +363,30 @@
   ],
   "readingUnits": 52,
   "guideHashes": {
-    "zh-Hans": "02c349324976db8955d76df85a5ee7274b64bd810897e0c284ee9e5875c27c36",
-    "en": "82a8ad124bee68a0fa5315c1a41aabae5393866daa421b21664cc298ba2ece26",
-    "ja": "96b9c4307365001eb77cd9c7e1c76b7638363e73e9c541ae3267a9cb6d71fcda",
-    "ko": "1c8c0722e59c3102861c1dd0bc90157cb84f464a71e768a725db8b7532945eed",
-    "hi": "8c6a883eeae23defb10171f3c974dac7651ae1b82465657b8662d02dba3c2f1d"
+    "zh-Hans": "0595f0f1ecd58573f382ff0067df7fc33784695d26c0ef4ac4054e85390deb7e",
+    "en": "bea0d01e7dfec9d8821a75b43787bfaf3740114e1e38a4ac4fc42b2650f4d584",
+    "ja": "6c6f27273ed79532cd783a0cdcb125cb55accebfe4ba01b48767e8a08f47c875",
+    "ko": "e057a46e830ee67c935d3f38031a5a8f0c008f906c50b8945803d48b90e7d277",
+    "hi": "28df21662ad84ecc09cf8654f3a541905321713ec70fc10391995c91b05747fa"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 260 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
-    "2026-12-15: Rephrased Hindi page-distance reference. Local only."
-  ]
+    "2026-12-15: Rephrased Hindi page-distance reference. Local only.",
+    "2026-12-20: Rechecked 52 five-language units against prior AFNOR French third-revised-edition notes, clarified examples, questions, historical conditions and reading instructions. Replaced original overview with attributed CC BY-SA 4.0 Wikipedia thematic adaptation that does not cover added epilogue/interviews. Local API/hashes verified; exact printing, source distribution authority, independent native-speaker review and remote deployment remain unverified.",
+    "2026-12-21: Confirmed prior five-language field review against existing complete French-edition reading record; spot-checked key cases and incorporated epilogue/interview material with attribution into the overview. Validated 52 units and hashes through the local API."
+  ],
+  "completionStatus": "partial-overview-needs-comprehensive-licensed-source",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "summary": "依据Maraimova等CC BY 4.0书评及既有阅读记录，补入童子军徒步与瓶颈关键情节。",
+    "source": "https://ecomindspress.com/index.php/ger/article/download/204/220/438",
+    "limitations": "该评论存在其他疑似错误，相关内容未采用；法译增补尾声访谈未覆盖，原书传播授权与独立母语审校待核；未远程部署。",
+    "guideHashes": {
+      "zh-Hans": "cac70dcf456d08f047ff726ebd2bd884a8cfb636a5d405e47151ddebcb862129",
+      "en": "20aba1f09446ccadc7369616bec5ab4e79812aec7b498107452f30ff9522a81d",
+      "ja": "c6521f1a7c011868d9f53770834873e782ab4465266ab89e0b45df74ab5718f0",
+      "ko": "a3345c11ae460a9e403e03cab8992474ac4046486834636f17a990fa916fa6db",
+      "hi": "19092ac3a3ad89a79ef288f65f0c6240b22ec25c31abb31b85566a1765d8d11c"
+    }
+  }
 }

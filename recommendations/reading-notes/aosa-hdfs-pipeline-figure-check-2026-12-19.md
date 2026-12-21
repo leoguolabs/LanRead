@@ -1,0 +1,6 @@
+# AOSA Volume 1: HDFS write pipeline check
+
+- Source: [The Architecture of Open Source Applications, Volume 1, Chapter 8: HDFS](https://aosabook.org/en/v1/hdfs.html), 2011 edition, author-published web text.
+- Scope: read the block-placement and write-pipeline descriptions and visually inspected Figure 8.2 in the browser. The diagram depicts packets passing from the client through three DataNodes and acknowledgements returning in reverse; setup, streaming, and closing are separate stages. The chapter describes a usual placement policy that places no more than one replica of a block on a single node when possible. Placement is configurable; the example does not imply that every replica is on a different rack.
+- Guide correction: clarified in all five languages that replicas of the same block are usually stored on different DataNodes. This is a historical description of the edition, not a verification of current HDFS behavior.
+- Rights and limits: the book website identifies the text as Creative Commons Attribution 3.0; third-party material may have separate rights. The page was viewed online; no source file was downloaded. Other illustrations, formulas, implementation behavior, and present-day versions were not independently checked.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0f18">
-<meta name="description" data-copy-content="siteDescription" content="浏览 Hacker News 社区推荐的图书，按话题和口碑选书，阅读快速导读和章节概览。">
+<meta name="description" data-copy-content="siteDescription" content="整理自 Hacker News 读者讨论的书单。按话题和口碑挑书，直接看全书导读和章节概览。">
 <title data-copy="siteName">澜阅书单</title>
 <link rel="icon" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -31,11 +31,11 @@
 </script>
 </head>
 <body data-official-base="https://isla-reader.top">
-<a class="skip" href="#main" data-copy="skip">跳到书目</a>
+<a class="skip" href="#main" data-copy="skip">跳到书单</a>
 <header class="mast">
   <div class="mast-inner">
     <a class="brand" href="./" data-copy-aria-label="siteName" aria-label="澜阅书单"><img src="./icon.png" width="28" height="28" alt=""><span data-copy="siteName">澜阅书单</span><span class="short-brand" aria-hidden="true">LanRead</span></a>
-    <a class="reader-return" href="./"><span aria-hidden="true">‹</span> <span data-copy="details">图书详情</span></a>
+    <a class="reader-return" href="./"><span aria-hidden="true">‹</span> <span data-copy="details">书籍详情</span></a>
     <nav data-copy-aria-label="primaryNav" aria-label="主导航">
       <a href="?view=quarterly" data-view="quarterly" data-copy="navDiscover">发现</a>
       <a href="?view=best" data-view="best" data-copy="navRankings">排行榜</a>
@@ -51,19 +51,19 @@
         <a href="?ui=ko" data-site-language lang="ko" hreflang="ko" aria-label="한국어">한</a>
         <a href="?ui=hi" data-site-language lang="hi" hreflang="hi" aria-label="हिन्दी">हि</a>
       </nav>
-      <button class="site-theme" data-site-theme type="button" aria-pressed="false" data-copy-aria-label="theme" data-copy-title="theme" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
-      <button id="keys" type="button" aria-haspopup="dialog" aria-controls="shortcuts" aria-keyshortcuts="Shift+/" data-copy-aria-label="shortcuts" data-copy-title="shortcuts" aria-label="键盘快捷键" title="键盘快捷键">?</button>
+      <button class="site-theme" data-site-theme type="button" aria-pressed="false" data-copy-aria-label="theme" data-copy-title="theme" aria-label="切换深浅色模式" title="切换深浅色模式">◐</button>
+      <button id="keys" type="button" aria-haspopup="dialog" aria-controls="shortcuts" aria-keyshortcuts="Shift+/" data-copy-aria-label="shortcuts" data-copy-title="shortcuts" aria-label="快捷键" title="快捷键">?</button>
     </div>
   </div>
 </header>
-<main id="main" tabindex="-1"><p role="status" class="loading" data-copy="loading">正在打开书单…</p></main>
+<main id="main" tabindex="-1"><p role="status" class="loading" data-copy="loading">正在加载书单…</p></main>
 <nav class="booklists-resources" data-copy-aria-label="footerResources" aria-label="资源">
-  <a href="?view=about" data-view="about" data-copy="view.about">数据与方法</a>
+  <a href="?view=about" data-view="about" data-copy="view.about">数据说明</a>
   <a href="./feed.xml" id="feed-link" data-copy="footerFeed">订阅上升榜</a>
 </nav>
 <div id="site-footer-slot"></div>
 <dialog id="shortcuts" aria-labelledby="shortcuts-title">
-  <h2 id="shortcuts-title" data-copy="shortcuts">键盘快捷键</h2>
+  <h2 id="shortcuts-title" data-copy="shortcuts">快捷键</h2>
   <dl class="shortcut-list"></dl>
   <form method="dialog"><button data-copy="close">关闭</button></form>
 </dialog>

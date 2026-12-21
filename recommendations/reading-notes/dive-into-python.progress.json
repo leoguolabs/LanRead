@@ -20,13 +20,13 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 18,
+  "readingUnits": 20,
   "guideHashes": {
-    "zh-Hans": "38af3b82a5306ee14872d9bee80380a18a939fa0019df6fd015c6631a613b4d0",
-    "en": "822f8cd0aece6b6d7b5d3209181cde4198cb56d6513ab50ab72484f575647194",
-    "ja": "4eb3fa6b35635ca1b23cbe27f9523dd03b1629cb34e85ee4318173899ab028e6",
-    "ko": "c2814c3e2833f17789a2ad1e95c37a6155dcc443e257508e17071bb1b93a7492",
-    "hi": "d1814914cf10a4c7380f6a4ddac1b596e872fb80a6d8f6536d212947f11ef49f"
+    "en": "924f154bcd9eb4071b2175f475d0c10cf88ca43c45ac1e7f429c40f68e0b3608",
+    "hi": "2718524a0e469e5182df8fb7bd020b0f25d54599dda039571bec9135d6593d23",
+    "ja": "8d33d0b19223e84cd1b54e22e6b3ce3945534067f4b629af1799972e45392d11",
+    "ko": "7f29444c0a376923c96b7d0b5d70ac3a11e9d38539f857340dfcde68558f1425",
+    "zh-Hans": "caaf2ff3d26960d04b8ca9ad22187c06b7f4995f32ae5c74b3921295445c1786"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 90 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "validation": "5 overviews, 90 chapter pages, API responses and SHA-256 verified using localcheck.py; publish_batch.py schema validation passed.",
@@ -38,6 +38,9 @@
     "2026-12-15: Expanded chapter 2 in five languages with the source’s direct-run versus import example. Local only.",
     "2026-12-15: Removed redundant introductory explanation after expansion. Local only.",
     "2026-12-15: Removed edition provenance from reader-facing guide while retaining necessary technical-era context. Local only.",
-    "2026-12-15: Expanded fourteen short chapters in five languages with concrete behaviors from the reading record; retained Python 2 and incomplete visual verification qualifications. Local only."
+    "2026-12-15: Expanded fourteen short chapters in five languages with concrete behaviors from the reading record; retained Python 2 and incomplete visual verification qualifications. Local only.",
+    "2026-12-19: Reviewed five-language body chapters against 2004-05-20 draft notes; appendices A–H absent from guides, code not run and layout not fully checked.",
+    "2026-12-19: Re-read appendices; added combined E–F and H Python history in five languages. A–D are indices/recaps; G and H include license text, reuse terms remain to be verified.",
+    "2026-12-20: Reviewed five-language 20 units against existing Python 2 5.4 notes, cross-checked old mirror chapters on class attributes, SGML and redirects, corrected identified issues and verified local API. Existing whole-book overview with clear adaptation terms remains unresolved; GFDL distribution requirements were not implemented or verified. Source/edition equivalence and code execution remain unverified."
   ]
 }

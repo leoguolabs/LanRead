@@ -13,24 +13,24 @@
   ],
   "chapters": [
     {
-      "chapterTitle": "Contents and Letter to the Reader · Please Turn the Book Over",
+      "chapterTitle": "Letter to the Reader · Building Useful Software",
       "keySentences": [
-        "The letter addresses someone browsing in a bookstore.",
+        "Mail classification, binary parsing and music streaming illustrate practical uses of Lisp.",
         "Seibel teaches Common Lisp as standardized by ANSI.",
-        "Several projects from Chapter 23 on put earlier pieces of software to work."
+        "Later projects combine small tools into larger programs."
       ],
       "keywords": [
-        "back cover",
+        "practical projects",
         "Common Lisp",
         "mail classification",
         "binary files",
         "MP3 jukebox"
       ],
       "inspectionQuestions": [
-        "Why does Peter Seibel want you to turn the book over?",
+        "Why does Seibel introduce Common Lisp through substantial projects?",
         "How many jobs have to be done before you can pick a song on a web page?"
       ],
-      "aiNarrative": "Just before signing his name, Peter Seibel asks you to turn the book over. A curious request if you happen to be reading this on a screen. The letter originally appeared on the back cover, just where you might look after wondering what on earth Lisp and the word practical were doing in the same title.\n\nPerhaps you met Lisp at college. Maybe you used a little to customize Emacs or heard a great deal about it from an enthusiastic colleague. Even if you write Lisp, Seibel suspects you may never have shipped anything substantial in it. He promises to spend well over a third of the book building things.\n\nThe web page where you pick a song turns up in Chapter 29. Walk backward through the contents. Someone has to keep the music playing, find the album name inside a file, even make sense of the individual bytes. Quite a few chapters go to work when you choose that song.",
+      "aiNarrative": "Put Lisp and practical in the same sentence and some readers may wonder what the language can do beyond classroom examples. Peter Seibel answers by building substantial programs and showing how their pieces work together.\n\nPerhaps you met Lisp at college. Maybe you used a little to customize Emacs or heard a great deal about it from an enthusiastic colleague. Even if you write Lisp, Seibel suspects you may never have shipped anything substantial in it. He promises to spend well over a third of the book building things.\n\nSelecting a song on a web page takes several pieces working together: a program interprets bytes in a music file, extracts information such as the album name, and keeps the selected music playing. Seibel uses the project to bring smaller tools together around a tangible result.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -52,7 +52,7 @@
         "What finally won Seibel over to his father’s favorite language?",
         "How did a job reading Java class files yield a tool for reading other formats?"
       ],
-      "aiNarrative": "The team modeling factory output had used up nearly all its time and half its budget when Seibel’s father took over. After a demonstration at Carnegie Mellon he decided to try Lisp. A year later the job was done within the remaining budget. His son, then in high school, was determined to learn something else.\n\nThe younger Seibel built a discussion forum in Perl and worked on messaging systems in Java. It took about a week of vacation rewriting a program to play Go for him to see what his father meant. On another occasion, two days bought him a Java class file parser and, almost incidentally, a library for reading binary files in general.\n\nChapters 24 and 25 will spell out that little word incidentally. A programmer can give recurring bits of code a convenient new spelling. Here the family history also explains why someone who has tweaked Emacs in Lisp still has plenty to learn about Common Lisp.",
+      "aiNarrative": "The team modeling factory output had used up nearly all its time and half its budget when Seibel’s father took over. After a demonstration at Carnegie Mellon he decided to try Lisp. A year later the job was done within the remaining budget. His son, then in high school, was determined to learn something else.\n\nThe younger Seibel built a discussion forum in Perl and worked on messaging systems in Java. It took about a week of vacation rewriting a program to play Go for him to see what his father meant. On another occasion, two days bought him a Java class file parser and, almost incidentally, a library for reading binary files in general.\n\nThe binary-file example shows the reuse: recurring format rules become tools that can be combined. A programmer can give recurring bits of code a convenient new spelling. Here the family history also explains why someone who has tweaked Emacs in Lisp still has plenty to learn about Common Lisp.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -338,7 +338,7 @@
         "Why do we need only two new cells to join one and two to three and four?",
         "How can sorting a list leave the original variable pointing to a solitary four?"
       ],
-      "aiNarrative": "One list holds one and two. Another holds three and four. Join them, then go back to that second list and change the three to zero. The third number in the long list has turned into zero too. Trace the arrows in the drawing and you’ll see that only one thing changed.\n\nA cons cell has two slots. The first holds the item and the second leads to the next cell. APPEND makes fresh cells for one and two, then runs the arrow from two straight to the old home of three. Sharing that tail saves work as long as everybody sticks to reading it.\n\nReversing or sorting can send an old arrow in a new direction. In one example the original variable might get you no farther than a lonely four. Keep the head that the sort returns to get the whole sorted list. To see the old order again, make a copy beforehand.",
+      "aiNarrative": "One list holds one and two. Another holds three and four. Join them, then go back to that second list and change the three to zero. The third number in the long list has turned into zero too. Both lists share that tail, so the same change appears in each.\n\nA cons cell has two slots. The first holds the item and the second leads to the next cell. APPEND makes fresh cells for one and two, then runs the arrow from two straight to the old home of three. Sharing that tail saves work as long as everybody sticks to reading it.\n\nReversing or sorting can send an old arrow in a new direction. In one example the original variable might get you no farther than a lonely four. Keep the head that the sort returns to get the whole sorted list. To see the old order again, make a copy beforehand.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -360,7 +360,7 @@
         "How can copying a list of nine cells cost just three more?",
         "Put A paired with ten ahead of A paired with one. Is the one still there?"
       ],
-      "aiNarrative": "One and two form a group, three and four another, five and six a third. The dotted outline in the drawing takes in just three cells. Follow their links along and you count three groups. Now look inside each group. Three little lists of two cells apiece bring the whole tree to nine.\n\nCOPY-LIST duplicates just the three cells inside the outline. The arrows to the groups still lead to the old lists. COPY-TREE copies those too, replacing all nine cells. The numbers themselves can stay put. Are you planning to rearrange the groups or change what’s inside one?\n\nTry pairing names with values. An association list already pairs A with one. Put A paired with ten at the front and ASSOC stops at the ten, leaving the one farther down. In the CD collection’s property lists, keys alternate with values. A search has to know which positions are for keys.",
+      "aiNarrative": "One and two form a group, three and four another, five and six a third. The outer list has three cells, one pointing to each group. Each group has its own inner list. Three little lists of two cells apiece bring the whole tree to nine.\n\nCOPY-LIST duplicates just those three outer cells. The arrows to the groups still lead to the old lists. COPY-TREE copies those too, replacing all nine cells. The numbers themselves can stay put. Are you planning to rearrange the groups or change what’s inside one?\n\nTry pairing names with values. An association list already pairs A with one. Put A paired with ten at the front and ASSOC stops at the ten, leaving the one farther down. In the CD collection’s property lists, keys alternate with values. A search has to know which positions are for keys.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -426,7 +426,7 @@
         "Whose files appear if we simply replace the last name with a wildcard?",
         "Can the walker find music in directories it never hands to the callback?"
       ],
-      "aiNarrative": "That missing slash from the last chapter is back. Ask for the contents of /home/peter. If the last part looks like a file name and we simply replace it with a wildcard, peter disappears altogether. We’re listing the directory one level up. First put peter back among the directory components.\n\nEven in the right place, the Lisp implementations in the book bring back different lists. The version of CLISP Seibel used needed a separate search for subdirectories. Even files without extensions could go missing depending on what went in the type field. Reader conditionals let each implementation read just the pieces meant for it.\n\nThe finished walk-directory will go as deep as necessary. Suppose you’re counting MP3 files. Entering a directory and handing that directory to the counting function are two different decisions. The counter gets just the music files it wants while the walker keeps exploring the directories underneath.",
+      "aiNarrative": "Ask for the contents of /home/peter. Without a trailing slash, the pathname may treat peter as a file name. If the last part looks like a file name and we simply replace it with a wildcard, peter disappears altogether. We’re listing the directory one level up. First put peter back among the directory components.\n\nEven in the right place, the Lisp implementations in the book bring back different lists. The version of CLISP Seibel used needed a separate search for subdirectories. Even files without extensions could go missing depending on what went in the type field. Reader conditionals let each implementation read just the pieces meant for it.\n\nThe finished walk-directory will go as deep as necessary. Suppose you’re counting MP3 files. Entering a directory and handing that directory to the counting function are two different decisions. The counter gets just the music files it wants while the walker keeps exploring the directories underneath.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -448,7 +448,7 @@
         "How much should come out of the linked account when checking runs short?",
         "After the top-up, what amount reaches the ordinary withdrawal method?"
       ],
-      "aiNarrative": "Hand draw a circle and it draws a circle. Hand it a triangle and it draws a triangle. For a whole list of shapes you can even pass draw along to MAPCAR as a function. The methods for drawing the different shapes all belong to that one operation.\n\nNow look at the banking diagram. Checking and savings accounts point up to a common parent. An ordinary withdrawal checks the balance and signals an error without deducting a penny if funds fall short. A checking account with overdraft protection can first draw just the missing amount from a linked account and put it into checking.\n\nWatch the next transaction. The new method supplies no amount when it calls the next one. The ordinary method still gets the full amount the customer originally requested. One transfer covers the shortfall, one withdrawal takes the full sum. Seibel’s toy bank leaves the harder questions of transaction integrity for another day.",
+      "aiNarrative": "Hand draw a circle and it draws a circle. Hand it a triangle and it draws a triangle. For a whole list of shapes you can even pass draw along to MAPCAR as a function. The methods for drawing the different shapes all belong to that one operation.\n\nChecking and savings accounts point up to a common parent. An ordinary withdrawal checks the balance and signals an error without deducting a penny if funds fall short. A checking account with overdraft protection can first draw just the missing amount from a linked account and put it into checking.\n\nWatch the next transaction. The new method supplies no amount when it calls the next one. The ordinary method still gets the full amount the customer originally requested. One transfer covers the shortfall, one withdrawal takes the full sum. Seibel’s toy bank leaves the harder questions of transaction integrity for another day.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -514,7 +514,7 @@
         "If both parents pass down a balance, how many balance slots do we get?",
         "If checking comes first among the parents, why do the interest details print first?"
       ],
-      "aiNarrative": "A money market account can earn interest and let you write checks. Add that class under checking and savings in the diagram and follow either path upward. Both lead to the balance of a bank account. Fortunately the two routes to a slot of the same name leave just one balance to debit.\n\nThe fun starts at the end of the month. Checking and savings each know how to print a statement. Both methods apply. The new class lists checking first. If its primary method finishes printing and calls it a day, what happened to the savings details?\n\nSeibel gives the bank account a primary method for the common part. Checking and savings each contribute an after method. These start farther down the precedence list, so savings gets in ahead of checking. Anything peculiar to the money market account comes last. Swapping two parents just to rearrange one statement could have surprisingly expensive consequences elsewhere.",
+      "aiNarrative": "A money market account can earn interest and let you write checks. The class inherits from checking and savings, so follow either path upward. Both lead to the balance of a bank account. Fortunately the two routes to a slot of the same name leave just one balance to debit.\n\nThe fun starts at the end of the month. Checking and savings each know how to print a statement. Both methods apply. The new class lists checking first. If its primary method finishes printing and calls it a day, what happened to the savings details?\n\nSeibel gives the bank account a primary method for the common part. Checking and savings each contribute an after method. These start farther down the precedence list, so savings gets in ahead of checking. Anything peculiar to the money market account comes last. Swapping two parents just to rearrange one statement could have surprisingly expensive consequences elsewhere.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -558,7 +558,7 @@
         "Where can the parser put the offending text for a caller to inspect?",
         "Why does moving the handler to the top cost us the rest of the file?"
       ],
-      "aiNarrative": "Halfway through a pile of logs comes a line that makes no sense. The function reading it recognizes bad syntax. It knows very little about the person who asked for the logs. One reader might skip the line, another might want to keep it, a third might tolerate only a few mistakes.\n\nFollow the drawing downward. The main program calls an analyzer for one log, which calls a file parser, which finally asks someone to parse one entry. That last function signals a condition carrying the troublesome text. Catch it nearby in the file loop and return NIL. The line stays out of the results.\n\nReading continues, at a price. Everyone who uses this file parser now has to skip bad lines. Move the same handler to the top and by the time it gets control the file loop has gone away. The person who can make the decision has lost the place to resume reading.",
+      "aiNarrative": "Halfway through a pile of logs comes a line that makes no sense. The function reading it recognizes bad syntax. It knows very little about the person who asked for the logs. One reader might skip the line, another might want to keep it, a third might tolerate only a few mistakes.\n\nThe main program calls an analyzer for one log, which calls a file parser, which finally asks someone to parse one entry. That last function signals a condition carrying the troublesome text. Catch it nearby in the file loop and return NIL. The line stays out of the results.\n\nReading continues, at a price. Everyone who uses this file parser now has to skip bad lines. Move the same handler to the top and by the time it gets control the file loop has gone away. The person who can make the decision has lost the place to resume reading.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -602,7 +602,7 @@
         "If a function counting music files gets only a file, where does it find its tally?",
         "Do two different samples prove the shorter algorithm wrong?"
       ],
-      "aiNarrative": "How many songs in a directory use a particular tag version? The directory walker hands over one file at a time. Where’s the tally? Seibel defines count-version right next to the table it needs. The local function can find the table on its own. For a tree walk where the function must call itself at each fork, LABELS comes in handy.\n\nKnuth’s sampling algorithm reads like an old flowchart. Five numbered steps draw a random number and weigh the records left against the places still open in the sample. Take this one or pass? TAGBODY and GO let Seibel preserve even the directions to the next step.\n\nThe long first draft has the virtue of being easy to check against the book. A few lines of LOOP take closer inspection. A footnote suggests choosing ten records from two hundred, starting each comparison in the same random state. Now a change in luck won’t disguise a change in the algorithm.",
+      "aiNarrative": "How many songs in a directory use a particular tag version? The directory walker hands over one file at a time. Where’s the tally? Seibel defines count-version right next to the table it needs. The local function can find the table on its own. For a tree walk where the function must call itself at each fork, LABELS comes in handy.\n\nKnuth’s sequential selection algorithm compares the records remaining with the number still needed, using a uniform random draw to decide whether to take the current record. Seibel uses TAGBODY and GO to express transitions among the five steps.\n\nHe later rewrites the implementation more compactly with LOOP. When comparing two implementations that select 10 records from 200, starting from the same random state helps expose differences in their steps. This is a basic check, not proof that an algorithm is correct.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -778,7 +778,7 @@
         "How can a longer title fit without moving the entire song?",
         "Why skip one fewer byte after finding a zero where a frame identifier belongs?"
       ],
-      "aiNarrative": "Early ID3 tacked 128 bytes onto the end of a song. The title got thirty characters. Even a track number had to borrow room from the comment. Later tags could sit at the front of the song, which created a fresh worry. Would you have to move all the audio every time a title grew longer?\n\nSet aside a few zero bytes and there’s room to maneuver. A little more title and a little less padding may leave the total length unchanged. The size in the header uses four bytes, seven bits apiece. It tells the program how much room there is without saying how many frames live there.\n\nA zero in the first byte of the next frame identifier now has something special to say. The moment the inner reader recognizes padding it sends word to the outer read-frame to stop. When skipping the remaining padding, remember that the zero that gave us the news has already gone by.",
+      "aiNarrative": "Early ID3 tacked 128 bytes onto the end of a song. The title field got thirty bytes. Even a track number had to borrow room from the comment. Later tags could sit at the front of the song, which created a fresh worry. Would you have to move all the audio every time a title grew longer?\n\nSet aside a few zero bytes and there’s room to maneuver. A little more title and a little less padding may leave the total length unchanged. The size in the header uses four bytes, seven bits apiece. It tells the program how much room there is without saying how many frames live there.\n\nA zero in the first byte of the next frame identifier now has something special to say. The moment the inner reader recognizes padding it sends word to the outer read-frame to stop. When skipping the remaining padding, remember that the zero that gave us the news has already gone by.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -819,10 +819,10 @@
         "FOO"
       ],
       "inspectionQuestions": [
-        "Did the black dog in the first picture arrive with the greeting?",
+        "Do the greeting and the black dog photograph arrive in the same request?",
         "If one plus two has already been calculated, why is the paragraph empty?"
       ],
-      "aiNarrative": "An old Firefox window shows a greeting, a black dog sitting on grass and a link underneath. It looks like one page. Once the browser has the HTML with the greeting, it still has to ask for the photograph. The second picture leaves just the greeting. The third gives us the number 508.\n\nThe greeting can come from a file already on disk. The number page belongs to a function that picks a nonnegative integer below a thousand each time somebody asks. With AllegroServe still answering requests, Seibel can redefine the function in his interactive session. Register it by name and the next request can get the new definition.\n\nFor a long run of numbers, building a whole list first would keep the first few characters waiting for the last. FOO lets a loop write as it goes. But slip an addition into a paragraph and the three simply disappears. You still have to say you want the result printed.",
+      "aiNarrative": "An old Firefox window shows a greeting, a black dog sitting on grass and a link underneath. It looks like one page. Once the browser has the HTML with the greeting, it still has to ask for the photograph. Later examples show a greeting on its own and the generated number 508.\n\nThe greeting can come from a file already on disk. The number page belongs to a function that picks a nonnegative integer below a thousand each time somebody asks. With AllegroServe still answering requests, Seibel can redefine the function in his interactive session. Register it by name and the next request can get the new definition.\n\nFor a long run of numbers, building a whole list first would keep the first few characters waiting for the last. FOO lets a loop write as it goes. But slip an addition into a paragraph and the three simply disappears. You still have to say you want the result printed.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -844,7 +844,7 @@
         "How did two fields on a form produce three rows in a table?",
         "If the upper limit is missing this time, when does an old value win over a thousand?"
       ],
-      "aiNarrative": "Send in a little form with two fields and back come three rows. The extra row says submit, with the Okay from the button you just pressed beside it. In the example with parameters in the address, baz has a ten beside it. Easy for us to recognize ten. The program still has to turn a string into a number.\n\nThree pictures follow a round trip. The first visit finds an empty cookie jar. Another page announces that it has set a cookie. Follow the link back and there’s MyCookie with its value. Something the server asked the browser to keep has come back with the next request.\n\nSeibel applies this to the upper limit for random numbers. Make it a parameter remembered for this particular function. A usable integer from this request gets first choice, then a remembered value, then a thousand. A macro can write that whole stretch of routine bookkeeping for each page.",
+      "aiNarrative": "Send in a little form with two fields and back come three rows. The extra row says submit, with the Okay from the button you just pressed beside it. In the example with parameters in the address, baz has a ten beside it. Easy for us to recognize ten. The program still has to turn a string into a number.\n\nA cookie makes a round trip. The first visit finds an empty cookie jar. Another page announces that it has set a cookie. Follow the link back and there’s MyCookie with its value. Something the server asked the browser to keep has come back with the next request.\n\nSeibel applies this to the upper limit for random numbers. Make it a parameter remembered for this particular function. A usable integer from this request gets first choice, then a remembered value, then a thousand. A macro can write that whole stretch of routine bookkeeping for each page.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -866,7 +866,7 @@
         "Why do the Dixie Chicks themselves turn up in a search for other singers?",
         "When should a list of rock artists lose its duplicates?"
       ],
-      "aiNarrative": "Find every recording whose title matches a song by the Dixie Chicks. First collect their titles, then take that little table back to the whole library. The results promptly expose something we forgot to say. Every one of their own recordings qualifies. To find other singers we need another restriction.\n\nLook back at how the table was built. A track number may come with the total number of tracks after a slash. The table wants just the integer before the slash. Genres and artist names turn up again and again. Each such column keeps a little dictionary so the same spelling gets the same string object. A query needs to visit that dictionary too.\n\nNow ask for a list of artists who recorded rock songs. Pick the songs by genre and keep just the artist column. Now remove duplicates and sort. Compare whole rows a moment too soon and the same artist with a different title still counts twice.",
+      "aiNarrative": "Find every recording whose title matches a song by the Dixie Chicks. First collect their titles, then take that little table back to the whole library. The results promptly expose something we forgot to say. Every one of their own recordings qualifies. To find other singers we need another restriction.\n\nA track number may come with the total number of tracks after a slash. The table wants just the integer before the slash. Genres and artist names turn up again and again. Each such column keeps a little dictionary so the same spelling gets the same string object. A query needs to visit that dictionary too.\n\nNow ask for a list of artists who recorded rock songs. Pick the songs by genre and keep just the artist column. Now remove duplicates and sort. Compare whole rows a moment too soon and the same artist with a different title still counts twice.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -954,7 +954,7 @@
         "Where do single quotes need special treatment, in a paragraph or in an attribute?",
         "If one paragraph ends at the start of a line and the next asks for a fresh line, do we get a blank one?"
       ],
-      "aiNarrative": "Put an ampersand between foo and bar and wrap bar in single quotes. In a paragraph FOO gives the ampersand a spelling that won’t confuse a reader of HTML. The single quotes can stay. Move the same words into an attribute value and the quotes need attention too. They might be the very characters marking its boundaries.\n\nNow we can take apart the lists used to write pages earlier. Attributes can follow the tag directly or sit in a separate group with it. The interpreter splits either arrangement into three parts, writes the opening tag with its attributes, visits each little list inside the body and checks whether a closing tag is due.\n\nReadable layout has its own demands. A list wants another level of indentation, while italics inside a sentence hardly merit a new line. One paragraph asks to finish at the start of a line. When the next asks to begin there, the printer remembers where it left off.",
+      "aiNarrative": "Put an ampersand between foo and bar and wrap bar in single quotes. In a paragraph FOO gives the ampersand a spelling that won’t confuse a reader of HTML. The single quotes can stay. Move the same words into an attribute value and the quotes need attention too. They might be the very characters marking its boundaries.\n\nFOO represents page elements as lists, which the interpreter must unpack. Attributes can follow the tag directly or sit in a separate group with it. The interpreter splits either arrangement into three parts, writes the opening tag with its attributes, visits each little list inside the body and checks whether a closing tag is due.\n\nReadable layout has its own demands. A list wants another level of indentation, while italics inside a sentence hardly merit a new line. One paragraph asks to finish at the start of a line. When the next asks to begin there, the printer remembers where it left off.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1020,7 +1020,7 @@
         "Why might one file have to be loaded before another can even be read?",
         "When a user double-clicks an icon, what work has already been done?"
       ],
-      "aiNarrative": "Sending a small library to another Lisp programmer might take one source file. Send the web page generator from the last two chapters in pieces and order matters. The reader needs to know the packages, the compiler needs to know the macros. Seibel’s ASDF file even says what has to be ready before the code for style sheets.\n\nWhat about someone who just wants to double-click an icon and hear music? One option in the book ships the runtime with the program. Load everything that belongs there, save an image with definitions and data in place, then start up by loading it and calling the agreed entry point.\n\nThe closing reading list goes from the object system to Smalltalk and even finds room for a book about the wisdom of crowds. There’s the HyperSpec for the fine points of a standard name. Seibel’s concern is that all this reading might crowd out programming. Pick something you actually want to build. When it works, pick another.",
+      "aiNarrative": "Sending a small library to another Lisp programmer might take one source file. Send the web page generator in pieces and order matters. The reader needs to know the packages, the compiler needs to know the macros. Seibel’s ASDF file even says what has to be ready before the code for style sheets.\n\nWhat about someone who just wants to double-click an icon and hear music? One option in the book ships the runtime with the program. Load everything that belongs there, save an image with definitions and data in place, then start up by loading it and calling the agreed entry point.\n\nThe closing reading list goes from the object system to Smalltalk and even finds room for a book about the wisdom of crowds. There’s the HyperSpec for the fine points of a standard name. Seibel’s concern is that all this reading might crowd out programming. Pick something you actually want to build. When it works, pick another.",
       "estimatedMinutes": 7,
       "structure": []
     }

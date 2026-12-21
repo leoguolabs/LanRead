@@ -369,7 +369,7 @@
         "Cropping and resizing can create new images",
         "Batch output needs checking"
       ],
-      "aiNarrative": "The author’s cat Zophie stars in the experiments: crop her face, paste it elsewhere, and tile it across the photograph. The upper-left origin becomes easier to picture.\n\nA batch project resizes images, pastes a transparent cat logo, and saves the results separately. Its printed condition does not fully match the stated resizing goal, so the code deserves inspection.\n\nFrom changing a pixel to drawing shapes and text, image editing becomes a sequence of repeatable steps that can be applied across a folder.",
+      "aiNarrative": "The author’s cat Zophie stars in the experiments: crop her face, paste it elsewhere, and tile it across the photograph. The upper-left origin becomes easier to picture.\n\nA batch project resizes images, pastes a transparent cat logo, and saves the results separately. The stated goal is to resize when either dimension exceeds 300 pixels, but the code checks whether both dimensions exceed 300.\n\nFrom changing a pixel to drawing shapes and text, image editing becomes a sequence of repeatable steps that can be applied across a folder.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -390,6 +390,66 @@
         "Layout changes affect coordinates"
       ],
       "aiNarrative": "When an application has no convenient module, a program can still move the mouse, click, and type. The author compares it to a robotic arm: it follows a mistaken instruction just as faithfully.\n\nThe reader locates the mouse and draws a shrinking square spiral by dragging. Screenshots, pixel colors, and image matching provide limited ways to inspect the screen.\n\nThe final project fills a form for several people using Tab and arrow keys. If a window, page, or browser changes, its coordinates and steps need checking again.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix A: Installing Third-Party Modules",
+      "keywords": [
+        "standard library",
+        "pip",
+        "versions"
+      ],
+      "inspectionQuestions": [
+        "How do third-party modules extend Python?",
+        "Why do the installation examples need a version check?"
+      ],
+      "keySentences": [
+        "pip installs packages from an index",
+        "Package and import names can differ",
+        "Paths and dependencies reflect their era"
+      ],
+      "aiNarrative": "Python includes a standard library, while other developers supply additional modules. The author introduces pip and the package index for tools that work with requests, spreadsheets and images.\n\nThe list includes requests and Pillow, and distinguishes python-docx from a similarly named package. Some dependencies are platform-specific. An import without an error confirms only that this step succeeded.\n\nA later website addition offers a collection of first-edition dependencies. The Python 3.4 paths and administrative instructions reflect their era, and the appendix and spreadsheet chapter name different openpyxl versions.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix B: Running Programs",
+      "keywords": [
+        "IDLE",
+        "command line",
+        "permissions"
+      ],
+      "inspectionQuestions": [
+        "How does running from an editor differ from using a terminal?",
+        "How does a script find its interpreter?"
+      ],
+      "keySentences": [
+        "IDLE can run a file from its editor",
+        "Launchers and batch files can pass arguments",
+        "Paths and permissions affect execution"
+      ],
+      "aiNarrative": "An IDLE editor can run a program from its menu or keyboard shortcut. The appendix then considers terminal use, so a finished script need not always be opened in the editor.\n\nThe Windows example uses the Python launcher and a batch file to pass a script and its arguments, and explains how PATH helps locate it. The OS X and Linux discussion covers working directories and executable permissions.\n\nA shebang can identify an interpreter, but it is not always needed when a script is run directly through Python. The illustrated paths, Python release and system interfaces belong to an older environment.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix C: Practice Answers",
+      "keywords": [
+        "answers",
+        "corrections",
+        "version limits"
+      ],
+      "inspectionQuestions": [
+        "What is the difference between sharing and copying a list?",
+        "Why should an answer be checked against its library version?"
+      ],
+      "keySentences": [
+        "Answers follow the eighteen chapters",
+        "Different projects use different interfaces",
+        "Some answers contain errors or dated claims"
+      ],
+      "aiNarrative": "The appendix arranges answers by chapter, from expressions, branches and functions through list references, strings and regular expressions. Shallow and deep copies differ in whether nested objects remain shared.\n\nLater answers revisit files, debugging, web pages, spreadsheets and images. Write mode can replace existing content, while debugger step and over treat a function call differently.\n\nThe answer key is not an infallible correction: individual claims about spreadsheet returns, CSV file modes and crop coordinates are wrong. Other descriptions reflect older libraries and need checking against the actual version.",
       "structure": [],
       "estimatedMinutes": 5
     }

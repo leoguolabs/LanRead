@@ -1,0 +1,290 @@
+[
+  {
+    "chapterTitle": "1 Networks enter everyday life",
+    "keywords": [
+      "Resource sharing",
+      "Clients and servers",
+      "Privacy"
+    ],
+    "inspectionQuestions": [
+      "Why might a company put a printer on a network?",
+      "What can a location service reveal about its users?"
+    ],
+    "keySentences": [
+      "Networks let people share resources across machines.",
+      "Client-server systems are one way to organize applications.",
+      "The movement of information also raises social questions."
+    ],
+    "aiNarrative": "A company may keep its printers, files, and databases in different offices. A network lets employees use those resources without keeping a separate copy at every desk. A client sends a request, and a server handles it.\n\nAt home, people use networks to find information, watch video, and stay in touch. Mobile devices carry those uses into new places. Mobility and wireless access are related, but a wireless connection can also serve a stationary device.\n\nLocation and communication records can make a service useful, while revealing more about the person using it. The authors discuss spam, phishing, privacy, and network neutrality in the context of the period before the fifth edition appeared."
+  },
+  {
+    "chapterTitle": "2 From personal networks to the Internet",
+    "keywords": [
+      "PAN and LAN",
+      "Wide area networks",
+      "Internetworking"
+    ],
+    "inspectionQuestions": [
+      "How does an office LAN differ from a network spanning regions?",
+      "What does a router do when networks are connected?"
+    ],
+    "keySentences": [
+      "Networks differ in reach and administration.",
+      "Switching and routing work with information at different layers.",
+      "The Internet connects many independently operated networks."
+    ],
+    "aiNarrative": "A phone and its headset may form a personal network across a few meters. An office LAN connects more devices, usually under one organization. Longer distances bring different links, costs, and administrative boundaries.\n\nThe book depicts a wide area network as hosts, routers, and communication lines. Routers choose where packets go next. Dedicated lines and virtual private networks can both connect offices, but they give an organization different control over underlying resources.\n\nThe Internet joins networks run by many organizations. A packet may cross several of them before it reaches its destination. Those boundaries matter when the book turns to addressing, routing, and failures."
+  },
+  {
+    "chapterTitle": "3 Layers, services, and protocols",
+    "keywords": [
+      "Layering",
+      "Interfaces and protocols",
+      "Encapsulation"
+    ],
+    "inspectionQuestions": [
+      "How does a service between adjacent layers differ from a protocol between peers?",
+      "Why does each layer add its own header?"
+    ],
+    "keySentences": [
+      "An interface defines how adjacent layers cooperate.",
+      "A protocol defines rules between peer entities.",
+      "Headers carry control information needed by each layer."
+    ],
+    "aiNarrative": "Two philosophers speak through translators and secretaries. Each philosopher thinks about the conversation, while the message actually moves through the people on both sides. The book uses this story to explain layered communication.\n\nAn interface says what service one layer offers the layer above. A protocol says how peer entities at the same layer exchange messages. On the way down, each layer can add a header; the receiver interprets those headers on the way back up.\n\nSome services establish connections, while others send independent messages. Reliability, message boundaries, receiver capacity, and congestion are separate design concerns. Simple operations such as LISTEN and CONNECT illustrate the service boundary."
+  },
+  {
+    "chapterTitle": "4 Reference models and real networks",
+    "keywords": [
+      "OSI",
+      "TCP/IP",
+      "Wireless networks"
+    ],
+    "inspectionQuestions": [
+      "How do OSI and TCP/IP divide communication tasks?",
+      "Why can wireless senders collide even when they cannot hear each other?"
+    ],
+    "keySentences": [
+      "Reference models organize functions; real protocols do not always fit neatly.",
+      "The Internet grew through connections among networks.",
+      "Wireless communication introduces hidden terminals and mobility."
+    ],
+    "aiNarrative": "The OSI model has seven layers. TCP/IP draws its boundaries differently, and this book uses a five-layer model to organize the discussion. Ask what each layer does before trying to memorize the names.\n\nThe authors trace ARPANET and the growth of interconnected Internet providers. Traffic may pass across several networks even though an application sees a conversation between two endpoints.\n\nWireless systems add different constraints. Two senders may be unable to hear each other while both reach the same receiver, where their transmissions collide. Mobile networks also have to manage a device moving between coverage areas. The examples reflect the fifth edition’s era."
+  },
+  {
+    "chapterTitle": "5 How standards form",
+    "keywords": [
+      "Standards bodies",
+      "RFCs",
+      "Units"
+    ],
+    "inspectionQuestions": [
+      "How can a proposal become a specification that different vendors implement?",
+      "When do two quantities called megabytes or megabits need conversion?"
+    ],
+    "keySentences": [
+      "Different organizations cover different areas of networking standards.",
+      "Internet specifications are discussed and recorded in public documents.",
+      "Units and numerical conventions affect comparisons."
+    ],
+    "aiNarrative": "Equipment from different manufacturers needs shared rules for signals, frames, and protocols. ITU, ISO, IEEE, and Internet engineering groups each have roles in different parts of that work.\n\nInternet specifications are often published as RFCs. The book describes the relationship between proposals, implementation, and standardization. A published document alone does not mean every device has adopted it.\n\nUnits deserve the same care. Link rates are commonly given in decimal bits per second, while storage discussions can use different conventions. Convert bits to bytes and check the prefix before comparing numbers."
+  },
+  {
+    "chapterTitle": "6 The limits of signals",
+    "keywords": [
+      "Fourier analysis",
+      "Bandwidth",
+      "Noise"
+    ],
+    "inspectionQuestions": [
+      "Why does a square wave change shape on a bandwidth-limited channel?",
+      "Why can more signal levels not produce unlimited capacity in noise?"
+    ],
+    "keySentences": [
+      "A waveform can be represented by frequency components.",
+      "A channel limits which components pass through.",
+      "Data-rate limits depend on the model and signal-to-noise conditions."
+    ],
+    "aiNarrative": "An ideal square wave has sharp edges. A real channel passes only a limited range of frequencies, so some components are weakened or lost and those edges become rounded. The receiver must still infer the transmitted bits.\n\nFourier analysis gives the authors a way to describe that change. A complex waveform can be represented by simpler frequency components. Removing components changes the shape that can be reconstructed.\n\nNyquist’s ideal result relates bandwidth, signal levels, and symbol rate in a noiseless setting. Shannon’s capacity result incorporates noise. Symbols per second and bits per symbol are different quantities, and the conditions behind each result matter."
+  },
+  {
+    "chapterTitle": "7 Wires and optical fiber",
+    "keywords": [
+      "Twisted pair",
+      "Coaxial cable",
+      "Fiber"
+    ],
+    "inspectionQuestions": [
+      "How can a box of tapes offer high throughput and still be slow to respond?",
+      "What physical limits affect copper and fiber?"
+    ],
+    "keySentences": [
+      "Throughput and latency measure different things.",
+      "Copper links face attenuation and interference.",
+      "Fiber links must also handle dispersion and connections."
+    ],
+    "aiNarrative": "A box full of magnetic tapes can carry a great deal of data on a trip. Its first byte still waits for the trip to end. The example separates throughput from latency: moving a lot at once is not the same as responding quickly.\n\nTwisted pairs use paired conductors to reduce some interference. Coaxial cable has a different structure, while power lines carry data through an environment built first for electricity, with its own noise sources.\n\nFiber carries information using light. Single-mode and multimode fibers differ in how light propagates, and dispersion, connectors, and transceivers still matter. Distance, installation, and equipment cost all enter the choice."
+  },
+  {
+    "chapterTitle": "8 Wireless and satellites",
+    "keywords": [
+      "Spectrum",
+      "Line of sight",
+      "Orbit"
+    ],
+    "inspectionQuestions": [
+      "How do radio, microwave, infrared, and optical links differ?",
+      "How does orbit affect satellite coverage and delay?"
+    ],
+    "keySentences": [
+      "Different frequency bands have different propagation constraints.",
+      "Some links depend on line of sight and weather.",
+      "Satellite orbit affects coverage, movement, and propagation delay."
+    ],
+    "aiNarrative": "Wireless links need no continuous cable, but they still depend on the physical environment. Frequency, obstacles, and antennas affect the signal. Microwave paths often need line of sight, and rain can weaken signals in some bands.\n\nSatellites can reach remote places and cross oceans. A geostationary satellite covers a large area but is far away, so signals take time to travel. Low-Earth-orbit satellites are closer and move relative to the ground, requiring contact and handover planning.\n\nThe authors compare constellations that use intersatellite links with designs that rely more heavily on ground stations. These are architectural examples from the book’s period, not a description of every satellite network."
+  },
+  {
+    "chapterTitle": "9 Modulation and multiplexing",
+    "keywords": [
+      "Line coding",
+      "Carrier modulation",
+      "Multiplexing"
+    ],
+    "inspectionQuestions": [
+      "How are bits represented as a signal on a channel?",
+      "How can several senders share the same medium?"
+    ],
+    "keySentences": [
+      "Line codes account for timing and signal constraints.",
+      "Modulation changes properties of a carrier to represent information.",
+      "Sharing schemes still depend on bandwidth, synchronization, and noise."
+    ],
+    "aiNarrative": "A long run of identical bits can make clock recovery difficult if the signal never changes. Line codes arrange transitions or add structure to help the receiver, at the cost of some overhead.\n\nA modulator represents information through a carrier’s amplitude, frequency, or phase. QAM combines amplitude and phase into constellation points. Packing points more closely can carry more bits per symbol, but noise makes them harder to distinguish.\n\nSenders can share a medium by frequency, time, or code. The book’s orthogonal CDMA example shows how correlation separates signals under its assumptions. Synchronization and real channel conditions limit how far that ideal example can be taken."
+  },
+  {
+    "chapterTitle": "10 Telephone systems and access",
+    "keywords": [
+      "Local loop",
+      "ADSL",
+      "Switching"
+    ],
+    "inspectionQuestions": [
+      "How can a telephone line carry data as well as voice?",
+      "How do circuit and packet switching allocate resources?"
+    ],
+    "keySentences": [
+      "Telephone networks connect local loops to switching offices and trunks.",
+      "ADSL divides available spectrum into subchannels.",
+      "Circuit and packet switching make different resource tradeoffs."
+    ],
+    "aiNarrative": "A traditional telephone network connects each subscriber to a local exchange, then uses trunks between exchanges. Modems adapt digital data to lines originally designed for telephone service.\n\nADSL divides the available spectrum on a copper loop into many subchannels and adapts modulation to their conditions. Fiber access uses a different medium. In a shared passive optical network, upstream transmissions need coordination to avoid collisions.\n\nCircuit switching establishes a path and reserves resources for a connection. Packet switching lets traffic share links as packets arrive. The comparison is useful, though practical systems can combine features in more complex ways."
+  },
+  {
+    "chapterTitle": "11 Mobile phones and cable television",
+    "keywords": [
+      "Cellular networks",
+      "Handover",
+      "Shared access"
+    ],
+    "inspectionQuestions": [
+      "What must a network do when a phone moves to another cell?",
+      "Why do cable subscribers need upstream coordination?"
+    ],
+    "keySentences": [
+      "Cellular systems reuse frequencies across separated cells.",
+      "Mobility requires location management and handover.",
+      "Cable access shares parts of the network among subscribers."
+    ],
+    "aiNarrative": "A phone moving away from its current cell experiences changing signal conditions. The network needs to locate it and manage a transition to another base station. The book follows this problem from analog systems to GSM and third-generation networks.\n\nFrequency reuse lets separated cells use the same radio resources, while interference still needs control. In the book’s third-generation example, power control helps address the near-far problem, where a strong user can obscure a weaker one.\n\nCable Internet shares another kind of infrastructure. Neighboring subscribers connect through a hybrid fiber and coaxial network, with different arrangements for downstream and upstream traffic. The market and technology comparisons reflect the period around 2011."
+  },
+  {
+    "chapterTitle": "12 From bit streams to frames",
+    "keywords": [
+      "Framing",
+      "Escaping",
+      "Flow control"
+    ],
+    "inspectionQuestions": [
+      "How does a receiver find the start and end of a frame?",
+      "What happens when the data itself contains a frame marker?"
+    ],
+    "keySentences": [
+      "The data link layer organizes bits into frames.",
+      "Byte and bit stuffing protect delimiter patterns.",
+      "Error control and flow control address different problems."
+    ],
+    "aiNarrative": "A receiver sees a stream of bits and needs to know which ones belong together. A length field can mark a frame, but a damaged length may make it difficult to find the next boundary.\n\nAnother design places a special marker around the frame. If the same pattern appears in the data, the sender escapes it. Byte stuffing adds an escape byte; bit stuffing inserts a bit according to a rule that the receiver reverses.\n\nFinding boundaries is only the start. Acknowledgements, timers, and retransmission can handle some transmission errors. Flow control addresses a different issue: a sender that produces data faster than its receiver can accept it."
+  },
+  {
+    "chapterTitle": "13 Detecting and correcting errors",
+    "keywords": [
+      "Code distance",
+      "Error correction",
+      "CRC"
+    ],
+    "inspectionQuestions": [
+      "Does detecting a damaged frame tell the receiver how to repair it?",
+      "When is extra redundancy worthwhile?"
+    ],
+    "keySentences": [
+      "Code distance determines which errors can be distinguished.",
+      "Correction can recover some errors; detection needs a recovery strategy.",
+      "A CRC checks a bit sequence using an agreed polynomial."
+    ],
+    "aiNarrative": "If noise changes a codeword, the receiver must determine whether the result is valid. Greater separation between valid codewords can make errors easier to detect and, within limits, correct.\n\nHamming codes, convolutional codes, and Reed-Solomon codes add structured redundancy in different ways. That redundancy consumes capacity, but correction at the receiver can be valuable when retransmission is expensive.\n\nChecksums and CRCs help detect corruption. A CRC treats a bit string as a polynomial and applies an agreed modulo-two calculation. Passing a check does not prove that every possible error has been detected."
+  },
+  {
+    "chapterTitle": "14 From an ideal channel to stop-and-wait",
+    "keywords": [
+      "Acknowledgements",
+      "Timeouts",
+      "Sequence numbers"
+    ],
+    "inspectionQuestions": [
+      "What happens if an acknowledgement is lost?",
+      "How can a single sequence bit help identify a duplicate?"
+    ],
+    "keySentences": [
+      "The authors add receiver limits and errors to a simple model.",
+      "Timeouts and retransmissions respond to possible losses.",
+      "Sequence numbers distinguish new frames from retransmissions."
+    ],
+    "aiNarrative": "The authors start with an ideal channel, then remove its conveniences. If a receiver cannot keep up, a sender cannot push frames indefinitely. In stop-and-wait, it sends one frame and waits before sending another.\n\nOn a noisy channel, either a frame or its acknowledgement may be lost. A timeout prompts the sender to try again, but the receiver may already have delivered the original frame. Without another clue, it could deliver the same data twice.\n\nAn alternating one-bit sequence number gives this simple protocol that clue. The receiver recognizes a repeated frame and can acknowledge it again without delivering it twice. Larger windows need more elaborate rules."
+  },
+  {
+    "chapterTitle": "15 Sliding windows and examples",
+    "keywords": [
+      "Pipelining",
+      "Go-back-N",
+      "Selective repeat"
+    ],
+    "inspectionQuestions": [
+      "Why does stop-and-wait waste capacity on a long-delay link?",
+      "Why must the receive window fit the sequence-number space?"
+    ],
+    "keySentences": [
+      "A sliding window allows several frames in flight.",
+      "Go-back-N and selective repeat handle later frames differently.",
+      "Window and sequence-space sizes must prevent old frames being mistaken for new ones."
+    ],
+    "aiNarrative": "A frame may have left the sender while its acknowledgement is still on the way back. On a fast, long-delay link, waiting idle wastes capacity. A sliding window permits additional frames to travel within an agreed limit.\n\nGo-back-N may discard later frames after a gap and retransmit from the missing point. Selective repeat can buffer out-of-order frames and repair only the missing ones, using more receiver storage and bookkeeping.\n\nSequence numbers eventually wrap. The book shows how an overly large receive window can make an old retransmission look new. It then places link protocols in historical PPP, SONET, and ADSL examples."
+  },
+  {
+    "chapterTitle": "16 Sharing a channel",
+    "keywords": [
+      "ALOHA",
+      "Carrier sensing",
+      "Collisions"
+    ],
+    "inspectionQuestions": [
+      "What happens to a fixed time slot when its owner has nothing to send?",
+      "Can listening before transmission eliminate every collision?"
+    ],
+    "keySentences": [
+      "Channel allocation trades unused capacity against contention.",
+      "ALOHA retries after collisions.",
+      "Propagation delay limits what carrier sensing can prevent."
+    ],
+    "aiNarrative": "A shared channel resembles a meeting where several people want to speak. Fixed turns are orderly, but a quiet participant leaves a slot unused. Bursty traffic can benefit from access on demand.\n\nALOHA lets stations transmit and retry after a collision. Slotted ALOHA restricts starts to shared boundaries and improves the peak in the book’s ideal model. That theoretical result is not a promise for every real network.\n\nCarrier sensing adds a check before transmission. Signals still take time to travel, so two distant stations can both hear an idle channel and begin at nearly the same instant. Collision handling and backoff remain necessary."
+  }
+]

@@ -1,5 +1,476 @@
 # 《Physically Based Rendering》第四版阅读记录（进行中）
 
+## 2026-12-21 代码片段索引标题符号补读
+
+对[代码片段索引](https://www.pbr-book.org/4ed/Index_of_Fragments.html) 的 SVG 按本次 DOM 顺序分三批视觉查看：0–89（90 项）、90–179（90 项）、180–241（62 项），共 242 项。它们均在指向书中片段的链接标题内，主要为坐标、角度、偏导、消光系数、方向与采样参数；有少数撇号和简单等式，例如指数换底表达。页面没有 `div.displaymath` 或 `math` 元素；本次视觉检查未发现索引中独立展开的新推导，但未逐一打开所有 242 个目标链接，也不能证明目录外或其他表示形式没有遗漏。仅完成该索引标题 SVG 的覆盖，不表示完成全书数学证明、代码执行或所有图注检查。
+
+## 2026-12-21 两幅图与目录、索引复核
+
+- [图 7.12 官网原始 SVG](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/pha07f12.svg) 本轮重新视觉查看，完整色条 (a) 标 0、100、200，(b) 标 0、5、10、15；与此前补读记录一致。[图所在正文](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies.html) 将两图分别用于节点访问与三角形相交测试的可视化，数值只属于示例。
+- 图 2.1 先前已有补读记录明确写明随机与分层两种画面的底部都已查看；本轮没有重新定位到两幅交互原图，因此只保留此前记录，不声称本轮重新视觉核对。
+- [目录](https://www.pbr-book.org/4ed/contents.html) 本次 DOM 检出 0 个 SVG、0 个 `math` 或 `div.displaymath`，图片仅网站标志；[标识符索引](https://www.pbr-book.org/4ed/Index_of_Identifiers.html) 也为 0 个 SVG、0 个此类显示式。[代码片段索引](https://www.pbr-book.org/4ed/Index_of_Fragments.html) 有 242 个 SVG，全部位于指向书内 `fragment-` 锚点的链接中；抽查前 6 项为片段标题中的余弦、坐标等符号。这些是先前按 `.fragmentname` 排除的标题符号，尚未逐项视觉核读，不能因此称索引数学全部已读。目录外页面及其他数学排版也未排除。
+
+## 2026-12-21 在线附录 A–C 附页行内 SVG 补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。零项仅表示本次筛选未检出 SVG。
+
+- 附录 A [首页](https://www.pbr-book.org/4ed/Sampling_Algorithms.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Sampling_Algorithms/Further_Reading.html) 3 项（0–2）、[Exercises](https://www.pbr-book.org/4ed/Sampling_Algorithms/Exercises.html) 1 项（0）：随机样本、区间与条件概率。
+- 附录 B [首页](https://www.pbr-book.org/4ed/Utilities.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Utilities/Further_Reading.html) 1 项（0）、[Exercises](https://www.pbr-book.org/4ed/Utilities/Exercises.html) 2 项（0–1）：矩阵与图像尺寸。
+- 附录 C [首页](https://www.pbr-book.org/4ed/Processing_the_Scene_Description.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Further_Reading.html) 0 项、[Exercises](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Exercises.html) 1 项（0）：坐标符号。
+
+以上合计 8 项已视觉查看；未做习题或独立验证。序言与目录所列各章及附录首页、Further Reading 和 Exercises 的此筛选范围已逐页检查，但目录、索引或目录外其他页面及图注、代码片段名、图片内文字和其他数学排版方式不在此覆盖范围，不能据此称全书公式已核完。
+
+## 2026-12-21 第 12–16 章附页行内 SVG 补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。零项仅表示本次筛选未检出 SVG。
+
+- 第 12 章[首页](https://www.pbr-book.org/4ed/Light_Sources.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Light_Sources/Further_Reading.html) 1 项（0）、[Exercises](https://www.pbr-book.org/4ed/Light_Sources/Exercises.html) 0 项。
+- 第 13 章[首页](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/Further_Reading.html) 0 项、[Exercises](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/Exercises.html) 1 项（0）。
+- 第 14 章[首页](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Further_Reading.html) 1 项（0）、[Exercises](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Exercises.html) 1 项（0）。
+- 第 15 章[首页](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs.html) 1 项（0）、[Further Reading](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Further_Reading.html) 0 项、[Exercises](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Exercises.html) 1 项（0）。
+- 第 16 章[首页](https://www.pbr-book.org/4ed/Retrospective_and_the_Future.html) 和 [Further Reading](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/Further_Reading.html) 各 0 项；官网目录未列该章 Exercises，未将其计为已查。
+
+以上合计 6 项已视觉查看，分别涉及余弦、面积、消光、图像尺寸和区间；未做习题或独立验证。图注、代码片段名、显示公式和图片内文字不在本轮范围。下一断点为在线附录 A 的首页、Further Reading 和 Exercises。
+
+## 2026-12-21 第 8–11 章附页行内 SVG 补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。零项仅表示本次筛选未检出 SVG。
+
+- 第 8 章[首页](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Further_Reading.html) 13 项（0–12，其中两项为撇号）、[Exercises](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Exercises.html) 0 项；涉及采样维度和数字网参数。
+- 第 9 章[首页](https://www.pbr-book.org/4ed/Reflection_Models.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Reflection_Models/Further_Reading.html) 21 项（0–20）、[Exercises](https://www.pbr-book.org/4ed/Reflection_Models/Exercises.html) 16 项（0–15）；涉及微表面分布、发丝散射及折射。
+- 第 10 章[首页](https://www.pbr-book.org/4ed/Textures_and_Materials.html) 2 项（0–1）、[Further Reading](https://www.pbr-book.org/4ed/Textures_and_Materials/Further_Reading.html) 1 项（0）、[Exercises](https://www.pbr-book.org/4ed/Textures_and_Materials/Exercises.html) 0 项；涉及纹理及空间坐标。
+- 第 11 章[首页](https://www.pbr-book.org/4ed/Volume_Scattering.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Volume_Scattering/Further_Reading.html) 0 项、[Exercises](https://www.pbr-book.org/4ed/Volume_Scattering/Exercises.html) 2 项（0–1），涉及吸收与散射系数。
+
+以上合计 55 项已视觉查看；未做习题或独立验证。图注、代码片段名、显示公式和图片内文字不在本轮范围。下一断点为第 12 章首页、Further Reading 和 Exercises。
+
+## 2026-12-21 第 4–7 章附页行内 SVG 补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。零项仅表示本次筛选未检出 SVG。
+
+- 第 4 章[首页](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color.html) 4 项（0–3）、[Further Reading](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Further_Reading.html) 1 项（0）、[Exercises](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Exercises.html) 4 项（0–3），涉及波长、色度与辐射单位。
+- 第 5 章[首页](https://www.pbr-book.org/4ed/Cameras_and_Film.html)、[Further Reading](https://www.pbr-book.org/4ed/Cameras_and_Film/Further_Reading.html)、[Exercises](https://www.pbr-book.org/4ed/Cameras_and_Film/Exercises.html) 各 0 项。
+- 第 6 章[首页](https://www.pbr-book.org/4ed/Shapes.html) 0 项、[Further Reading](https://www.pbr-book.org/4ed/Shapes/Further_Reading.html) 4 项（0–3）、[Exercises](https://www.pbr-book.org/4ed/Shapes/Exercises.html) 27 项（0–26），涉及误差界、二次曲面与坐标变换；矩阵逆须存在。
+- 第 7 章[首页](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration.html) 2 项（0–1）、[Further Reading](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Further_Reading.html) 11 项（0–10）、[Exercises](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Exercises.html) 1 项（0），涉及节点索引、渐近复杂度与样本规模。
+
+以上合计 54 项已视觉查看；未做习题或独立验证。图注、代码片段名、显示公式和图片内文字不在本轮范围。下一断点为第 8 章首页、Further Reading 和 Exercises。
+
+## 2026-12-21 序言及第 1–3 章附页行内 SVG 补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式，筛选结果可能包含非公式符号。
+
+- [序言](https://www.pbr-book.org/4ed/Preface.html)、[序言 Further Reading](https://www.pbr-book.org/4ed/Preface/Further_Reading.html)、[第 1 章首页](https://www.pbr-book.org/4ed/Introduction.html)、[第 1 章 Further Reading](https://www.pbr-book.org/4ed/Introduction/Further_Reading.html)、[第 1 章 Exercises](https://www.pbr-book.org/4ed/Introduction/Exercises.html) 各 0 项，仅表示未检出符合筛选条件的 SVG。
+- [第 2 章首页](https://www.pbr-book.org/4ed/Monte_Carlo_Integration.html) 2 项（0–1），涉及函数和积分；[Further Reading](https://www.pbr-book.org/4ed/Monte_Carlo_Integration/Further_Reading.html) 2 项（0–1），画面均为撇号；[Exercises](https://www.pbr-book.org/4ed/Monte_Carlo_Integration/Exercises.html) 10 项（0–9），涉及非负函数、绝对值与复杂度。未做习题。
+- [第 3 章首页](https://www.pbr-book.org/4ed/Geometry_and_Transformations.html) 0 项；[Further Reading](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Further_Reading.html) 3 项（0–2），涉及坐标与左右乘矩阵约定；[Exercises](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Exercises.html) 0 项。
+
+共筛选 17 项已视觉查看，以上零项不代表页面没有其他形式数学。图注、代码片段名、图片内文字及其他未筛选形式不在本轮范围；下一断点为第 4 章首页、Further Reading 和 Exercises。
+
+## 2026-12-21 在线附录 C 行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG；索引和数量仅适用于本次加载及筛选方式。
+
+- [C.1 Tokenizing and Parsing](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Tokenizing_and_Parsing.html)、[C.3 BasicScene and Final Object Creation](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/BasicScene_and_Final_Object_Creation.html)、[C.4 Adding New Object Implementations](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Adding_New_Object_Implementations.html) 各 0 项，仅表示本次筛选未检出此类 SVG。
+- [C.2 Managing the Scene Description](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Managing_the_Scene_Description.html) 1 项（0），已视觉查看，为线性复杂度符号。
+
+以上仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未运行代码。正文和在线附录的小节页面此筛选范围已逐节查看，下一断点是章节首页、Further Reading、Exercises、序言及其他非小节页面的同范围行内 SVG；不能据此称全书数学内容已完成。
+
+## 2026-12-21 在线附录 B 行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [B.1 System Startup, Cleanup, and Options](https://www.pbr-book.org/4ed/Utilities/System_Startup,_Cleanup,_and_Options.html) 和 [B.7 Statistics](https://www.pbr-book.org/4ed/Utilities/Statistics.html) 各 0 项，仅表示本次筛选未检出此类 SVG。
+- [B.2 Mathematical Infrastructure](https://www.pbr-book.org/4ed/Utilities/Mathematical_Infrastructure.html) 157 项（0–156）：数值函数、舍入、二次方程、均值方差、Bézier、随机数范围和区间算术；根式、零分母、舍入与区间边界条件须保留。此前独立显示式方差、下标与区间上界疑点仍待核勘误。
+- [B.3 User Interaction](https://www.pbr-book.org/4ed/Utilities/User_Interaction.html) 14 项（0–13）：字符编码和文本解析相关数值。
+- [B.4 Containers and Memory Management](https://www.pbr-book.org/4ed/Utilities/Containers_and_Memory_Management.html) 5 项（0–4）：索引、位数和空间范围。
+- [B.5 Images](https://www.pbr-book.org/4ed/Utilities/Images.html) 49 项（0–48）：图像坐标、像素重采样、滤波和颜色编码；sRGB 的分段阈值不可简化成单一幂函数。
+- [B.6 Parallelism](https://www.pbr-book.org/4ed/Utilities/Parallelism.html) 5 项（0–4）：串行比例和理想并行加速上限；不包含实际调度与通信开销。
+
+以上合计 230 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为在线附录 C.1 同范围行内 SVG；其他非小节页面的行内数学尚未覆盖。
+
+## 2026-12-21 在线附录 A 行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [A.1 The Alias Method](https://www.pbr-book.org/4ed/Sampling_Algorithms/The_Alias_Method.html) 47 项（0–46）：离散概率、别名表、构造及采样复杂度；概率须正确归一化，复杂度分别对应构建与采样。
+- [A.2 Reservoir Sampling](https://www.pbr-book.org/4ed/Sampling_Algorithms/Reservoir_Sampling.html) 5 项（0–4）：逐项保留与替换概率；空输入无样本可返回。
+- [A.3 The Rejection Method](https://www.pbr-book.org/4ed/Sampling_Algorithms/The_Rejection_Method.html) 17 项（0–16）：目标密度、提议密度、上界及接受条件；提议分布必须覆盖目标，且上界有效。
+- [A.4 Sampling 1D Functions](https://www.pbr-book.org/4ed/Sampling_Algorithms/Sampling_1D_Functions.html) 100 项（0–99）：指数、正态、截断、逆 CDF 与分段分布；端点和零概率区间须妥善处理。此前 smoothstep 累计函数分母的疑点仍待核原文约定及勘误。
+- [A.5 Sampling Multidimensional Functions](https://www.pbr-book.org/4ed/Sampling_Algorithms/Sampling_Multidimensional_Functions.html) 129 项（0–128）：圆盘、球面、半球、球冠及二维分布的边缘与条件采样；须区分面积和立体角测度，条件密度分母不能为零。
+
+以上合计 298 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为在线附录 B.1 同范围行内 SVG；其他非小节页面的行内数学尚未覆盖。
+
+## 2026-12-21 第十六章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [16.1 pbrt over the Years](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/pbrt_over_the_Years.html) 9 项（0–8）：书中各版本、硬件与渲染场景的性能倍数；这些比较依赖所述条件。
+- [16.2 Design Alternatives](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/Design_Alternatives.html) 4 项（0–3）：特定比较倍数及参数坐标。
+- [16.3 Emerging Topics](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/Emerging_Topics.html) 48 项（0–47）：前向与逆向映射、损失、参数、Jacobian 及积分相关符号；可微、积分交换与收敛需满足条件。此前显示式梯度更新符号疑点仍待核作者勘误。
+- [16.4 The Future](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/The_Future.html) 和 [16.5 Conclusion](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/Conclusion.html) 各 0 项，仅表示本次筛选未检出此类 SVG。
+
+以上合计 61 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为在线附录 A.1 同范围行内 SVG；其他非小节页面的行内数学也未在这一轮覆盖。
+
+## 2026-12-21 第十五章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [15.1 Mapping Path Tracing to the GPU](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Mapping_Path_Tracing_to_the_GPU.html) 5 项（0–4）：书中具体硬件场景的倍数及近似数值；不能当作所有设备的性能保证。
+- [15.2 Implementation Foundations](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Implementation_Foundations.html) 0 项，仅表示本次筛选未检出此类 SVG。
+- [15.3 Path Tracer Implementation](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Path_Tracer_Implementation.html) 5 项（0–4）：像素坐标、路径参数、透射估计与吞吐量符号。
+
+以上合计 10 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 16.1 节同范围行内 SVG。
+
+## 2026-12-21 第十四章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [14.1 The Equation of Transfer](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/The_Equation_of_Transfer.html) 169 项（0–168）：消光、主控透射率、空碰撞、分段采样及路径测度；主控消光须覆盖实际消光，事件密度须使用对应测度。
+- [14.2 Volume Scattering Integrators](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Volume_Scattering_Integrators.html) 121 项（0–120）：光谱采样、路径概率、比例跟踪、直接光和多重重要性采样；相关密度必须覆盖贡献，光谱通道权重不能混用。
+- [14.3 Scattering from Layered Materials](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Scattering_from_Layered_Materials.html) 101 项（0–100）：分层深度、透射率、边界反射透射、方向采样和内部散射；均匀介质公式只适用于其假设，掠射方向与退化概率须另处理。
+
+以上合计 391 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 15.1 节同范围行内 SVG。
+
+## 2026-12-21 第十三章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [13.1 The Light Transport Equation](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/The_Light_Transport_Equation.html) 84 项（0–83）：辐亮度、反射、可见性、面积测度、路径及散射分量；简单封闭环境的级数需满足收敛条件。
+- [13.2 Path Tracing](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/Path_Tracing.html) 58 项（0–57）：路径概率、俄罗斯轮盘、面积与方向密度及几何项；概率分母须非零并覆盖相关贡献。
+- [13.3 A Simple Path Tracer](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/A_Simple_Path_Tracer.html) 10 项（0–9）：路径贡献、光源选择概率及可见性。
+- [13.4 A Better Path Tracer](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/A_Better_Path_Tracer.html) 35 项（0–34）：光源与 BSDF 采样、权重和路径存活；多重重要性采样的概率密度与权重需使用一致测度。
+
+以上合计 187 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 14.1 节同范围行内 SVG。
+
+## 2026-12-21 第十二章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [12.1 Light Interface](https://www.pbr-book.org/4ed/Light_Sources/Light_Interface.html) 3 项（0–2）：光通量及光源局部坐标。
+- [12.2 Point Lights](https://www.pbr-book.org/4ed/Light_Sources/Point_Lights.html) 24 项（0–23）：角度范围、点光源和聚光灯方向、面积与立体角转换；角度边界和变换分母条件需保留。
+- [12.3 Distant Lights](https://www.pbr-book.org/4ed/Light_Sources/Distant_Lights.html) 5 项（0–4），[12.4 Area Lights](https://www.pbr-book.org/4ed/Light_Sources/Area_Lights.html) 5 项（0–4）：方向、辐亮度、面积、通量与面光源参数；理想方向光的冲激须按相应测度理解。
+- [12.5 Infinite Area Lights](https://www.pbr-book.org/4ed/Light_Sources/Infinite_Area_Lights.html) 32 项（0–31）：环境方向映射、均匀球面密度和二维坐标 Jacobian；映射边界和奇异位置需注意。
+- [12.6 Light Sampling](https://www.pbr-book.org/4ed/Light_Sources/Light_Sampling.html) 64 项（0–63）：光源选择概率、方向和角度界、距离衰减与方向锥；选择概率须覆盖有贡献的光源，启发式不保证任意场景最优。
+
+以上合计 133 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 13.1 节同范围行内 SVG。
+
+## 2026-12-21 第十一章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [11.1 Volume Scattering Processes](https://www.pbr-book.org/4ed/Volume_Scattering/Volume_Scattering_Processes.html) 29 项（0–28）：吸收、散射、射出、消光和相函数；涉及总消光的倒数时须考虑零消光情况。
+- [11.2 Transmittance](https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance.html) 79 项（0–78）：透射率、光学厚度、概率估计、主控消光和空碰撞；主控消光需覆盖真实消光，估计后再取指数不自动保持无偏。
+- [11.3 Phase Functions](https://www.pbr-book.org/4ed/Volume_Scattering/Phase_Functions.html) 35 项（0–34）：散射方向、角度、各向异性参数及采样；接近零的参数应按相应极限或实现处理，方向符号需遵照书中约定。
+- [11.4 Media](https://www.pbr-book.org/4ed/Volume_Scattering/Media.html) 56 项（0–55）：介质属性、空间网格、射线区间和主控消光；非均匀介质的主控界应满足覆盖条件。
+
+以上合计 199 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 12.1 节同范围行内 SVG。
+
+## 2026-12-21 第十章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [10.1 Texture Sampling and Antialiasing](https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing.html) 165 项（0–164）：纹理与屏幕坐标映射、微分、局部线性近似、最小二乘以及反射折射光线微分；矩阵可逆及局部近似条件需保留。
+- [10.2 Texture Coordinate Generation](https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Coordinate_Generation.html) 40 项（0–39）：二维与三维坐标映射、偏导、缩放和投影；球极点、原点及角度分支处可能有奇异或不连续。
+- [10.3 Texture Interface and Basic Textures](https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures.html) 0 项，仅表示本次筛选未检出此类 SVG。
+- [10.4 Image Texture](https://www.pbr-book.org/4ed/Textures_and_Materials/Image_Texture.html) 38 项（0–37）：纹理层级、滤波坐标、椭圆范围和权重；退化椭圆及归一化分母条件需考虑。
+- [10.5 Material Interface and Implementations](https://www.pbr-book.org/4ed/Textures_and_Materials/Material_Interface_and_Implementations.html) 61 项（0–60）：法线、位移、扰动后位置、切线及有限差分；差分步长须非零，近似依局部变化和步长。
+
+以上合计 304 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 11.1 节同范围行内 SVG。
+
+## 2026-12-21 第九章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [9.1 BSDF Representation](https://www.pbr-book.org/4ed/Reflection_Models/BSDF_Representation.html) 29 项（0–28），[9.2 Diffuse Reflection](https://www.pbr-book.org/4ed/Reflection_Models/Diffuse_Reflection.html) 3 项（0–2）：入射与出射方向、坐标、冲激和漫反射；冲激应按分布与对应测度理解。
+- [9.3 Specular Reflection and Transmission](https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission.html) 75 项（0–74），[9.4 Conductor BRDF](https://www.pbr-book.org/4ed/Reflection_Models/Conductor_BRDF.html) 16 项（0–15），[9.5 Dielectric BSDF](https://www.pbr-book.org/4ed/Reflection_Models/Dielectric_BSDF.html) 22 项（0–21）：反射折射方向、折射率比、Fresnel 项及薄介质；全反射和方向约定须分别处理。
+- [9.6 Roughness Using Microfacet Theory](https://www.pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory.html) 134 项（0–133），[9.7 Rough Dielectric BSDF](https://www.pbr-book.org/4ed/Reflection_Models/Rough_Dielectric_BSDF.html) 18 项（0–17）：微表面法线分布、遮蔽、采样和粗糙折射；掠射角、零粗糙度、折射率方向及退化分母需要注意。
+- [9.8 Measured BSDFs](https://www.pbr-book.org/4ed/Reflection_Models/Measured_BSDFs.html) 91 项（0–90）：测量方向、重采样和可见法线分布；有限测量不等于任意方向的精确真值。
+- [9.9 Scattering from Hair](https://www.pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair.html) 244 项（0–243）：发丝坐标、不同路径阶数、反射、透射、吸收、纵向和方位分布；内部反射级数和角度条件须按模型保留。
+
+以上合计 632 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 10.1 节同范围行内 SVG。
+
+## 2026-12-21 第八章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [8.1 Sampling Theory](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_Theory.html) 122 项（0–121）：傅里叶变换、冲激梳、卷积、带限重建与功率谱。无损重建依带限和采样条件。
+- [8.2 Sampling and Integration](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_and_Integration.html) 69 项（0–68）：积分估计、采样频谱、差异度和误差阶；渐近界依维度、采样构造及函数条件。
+- [8.3 Sampling Interface](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_Interface.html) 3 项（0–2），[8.4 Independent Sampler](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Independent_Sampler.html) 1 项（0），[8.5 Stratified Sampler](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Stratified_Sampler.html) 7 项（0–6）：样本维度、区间、随机状态和分层样本。
+- [8.6 Halton Sampler](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler.html) 148 项（0–147）：基数展开、反向数字、置换、像素索引及差异度；理论渐近量不等于任意单幅图像的误差保证。
+- [8.7 Sobol’ Samplers](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sobol_Samplers.html) 94 项（0–93）：二进制数字、生成矩阵、采样区间和打乱；矩阵反演等结论须相应可逆条件。
+- [8.8 Image Reconstruction](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Image_Reconstruction.html) 43 项（0–42）：采样权重、滤波范围、高斯与三次滤波参数、连续性。此前独立显示式高斯积分符号疑点仍待核作者勘误。
+
+以上合计 487 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 9.1 节同范围行内 SVG。
+
+## 2026-12-21 第七章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [7.1 Primitive Interface and Geometric Primitives](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Primitive_Interface_and_Geometric_Primitives.html) 1 项（0）：射线交点参数。
+- [7.2 Aggregates](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Aggregates.html) 0 项；仅说明本次筛选未检出此类 SVG。
+- [7.3 Bounding Volume Hierarchies](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies.html) 79 项（0–78）：树节点数量、建树成本、表面积启发式和 Morton 位交错；表面积比的概率估计依书中射线分布等假设，不保证任意场景的实际性能。
+
+以上合计 80 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。此前记录图 7.12 色条小字待核，本轮未重新核图。下一断点为第 8.1 节同范围行内 SVG。
+
+## 2026-12-21 第六章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [6.1 Basic Shape Interface](https://www.pbr-book.org/4ed/Shapes/Basic_Shape_Interface.html) 51 项（0–50）：射线参数、平面相交、区间和坐标变换；平行射线及零除需区分。
+- [6.2 Spheres](https://www.pbr-book.org/4ed/Shapes/Spheres.html) 137 项（0–136）：球面参数、二次方程、偏导数、局部几何、截取与立体角采样；球面极点、球内观察点及退化分母需分别处理。
+- [6.3 Cylinders](https://www.pbr-book.org/4ed/Shapes/Cylinders.html) 26 项（0–25），[6.4 Disks](https://www.pbr-book.org/4ed/Shapes/Disks.html) 29 项（0–28）：圆柱与圆盘的高度、角度、半径、截取及交点参数；平行和平面退化情况不能直接套用普通除法。
+- [6.5 Triangle Meshes](https://www.pbr-book.org/4ed/Shapes/Triangle_Meshes.html) 256 项（0–255）：顶点边面、相交与重心坐标、纹理导数、立体角和球面三角形采样；退化几何、奇异 UV 与相关分母需留意。
+- [6.6 Bilinear Patches](https://www.pbr-book.org/4ed/Shapes/Bilinear_Patches.html) 129 项（0–128）：双线性参数、求交、偏导、曲面面积和采样；退化切向量及零 Jacobian 不可忽略。
+- [6.7 Curves](https://www.pbr-book.org/4ed/Shapes/Curves.html) 89 项（0–88）：控制点、曲线参数、投影、边测试、曲面偏导及法线；退化端点和零长度需另处理。
+- [6.8 Managing Rounding Error](https://www.pbr-book.org/4ed/Shapes/Managing_Rounding_Error.html) 302 项（0–301）：浮点表示、误差模型、γ 界、球与三角形求交误差和交点偏移；相对误差的零分母、次正规数与溢出，以及 γ 界的条件均须保留。
+
+以上合计 1019 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 7.1 节同范围行内 SVG。
+
+## 2026-12-21 第五章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [5.1 Camera Interface](https://www.pbr-book.org/4ed/Cameras_and_Film/Camera_Interface.html) 13 项（0–12）：相机坐标、二维样本区间和相机位置等符号。
+- [5.2 Projective Camera Models](https://www.pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models.html) 85 项（0–84）：投影坐标、视场、焦距、像距、光圈与焦平面；其中透视除法及薄透镜关系的分母须满足非零等适用条件。
+- [5.3 Spherical Camera](https://www.pbr-book.org/4ed/Cameras_and_Film/Spherical_Camera.html) 14 项（0–13）：球面角度、二维样本与球面映射；非线性映射不能直接等同于 4×4 投影矩阵。
+- [5.4 Film and Imaging](https://www.pbr-book.org/4ed/Cameras_and_Film/Film_and_Imaging.html) 85 项（0–84）：照度和光圈几何、光谱响应与 XYZ 变换、滤波器采样与权重；使用密度相除时需要非零密度，带负瓣滤波器需保留符号。
+
+以上合计 197 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 6.1 节同范围行内 SVG。
+
+## 2026-12-21 第四章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引和数量仅适用于本次加载及筛选方式。
+
+- [4.1 Radiometry](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Radiometry.html) 69 项（0–68）：波长、光通量、辐照度、辐射强度、辐亮度、投影面积及光度单位。该页光速写为 299,472,458 m/s，而 4.4 写为 299,792,458 m/s；前者疑似笔误，尚未核对勘误。
+- [4.2 Working with Radiometric Integrals](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Working_with_Radiometric_Integrals.html) 53 项（0–52）：半球积分、球坐标立体角、余弦投影与面积和立体角转换；转换依赖对应几何和方向条件。
+- [4.3 Surface Reflection](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Surface_Reflection.html) 38 项（0–37）：入射与出射方向、BRDF 对称关系、透射和表面间散射；方向和测度不能混同。
+- [4.4 Light Emission](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Light_Emission.html) 26 项（0–25）：光视效率、黑体温度与相关常量、辐射功率及色温示例。
+- [4.5 Representing Spectral Distributions](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Representing_Spectral_Distributions.html) 16 项（0–15）：波长范围、采样点、光谱辐亮度与方向和波长采样密度。
+- [4.6 Color](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Color.html) 125 项（0–124）：配色函数、XYZ、色度坐标、RGB、色域和光谱重建。各坐标和颜色空间转换依赖相应的基色、白点及约定。
+
+以上合计 327 项仅为筛选出的行内 SVG 的视觉覆盖；不包括显示公式、图注、代码片段名或图片中的文字，也未独立证明公式或运行代码。下一断点为第 5.1 节同范围行内 SVG。
+
+## 2026-12-21 第三章行内数学补读
+
+按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，并逐项目视。计数只适用于此次加载和筛选方式，不包括图注、片段名、显示公式或图片内文字。
+
+- [3.1 Coordinate Systems](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Coordinate_Systems.html) 31 项（0–30），[3.2 n-Tuple Base Classes](https://www.pbr-book.org/4ed/Geometry_and_Transformations/n-Tuple_Base_Classes.html) 2 项（0–1），[3.3 Vectors](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Vectors.html) 63 项（0–62），[3.4 Points](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Points.html) 4 项（0–3），[3.5 Normals](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Normals.html) 0 项，[3.6 Rays](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Rays.html) 8 项（0–7）。涉及坐标基、点与向量、点积叉积及射线，零长度归一和书中构造正交基的接近负 z 极点情形需特别处理。
+- [3.7 Bounding Boxes](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Bounding_Boxes.html) 8 项（0–7），[3.8 Spherical Geometry](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Spherical_Geometry.html) 107 项（0–106），[3.9 Transformations](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Transformations.html) 147 项（0–146），[3.10 Applying Transformations](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Applying_Transformations.html) 49 项（0–48），[3.11 Interactions](https://www.pbr-book.org/4ed/Geometry_and_Transformations/Interactions.html) 16 项（0–15）。涵盖球面角、立体角、坐标映射、齐次坐标、旋转和逆转置法线；极点、退化框架、非零齐次分量及矩阵可逆性应保留。
+
+以上筛选范围合计 435 个 SVG 已逐项视觉查看；图注、代码片段名及图片内符号仍不在此覆盖范围，也未独立证明或运行实现。下一断点第 4.1 节同范围行内 SVG。
+
+## 2026-12-21 第二章行内数学补读
+
+对下列页面，按 DOM 顺序筛选不在 `div.displaymath`、`.legend` 和 `.fragmentname` 内的数学 SVG，逐项目视；索引仅对本次加载和此筛选方式有效，不包含图注、代码片段名、独立显示式或图片内公式。
+
+- [2.1 Monte Carlo: Basics](https://www.pbr-book.org/4ed/Monte_Carlo_Integration/Monte_Carlo_Basics.html)：88 项（索引 0–87），涵盖离散与连续概率、条件分布、累积分布、期望、样本密度、积分估计、方差和误差阶。均匀球面密度适用相应立体角测度；样本数与方差阶只是书中指定假设下的性质。
+- [2.2 Improving Efficiency](https://www.pbr-book.org/4ed/Monte_Carlo_Integration/Improving_Efficiency.html)：137 项（0–136），涵盖分层样本、重要性密度、多重重要性采样权重与零密度条件、俄罗斯轮盘及分裂。高斯示例峰值和旁文数值不一致的既有疑点仍保留，未对照勘误。
+- [2.3 Sampling Using the Inversion Method](https://www.pbr-book.org/4ed/Monte_Carlo_Integration/Sampling_Using_the_Inversion_Method.html)：45 项（0–44），包括离散权重、CDF 反查和线性密度的参数边界；零权重与退化参数须按实现处理。
+- [2.4 Transforming between Distributions](https://www.pbr-book.org/4ed/Monte_Carlo_Integration/Transforming_between_Distributions.html)：76 项（0–75），包括变量变换、Jacobian、边缘与条件分布、双线性采样。先前记录的递减映射与 CDF 等式条件问题仍保留，不能只因函数一一对应就省略方向和退化点条件。
+
+本次筛选范围共 346 个 SVG 已逐项目视，不代表图注、代码片段名、图片内数学或独立证明已完成；下一断点第 3.1 节同范围行内 SVG。
+
+## 2026-12-21 第 1.2–1.3 节行内数学补读
+
+在 [1.2 Photorealistic Rendering and the Ray-Tracing Algorithm](https://www.pbr-book.org/4ed/Introduction/Photorealistic_Rendering_and_the_Ray-Tracing_Algorithm.html) 中，按网页 DOM 顺序提取非 `div.displaymath`、非 `.legend`、非 `.fragmentname` 的数学 SVG，共 46 个（索引 0–45），逐项视觉查看，包括射线原点、方向与参数范围、隐式曲面、交点及法线、常见场景的复杂度记号、点光源强度与距离平方项、入射出射方向、BRDF/BSDF、辐亮度和介质透射率。复杂度仍只按书中常见情况理解，不是所有加速结构的最坏界。
+
+在 [1.3 pbrt: System Overview](https://www.pbr-book.org/4ed/Introduction/pbrt_System_Overview.html) 同样筛选出 18 个 SVG（索引 0–17），逐项视觉查看：光谱辐亮度、波长、随机数区间、图像平面坐标、发射辐亮度、采样方向与散射函数以及均匀球面相关的 4π；随机游走单样本估计和有限深度条件沿用既有阅读记录。索引和数量仅指此次加载时采用的筛选方式，不包括公式显示块、图注、代码片段名或图片内数学，也不是对公式的独立证明。
+
+1.2–1.3 在上述筛选范围的行内 SVG 已目视覆盖；图注、片段名及其他正文小节行内数学仍需核对。下一断点先查第 2.1 节按同样筛选范围的行内 SVG；不据此称全书数学核完。临时截图已删除。
+
+## 2026-12-21 第 2.2 节独立式索引补核
+
+重新逐一视觉读取 [2.2 Improving Efficiency](https://www.pbr-book.org/4ed/Monte_Carlo_Integration/Improving_Efficiency.html) 页面全部 26 个 `div.displaymath`（DOM 顺序索引 0–25），并用原页公式锚点和交叉引用对应书中编号：索引 6 为 2.12，13 为 2.13，15 为 2.14，17 为 2.15，18 为 2.16，23 为 2.17，24 为 2.18；其余 19 个为页面中的无编号独立显示式。此前记录没有逐一列出的索引 7 是一般重要性采样估计量，本轮已补看。
+
+0–6 为分层估计与方差；7–12 为重要性密度及样例；13–19 为多重重要性采样、权重和密度修正；20–22 为俄罗斯轮盘；23–25 为分裂采样。比较分层方差须保留书中独立抽样及分配条件；各密度要覆盖相应非零贡献，权重要满足书中无偏条件。先前记录的高斯峰位置及分段密度数值与旁文不一致，仍待对照勘误；本轮未独立证明或运行示例。
+
+该页独立显示式现有完整视觉阅读记录，不代表行内公式、图 2.1 裁切部位及其余章节数学均已逐项核完。下一断点应盘点并补核 1.2–1.3 行内公式，再按目录顺序继续，或优先复核已记录的公式疑点。
+
+## 2026-12-21 目录其他页面及显示公式格式检查
+
+- 用 Ego Lite 检查[序言](https://www.pbr-book.org/4ed/Preface.html)、[序言延伸阅读](https://www.pbr-book.org/4ed/Preface/Further_Reading.html)、[参考文献](https://www.pbr-book.org/4ed/References.html)、[片段索引](https://www.pbr-book.org/4ed/Index_of_Fragments.html)和[标识符索引](https://www.pbr-book.org/4ed/Index_of_Identifiers.html)，均无 `div.displaymath`。参考文献和片段索引中仍有 SVG，分别位于段落及链接，不把零计数当成没有数学符号。
+- 根据[目录](https://www.pbr-book.org/4ed/contents.html)提取 89 个正文编号小节，通过浏览器读取每页 HTML，89 页均返回 200。未检测到 `script[type^=math/tex]` 中 mode=display、`math[display=block]`、`mjx-container[display=true]`、`.equation` 或 `.equationgroup`；对不在 `div.displaymath` 内且直接位于 DIV/TABLE 的 SVG 另行计数，215 个均在 `div.fragmentname` 中，主要是代码片段名称内的行内符号。此机械筛查不能证明所有其他排版形式均已识别或视觉读完；正文中普通段落、图片图注及片段名里的行内 SVG 仍有大量待核。
+- 抽看 1.2、2.1、6.8、14.1 的浏览器 DOM，显示式采用 `div.displaymath`，其他 SVG 分布在段落、图注及代码片段名；仅属抽样，不是对全部非显示式逐项视觉阅读。
+- 第 2.2 节此前记录列出部分独立式索引及所有编号式，但尚未逐一建立编号式与 DOM 索引的对应关系；不能仅据此证明该页每个独立式均已视觉阅读。下一断点先按 2.2 页完整 DOM 顺序重新核对未明确覆盖的独立式，再继续核查正文行内数学和此前标注的公式疑点；无全书公式完成声明。
+
+## 2026-12-21 章节首页及附页独立公式检查
+
+按[第四版官网目录](https://www.pbr-book.org/4ed/contents.html)，逐页检查第 1–16 章和附录 A–C 的章节首页、Further Reading 和目录中实际列出的 Exercises：第 16 章目录没有 Exercises 链接，未将其算作已检查页面。计数以网页 `div.displaymath` 为准；除第六章练习页外，上述检查页均未发现该格式的独立显示式。
+
+[第六章 Exercises](https://www.pbr-book.org/4ed/Shapes/Exercises.html) 的 4 式（索引 0–3）已视觉查看：一般二次曲面方程、齐次坐标矩阵表达和坐标变换下的矩阵变换；涉及矩阵逆时变换须可逆。本轮只读取式子，没有完成练习或独立验证推导。
+
+本次范围不包含序言 Further Reading、索引、目录之外的补充及全部行内数学；也不能因未发现某一 DOM 格式就排除其他排版形式的公式。下一断点先检查序言及目录中的其他非小节页面，再核实已有正文小节是否遗漏非 `div.displaymath` 的显示公式；不据此声明全书公式已核完。
+
+## 2026-12-21 附录 C 独立公式检查
+
+已逐页检查 [C.1 Tokenizing and Parsing](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Tokenizing_and_Parsing.html)、[C.2 Managing the Scene Description](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Managing_the_Scene_Description.html)、[C.3 BasicScene and Final Object Creation](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/BasicScene_and_Final_Object_Creation.html) 和 [C.4 Adding New Object Implementations](https://www.pbr-book.org/4ed/Processing_the_Scene_Description/Adding_New_Object_Implementations.html) 的 `div.displaymath`，四页均为零。该检查不能证明页面没有行内公式、代码或其他形式的数学；本轮未逐项复核它们。
+
+官网目录除正文小节和附录小节，还列各章首页、Further Reading、Exercises 及索引；这些页面的独立显示式没有由以上小节计数覆盖。下一断点为逐页检查目录中的章节首页、延伸阅读和练习，先从第一章首页开始。其他在线补充或目录外页面的覆盖仍待确认，不称全书公式核完。
+
+## 2026-12-21 附录 B 独立公式补读
+
+按网页 `div.displaymath` 零起编号；只代表视觉查看独立显示式，不代表已逐项核对行内公式、独立推导或运行代码。
+
+- [B.1 System Startup, Cleanup, and Options](https://www.pbr-book.org/4ed/Utilities/System_Startup,_Cleanup,_and_Options.html)、[B.3 User Interaction](https://www.pbr-book.org/4ed/Utilities/User_Interaction.html)、[B.4 Containers and Memory Management](https://www.pbr-book.org/4ed/Utilities/Containers_and_Memory_Management.html) 和 [B.7 Statistics](https://www.pbr-book.org/4ed/Utilities/Statistics.html) 均未发现此类独立显示式；这不表示没有行内数学或代码。
+- [B.2 Mathematical Infrastructure](https://www.pbr-book.org/4ed/Utilities/Mathematical_Infrastructure.html)：16 式（0–15），涉及多项式求值、函数、稳定求二次方程、在线均值与方差、Bézier 和区间算术；根式实数条件、退化分母和有向舍入须保留。视觉发现第 7 式方差表达中均值平方项似缺样本数因子，第 11 式末项下标及第 15 式区间上界也有疑点，尚未核对勘误或全部上下文，不将疑似写法直接用于结论。
+- [B.5 Images](https://www.pbr-book.org/4ed/Utilities/Images.html)：2 式（0–1），为 sRGB 编码及逆变换的分段表达，阈值和线性段不能简化成单一幂函数。
+- [B.6 Parallelism](https://www.pbr-book.org/4ed/Utilities/Parallelism.html)：1 式，为串行比例与并行部分对应的理想加速比；未计调度、通信等额外开销，不代表实际性能保证。
+
+附录 B 独立显示式按以上范围已查看；行内公式、图示及代码仍未逐项核完。下一断点附录 C.1，之后还需检查在线补充的独立公式。
+
+## 2026-12-21 附录 A 独立公式补读
+
+按网页 `div.displaymath` 零起编号；以下仅为视觉查看独立显示式，不代表行内公式、代码执行或推导已逐项核验。
+
+- [A.1 The Alias Method](https://www.pbr-book.org/4ed/Sampling_Algorithms/The_Alias_Method.html) 未发现此类独立显示式，不表示没有行内数学或算法代码。
+- [A.2 Reservoir Sampling](https://www.pbr-book.org/4ed/Sampling_Algorithms/Reservoir_Sampling.html)：1 个独立算法框，展示对顺序输入以递减替换概率保留一个样本；均匀性依随机选择正确执行，空输入没有结果。
+- [A.3 The Rejection Method](https://www.pbr-book.org/4ed/Sampling_Algorithms/The_Rejection_Method.html)：1 个独立算法框；提议分布须覆盖目标非零区域，上界常数须有效，接受率可很低。
+- [A.4 Sampling 1D Functions](https://www.pbr-book.org/4ed/Sampling_Algorithms/Sampling_1D_Functions.html)：20 式（0–19），涵盖指数及高斯分布的反变换、logistic 与区间截断、分段常数分布与累计概率。参数及归一化常数需有效，逆函数端点与零概率区间需处理。页面 smoothstep 段的第 15 式累计函数含区间长度分母；与前式密度直接按变量替换积分时是否多了该分母尚需核对正文约定及勘误，暂不照搬。
+- [A.5 Sampling Multidimensional Functions](https://www.pbr-book.org/4ed/Sampling_Algorithms/Sampling_Multidimensional_Functions.html)：23 式（0–22），包括圆盘、球面、余弦半球及球冠采样，二维分布的边缘与条件密度和累计表。注意面积与立体角测度转换、中心或极点退化、归一化及条件密度分母为零等情形。
+
+附录 A 的独立显示式按以上范围已查看，行内数学、图示及代码尚未逐项核完；下一断点为附录 B.1 独立显示式。其他附录和在线补充仍待查。
+
+## 2026-12-21 第十六章独立公式补读
+
+按页面 `div.displaymath` 零起编号，仅代表视觉查看独立显示式；本轮未逐项核行内数学、独立证明或运行代码。
+
+- [16.1 pbrt over the Years](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/pbrt_over_the_Years.html)、[16.2 Design Alternatives](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/Design_Alternatives.html)、[16.4 The Future](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/The_Future.html) 和 [16.5 Conclusion](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/Conclusion.html) 均未发现此类独立显示式，不等于无行内数学或代码。
+- [16.3 Emerging Topics](https://www.pbr-book.org/4ed/Retrospective_and_the_Future/Emerging_Topics.html) 的 4 式（0–3）已视觉查看：渲染参数优化、梯度更新、链式法则及积分与微分交换。收敛、可微性和积分交换需满足各自条件，遮挡等不连续不能直接忽略。第 1 式写负梯度更新，第 2 式列梯度乘积后却写加号更新，是否采用不同符号约定或存在笔误尚未核实，不作确定结论。
+
+第十六章所检查格式的独立显示式已覆盖；行内公式与图示细节仍待核。下一断点为在线目录附录 A.1 独立显示式，之后还有其他附录与在线补充，不能据此声称全书数学已核完。
+
+## 2026-12-21 第十五章独立公式检查
+
+本轮检查网页的 `div.displaymath` 元素：[15.1 Mapping Path Tracing to the GPU](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Mapping_Path_Tracing_to_the_GPU.html)、[15.2 Implementation Foundations](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Implementation_Foundations.html)、[15.3 Path Tracer Implementation](https://www.pbr-book.org/4ed/Wavefront_Rendering_on_GPUs/Path_Tracer_Implementation.html) 均未发现该类独立显示式。这一检查不表示页面无行内数学、代码或其他形式的公式；本轮没有逐项视觉核对这些内容，也未执行 GPU 实现。下一断点为第十六章独立公式。
+
+## 2026-12-21 第十四章独立公式补读
+
+按各页 `div.displaymath` 零起编号；仅视觉查看独立显示式，未逐项核验行内数学、独立证明或代码执行。
+
+- [14.1 The Equation of Transfer](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/The_Equation_of_Transfer.html)：37 式（0–36），包括辐射传输的消光与源项、有限路径边界项、空碰撞重写、分段主控消光及含表面、介质和空碰撞的路径测度与估计。主控消光须覆盖目标消光，概率密度和各事件选择权重须按对应测度使用并有效；未独立证明整套推导。
+- [14.2 Volume Scattering Integrators](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Volume_Scattering_Integrators.html)：17 式（0–16），包括光谱通道抽样与重加权、空碰撞路径概率、比例跟踪、光源与路径采样的多重重要性权重及体积发射估计；概率须覆盖贡献，不能把某一种通道的密度误用作所有波长的密度。
+- [14.3 Scattering from Layered Materials](https://www.pbr-book.org/4ed/Light_Transport_II_Volume_Rendering/Scattering_from_Layered_Materials.html)：13 式（0–12），涉及平面分层介质透射率、边界散射、体散射、距离采样及多次内部散射；均匀介质指数式只适用于对应假设，掠射角和退化概率需要特别处理。
+
+第十四章独立显示式已按上述范围查看；行内公式、图示细节及数值实验仍不包含在本轮。下一断点为第十五章独立公式。
+
+## 2026-12-21 第十三章独立公式补读
+
+按各页 `div.displaymath` 零起编号；仅视觉查看独立显示式，不代表行内数学、独立证明或代码运行均已核验。
+
+- [13.1 The Light Transport Equation](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/The_Light_Transport_Equation.html)：25 式（0–24），包括表面散射方程、简化封闭环境中的几何级数、面积测度下的可见性和几何项、路径展开与不同发光及散射分量的分解。简化级数求和依反射率和收敛条件，不能将封闭环境特例当作任意场景通式。
+- [13.2 Path Tracing](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/Path_Tracing.html)：8 式（0–7），包括路径贡献、按存活概率修正的俄罗斯轮盘、按面积选择光源和方向到面积概率密度变换。概率分母需非零且覆盖相应贡献；固定最大深度截断与按存活概率补偿不是同一件事。
+- [13.3 A Simple Path Tracer](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/A_Simple_Path_Tracer.html)：2 式（0–1），包括路径吞吐量及含光源选择概率、方向密度和可见性的直接光估计。
+- [13.4 A Better Path Tracer](https://www.pbr-book.org/4ed/Light_Transport_I_Surface_Reflection/A_Better_Path_Tracer.html)：2 式（0–1），对比单一方向采样与结合光源和 BSDF 样本的多重重要性采样；权重及概率密度必须与实际采样技术和测度一致，不能保证对每个场景均更优。
+
+本章独立显示式按以上范围已看；行内数学、图示小字、实现运行与独立证明仍不在本轮。下一断点第十四章独立公式。
+
+## 2026-12-21 第十二章独立公式补读
+
+按各页 `div.displaymath` 零起编号；仅视觉查看独立显示式，未逐项核对行内公式、独立证明或运行代码。
+
+- [12.1 Light Interface](https://www.pbr-book.org/4ed/Light_Sources/Light_Interface.html) 和 [12.4 Area Lights](https://www.pbr-book.org/4ed/Light_Sources/Area_Lights.html) 页面未发现独立显示式，不等于无行内数学或代码。
+- [12.2 Point Lights](https://www.pbr-book.org/4ed/Light_Sources/Point_Lights.html)：4 式（0–3），包括各向同性点光源的球面积分、聚光角域内强度渐变积分及方向到面积变量变换。4πI 只适用于方向强度恒定，不能推广至聚光灯。
+- [12.3 Distant Lights](https://www.pbr-book.org/4ed/Light_Sources/Distant_Lights.html)：1 式，以方向冲激表示理想远处方向光；冲激需按分布和所选测度理解。
+- [12.5 Infinite Area Lights](https://www.pbr-book.org/4ed/Light_Sources/Infinite_Area_Lights.html)：4 式（0–3），包括环境光散射积分、恒定环境光特例、方向到二维坐标映射及 Jacobian；映射的坐标奇异、边界和密度变换须按具体方向约定处理。
+- [12.6 Light Sampling](https://www.pbr-book.org/4ed/Light_Sources/Light_Sampling.html)：3 式（0–2），包括以选择概率加权估计多灯求和、角度界和方向积分；抽样概率必须覆盖有贡献的灯光，启发式不是所有场景的最优保证。
+
+本章独立显示式已按以上范围查看；行内公式、图示细节、代码运行及独立证明不包含在本轮。下一断点第十三章独立公式。
+
+## 2026-12-21 第十一章独立公式补读
+
+按各页 `div.displaymath` 零起编号；只代表视觉查看独立显示式，未逐项核验行内数学、独立推导或代码运行。
+
+- [11.1 Volume Scattering Processes](https://www.pbr-book.org/4ed/Volume_Scattering/Volume_Scattering_Processes.html)：9 式（0–8），包括吸收与射出、离开光束的散射、消光系数、反照率、相函数归一和源函数；总消光系数为零时相关比值需另行处理。
+- [11.2 Transmittance](https://www.pbr-book.org/4ed/Volume_Scattering/Transmittance.html)：20 式（0–19），包括光学厚度及均匀介质指数衰减、分段透射率、非均匀介质的空碰撞和比例跟踪估计。抽样主控消光须覆盖真实消光且相关概率与除数有效；书中单次随机估计再直接取指数的表达不能误称必然无偏。
+- [11.3 Phase Functions](https://www.pbr-book.org/4ed/Volume_Scattering/Phase_Functions.html)：5 式（0–4），包括各向同性与 Henyey–Greenstein 相函数、平均方向参数、混合与反变换采样；g 接近零时采样公式应避免直接除以零，角度符号取决于书中方向约定。
+- [11.4 Media](https://www.pbr-book.org/4ed/Volume_Scattering/Media.html) 页面未发现独立显示式，不代表没有行内表达或代码。
+
+第十一章上述独立显示式已视觉查看；本轮未逐项核行内数学或图示细节。下一断点第十二章独立公式。
+
+## 2026-12-21 第十章独立公式补读
+
+按各页 `div.displaymath` 零起编号，本轮只视觉查看独立显示式；未逐项核验行内数学、代码执行或独立推导。
+
+- [10.1 Texture Sampling and Antialiasing](https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing.html)：27 式（0–26），涵盖坐标映射、像素微分、局部线性近似与最小二乘、反射及折射光线微分、重建与盒滤波。矩阵求逆需满秩，射线近平行或折射临界角附近需处理退化；局部线性不保证覆盖大范围不连续。
+- [10.2 Texture Coordinate Generation](https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Coordinate_Generation.html)：7 式（0–6），包括纹理映射的链式法则、球面与圆柱坐标及平面投影；球极点、原点与角度分支附近需处理奇异或不连续情况。
+- [10.3 Texture Interface and Basic Textures](https://www.pbr-book.org/4ed/Textures_and_Materials/Texture_Interface_and_Basic_Textures.html) 页面未发现独立显示式，不表示没有行内公式或代码。
+- [10.4 Image Texture](https://www.pbr-book.org/4ed/Textures_and_Materials/Image_Texture.html)：5 式（0–4），包括 mip 层级尺度、椭圆加权范围及归一滤波；椭圆退化、归一权重和为零等边界不能忽略。
+- [10.5 Material Interface and Implementations](https://www.pbr-book.org/4ed/Textures_and_Materials/Material_Interface_and_Implementations.html)：4 式（0–3），以位移函数和法线描述扰动点、其切线导数及有限差分近似；差分步长应非零，近似依赖局部变化与步长。
+
+本章独立显示式按以上范围视觉看过，未因此声称图示小字、行内表达和代码运行均已验证。下一断点为第十一章独立公式。
+
+## 2026-12-21 第九章独立公式补读
+
+下列索引按网页 `div.displaymath` 零起编号，仅代表视觉查看独立显示式，不代表行内数学逐项核验、独立证明或代码运行。
+
+- [9.1 BSDF Representation](https://www.pbr-book.org/4ed/Reflection_Models/BSDF_Representation.html)：5 式（0–4），包括方向采样的蒙特卡洛权重、狄拉克冲激性质和理想镜面项的形式化约消；冲激应按分布及所采用的采样测度理解，不能作为普通数值随意相除。
+- [9.2 Diffuse Reflection](https://www.pbr-book.org/4ed/Reflection_Models/Diffuse_Reflection.html)：1 式，Lambert 反射函数的半球余弦积分得到反射率，物理范围依材料参数约束。
+- [9.3 Specular Reflection and Transmission](https://www.pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission.html)：14 式（0–13），包括反射方向、Snell 定律、折射向量、偏振分量 Fresnel 反射率与复指数；全反射时实数折射方向不存在，方向和折射率比例须按书中约定。
+- [9.4 Conductor BRDF](https://www.pbr-book.org/4ed/Reflection_Models/Conductor_BRDF.html)：5 式（0–4），以冲激表示理想镜面反射并推导积分中的余弦因子；不能把理想镜面项当普通连续密度。
+- [9.5 Dielectric BSDF](https://www.pbr-book.org/4ed/Reflection_Models/Dielectric_BSDF.html)：11 式（0–10），包括薄介质多次反射的级数、折射导致的立体角变化和辐亮度折射率平方因子、正向与伴随输运关系；级数求和依收敛及模型假设。
+- [9.6 Roughness Using Microfacet Theory](https://www.pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory.html)：24 式（0–23），涵盖法线分布归一化、遮蔽与阴影、可见法线采样、变量变换及微表面 BRDF；掠射角和退化粗糙度需注意分母及限制。
+- [9.7 Rough Dielectric BSDF](https://www.pbr-book.org/4ed/Reflection_Models/Rough_Dielectric_BSDF.html)：8 式（0–7），涵盖折射半程向量、变换 Jacobian、采样密度及粗糙透射模型；区分相对折射率方向、全反射与退化分母，未独立证明推导。
+- [9.8 Measured BSDFs](https://www.pbr-book.org/4ed/Reflection_Models/Measured_BSDFs.html)：10 式（0–9），涉及测量值参数化、采样重加权和可见微表面分布估计；离散测量不等于任意方向的无误差真实值。
+- [9.9 Scattering from Hair](https://www.pbr-book.org/4ed/Reflection_Models/Scattering_from_Hair.html)：12 式（0–11），按路径阶数分解散射、纵向及方位项、吸收、内部反射级数和截断尾项；级数收敛、角度和模型参数条件应保留。
+
+第九章上述 90 个独立显示式均已视觉查看；本轮未逐项核行内公式、图表小字或执行代码。下一断点为第十章独立公式。
+
+## 2026-12-21 第八章独立公式补读
+
+按各页 `div.displaymath` 的零起始顺序计数；仅为独立公式视觉阅读，未逐项核对行内数学、独立推导或运行代码。
+
+- [8.1 Sampling Theory](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_Theory.html)：23 式（0–22），包括傅里叶变换、冲激梳、卷积重建、频域乘积与卷积、理想低通和 sinc、采样功率谱。理想无损重建依带限和采样条件，不能保证任意图像信号无混叠。
+- [8.2 Sampling and Integration](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_and_Integration.html)：19 式（0–18），覆盖傅里叶表示、采样与积分误差、功率谱、差异度及积分误差界；差异度的渐近量级和误差界依维度、样本构造和函数变差等条件，不能当成任意有限问题的实际误差保证。
+- [8.3 Sampling Interface](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_Interface.html) 和 [8.4 Independent Sampler](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Independent_Sampler.html) 页面均未发现独立显示式；行内表达和代码不包括在此计数。
+- [8.5 Stratified Sampler](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Stratified_Sampler.html)：1 式，涉及分层采样误差渐近界；该界依其理论假设，不代表所有场景必优。
+- [8.6 Halton Sampler](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Halton_Sampler.html)：11 式（0–10），涉及基数展开、反向数字映射、不同进制组成的序列、打乱与差异度，以及像素索引关系；渐近界不直接给出任意单幅图的误差。
+- [8.7 Sobol’ Samplers](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Sobol_Samplers.html)：10 式（0–9），包括数字展开、生成矩阵及数字区间、相关逆矩阵表达；后者须相应矩阵可逆，未独立验证实现。
+- [8.8 Image Reconstruction](https://www.pbr-book.org/4ed/Sampling_and_Reconstruction/Image_Reconstruction.html)：5 式（0–4），包括高斯及截断滤波、误差函数表达、分段三次核和窗口 sinc；滤波核的支撑区间和参数应保留。页面第 2 式将高斯不定积分写为正的 erf((μ−x)/(√2σ))/2；若采用通常 erf 定义，对 x 求导符号相反，疑似符号笔误，未核作者勘误，不将该式照搬成结论。
+
+本章独立显示式按上述范围已视觉查看，行内数学、图示小字、公式独立证明和代码运行仍未完成；下一断点第九章独立公式。
+
+## 2026-12-21 第七章独立公式补读
+
+以各页 `div.displaymath` 为独立公式计数；此轮不代表行内数学逐项核验、证明或代码运行。
+
+- [7.1 Primitive Interface and Geometric Primitives](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Primitive_Interface_and_Geometric_Primitives.html) 和 [7.2 Aggregates](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Aggregates.html) 均未发现独立显示式；这不表示页面没有行内符号或代码。
+- [7.3 Bounding Volume Hierarchies](https://www.pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies.html) 的 4 式（索引 0–3）已逐一视觉阅读：线性扫描求交成本之和、遍历成本与子节点求交概率加权成本、表面积比形式的条件概率、Morton 编码中坐标位交错。表面积比基于文中随机射线等假设，是建树启发式而非对任意射线分布的实际性能保证。此前图示记录包含 7.12 色条小字未核，本轮未重新逐图核读。
+
+第七章网页独立显示式已按以上范围查看；行内数学、图中文字及代码执行不包含在本轮。下一断点是第八章的独立公式。
+
+## 2026-12-21 第六章独立公式补读
+
+按各网页 `div.displaymath` 的零起始顺序计数；以下仅为独立公式视觉阅读，不等于行内数学、完整推导或代码执行验证。
+
+- [6.1 基本形状接口](https://www.pbr-book.org/4ed/Shapes/Basic_Shape_Interface.html)：5 式（0–4）；射线与平面求交、轴对齐平面例及逆变换保持射线参数，分母为零的平行情形需另行处理。
+- [6.2 球体](https://www.pbr-book.org/4ed/Shapes/Spheres.html)：27 式（0–26）；参数化、射线与球二次方程、曲面与法线导数、部分球面面积以及立体角采样关系；极点、退化参数和观察点在球内等条件需按实现区分。
+- [6.3 圆柱体](https://www.pbr-book.org/4ed/Shapes/Cylinders.html)：6 式（0–5）；圆柱参数、侧面求交及曲面一阶、二阶导数，截断还需检查高度和角度。
+- [6.4 圆盘](https://www.pbr-book.org/4ed/Shapes/Disks.html)：4 式（0–3）；环形扇区参数与面积、射线和平面相交，平行时除数为零须另行处理。
+- [6.5 三角网格](https://www.pbr-book.org/4ed/Shapes/Triangle_Meshes.html)：37 式（0–36）；在封闭三角流形等前提下的顶点边面关系、射线坐标变换、边函数和重心坐标、纹理参数导数、面积及球面三角形采样。退化三角形、奇异 UV 及近零分母需要特别处理；未独立证明球面三角形推导。
+- [6.6 双线性曲面](https://www.pbr-book.org/4ed/Shapes/Bilinear_Patches.html)：9 式（0–8）；双线性插值、面积积分、相交及链式法则；射线与生成线平行等退化情形不能直接除以零。
+- [6.7 曲线](https://www.pbr-book.org/4ed/Shapes/Curves.html)：7 式（0–6）；三次 Bézier 表达、二维边测试及投影参数；端点重合时有关长度分母退化。
+- [6.8 舍入误差](https://www.pbr-book.org/4ed/Shapes/Managing_Rounding_Error.html)：2026-12-21 续读时按页面显示顺序分四批视觉查看 72 个独立显示式（索引 0–71）。0–10 涵盖二进制单精度编码、规格化和次正规数、浮点运算与融合乘加；11–30 讨论相对及绝对误差、运算顺序、误差累积与 γ_n 界；31–44 把误差界用于平面与球面求交、交点计算；45–60 涉及三角形插值、双线性插值和坐标变换误差；61–71 将误差投影到法线方向并估计三角形求交误差。相对误差分母为零、舍入模型在溢出或次正规数附近的适用范围、γ_n 的 nε 小于 1 等条件应单独留意，不能把这些界当作任意计算都有效。仅视觉阅读书中显示式，未独立推导逐式证明或运行代码；行内公式及图示本轮未重新逐项核验。下一断点为第七章独立显示式。
+
+## 2026-12-21 第五章独立公式补读
+
+逐页以 `div.displaymath` 的零起始顺序计数；范围仅限独立显示式，非逐项核对行内数学或运行代码。
+
+- [5.1 Camera Interface](https://www.pbr-book.org/4ed/Cameras_and_Film/Camera_Interface.html) 未发现独立显示式；页面中的行内 SVG 不在此计数内。
+- [5.2 Projective Camera Models](https://www.pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models.html) 的 8 式（0–7）已逐一视觉阅读：透视投影坐标及齐次矩阵；按本书符号约定的薄透镜物距与像距关系；由相似三角形得到弥散圆直径与失焦位置关系；求焦平面交点时用光线方向的 z 分量。须注意透视除法、透镜与焦平面求交各自分母不能为零，焦距与近远裁剪面在不同公式中符号含义不同，不可混同。最初截图超时，换至其他页后重开本页成功查看。
+- [5.3 Spherical Camera](https://www.pbr-book.org/4ed/Cameras_and_Film/Spherical_Camera.html) 未发现独立显示式；页面 14 个 SVG 中的行内表达未逐项核验。
+- [5.4 Film and Imaging](https://www.pbr-book.org/4ed/Cameras_and_Film/Film_and_Imaging.html) 的 16 式（0–15）已逐一视觉阅读：照度经孔径面积、曝光时间和像素面积积分得到信号，简化的余弦四次方关系依书中几何假设；传感器光谱响应与校准矩阵、波长重要性采样；像素滤波积分及均匀抽样、按滤波器采样和归一加权近似。采样密度须覆盖所需区域，归一形式分母不能为零；带负瓣的滤波器须按书中符号和权重处理，不能把所有权重当正数。
+
+第五章网页独立显示式已按上述范围核看；行内表达、独立证明及图 5 章细节未在本轮重新逐项核验。下一断点为第六章独立显示式。
+
+## 2026-12-21 第四章公式续读
+
+以下索引为各页面 `div.displaymath` 自零开始的顺序；只代表视觉读过独立显示式，不代表行内数学、独立推导或代码运行验证。
+
+- [4.3 Surface Reflection](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Surface_Reflection.html)：10 式（0–9）逐一视觉阅读。入射辐亮度经余弦与立体角得到照度微分；BRDF 是出射辐亮度微分与入射照度微分之比，能量守恒约束为半球积分，不要求 BRDF 每个数值小于 1；半球—方向及半球—半球反射率分别涉及单重和双重积分。BSDF 覆盖反射与透射，BSSRDF 则允许入射点与出射点不同并对面积及方向积分。
+- [4.4 Light Emission](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Light_Emission.html)：5 式（0–4）逐一视觉阅读。包含光源输入能量与按视觉效率加权输出的比值、Planck 黑体光谱、书中以反射率修正发射的关系、Stefan–Boltzmann 四次方与 Wien 峰值位移。黑体公式不等于任意光源光谱；非黑体修正需热平衡及适当材料条件，不能忽略可能的透射。
+- [4.5 Representing Spectral Distributions](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Representing_Spectral_Distributions.html)：2 式（0–1）逐一视觉阅读。对波长与方向积分求照度，并用样本的方向及波长概率密度加权近似；该乘积分母对应书中所示采样关系，不能忽略支持范围或未经说明地推广至任意相关抽样。
+- [4.6 Color](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Color.html)：16 式（0–15）逐一视觉阅读。包含光谱与匹配函数积分、XYZ 归一化和采样估计、色度坐标、RGB 与 XYZ 的线性转换和白点系数、逐通道乘法例子、sigmoid 光谱拟合及其优化目标。色度归一化要分母非零；末尾用主通道作除数的坐标式也不能用于主通道为零的情形，须按实现边界处理。图示依此前记录已看，本轮未重新逐图核验或复算图 4.31 色条。
+
+截至本轮，4.1–4.6 各页独立显示式均有视觉阅读记录；并非第四章全部行内数学已核完。下一断点为第五章网页独立显示式，结合已有图文记录逐节续读。未改共享指南；浏览器截图仅临时使用后删除。
+
 - 榜单理事总榜本地快照第 317，作品 OL15943909W，本地年份 2004 对应作品初版信息，不可写成第四版出版年。Open Library 搜索索引显示其第四版 ISBN 9780262048026 属于该 work；未成功直接打开 OL 元数据页核实全部版次。本次选择作者官网 [第四版](https://www.pbr-book.org/4ed/contents.html)，作者列 Matt Pharr、Wenzel Jakob、Greg Humphreys，官网说明第四版 2023，且从 2023-11-01 起全文在线免费。作品级匹配，不声称逐字等同 2004 首版。
 - 著作权边界：作者前言说明文字 CC BY-NC-ND 4.0、图示 CC BY-NC-SA 4.0；“可免费阅读”不自动等于允许商业改写或发布。该任务目前只读并记录，不改生产数据；后续任何导读发布需按实际用途与许可独立核实。
 - Ego Lite Task Space 372 在线阅读，未下载源书。预期覆盖官网目录各章、进一步阅读、练习与附录；代码分块、公式 SVG 标题和图示需分别核对。网页正文 innerText 会省略 SVG 数学内容，不能单凭文字提取称整章完整。尚未运行 pbrt 或验证性能。
@@ -791,3 +1262,16 @@
 - 第 3.9 节显示式索引 12–22 已视觉阅读：绕同一轴的旋转可合并，正交旋转矩阵的逆为转置；三轴旋转矩阵依本书左手坐标约定；任意轴旋转把向量拆成轴向和垂直分量，另一个垂直方向由叉积构造；Householder 两次反射可把一个单位方向转至另一个，展开式用 Kronecker delta 表示矩阵元素。结合前述 0–11，本节 23 个独立显示式已视觉阅读；不等于代码运行或独立证明。
 - 第 3.10 节 4 个独立显示公式与第 3.11 节唯一独立式已视觉补读：法线经逆转置保持与变换后的切线正交，复合变换的逆顺序相反，正交归一局部坐标框架可用转置代替逆；改变坐标系手性时，由变换后切线叉积形成的法线方向需相应调整。第 3 章各节独立显示式现均已结合前次编号式记录视觉阅读，行内数学、习题及独立推导仍未全部核对。
 - 第 4.1 节已开始视觉补读独立显示式索引 1–3：辐射通量是单位时间能量，恒定通量例以能量除时间，时间积分可反求能量；其余显示式暂未补读。旁文将光速写为 299,472,458 m/s，与标准真空光速 299,792,458 m/s 不一致，疑似笔误，待核权威勘误；不可照搬。当前暂停，接续 4.1 索引 0、4 起及所有未核行内式。
+- 2026-12-21 继续使用 Ego Lite 查阅作者官网 [4.1 Radiometry](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Radiometry.html)，视觉补读本页 20 个独立显示式（按 DOM 顺序零起计索引 0–19，包括此前已读 1–3）：光子能量与波长关系；点光源在同心球上照度随距离平方衰减；照度、通量与方向强度的微分和积分关系；倾斜照射的余弦因子；辐亮度对投影面积及立体角的定义；表面两侧极限和入射、出射方向约定；光谱辐亮度的波长积分，以及用视觉效率函数加权。各公式的适用条件结合正文，不将均匀各向同性点源关系推广为任意光源。原网页光速数值疑似笔误仍待核勘误。图 4.1–4.4 依先前记录已看；行内数学和单位表格未在本轮逐项复核，未独立推导。
+- 继续视觉阅读 [4.2 Working with Radiometric Integrals](https://www.pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Working_with_Radiometric_Integrals.html) 全部 7 个独立显示式（索引 0–6）：照度由入射辐亮度按余弦加权积分；投影立体角吸收余弦；球坐标立体角微元含 sin θ；半球积分展开；面积元转换为立体角涉及距离平方和发射面余弦，代入得到同时含接收面及发射面夹角的面积积分。按文中限定方向与几何条件理解，不当作无条件公式。此前图 4.5–4.9 已观察；本轮未逐项视觉复核行内数学或推导。下一断点为 4.3 的独立显示式及后续章节公式，尚不能把全书公式标为完成。
+
+
+## 2026-12-21 五语复核及本地验证
+
+依据既有官网全文、图表和代码阅读记录，补看独立公式和行内数学并记录例外范围；五语19单元逐字段复核、补充关键过程及条件，全书导读依据第四版作者序言译改并保留署名。五语各19单元通过本地 API 与哈希校验；未独立证明或运行代码。
+
+- en: `ed9a515b4d8ecf8e221b33daa5a9f4b22003dd69aba5ea7dde651632bed59811`
+- hi: `45322b999c45c4626da9d66e564d95b04638dfee755aec6d947394d2f70eb613`
+- ja: `4d24f9d7b578948b16f5b4cfe3d1ffd7f95ec7db51ac5ada966f91304db80e12`
+- ko: `68b8f24b0b8724e1771bfe01d600e072305072fef880171feab2518a1f27f537`
+- zh-Hans: `ef0d23e873ba8482526acf08220615b05b4593a03edd093ab330069626ee574b`

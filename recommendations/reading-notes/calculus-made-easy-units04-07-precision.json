@@ -1,0 +1,52 @@
+{
+  "zh-Hans": {
+    "4": {
+      "aiNarrative": "一架梯子靠着墙，底端往外滑，顶端便往下落。底端走了一点，顶端也会动；可它们动多少，取决于梯子此刻靠得有多陡。这就是函数关系带来的变化。\n\n书中让一个变量先发生小小的改动，比较另一个变量随之改变的量。两者的比值能告诉我们一段变化的平均关系；把区间缩小，若比值趋向确定的值，就得到该点的导数。\n\n要留心区分“某个量保持不变”和“函数无法求导”：常数函数的导数是零。对运动和曲线来说，导数也不是两次测量自动得出的精确结果，而是有条件存在的局部极限。\n\n书中有一组具体数字：梯脚距墙 19 英寸，梯顶高 180 英寸。梯脚向外移 1 英寸后，梯顶约下降 0.11 英寸。这个有限位移的比值约为 −0.11；它帮助估计变化，却不自动等于原位置的瞬时导数。"
+    },
+    "7": {
+      "aiNarrative": "只给一个幂函数求导还不够：实际问题常把好几个量加在一起、相乘，甚至用一个去除另一个。作者先处理和与差，再拆开乘积，观察每个因子的改变怎样影响结果。\n\n矩形面积等于长乘宽。两者同时改变时，长的变化和宽的变化各有贡献，这正是乘积法则的两项。\n\n水库例子则联系水位附近的横截面积与体积变化率，用局部变化估计一段有限水位变化只是近似。使用商法则时，分母也必须非零。\n\n乘积法则可以写成 (uv)′ = u′v + uv′：两个因子各自变化，都对结果有贡献。商法则则给出 (u/v)′ = (vu′ − uv′)/v²，前提是分母 v 不为零，且相关函数可微。"
+    }
+  },
+  "en": {
+    "4": {
+      "aiNarrative": "A ladder leans against a wall. Push its foot outward and the top slides down, but the distance each end moves depends on how steeply the ladder is leaning. The connected quantities do not change in isolation.\n\nThompson compares a small change in one variable with the resulting change in another. Over a finite interval, their ratio gives an average relationship. If that ratio approaches a definite value as the interval shrinks, the limit is the derivative at that point.\n\nKeeping a quantity fixed is not the same as saying a derivative is meaningless: a constant function has derivative zero. The distinction between a measured finite change and a local limiting rate will matter throughout the book.\n\nThe book gives a concrete measurement: the foot is 19 inches from the wall and the top is 180 inches high. When the foot moves out one inch, the top falls about 0.11 inches. The finite-change ratio is about −0.11; it estimates the change but is not automatically the instantaneous derivative at the starting position."
+    },
+    "7": {
+      "aiNarrative": "Real problems rarely stop at a single power of x. Quantities are added, multiplied and divided, so Thompson extends the rules to combinations. A sum is straightforward; a product asks us to account for changes in both factors.\n\nA rectangle’s area is length times width. When both change, the effects of the changing length and width give the product rule its two terms.\n\nThe reservoir example relates cross-sectional area near a water level to the rate of change of volume. Using a local rate for a finite change is an approximation. A quotient also requires a nonzero denominator.\n\nThe product rule is (uv)′ = u′v + uv′. Each changing factor contributes. The quotient rule is (u/v)′ = (vu′ − uv′)/v², provided the functions are differentiable and v is nonzero."
+    }
+  },
+  "ja": {
+    "4": {
+      "aiNarrative": "壁に立てかけたはしごの足元を外へ押すと、上端は下へ滑ります。ただし両端がどれほど動くかは、はしごがどれほど傾いているかによって変わります。\n\n著者は一方の変数を少し変え、もう一方の変化との比を調べます。有限の区間では平均的な関係がわかり、区間を縮めたとき比が一定の値に近づけば、その極限がその点の導関数です。\n\n量を一定に保つことと、微分できないことは別です。定数関数の導関数はゼロ。有限の変化と一点での極限を区別すると、この後の例も読みやすくなります。\n\n本書の具体例では、梯子の足は壁から19インチ、上端は高さ180インチにある。足が外へ1インチ動くと、上端は約0.11インチ下がる。有限の変化の比は約−0.11だが、その値が出発点での瞬間的な微分係数と必ず一致するわけではない。"
+    },
+    "7": {
+      "aiNarrative": "実際の問題では、複数の量を足したり、掛けたり、割ったりします。著者は和と差から始め、次に両方が変わる積を分解して考えます。\n\n長方形の面積は縦と横の積です。両方が変われば、それぞれの変化が積の微分の二つの項に寄与します。\n\n貯水池の例では、水位付近の断面積と体積の変化率を結びつけます。一点の変化率から有限の水位変化を見積もるのは近似です。商の法則では分母もゼロであってはなりません。\n\n積の微分法則は (uv)′ = u′v + uv′ と書ける。両方の因子の変化が結果に寄与する。商の法則は (u/v)′ = (vu′ − uv′)/v² で、関数が微分可能であり、分母 v がゼロでないことが必要だ。"
+    },
+    "11": {
+      "keySentences": [
+        "二点を結ぶ直線の傾きが極限を持つとき、接線の傾きを与える。",
+        "導関数の符号は局所的な増減を示す。",
+        "水平な接線だけでは極値と決まらない。"
+      ]
+    }
+  },
+  "ko": {
+    "4": {
+      "aiNarrative": "벽에 기댄 사다리의 발을 바깥으로 밀면 꼭대기는 아래로 내려갑니다. 하지만 양 끝이 얼마나 움직이는지는 사다리가 얼마나 가파르게 서 있는지에 따라 달라집니다.\n\n저자는 한 변수를 조금 바꾸고 다른 변수의 변화와 비교합니다. 유한한 구간의 비율은 평균적인 관계를 보여 주고, 구간을 줄일 때 그 비가 일정한 값에 가까워지면 그 극한이 한 점의 도함수입니다.\n\n어떤 양을 고정하는 것과 미분할 수 없는 것은 다릅니다. 상수 함수의 도함수는 0입니다. 유한한 변화와 한 점에서의 극한을 구별하면 뒤의 예도 읽기 쉬워집니다.\n\n책의 구체적인 예에서 사다리 밑은 벽에서 19인치, 꼭대기는 높이 180인치에 있다. 밑이 바깥으로 1인치 움직이면 꼭대기는 약 0.11인치 내려간다. 유한한 변화의 비는 약 −0.11이지만, 이것이 출발점의 순간 미분계수와 자동으로 같아지는 것은 아니다."
+    },
+    "7": {
+      "aiNarrative": "실제 문제에서는 여러 양을 더하고 곱하고 나누곤 합니다. 저자는 합과 차에서 시작해, 두 인자가 모두 변하는 곱을 나누어 생각합니다.\n\n직사각형의 넓이는 길이와 너비의 곱입니다. 둘이 함께 변하면 각각의 변화가 곱의 미분법에 한 항씩 기여합니다.\n\n저수지 예제는 수위 근처의 단면적을 부피의 변화율과 연결합니다. 한 점의 변화율로 유한한 수위 변화를 계산하는 것은 근사입니다. 몫의 법칙에서는 분모가 0이 아니어야 합니다.\n\n곱의 미분법은 (uv)′ = u′v + uv′이다. 두 인자의 변화가 각각 결과에 기여한다. 몫의 미분법은 (u/v)′ = (vu′ − uv′)/v²이며, 함수가 미분 가능하고 분모 v가 0이 아니어야 한다."
+    }
+  },
+  "hi": {
+    "4": {
+      "aiNarrative": "दीवार से लगी सीढ़ी का निचला सिरा बाहर खिसकाएँ तो ऊपरी सिरा नीचे आएगा। लेकिन दोनों कितनी दूरी चलेंगे, यह सीढ़ी के उस समय के झुकाव पर निर्भर करता है।\n\nलेखक एक चर में छोटे बदलाव की तुलना दूसरे के बदलाव से करते हैं। सीमित अंतराल का अनुपात औसत संबंध बताता है। अंतराल घटने पर यदि यह अनुपात किसी निश्चित मान के पास पहुँचे, तो वही सीमा उस बिंदु का अवकलज है।\n\nकिसी मात्रा को स्थिर रखना और उसका अवकलज न होना अलग बातें हैं। स्थिर फलन का अवकलज शून्य होता है। सीमित परिवर्तन और स्थानीय सीमा में अंतर आगे बार-बार काम आएगा।\n\nकिताब में एक ठोस उदाहरण है। सीढ़ी का निचला सिरा दीवार से 19 इंच दूर है और ऊपरी सिरा 180 इंच ऊँचा है। नीचे का सिरा एक इंच बाहर जाए तो ऊपर का सिरा लगभग 0.11 इंच नीचे आता है। सीमित परिवर्तनों का अनुपात लगभग −0.11 है। यह शुरुआती स्थिति पर तात्कालिक अवकलज के अपने आप बराबर नहीं हो जाता।"
+    },
+    "7": {
+      "aiNarrative": "व्यवहार में कई मात्राएँ जुड़ती, गुणा होती और एक-दूसरे से भाग दी जाती हैं। लेखक पहले योग और अंतर लेते हैं, फिर ऐसा गुणनफल खोलते हैं जिसके दोनों कारक बदलते हैं।\n\nआयत का क्षेत्रफल लंबाई और चौड़ाई का गुणनफल है। दोनों बदलें तो प्रत्येक का बदलाव गुणनफल नियम के एक-एक पद में योगदान देता है।\n\nजलाशय के उदाहरण में किसी जलस्तर के पास का अनुप्रस्थ क्षेत्रफल आयतन की परिवर्तन दर से जुड़ता है। स्थानीय दर से सीमित जलस्तर परिवर्तन निकालना अनुमान है। भागफल के नियम में हर शून्य नहीं होना चाहिए।\n\nगुणन नियम (uv)′ = u′v + uv′ है। दोनों गुणनखंडों का बदलाव परिणाम में योगदान देता है। भागफल का नियम (u/v)′ = (vu′ − uv′)/v² है। इसके लिए फलन अवकलनीय हों और हर v शून्य न हो।"
+    },
+    "10": {
+      "aiNarrative": "x पहले u को बदल सकता है और u फिर y को। जैसे नल घुमाने से पानी का बहाव बदलता है और उससे जलस्तर बदलता है, परिवर्तन कई चरणों से गुजर सकता है।\n\nमध्यवर्ती चर रखकर उलझा हुआ व्यंजक खोलें। पहले देखें कि u के साथ y कैसे बदलता है, फिर x के साथ u कैसे बदलता है; इन दोनों दरों का गुणनफल y की x के सापेक्ष दर देता है। जहाँ संबंधित फलन अवकलनीय हों, श्रृंखला नियम dy/dx = (dy/du)(du/dx) देता है।\n\nघातों या मूलों की परतें हों तो अंदर के व्यंजक को नाम देकर एक-एक परत बाहर की ओर चलें। इससे किस चर के सापेक्ष अवकलन हो रहा है, यह स्पष्ट रहता है। पुराने उदाहरणों की प्रतीक संबंधी छपाई भी जाँचें।\n\nउदाहरण के लिए u = x² और y = u³ रखें। हर परत का अवकलन करके u वापस रखें और उत्तर की तुलना पहले y = x⁶ खोलकर मिले परिणाम से करें।"
+    }
+  }
+}

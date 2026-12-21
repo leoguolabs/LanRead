@@ -1,0 +1,27 @@
+{
+  "zh-Hans": {
+    "11": {
+      "aiNarrative": "作者比较了两种文本类接口。按整行操作时，跨行剪切后，调用者必须把两端剩余的文字拼起来。\n\n逐字符操作能够处理任意位置，却要由调用者循环。两种方案的缺点引出第三种：直接插入或删除可跨行的文本范围。\n\n内部仍可选择逐行链表、定长字符块或间隙缓冲区。间隙附近的连续插入可以利用空位，远处编辑可能需要移动间隙。作者建议比较实现复杂度和编辑效率。\n\n这就是作者所说的“设计两次”：先画出几种真正不同的接口，比较调用者要做多少事，也可以吸收各方案的长处。只需勾画关键方法，不必把每套代码都完整实现；哪怕后来舍弃第二稿，它也可能帮人看清第一稿的问题。"
+    }
+  },
+  "en": {
+    "11": {
+      "aiNarrative": "Ousterhout compares two text-class interfaces. With whole-line operations, a cut across lines leaves the caller to join the surviving pieces.\n\nA character-at-a-time interface handles any position but forces the caller to loop. Their drawbacks suggest a third interface that inserts or deletes a range spanning lines.\n\nInternally, a linked list of lines, fixed-size character blocks, and a gap buffer remain possible. Insertions near a gap use its free space; distant edits may require moving it. The author recommends comparing complexity and editing performance.\n\nThis is what Ousterhout means by designing it twice: sketch genuinely different interfaces, compare the work each leaves to callers, and, where useful, combine their strengths. A few important methods are enough to compare; there is no need to fully implement every alternative. Even a rejected sketch can expose trouble in the first."
+    }
+  },
+  "ja": {
+    "11": {
+      "aiNarrative": "著者はテキストクラスの二つの案を比べる。行単位の操作では、複数行にまたがる切り取りの後、残った部分を呼び出し側がつなぐ必要がある。\n\n一文字ずつの操作なら任意の位置を扱えるが、呼び出し側で繰り返しが必要になる。この二案の問題から、複数行にまたがる範囲をまとめて扱う案が生まれる。\n\n内部表現には行ごとの連結リスト、固定長ブロック、ギャップバッファがある。ギャップ付近の連続挿入では空きを使え、遠い位置の編集には移動が必要な場合もある。著者は実装の複雑さと性能を比べる。\n\nこれが著者のいう「二度設計する」ことだ。異なるインターフェースをいくつか描き、呼び出し側の負担を比べ、必要に応じてそれぞれの長所を組み合わせる。比較には主なメソッドの概略で足り、すべてを完成させる必要はない。採用しない案からも、最初の案の弱点が見える。"
+    }
+  },
+  "ko": {
+    "11": {
+      "aiNarrative": "저자는 텍스트 클래스의 두 인터페이스를 비교한다. 줄 단위 연산에서는 여러 줄에 걸친 잘라내기 뒤 남은 조각을 호출자가 이어야 한다.\n\n한 글자씩 처리하면 어디서든 시작할 수 있지만 호출자가 반복문을 작성해야 한다. 두 안의 단점에서 여러 줄에 걸친 범위를 한 번에 다루는 세 번째 안이 나온다.\n\n내부 표현으로는 줄별 연결 리스트, 고정 크기 문자 블록, 갭 버퍼가 있다. 갭 근처의 연속 삽입은 빈 공간을 쓰지만 먼 곳을 편집할 때는 갭을 옮겨야 할 수 있다. 저자는 구현 복잡도와 편집 성능을 비교한다.\n\n이것이 저자가 말하는 ‘두 번 설계하기’다. 서로 다른 인터페이스를 몇 가지 그려 호출하는 쪽의 부담을 비교하며 필요하면 장점을 합친다. 핵심 메서드의 윤곽만 있어도 비교할 수 있으니 모든 안을 끝까지 구현할 필요는 없다. 버린 두 번째 안이 첫 번째 안의 약점을 보여 주기도 한다."
+    }
+  },
+  "hi": {
+    "11": {
+      "aiNarrative": "लेखक टेक्स्ट क्लास के दो इंटरफ़ेस तुलना करते हैं। पूरी पंक्तियों पर काम करने वाले इंटरफ़ेस में कई पंक्तियों तक फैला अंश काटने के बाद बचे टुकड़े कॉलर को जोड़ने पड़ते हैं।\n\nएक बार में एक अक्षर वाला इंटरफ़ेस किसी भी जगह से काम कर सकता है, मगर कॉलर को लूप लिखना पड़ता है। इन कमियों से ऐसा तीसरा इंटरफ़ेस सामने आता है जो कई पंक्तियों तक फैला पूरा दायरा संभाले।\n\nअंदर प्रति पंक्ति लिंक्ड लिस्ट, निश्चित आकार के अक्षर ब्लॉक या गैप बफ़र हो सकता है। गैप के पास लगातार अक्षर जोड़ने में खाली जगह काम आती है; दूर संपादन पर गैप खिसकाना पड़ सकता है। लेखक जटिलता और संपादन गति की तुलना करते हैं।\n\nलेखक का “दो बार डिज़ाइन” करने से यही मतलब है: सचमुच अलग इंटरफ़ेस के ख़ाके बनाइए, देखिए कि हर एक कॉलर पर कितना काम छोड़ता है, और उपयोगी लगे तो उनकी अच्छी बातें मिलाइए। तुलना के लिए कुछ अहम मेथड की रूपरेखा काफ़ी है; हर विकल्प पूरा बनाना ज़रूरी नहीं। जिस ख़ाके को छोड़ दें, वह भी पहले की कमी दिखा सकता है।"
+    }
+  }
+}

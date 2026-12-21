@@ -1,0 +1,1552 @@
+{
+  "en": [
+    {
+      "chapterTitle": "Chapter 26 · Put the Letters First",
+      "keySentences": [
+        "Letters make up 78% of the sample, spaces 17%, and punctuation 5%.",
+        "Different branch forms produce different results across the book’s three environments.",
+        "A loop processing two items per pass needs a way to handle an odd final item."
+      ],
+      "keywords": [
+        "test order",
+        "short-circuit evaluation",
+        "loop fusion",
+        "loop unrolling",
+        "endpoints"
+      ],
+      "inspectionQuestions": [
+        "If letters make up 78% of the sample, does testing them first always save time?",
+        "When a loop handles two items per trip, who takes care of number 101?"
+      ],
+      "aiNarrative": "A text sample contains 78% letters, 17% spaces and 5% punctuation. More than nine times out of ten you’ll meet one of the first two. Ask about letters first and spaces second and you’d expect to save a fair amount of work.\n\nReordering a chain of if statements cut the time in all three environments tested. For a case selection the old Visual Basic time fell from 0.280 to 0.260 seconds. Java stayed at 2.56 seconds. C# went up from 0.220 to 0.260. \n\nDoing an extra item each trip around a loop seems to halve the number of times you ask whether you’re done. A hundred items go neatly in pairs. What about a hundred and one? Timing can help assess the change; the odd-sized case also needs testing.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 26 · How Often Should You Calculate a Divisor?",
+      "keySentences": [
+        "A cache holding only the last input depends on immediate repeats.",
+        "A quantity unchanged throughout a loop may be worth calculating beforehand.",
+        "The book’s timing results reflect the environments used at the time."
+      ],
+      "keywords": [
+        "cache",
+        "precomputation",
+        "loop invariant",
+        "lookup table",
+        "remeasurement"
+      ],
+      "inspectionQuestions": [
+        "What can the routine do when the same pair of inputs appears again?",
+        "Why did a table and a calculation outside a loop produce such different timing results?"
+      ],
+      "aiNarrative": "Someone just gave you those two sides of a right triangle. Why work out the hypotenuse again? A small routine keeps the last pair of inputs and the answer. When the same pair of inputs appears again, it can reuse the saved result. The timing assumes two hits for every result stored.\n\nAnother example separates out a divisor in the payment formula that doesn’t depend on the principal. There are sixty-one choices each for interest rate and term. Work out the divisors beforehand and put them in a table. In the Python environment used here, 3.86 seconds grew to 4.63.\n\nNow take a batch with a single rate and term. One calculation before the loop suffices. This time 5.00 seconds fell to 1.69. The trials started from different baselines. What matters for your particular batch is how much of the work the items actually share.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 27 · Five More People, Thirty-Five More Lines",
+      "keySentences": [
+        "Five people have ten possible connections; ten people have forty-five.",
+        "A small share of projects can account for a larger share of programmers.",
+        "Architecture, integration and system testing may grow faster as a project grows."
+      ],
+      "keywords": [
+        "project size",
+        "communication",
+        "requirements",
+        "architecture",
+        "integration"
+      ],
+      "inspectionQuestions": [
+        "How does doubling a team of five add thirty-five possible connections?",
+        "Do the biggest projects account for a tenth of the total or half?"
+      ],
+      "aiNarrative": "McConnell’s example has ten possible pairwise connections among five people and forty-five among ten. Nobody’s prescribing forty-five meetings a day. But imagine how often you might need to repeat a single decision by word of mouth. Writing it down once begins to look attractive.\n\nTwo tables seem to disagree. The biggest category accounts for about a tenth in one and about half in the other. The first counts projects. The second counts developers working on them. A few big jobs employ a lot of people. Both rough estimates can make sense.\n\nTime spent on construction can grow while architecture, integration and system testing grow even faster. One comparison of sizes also counts architecture and requirements together. Multiply the lines in a small project by ten and scale the schedule accordingly, and you might miss where the extra people will be needed.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 28 · The Estimate That Grew",
+      "keySentences": [
+        "Two independent estimates help check an unexpectedly large detailed estimate.",
+        "Review, retesting and documentation count toward the cost of a change.",
+        "Comparing what can be delivered in two hours, two days and two weeks helps a team weigh options."
+      ],
+      "keywords": [
+        "estimation",
+        "configuration management",
+        "cost of change",
+        "schedule",
+        "workplace"
+      ],
+      "inspectionQuestions": [
+        "Why did McConnell estimate again using another method after the first detailed result surprised him?",
+        "What opportunity might a team lose by accepting a small feature a quarter of the way through?"
+      ],
+      "aiNarrative": "McConnell expected the first edition of Code Complete to be a modest project. A detailed estimate came out much larger. Startled, he calculated again using another method. The two estimates were close, so he revised his plan around the evidence.\n\nA quarter of the way through a project, someone suggests a feature that looks easy to slip in. Halfway along, an idea ten times better arrives, but the job is behind schedule. Would that first change still look attractive if you weighed the requests together and included the cost of updating documentation and retesting?\n\nMcConnell has another question for an optional feature. What could you deliver in two hours? What about two days? Now allow two weeks. Who wants the extra work enough to pay for it? Putting the results side by side gives people something quite concrete to negotiate over.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 29 · It Worked on the Seventeenth",
+      "keySentences": [
+        "The stadium collapse prompts a question about stability during construction.",
+        "Adding functions incrementally narrows the search for new faults and makes progress visible.",
+        "A successful build still needs smoke tests through the main functions."
+      ],
+      "keywords": [
+        "incremental integration",
+        "stubs",
+        "drivers",
+        "daily build",
+        "smoke test"
+      ],
+      "inspectionQuestions": [
+        "What could go wrong during construction even if the finished stadium would stand?",
+        "Where would you look first for the fault in a feature that broke on the eighteenth?"
+      ],
+      "aiNarrative": "Part of the University of Washington stadium collapsed during expansion. McConnell uses the photograph to ask what holds a structure up halfway through construction, even if the finished design would stand. Software has its own precarious halfway point. Everyone says the code is 99% complete. Put it together and nobody knows where the trouble lies.\n\nStart with a menu choice, connect the layers one feature needs, then spread out on either side. You can show customers which half works. When adding a part breaks something, you can start with that part and the connections it just made.\n\nIf the version on the seventeenth worked and the eighteenth brought trouble, examine the changes between builds. That clue depends on actually trying each one. After compilation and linking, a smoke test that grows with the product needs to exercise its major functions before it goes on to detailed testing.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 30 · Two Ways to Spend Five Hours",
+      "keySentences": [
+        "Writing and running a tool may cost as much as manual work on its first use.",
+        "Selective compilation depends on accurate dependencies and the cost of maintaining them.",
+        "An independently calculated result offers another way to investigate a discrepancy."
+      ],
+      "keywords": [
+        "tools",
+        "dependencies",
+        "rebuild",
+        "file comparison",
+        "independent calculation"
+      ],
+      "inspectionQuestions": [
+        "How much does a tool save on its first run if writing it takes four hours and forty-five minutes and running it takes fifteen?",
+        "Why might someone favor a full rebuild when just five files need compiling?"
+      ],
+      "aiNarrative": "Offer a programmer five hours to do a job by hand at a leisurely pace or four hours and forty-five minutes of frantic tool building followed by a fifteen-minute run. McConnell suspects most will take the second deal. It’s a tie the first time. What if hundreds more rates need checking tomorrow?\n\nAt one insurance company each calculation took minutes by hand. A separate little program could work out a rate in seconds. When the production program came up with a different figure, there was an independent answer to investigate.\n\nIn a build example, only five of 250 source files use the header that changed. With complete dependencies a tool can recompile just those five. Yet after reorganizing files, the Word team reported a full rebuild in about thirteen minutes, quicker than a thorough dependency check. Counting files saved can miss the cost of deciding which ones to skip.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 31 · The Braces Your Eyes Supplied",
+      "keySentences": [
+        "The shape of a program should agree with the structure it executes.",
+        "Spacing does not change arithmetic precedence, but it can mislead readers.",
+        "Blank lines can mark a change of task."
+      ],
+      "keywords": [
+        "layout",
+        "indentation",
+        "precedence",
+        "blank lines",
+        "braces"
+      ],
+      "inspectionQuestions": [
+        "Three lines of a swap line up under a loop. How many does it control?",
+        "How could moving a few spaces persuade someone to read eighteen as sixty-three?"
+      ],
+      "aiNarrative": "Three neatly indented lines under a loop look exactly like the three steps of a swap. You may have finished the exchange in your head before you notice the pair of braces your eyes supplied. The compiler has less imagination. Only the first line belongs to the loop. The other two sit outside it.\n\nTry some mental arithmetic. With 3+4 * 2+7, the spaces invite you to add three and four, add two and seven, then multiply to get sixty-three. The program does the multiplication in the middle first. Add the ends and you get eighteen.\n\nSetting a window’s color and title and choosing how fast the cursor blinks can look like one job when all the equals signs line up. If the statements are independent, group them by purpose and leave a blank line between the groups. A reader skimming the page can see exactly where the subject changes.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 31 · Three New Letters, How Many Lines to Move?",
+      "keySentences": [
+        "A routine name on its own line lets the arguments keep their indentation.",
+        "Separating several actions can reveal their order.",
+        "The break between classes can be stronger than that between neighboring methods."
+      ],
+      "keywords": [
+        "continuation lines",
+        "fixed indentation",
+        "side effects",
+        "declarations",
+        "class layout"
+      ],
+      "inspectionQuestions": [
+        "Why does adding New to ReadEmployeeData move four other lines?",
+        "Where does the familiar-looking copy begin once you spread it out?"
+      ],
+      "aiNarrative": "ReadEmployeeData becomes ReadNewEmployeeData, three letters longer. The first argument moves right and the four lined up beneath it must follow. Put the name on its own line and indent the arguments a fixed amount. Now the rename costs a line. McConnell even withdraws his first edition’s recommendation to align assignment signs.\n\nAnother change of layout earns its keep unexpectedly. A compact C string copy looks comfortably familiar. Spread it out and you see both pointers advance before copying begins. There goes the first character. Both versions have the very same defect. The extra lines make it easier to see.\n\nIf the maximum and minimum functions each get an elaborate border of stars and the class heading gets one too, how do you find a major heading? Different amounts of space can distinguish a new method from a new class.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 32 · Spot the Prime Sieve, Then Try Four",
+      "keySentences": [
+        "Good names can reveal what an algorithm intends to do.",
+        "A rewrite still needs a check at the boundary.",
+        "When a comment disagrees with the code, both may be wrong."
+      ],
+      "keywords": [
+        "self-documenting code",
+        "naming",
+        "sieve",
+        "comments",
+        "review"
+      ],
+      "inspectionQuestions": [
+        "What does isPrime tell you immediately that meetsCriteria leaves open?",
+        "With four as the upper limit, do both listings cross out four?"
+      ],
+      "aiNarrative": "Neither Java listing has comments. The first asks whether something meets the criteria and leaves the reader guessing what they are. The second changes meetsCriteria to isPrime and names the candidates, factors and multiples. Suddenly you recognize a sieve for primes.\n\nFor the candidate number four, the two versions give different results. That original includes half the limit in the range of factors. It reaches two and crosses out four. The next listing takes only factors strictly less than half. Just as it’s about to start at two, it stops. Four survives as a prime. The names helped us see the intention. The equality still needed checking.\n\nAt McConnell’s imaginary stand-up, Socrates listens to a debate about comments. Ismene, three years into maintaining somebody else’s code, wants to find the two lines to change among hundreds. She allows that a comment and a program in conflict might both be mistaken. The example also shows why comments and code need to agree.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 32 · Beethoven in the Middle of the Night",
+      "keySentences": [
+        "Putting units into names can expose an inappropriate assignment.",
+        "A caller needs to know the conditions a routine expects.",
+        "A workaround for a library deserves a reason someone can check later."
+      ],
+      "keywords": [
+        "rationale",
+        "units",
+        "interface documentation",
+        "workarounds",
+        "cross-references"
+      ],
+      "inspectionQuestions": [
+        "What has hexadecimal 723 got to do with Beethoven?",
+        "If 499 and 501 both work, why does a call with 500 deserve a comment?"
+      ],
+      "aiNarrative": "Called out of bed to fix a program, a maintainer finds one comment, a tribute to Beethoven. Months later, at a meeting, the penny drops. Hexadecimal 723 happens to be decimal 1827, the year Beethoven died. As for why the program needs that particular value, the author left no word.\n\nConsider McConnell’s imaginary library. Pass 499 or 501 as the third argument to WriteData and all is well. Precisely 500 causes trouble. If you go out of your way to avoid that one value, leave the reason behind. Otherwise a helpful colleague tidying the code may remove the odd-looking detour.\n\nSome explanations work better in names. Assigning a landing altitude to a distance looks plausible. Let one name say feet and the other meters and the assignment looks distinctly suspicious. A good name can make someone stop and ask who did the conversion.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 33 · The Overtime Bert Didn’t Mention",
+      "keySentences": [
+        "A manager needs the real cost to decide whether work is worth doing.",
+        "Bert’s compressed plan assumes less training and leave, plus overtime.",
+        "The overtime example asks readers to consider the cost of rework."
+      ],
+      "keywords": [
+        "honesty",
+        "estimation",
+        "humility",
+        "habits",
+        "curiosity"
+      ],
+      "inspectionQuestions": [
+        "What went into turning eight people for six months into six people for four?",
+        "How much of a week can three extra hours at the keyboard cost?"
+      ],
+      "aiNarrative": "The new database product needs eight people for six months. The manager would like six people to deliver in four. Bert does some quick arithmetic in his head, cutting training, trimming vacations and adding a generous allowance for overtime. He agrees. Delighted, the manager adds a parting detail. The budget won’t cover overtime.\n\nMcConnell puts the exchange under honesty. Had Bert read his calculation aloud, the two could have discussed features to drop or deliveries to separate. As it is, they’ve agreed to two different plans with exactly the same numbers.\n\nWe can do the same arithmetic with our own energy. A programmer in the example does excellent work from eight in the morning until two, pushes on until five and spends the rest of the week repairing those last three hours. McConnell recommends reading newly written code carefully before compiling.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 34 · Who Came Off the Stack?",
+      "keySentences": [
+        "Domain terms can spare business-level readers from repeatedly translating low-level operations.",
+        "A class that needs many collaborators for an isolated test invites a closer look at coupling and responsibility.",
+        "Ruling out an unworkable design is a result worth getting."
+      ],
+      "keywords": [
+        "complexity",
+        "levels of abstraction",
+        "problem domain",
+        "warning signs",
+        "experiments"
+      ],
+      "inspectionQuestions": [
+        "Why must someone looking for the latest employee remember the top of a stack?",
+        "What question does an awkward isolated class test raise about the design?"
+      ],
+      "aiNarrative": "You want the most recent employee. What you read says to pop something off a stack. An experienced programmer can translate that easily enough. On the next line, though, does i index accounts or customers? The more space these little translations occupy, the less you have left for the job itself.\n\nMcConnell describes levels of expression ranging from machine, system and language details through implementation data structures and business concepts to activities users recognize. Code responsible for storage can use a stack, while a business layer can express its intent as “get the most recent employee” without repeatedly exposing the pop operation.\n\nA nuisance can point the way. If testing one class on its own requires a crowd of companions, perhaps the class knows too much. As a separate experiment, he suggests sketching three possible architectures. Ruling out an unsuitable design can itself clarify the problem.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 35 · Another Copy on the Manager’s Desk",
+      "keySentences": [
+        "A tool manual may serve one project, while some books remain useful much longer.",
+        "McConnell says he often uses ideas learned from Programming Pearls.",
+        "The reading sequence was a plan for mentors at one company to adapt."
+      ],
+      "keywords": [
+        "professional reading",
+        "manuals",
+        "journals",
+        "mentoring",
+        "reading plan"
+      ],
+      "inspectionQuestions": [
+        "Why advise a manager to replace a book whenever someone takes it?",
+        "What brings a title off a training list and into a programmer’s daily work?"
+      ],
+      "aiNarrative": "Reviewing Weinberg’s The Psychology of Computer Programming in 1972, Weiss had a suggestion for managers. Read the book, then leave it on your desk. When someone takes it, put out another copy. Keep replenishing the supply until there are enough to go around. It’s hard to imagine a required reading list exerting quite that pull.\n\nA tool manual may see you through a single project. Other books keep turning up in your work. McConnell says he uses something from Programming Pearls almost every day he programs. Recommending journals, he also owns up to having edited one of them.\n\nThe reading plan at Construx at the time offers another example. Code Complete itself is among the first five. Later come configuration, testing, requirements, architecture, refactoring and measurement. A mentor can shift the order to fit the reader, training and work in progress. Finish a book and there’s something ready to try.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Bibliography and Index · Following an Idea",
+      "keySentences": [
+        "A cited study can reach the book through an intermediate source.",
+        "The index connects discussions of loops, comments and refactoring across contexts.",
+        "The author biography describes McConnell’s experience at publication."
+      ],
+      "keywords": [
+        "bibliography",
+        "secondary source",
+        "index",
+        "software construction",
+        "author biography"
+      ],
+      "inspectionQuestions": [
+        "How did the Bairdain study reach the book, and why distinguish it from a direct source?",
+        "How does the index connect discussions of the same subject across different contexts?"
+      ],
+      "aiNarrative": "A project schedule table may rest on more than one source. The bibliography lists a Bairdain study as unpublished, with the book citing it through Boehm’s work. That trail shows how the finding reached McConnell and why an original study and a later account deserve to be distinguished.\n\nThe references also include Dijkstra’s writing from several years. One item led into a discussion of jumps, followed by letters from readers who continued the argument. A bibliography can preserve a conversation as well as a list of individual publications.\n\nThe index brings recurring subjects together. Loops involve naming indices, off-by-one boundaries and empty statements as well as deciding when to stop. Comments connect pseudocode with decisions about what an explanation should say. The same construction problem can return in several settings.\n\nThe author biography in this edition describes McConnell’s work at Construx, his role in the software construction knowledge area of SWEBOK and his earlier work on estimation software. These are details from the time of publication, not a claim about his current position.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "hi": [
+    {
+      "chapterTitle": "अध्याय 26 · अक्षरों की जाँच पहले करें",
+      "keySentences": [
+        "नमूने में अक्षर 78%, खाली जगह 17% और विराम चिह्न 5% हैं।",
+        "शाखा का रूप बदलने पर किताब के तीन परीक्षण माहौल में नतीजे अलग आए।",
+        "एक बार में दो मदें संभालें तो विषम संख्या की आखिरी मद भी संभालनी होगी।"
+      ],
+      "keywords": [
+        "जाँच का क्रम",
+        "शॉर्ट सर्किट",
+        "लूप जोड़ना",
+        "लूप खोलना",
+        "सीमा"
+      ],
+      "inspectionQuestions": [
+        "नमूने में 78% अंग्रेज़ी अक्षर हैं तो उन्हें पहले जाँचना क्या हमेशा तेज़ है?",
+        "एक चक्कर में दो मदें जाएँ तो 101वीं का काम कौन करेगा?"
+      ],
+      "aiNarrative": "लिखावट के एक नमूने में 78% अंग्रेज़ी अक्षर, 17% ख़ाली जगह और 5% विराम चिह्न हैं। दस में नौ से ज़्यादा बार पहले दो में से कुछ मिलेगा। पहले अक्षर है क्या, फिर ख़ाली जगह है क्या पूछने से कितनी जाँच बच सकती है।\n\nif की लड़ी का क्रम बदला तो तीनों जगह समय घटा। case के हिसाब से बाँटने पर पुराने विज़ुअल बेसिक में 0.280 सेकंड से 0.260 हो गए। जावा में 2.56 ही रहे। C# में 0.220 से बढ़कर 0.260 सेकंड लगे। \n\nलूप के हर चक्कर में दो काम निपटाएँ तो ‘हो गया क्या’ पूछने की बारी भी क़रीब आधी रह जाएगी। सौ की जोड़ियाँ बन जाती हैं। एक सौ एक हुए तो? किसी को आख़िरी बचा हुआ काम भी करना है। समय मापकर बदलाव का असर समझा जा सकता है। विषम संख्या का मामला अलग से जाँचना भी ज़रूरी है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 26 · एक ही भाजक कितनी बार निकालें",
+      "keySentences": [
+        "पिछली एक ही जोड़ी याद रखने में लगातार वही इनपुट मिलने की संभावना अहम है।",
+        "हर चक्कर में एक सा रहने वाला मान पहले निकाल सकते हैं।",
+        "किताब में दिए समय उस दौर के परीक्षण माहौल को दर्शाते हैं।"
+      ],
+      "keywords": [
+        "कैश",
+        "पहले गणना",
+        "लूप में स्थिर मान",
+        "तालिका से उत्तर",
+        "दोबारा माप"
+      ],
+      "inspectionQuestions": [
+        "वही दोनों इनपुट फिर आएँ तो पिछला जवाब सहेजने से क्या फ़ायदा है?",
+        "भाजक पहले निकालने के लिए तालिका और लूप के बाहर के हिसाब से उलटे नतीजे क्यों मिले?"
+      ],
+      "aiNarrative": "समकोण त्रिभुज की दो भुजाएँ अभी तो बताई थीं। कर्ण फिर क्यों निकालना? छोटा रूटीन पिछली दोनों संख्याएँ और जवाब याद रखता है। वही दोनों इनपुट दोबारा आएँ तो सहेजा हुआ जवाब काम आ सकता है। समय नापते वक़्त माना कि एक बार सहेजने पर दो बार काम आता है।\n\nक़िस्त की दूसरी मिसाल में मूलधन से आज़ाद भाजक अलग किया। ब्याज दर और महीनों की संख्या के इकसठ-इकसठ विकल्प थे। पहले निकालकर तालिका में रख दिया। उस ज़माने के पाइथन में 3.86 सेकंड का काम 4.63 का हो गया।\n\nअब एक खेप में सबकी दर और अवधि एक ही है। लूप से पहले एक बार भाजक निकालना काफ़ी। 5.00 सेकंड घटकर 1.69 रह गए। दोनों प्रयोगों की शुरुआत अलग थी। अपने आँकड़ों में असल सवाल है कि कितनी गणना सबके काम एक साथ आ सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 27 · पाँच लोग बढ़े, पैंतीस लकीरें बढ़ीं",
+      "keySentences": [
+        "पाँच लोगों के दस संभावित संपर्क हैं; दस लोगों के पैंतालीस।",
+        "बड़ी परियोजनाएँ संख्या में कम होकर भी अधिक प्रोग्रामरों को समेट सकती हैं।",
+        "आकार बढ़ने पर वास्तुकला, एकीकरण और सिस्टम टेस्ट का समय अधिक तेजी से बढ़ सकता है।"
+      ],
+      "keywords": [
+        "परियोजना का आकार",
+        "बातचीत",
+        "ज़रूरतें",
+        "आर्किटेक्चर",
+        "एकीकरण"
+      ],
+      "inspectionQuestions": [
+        "पाँच लोगों की टीम दस की हुई तो जोड़ियों के बीच पैंतीस और लकीरें कैसे बन गईं?",
+        "सबसे बड़ी परियोजनाओं का हिस्सा दसवाँ है या आधा?"
+      ],
+      "aiNarrative": "लेखक की मिसाल में पाँच लोगों के बीच दो-दो की दस संभावित जोड़ियाँ हैं। दस लोगों के बीच ऐसी पैंतालीस जोड़ियाँ हैं। कोई नहीं कह रहा कि रोज़ पैंतालीस बैठकें हों। बस सोचिए एक ही फ़ैसला ज़बानी पहुँचाने में कितनी बार दोहराना पड़ेगा। एक बार लिखकर बहुतों को पढ़वाने का फ़ायदा समझ आता है।\n\nदो तालिकाएँ अलग बात कहती हैं। सबसे बड़ी श्रेणी एक जगह क़रीब दसवाँ हिस्सा है और दूसरी जगह लगभग आधा। पहली ने परियोजनाएँ गिनीं, दूसरी ने उन पर काम कर रहे लोग। कुछ बड़े कामों पर बहुत लोग हों तो दोनों अंदाज़े सही बैठ सकते हैं।\n\nप्रोग्राम बड़ा हो तो निर्माण के घंटे भी बढ़ते हैं। ढाँचा बनाने, हिस्से जोड़ने और पूरे सिस्टम को जाँचने के घंटे और तेज़ बढ़ सकते हैं। एक तुलना में ढाँचा और ज़रूरतें साथ गिने हैं। पंक्तियाँ दस गुनी हैं इसलिए वक़्त भी दस गुना रखें तो यह भी चूक सकते हैं कि और लोग कहाँ चाहिए।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 28 · अनुमान क्यों बढ़ा",
+      "keySentences": [
+        "दो स्वतंत्र अनुमान अप्रत्याशित बड़े विस्तृत अनुमान को जाँचने में मदद करते हैं।",
+        "समीक्षा, फिर से जाँच और दस्तावेज़ बदलने का खर्च भी बदलाव में जोड़ें।",
+        "दो घंटे, दो दिन और दो हफ्तों में मिलने वाले परिणामों की तुलना से चुनाव आसान होता है।"
+      ],
+      "keywords": [
+        "अनुमान",
+        "कॉन्फ़िगरेशन प्रबंधन",
+        "बदलाव का ख़र्च",
+        "समय सारणी",
+        "काम की जगह"
+      ],
+      "inspectionQuestions": [
+        "पहले विस्तृत अनुमान से चौंकने के बाद मैकॉनेल ने दूसरी विधि क्यों आज़माई?",
+        "चौथाई काम पर एक सुविधा जोड़ देने से आधे रास्ते में क्या मौक़ा छूट सकता है?"
+      ],
+      "aiNarrative": "मैकॉनेल को लगा कोड कम्प्लीट का पहला संस्करण छोटा काम होगा। बारीकी से लगाया अंदाज़ा बहुत बड़ा निकला। वे चौंके और अलग ढंग से फिर हिसाब लगाया। दोनों नतीजे पास थे, इसलिए सबूत के आधार पर योजना बदली।\n\nचौथाई काम हुआ है। किसी ने लगे हाथ एक आसान सुविधा जोड़ने का सुझाव दिया। आधा काम होने पर दस गुना अच्छा विचार आया। मगर तब तक समय सारणी पीछे छूट गई। सुझाव इकट्ठे करके दस्तावेज़ बदलने और परीक्षण दोहराने का वक़्त जोड़कर चुनते तो पहली सुविधा तब भी इतनी अच्छी लगती?\n\nअतिरिक्त सुविधा के लिए लेखक एक और सवाल पूछते हैं। दो घंटे मिलें तो क्या बनाकर देंगे? दो दिन में? अब दो हफ़्ते कर दें। जो काम ऊपर से मिलेगा उसे पाने को कौन इतना इंतज़ार करना चाहता है? मिलने वाली चीज़ें सामने रखें तो मोलभाव का आधार मिलता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 29 · सत्रह को तो चलता था",
+      "keySentences": [
+        "स्टेडियम का गिरना निर्माण के बीच की स्थिरता का सवाल उठाता है।",
+        "सुविधाएँ थोड़ी-थोड़ी जोड़ने से नई गड़बड़ी की खोज सीमित और प्रगति दिखाना आसान होता है।",
+        "बिल्ड सफल होने के बाद भी स्मोक टेस्ट से मुख्य काम चलाकर देखें।"
+      ],
+      "keywords": [
+        "क्रमिक एकीकरण",
+        "स्टब",
+        "ड्राइवर",
+        "रोज़ का बिल्ड",
+        "स्मोक टेस्ट"
+      ],
+      "inspectionQuestions": [
+        "पूरा होकर मज़बूत खड़ा रहने वाला स्टेडियम बनने के बीच में किस मुश्किल में घिर सकता है?",
+        "अठारह को बंद हुई सुविधा की जाँच कहाँ से शुरू करेंगे?"
+      ],
+      "aiNarrative": "वॉशिंगटन विश्वविद्यालय में स्टेडियम का एक हिस्सा विस्तार के दौरान गिरा। तस्वीर दिखाकर मैकॉनेल पूछते हैं, मान लिया पूरा बनकर टिकेगा, आधा बनने पर उसे क्या थामेगा? सॉफ़्टवेयर में भी ऐसा नाज़ुक पड़ाव है। सब कहते हैं अपना कोड 99% पूरा है। जोड़कर देखा तो कोई नहीं बता सकता कि गड़बड़ी कहाँ है।\n\nपहले मेन्यू की एक सुविधा लीजिए। उसकी ज़रूरत की परतें ऊपर से नीचे जोड़िए। फिर दोनों तरफ़ फैलें। ग्राहक को दिखा सकते हैं कि कौन सा आधा हिस्सा चल रहा है। नया टुकड़ा लगाने पर मुश्किल हुई तो उसके और उसके ताज़ा जोड़ से जाँच शुरू होगी।\n\nसत्रह को चलता था, अठारह को ख़राब निकला। दोनों बिल्ड के बीच क्या बदला? यह सुराग़ तभी है जब रोज़ सचमुच आज़माया हो। कंपाइल और लिंक करने के बाद सिस्टम के साथ बढ़ता स्मोक टेस्ट मुख्य कामों का एक चक्कर लगा ले। फिर तय कर सकेंगे कि बारीक जाँच के लिए देना ठीक है या नहीं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 30 · पाँच घंटे बिताने के दो तरीक़े",
+      "keySentences": [
+        "औजार बनाने और चलाने का पहला कुल समय हाथ से करने जितना हो सकता है।",
+        "चुनकर दोबारा कंपाइल करने के लिए सही निर्भरताएँ और उनका रखरखाव जरूरी है।",
+        "अलग तरीके से निकला परिणाम अंतर की जाँच में मदद करता है।"
+      ],
+      "keywords": [
+        "औज़ार",
+        "निर्भरता",
+        "फिर से बिल्ड",
+        "फ़ाइल का मिलान",
+        "अलग हिसाब"
+      ],
+      "inspectionQuestions": [
+        "चार घंटे पैंतालीस मिनट औज़ार लिखकर पंद्रह मिनट चलाएँ तो पहली बार कितनी बचत हुई?",
+        "पाँच ही फ़ाइलें फिर कंपाइल करने की मिसाल के बावजूद कोई सारी क्यों बनाएगा?"
+      ],
+      "aiNarrative": "पाँच घंटे में आराम से हाथ से काम पूरा कर लें या चार घंटे पैंतालीस मिनट तेज़ी से औज़ार लिखें, फिर पंद्रह मिनट चलाएँ। मैकॉनेल हँसते हैं कि प्रोग्रामर से पूछें तो लगभग सभी दूसरा चुनेंगे। पहली बार तो बराबरी रही। कल फिर सैकड़ों दरें एक-एक करके जाँचने को मिलीं तो?\n\nएक बीमा कंपनी में हर दर हाथ से निकालने में मिनट लगते थे। अलग लिखा छोटा प्रोग्राम एक दर सेकंडों में निकालता था। असली प्रोग्राम से उत्तर अलग मिला तो कारण खोजने के लिए हाथ में एक और हिसाब था।\n\nएक बिल्ड में 250 सोर्स फ़ाइलों में सिर्फ़ पाँच बदली हुई हेडर फ़ाइल इस्तेमाल करती हैं। रिश्ते सही दर्ज हों तो पाँच ही फिर कंपाइल करनी हैं। मगर तब वर्ड की टीम ने फ़ाइलें सँवारने के बाद बताया कि पूरा फिर बनाने में क़रीब तेरह मिनट लगे। निर्भरता की बारीक जाँच में ज़्यादा लगते। बची फ़ाइलें गिनीं तो उन्हें चुनने का समय छूट सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 31 · आँखों ने अपनी तरफ़ से कोष्ठक लगा दिए",
+      "keySentences": [
+        "प्रोग्राम की दिखावट उसके वास्तविक चलने के ढाँचे से मेल खानी चाहिए।",
+        "खाली जगह गणना की प्राथमिकता नहीं बदलती, पर पाठक को भ्रमित कर सकती है।",
+        "काम के समूहों के बीच खाली पंक्ति विषय बदलने का संकेत देती है।"
+      ],
+      "keywords": [
+        "बनावट",
+        "हाशिया",
+        "क्रियाओं का क्रम",
+        "ख़ाली पंक्ति",
+        "घुमावदार कोष्ठक"
+      ],
+      "inspectionQuestions": [
+        "तीन पंक्तियाँ बराबर अंदर लिखी हैं, लूप में कितनी आती हैं?",
+        "ख़ाली जगहें खिसकाने से अठारह कहाँ तिरसठ जैसा दिखता है?"
+      ],
+      "aiNarrative": "लूप के नीचे तीन पंक्तियाँ एक बराबर अंदर से शुरू होती हैं। दो मान आपस में बदलने के वही तीन जाने-पहचाने क़दम। मन में अदला-बदली पूरी कर चुके होंगे, फिर दिखेगा कि आँख ने एक जोड़ी कोष्ठक अपनी तरफ़ से लगा दिए। कंपाइलर की कल्पना इतनी तेज़ नहीं। पहली ही पंक्ति लूप के अंदर है, बाक़ी दोनों बाहर।\n\nमन में हिसाब कीजिए। 3+4 * 2+7 में ख़ाली जगहें कहती हैं पहले तीन और चार, दो और सात जोड़ लो, फिर गुणा। जवाब तिरसठ। असली क्रम में बीच का गुणा पहले हुआ और दोनों छोर जोड़कर अठारह मिले।\n\nखिड़की का रंग और शीर्षक तय करना, कर्सर के झपकने की रफ़्तार चुनना, सब एक ही काम लगते हैं जब बराबरी के निशान एक सीध में हों। क्रम की पाबंदी न हो तो काम के हिसाब से समूह बनाकर बीच में एक पंक्ति छोड़ दें। नज़र फिराते ही बात बदलने की जगह दिख जाएगी।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 31 · तीन अक्षर बढ़े तो कितनी पंक्तियाँ खिसकेंगी",
+      "keySentences": [
+        "नाम की अलग पंक्ति हो तो पैरामीटर की जगह उसकी लंबाई से आज़ाद रहती है।",
+        "एक व्यंजक के काम अलग करने से उनका क्रम जाँच सकते हैं।",
+        "क्लासों का फ़ासला पास के मेथडों के फ़ासले से बड़ा रख सकते हैं।"
+      ],
+      "keywords": [
+        "अगली पंक्ति",
+        "तय हाशिया",
+        "अतिरिक्त असर",
+        "घोषणा",
+        "क्लास की बनावट"
+      ],
+      "inspectionQuestions": [
+        "ReadEmployeeData में New जोड़ते ही नीचे की चार पंक्तियाँ क्यों हिल गईं?",
+        "पहचानी सी नक़ल की पंक्ति को खोलें तो किस अक्षर से नक़ल शुरू होती है?"
+      ],
+      "aiNarrative": "ReadEmployeeData बदलकर ReadNewEmployeeData हुआ। तीन अक्षर बढ़े, पहला मान दाएँ खिसका और उसके नीचे क़तार में खड़ी चार पंक्तियाँ भी। पहली पंक्ति नाम को अकेले दें और मानों का हाशिया तय रखें तो नाम बदलने में एक पंक्ति जाती है। मैकॉनेल पहले संस्करण में दी बराबरी के निशान मिलाने की सलाह तक वापस लेते हैं।\n\nदूसरी जगह अनसोचा फ़ायदा हुआ। C में स्ट्रिंग की नक़ल की छोटी सी पंक्ति बड़ी जानी-पहचानी लगती है। खोलकर लिखी तो दोनों पॉइंटर पहले एक क़दम बढ़ते हैं, उसके बाद नक़ल शुरू होती है। पहला अक्षर गया। दोनों रूपों में एक ही ग़लती थी, पंक्तियाँ बढ़ीं तब दिखी।\n\nपूरी संरचना में सबसे बड़ा और सबसे छोटा मान निकालने वाले फ़ंक्शन तारों से घेर दिए और क्लास के शीर्षक के आसपास भी इतने ही तारे। बड़े शीर्षक को कैसे ढूँढ़ें? फ़ासले अलग रखकर मेथड बदलने और क्लास बदलने की जगहें साफ़ दिखाई जा सकती हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 32 · अभाज्य संख्याएँ छँट रही हैं, अब चार आज़माएँ",
+      "keySentences": [
+        "अच्छे नाम से एल्गोरिदम का इरादा खुल सकता है।",
+        "दोबारा लिखने पर हदों को फिर जाँचना पड़ता है।",
+        "टिप्पणी और कोड में मतभेद हो तो दोनों भी ग़लत हो सकते हैं।"
+      ],
+      "keywords": [
+        "ख़ुद बोलता कोड",
+        "नामकरण",
+        "छलनी",
+        "टिप्पणी",
+        "समीक्षा"
+      ],
+      "inspectionQuestions": [
+        "meetsCriteria की जगह isPrime आते ही क्या पता चल गया?",
+        "चार की हद रखें तो दोनों प्रोग्राम चार को छाँट देंगे क्या?"
+      ],
+      "aiNarrative": "जावा के दोनों नमूनों में कोई टिप्पणी नहीं। पहला पूछता है शर्त पूरी हुई क्या और कौन सी शर्त है यह पाठक बूझे। दूसरे में meetsCriteria की जगह isPrime आया, उम्मीदवार संख्या, गुणनखंड और गुणज के भी नाम आ गए। अच्छा, अभाज्य संख्याएँ छाँट रहे हैं।\n\nउम्मीदवार संख्या चार होने पर दोनों प्रोग्राम अलग नतीजे देते हैं। पहले में हद की आधी संख्या तक के गुणनखंड लेते हैं। दो की बारी आई, चार कटा। अगले में आधे से छोटे ही लिए। दो से शुरू करने को थे कि काम ख़त्म। चार भी अभाज्य संख्याओं में रह गया। नाम से इरादा दिखा, बराबरी अलग जाँचनी पड़ी।\n\nमैकॉनेल के रचे संवाद में सुकरात खड़े-खड़े बैठक में टिप्पणियों पर बहस सुनते हैं। तीन साल से किसी और का कोड सँभाल रही इस्मेने को सैकड़ों में वे दो पंक्तियाँ चाहिए जो बदलनी हैं। उसके मुताबिक़ कोड और टिप्पणी लड़ें तो दोनों ग़लत भी हो सकते हैं। यह उदाहरण टिप्पणी और कोड के मेल पर भी ध्यान दिलाता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 32 · आधी रात को बीथोवन",
+      "keySentences": [
+        "नाम में इकाई डालने से संदिग्ध मान दिखने लगते हैं।",
+        "रूटीन बुलाने वाले को उसकी ज़रूरी शर्तों का पता हो।",
+        "बाहरी लाइब्रेरी की वजह से घुमाव लिया हो तो कारण छोड़ दें ताकि बाद में फिर परख सकें।"
+      ],
+      "keywords": [
+        "डिज़ाइन की वजह",
+        "इकाई",
+        "इंटरफ़ेस का विवरण",
+        "वैकल्पिक रास्ता",
+        "आपसी संदर्भ"
+      ],
+      "inspectionQuestions": [
+        "सोलह के आधार पर लिखे 723 से बीथोवन का क्या नाता है?",
+        "499 और 501 ठीक हैं तो ख़ास 500 के लिए टिप्पणी क्यों लिखें?"
+      ],
+      "aiNarrative": "आधी रात को प्रोग्राम ठीक करने के लिए जगाए गए साथी को ले-देकर एक टिप्पणी मिली। बीथोवन की याद में। महीनों बाद एक बैठक में गुत्थी खुली। सोलह के आधार में लिखा 723 दस के आधार पर 1827 है, वही साल जब बीथोवन चल बसे। प्रोग्राम में उस मान की ज़रूरत क्यों थी, एक अक्षर नहीं मिला।\n\nलेखक एक काल्पनिक लाइब्रेरी लेते हैं। WriteData के तीसरे मान में 499 और 501 ठीक हैं। ठीक 500 पर गड़बड़ है। वह एक संख्या टालने को घुमाव लिया तो वजह लिख दें। वरना कल कोई सफ़ाई पसंद साथी भलाई करने को वह अटपटा मोड़ हटा देगा।\n\nकुछ बातें नाम में बेहतर लगती हैं। उतरने की ऊँचाई को दूरी में रखा। सहज लगा। एक नाम में फ़ीट और दूसरे में मीटर जोड़ दिए तो वही पंक्ति शक के घेरे में आ गई। किसी को रुककर पूछना होगा, इकाइयाँ बदलने का काम किसने किया?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 33 · बर्ट ने ओवरटाइम की बात नहीं बताई",
+      "keySentences": [
+        "काम का निर्णय लेने वाले को असली लागत बतानी चाहिए।",
+        "बर्ट की छोटी समयसीमा प्रशिक्षण और छुट्टी घटाने तथा ओवरटाइम पर निर्भर है।",
+        "बहुत देर तक काम करने का उदाहरण दोबारा सुधारने की लागत दिखाता है।"
+      ],
+      "keywords": [
+        "ईमानदारी",
+        "अनुमान",
+        "विनम्रता",
+        "आदत",
+        "जिज्ञासा"
+      ],
+      "inspectionQuestions": [
+        "आठ लोगों के छह महीने को छह लोगों के चार महीने करते हुए बर्ट ने मन में क्या हिसाब लगाया?",
+        "दोपहर के बाद के तीन घंटे हफ़्ते के कितने दिन ले सकते हैं?"
+      ],
+      "aiNarrative": "नया डेटाबेस उत्पाद बनाने में आठ लोगों को छह महीने लगेंगे। मैनेजर चाहते हैं कि छह लोग चार महीने में दे दें। बर्ट मन में झटपट प्रशिक्षण काटते हैं, छुट्टियाँ कम करते हैं, ख़ूब ओवरटाइम जोड़कर मान जाते हैं। ख़ुश मैनेजर निकलते हुए एक बात और कहते हैं। बजट में ओवरटाइम की गुंजाइश नहीं है।\n\nमैकॉनेल ने यह बातचीत ईमानदारी वाली जगह रखी है। बर्ट हिसाब ज़ोर से बोल देते तो दोनों सोच सकते थे कि कौन सी सुविधाएँ छोड़ें या कितनी बार में सौंपें। अभी दोनों ने अलग-अलग योजनाओं पर हामी भरी है। नंबर बिल्कुल एक से हैं।\n\nअपनी ताक़त का हिसाब भी ऐसा हो सकता है। मिसाल का प्रोग्रामर सुबह आठ से दोपहर दो तक शानदार काम करता है। पाँच तक खींचता है तो बाक़ी हफ़्ता उन तीन घंटों का लिखा सुधारने में निकलता है। लेखक कंपाइल करने से पहले अभी लिखा कोड ध्यान से पढ़ने की सलाह देते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 34 · स्टैक के ऊपर से कौन निकला",
+      "keySentences": [
+        "काम के क्षेत्र की भाषा नीचे के ऑपरेशन बार-बार समझने का बोझ घटाती है।",
+        "एक क्लास के अकेले टेस्ट में बहुत निर्भरताएँ हों तो जिम्मेदारी और जुड़ाव जाँचें।",
+        "एक अनुपयुक्त डिज़ाइन को प्रयोग से हटाना भी उपयोगी नतीजा है।"
+      ],
+      "keywords": [
+        "जटिलता",
+        "अमूर्तन के स्तर",
+        "काम का क्षेत्र",
+        "चेतावनी के संकेत",
+        "प्रयोग"
+      ],
+      "inspectionQuestions": [
+        "सबसे हाल में आए कर्मचारी को ढूँढ़ रहे आदमी को स्टैक का सिरा क्यों याद रखना पड़े?",
+        "एक क्लास को अकेले जाँच नहीं पाए तो डिज़ाइन से क्या पूछें?"
+      ],
+      "aiNarrative": "चाहिए सबसे हाल का कर्मचारी। पढ़ा कि स्टैक से एक चीज़ निकालो। अनुभवी प्रोग्रामर के लिए अनुवाद आसान है। अगली पंक्ति में i खाते का सूचकांक था या ग्राहक का? मन में इन छोटे अनुवादों की जगह बढ़े तो असली काम के लिए जगह घटती है।\n\nमैकोनेल अभिव्यक्ति के स्तर मशीन, सिस्टम और भाषा से शुरू करके कार्यान्वयन की डेटा संरचनाओं, कामकाज की अवधारणाओं और उपयोगकर्ता को पहचान में आने वाली गतिविधियों तक ले जाते हैं। संग्रह का ज़िम्मेदार कोड स्टैक इस्तेमाल कर सकता है, जबकि कामकाज की परत “सबसे हाल का कर्मचारी लाओ” कहकर अपना आशय बताए और बार-बार स्टैक से निकालने का विवरण न खोले।\n\nमुश्किल रास्ता भी दिखाती है। एक क्लास को जाँचने के लिए पूरी भीड़ चाहिए तो शायद उसे दूसरों का हाल ज़रूरत से ज़्यादा मालूम है। एक अलग प्रयोग के तौर पर वे तीन संभावित आर्किटेक्चर के खाके बनाने का सुझाव देते हैं। एक अनुपयुक्त डिज़ाइन को हटाने से भी समस्या की समझ बढ़ती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 35 · मैनेजर की मेज़ पर फिर एक किताब",
+      "keySentences": [
+        "औजार की पुस्तिका एक परियोजना तक काम आ सकती है, कुछ किताबें अधिक समय तक।",
+        "मैकॉनेल कहते हैं कि वे Programming Pearls से सीखी बातें अक्सर इस्तेमाल करते हैं।",
+        "पढ़ने का क्रम उस समय एक कंपनी में मार्गदर्शक के अनुसार बदला जा सकता था।"
+      ],
+      "keywords": [
+        "पेशे की किताबें",
+        "नियम पुस्तिका",
+        "पत्रिकाएँ",
+        "मार्गदर्शक",
+        "पढ़ने की योजना"
+      ],
+      "inspectionQuestions": [
+        "मैनेजर से क्यों कहा कि मेज़ की किताब हर बार ग़ायब हो तो दूसरी रख दें?",
+        "प्रशिक्षण की सूची से कोई किताब रोज़ के प्रोग्राम तक कैसे पहुँचेगी?"
+      ],
+      "aiNarrative": "1972 में वाइनबर्ग की द साइकोलॉजी ऑफ़ कंप्यूटर प्रोग्रामिंग की समीक्षा करते हुए वाइस ने मैनेजरों को एक सलाह दी। पढ़कर मेज़ पर रखिए। कोई उठा ले जाए तो दूसरी रख दीजिए। कब तक? जब तक सबके हिस्से आने लायक़ प्रतियाँ न हो जाएँ। ज़रूर पढ़ी जाने वाली किताबों की सूची में ऐसा खिंचाव लाना मुश्किल है।\n\nकिसी औज़ार की किताब एक परियोजना भर चलेगी। मैकॉनेल कहते हैं, जितने दिन प्रोग्राम लिखते हैं उनमें लगभग रोज़ प्रोग्रामिंग पर्ल्स से सीखी कोई बात काम आती है। पत्रिकाएँ सुझाते समय यह भी बताते हैं कि एक के प्रधान संपादक रह चुके हैं।\n\nउस दौर में कन्स्ट्रक्स की योजना में पहले पाँच में यह किताब भी है। फिर कॉन्फ़िगरेशन सँभालना, जाँच, ज़रूरतें, ढाँचा, रीफ़ैक्टरिंग और माप। मार्गदर्शक हर पाठक के हिसाब से क्रम बदलकर प्रशिक्षण और सामने के काम से जोड़ सकता है। एक किताब पढ़ी और आज़माने के लिए कुछ तैयार है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "संदर्भ और अनुक्रमणिका · विचार का रास्ता",
+      "keySentences": [
+        "कोई शोध दूसरी किताब के हवाले से भी उद्धृत हो सकता है।",
+        "अनुक्रमणिका लूप और टिप्पणियों जैसे विषयों की अलग-अलग चर्चाएँ जोड़ती है।",
+        "लेखक परिचय में इस संस्करण के प्रकाशन समय का अनुभव दर्ज है।"
+      ],
+      "keywords": [
+        "संदर्भ सूची",
+        "दूसरे स्रोत से उद्धरण",
+        "अनुक्रमणिका",
+        "सॉफ़्टवेयर निर्माण",
+        "लेखक परिचय"
+      ],
+      "inspectionQuestions": [
+        "Bairdain का अध्ययन किसकी किताब के ज़रिए पहुँचा और उसे मूल स्रोत से अलग पहचानना क्यों ज़रूरी है?",
+        "अनुक्रमणिका एक ही विषय की अलग परिस्थितियों में हुई चर्चाओं को कैसे जोड़ती है?"
+      ],
+      "aiNarrative": "परियोजना की समय-सारिणी वाली एक तालिका के पीछे कई स्रोत हो सकते हैं। संदर्भ सूची में Bairdain का एक अध्ययन अप्रकाशित बताया गया है और किताब उसे Boehm की रचना के ज़रिए प्रस्तुत करती है। इस रास्ते को पहचानने से मूल अध्ययन और बाद के वर्णन में फ़र्क़ समझ आता है।\n\nसंदर्भों में डाइक्स्ट्रा की अलग-अलग वर्षों की रचनाएँ भी हैं। एक लेख से जंप पर बहस शुरू हुई और उसके बाद पाठकों के पत्रों ने चर्चा आगे बढ़ाई। सूची में अलग-अलग रचनाओं के साथ बातचीत के निशान भी बचे हैं।\n\nअनुक्रमणिका अलग जगहों पर आई बातों को साथ रखती है। लूप में रुकने की शर्त ही नहीं, सूचकांक के नाम, सीमा पर एक की चूक और खाली कथन भी आते हैं। टिप्पणियों की चर्चा छद्म कोड से लेकर क्या समझाना चाहिए, वहाँ तक जाती है। एक ही काम की मुश्किल अलग संदर्भों में लौटती है।\n\nइस संस्करण का लेखक परिचय बताता है कि मैकॉनेल उस समय Construx में सॉफ़्टवेयर इंजीनियरिंग के काम से जुड़े थे, SWEBOK के सॉफ़्टवेयर निर्माण क्षेत्र में उनकी भूमिका थी और वे अनुमान लगाने वाले सॉफ़्टवेयर के विकास में काम कर चुके थे। यह प्रकाशन समय का परिचय है, मौजूदा पद का दावा नहीं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ja": [
+    {
+      "chapterTitle": "第26章 · まずは英字から",
+      "keySentences": [
+        "標本は英字78%、空白17%、句読点5%だった。",
+        "分岐の書き方を変えると、本の三つの環境では結果が異なった。",
+        "一度に二件処理するとき、奇数件の最後を処理する必要がある。"
+      ],
+      "keywords": [
+        "判定の順序",
+        "短絡評価",
+        "ループ融合",
+        "ループ展開",
+        "端点"
+      ],
+      "inspectionQuestions": [
+        "標本の78%が英字なら最初に調べると必ず速くなるか？",
+        "一周に二件処理するとき、百一件目はどうするか？"
+      ],
+      "aiNarrative": "文字の標本は英字が78%、空白が17%、句読点などが5%。十回のうち九回以上が最初の二つだ。英字かと先に聞き、次に空白かと聞けば、かなりの回数の判定を省けそうだ。\n\nif を連ねたほうは、順を替えると実験した三つの環境すべてで時間が短くなった。値ごとに分岐するほうでは、当時の Visual Basic で0.280秒から0.260秒、Java は2.56秒のまま、C# は0.220秒から0.260秒に増えた。\n\nループも一周で二件済ませれば、もう終わりかと聞く回数は半分ほどで済む。百件なら二つずつ組にできる。百一件なら？　余った一件にも出番を用意しなければならない。計測は変更の効果を判断する助けになる。奇数件も別に試す必要がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第26章 · 割る数は何回求めればいいか",
+      "keySentences": [
+        "前回の入力だけ覚える方法は続けて同じ値が来るときに役立つ。",
+        "一周ごとに変わらない値は先に求められることがある。",
+        "本の計測結果は当時の実行環境を反映している。"
+      ],
+      "keywords": [
+        "キャッシュ",
+        "事前計算",
+        "ループ不変式",
+        "表引き",
+        "再測定"
+      ],
+      "inspectionQuestions": [
+        "同じ二つの入力が再び来たとき、前回の答えを保存しておくと何ができるか？",
+        "割る数を前もって求めるのに、表を作る手とループの外に出す手で結果が違ったのはなぜか？"
+      ],
+      "aiNarrative": "直角三角形の二辺なら今言ったばかりだ。どうしてまた斜辺を計算するのか。小さなルーチンが前回の入力二つと答えを覚えてくれる。同じ二つの入力が再び来たときは、保存した答えを使える。計測では一度保存するごとに二度当たると仮定している。\n\n別の例では分割払いの式から元金に左右されない除数を取り出す。利率と月数が各六十一通り。前もって計算して表に入れたところ、この Python 環境では3.86秒が4.63秒に延びた。\n\nでは、同じ利率、同じ期間のものをひとまとめに処理したらどうか。ループの前に一度だけ計算すればよく、5.00秒が1.69秒になった。二つの計測は出発点から違う。手元のデータには一緒に使い回せる計算がどれだけあるのか、そこが知りたい。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第27章 · 五人増やすと線は三十五本増える",
+      "keySentences": [
+        "五人の可能な連絡線は十本、十人では四十五本になる。",
+        "大規模案件は件数の割合が小さくても多くのプログラマーを集めうる。",
+        "規模が大きくなると設計、統合、システムテストの工数がより速く増えることがある。"
+      ],
+      "keywords": [
+        "プロジェクト規模",
+        "連絡",
+        "要求",
+        "アーキテクチャ",
+        "統合"
+      ],
+      "inspectionQuestions": [
+        "五人を十人に増やすと、二人を結ぶ線が三十五本も増えるのはなぜか？",
+        "最大規模の案件の割合は一割か、それとも半分か？"
+      ],
+      "aiNarrative": "著者の例では、五人の間にありうる二者間のつながりは十本、十人では四十五本になる。毎日四十五回会議を開けと言う人はいない。けれども一つの決定を口頭で伝えて回ると何度言い直すだろう。一度書いて大勢に読んでもらうありがたみがわかる。\n\n二つの表が食い違って見える。いちばん大きな区分が片方では全体の約一割で、もう片方では約半分を占める。最初の表が数えるのは案件、次の表はそこにいる開発者だ。少数の大型案件に大勢が集まれば、二つの概算は両立する。\n\n規模が大きくなれば構築の工数も増える。一方でアーキテクチャ、統合、システムテストなどはもっと速く増えることがある。規模の比較にはアーキテクチャと要求を合算した数字も出てくる。行数が十倍だから日程も十倍と決めると、人をどこに増やすかまで読み違えかねない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第28章 · 膨らんだ見積もり",
+      "keySentences": [
+        "異なる二つの見積もりは、予想外に大きな詳細見積もりの確認に役立つ。",
+        "レビュー、再テスト、説明の改訂も変更費用に入る。",
+        "二時間、二日、二週間で何を届けられるか比べると選びやすい。"
+      ],
+      "keywords": [
+        "見積もり",
+        "構成管理",
+        "変更コスト",
+        "日程",
+        "職場環境"
+      ],
+      "inspectionQuestions": [
+        "最初の詳しい見積もりに驚いたあと、なぜ別の方法でも計算したのか？",
+        "四分の一まで進んだところで小さな機能をつい足すと、後で何を逃すか？"
+      ],
+      "aiNarrative": "マコネルは『CODE COMPLETE』初版をもっと小さな仕事だと考えていた。細かく見積もるとずっと大きい。驚いて別の方法でも計算すると、二つの結果は近かった。そこで根拠に合わせて予定を立て直した。\n\n仕事が四分の一まで来たところで、ついでに足せそうな機能の提案が出る。半分まで来て十倍もいい案が出たころには、すでに予定から遅れている。提案を集めて、説明を書き直す時間も再テストも含めて選んだら、最初のついでの仕事はどれほど魅力的だったか。\n\nあってもなくてもいい機能には、もう一つ尋ね方がある。二時間でどこまでできるか。二日なら？　二週間に延ばして増えた分を、そこまでして欲しがる人はいるか。実際に渡せるものを並べると交渉の種ができる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第29章 · 十七日には動いていた",
+      "keySentences": [
+        "球場の崩落は建設途中の安定性を考えるきっかけになる。",
+        "機能を少しずつつなぐと問題の調査範囲を絞り、進捗も示せる。",
+        "ビルド成功後もスモークテストで主な機能を試す。"
+      ],
+      "keywords": [
+        "段階的な統合",
+        "スタブ",
+        "ドライバ",
+        "毎日のビルド",
+        "スモークテスト"
+      ],
+      "inspectionQuestions": [
+        "完成すれば持ちこたえる設計でも工事中に起こりうることは何か？",
+        "十八日に動かなくなった機能をどこから調べるか？"
+      ],
+      "aiNarrative": "ワシントン大学で増築中の競技場が崩れた。マコネルは写真を見せて問いかける。できあがれば立つ設計でも、半分できたところでは何が支えるのか。ソフトウェアにも危うい途中がある。全員が自分の分は99%できたと言う。つないだ途端、どこが悪いのか見当がつかない。\n\nまずメニューの一項目から、それに要る層を縦につないで動かし、両側へ広げていく。半分まで来れば、もう動く機能を顧客の目の前で実演できる。一つ加えて動かなくなっても、新しい部分と今つないだ箇所から調べ始められる。\n\n十七日の版が動いて十八日に故障したら、二度のビルドの間に何を変えたかを見よう。毎日本当に試してあってこその手がかりだ。コンパイルしてリンクしたら、製品と一緒に育つスモークテストで主要な機能を通し、詳しいテストに回せるかを見極める。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第30章 · 五時間の使い道を二通り",
+      "keySentences": [
+        "道具の製作と実行の合計は初回には手作業と同じ時間かもしれない。",
+        "選択的な再コンパイルには正確な依存関係とその管理費用の考慮が必要だ。",
+        "別の方法で求めた答えは食い違いの調査に役立つ。"
+      ],
+      "keywords": [
+        "ツール",
+        "依存関係",
+        "再ビルド",
+        "差分",
+        "独立した計算"
+      ],
+      "inspectionQuestions": [
+        "四時間四十五分で道具を作り、十五分動かすと、初回はどれだけ得か？",
+        "五つだけコンパイルすればいい場面があるのに、全部やり直す人もいるのはなぜか？"
+      ],
+      "aiNarrative": "五時間の仕事をゆっくり手でするか、四時間四十五分大急ぎでツールを書いて十五分で片づけるか。プログラマーならまず後者だろうとマコネルは笑う。初回は引き分けだ。では明日また、確かめたい料率が何百と来たらどうか。\n\nある保険会社では一つひとつ手で計算すると一件に数分かかる。別に書いた小さなプログラムなら数秒だ。本番のプログラムと数字が違えば、独立に求めた答えを手元に置いて原因を追える。\n\nビルドの例ではソースファイル250個のうち変更したヘッダーを使うのは五つ。依存関係に漏れがなければ五つだけ作り直せる。ところが当時の Word チームの報告では、ファイルを整理した後の全体の再ビルドは約十三分。依存関係を詳しく調べるより速かった。省けた数だけ見ると、どれを省けるか決める時間を忘れがちだ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第31章 · 目が補った波括弧",
+      "keySentences": [
+        "コードの見た目が実際の構造と合うと読みやすい。",
+        "空白は演算の優先順位を変えないが読み手を誤らせうる。",
+        "仕事のまとまりの間の空行は話題の切れ目を示す。"
+      ],
+      "keywords": [
+        "レイアウト",
+        "字下げ",
+        "優先順位",
+        "空行",
+        "波括弧"
+      ],
+      "inspectionQuestions": [
+        "そろって字下げされた交換の三行のうち、ループの中にあるのは何行か？",
+        "空白の位置だけで18が63に見えるのはどうしてか？"
+      ],
+      "aiNarrative": "ループの下にきちんと字下げされた三行。二つの値を交換するおなじみの三手だ。頭の中でもう交換を済ませたころに、目が勝手に一組の波括弧を補っていたことに気づく。コンパイラにその想像力はない。ループの中は一行目だけで、残りの二行は外にいる。\n\n次は暗算。3+4 * 2+7 と書かれると、空白に誘われて3と4、2と7を先に足し、掛けて63と答えたくなる。実行時には真ん中の掛け算が先だ。両端を足して18になる。\n\n窓の色やタイトルを決める文とカーソルの点滅する速さを決める文も、等号をきれいにそろえると一つの仕事に見える。前後の制約がなければ、何を設定するかで集め、間を一行空ける。ざっと目を通すだけでどこから話が変わったかわかる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第31章 · 三文字足すと何行動かす？",
+      "keySentences": [
+        "名前だけで一行使えば引数の位置が名前の長さに左右されない。",
+        "一つの式に詰め込んだ動作を分けると順序を確認しやすい。",
+        "クラス間の切れ目は隣り合うメソッドの間より目立たせてもよい。"
+      ],
+      "keywords": [
+        "継続行",
+        "一定の字下げ",
+        "副作用",
+        "宣言",
+        "クラスの配置"
+      ],
+      "inspectionQuestions": [
+        "ReadEmployeeData に New を足したらほかの四行まで動くのはなぜか？",
+        "見慣れたコピーを広げてみると、何文字目から写しているか？"
+      ],
+      "aiNarrative": "ReadEmployeeData が ReadNewEmployeeData になる。三文字増えて最初の引数が右に寄ると、その真下にそろえた四行も引っ越しだ。名前だけを先頭行に置き、引数は決まった幅だけ下げれば、改名は一行で済む。マコネルは初版で勧めた代入記号の縦ぞろえまで撤回した。\n\nもう一つ、思いがけない収穫がある。短くまとまった C の文字列コピーはいかにも見慣れた形だ。ばらして書くと二つのポインタが両方とも先に一歩進み、それからコピーを始めている。最初の一字が抜けた。どちらの書き方も同じ間違いをしているのに、行を増やすと見えてくる。\n\n全体の構造では、最大値と最小値の関数にも、クラスの見出しにも星印の立派な枠がついていたら、どれが大見出しか。間の空け方を変えればメソッドの替わり目とクラスの替わり目を区別できる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第32章 · 素数のふるいだとわかったら4で試す",
+      "keySentences": [
+        "よい名前でアルゴリズムの狙いが見えてくる。",
+        "書き換えたら範囲の端も見直したい。",
+        "コメントとコードが食い違うときは両方が間違っていることもある。"
+      ],
+      "keywords": [
+        "自己文書化",
+        "命名",
+        "ふるい",
+        "コメント",
+        "レビュー"
+      ],
+      "inspectionQuestions": [
+        "meetsCriteria が isPrime になるだけで何がわかるか？",
+        "上限が4なら、二つのプログラムはどちらも4を消すか？"
+      ],
+      "aiNarrative": "Java の例が二つ、どちらもコメントはない。先の例では条件に合うかとだけ聞かれて、何の条件かは読者の謎解きだ。次に meetsCriteria が isPrime に替わり、候補の数、因数、倍数にも名前がつく。なるほど、素数をふるいにかけていたのか。\n\n候補の数が4の場合、二つのコードは異なる結果になる。元の例では上限の半分まで因数に含めるので、2の番が来て4を消す。後の例は半分より小さいところまで。2から始めようとしたらもうおしまいだ。4が素数に残る。名前で意図は読めた。等号は別に見る必要があった。\n\n著者が創作した対話では、立ったままの打ち合わせでソクラテスがコメント論議に耳を傾けている。人のコードを三年保守したイスメネが欲しいのは、数百行から直す二行を見つける手がかりだ。コメントと本体が食い違えば、両方とも誤りかもしれないと彼女は言う。この例はコメントとコードの整合にも注意を向ける。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第32章 · 真夜中のベートーヴェン",
+      "keySentences": [
+        "単位を名前に入れると怪しい代入が見えてくる。",
+        "呼び出す人には守るべき前提条件を知らせたい。",
+        "外部ライブラリの都合で遠回りしたら、後で確かめられる理由を残す。"
+      ],
+      "keywords": [
+        "設計理由",
+        "単位",
+        "インターフェイスの説明",
+        "回避策",
+        "相互参照"
+      ],
+      "inspectionQuestions": [
+        "16進の723とベートーヴェンに何の関係があるのか？",
+        "499も501も通るのに、500にはどんな説明が欲しいか？"
+      ],
+      "aiNarrative": "真夜中に起こされてプログラムを直す人が、ようやく見つけた唯一のコメントはベートーヴェンをしのぶ一言。数か月後、会議で謎が解ける。そこにある16進の723は10進で1827。たまたまベートーヴェンの没年だ。なぜその値がプログラムに必要かは一言も書いてない。\n\n次はマコネルが仮に考えたライブラリだ。WriteData の第三引数は499も501も通るのに、500に限って失敗する。その一つを避けて遠回りしたのなら、理由も残したい。でないと整理の好きな同僚が親切心から妙な回り道を消してくれそうだ。\n\n名前に移したほうが効く説明もある。着陸時の高度を距離に代入する。もっともらしい。片方の名前にフィート、もう片方にメートルがつくと、急にその代入が怪しくなる。換算は誰が済ませたのだろう。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第33章 · バートが口にしなかった残業",
+      "keySentences": [
+        "管理者が判断するには実際の費用を伝える必要がある。",
+        "バートの短縮案は研修と休暇の削減、残業を前提としている。",
+        "働く時間を延ばしすぎた例は手戻りの費用を考えさせる。"
+      ],
+      "keywords": [
+        "正直さ",
+        "見積もり",
+        "謙虚さ",
+        "習慣",
+        "好奇心"
+      ],
+      "inspectionQuestions": [
+        "八人で六か月を六人で四か月にするとき、バートが黙っていた前提は何か？",
+        "午後の三時間のために一週間のうち何日費やすことになるか？"
+      ],
+      "aiNarrative": "新しいデータベース製品には八人で六か月必要だ。上司は六人で四か月にしてほしい。バートは頭の中で研修を削り、休暇を減らし、たっぷり残業を足して、ようやく引き受ける。上機嫌の上司が立ち去り際に一言。予算がないので残業はなしだよ。\n\nマコネルがこのやりとりを置いたのは正直さの節だ。頭の中の計算を声に出していたら、何を削るか、何回に分けて納めるかを相談できた。今や二人がうなずいた計画は二通り。数字だけがぴったり合っている。\n\n自分の気力にも同じそろばんをはじける。例のプログラマーは朝八時から午後二時まで快調に書き、五時まで粘ったあげく、その週の残りを丸ごと、最後の三時間に書いた分の修正に費やす。著者はコンパイル前に書いたばかりのコードを注意深く読むよう勧める。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第34章 · スタックの先頭から出てきたのは誰？",
+      "keySentences": [
+        "業務の言葉を使えば下位の操作を何度も読み替えずに済む。",
+        "単独テストに多くの依存が必要なら責務と結合を調べたい。",
+        "使えない設計を外す実験にも収穫がある。"
+      ],
+      "keywords": [
+        "複雑さ",
+        "抽象化の水準",
+        "問題領域",
+        "気になる兆候",
+        "実験"
+      ],
+      "inspectionQuestions": [
+        "直近の社員を知りたい人が、なぜスタックの先頭を毎回思い出すのか？",
+        "一つのクラスを単独で試せないとき、設計のどこを疑うか？"
+      ],
+      "aiNarrative": "知りたいのは直近の社員だ。ところが読んだ行にはスタックから一つ取り出せとある。慣れた人なら訳すのは簡単だ。次の行に進んで、今度は i が口座の添字だったか顧客の添字だったか。こういう翻訳で頭がいっぱいになると、本来の仕事に回す場所が減っていく。\n\nマコーネルは、機械・システム・言語から、実装のデータ構造、業務の基本概念、利用者に分かる活動へと表現の層を考える。保存を担当するコードではスタックを使い、業務層では「直近の社員を取得する」と意図を表せば、取り出し操作の詳細を何度も露出せずに済む。\n\n面倒なことが道案内にもなる。一つのクラスを試すだけで大勢の仲間が要るなら、このクラスは知りすぎているのかもしれない。別の実験として、著者は三つのアーキテクチャ案を描いて比べることを勧める。不適切な一案を除くだけでも問題への理解は進む。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第35章 · 上司の机にもう一冊",
+      "keySentences": [
+        "道具の説明書は一つの案件限りでも、長く役立つ本もある。",
+        "マコーネルは『プログラミング珠玉の技法』の学びを日常でよく使うと言う。",
+        "読書順は当時の一企業で指導役が調整するための案だった。"
+      ],
+      "keywords": [
+        "専門書",
+        "マニュアル",
+        "雑誌",
+        "指導役",
+        "読書計画"
+      ],
+      "inspectionQuestions": [
+        "机の本がなくなるたびにもう一冊置くよう上司に勧めたのはなぜか？",
+        "研修の一覧に載った一冊が日々の仕事で役立つまでに何があるか？"
+      ],
+      "aiNarrative": "1972年、ワインバーグの『プログラミングの心理学』を書評したワイスが管理職に一つ提案した。読み終えたら机に置いておく。誰かが持っていったらもう一冊置く。いつまで？　みんなに行き渡るまでだ。必読書の一覧だけでこんなに手を伸ばしたくなるだろうか。\n\n道具のマニュアルとは一仕事でお別れかもしれない。一方でマコネルは、プログラムを書く日はほとんど毎日 Programming Pearls から得た何かを使うという。雑誌を薦めるときは、一誌の編集長を務めていたこともちゃんと白状する。\n\n当時の Construx の読書計画では、この本も最初の五冊に入る。先には構成管理、テスト、要求、アーキテクチャ、リファクタリング、測定が待つ。指導する人は順番を入れ替えて、研修や目の前の仕事と結びつける。一冊読み終えると、ちょうど試せることがある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "参考文献と索引 · 議論の足跡",
+      "keySentences": [
+        "研究の記述が別の著作を経由して伝わる場合がある。",
+        "索引はループやコメントなどの議論を場面を越えて結びつける。",
+        "著者紹介は本版刊行当時の経歴を記している。"
+      ],
+      "keywords": [
+        "参考文献",
+        "孫引き",
+        "索引",
+        "ソフトウェア構築",
+        "著者紹介"
+      ],
+      "inspectionQuestions": [
+        "Bairdainの研究は誰の著作を通じて紹介され、原資料と区別する必要があるのはなぜか？",
+        "索引は同じ話題を異なる場面の議論とどう結びつけるか？"
+      ],
+      "aiNarrative": "工期の表の背後には複数の資料がある。参考文献ではBairdainの研究を未発表と記し、Boehmの著作を通じて紹介している。研究結果がどのように伝わったかを知れば、元の研究と後の説明を区別できる。\n\n文献にはディクストラの複数年にわたる文章もある。その一つはジャンプをめぐる議論につながり、その後も読者の手紙が応酬を続けた。文献の一覧には、それぞれの論文だけでなく会話の跡も残る。\n\n索引では、あちこちに出てくる話題がまとまる。ループには終了条件だけでなく、添字の名前、境界の一つ違い、空文も関わる。コメントの話は擬似コードから何を説明するべきかまで広がる。同じ課題が別の場面にも顔を出す。\n\n本版の著者紹介は、マコネルが当時Construxでソフトウェア工学の実践に携わり、SWEBOKのソフトウェア構築分野を担当し、見積もりソフトも開発したと記す。刊行当時の経歴であり、現在の職務を示すものではない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ko": [
+    {
+      "chapterTitle": "26장 · 알파벳부터 물어보자",
+      "keySentences": [
+        "표본에서 글자는 78%, 공백은 17%, 문장 부호는 5%다.",
+        "분기 방식을 바꾸면 책의 세 환경에서 측정 결과가 달랐다.",
+        "한 번에 두 항목을 처리한다면 홀수 개의 마지막 항목도 처리해야 한다."
+      ],
+      "keywords": [
+        "검사 순서",
+        "단락 평가",
+        "반복문 합치기",
+        "반복문 펼치기",
+        "경계"
+      ],
+      "inspectionQuestions": [
+        "표본에서 알파벳이 78%를 차지한다면 맨 먼저 확인하는 게 항상 빠를까?",
+        "한 번에 둘씩 처리할 때 101번째 항목은 누가 맡을까?"
+      ],
+      "aiNarrative": "글의 표본을 보니 알파벳이 78%, 공백이 17%, 문장 부호가 5%다. 열 번 가운데 아홉 번 이상이 앞의 두 가지다. 알파벳이냐고 먼저 묻고 그다음에는 공백이냐고 물으면 꽤 많은 질문을 아낄 수 있겠다.\n\nif를 이어 쓴 코드는 순서를 바꾸자 세 환경에서 모두 시간이 줄었다. 값에 따라 갈라지는 case 쪽은 당시 비주얼 베이식에서 0.280초가 0.260초가 됐고 자바는 2.56초 그대로였다. C#은 0.220초에서 0.260초로 오히려 늘었다. \n\n한 바퀴에 두 건씩 처리하면 다 끝났냐고 묻는 횟수도 절반쯤으로 줄어들 듯하다. 백 건은 둘씩 짝이 맞는다. 백한 건은? 남은 한 건을 챙길 사람이 필요하다. 시간을 측정해 변경 효과를 판단하되 홀수 건도 따로 시험해야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "26장 · 분모는 몇 번이나 계산해야 할까",
+      "keySentences": [
+        "직전의 입력만 기억한다면 같은 값이 연달아 나올 기회가 중요하다.",
+        "반복하는 내내 일정한 값은 먼저 계산할 수 있을지 본다.",
+        "책의 시간 측정 결과는 당시의 실행 환경을 반영한다."
+      ],
+      "keywords": [
+        "캐시",
+        "미리 계산하기",
+        "반복문 불변식",
+        "표 조회",
+        "재측정"
+      ],
+      "inspectionQuestions": [
+        "같은 두 입력이 다시 들어오면 저장해 둔 답을 어떻게 쓸 수 있을까?",
+        "나눗셈에 필요한 수를 미리 구했는데 표와 반복문 밖 계산에서 왜 반대 결과가 나왔을까?"
+      ],
+      "aiNarrative": "직각삼각형의 두 변을 방금 알려 줬는데 왜 빗변을 또 구해야 할까? 작은 루틴이 지난번 두 수와 답을 기억해 둔다. 같은 두 입력이 다시 들어오면 저장한 답을 쓸 수 있다. 시간 측정 때는 한 번 저장할 때마다 두 번 꺼내 쓸 수 있다고 가정했다.\n\n다른 예에서는 할부금 계산식에서 원금과 무관한 부분을 찾아 나눗셈의 분모로 쓴다. 금리와 개월 수를 각각 예순한 가지씩 고를 수 있다. 미리 계산해 표에 넣었더니 당시 파이썬 환경에서 3.86초 걸리던 일이 4.63초로 늘었다.\n\n이번엔 한 묶음 전부 금리와 기간이 같다. 반복에 들어가기 전 분모를 딱 한 번 구하면 된다. 5.00초가 1.69초로 줄었다. 두 실험은 출발점부터 다르다. 지금 손에 든 자료에서 여러 항목이 함께 쓸 수 있는 계산이 얼마나 되는지가 궁금해진다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "27장 · 다섯 명 늘었는데 선은 서른다섯 개 늘었다",
+      "keySentences": [
+        "다섯 사람의 가능한 연결은 열 개, 열 사람은 마흔다섯 개다.",
+        "큰 프로젝트는 수가 적어도 더 많은 프로그래머를 차지할 수 있다.",
+        "규모가 커지면 아키텍처와 통합, 시스템 테스트의 시간이 더 빨리 늘 수 있다."
+      ],
+      "keywords": [
+        "프로젝트 규모",
+        "의사소통",
+        "요구 사항",
+        "아키텍처",
+        "통합"
+      ],
+      "inspectionQuestions": [
+        "팀원이 다섯에서 열로 늘면 두 사람을 잇는 선이 왜 서른다섯 개나 늘까?",
+        "가장 큰 프로젝트의 비중은 10분의 1일까, 절반일까?"
+      ],
+      "aiNarrative": "저자의 예에서 다섯 사람 사이의 가능한 일대일 연결은 열 개이고, 열 사람 사이는 마흔다섯 개다. 하루에 회의를 마흔다섯 번 하라는 사람은 없다. 그래도 결정 하나를 말로 전하려면 몇 차례 되풀이해야 할지 떠올리면 한 번 써서 여럿이 읽는 문서가 고마워진다.\n\n표 두 개가 어긋나 보인다. 제일 큰 규모가 한쪽에선 10분의 1쯤인데 다른 쪽에선 절반가량이다. 첫 표는 프로젝트를 세고 다음 표는 거기서 일하는 개발자를 센다. 큰 프로젝트 몇 개에 사람이 많이 모인다면 두 추정치가 모두 들어맞을 수 있다.\n\n프로그램이 커지면 구축에 드는 시간도 는다. 그런데 아키텍처와 통합, 시스템 테스트에 드는 시간이 더 가파르게 늘 수 있다. 규모별로 비교할 때 아키텍처와 요구 사항을 합쳐 센 수치도 있다. 줄 수가 열 배니까 일정도 열 배로 잡다가는 사람을 더 보내야 할 곳까지 잘못 짚기 쉽다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "28장 · 커져 버린 추정",
+      "keySentences": [
+        "서로 다른 두 추정은 예상보다 큰 상세 추정치를 확인하는 데 도움이 된다.",
+        "검토와 재시험, 문서 수정도 변경 비용에 들어간다.",
+        "두 시간, 이틀, 이 주 동안 전달할 수 있는 결과를 비교해 선택한다."
+      ],
+      "keywords": [
+        "추정",
+        "형상 관리",
+        "변경 비용",
+        "일정",
+        "작업 환경"
+      ],
+      "inspectionQuestions": [
+        "첫 상세 추정에 놀란 매코널은 왜 다른 방법으로 다시 계산했을까?",
+        "4분의 1쯤 왔을 때 기능 하나를 슬쩍 넣으면 중간에 어떤 기회를 잃을까?"
+      ],
+      "aiNarrative": "매코널은 《코드 컴플리트》 초판이 더 작은 작업일 거라 생각했다. 항목을 나눠 자세히 계산하자 훨씬 큰 결과가 나왔다. 놀라서 다른 방법으로 다시 계산했더니 두 값이 비슷했다. 그는 그 근거에 맞춰 계획을 고쳤다.\n\n프로젝트가 4분의 1쯤 진행됐을 때 누군가 하는 김에 쉽게 붙일 기능을 제안한다. 절반쯤 와서 열 배는 좋은 생각이 나왔는데 일정은 이미 밀려 있다. 제안들을 모아 놓고 문서 수정과 재시험 시간까지 한꺼번에 따져 봤다면 처음의 손쉬운 일이 그래도 끌렸을까?\n\n꼭 필요하지는 않은 기능을 두고 저자는 이렇게도 묻는다. 두 시간이면 뭘 내놓을 수 있나요? 이틀이면요? 2주까지 시간을 썼을 때 더 얻을 기능을 그만큼 기다려 줄 사람은 누구일까? 실제로 줄 수 있는 것을 나란히 놓으면 협상할 거리가 생긴다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "29장 · 17일에는 잘됐는데",
+      "keySentences": [
+        "경기장 붕괴 사례는 건설 중간 단계의 안정성을 묻게 한다.",
+        "기능을 조금씩 통합하면 새 문제의 조사 범위를 좁히고 진행 상황도 보여 줄 수 있다.",
+        "빌드 성공 후에도 스모크 테스트로 주요 기능을 실행해 본다."
+      ],
+      "keywords": [
+        "점진적 통합",
+        "스텁",
+        "드라이버",
+        "일일 빌드",
+        "스모크 테스트"
+      ],
+      "inspectionQuestions": [
+        "완공하면 튼튼할 경기장도 공사 도중에는 어떤 일을 겪을 수 있을까?",
+        "18일에 고장 난 기능이라면 어디부터 살펴볼까?"
+      ],
+      "aiNarrative": "워싱턴 대학교 경기장이 증축 중에 무너졌다. 매코널은 사진을 보여 주며 완성하면 서 있을 구조물이라도 절반 지었을 때는 무엇이 받쳐 주는지 묻는다. 소프트웨어에도 위태로운 중간 지점이 있다. 다들 자기 코드는 99% 끝났다고 말한다. 막상 한꺼번에 연결해 보니 어디서 말썽인지 아무도 모른다.\n\n먼저 메뉴에서 기능 하나를 골라 필요한 층을 위아래로 쭉 이어 본다. 그런 다음 양옆으로 넓힌다. 중간쯤에 벌써 돌아가는 기능을 고객 앞에서 보여 줄 수 있다. 하나 더 붙여서 문제가 생겼다면 새로 붙인 부분과 그 연결부터 볼 수 있다.\n\n17일에 잘된 버전이 18일에 고장 났다면 두 빌드 사이에 바뀐 것을 먼저 찾아보자. 날마다 정말 시험해 봤어야 쓸 수 있는 단서다. 컴파일하고 나서 링크까지 마치면 제품과 함께 커 가는 스모크 테스트로 주요 기능을 돌려 상세한 테스트에 넘길 만한지 확인한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "30장 · 다섯 시간을 쓰는 두 가지 방법",
+      "keySentences": [
+        "도구를 만들고 실행하는 첫 비용은 수작업과 같을 수도 있다.",
+        "선택적 재컴파일에는 정확한 의존 관계와 그 기록을 관리하는 비용이 따른다.",
+        "다른 방법으로 계산한 결과는 차이를 조사하는 실마리가 된다."
+      ],
+      "keywords": [
+        "도구",
+        "의존 관계",
+        "재빌드",
+        "파일 비교",
+        "독립 계산"
+      ],
+      "inspectionQuestions": [
+        "4시간 45분 동안 도구를 짜고 15분 돌리면 첫날 아낀 시간이 얼마일까?",
+        "파일 다섯 개만 다시 컴파일해도 되는 예가 있는데도 전부 다시 만드는 팀이 있는 이유는 뭘까?"
+      ],
+      "aiNarrative": "다섯 시간 여유 있게 손으로 끝낼까, 4시간 45분 동안 부지런히 도구를 짜고 15분 돌려서 끝낼까? 프로그래머라면 십중팔구 두 번째를 고를 거라고 매코널은 웃는다. 첫판은 무승부다. 내일 또 하나하나 확인해야 할 요율이 몇백 개씩 들어오면 어떨까?\n\n어느 보험사에서 한 건을 손으로 계산하면 몇 분씩 걸렸다. 따로 쓴 작은 프로그램은 몇 초면 한 건을 계산했다. 정식 프로그램이 내놓은 숫자와 차이가 생기면 독립적으로 구한 답을 놓고 원인을 살필 수 있었다.\n\n빌드 예제에서는 소스 파일 250개 중 다섯 개만 바뀐 헤더를 쓴다. 의존 관계를 빠짐없이 적어 놓으면 그 다섯 개만 다시 컴파일하면 된다. 그런데 당시 워드 팀은 파일을 정리하고 나니 몽땅 다시 빌드하는 데 약 13분, 의존 관계를 꼼꼼히 확인하는 것보다 빨랐다고 한다. 몇 개를 아꼈는지만 세면 뭘 아낄지 판단한 시간을 빼먹기 쉽다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "31장 · 눈이 보태 준 중괄호",
+      "keySentences": [
+        "코드의 모양은 실제 실행 구조와 맞아야 한다.",
+        "공백은 연산 우선순위를 바꾸지 않지만 독자를 오도할 수 있다.",
+        "일의 덩어리 사이 빈 줄은 주제가 바뀌는 지점을 보여 준다."
+      ],
+      "keywords": [
+        "배치",
+        "들여쓰기",
+        "우선순위",
+        "빈 줄",
+        "중괄호"
+      ],
+      "inspectionQuestions": [
+        "나란히 들여쓴 세 줄 가운데 실제로 반복문에 들어간 줄은 몇 줄일까?",
+        "어디에 공백을 두면 18을 63으로 읽게 될까?"
+      ],
+      "aiNarrative": "반복문 아래 세 줄이 얌전히 같은 폭으로 들여 쓰여 있다. 두 값을 바꾸는 낯익은 세 단계다. 머릿속에서 교환을 끝내고 나서야 눈이 중괄호 한 쌍을 보태 읽었다는 걸 깨닫는다. 컴파일러는 그만큼 상상력이 좋지 않다. 첫 줄만 반복문 안에 있고 나머지 두 줄은 밖에 있다.\n\n암산도 해 보자. 3+4 * 2+7이라고 쓰면 공백을 따라 3과 4, 2와 7을 먼저 더한 뒤 둘을 곱해서 63이라고 답하고 싶어진다. 실제로는 가운데 곱셈이 먼저다. 양쪽 끝을 더하면 18이다.\n\n창의 색과 제목을 정하는 일과 커서가 깜빡이는 속도를 정하는 일도 등호가 반듯이 맞으면 한 가지 일 같다. 앞뒤 순서에 제약이 없다면 설정할 대상끼리 모아 중간을 한 줄 비워 보자. 코드를 훑어보기만 해도 어디서 이야기 주제가 바뀌는지 눈에 들어온다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "31장 · 세 글자 늘면 몇 줄을 옮겨야 할까",
+      "keySentences": [
+        "이름에 한 줄을 내주면 인자의 위치는 이름 길이에 좌우되지 않는다.",
+        "한 식 안에 든 여러 동작을 나누면 순서를 확인하기가 쉽다.",
+        "클래스 사이의 구분을 메서드 사이보다 선명하게 할 수 있다."
+      ],
+      "keywords": [
+        "이어지는 줄",
+        "일정한 들여쓰기",
+        "부수 효과",
+        "선언",
+        "클래스 배치"
+      ],
+      "inspectionQuestions": [
+        "ReadEmployeeData에 New가 들어가면 왜 네 줄까지 따라 움직일까?",
+        "눈에 익은 복사 코드를 풀어 보니 몇 번째 문자부터 옮기고 있었을까?"
+      ],
+      "aiNarrative": "ReadEmployeeData가 ReadNewEmployeeData로 바뀌었다. 세 글자가 늘어 첫 인자가 오른쪽으로 밀리니 그 밑에 맞춰 쓴 네 줄도 이삿짐을 싼다. 이름만 첫 줄에 두고 인자는 일정한 폭으로 들여쓰면 이름을 바꿔도 한 줄만 만지면 된다. 매코널은 초판에서 권했던 대입 기호 줄 맞추기까지 거둬들인다.\n\n다른 데서 배치를 바꾼 보람은 뜻밖이다. 짧게 쓴 C 문자열 복사는 참 눈에 익다. 여러 줄로 풀어 놓으니 두 포인터가 모두 먼저 한 칸씩 움직인 다음에야 복사를 시작한다. 첫 글자가 빠졌다. 두 코드가 똑같이 틀렸는데 줄을 늘려야 보인다.\n\n전체 구조를 보면 최댓값과 최솟값을 구하는 함수도 별표로 둘러싸고 클래스 제목에도 별표를 한가득 두르면 어디가 큰 제목일까? 사이를 다르게 띄우면 메서드가 바뀐 곳과 클래스가 바뀐 곳을 가릴 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "32장 · 소수 찾기인 줄 알았으면 4를 넣어 보자",
+      "keySentences": [
+        "좋은 이름은 알고리즘이 하려는 일을 보여 준다.",
+        "코드를 고치면 범위의 끝도 다시 확인해야 한다.",
+        "주석과 코드가 다를 때는 양쪽 다 틀렸을 수 있다."
+      ],
+      "keywords": [
+        "스스로 설명하는 코드",
+        "이름 짓기",
+        "소수의 체",
+        "주석",
+        "검토"
+      ],
+      "inspectionQuestions": [
+        "meetsCriteria가 isPrime이 되자마자 어떤 정보가 보일까?",
+        "상한이 4일 때 두 프로그램 다 4를 지울까?"
+      ],
+      "aiNarrative": "자바 예제 두 개에 주석이 하나도 없다. 첫째는 조건에 맞느냐고만 물어 어떤 조건인지는 읽는 사람이 추리해야 한다. 둘째는 meetsCriteria가 isPrime으로 바뀌고 후보인 수와 인수, 배수에도 이름이 붙는다. 소수를 체로 거르고 있었구나.\n\n후보 숫자가 4일 때 두 코드의 결과는 다르다. 처음 코드에서는 상한의 절반까지 인수에 넣으므로 2의 차례가 와서 4를 지운다. 뒤의 코드는 절반보다 작은 수만 본다. 2부터 시작하려는 참에 끝나서 4가 소수로 남는다. 이름 덕에 의도는 알았다. 등호는 따로 봐야 했다.\n\n매코널이 꾸민 대화에서 소크라테스는 다들 선 채로 주석을 두고 벌이는 논쟁을 듣는다. 남의 코드를 3년간 관리한 이스메네는 수백 줄에서 손댈 두 줄을 찾고 싶을 따름이다. 그녀는 주석과 코드가 엇갈릴 때 둘 다 틀릴 수도 있다고 말한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "32장 · 한밤중에 만난 베토벤",
+      "keySentences": [
+        "이름에 단위를 넣으면 잘못 대입한 자리가 보이기도 한다.",
+        "호출할 사람에게는 지켜야 할 전제 조건을 알려 준다.",
+        "외부 라이브러리 탓에 돌아가는 길을 택했으면 나중에 필요성을 다시 따질 근거를 남긴다."
+      ],
+      "keywords": [
+        "설계 근거",
+        "측정 단위",
+        "인터페이스 설명",
+        "우회 처리",
+        "상호 참조"
+      ],
+      "inspectionQuestions": [
+        "16진수 723이 베토벤과 무슨 관계가 있을까?",
+        "499와 501은 잘되는데 500에만 왜 주석이 필요할까?"
+      ],
+      "aiNarrative": "밤중에 자다 일어나 프로그램을 고치던 사람이 간신히 찾아낸 유일한 주석은 베토벤을 기리는 말이었다. 몇 달 뒤 회의에서야 영문을 알았다. 그 자리에 있는 16진수 723을 십진수로 바꾸면 마침 베토벤이 세상을 떠난 해인 1827이다. 프로그램에 왜 하필 그 수가 필요한지는 한마디도 없었다.\n\n이번에는 저자가 예로 든 가상의 라이브러리다. WriteData의 세 번째 인자로 499나 501은 괜찮은데 딱 500을 건네면 탈이 난다. 그 수 하나 때문에 일부러 돌아갔으면 이유를 적어 두자. 안 그러면 정리를 좋아하는 동료가 친절하게도 그 이상한 길을 없애 줄지 모른다.\n\n이름으로 옮기는 편이 더 나은 설명도 있다. 착륙 고도를 거리에 대입하면 그럴듯하다. 한쪽 이름에 피트, 다른 쪽에 미터를 붙이면 그 줄이 대뜸 수상해진다. 단위를 바꾸는 일은 누가 했더라?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "33장 · 버트가 입 밖에 내지 않은 야근",
+      "keySentences": [
+        "관리자가 결정하려면 실제 비용을 알려야 한다.",
+        "버트의 압축 계획은 교육과 휴가를 줄이고 초과 근무를 전제한다.",
+        "지나친 장시간 작업의 사례는 재작업 비용을 생각하게 한다."
+      ],
+      "keywords": [
+        "정직",
+        "추정",
+        "겸손",
+        "습관",
+        "호기심"
+      ],
+      "inspectionQuestions": [
+        "여덟 명이 여섯 달 일할 분량을 여섯 명이 넉 달에 끝내려면 버트의 머릿속에서 무엇이 달라져야 할까?",
+        "오후에 세 시간 더 일한 대가로 그 주에 며칠을 내줄 수 있을까?"
+      ],
+      "aiNarrative": "새 데이터베이스 제품을 만드는 데 여덟 명이 여섯 달 필요하다. 상사는 여섯 명이 넉 달에 해내면 좋겠다고 한다. 버트는 머릿속으로 재빨리 교육을 덜어 내고 휴가를 줄이고 야근을 듬뿍 더한 뒤 그러겠다고 답한다. 흡족한 상사가 나가며 한마디 보탠다. 예산이 없으니 야근은 안 돼요.\n\n매코널이 이 대화를 넣은 대목은 정직이다. 버트가 속으로 한 계산을 소리 내 읽었다면 어떤 기능을 뺄지, 몇 차례에 나눠 내놓을지 의논했을 것이다. 이제 둘이 고개를 끄덕인 계획은 두 가지다. 숫자만 딱 맞는다.\n\n자기 기운을 셀 때도 이런 계산을 하기 쉽다. 책 속 한 프로그래머는 아침 여덟 시부터 오후 두 시까지 쌩쌩하게 일한다. 다섯 시까지 버텼더니 그 주 나머지 시간을 마지막 세 시간에 짠 코드를 고치는 데 다 썼다. 저자는 컴파일하기 전에 방금 쓴 코드를 주의 깊게 읽으라고 권한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "34장 · 스택 맨 위에서 꺼낸 건 누구지?",
+      "keySentences": [
+        "업무 용어를 쓰면 독자가 하위 연산을 반복해서 번역할 부담을 덜 수 있다.",
+        "클래스 하나의 테스트에 여러 의존성이 필요하다면 책임과 결합도를 살핀다.",
+        "작동하지 않는 설계를 걸러 내는 실험도 성과가 있다."
+      ],
+      "keywords": [
+        "복잡성",
+        "추상화 수준",
+        "문제 영역",
+        "경고 신호",
+        "실험"
+      ],
+      "inspectionQuestions": [
+        "가장 최근의 직원을 찾는 사람이 왜 매번 스택 맨 위를 생각해야 할까?",
+        "클래스를 하나만 떼어 테스트할 수 없으면 설계의 어느 부분을 의심해 볼까?"
+      ],
+      "aiNarrative": "가장 최근의 직원을 찾고 싶다. 그런데 읽고 있는 줄은 스택에서 하나 꺼내라고 한다. 익숙한 프로그래머야 금방 옮겨 읽는다. 다음 줄에 와서는 i가 계좌 첨자였나 고객 첨자였나 떠올린다. 이런 번역으로 머리가 차면 정작 하던 일에 쓸 자리가 좁아진다.\n\n매코널은 기계·시스템·언어에서 구현 자료 구조와 업무 개념을 거쳐 사용자가 알아보는 활동까지 표현의 층위를 설명한다. 저장을 담당하는 코드는 스택을 사용할 수 있고, 업무 계층은 “가장 최근 직원 가져오기”로 의도를 나타내 스택에서 꺼내는 세부 사항을 반복해서 드러내지 않아도 된다.\n\n귀찮은 일이 방향을 알려 주기도 한다. 클래스 하나를 시험하려는데 다른 클래스가 우르르 딸려 온다면 그 하나가 너무 많은 일을 알고 있을지 모른다. 별도의 실험으로는 가능한 아키텍처 세 가지를 그려 비교해 보라고 권한다. 맞지 않는 설계 하나를 제외해도 문제를 더 이해하게 된다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "35장 · 관리자 책상 위에 다시 놓인 책 한 권",
+      "keySentences": [
+        "도구 설명서는 한 프로젝트에만 쓰일 수 있지만 오래 도움이 되는 책도 있다.",
+        "매코널은 《프로그래밍 펄스》에서 배운 내용을 자주 쓴다고 말한다.",
+        "독서 순서는 당시 한 회사의 멘토가 조정할 수 있는 계획이었다."
+      ],
+      "keywords": [
+        "전문 서적",
+        "설명서",
+        "잡지",
+        "멘토",
+        "독서 계획"
+      ],
+      "inspectionQuestions": [
+        "관리자더러 책상 위의 책을 누가 가져갈 때마다 한 권 더 놓으라고 한 이유는 뭘까?",
+        "연수 목록에 있는 책 한 권이 매일 프로그래밍할 때 쓰이려면 무엇이 필요할까?"
+      ],
+      "aiNarrative": "1972년 와인버그의 《프로그래밍 심리학》을 서평한 와이스가 관리자들에게 한 가지 제안을 했다. 다 읽으면 책상에 놓아둘 것. 누가 가져가면 한 권 더 갖다 놓을 것. 언제까지? 웬만큼 다들 한 권씩 가질 때까지다. 필독서 목록만으로 이렇게 손이 가게 만들기는 쉽지 않겠다.\n\n도구 설명서는 프로젝트 한 번으로 작별할 수도 있다. 매코널은 프로그래밍을 하는 날이면 거의 매일 《Programming Pearls》에서 배운 무언가를 쓴다고 한다. 잡지를 추천하면서는 그중 한 곳의 편집장을 지낸 일도 잊지 않고 털어놓는다.\n\n당시 컨스트럭스의 독서 계획에서 이 책도 처음 다섯 권에 든다. 뒤에는 형상 관리와 테스트, 요구 사항, 아키텍처, 리팩터링, 측정이 기다린다. 멘토가 읽는 사람에 맞춰 순서를 바꾸고 연수와 당장 해 볼 일을 엮어 준다. 한 권 다 읽으면 마침 써먹을 데가 생긴다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "참고문헌과 색인 · 생각이 이어진 자리",
+      "keySentences": [
+        "연구 결과가 다른 저작을 거쳐 인용되기도 한다.",
+        "색인은 반복문과 주석 같은 주제의 여러 논의를 연결한다.",
+        "저자 소개는 이 판이 나올 당시의 경력을 담는다."
+      ],
+      "keywords": [
+        "참고문헌",
+        "재인용",
+        "색인",
+        "소프트웨어 구축",
+        "저자 소개"
+      ],
+      "inspectionQuestions": [
+        "Bairdain의 연구는 누구의 저작을 거쳐 전해졌으며 원자료와 구분해야 하는 이유는 무엇일까?",
+        "색인은 같은 주제가 서로 다른 상황에서 다뤄지는 논의를 어떻게 연결할까?"
+      ],
+      "aiNarrative": "일정에 관한 표 하나에도 여러 자료가 연결될 수 있다. 참고문헌은 Bairdain의 연구를 미발표 자료로 적고, 책은 Boehm의 저작을 통해 그 연구를 전한다. 결과가 어떤 경로로 도착했는지 알면 원래 연구와 뒤의 설명을 구분할 수 있다.\n\n참고문헌에는 서로 다른 해에 나온 다익스트라의 글도 있다. 그중 한 글은 점프를 둘러싼 논쟁으로 이어졌고, 이후 독자들의 편지가 대화를 계속했다. 목록에는 각각의 글뿐 아니라 논의가 이어진 흔적도 남아 있다.\n\n색인은 여러 곳에 흩어진 주제를 한데 묶는다. 반복문에는 종료 조건만이 아니라 첨자 이름, 경계에서 하나가 어긋나는 오류, 빈 문장도 얽힌다. 주석은 의사 코드에서 무엇을 설명해야 하는지까지 이어진다. 한 문제가 서로 다른 상황에서 다시 나타나는 셈이다.\n\n이 판의 저자 소개에는 매코널이 당시 Construx에서 소프트웨어 공학 실무를 맡고, SWEBOK의 소프트웨어 구축 지식 영역에 참여했으며, 견적 소프트웨어를 개발한 경력이 적혀 있다. 출판 당시의 소개이므로 현재 직책을 뜻하지는 않는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "zh-Hans": [
+    {
+      "chapterTitle": "第26章 · 把字母排在第一位",
+      "keySentences": [
+        "样本文字中，字母占78%，空格占17%，标点占5%。",
+        "相同判断换成不同分支形式，在书中的三种环境下结果并不相同。",
+        "每趟处理两项时，奇数个输入需要处理最后一项。"
+      ],
+      "keywords": [
+        "条件次序",
+        "短路",
+        "循环合并",
+        "循环展开",
+        "边界"
+      ],
+      "inspectionQuestions": [
+        "字母占了样本的 78%，把它排在最前一定快吗？",
+        "每趟改做两项，输入有一百零一项时谁管最后一个？"
+      ],
+      "aiNarrative": "一份文字样本，字母占 78%，空格占 17%，剩下 5% 是标点。既然十回里有九回以上会碰到前两样，先问是不是字母，再问是不是空格，省下的判断该不少。\n\n书里那串 if 换过次序，在三种环境下计时都缩短了。换成按值分支的写法，老版 Visual Basic 从 0.280 秒降到 0.260 秒，Java 仍是 2.56 秒，C# 却从 0.220 秒涨到 0.260 秒。\n\n循环每趟多做一项，看起来也能少问一半的“完了没”。一百项可以两两处理，一百零一项呢？剩下的那一项得有人收尾。计时可以帮助判断改动是否值得；奇数项也需要单独测试。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第26章 · 同一个除数，提前算几回",
+      "keySentences": [
+        "只记得上一次输入的做法，很看重接连重复的机会。",
+        "与本次循环无关的计算可以考虑提前。",
+        "书中的计时结果反映了当时的测试环境。"
+      ],
+      "keywords": [
+        "缓存",
+        "预计算",
+        "循环不变量",
+        "查表",
+        "性能复测"
+      ],
+      "inspectionQuestions": [
+        "相同的一对输入再次出现，保存上次结果有什么作用？",
+        "同样提前算除数，为什么建表和移出循环得到了相反结果？"
+      ],
+      "aiNarrative": "直角三角形的两条直角边刚刚报过，何必再算一回斜边？小程序记住上回的两个数和答案。相同的一对输入再次出现时，可以使用保存的结果。书里计时还特地交代，每存一次能用上两回。\n\n另一个例子把分期付款算式里跟本金无关的除数抽了出来。利率和月数各有六十一种选择，先算好存进表。书里那套 Python 环境原来花 3.86 秒，改查表反倒花了 4.63 秒。\n\n换一批条件，整批用同一利率、同一期限，只需在进循环前算一回除数，时间从 5.00 秒降到 1.69 秒。两批的起点各不相同。该问的是眼前这批数据里，究竟有多少东西能共用。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第27章 · 五个人变十个，多出多少条线",
+      "keySentences": [
+        "五人有十条可能联系，十人有四十五条。",
+        "少数大项目占项目数和占程序员人数的比例可以不同。",
+        "规模变大时，架构、集成和系统测试的工时可能增长得更快。"
+      ],
+      "keywords": [
+        "项目规模",
+        "沟通",
+        "需求",
+        "架构",
+        "集成"
+      ],
+      "inspectionQuestions": [
+        "同事从五个增到十个，两两之间的连线为什么多了三十五条？",
+        "最大的那一档项目到底占十分之一，还是占一半？"
+      ],
+      "aiNarrative": "作者举例，五个人两两之间有十条可能的联系；十个人则有四十五条。谁也没说每天得开四十五场会。不过同一项决定要是靠口头传，想想得重复几次，就明白写下来给人看有什么好处了。\n\n后面两张表像是各执一词。最大的一档只占十分之一，怎么又能占到一半？前一张数项目，后一张数做这些项目的程序员。少数大项目聚了很多人，两边的粗估可以同时说得通。\n\n程序长大，写代码的工时也会涨。可架构、集成、系统测试等工作有可能涨得更快。书里比较不同规模时，还有一笔把架构和需求放在一起算。把小项目的行数乘十就照样排工期，连该往哪儿多派人都会猜错。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第28章 · 估算怎么越算越大",
+      "keySentences": [
+        "两种独立估算法有助于核对初次细算的结果。",
+        "比较功能提议时，要把评审、重测和文档更新计入变更成本。",
+        "把两小时、两天和两周能交付的版本摆在一起，有助于讨论取舍。"
+      ],
+      "keywords": [
+        "估算",
+        "配置管理",
+        "变更成本",
+        "进度",
+        "工作环境"
+      ],
+      "inspectionQuestions": [
+        "第一次细算的结果让麦康奈尔吃惊，他为什么还要换种办法再估一次？",
+        "项目做了四分之一就顺手添功能，等做到一半可能错过什么？"
+      ],
+      "aiNarrative": "麦康奈尔原以为《代码大全》初版的工作量小得多。分开细算，结果却大得惊人。他换一种方法重新估计，两次结果相去不远，于是按这份依据重做了计划。\n\n一个项目刚做了四分之一，有人提了个顺手就能加的小功能。做到一半，另一个点子好上十倍，工期却已经落后。要是早些把提议攒起来一起挑，连改说明、再测试的时间也算进去，当初那点顺手还值不值？\n\n碰上可做可不做的功能，作者还有一种问法。给你两小时，能做成什么样？给两天呢？再给两周，多出来的部分到底有没有人想要？把能交到人手里的东西摆在一起，讨价还价就有了依据。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第29章 · 十七日还好好的",
+      "keySentences": [
+        "球场施工事故提醒人们考虑建造中间阶段的稳定性。",
+        "增量接入功能能缩小新问题的排查范围，也便于演示进度。",
+        "构建成功之后仍要用冒烟测试走一遍主要功能。"
+      ],
+      "keywords": [
+        "增量集成",
+        "桩程序",
+        "驱动程序",
+        "每日构建",
+        "冒烟测试"
+      ],
+      "inspectionQuestions": [
+        "这场施工事故提醒我们，建造过程中也要考虑什么风险？",
+        "十七日能用的功能十八日坏了，先查哪几处？"
+      ],
+      "aiNarrative": "华盛顿大学的球场在扩建中坍塌。麦康奈尔拿照片提醒读者，哪怕按图盖到最后能站住，也得想想盖到一半时靠什么撑着。软件也有这样的半成品。所有人都说自己写完了九成九，拼起来却没人知道哪里出了错。\n\n试着先从菜单走通一个功能，沿途需要的几层一个个接上，再向两旁展开。开发者也就能当着顾客的面，演示哪一半已经能用了。新加一块出了问题，也有个起点，先看看这块和它刚接上的几个地方。\n\n十七日的版本好好的，十八日忽然坏了，先查这两回构建之间改过的东西。前提是每天都真试过。只编译、链接完还不知道，得让一套跟着系统长大的冒烟测试把主要功能走一遍，才好交给人细测。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第30章 · 五个小时的两种花法",
+      "keySentences": [
+        "编写与运行工具首次花费总时长，可能和手工工作相同。",
+        "选择性重编依赖准确的依赖关系记录，也要计算维护记录的成本。",
+        "用另一种途径算出预期结果，可以帮助判断哪边出了错。"
+      ],
+      "keywords": [
+        "工具",
+        "依赖关系",
+        "重建",
+        "文件比较",
+        "独立核算"
+      ],
+      "inspectionQuestions": [
+        "花四小时四十五分写工具，再跑十五分钟，头一回省了多少？",
+        "二百五十份源文件中需要重编多少份？这个判断依赖什么前提？"
+      ],
+      "aiNarrative": "给程序员五小时，要他慢悠悠地手工做完一件事，或者忙四小时四十五分写个工具，再用十五分钟跑完。作者打趣说，多半人会选后一种。头一回两边刚好打平。若明天又来几百个要逐个核对的费率呢？\n\n有家保险公司手算一个要几分钟，另写的小程序几秒就能算出一个，用它逐项核对容易多了。碰到正式程序报出的数有出入，手里便有一份独立算出的答案可供追查。\n\n轮到编译，二百五十份源文件中只有五份用到改过的头文件。关系记得全，工具就只重编这五份。偏偏当年的 Word 团队整理过文件之后，报告从头重建约十三分钟，比细查一遍依赖还快。光数省了几份，容易漏算查清该省哪几份的时间。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第31章 · 眼睛多看见了一对括号",
+      "keySentences": [
+        "程序的外观应当跟执行时的结构相符。",
+        "空格不会改变运算优先级，却可能误导读者。",
+        "按任务分组并留出空行，能显示内容何时换了话题。"
+      ],
+      "keywords": [
+        "布局",
+        "缩进",
+        "运算顺序",
+        "空行",
+        "大括号"
+      ],
+      "inspectionQuestions": [
+        "三行交换语句缩进一样，循环到底管了几行？",
+        "怎样挪几个空格，就能让人把十八看成六十三？"
+      ],
+      "aiNarrative": "循环下面齐齐整整缩进去三行，正好是交换两个值的三步。你大概已经在心里把交换做完了，眼睛还替程序补全了一对大括号。可编译器只认写在纸上的东西，循环里其实只有第一行，后两行都在外面。\n\n再试一道口算。3+4 * 2+7，眼睛顺着空格分组，先算三加四和二加七，再相乘，得六十三。照程序的规矩，先做中间的乘法，加完两头，答案是十八。空格不改变运算优先级，却可能让读者误判表达式的结构。\n\n给窗口设颜色和标题，给光标定闪烁频率，把等号全排齐，还容易让人以为这是一件事。若各句之间没有先后约束，就各归各位，中间空一行。读者扫过去，什么时候换了话题，纸面上就看得出来。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第31章 · 多写三个字母，要挪动几行",
+      "keySentences": [
+        "函数名自占一行，参数的缩进就不受名字长短影响。",
+        "表达式里挤了几个动作，分行有助于核对次序。",
+        "类与类之间的分隔可以比相邻方法之间醒目些。"
+      ],
+      "keywords": [
+        "续行",
+        "固定缩进",
+        "副作用",
+        "声明",
+        "类布局"
+      ],
+      "inspectionQuestions": [
+        "ReadEmployeeData 添了个 New，另四行怎么也要跟着动？",
+        "把那句眼熟的复制代码拆开，才看出它从哪个字符抄起？"
+      ],
+      "aiNarrative": "ReadEmployeeData 改名叫 ReadNewEmployeeData，多了三个字母。头一个参数被推到右边，下面四个跟它排齐的也得往右搬。要是函数名独占一行，参数按固定宽度缩进，改名只须动一行。麦康奈尔连初版提倡的对齐赋值号也收回了。\n\n另一处改排版更有意思。那句短小的 C 字符串复制代码看着眼熟，拆开后却发现，两个指针都先往前走了一步，然后才开始抄。第一个字符就这么给跳过了。两种写法犯的是同一个错，分行才让人瞧见。\n\n从整体结构来说，给最大值和最小值函数各围满星号，类名也照样围一圈，读者反而难以分辨大标题。留出不同大小的空隙，就能把换了个方法和换了个类分清。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第32章 · 一眼看出在筛质数，然后试试四",
+      "keySentences": [
+        "好名字可以让一段程序的来意显露出来。",
+        "改写前后还得核对边界条件。",
+        "注释和程序说法有出入时，两边都可能有错。"
+      ],
+      "keywords": [
+        "自说明代码",
+        "命名",
+        "筛法",
+        "注释",
+        "走查"
+      ],
+      "inspectionQuestions": [
+        "meetsCriteria 改叫 isPrime，读者一下子知道了什么？",
+        "上限取四，两段代码会把四筛掉吗？"
+      ],
+      "aiNarrative": "两段 Java 都没写注释。第一段只问是否符合条件，至于什么条件，读者得一路猜。第二段把 meetsCriteria 换成 isPrime，几处短名字也交代出候选数、因子和倍数。原来是在筛质数。\n\n当候选数为四时，两段程序的结果不同。前一段把上限的一半也算在因子范围内，轮到二会划掉四。后一段只取严格小于一半的因子，刚要从二起步就得停，四竟留在质数里。名字帮人认出了来意，等号还得另外看。\n\n书里虚构的站会上，苏格拉底听众人争论注释好坏。替别人维护了三年代码的伊斯墨涅只想从几百行里找到要动的那两行。她说注释和程序要是吵起来，两边都可能出错。这个例子也提醒人注意注释与程序是否一致。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第32章 · 半夜读到一句纪念贝多芬",
+      "keySentences": [
+        "变量名里写明单位，能帮人发现不该直接相赋的量。",
+        "函数说明应交代调用者必须遵守的前提。",
+        "为外部库绕路时，宜记下将来检查这条路是否还需要的依据。"
+      ],
+      "keywords": [
+        "设计理由",
+        "计量单位",
+        "接口说明",
+        "变通办法",
+        "交叉引用"
+      ],
+      "inspectionQuestions": [
+        "十六进制的 723 和贝多芬有什么关系？",
+        "参数传 499 或 501 都好好的，为什么偏偏要给 500 留条注释？"
+      ],
+      "aiNarrative": "半夜被叫起来修程序，翻了好一阵，只见到一句纪念贝多芬的注释。几个月后开会才弄明白，那里的十六进制 723 换成十进制恰好是 1827，贝多芬去世的年份。至于程序为什么非用这个数，半个字也没留下。\n\n再看作者假想的一个库。调用 WriteData，第三个参数传 499、501 都行，偏偏 500 会出错。为了这个数单独绕个弯，得把缘故留下。否则下回遇上一位热心整理程序的同事，很可能顺手把这段怪写法删了。\n\n也有些说明挪进名字里更管用。着陆高度交给距离，看起来没什么。等到名字一边带上英尺，一边带上米，那条赋值语句突然变得很可疑。一个好名字能让人停下来问，换算那一步谁做了？",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第33章 · 伯特没说出口的加班",
+      "keySentences": [
+        "经理要决定是否值得做，程序员得说清照此做的代价。",
+        "伯特的压缩计划依赖削减培训和休假，还隐含加班。",
+        "作者以过度延长工作时间的例子提醒读者留意返工。"
+      ],
+      "keywords": [
+        "诚实",
+        "估算",
+        "谦逊",
+        "习惯",
+        "好奇心"
+      ],
+      "inspectionQuestions": [
+        "八人六个月变成六人四个月，伯特把哪些事情藏在心里没说？",
+        "下午两点还意犹未尽，多写三小时可能欠下几天的账？"
+      ],
+      "aiNarrative": "新数据库产品要八个人做六个月。经理听了，希望六个人四个月交差。伯特心里飞快地减掉培训，削去休假，再填进一串加班，终于答应下来。经理很满意，临走又补了一句，预算里没钱加班。\n\n麦康奈尔把这段对话放在诚实一节。伯特若把心里的算式念出来，两人本来可以商量少做哪几样，或者分几次交。现在他们点头同意的明明是两个计划，却连数字都一模一样。\n\n对自己的精力，人也会这样打算盘。书里那位从早八点到下午两点写得又快又好，再撑到五点，余下一周却都花在修后三小时的代码上。作者建议编译之前仔细读一遍刚写的代码。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第34章 · 从栈顶拿出来的是谁",
+      "keySentences": [
+        "在业务层使用领域词汇，可以减少读者反复翻译底层操作的负担。",
+        "单独测试一个类需要拉来许多依赖时，值得检查职责与耦合。",
+        "比较几种设计并排除不合适的方案也有收获。"
+      ],
+      "keywords": [
+        "复杂性",
+        "抽象层次",
+        "问题领域",
+        "警讯",
+        "试验"
+      ],
+      "inspectionQuestions": [
+        "上层只要最近那名雇员，为什么每回都得自己想起栈顶？",
+        "单独测不了一个类，除了抱怨测试麻烦还值得查什么？"
+      ],
+      "aiNarrative": "只想找最近那名雇员，读到的却是从栈顶弹出一项。熟手当然译得过来。可等眼睛移到下一行，又得想想 i 是账户的下标还是客户的下标。脑子忙着做这些翻译，留给手头事情的位置就不多了。\n\n麦康奈尔把程序的表达从机器、系统和语言，逐层推向实现所用的数据结构、业务概念，再到用户能够识别的活动。负责存储的代码可以使用栈；调用它的业务层则可以用“获取最近的雇员”表达意图，不必反复暴露弹栈细节。\n\n有些麻烦会替人指路。想单测一个类，非得拉来一大群同伴，也许是它知道的事太多。另一个试验是画出三种可能的架构草图；排除不合适的方案也能增进对问题的理解。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第35章 · 经理桌上又多了一本书",
+      "keySentences": [
+        "工具手册可能只陪伴一个项目，有些书中的方法则能长期使用。",
+        "作者提到自己常用从《编程珠玑》学来的东西。",
+        "书里的进修次序是当年一家公司供导师调整的安排。"
+      ],
+      "keywords": [
+        "专业阅读",
+        "工具手册",
+        "期刊",
+        "导师",
+        "阅读计划"
+      ],
+      "inspectionQuestions": [
+        "为什么有人劝经理把读完的书留在桌上，少一本补一本？",
+        "同一本书，怎样才能从培训清单走到程序员每天手头的活儿里？"
+      ],
+      "aiNarrative": "一九七二年，韦斯评论温伯格的《程序开发心理学》，给经理出了个主意。自己读完，往桌上一放。谁拿走了，就再摆一本。补到什么时候？补到大伙儿差不多都有得读。光靠发一张必读书单，很难有这个笑话里的诱惑力。\n\n工具手册可能只陪你做完一个项目。有的书却能让人用上好多年。麦康奈尔说，几乎每个动手写程序的日子里，他都会用到从《编程珠玑》里学来的东西。推荐期刊时他也没忘了交代，自己当过其中一份的主编。\n\n在 Construx 当年的阅读计划中，本书也在开头五本之内。往后还有配置、测试、需求、架构、重构和度量。导师能按人调次序，把读到的内容配上培训和手头的实践。读完一本，正好拿去试一件事。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "书目与索引 · 一条结论背后的线索",
+      "keySentences": [
+        "工期研究的资料有转引，不能把书目中的每项都当作作者亲自完成的研究。",
+        "索引把循环、注释和重构等散在各章的讨论联系起来。",
+        "作者简介介绍的是本版出版时的经历。"
+      ],
+      "keywords": [
+        "参考文献",
+        "转引",
+        "索引",
+        "软件构建",
+        "作者经历"
+      ],
+      "inspectionQuestions": [
+        "书中的 Bairdain 研究经过谁转述，为什么要区分原始资料与转述？",
+        "索引如何把同一个主题在不同场景下的讨论联系起来？"
+      ],
+      "aiNarrative": "一张工期表背后，可能不止一份资料。书目中，Bairdain 的一项研究标为未发表，书中通过 Boehm 的著作转述它。这样的线索让人知道，表里的结论经过了怎样的传递，也提醒人区分原始研究与后来的概括。\n\n书目还列出迪杰斯特拉在不同年份写的文章，其中一篇引出了关于跳转的讨论，后来又有读者来信接着争论。资料不是一张孤零零的名单：一次论述可能带来反驳、回应和更多问题。\n\n索引则把散在各处的同一件事连起来。循环不只涉及怎样结束，还牵涉下标命名、边界差一和空语句；注释的讨论也从伪代码延伸到应该解释什么。它们在不同问题里反复出现，正好显出软件构建中各项决定彼此牵连。\n\n本版作者简介写到，麦康奈尔当时在 Construx 从事软件工程实践，也参与 SWEBOK 的软件构建知识领域，并曾开发估算软件。这些是出版时的履历，并不说明他现在的职务。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

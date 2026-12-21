@@ -1,0 +1,5 @@
+# 《可持续能源：不说废话》前言与参考部分补核
+
+2026-12-19 经 Ego Lite 核作者在线版前言 https://www.withouthotair.com/c0/preface.shtml 、参考 I https://www.withouthotair.com/cI/page_328.shtml 起、J https://www.withouthotair.com/cJ/page_338.shtml 、K https://www.withouthotair.com/cK/page_342.shtml 及 L https://www.withouthotair.com/cL/page_370.shtml 和 https://www.withouthotair.com/cL/page_371.shtml 。前言全文重读：麦凯希望用可比较数字代替选择性夸大数字的能源争论，并说明其开放阅读和许可。I–L 依既有 `sustainable-energy-without-hot-air.progress.json` 及 `sustainable-energy-without-hot-air.reading.txt` 全文与图像阅读记录，本次重核各节代表性文字、图题和 L 两张图的页面标题及链接；本次不是逐条重算表格或重新目视全部图像。此前记录说明 I 的4幅、J 的3幅、K 的5幅及 L 的两图已查看；未逐项核实原始数据或与纸本比较。
+
+I 涵盖能量/功率和单位换算、家庭电力概念的边界、燃料及温室气体数据和历史关联图；J 人口面积对数图和2005表；K 英国历史能源、需求和当时对电站关闭的预测；L 是功率及碳换算图。新增五语前言、参考 I、合并参考 J–L 三单元；J–L 属清晰标记的阅读分组，非原作者合并章节。五语由40增至43，新增单元3关键词、2问题、3要点、三段结构检查通过。2005人口、2004–06英国数据及对未来关闭的预测均是历史资料，不作为现况或事后实测。原作者网站前言声明多数材料为 CC BY-NC-SA 2.0 UK England & Wales，漫画及标明摄影师的照片不包含在此许可内；实际改编再发布及适用条款需另核。新增为独立概述、不复制其图像。未下载原书；未独立母语审校；未改书级导读或共享索引。遵 ste80-humanizer 去套话并保留数量、边界和年代（§1–§5、S1、S2、S9）。

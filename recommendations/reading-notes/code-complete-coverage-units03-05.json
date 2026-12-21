@@ -1,0 +1,342 @@
+{
+  "zh-Hans": {
+    "3": {
+      "chapterTitle": "第2章 · 菲多有门牌，没门",
+      "keySentences": [
+        "启发法给人寻找答案的方向。",
+        "按增量做事可以从能运行的简版开始。",
+        "规模一变，事先该定下的细节也会变。"
+      ],
+      "keywords": [
+        "比喻",
+        "启发法",
+        "增量开发",
+        "软件架构",
+        "改动成本"
+      ],
+      "inspectionQuestions": [
+        "把交付软件想成寄出一封信，会把哪段工作忘了？",
+        "一堵墙只挪六英寸，为什么先得问它托着什么？"
+      ],
+      "aiNarrative": "狗窝钉得像模像样，连菲多的名牌都挂好了，可狗从哪儿进去？再想想一栋标着尺寸的房屋，玩笑就有了分量。小木屋少留个门还能补，高楼的墙要挪六英寸，先得知道楼上是不是靠它撑着。\n\n“写程序”也自带一个比喻。写封信，涂涂改改寄出去就算完事。软件头回交到别人手里，往后却可能还有大半的活儿。要是觉得它会像地里的庄稼一样自己长好，就更容易忘了自己还得动手。\n\n养珍珠倒能提醒人一层层来。先让一个空架子跑得动，接上真的输入，再换掉临时的输出。每添一层，手里就有一份可以试用的东西。至于哪些决定等得起，还可以回到盖房子的说法。住户晚些挑地毯没关系，承重墙可得早些问清。\n\n算法像写清每个转弯的路线，按步骤走到目的地；启发法更像凭回信地址进城打听，它提供寻找方向，却不保证一定找到答案。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "4": {
+      "chapterTitle": "第3章 · 动工前，先算哪一笔账",
+      "keySentences": [
+        "先把困扰说清楚，解法才有得选。",
+        "用户签过字，需求仍会随了解加深而改变。",
+        "书里的费用表用假设金额比较几种安排。"
+      ],
+      "keywords": [
+        "问题定义",
+        "需求",
+        "迭代",
+        "返工",
+        "分段交付"
+      ],
+      "inspectionQuestions": [
+        "只想知道全年利润，为什么有人会接到开发年报程序的任务？",
+        "分五次返工，怎么还会比最后返一次更贵？"
+      ],
+      "aiNarrative": "四张季报都在桌上，老板想知道全年利润。接下来，可以请程序员做张年报，也可以请秘书拿计算器用一分钟加四个数。只要问题一开头就写成“开发年报程序”，第二个办法准没机会露面。\n\n急着开工也有人情上的缘故。麦康奈尔记得一位将军巡视上百人的办公室，好不容易才找着一个坐在电脑前忙活的人。那人在摆弄文档排版工具，同伴们正在访谈、画设计图。谁看起来更像在干活？\n\n表里五段工作各十万美元。省了准备，迭代方案每段返工七万五，合计八十七万五。换到另一张表，准备做足的顺序方案到末尾才返工一次，总共六十万。两张表里项目的起价一样，动工前漏问的那些话，分五次补也未必便宜。 这些数字是书中的假设演算，用来比较准备和返工的代价。\n\n需求文件签过字，理解也不会就此停止。用户可能在工作中发现新需要，因此还得讨论变更的价值和成本。 检查需求时，还得问清输入从哪里来、需要多准确、多久更新，以及响应时间怎样测量。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "5": {
+      "chapterTitle": "第3章 · 祖母的锅有多大",
+      "keySentences": [
+        "说明当初的限制，维护者才能判断限制是否还在。",
+        "架构要交代各部分如何协作。",
+        "为易变的数据留出调整余地，可以晚些做决定。"
+      ],
+      "keywords": [
+        "架构",
+        "设计理由",
+        "同步",
+        "文件格式",
+        "推迟决策"
+      ],
+      "inspectionQuestions": [
+        "传家的食谱为何总要切掉肉的两头？",
+        "客户资料最多能旧三十秒，这句话给设计者留下什么问题？"
+      ],
+      "aiNarrative": "贝丝问阿卜杜勒，照家传食谱炖肉，为什么总得先把肉的两头切掉？一路问到祖母，原来她当年的锅没那么大。换了几代人的锅，菜谱传下来，那两刀还照切不误。\n\n一份架构说明写明客户编号按顺序查，这跟只把切肉的步骤记下来差不多。当时为什么没用哈希表？以后接手的人若知道做决定时考虑了什么，手里的客户名单长到原先的好几倍，才有依据决定要不要重选。\n\n再看一句看似爽快的承诺，客户资料至多落后三十秒。谁负责更新，各处怎样跟上，哪一刻算起？这些问题关系到几组人能不能分头做事。有些细节倒可以等。输入文件明知还要变，先给格式留个版本号，以后就有办法把新旧两种分开。 架构还应交代正常和极端负载下的资源需求、错误如何处理，以及接口变化时怎样隔离受影响的部分。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "3": {
+      "chapterTitle": "Chapter 2 · Fido Has a Nameplate. Where’s the Door?",
+      "keySentences": [
+        "A heuristic points to a way of looking for an answer.",
+        "An incremental system can begin as a shell that runs.",
+        "The scale of a job affects how much to settle in advance."
+      ],
+      "keywords": [
+        "metaphor",
+        "heuristic",
+        "incremental development",
+        "architecture",
+        "cost of change"
+      ],
+      "inspectionQuestions": [
+        "What work disappears if shipping software feels like mailing a letter?",
+        "Why ask what a wall supports before moving it just six inches?"
+      ],
+      "aiNarrative": "The doghouse looks quite presentable, right down to Fido’s name on the front. Except there’s no entrance. Imagine a house with carefully specified dimensions and the joke takes on some weight. You can cut a door in a kennel. Before shifting a wall six inches in a house, you’d want to know what rests on it.\n\nEven the phrase “writing software” carries a suggestion. A letter goes through drafts, goes into the mail, and you’re done. A program may still have most of its working life ahead of it when the first copy goes out.\n\nA pearl offers a different idea. Start with a shell of a program that runs, bring in real input, then replace the temporary output. Each addition leaves you something to try. For decisions that can wait, go back to the house. There’s still time to choose the carpet long after you need to know which walls carry weight.\n\nAn algorithm resembles directions that specify every turn; a heuristic is closer to asking your way using a return address. It guides the search without guaranteeing an answer.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "4": {
+      "chapterTitle": "Chapter 3 · The Price of Asking Too Late",
+      "keySentences": [
+        "A description of the trouble leaves room to choose a remedy.",
+        "People keep learning what they need after they sign off.",
+        "The costs in the comparison are hypothetical."
+      ],
+      "keywords": [
+        "problem definition",
+        "requirements",
+        "iteration",
+        "rework",
+        "staged delivery"
+      ],
+      "inspectionQuestions": [
+        "Who needs an annual reporting program when the four quarterly profits are already on the desk?",
+        "How can five rounds of rework cost more than one at the end?"
+      ],
+      "aiNarrative": "Four quarterly reports are on the desk. The boss wants the year’s profit. A programmer could build an annual reporting feature. A secretary with a calculator might add four numbers in a minute. Start the job description with “build an annual reporting feature” and the second candidate is out of the running.\n\nPeople can also feel pressure to start coding immediately. McConnell remembers a general touring an office of a hundred people and finally spotting someone busy at a computer. That engineer was working on a document formatting tool. Colleagues were interviewing people and sketching designs. Who looked busy?\n\nIn the tables, five stages cost $100,000 apiece before rework. Skimp on preparation, add $75,000 per iteration in rework, and the job costs $875,000. In the other table a well-prepared sequential project, with rework at the end, totals $600,000. Missing the right question early can be expensive even in installments. These figures are a hypothetical calculation in the book, used to compare preparation and rework.\n\nA signed requirements document does not freeze understanding. Users can discover new needs as work proceeds, so changes still require discussion of their cost and value. A requirements check also asks where inputs come from, how accurate and frequent they must be, and how response time will be measured.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "5": {
+      "chapterTitle": "Chapter 3 · How Big Was Grandma’s Pot?",
+      "keySentences": [
+        "Knowing an old constraint helps a maintainer decide whether it still applies.",
+        "Architecture describes how separate pieces cooperate.",
+        "A little provision for change can buy time for a later decision."
+      ],
+      "keywords": [
+        "architecture",
+        "design rationale",
+        "synchronization",
+        "file format",
+        "deferred decisions"
+      ],
+      "inspectionQuestions": [
+        "Why did the family recipe call for cutting both ends off the roast?",
+        "Who has work to do if customer data may be at most thirty seconds out of date?"
+      ],
+      "aiNarrative": "Beth asks Abdul why the family recipe calls for cutting both ends off the roast. They trace the instruction back to Grandma. Her pot was too small. Several generations of cookware later, people are still making those two cuts.\n\nAn architecture document might specify a sequential search through customer numbers. That’s about as helpful as writing down the cuts. Why did the designer pass up a hash table? Someone looking at a customer list several times its old size would appreciate knowing what went into that decision.\n\nNow consider a crisp promise that customer information will never be more than thirty seconds out of date. Who updates it? How do the other copies catch up? When does the clock start? Teams working separately need answers. Some choices can wait. If an input format is likely to change, a version number gives a future reader a way to tell two generations of files apart. The architecture should also address resources under normal and extreme loads, error handling, and how interfaces isolate parts from change.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "3": {
+      "chapterTitle": "第2章 · ファイドの表札はある。入り口は？",
+      "keySentences": [
+        "ヒューリスティックは答えを探す方向を教えてくれる。",
+        "段階的に作るなら、動く骨組みから始められる。",
+        "規模によって前もって決めておくべきことも違ってくる。"
+      ],
+      "keywords": [
+        "比喩",
+        "ヒューリスティック",
+        "インクリメンタル開発",
+        "アーキテクチャ",
+        "変更コスト"
+      ],
+      "inspectionQuestions": [
+        "出荷を手紙の投函にたとえると、どの仕事が見えなくなるか？",
+        "壁をわずか6インチ動かすのに、上に何が載っているか聞くのはなぜか？"
+      ],
+      "aiNarrative": "犬小屋は立派にできた。ファイドの表札もかかっている。ところで犬はどこから入るのだろう。寸法を細かく決めた住宅を思い浮かべると、笑ってばかりもいられなくなる。犬小屋に入り口を切り抜くくらいなら何とかなる。家の壁を6インチずらすとなれば、まず何を支えている壁か知りたい。\n\nプログラムを「書く」という言い方にもたとえが潜んでいる。手紙なら下書きに手を入れて投函すればおしまい。ソフトウェアは初めて人手に渡った時点で、まだ仕事の大半が残っているかもしれない。\n\n真珠なら一層ずつ厚みを増していく。まず動く骨組みを作り、本物の入力をつなぎ、仮の出力を取り替える。一段進むたびに試せるものがある。後で決めてよいことを探すなら、また家に戻ろう。じゅうたんを選ぶのは壁のずっと後でいい。\n\nアルゴリズムは曲がる場所を一つずつ記した道順に似ています。ヒューリスティックは住所を頼りに道を尋ねる方法に近く、探す方向を示しても答えは保証しません。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "4": {
+      "chapterTitle": "第3章 · 聞きそびれた一言の値段",
+      "keySentences": [
+        "困っていることを先に書けば、解決法を選ぶ余地が残る。",
+        "署名した後も使い手の理解は深まる。",
+        "表の金額は比較のための仮の数字だ。"
+      ],
+      "keywords": [
+        "問題定義",
+        "要求",
+        "反復",
+        "手戻り",
+        "段階的な納入"
+      ],
+      "inspectionQuestions": [
+        "四半期ごとの利益が手元にある人に、年次報告プログラムは必要か？",
+        "五回に分けた手戻りが最後の一回より高くつくのはどんなときか？"
+      ],
+      "aiNarrative": "四半期ごとの報告書が四冊、机に載っている。上司が知りたいのは年間の利益。年次報告の機能を作る手もあるし、秘書が電卓で四つの数字を足せば一分で済むかもしれない。最初に「年次報告プログラムを開発する」と書いてしまえば、後の案は出番を失う。\n\n早くコードを書きたくなる事情もある。百人の職場を視察した将軍がようやく一人、パソコンに向かって忙しそうな人を見つけた。文書の書式を整えるツールをいじっていたのだ。ほかの人は聞き取りや設計の下書きの最中だった。働いているように見えたのは誰だろう。\n\n表では五段階に各10万ドル。準備を省いて反復のたびに7万5千ドルの手戻りが出ると総額87万5千ドル。もう一つの表で準備をした順次開発は、最後の手戻り込みで60万ドル。聞きそびれたことは分割払いでも高くつく。 これらは準備と手戻りの費用を比べるための、本の中の仮定に基づく試算だ。\n\n要求書に署名しても理解は固定されない。作業中に使い手が新しい必要に気づくことがあり、変更の価値と費用を話し合う必要がある。 要求を確かめるときは、入力元、必要な精度と頻度、応答時間の測り方も確認します。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "5": {
+      "chapterTitle": "第3章 · おばあさんの鍋の大きさ",
+      "keySentences": [
+        "当初の制約がわかれば、今も有効かどうかを判断できる。",
+        "各部分の連携の仕方も設計に含まれる。",
+        "変わりそうな部分に余地を作っておくと、決定を後に回せる。"
+      ],
+      "keywords": [
+        "アーキテクチャ",
+        "設計の根拠",
+        "同期",
+        "ファイル形式",
+        "決定の時期"
+      ],
+      "inspectionQuestions": [
+        "代々伝わるレシピでは、なぜ肉の両端を切り落とすのか？",
+        "顧客情報の遅れを30秒以内に収めるには、誰が何を決める必要があるか？"
+      ],
+      "aiNarrative": "ベスがアブドゥルに聞く。家に伝わるレシピで肉を煮込むとき、なぜいつも両端を切り落とすのか。おばあさんまでたどって、ようやくわかった。当時の鍋に入らなかったのだ。鍋が何代替わっても、包丁を二度入れる手間は残った。\n\n顧客番号は順に探す、とだけ設計書にあっても、肉の切り方だけが伝わったのとよく似ている。どうしてハッシュテーブルを見送ったのか。名簿が何倍にも長くなった今、選び直す人には当時の理由がありがたい。\n\n顧客情報の遅れは最長30秒とする。すっきりした約束だ。では誰が更新し、ほかの場所にある写しはどう追いつき、どこから時計を回すのか。分担して作るには答えが要る。待てることもある。入力の形式が変わりそうなら、版番号を入れる場所を作っておけば、後から新旧を見分けられる。 アーキテクチャでは通常時と極端な負荷で必要な資源、エラーへの対処、変更の影響を分けるインターフェースも検討します。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "3": {
+      "chapterTitle": "2장 · 파이도 문패는 있는데 문은 어디 있지?",
+      "keySentences": [
+        "발견법은 답을 찾아 나설 방향을 알려 준다.",
+        "조금씩 키우는 프로그램은 일단 돌릴 수 있는 뼈대부터 만들 수 있다.",
+        "규모에 따라 미리 정해 둘 일도 달라진다."
+      ],
+      "keywords": [
+        "비유",
+        "발견법",
+        "점진적 개발",
+        "아키텍처",
+        "변경 비용"
+      ],
+      "inspectionQuestions": [
+        "제품을 내보내는 일을 편지를 부치는 데 비유하면 어떤 일이 빠질까?",
+        "벽을 겨우 6인치 옮기는데 그 위에 뭐가 얹혔는지부터 묻는 이유는 뭘까?"
+      ],
+      "aiNarrative": "개집은 그럴싸하다. 파이도라는 이름이 적힌 문패까지 달려 있다. 그런데 개는 어디로 들어갈까? 치수를 꼼꼼히 정한 주택을 떠올리면 웃고만 있기도 어렵다. 개집에야 뒤늦게 문 하나 뚫으면 그만이다. 집 안의 벽을 6인치만 옮겨도 그 벽이 위층을 떠받치고 있는지 먼저 알아야 한다.\n\n프로그램을 ‘쓴다’는 말에도 비유가 숨어 있다. 편지는 초고를 고쳐 우체통에 넣으면 일단 끝이다. 소프트웨어는 처음 남의 손에 건너간 시점에 아직 할 일의 절반 이상이 남아 있을 수도 있다.\n\n진주는 한 겹씩 두꺼워진다. 먼저 돌아가는 뼈대를 만들고 실제 입력을 연결한 뒤 임시로 마련한 출력을 바꿔 끼운다. 한 겹 늘 때마다 시험해 볼 게 생긴다. 나중에 결정해도 좋은 일을 찾으려면 다시 집으로 돌아가자. 바닥에 깔 카펫은 벽 자리를 정하고도 한참 뒤에 고를 수 있다.\n\n알고리즘은 어느 길목에서 꺾을지 하나씩 적은 길 안내와 비슷합니다. 휴리스틱은 주소를 들고 길을 물으며 찾는 방식에 가까워서 방향은 주지만 답을 보장하지는 않습니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "4": {
+      "chapterTitle": "3장 · 뒤늦게 물어본 대가",
+      "keySentences": [
+        "겪고 있는 어려움을 먼저 적으면 해결책을 고를 여지가 생긴다.",
+        "서명한 뒤에도 사용자는 무엇이 필요한지 새롭게 알아 간다.",
+        "표에 나온 액수는 비교를 위해 가정한 값이다."
+      ],
+      "keywords": [
+        "문제 정의",
+        "요구 사항",
+        "반복",
+        "재작업",
+        "단계별 인도"
+      ],
+      "inspectionQuestions": [
+        "분기별 이익이 다 나와 있는데 연간 보고서 프로그램이 꼭 필요할까?",
+        "다섯 번 나눠 고치는 비용이 마지막에 한 번 고치는 비용보다 비싸질 수 있을까?"
+      ],
+      "aiNarrative": "책상에 분기 보고서 네 권이 놓여 있다. 상사가 궁금한 건 한 해 이익이다. 프로그래머에게 연간 보고 기능을 만들어 달라고 할 수도 있고 비서가 계산기로 숫자 네 개를 1분 만에 더할 수도 있다. 일감을 처음부터 ‘연간 보고서 프로그램 개발’로 적어 놓으면 두 번째 후보는 나올 기회조차 없다.\n\n얼른 코드를 쓰고 싶은 데는 사정도 있다. 매코널이 본 한 장군은 백 명이 일하는 사무실을 돌다가 겨우 한 사람이 컴퓨터 앞에서 바쁜 모습을 봤다. 그는 문서 서식을 다듬는 도구를 만지고 있었다. 동료들은 면담과 설계 스케치에 한창이었다. 누가 일하는 것처럼 보였을까?\n\n표에서 다섯 단계는 각각 10만 달러가 든다. 준비를 생략하고 매번 7만 5천 달러씩 다시 작업하면 총 87만 5천 달러다. 다른 표에서 충분히 준비한 순차 개발은 마지막 재작업까지 60만 달러다. 일찍 물어보지 않은 대가는 나눠 내도 비싸다. 이 숫자는 준비와 재작업 비용을 비교하려고 책에서 가정한 계산이다.\n\n요구사항에 서명해도 이해가 고정되지는 않는다. 작업 중 사용자가 새 필요를 발견할 수 있으므로 변경의 비용과 가치를 다시 논의해야 한다. 요구사항을 확인할 때는 입력의 출처와 필요한 정확도, 갱신 빈도, 응답 시간의 측정 방법도 물어야 합니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "5": {
+      "chapterTitle": "3장 · 할머니 냄비는 얼마나 컸을까",
+      "keySentences": [
+        "당시의 제약을 알아야 지금도 그 제약이 있는지 판단할 수 있다.",
+        "아키텍처에는 각 부분이 협력하는 방식이 담긴다.",
+        "바뀔 가능성이 큰 곳에 여지를 두면 일부 결정은 나중에 할 수 있다."
+      ],
+      "keywords": [
+        "아키텍처",
+        "설계 근거",
+        "동기화",
+        "파일 형식",
+        "결정 시점"
+      ],
+      "inspectionQuestions": [
+        "대대로 내려온 요리법에서 고기 양끝을 잘라 내는 이유는 뭘까?",
+        "고객 정보가 늦어도 30초 안에 반영되려면 누가 무엇을 정해야 할까?"
+      ],
+      "aiNarrative": "베스가 압둘에게 묻는다. 집안에 전해 오는 요리법으로 고기를 익힐 때 왜 꼭 양끝을 잘라 내느냐고. 할머니한테까지 거슬러 올라가서야 답이 나온다. 그때는 냄비에 고기가 다 안 들어갔다. 냄비가 몇 대째 바뀌어도 두 번 칼을 대는 수고는 고스란히 남았다.\n\n설계서에 고객 번호는 순서대로 찾는다고만 쓰면 고기 자르는 순서만 물려주는 셈이다. 해시 테이블을 쓰지 않은 이유는 뭘까? 고객 명단이 몇 배로 늘어난 지금 다른 방법을 검토하는 사람에겐 그때 무얼 따졌는지가 귀한 정보다.\n\n고객 정보는 30초 안에 반영해야 한다. 간단한 약속 같다. 누가 갱신할까? 다른 곳의 사본은 어떻게 맞추고 언제부터 시간을 잴까? 나눠 일하려면 답이 필요하다. 미뤄도 되는 일도 있다. 입력 파일의 형식이 바뀔 것 같으면 버전 번호를 넣을 자리를 마련해 두자. 나중에 신구 형식을 가릴 수 있다. 아키텍처에는 정상 및 극단적인 부하에 필요한 자원, 오류 처리, 변경의 영향을 분리할 인터페이스도 고려해야 합니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "3": {
+      "chapterTitle": "अध्याय 2 · फ़ाइडो की तख़्ती तो है, दरवाज़ा कहाँ है",
+      "keySentences": [
+        "खोज का एक संकेत जवाब ढूँढ़ने की दिशा दे सकता है।",
+        "थोड़ा-थोड़ा बनाते हुए पहले चलने लायक ढाँचा खड़ा कर सकते हैं।",
+        "काम का आकार बदलने पर पहले तय करने वाली बातें भी बदलती हैं।"
+      ],
+      "keywords": [
+        "उपमा",
+        "खोज का संकेत",
+        "क्रमिक विकास",
+        "सॉफ़्टवेयर का ढाँचा",
+        "बदलाव की लागत"
+      ],
+      "inspectionQuestions": [
+        "सॉफ़्टवेयर सौंपने को चिट्ठी भेजना मानें तो कौन सा काम भूल जाएँगे?",
+        "दीवार छह इंच ही खिसकानी है, फिर उस पर टिका क्या है यह क्यों पूछें?"
+      ],
+      "aiNarrative": "कुत्ते का घर बढ़िया बना है। फ़ाइडो के नाम की तख़्ती भी लग गई। बस, कुत्ता अंदर कहाँ से जाए? अब बारीक नाप वाले मकान की कल्पना करें। हँसी ज़रा कम आती है। कुत्ते के घर में बाद में भी दरवाज़ा काट लेंगे। मकान की दीवार छह इंच खिसकाने से पहले पूछेंगे कि ऊपर की मंज़िल कहीं उसी पर तो नहीं टिकी।\n\nप्रोग्राम ‘लिखने’ में भी एक तुलना छिपी है। चिट्ठी लिखी, काटी-छाँटी, डाक में डाली और छुट्टी। सॉफ़्टवेयर पहली बार किसी को सौंपते समय आधे से ज़्यादा काम अभी बाक़ी हो सकता है।\n\nमोती में एक-एक परत जुड़ती है। पहले चलने लायक ढाँचा बनाइए। फिर असली इनपुट जोड़िए, अस्थायी नतीजों की जगह असली लगाइए। हर परत के बाद कुछ आज़माने को है। कौन सी बात बाद तक टले, इसके लिए फिर मकान पर लौटें। दीवारें तय होने के बहुत बाद तक भी क़ालीन चुन सकते हैं।\n\nएल्गोरिदम हर मोड़ बताने वाले रास्ते जैसा है। ह्यूरिस्टिक पते के सहारे लोगों से रास्ता पूछने जैसा है: वह खोज की दिशा देता है, पर उत्तर की गारंटी नहीं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "4": {
+      "chapterTitle": "अध्याय 3 · देर से पूछने का ख़र्च",
+      "keySentences": [
+        "पहले तकलीफ़ बताने से उपाय चुनने की गुंजाइश रहती है।",
+        "दस्तख़त के बाद भी लोगों को अपनी ज़रूरतें समझ आती रहती हैं।",
+        "तुलना के लिए तालिका में रक़में मान ली गई हैं।"
+      ],
+      "keywords": [
+        "समस्या का बयान",
+        "ज़रूरतें",
+        "दोहराव",
+        "दोबारा काम",
+        "क़िस्तों में आपूर्ति"
+      ],
+      "inspectionQuestions": [
+        "चारों तिमाहियों का मुनाफ़ा सामने हो तो सालाना रिपोर्ट का प्रोग्राम किसे चाहिए?",
+        "पाँच क़िस्तों में दोबारा काम करना आख़िर में एक बार करने से महँगा कैसे पड़ा?"
+      ],
+      "aiNarrative": "मेज़ पर चारों तिमाहियों की रिपोर्टें रखी हैं। साहब को साल का मुनाफ़ा जानना है। प्रोग्रामर सालाना रिपोर्ट की सुविधा बना सकता है। सचिव कैलकुलेटर से चार रक़में एक मिनट में जोड़ सकता है। काम का नाम पहले ही ‘सालाना रिपोर्ट का प्रोग्राम बनाना’ रख दें तो दूसरा रास्ता बंद।\n\nकोड लिखने की जल्दी का एक कारण और है। मैकॉनेल को एक जनरल याद हैं। सौ लोगों का दफ़्तर घूमकर बड़ी मुश्किल से उन्हें एक आदमी कंप्यूटर पर व्यस्त दिखा। वह दस्तावेज़ सजाने के औज़ार में लगा था। साथी लोगों से बात कर रहे थे, डिज़ाइन का ख़ाका खींच रहे थे। काम करता कौन दिखा?\n\nतालिका में पाँच चरण हैं, हरेक का ख़र्च एक लाख डॉलर। तैयारी छोड़िए, हर बार 75 हज़ार डॉलर दोबारा काम पर लगाइए। कुल 8 लाख 75 हज़ार। दूसरी तालिका में तैयारी से क्रमवार चले तो आख़िरी सुधार समेत 6 लाख डॉलर लगे। छूटा सवाल क़िस्तों में भी महँगा पड़ सकता है। ये आँकड़े तैयारी और दोबारा काम की लागत की तुलना करने के लिए किताब में की गई काल्पनिक गणना हैं।\n\nहस्ताक्षर से समझ स्थिर नहीं हो जाती। काम के दौरान उपयोगकर्ता नई ज़रूरतें पहचान सकते हैं, इसलिए बदलाव की लागत और लाभ पर फिर बात करनी होती है। आवश्यकताएँ जाँचते समय इनपुट का स्रोत, उसकी ज़रूरी सटीकता और आवृत्ति, और प्रतिक्रिया समय मापने का तरीक़ा भी पूछना चाहिए।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "5": {
+      "chapterTitle": "अध्याय 3 · दादी की पतीली कितनी बड़ी थी",
+      "keySentences": [
+        "पुरानी पाबंदी मालूम हो तो पता कर सकते हैं कि आज भी है या नहीं।",
+        "ढाँचे में हिस्सों का आपसी काम समझाना होता है।",
+        "बदलने वाली चीज़ में थोड़ी जगह छोड़कर कुछ फ़ैसले बाद में ले सकते हैं।"
+      ],
+      "keywords": [
+        "आर्किटेक्चर",
+        "फ़ैसले की वजह",
+        "तालमेल",
+        "फ़ाइल का प्रारूप",
+        "फ़ैसले का समय"
+      ],
+      "inspectionQuestions": [
+        "पुश्तैनी विधि में गोश्त के दोनों सिरे काटने की हिदायत क्यों थी?",
+        "ग्राहक की जानकारी तीस सेकंड से ज़्यादा पुरानी न हो, इसके लिए किसे क्या तय करना होगा?"
+      ],
+      "aiNarrative": "बेथ ने अब्दुल से पूछा, घर की पुरानी विधि से गोश्त पकाते समय दोनों सिरे क्यों काटते हो? सवाल दादी तक पहुँचा तो जवाब मिला। उनकी पतीली में पूरा टुकड़ा समाता नहीं था। पतीलियों की कई पीढ़ियाँ बदल गईं, चाकू दो बार चलाने की मेहनत बची रही।\n\nडिज़ाइन में बस लिख देना कि ग्राहक नंबर क्रम से ढूँढ़ेंगे, गोश्त काटने का तरीक़ा बताने जैसा है। हैश टेबल क्यों छोड़ी थी? आज कई गुना लंबी सूची लिए बैठे साथी को पुराने फ़ैसले की वजह मालूम हो तो फिर चुनने में आसानी हो।\n\nग्राहक की जानकारी अधिक से अधिक तीस सेकंड पुरानी होगी। साफ़ वादा है। अब कौन उसे बदलेगा, बाक़ी नक़लें कैसे बराबरी पर आएँगी, घड़ी कब से चलेगी? अलग-अलग काम करने वालों को जवाब चाहिए। कुछ बातें रुक सकती हैं। इनपुट फ़ाइल का रूप बदलने वाला है तो संस्करण का नंबर रखने की जगह छोड़ दें। आगे पुरानी और नई फ़ाइल पहचान लेंगे। आर्किटेक्चर में सामान्य और अत्यधिक भार के लिए संसाधन, त्रुटियों से निपटना और बदलाव का असर सीमित करने वाले इंटरफ़ेस भी सोचने होते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

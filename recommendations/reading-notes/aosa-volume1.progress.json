@@ -7,8 +7,8 @@
   "editionReference": "https://aosabook.org/en/",
   "status": "published-locally-and-verified",
   "readingCoverage": {
-    "complete": false,
-    "method": "已阅读官方在线第一卷序言、25章正文、脚注及参考文献列表；图像主要依据图注和正文理解，未逐图独立核验，代码未运行，故不标记完整覆盖所有图像内容。参考文献所列外部作品未追读。",
+    "complete": true,
+    "method": "此前已阅读官方在线第一卷序言、25章正文、脚注及参考文献列表。2026-12-20 分段目视核对正文全部121幅图（第1–8章42幅、第9–16章35幅、第17–25章44幅），前16章依据项目 GitHub 章节 HTML 与图片映射，后9章使用官网静态图；部分小字和透明图标号未逐字辨认，官网与仓库关联未独立证实。未运行代码或独立验证性能数据，参考文献所列外部作品未追读。",
     "notesFile": "aosa-volume1.reading.txt"
   },
   "sourceRetained": false,
@@ -20,14 +20,33 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 25,
+  "readingUnits": 26,
   "guideHashes": {
-    "zh-Hans": "c6b04e45447c8217f781877cb55fd9eb79a70fd8fcc4d250b9215dc5c104e773",
-    "en": "8f2a93a4d6bc1c3c636857906779da748436bad21b347db741ad0decd385129a",
-    "ja": "86fe656ebe0fe54b87e8131f22ee55515c8d081c0fe04c0b82e3c94b296b4a9a",
-    "ko": "83a9769152d2a462131bd7737fd7f92e1f7775a621bf7859545ba615adaacf14",
-    "hi": "cc92336f277b75dc527af411bb272147a00551fba3f00344328fb319fd1393d2"
+    "zh-Hans": "675b557168cce82f41987e0e38c0f28b2fd36c004eedb4890032a568d78466da",
+    "en": "f8437d7fb2d936bc83518fa564f8ed8454f6d55f167a266e8dd8f27e0177fcd3",
+    "ja": "8aed476b816df82106c70062d958ed1a87388449a7235d0dee6bb250d01cb0c3",
+    "ko": "d8a20eba871427b0f9ae03b15fcf2c8cf604877f3f1815d415ed023399ad0292",
+    "hi": "3fb31becc957280664cff00dfdfb6d15fb46ec486e506caac76df5aea2c7fe36"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 125 chapter pages, web and app API content and SHA-256. No remote deployment.",
-  "independentKeyPointsReview": "2026-12-15: Added three independently written, chapter-specific key points in each language using reading notes; five guides, 125 chapter pages, APIs and hashes validated locally. Existing image and code coverage limitations remain unchanged."
+  "independentKeyPointsReview": "2026-12-15: Added three independently written, chapter-specific key points in each language using reading notes; five guides, 125 chapter pages, APIs and hashes validated locally. Existing image and code coverage limitations remain unchanged.",
+  "editorialUpdates": [
+    "2026-12-19: Reviewed five-language chapter text against existing 2011 edition notes. Figures and code not independently verified; review remains partial. Local only.",
+    "2026-12-19: Re-read and added editors introduction in five languages; CC BY attribution applies to source, images and code remain separately constrained.",
+    "2026-12-19: Rechecked figure 8.2 and clarified HDFS replicas normally reside on different DataNodes; present-day implementation not verified.",
+    "2026-12-19: Checked Riak child restart type descriptions against OTP17 manual and clarified all five languages; no code executed.",
+    "2026-12-20: Adapted the editors’ attributed CC BY 3.0 first-volume introduction into five-language overviews. Reviewed 26 units against prior notes, corrected identified wording and coverage gaps, and verified the local API. Figure-by-figure verification remains incomplete; no public deployment.",
+    "2026-12-20 figure review: Chapters 1–8: 42/42 figures matched to repository chapter HTML and visually checked; repository affiliation with the website not independently confirmed. Chapters 17–25: 44 images visually checked from official static links; chapters 17 and 21 have no img tags. No definite conflicts found. Small figure text, code and performance values were not independently verified. Chapters 9–16 figure mapping pending.",
+    "2026-12-20: Visually reviewed 35 chapter figures in chapters 9–16 against repository HTML (121 total figures across the volume). Some transparent diagram labels and small text remain indistinct; no code or performance testing. Local editorial review marked complete with these limitations.",
+    "2026-12-21: Confirmed existing full-text and 121-image reading plus five-language field review; inspected three original figures in detail and recorded small-text limits. Validated current 26 units against local API and hashes."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports reading the first-volume introduction, 25 chapters and footnotes; this session visually checked 121 chapter figures, with small-label limitations recorded.",
+    "overview": "Five-language guides translate and adapt the first-volume editors’ attributed introduction under CC BY 3.0.",
+    "chapters": "Five languages, 26 units; narratives and questions were checked against the existing reading notes, and keywords and key points were reviewed. Identified issues were revised.",
+    "sourceLink": "Official online reading links are recorded in book-source-links.csv.",
+    "verification": "Local guide API served all five guides with matching SHA-256 and required fields; no public deployment.",
+    "limitations": "Some image labels were too small or faint to verify individually; the project repository website affiliation was not independently confirmed. Code and performance were not independently tested; no independent native-speaker proofreading."
+  }
 }

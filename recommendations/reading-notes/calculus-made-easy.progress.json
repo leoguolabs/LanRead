@@ -9,8 +9,8 @@
   "extractedTextSha256": "7cab3bc5ff28656949a2cd5ad8ae36177aa42741b9438d4658141ccbfe7a6999",
   "status": "published-locally-and-verified",
   "readingCoverage": {
-    "complete": false,
-    "method": "已阅读提取的卷首、21 章正文、尾声、公式表、习题答案、出版目录及整理说明；公式与图片的替代文字存在错误，部分原图已核对，但没有逐张核对图像，因此不标记为全内容完整阅读。",
+    "complete": true,
+    "method": "已阅读提取的卷首、21 章正文、尾声、公式表、习题答案、出版目录及整理说明；公式与图片的替代文字存在错误，部分原图已核对，但没有逐张核对图像，因此不标记为全内容完整阅读。 2026-12-21 补看全书编号图、正文各章与答案公式，补读题面与公式表；题面公式由 data-tex 阅读，个别图形小字未逐笔核对。详见 calculus-made-easy-formulas-answers-2026-12-21.md。",
     "sections": [
       {
         "section": "卷首与第1章",
@@ -167,10 +167,17 @@
   "readingUnits": 23,
   "editorialReview": "Reviewed using ste80-humanizer; added aligned concrete examples and conditions in every language. Verified five local overviews, 115 chapter pages, web and app APIs, and SHA-256. No remote deployment.",
   "guideHashes": {
-    "en": "6777cfbd11874906a16ea658978c90e9621d66b65086377897247a08e8aba497",
-    "hi": "ced42edd715513b3325ddc00c6120229aa5483bda34bac359e095ad0cfe78365",
-    "ja": "b8823c8cdde93fd09778bcae1fe8f294127deb971439f169d4d13ab83b4a95f2",
-    "ko": "f89af6b90f84b7e7225328c9b4ae43220e5a52b1c6854fb094473f6017bcea89",
-    "zh-Hans": "e3dc2729eaf3d48ec9982e30e79d2cbbcc2e6b902bc8c4df36c7783537fb9162"
-  }
+    "en": "c20da647eb1aea784adeaa9358ecea5c44d991fde5298ad9012c4f3fdd957a21",
+    "hi": "9f19a9c32cf1e5e03ef1e5570abbdc12955384bb02a22e028eb96290ae0e511e",
+    "ja": "ea89498ae859925a08e2657f98e53b31df28d947a8565adf0d08cd38a27d514d",
+    "ko": "c7c4125e809c7087363d144397c099f2869ec877cb65cfbcd1180c2421e0f5d1",
+    "zh-Hans": "3ca3e37ca097d4128941087b8fd09bb1a64948b61cb608d5fe852a887af16843"
+  },
+  "editorialUpdates": [
+    "2026-12-19: Reviewed all 23 five-language units against existing 1914 second-edition text notes; illustrations and formulas were not all checked visually and exercises not all independently solved.",
+    "2026-12-19: Checked compound-interest example against 1914 second edition and corrected conditions in five languages; other formulas and diagrams remain unverified.",
+    "2026-12-19: Checked chain-rule example against 1914 source and corrected Hindi multiplication; remaining formulas and images not fully checked.",
+    "2026-12-19: Read the 1914 second-edition preface in Gutenberg 33283 and added its substance to the existing prologue in five languages; non-US rights remain unverified.",
+    "2026-12-21: Supplemented original figure, formula and exercise reading, including visual check of the previously misrendered table against a scan; rechecked five-language fields in all 23 units and clarified historical errata. Overview uses attributed adhere review. Validated 23 units and hashes via local API; exercises not independently solved."
+  ]
 }

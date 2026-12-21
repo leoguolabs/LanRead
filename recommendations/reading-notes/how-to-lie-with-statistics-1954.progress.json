@@ -64,16 +64,35 @@
   ],
   "readingUnits": 10,
   "guideHashes": {
-    "zh-Hans": "8f88f421b6795560f2fac4a618b6d81cd4ee2ea0398f51c59d813c5ac3f70787",
-    "en": "f6270b9ef69c6f35d0f0aa029cb81ed75681b3bff6f6f3cf1ec6aa6b06c32f04",
-    "ja": "8d541aa0d34ea7b3c21707482e41b45a599c6b9bb68713e2a6cbb01306cf0ed7",
-    "ko": "bb4d8c18425f2a07b6667ae2893cbfc9f09dc79248a9280c794e1eadefd50df8",
-    "hi": "0de24c02e576d947a49db9b9d880206ccfc792b45bc8a92856a2496983b31125"
+    "zh-Hans": "2eefdc4fb7871911c583d20d5b429d3d110a046221cbe569f5a01d477780debb",
+    "en": "5d87f366e0ebf6da8878732cacafc221f684bc9c5c1339f412af0e5b87f157d7",
+    "ja": "6806bba295cdfc31e9b47d4a98d432ac2f139d68f5b38b498736516078d87f3f",
+    "ko": "95370eb8cc5236c623f28fb1b8f145407801115956b5c06631425f3ede51e501",
+    "hi": "2f4225f9a072ff2940329f4969d176546907e016c4f74264e79fab51fa766d55"
   },
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 50 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 50 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Removed page references in five-language overview and two statistical corrections while retaining p-value and mean/median distinctions. Local only.",
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
-    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only."
-  ]
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-19: Reviewed 10 chapters in five languages against existing 1954 edition notes; select calculations checked. Figures were sampled only, original studies unverified. Local only; partial review.",
+    "2026-12-20: Replaced overview with attributed Caroline Jarrett CC BY 4.0 review including her later withdrawal of recommendation and an explicitly identified modern p-value clarification. Reviewed five-language 10 chapters against existing notes and added historical household distribution cross-checked from a course extract. Local API and hashes verified. Source scan distribution rights, illustrations, introductory material and chapter 7/9 examples remain partially unverified."
+  ],
+  "remediation20261220Further": {
+    "status": "本地五语复核完成",
+    "review": "五语导言及10章据既有1954版通读记录复核；将操作式概览改为叙述，保留数据和限定。1954扫描补核导言及第9章部分例子。",
+    "sources": [
+      "https://www.effortmark.co.uk/review-lie-statistics/",
+      "https://www.effortmark.co.uk/avoid-how-to-lie-with-statistics/"
+    ],
+    "licenseEvidence": "2026-12-20直接读取两篇页面HTML，copyright-text页脚均标Creative Commons Attribution 4.0 International Public License；第三方引用和原书另行核权。",
+    "limitations": "第三方扫描传播授权及与所读文件逐字对应未核；未由独立母语人士审校或远程部署。",
+    "guideHashes": {
+      "zh-Hans": "7479794efcfb1a8368b306ab7c8d0044a8c49581eb462569cfd8a8d7c617485a",
+      "en": "0c7ee8a01b55b20417b09eccb6b1033bef8d5098081418078881fa01bdf57bea",
+      "ja": "84d041996285e09c875273ee58dc2c7079d07ab5a2206b113ba31b134ca23b88",
+      "ko": "14b49d375114337624361aecdaddcf41f2782a0bf2292ff9e165f0f57036f030",
+      "hi": "2a2d9f800486d7ceeb8474947159417f88a45e5906b64155e87617209fea1da9"
+    }
+  }
 }

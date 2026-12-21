@@ -1,0 +1,122 @@
+{
+  "zh-Hans": {
+    "7": {
+      "chapterTitle": "第 6 章：通用模块更深",
+      "keySentences": [
+        "眼下只用到一次的模块，也能从一套简洁的通用接口里受益。",
+        "界面要是得翻进文本类才能弄清一个键的作用，信息就藏错了地方。",
+        "靠增加一长串参数来减少方法个数，往往省不了多少心。"
+      ],
+      "keywords": [
+        "适度通用",
+        "退格键",
+        "Position",
+        "区间删除",
+        "信息隐藏"
+      ],
+      "inspectionQuestions": [
+        "光标在“春”和“天”之间。分别按一下退格键和 Delete 键，两次要交给文本类的起点和终点各在哪儿？",
+        "要把整份文件里的一个词全部换掉，这套接口还得补上什么本领？"
+      ],
+      "aiNarrative": "试把光标停在“春天”两个字之间。按退格键，删掉“春”。换成 Delete，删掉“天”。学生给文本类各写了一个方法，选中一段再删，又添一个。界面调用起来倒是短了，可你想核对退格键到底删哪边，得钻进另一个类去读。\n\n奥斯特豪特让界面自己画定范围。文本类认得文件里的位置，能往前或往后挪几个字符，必要时还会跨行。把两个位置交给它，就能从起点删到终点前为止。三种删除共用一个方法，界面那行代码稍长了点，哪个字会消失反倒一眼就看得出。同一套接口也能在指定位置插入任意字符串，而不只处理删除。\n\n那就再省一步，每次只许删一个字符？试试删掉整段。各个调用处又得自己写循环。能让眼前这三件事都顺手，才算通用得恰到好处。\n\n要替换文件里的所有匹配项，这套接口还需要找到下一处匹配的能力。",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "en": {
+    "7": {
+      "chapterTitle": "Chapter 6: General-Purpose Modules are Deeper",
+      "keySentences": [
+        "A simpler interface can pay off even if nobody ever reuses the module.",
+        "An abstraction hides the wrong detail if a UI developer has to open the text class to check what a key does.",
+        "A long list of new arguments can wipe out the savings from having fewer methods."
+      ],
+      "keywords": [
+        "somewhat general-purpose",
+        "Backspace",
+        "Position",
+        "range deletion",
+        "information hiding"
+      ],
+      "inspectionQuestions": [
+        "With the cursor between the two letters of “in”, where would each deletion range begin and end for Backspace and Delete?",
+        "What operation would you still need to replace every occurrence of a word in a file?"
+      ],
+      "aiNarrative": "Put the cursor between the letters of “in”. Backspace takes out the i. Delete takes out the n. Students gave their text class a method for each key, then added a third for deleting a selection. The calls in the UI were short. To check which letter Backspace actually removed, though, you had to leave the UI and go digging in another class.\n\nOusterhout lets the UI pick the range. The text class knows how to move a position forward or back by a given number of characters, even across a line break. Give it two positions and it deletes from the first up to, but excluding, the second. One method covers all three jobs. The slightly longer call now shows exactly which letter will disappear. The same interface can also insert an arbitrary string at a specified position, not just delete text.\n\nCould you get by with deleting a single character at a time? Try removing a paragraph. Suddenly every caller needs a loop. That’s a useful test of how general to go. The operations you need today should still be easy.\n\nReplacing every occurrence would also require a way to find the next match.",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "ja": {
+    "7": {
+      "chapterTitle": "第6章：汎用モジュールは深い",
+      "keySentences": [
+        "ほかの用途に再利用する機会がなくても、簡潔なインターフェースの恩恵は今すぐ受けられる。",
+        "キーの働きを確かめに画面側の開発者がテキストクラスを開くようなら、隠す情報を取り違えている。",
+        "メソッドを減らした分だけ引数が増えては、使う側の負担は軽くなりにくい。"
+      ],
+      "keywords": [
+        "ほどよい汎用性",
+        "Backspaceキー",
+        "Position",
+        "範囲削除",
+        "情報隠蔽"
+      ],
+      "inspectionQuestions": [
+        "「青空」の二文字の間でBackspaceとDeleteをそれぞれ押すとき、削除範囲の始点と終点はどこになる？",
+        "ファイル内の同じ単語を一度に置換したいとき、このクラスにもう一つ欲しい機能は何だろう？"
+      ],
+      "aiNarrative": "「青空」の真ん中にカーソルを置く。Backspaceなら「青」が消え、Deleteなら「空」が消える。学生たちはテキストクラスにキーごとのメソッドを作り、選択範囲の削除用にもう一つ足した。画面側の呼び出しは短い。ところが、Backspaceでどちらが消えるか確かめるには、別のクラスまで読みに行く羽目になった。\n\nそこで削除範囲は画面側で決める。テキストクラスは、指定した文字数だけ前後に位置をずらせる。行をまたいでも大丈夫だ。二つの位置を渡せば、始点から終点の直前までを消してくれる。三つの操作が同じメソッドで済み、呼び出しは少し長くても、どの字が消えるか一目でわかる。同じインターフェースは削除だけでなく、指定した位置への任意の文字列の挿入も扱える。\n\nもっと単純に、一文字ずつしか消せないようにしたらどうか。段落を丸ごと消そうとした途端、呼び出す先々でループが要る。今やりたいことが楽にできるかどうかが、汎用化の加減を教えてくれる。\n\nファイル中の一致をすべて置換するには、次の一致箇所を探す機能も必要だ。",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "ko": {
+    "7": {
+      "chapterTitle": "6장: 범용 모듈이 더 깊다",
+      "keySentences": [
+        "다른 곳에 재사용할 기회가 없어도 간결한 인터페이스의 이점은 당장 누릴 수 있다.",
+        "화면을 만드는 사람이 키 하나의 동작을 확인하러 텍스트 클래스까지 뒤진다면 엉뚱한 정보를 감춘 셈이다.",
+        "메서드 수를 줄이느라 인수를 잔뜩 늘리면 호출하는 쪽의 수고는 별로 줄지 않는다."
+      ],
+      "keywords": [
+        "적당한 범용성",
+        "백스페이스 키",
+        "Position",
+        "범위 삭제",
+        "정보 은닉"
+      ],
+      "inspectionQuestions": [
+        "‘하늘’ 두 글자 사이에서 백스페이스 키와 Delete 키를 각각 누른다면 삭제할 범위의 시작과 끝은 어디일까?",
+        "파일에서 특정 단어를 찾아 한꺼번에 바꾸려면 이 클래스에 어떤 기능이 더 필요할까?"
+      ],
+      "aiNarrative": "‘하늘’ 두 글자 사이에 커서를 놓는다. 백스페이스 키를 누르면 ‘하’가, Delete 키를 누르면 ‘늘’이 사라진다. 학생들은 텍스트 클래스에 키마다 메서드를 하나씩 만들고 선택한 부분을 지울 메서드도 덧붙였다. 화면 쪽의 호출은 짧았다. 그런데 백스페이스 키가 어느 글자를 지우는지 확인하려면 다른 클래스까지 찾아가야 했다.\n\n그래서 화면 쪽에서 직접 범위를 정한다. 텍스트 클래스는 줄을 넘나들며 지정한 글자 수만큼 위치를 앞뒤로 옮길 줄 안다. 위치 두 개를 건네면 시작점부터 끝점 직전까지 지워 준다. 메서드 하나로 세 가지 일을 한다. 호출문이 조금 길어져도 어느 글자가 사라질지 한눈에 보인다. 같은 인터페이스로 삭제뿐 아니라 지정한 위치에 임의의 문자열을 삽입할 수도 있다.\n\n한 번에 한 글자만 지우게 하면 더 간단하지 않을까? 문단 하나를 통째로 지워 보면 생각이 바뀐다. 호출하는 곳마다 반복문을 써야 한다. 어느 정도까지 범용으로 만들지는 지금 할 일이 여전히 쉬운지를 보면 감이 온다.\n\n파일에서 모든 일치 항목을 바꾸려면 다음 일치 위치를 찾는 기능도 필요하다.",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "hi": {
+    "7": {
+      "chapterTitle": "अध्याय 6: कई काम आने वाले मॉड्यूल ज़्यादा गहरे होते हैं",
+      "keySentences": [
+        "मॉड्यूल को दोबारा इस्तेमाल करने की नौबत कभी न आए, तब भी सरल इंटरफ़ेस का फ़ायदा अभी मिलता है।",
+        "अगर स्क्रीन बनाने वाले को किसी कुंजी का असर जाँचने के लिए टेक्स्ट क्लास खोलनी पड़े तो ग़लत जानकारी छिपा दी गई है।",
+        "मेथड कम करने के फेर में आर्ग्युमेंट की लंबी सूची जोड़ दें तो इस्तेमाल करने वाले की मेहनत शायद ही घटे।"
+      ],
+      "keywords": [
+        "ज़रूरत भर लचीलापन",
+        "Backspace",
+        "Position",
+        "एक दायरे का पाठ मिटाना",
+        "जानकारी छिपाना"
+      ],
+      "inspectionQuestions": [
+        "‘कल’ के दोनों अक्षरों के बीच कर्सर है। Backspace और Delete के लिए मिटाने का दायरा कहाँ से कहाँ तक होगा?",
+        "फ़ाइल में किसी शब्द को हर जगह बदलने के लिए इस क्लास में एक और कौन-सी सुविधा चाहिए?"
+      ],
+      "aiNarrative": "‘कल’ के बीच कर्सर रखिए। Backspace दबाएँ तो ‘क’ मिटता है, Delete दबाएँ तो ‘ल’। छात्रों ने टेक्स्ट क्लास में दोनों कुंजियों के लिए अलग-अलग मेथड बनाए। फिर चुना हुआ अंश मिटाने के लिए तीसरा भी जोड़ दिया। स्क्रीन की तरफ़ से इन्हें बुलाना आसान था। मगर Backspace से कौन-सा अक्षर मिटेगा, यह पक्का करने के लिए दूसरी क्लास खोलनी पड़ती थी।\n\nअब मिटाने का दायरा स्क्रीन का कोड तय करता है। टेक्स्ट क्लास को मालूम है कि गिने हुए अक्षर आगे या पीछे कैसे जाएँ, भले ही बीच में पंक्ति बदल जाए। उसे दो स्थान दें तो वह पहले से शुरू करके दूसरे के ठीक पहले तक मिटा देती है। एक मेथड से तीनों काम हो गए। उसे बुलाने वाली पंक्ति थोड़ी लंबी हुई, मगर अब वहीं दिख जाता है कि कौन-सा अक्षर मिटेगा। इसी इंटरफ़ेस से तय स्थान पर मनचाही स्ट्रिंग भी जोड़ी जा सकती है; काम केवल हटाने तक सीमित नहीं है।\n\nतो क्यों न एक बार में एक ही अक्षर मिटाने की सुविधा दें? ज़रा पूरा अनुच्छेद मिटाकर देखिए। अब हर जगह लूप लिखना पड़ेगा। कितना लचीलापन ठीक है, इसकी अच्छी कसौटी यही है कि आज का काम अब भी आसानी से होता है या नहीं।\n\nफ़ाइल के सभी मिलान बदलने के लिए अगला मिलान खोजने की क्षमता भी चाहिए।",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  }
+}

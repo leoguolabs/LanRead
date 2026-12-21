@@ -29,7 +29,7 @@
         "Counterexamples expose common mistakes",
         "Advice depends on context"
       ],
-      "aiNarrative": "Code can pass its tests today and still puzzle the next person who maintains it. Bloch asks how an API can make the right use clear and bring mistakes to light early.\n\nThe advice moves from object creation through concurrency and serialization. Examples often start with code that looks plausible, then show where it goes wrong. Performance figures describe the author’s machines and measurements.\n\nThis guide follows the third edition, which discusses the Java 7 through Java 9 era. The examples were not executed during this reading, so check them against your own JDK and needs.",
+      "aiNarrative": "Code can pass its tests today and still puzzle the next person who maintains it. Bloch asks how an API can make the right use clear and bring mistakes to light early.\n\nThe advice moves from object creation through concurrency and serialization. Examples often start with code that looks plausible, then show where it goes wrong. Performance figures describe the author’s machines and measurements.\n\nThe third edition focuses on Java language and library features from the Java 7 through Java 9 era. The examples were not executed in this review; performance results also depend on the JDK, machine and environment.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -89,7 +89,7 @@
         "Immutable objects are easier to share",
         "Inheritance requires design and documentation"
       ],
-      "aiNarrative": "A public static final array still has mutable elements. The final modifier protects the reference, not the contents. A copy or an unmodifiable view can keep callers from changing internal state.\n\nAn immutable object establishes its state when it is created and offers no way to change it afterward. Sharing becomes easier, though creating a new large value for each change can be costly.\n\nA parent class may call an overridable method from another method. A subclass override can then change behavior in an unexpected place. Composition and forwarding avoid that dependency; a class designed for inheritance needs an explicit contract.",
+      "aiNarrative": "A public static final array still has mutable elements. The final modifier protects the reference, not the contents. A copy or an unmodifiable view can keep callers from changing internal state.\n\nAn immutable object establishes its state when it is created and offers no way to change it afterward. Sharing becomes easier, though creating a new large value for each change can be costly.\n\nInheritance can tie a subclass to its parent’s internal calls. Bloch’s counting HashSet reports six additions for three elements because addAll calls the overridden add. Wrapping and forwarding avoid that particular dependency, although a callback that exposes the wrapped object can still bypass the wrapper. A class designed for inheritance needs an explicit contract.",
       "structure": [],
       "estimatedMinutes": 5
     },

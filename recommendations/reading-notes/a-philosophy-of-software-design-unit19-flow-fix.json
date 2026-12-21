@@ -1,0 +1,122 @@
+{
+  "zh-Hans": {
+    "19": {
+      "chapterTitle": "第 18 章：代码要让人一看就懂",
+      "keySentences": [
+        "参数名各占一行，numThreads 的长说明就不容易吞掉紧跟着的 handler。",
+        "处理事件的函数靠运行时注册，读者往往得从注释里找出它何时、由谁调用。",
+        "审查的人第一眼没看懂，恰好指出了作者自己最难察觉的缺口。"
+      ],
+      "keywords": [
+        "第一眼的判断",
+        "RaftClient",
+        "线程",
+        "Pair",
+        "留白"
+      ],
+      "inspectionQuestions": [
+        "构造方法的接口注释已经写过了，为什么在 main 末尾还值得破例再提醒一句？",
+        "知道 Pair 装着一个整数和一个布尔值，能猜出整数记的是哪一届吗？"
+      ],
+      "aiNarrative": "书中的 Java 示例里，main 创建 RaftClient 后就返回。只看 main，读者可能以为整个程序也随之结束了。\n\n其实构造方法已经启动了其他线程，程序还会继续。奥斯特豪特建议在 main 的末尾再提醒一次，因为读者可能不会想到去查构造方法。\n\n另一个例子把当前任期号塞进 Pair。调用者读到的却是个笼统的“键”。每个后来的人都得重新找答案。作者愿意自己多花几分钟，给这个结果单独写个类型，让字段名把那条消息带出来。",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "en": {
+    "19": {
+      "chapterTitle": "Chapter 18: Code Should be Obvious",
+      "keySentences": [
+        "Giving parameter names their own lines keeps a long explanation of numThreads from swallowing handler.",
+        "When event handlers are registered at runtime, readers may need a comment to tell them who calls a handler and when.",
+        "A reviewer’s wrong first guess exposes a gap the writer is particularly ill placed to see."
+      ],
+      "keywords": [
+        "first impressions",
+        "RaftClient",
+        "threads",
+        "Pair",
+        "white space"
+      ],
+      "inspectionQuestions": [
+        "If the constructor’s interface comment already explains things, why make an exception and add a reminder at the end of main?",
+        "Could you tell from a Pair holding an integer and a Boolean that the integer was a term number?"
+      ],
+      "aiNarrative": "In the book’s Java example, main returns after creating a RaftClient. A reader looking only at main might think the application has ended too.\n\nThe constructor started other threads, so the program continues. Ousterhout would add a reminder at the end of main because a reader might not think to inspect the constructor.\n\nElsewhere a Pair carries the current term number. All the caller sees is a key. Ousterhout would spend a few minutes defining a type for the result so the field name can carry that information to every reader who follows.",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "ja": {
+    "19": {
+      "chapterTitle": "第18章：ひと目で分かるコード",
+      "keySentences": [
+        "引数の名前を独立した行に置くと、numThreads の長い説明に次の handler が埋もれにくい。",
+        "実行時に登録するイベント処理の関数は、誰がいつ呼ぶかをコメントに書くと助かる。",
+        "レビューでの最初の読み違いは、書いた本人にいちばん見えにくい情報の抜けを教えてくれる。"
+      ],
+      "keywords": [
+        "第一印象",
+        "RaftClient",
+        "スレッド",
+        "Pair",
+        "余白"
+      ],
+      "inspectionQuestions": [
+        "コンストラクタの説明に書いてあることを、例外的に main の末尾でもう一度知らせるのはなぜ？",
+        "整数と真偽値を収めた Pair を見て、その整数が任期の番号だと分かるだろうか？"
+      ],
+      "aiNarrative": "本の Java の例では、main は RaftClient を作って戻る。main だけを見ると、プログラム全体が終わったように見える。\n\n実はコンストラクタが別のスレッドを起動しており、プログラムは続く。著者は main の末尾にも一言添えたいという。読者はコンストラクタを調べようと思わないかもしれないからだ。\n\n別の例では今の任期の番号が Pair に入っている。呼び出す側に見えるのは「キー」だけだ。著者なら自分であと数分かけて結果専用の型を作る。フィールド名が次に読む人にも任期の番号だと教えてくれる。",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "ko": {
+    "19": {
+      "chapterTitle": "18장: 한눈에 들어오는 코드",
+      "keySentences": [
+        "매개 변수 이름에 한 줄씩 내주면 numThreads의 긴 설명에 다음 이름 handler가 묻히지 않는다.",
+        "실행 중에 등록하는 이벤트 처리 함수는 누가 언제 부르는지 주석에 적어 두면 도움이 된다.",
+        "리뷰하는 사람이 첫눈에 잘못 짚은 대목에서 작성자에게 가장 안 보이는 정보의 빈틈이 드러난다."
+      ],
+      "keywords": [
+        "첫인상",
+        "RaftClient",
+        "스레드",
+        "Pair",
+        "여백"
+      ],
+      "inspectionQuestions": [
+        "생성자의 인터페이스 주석에 적은 내용을 예외로 main 끝에서도 한 번 더 일러 주는 이유는 뭘까?",
+        "정수와 불리언을 담은 Pair를 보고 정수가 임기 번호인 줄 알 수 있을까?"
+      ],
+      "aiNarrative": "책의 자바 예제에서 main은 RaftClient를 만들고 반환한다. main만 보면 프로그램 전체가 끝난 듯하다.\n\n실제로 생성자가 다른 스레드를 시작해 프로그램은 계속 돌아간다. 저자는 main 끝에도 이를 알려 주고 싶어 한다. 독자가 생성자를 확인할 생각을 못 할 수 있기 때문이다.\n\n또 다른 예에서는 현재 임기 번호를 Pair에 담았다. 호출하는 쪽에서는 그저 키라고만 보인다. 저자는 몇 분 더 들여서 결과를 담을 타입을 따로 만들겠다고 한다. 필드 이름으로 그 뒤에 읽을 모든 사람에게 알려 줄 수 있기 때문이다.",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  },
+  "hi": {
+    "19": {
+      "chapterTitle": "अध्याय 18: कोड एक नज़र में समझ आए",
+      "keySentences": [
+        "हर पैरामीटर का नाम अलग पंक्ति में आए तो numThreads के लंबे ब्योरे में अगला नाम handler दबकर नहीं रह जाता।",
+        "प्रोग्राम चलते समय दर्ज होने वाले इवेंट हैंडलर को कौन कब बुलाता है, यह जानने के लिए टिप्पणी काम आती है।",
+        "समीक्षा में किसी का पहला अंदाज़ा ग़लत निकले तो अक्सर वह कमी दिखती है जो लेखक को सबसे कम नज़र आती है।"
+      ],
+      "keywords": [
+        "पहली नज़र",
+        "RaftClient",
+        "थ्रेड",
+        "Pair",
+        "ख़ाली जगह"
+      ],
+      "inspectionQuestions": [
+        "कंस्ट्रक्टर के इंटरफ़ेस पर टिप्पणी लिखी हो तो भी main के अंत में फिर याद दिलाने की छूट क्यों लें?",
+        "Pair में एक पूर्णांक और एक बूलियन देखकर कैसे पता चलेगा कि पूर्णांक कार्यकाल का क्रमांक है?"
+      ],
+      "aiNarrative": "किताब के जावा उदाहरण में main एक RaftClient बनाकर लौटता है। केवल main देखने पर पूरा प्रोग्राम खत्म हुआ लग सकता है।\n\nकंस्ट्रक्टर ने दूसरे थ्रेड शुरू किए थे, इसलिए प्रोग्राम चलता रहता है। लेखक main के अंत में भी यह बताना चाहते हैं, क्योंकि पाठक शायद कंस्ट्रक्टर देखने की न सोचें।\n\nएक और उदाहरण में वर्तमान कार्यकाल का क्रमांक Pair में रखा है। इस्तेमाल करने वाले को बस एक कुंजी दिखती है। लेखक कुछ मिनट और लगाकर नतीजे के लिए अलग टाइप बनाना चाहेंगे ताकि फ़ील्ड का नाम आगे हर पाठक को वह बात बता दे।",
+      "estimatedMinutes": 8,
+      "structure": []
+    }
+  }
+}

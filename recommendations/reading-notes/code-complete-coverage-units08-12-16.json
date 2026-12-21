@@ -1,0 +1,342 @@
+{
+  "zh-Hans": {
+    "8": {
+      "chapterTitle": "第5章 · 发新编号，有两件事得藏",
+      "keySentences": [
+        "把常变的决定收在少数地方，可以限制改动范围。",
+        "接口给调用者添了多少负担，数参数看不全。",
+        "实验原型要先定好它能回答的具体问题。"
+      ],
+      "keywords": [
+        "信息隐藏",
+        "耦合",
+        "契约",
+        "原型",
+        "设计取舍"
+      ],
+      "inspectionQuestions": [
+        "发号已经归 NewId 管，改用字符串还要改多少处？",
+        "查年假，为什么传两个参数有时比传一个方便？"
+      ],
+      "aiNarrative": "要个新编号，把眼下最大的数加一就行。大家都这么写，等到要预留一段号给别人，就得把散落各处的加一逐个找回来。改成统一向 NewId 要号，算是藏好了一件事。\n\n还有一件呢？如果明天的编号可以带字母，满地用来接号的整数变量照样得改。为编号另起一个类型名 IdType，连它用什么表示也一并收好。许多调用者本来只想拿个号，却替发号人做了决定。 类型别名能集中修改表示方式，但它不会阻止调用方依赖整数运算。改成字符串时仍要检查这些调用方。\n\n算年假也有这层麻烦。把整个雇员对象递过去，参数倒只剩一个。偏巧另一个模块手里只有入职日期和工种，这已经够算了。让它临时凑出一个雇员，还得猜别的栏能不能空着。干脆明说要哪两项，调用的人反倒省心。\n\n做实验原型前，要先说清它要回答什么问题。例如，在约定条件下数据库能否达到设想的交易量？得到答案后，原型可以丢弃。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "第8章 · 上一次的答案还能用吗",
+      "keySentences": [
+        "来自外面的值可能不合要求，程序得有应对办法。",
+        "开发时可用断言核对内部约定。",
+        "把错误交给上层，应当用上层能理解的说法。"
+      ],
+      "keywords": [
+        "防御式编程",
+        "断言",
+        "错误处理",
+        "健壮性",
+        "异常"
+      ],
+      "inspectionQuestions": [
+        "每秒量一百次温度，坏了一次怎么办？换成取款机呢？",
+        "关掉断言，怎么会连原本要做的事也停了？"
+      ],
+      "aiNarrative": "温度计每秒送来一百个读数，偶尔坏一个。若温度变得很慢，也许可以暂且沿用上次的数，或者干脆等下一次。现在把这个颇通情理的办法搬到取款机上。上一次成功读出的账号，可是上一位顾客的。\n\n遇到自己确信绝不会发生的事，开发者常用断言叫程序停下来看看。书里有人把执行动作和检查动作成功与否写在同一条断言里。交付时一关断言，连动作也没了。把动作先做完，留下结果再查，才分得开两者。\n\n还有一位用户打来电话，把程序员在出错提示里留下的骂人话念给他听。幸好她开得起玩笑。查雇员资料的人最想知道的，恐怕是这回资料没取到。文件读到了末尾这样的解释，留给能处理它的人才有用。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "第12章 · 一百万怎么算成了负七百二十七",
+      "keySentences": [
+        "表达式每走一步，结果都得装得进当时的类型。",
+        "浮点数允许差多少，要看所比的量。",
+        "有名字的选项能帮读者看清参数的用途。"
+      ],
+      "keywords": [
+        "整数溢出",
+        "类型转换",
+        "浮点数",
+        "枚举",
+        "具名常量"
+      ],
+      "inspectionQuestions": [
+        "两个一百万相乘再除以一百万，哪一步已经算错了？",
+        "颜色编号为 1、2、4、8，从头数到尾会碰上什么？"
+      ],
+      "aiNarrative": "心算一百万乘一百万，再除以一百万，答案当然还是一百万。书里的 Java 程序却算出负七百二十七。盯着最后装答案的变量看，很容易错过出事的那一刻。\n\n两个 int 相乘，一万亿早就越了界，乘积变成了负 727379968。拿它再去做整数除法，小数部分一丢，怪答案就有了。要换能装下大数的类型，得赶在乘法发生以前。等最后接结果才换，已经迟了。\n\n类型还替人说话。一串真假假真，谁能看出工资资料里哪一项说的是在职，哪一项问家属算不算在内？换成有名字的选项，一眼就能看清工资资料该怎么取。可要挨个走遍这些选项，还得留神。颜色若编成 1、2、4、8，数到 3 就已经没名字可叫了。\n\n浮点数也有另一种误差：把 0.1 累加十次，结果可能略小于 1。比较时允许的误差要结合数值的量级和用途。涉及钱时，书中还建议考虑以分为单位表示金额。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "8": {
+      "chapterTitle": "Chapter 5 · Two Secrets in a New ID",
+      "keySentences": [
+        "Keeping a volatile decision in one place limits the reach of a change.",
+        "Parameter count alone says little about the burden on the caller.",
+        "An experimental prototype needs a specific question it can answer."
+      ],
+      "keywords": [
+        "information hiding",
+        "coupling",
+        "contract",
+        "prototype",
+        "design tradeoffs"
+      ],
+      "inspectionQuestions": [
+        "Once NewId hands out all the numbers, what work remains if IDs become strings?",
+        "Why might a vacation calculator be easier to use with two arguments than with one?"
+      ],
+      "aiNarrative": "Need a fresh ID? Add one to the largest number in use. If everyone does that locally, the day someone wants to reserve a block of numbers you’ll be hunting down additions all over the program. Put NewId in charge and you’ve tucked one secret away.\n\nThere’s another. Suppose tomorrow’s IDs can contain letters. All those integers waiting to receive a new number will need attention. Give the ID a type name of its own, IdType, and you have a place to change its representation too. Most callers only wanted an ID in the first place. A type alias centralizes the representation, but callers may still rely on integer operations. Changing to strings still requires checking those callers.\n\nA vacation calculator raises a similar question. Pass an entire employee and you’re down to one argument. But another module has only the hire date and job classification, exactly enough to do the calculation. Must it invent an employee and guess which fields can stay empty? Asking for two items saves that caller considerable trouble.\n\nFor an experimental prototype, specify the question first: for example, whether a database framework can support a proposed transaction rate under stated conditions. The experiment may be discarded after it answers that question.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "Chapter 8 · Can We Use the Last Good Answer?",
+      "keySentences": [
+        "An unexpected external value needs an explicit response.",
+        "Assertions can check internal agreements during development.",
+        "Report a failure in terms the receiving layer understands."
+      ],
+      "keywords": [
+        "defensive programming",
+        "assertions",
+        "error handling",
+        "robustness",
+        "exceptions"
+      ],
+      "inspectionQuestions": [
+        "What can a thermometer sampling a hundred times a second get away with that a cash machine can’t?",
+        "Why did an operation disappear when someone turned off assertions?"
+      ],
+      "aiNarrative": "A sensor supplies a hundred temperatures a second and occasionally sends a bad one. If the temperature changes slowly, perhaps the previous reading will do. Or wait for the next one. Now try that sensible little policy at a cash machine. The last account number it read successfully belonged to the previous customer.\n\nDevelopers use assertions to catch things they feel certain can’t happen. In one example the programmer tucks an operation inside the assertion that checks its success. Switch assertions off for delivery and the operation disappears too. Do the work first, save the result, then check it.\n\nOne customer actually called to read a programmer’s colorful error message back to him. Luckily she could take a joke. Someone looking up an employee’s details probably wants to hear that the information is unavailable. The news that a file ended belongs with someone who can do something about it.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "Chapter 12 · How a Million Became Minus 727",
+      "keySentences": [
+        "Each intermediate result needs room in the type used at that step.",
+        "A useful tolerance for floating-point comparisons depends on scale.",
+        "Named options can tell a caller what an argument selects."
+      ],
+      "keywords": [
+        "integer overflow",
+        "conversion",
+        "floating point",
+        "enumeration",
+        "named constants"
+      ],
+      "inspectionQuestions": [
+        "Multiply a million by a million and divide by a million. At what point does the calculation go wrong?",
+        "What happens if you count through colors numbered 1, 2, 4 and 8?"
+      ],
+      "aiNarrative": "A million times a million divided by a million ought to leave a million. The Java program comes up with minus 727. Inspecting the variable that holds the final answer can take your attention away from the moment things went wrong.\n\nBoth operands are int values. Their product, a trillion, is already out of range. The multiplication yields −727379968, and integer division drops the fractional part. If you want a wider type to help, get it involved before the multiplication. There’s little a roomy destination can do afterward.\n\nTypes can explain things too. In a string of true, false, false, true, which choice means the employee is active and which includes dependents? Names make the payroll request easier to read. Just take care when visiting every option. For colors numbered 1, 2, 4 and 8, there’s no name for the 3 you’ll encounter along the way.\n\nFloating-point arithmetic has a different trap: adding 0.1 ten times can yield slightly less than 1. A useful comparison tolerance depends on the scale and purpose of the values. For money, the book also considers representing amounts in cents.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "8": {
+      "chapterTitle": "第5章 · 番号を振るときに隠す二つのこと",
+      "keySentences": [
+        "変わりやすい決定をまとめると変更箇所を絞れる。",
+        "引数の数だけでは呼び出す側の苦労はわからない。",
+        "試作品で確かめたい問いを具体的に決めておく。"
+      ],
+      "keywords": [
+        "情報隠蔽",
+        "結合度",
+        "契約",
+        "試作",
+        "設計の選択"
+      ],
+      "inspectionQuestions": [
+        "採番を NewId に任せても、文字列に移るときに残る仕事は何か？",
+        "休暇日数を求める引数が一つより二つのほうが楽な場面とは？"
+      ],
+      "aiNarrative": "新しい番号が欲しければ、今ある最大の番号に一を足せばいい。皆がそれぞれにそう書いた後で、途中のひと区切りを予約したいと言われたら、あちこちの足し算を探し回ることになる。窓口を NewId に絞れば、一つ目の秘密は守れる。\n\n二つ目は何か。明日から番号に文字も使えるようにしよう。すると、番号を受け取るために宣言してきた整数の変数が一斉に問題になる。IdType と型に名前をつければ、番号の表し方も一か所にしまえる。呼び出す人はただ番号が欲しかっただけだ。 型の別名で表し方をまとめられるが、呼び出し側が整数の演算に依存するのを防げるわけではない。文字列に変えるときは呼び出し側も確かめる必要がある。\n\n休暇日数を求めるにも似たところがある。社員を丸ごと渡せば引数は一つで済む。ところが別のモジュールの手元には入社日と職種しかない。計算には十分だ。仮の社員を作ってどの欄なら空でもよいか悩むより、要るものを二つ指定してもらうほうが助かる。\n\n実験用プロトタイプでは、まず具体的な問いを定める。例えば、指定条件でデータベースが想定処理件数を支えられるかを試す。答えを得た試作品は捨ててもよい。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "第8章 · 前の答えをもう一度使えるか",
+      "keySentences": [
+        "外部から想定外の値が来たときの対応を決めておく。",
+        "開発時のアサーションで内部の約束を確認できる。",
+        "失敗は受け取る側がわかる言葉で知らせたい。"
+      ],
+      "keywords": [
+        "防御的プログラミング",
+        "アサーション",
+        "エラー処理",
+        "堅牢性",
+        "例外"
+      ],
+      "inspectionQuestions": [
+        "毎秒百回温度を測るときに許せる処置が、現金自動預払機ではなぜ危ないか？",
+        "アサーションを切ったら、本来の処理まで止まったのはなぜか？"
+      ],
+      "aiNarrative": "温度計が毎秒百回値を送ってきて、たまに一つおかしい。温度がゆっくり変わるなら、前の値でしばらく代用できそうだ。次の一回を待ってもいい。この気の利いたやり方を現金自動預払機に持ち込んでみよう。前回正しく読めた口座番号といえば、前のお客さんのものだ。\n\n起きるはずのないことを見つけるために、開発者はアサーションを使う。ところが例の一つでは、成功を確かめる式の中に動作そのものを入れてある。出荷時に検査を切ると動作まで消えた。先に仕事を済ませ、結果をとっておいて調べれば両者を分けられる。\n\nプログラマーがエラー表示に仕込んだ悪態を、電話で読み上げてくれた利用者もいる。冗談の通じる人で助かった。社員情報が欲しい人には今回それが取れなかったと伝えたい。ファイルの末尾に達したという話は、対処できる人に届けよう。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "第12章 · 百万がマイナス727になるまで",
+      "keySentences": [
+        "途中の値もその時点の型に収まる必要がある。",
+        "浮動小数点の比較で許せる差は値の大きさによる。",
+        "選択肢に名前があれば引数の役割を伝えられる。"
+      ],
+      "keywords": [
+        "整数オーバーフロー",
+        "型変換",
+        "浮動小数点",
+        "列挙型",
+        "名前付き定数"
+      ],
+      "inspectionQuestions": [
+        "百万に百万を掛けて百万で割ると、どの段階でおかしくなるか？",
+        "色の番号を1、2、4、8とつけて順に数えたらどうなるか？"
+      ],
+      "aiNarrative": "百万に百万を掛けて百万で割る。暗算なら百万に決まっている。ところが Java の例ではマイナス727になる。最後の答えを受け取る変数ばかり見ていると、肝心の瞬間を見逃す。\n\n掛ける数も掛けられる数も int 型だ。一兆はすでに範囲外で、積は −727379968 になっている。それを整数で割って小数部分を切り捨てると、あの答えが出る。もっと広い型を使うなら、掛け算に間に合わせよう。最後に広い入れ物を用意しても手遅れだ。\n\n型には説明の仕事もある。真、偽、偽、真と並んだ給与計算の引数で、在職中を示すのはどれか。家族を含むか聞いているのはどれか。選択肢に名があると読める。ただし、全項目を巡るときは要注意。色に1、2、4、8と番号を振れば、3まで来たところでもう該当する色がない。\n\n浮動小数点には別の落とし穴もある。0.1を十回足すと、結果が1よりわずかに小さくなることがある。比較に許す誤差は値の大きさと用途に合わせて決める。金額はセント単位で表す方法も本書で検討します。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "8": {
+      "chapterTitle": "5장 · 번호 하나에 숨길 것 두 가지",
+      "keySentences": [
+        "자주 달라지는 결정을 한곳에 두면 고칠 범위를 줄일 수 있다.",
+        "인자 수만 세서는 호출하는 쪽의 수고를 알기 어렵다.",
+        "실험용 시제품으로 대답할 질문부터 구체적으로 정한다."
+      ],
+      "keywords": [
+        "정보 은닉",
+        "결합도",
+        "계약",
+        "시제품",
+        "설계 선택"
+      ],
+      "inspectionQuestions": [
+        "번호 발급을 NewId에 맡겨도 번호가 문자열로 바뀌면 무슨 일이 남을까?",
+        "휴가 일수를 계산할 때 인자 하나보다 둘이 더 편한 경우는 언제일까?"
+      ],
+      "aiNarrative": "새 번호가 필요하면 지금 제일 큰 수에 하나를 더하면 된다. 여기저기서 그렇게 쓰다가 누군가 중간에 번호 한 묶음을 비워 달라고 한다. 프로그램 곳곳을 뒤져 덧셈을 다 찾아낼 판이다. NewId 한 곳에서 번호를 내주면 비밀 하나는 잘 감춘 셈이다.\n\n또 하나는 뭘까? 내일부터 번호에 글자를 넣어도 된다고 해 보자. 새 번호를 받으려고 선언해 둔 정수 변수들이 일제히 말썽이다. 번호에 IdType이라는 자료형 이름을 지어 주면 무엇으로 번호를 나타낼지도 한곳에서 바꿀 수 있다. 호출하는 쪽은 애초에 번호 하나가 필요했을 뿐이다. 자료형 별칭은 표현 방식을 한곳에 모으지만 호출자가 정수 연산에 의존하는 것까지 막지는 못한다. 문자열로 바꿀 때는 호출하는 쪽도 확인해야 한다.\n\n휴가를 계산할 때 직원 객체를 통째로 넘기면 인자는 하나다. 그런데 다른 모듈에 입사일과 직종만 있다면 어떨까? 계산에는 그걸로 충분하다. 가짜 직원을 하나 만들고 어느 칸까지 비워도 되나 고민하느니 필요한 것 두 가지를 콕 집어 달라는 편이 훨씬 편하다.\n\n실험용 시제품을 만들 때는 먼저 구체적인 질문을 정한다. 예를 들어 정해진 조건에서 데이터베이스가 목표 거래량을 감당하는지 시험하고, 답을 얻은 시제품은 버릴 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "8장 · 저번에 받은 값으로 대신해도 될까",
+      "keySentences": [
+        "밖에서 예상치 못한 값이 왔을 때 어떻게 할지 정해 두어야 한다.",
+        "개발 중에는 단언문으로 내부 약속을 확인할 수 있다.",
+        "실패를 윗단에 알릴 때는 받는 사람이 이해할 말로 전한다."
+      ],
+      "keywords": [
+        "방어적 프로그래밍",
+        "단언문",
+        "오류 처리",
+        "견고성",
+        "예외"
+      ],
+      "inspectionQuestions": [
+        "초당 백 번 재는 온도에 쓸 수 있는 방법을 현금 인출기에 옮기면 무슨 일이 벌어질까?",
+        "단언문을 껐는데 정작 해야 할 일까지 멈춰 버린 이유는 뭘까?"
+      ],
+      "aiNarrative": "온도계가 1초에 백 번 값을 보내는데 어쩌다 한 번 틀린다. 온도가 천천히 변한다면 직전 값을 잠시 대신 써도 괜찮을지 모른다. 다음 값을 기다릴 수도 있다. 꽤 융통성 있는 이 방법을 현금 인출기로 가져가 보자. 직전에 제대로 읽은 계좌 번호라면 바로 앞 손님 것이다.\n\n개발자는 절대 일어날 리 없다고 믿는 일이 생겼을 때 알아채려고 단언문을 쓴다. 그런데 책에 나온 코드 하나는 일이 잘됐는지 확인하는 식에 일 자체를 집어넣었다. 제품을 내놓을 때 단언문을 끄자 그 일까지 사라졌다. 먼저 할 일을 하고 결과를 남겨 따로 확인하면 둘이 분리된다.\n\n프로그래머가 오류 메시지에 남긴 욕을 전화로 읽어 준 사용자도 있었다. 농담으로 받아 줘서 다행이었다. 직원 정보를 찾는 사람에게는 이번에 자료를 가져오지 못했다고 알리고 싶다. 파일 끝에 닿았다는 소식은 그 말로 뭔가 할 수 있는 사람에게 보내자.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "12장 · 백만이 마이너스 727이 되기까지",
+      "keySentences": [
+        "계산 도중의 값도 그때 쓰는 자료형에 담겨야 한다.",
+        "부동소수점 비교에서 허용할 차이는 수의 크기에 달려 있다.",
+        "선택지에 이름을 붙이면 인자가 무얼 고르는지 보인다."
+      ],
+      "keywords": [
+        "정수 오버플로",
+        "형 변환",
+        "부동소수점",
+        "열거형",
+        "이름 붙인 상수"
+      ],
+      "inspectionQuestions": [
+        "백만에 백만을 곱하고 다시 백만으로 나눌 때 어디서부터 잘못됐을까?",
+        "색 번호가 1, 2, 4, 8일 때 처음부터 하나씩 세면 무슨 일이 생길까?"
+      ],
+      "aiNarrative": "백만에 백만을 곱했다가 다시 백만으로 나눈다. 암산으로는 당연히 백만이다. 그런데 자바 프로그램은 마이너스 727이라고 한다. 마지막 답을 받아 놓는 변수만 들여다보면 정작 일이 벌어진 순간을 놓치기 쉽다.\n\n곱하는 두 수의 자료형은 모두 int다. 1조는 그 범위를 이미 넘어섰다. 곱셈 결과는 −727379968이고 여기에 정수 나눗셈을 해 소수점 아래를 버리면 그 이상한 답이 나온다. 더 큰 수를 담는 형으로 바꾼다면 곱하기 전에 바꿔야 한다. 마지막에 큰 그릇을 대 봐야 늦다.\n\n자료형이 설명을 해 주기도 한다. 급여 자료를 청하면서 참, 거짓, 거짓, 참을 넘기면 어디가 재직 중이라는 뜻이고 어디가 가족 포함 여부일까? 선택지에 이름을 붙이면 읽기 쉬워진다. 다만 모든 항목을 순서대로 돌 땐 조심하자. 색에 1, 2, 4, 8을 매겼다면 3에 닿는 순간 부를 이름이 없다.\n\n부동소수점에는 다른 함정이 있다. 0.1을 열 번 더해도 결과가 1보다 조금 작을 수 있다. 비교에 허용할 오차는 값의 크기와 용도에 맞춰 정한다. 돈은 센트 단위로 나타내는 방법도 책에서 살핍니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "8": {
+      "chapterTitle": "अध्याय 5 · एक नए नंबर के दो राज़",
+      "keySentences": [
+        "बदलते फ़ैसले एक जगह हों तो बदलाव कम जगह करना पड़ता है।",
+        "सिर्फ़ पैरामीटर गिनने से बुलाने वाले की मेहनत का अंदाज़ा नहीं लगता।",
+        "प्रायोगिक नमूना बनाने से पहले एक ठोस सवाल तय करें।"
+      ],
+      "keywords": [
+        "जानकारी छिपाना",
+        "आपसी निर्भरता",
+        "अनुबंध",
+        "प्रायोगिक नमूना",
+        "डिज़ाइन का चुनाव"
+      ],
+      "inspectionQuestions": [
+        "नंबर NewId से मिलने लगे, फिर भी स्ट्रिंग अपनाने पर क्या काम बचा?",
+        "छुट्टी के दिन गिनने में एक के बजाय दो मान देना आसान कब है?"
+      ],
+      "aiNarrative": "नया नंबर चाहिए तो अभी के सबसे बड़े नंबर में एक जोड़ दें। सब अपनी जगह यही लिखें। फिर कोई कहे कि बीच के कुछ नंबर अलग रखने हैं तो प्रोग्राम भर में जोड़ तलाशते फिरेंगे। नंबर देने का काम NewId को सौंपा तो एक राज़ उसी के पास रह गया।\n\nदूसरा क्या है? कल से नंबर में अक्षर भी आ सकते हैं। उसे लेने के लिए जगह-जगह जो पूर्णांक वाले चर बनाए थे, उनका क्या होगा? नंबर के टाइप को अपना नाम IdType दिया तो उसे किस रूप में रखें यह भी एक जगह बदल सकेंगे। माँगने वालों को तो सिर्फ़ एक नंबर चाहिए था। टाइप का दूसरा नाम प्रतिनिधित्व को एक जगह समेटता है, लेकिन बुलाने वाला अब भी पूर्णांक की गणनाओं पर निर्भर हो सकता है। स्ट्रिंग अपनाते समय उस कोड की भी जाँच करनी होगी।\n\nछुट्टी निकालने के लिए पूरा कर्मचारी ऑब्जेक्ट दें तो एक ही चीज़ देनी हुई। मगर दूसरे मॉड्यूल के पास सिर्फ़ नियुक्ति की तारीख़ और काम की श्रेणी है। हिसाब के लिए इतना काफ़ी है। नक़ली कर्मचारी बनाकर कौन से खाने ख़ाली छोड़ सकते हैं, यह सोचने से अच्छा है साफ़ माँग लें कि ये दो मान दीजिए।\n\nप्रायोगिक नमूने से पहले ठोस सवाल तय करें: जैसे निर्धारित परिस्थितियों में डेटाबेस ढाँचा प्रस्तावित दर से लेनदेन संभाल सकता है या नहीं। उत्तर मिलने पर नमूना फेंका भी जा सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "12": {
+      "chapterTitle": "अध्याय 8 · क्या पिछला जवाब चलेगा",
+      "keySentences": [
+        "बाहर से अनपेक्षित मान आए तो प्रोग्राम को उससे निपटना होगा।",
+        "बनाते समय असर्शन से अंदर की शर्त जाँच सकते हैं।",
+        "नाकामी की ख़बर पाने वाले की समझ में आने वाली भाषा में दें।"
+      ],
+      "keywords": [
+        "रक्षात्मक प्रोग्रामिंग",
+        "असर्शन",
+        "त्रुटि प्रबंधन",
+        "सहनशीलता",
+        "अपवाद"
+      ],
+      "inspectionQuestions": [
+        "सेकंड में सौ बार तापमान नापते वक़्त जो उपाय चले, एटीएम में उससे क्या होगा?",
+        "असर्शन हटाया तो असली काम भी क्यों रुक गया?"
+      ],
+      "aiNarrative": "थर्मामीटर हर सेकंड सौ बार तापमान भेजता है। कभी एक मान ग़लत आ गया। अगर तापमान धीरे बदलता है तो कुछ देर पिछला मान रख सकते हैं। या अगली रीडिंग का इंतज़ार कर लें। अब यह समझदार तरकीब एटीएम पर लगाइए। पिछली बार जो खाता नंबर सही पढ़ा गया था वह पिछले ग्राहक का था।\n\nजिस बात का होना नामुमकिन समझते हैं, प्रोग्रामर उसे पकड़ने को असर्शन लगाते हैं। एक मिसाल में काम सफल हुआ या नहीं, इसकी जाँच के भीतर ही काम रख दिया। ग्राहकों को देने के वक़्त असर्शन बंद किया तो काम भी ग़ायब। पहले काम करके नतीजा रख लें, फिर जाँचें तो दोनों अलग रहते हैं।\n\nएक ग्राहक ने फ़ोन पर प्रोग्रामर को उसके त्रुटि संदेश की गालियाँ पढ़ सुनाईं। ग़नीमत थी कि वह मज़ाक समझती थी। कर्मचारी का ब्यौरा खोजने वाले को जानना है कि सूचना नहीं मिली। फ़ाइल ख़त्म होने की बात उसे बताएँ जो उसका कुछ कर सके।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "16": {
+      "chapterTitle": "अध्याय 12 · दस लाख से माइनस 727 तक",
+      "keySentences": [
+        "बीच के हिसाब को भी उस वक़्त के डेटा टाइप में समाना है।",
+        "दशमलव वाले दो मानों में कितने अंतर की छूट दें, यह उनके आकार पर निर्भर करता है।",
+        "विकल्पों के नाम से पैरामीटर का काम समझ आता है।"
+      ],
+      "keywords": [
+        "पूर्णांक की सीमा",
+        "टाइप का बदलाव",
+        "फ़्लोटिंग पॉइंट",
+        "गिनाए गए विकल्प",
+        "नाम वाले स्थिरांक"
+      ],
+      "inspectionQuestions": [
+        "दस लाख को दस लाख से गुणा कर फिर दस लाख से भाग दें तो ग़लती किस क़दम पर हुई?",
+        "रंगों को 1, 2, 4, 8 नंबर दें तो गिनते हुए कौन सा नंबर पहले अटकाएगा?"
+      ],
+      "aiNarrative": "दस लाख गुणा दस लाख और फिर दस लाख से भाग। मन में करें तो दस लाख ही बचते हैं। जावा का प्रोग्राम माइनस 727 निकालता है। आख़िरी जवाब रखने के लिए चुने चर पर ही नज़र रही तो गड़बड़ी का असली पल निकल जाएगा।\n\nगुणा की दोनों संख्याएँ int हैं। दस खरब पहले ही सीमा से बाहर है। गुणा का नतीजा −727379968 आता है। पूर्णांक का भाग दशमलव के बाद का हिस्सा छोड़ देता है और वही अजीब जवाब मिलता है। बड़े टाइप की मदद चाहिए तो गुणा से पहले लीजिए। आख़िर में बड़ा बर्तन रखने से देर हो चुकी है।\n\nटाइप बात भी समझाते हैं। सही, ग़लत, ग़लत, सही में से कौन बताता है कि कर्मचारी अभी नौकरी में है और कौन पूछता है कि परिवार भी शामिल है? नामों से पढ़ना आसान होगा। मगर हर विकल्प पर जाना है तो सँभलें। रंगों के नंबर 1, 2, 4 और 8 रखे तो 3 का नाम कहाँ है?\n\nफ्लोटिंग-पॉइंट गणना में अलग परेशानी है: 0.1 को दस बार जोड़ने पर नतीजा 1 से थोड़ा कम हो सकता है। तुलना में कितनी छूट दें, यह संख्याओं के आकार और उपयोग पर निर्भर है। पैसे के लिए किताब राशि को सेंट में रखने पर भी विचार करती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

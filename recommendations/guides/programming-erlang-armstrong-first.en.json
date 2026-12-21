@@ -29,7 +29,7 @@
         "Failure can be detected by another process",
         "Concurrency matters on multicore machines"
       ],
-      "aiNarrative": "Picture a room full of people, each looking after a task and talking to others when they need help. Joe Armstrong offers that picture as a way into Erlang before introducing the syntax.\n\nA process may fail. Rather than assume every piece of software will always be right, the book asks how other processes can notice trouble and help the wider system recover.\n\nThat idea runs from the shell and simple functions through a chat system, supervision trees, and multicore programming. The examples make the case for isolation while leaving real coordination problems for the programmer to solve.",
+      "aiNarrative": "Armstrong begins with a room full of people, each looking after a task and talking to others when needed. Joe Armstrong offers that picture as a way into Erlang before introducing the syntax.\n\nA process may fail. Rather than assume every piece of software will always be right, the book asks how other processes can notice trouble and help the wider system recover.\n\nThat idea runs from the shell and simple functions through a chat system, supervision trees, and multicore programming. The examples make the case for isolation while leaving real coordination problems for the programmer to solve.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -49,7 +49,7 @@
         "A variable is bound once within its scope",
         "Patterns check structure and extract values"
       ],
-      "aiNarrative": "Enter an expression in the shell and Erlang answers. Armstrong uses that quick exchange to introduce numbers, atoms, tuples, and lists.\n\nPause at the equals sign. Once a variable has been bound, a later match must agree with its value; it does not simply overwrite it. A tuple can hold a label alongside related values, then be taken apart by a matching pattern.\n\nLists offer a way to handle a sequence one piece at a time, setting up the recursion in the next chapter. The book’s character-encoding examples reflect its original era, so consult current documentation for modern text.",
+      "aiNarrative": "An expression entered in the shell receives an answer. Armstrong uses that quick exchange to introduce numbers, atoms, tuples, and lists.\n\nThe equals sign has a particular role. Once a variable has been bound, a later match must agree with its value; it does not simply overwrite it. A tuple can hold a label alongside related values, then be taken apart by a matching pattern.\n\nA nonempty list can be split with `[H|T]`: H receives its first element and T the remaining list. An empty list does not match that pattern. The book represents strings as lists of character integers; its Latin-1 discussion reflects the 2007 environment and should not be treated as the whole of modern Unicode handling.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -69,7 +69,7 @@
         "Higher-order functions capture recurring traversals",
         "Guards add conditions to matching"
       ],
-      "aiNarrative": "A shopping list has quantities and prices. Calculate the first item, hand the rest of the list to the same function, and stop when nothing remains.\n\nThe author then brings in map, sum, and list comprehensions, turning repeated traversal into reusable tools. Quicksort, Pythagorean triples, and permutations show how the same building blocks can tackle very different jobs.\n\nGuards, records, and case expressions make choices explicit; accumulators introduce a fresh question about result order. As you read, notice which lines describe the problem and which merely walk the list.",
+      "aiNarrative": "A shopping list has quantities and prices. The function calculates the first item, passes the rest to itself, and stops when nothing remains.\n\nThe author then brings in map, sum, and list comprehensions, turning repeated traversal into reusable tools. Quicksort, Pythagorean triples, and permutations show how the same building blocks can tackle very different jobs.\n\nGuards, records, and case expressions make choices explicit; accumulators introduce a fresh question about result order. The example separates the shopping calculation from the work of traversing the list.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -89,7 +89,7 @@
         "try can distinguish successful and exceptional paths",
         "Stack traces offer clues about where a failure occurred"
       ],
-      "aiNarrative": "A shopping list contains an item the price function does not recognize. Should the calculation pretend it knows the price, or tell its caller what went wrong? That practical question opens the chapter.\n\nArmstrong distinguishes throw, exit, and error, then shows how try and catch handle them and how an after clause can provide cleanup. An expected failure can also be represented as a tagged return value.\n\nA stack trace helps locate trouble, though a tail call can disappear from it. Some of the book’s stack-trace interfaces are historical; check current documentation before using them.",
+      "aiNarrative": "A shopping list contains an item the price function does not recognize. Should the calculation pretend it knows the price, or tell its caller what went wrong? That practical question opens the chapter.\n\nArmstrong distinguishes throw, exit, and error, then shows how try and catch handle them and how an after clause can provide cleanup. An expected failure can also be represented as a tagged return value.\n\nA stack trace helps locate trouble, though a tail call can disappear from it. Some stack-trace interfaces in the book are historical.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -109,7 +109,7 @@
         "Attributes and macros help organize modules",
         "A process dictionary holds mutable process-local data"
       ],
-      "aiNarrative": "A stream of bytes can look like an undifferentiated row of numbers. Once you know each field’s width, a color, an MPEG frame, or an IP header starts to take shape.\n\nThe chapter uses binaries and bit syntax to unpack those structures, then surveys module attributes, macros, comparisons, and short-circuit operators. Each tool makes a different part of the program’s structure visible.\n\nThe process dictionary provides mutable storage inside a process, but can hide dependencies. Some encoding and bit-string limitations described in this edition have since changed.",
+      "aiNarrative": "A stream of bytes can look like an undifferentiated row of numbers. Once you know each field’s width, a color, an MPEG frame, or an IP header starts to take shape.\n\nThe chapter uses binaries and bit syntax to unpack those structures, then surveys module attributes, macros, comparisons, and short-circuit operators. Each tool makes a different part of the program’s structure visible.\n\nA process dictionary holds data that its process can change, unlike an immutable value. That convenience can obscure dependencies: a function’s parameters and return value may not reveal its dictionary reads and writes. Some bit-string and encoding limitations in this edition have since changed.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -129,7 +129,7 @@
         "The shell, scripts, and build tools serve different workflows",
         "An error message can narrow the search"
       ],
-      "aiNarrative": "Writing the module is only half the job. If the runtime cannot find its compiled code, a familiar function can suddenly look as though it does not exist.\n\nArmstrong works through that undef error by checking names, compilation, and search paths. He also introduces shell commands, scripts, and Makefiles, where a missing semicolon or tab can derail an otherwise sensible program.\n\nThe chapter closes with help, a stalled shell, and crash dumps. Its commands describe a 2007 setup, so check paths and tools against the environment you actually use.",
+      "aiNarrative": "Writing the module is only half the job. If the runtime cannot find its compiled code, a familiar function can suddenly look as though it does not exist.\n\nArmstrong works through that undef error by checking names, compilation, and search paths. He also introduces shell commands, scripts, and Makefiles, where a missing semicolon or tab can derail an otherwise sensible program.\n\nThe chapter closes with help, a stalled shell, and crash dumps. Its commands describe a 2007 setup.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -149,7 +149,7 @@
         "Messages coordinate their work",
         "Links can make failures visible"
       ],
-      "aiNarrative": "Two people in a room cannot directly rewrite each other’s memories. One says a new phone number; the other hears and remembers it. To know whether it was understood, the first person must ask.\n\nArmstrong uses that everyday exchange to introduce Erlang processes. Each does its own work and communicates through messages, leaving the protocol between sending and successfully handling a request to the programmer.\n\nPeople leave the room and processes terminate. Links give another process a way to notice. This chapter builds intuition; the following chapters turn communication and failure handling into code.",
+      "aiNarrative": "Two people in a room cannot directly rewrite each other’s memories. One says a new phone number; the other hears and remembers it. To know whether it was understood, the first person must ask.\n\nArmstrong uses that everyday exchange to introduce Erlang processes. Each does its own work and communicates through messages, leaving the protocol between sending and successfully handling a request to the programmer.\n\nPeople leave the room and processes terminate. Links give another process a way to notice. The communication protocol must also say how the system responds when a process fails.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -189,7 +189,7 @@
         "A process may trap exits and decide what to do",
         "Separate spawn and link operations can leave a race"
       ],
-      "aiNarrative": "Several processes are working together when one suddenly stops. Should the others continue, stop with it, or take responsibility for recovery? The answer depends on how links and exit signals are arranged.\n\nArmstrong connects a small chain of processes and compares normal exits, abnormal exits, and trapped signals. The process responding to a failure can even live on another machine, leaving room to recover from the loss of an entire computer.\n\nA keep-alive example exposes a subtle race: a process may die before its link is established. The point is to notice when failure can happen, not merely memorize a table of outcomes.",
+      "aiNarrative": "Several processes are working together when one suddenly stops. Should the others continue, stop with it, or take responsibility for recovery? The answer depends on how links and exit signals are arranged.\n\nArmstrong connects a small chain of processes and compares normal exits, abnormal exits, and trapped signals. The process responding to a failure can even live on another machine, leaving room to recover from the loss of an entire computer.\n\nA keep-alive example exposes a subtle race: a process may die before its link is established. The timing of a failure affects whether another process can observe it.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -229,7 +229,7 @@
         "Sequence diagrams expose concurrent interactions",
         "The example uses its own protocol, not IRC"
       ],
-      "aiNarrative": "Someone types a line into a chat window and it appears on other people’s screens. Behind that simple moment, clients, connection proxies, a group controller, and a server pass the message along.\n\nA sequence diagram follows the journey. The client hands the text to a proxy; the group controller broadcasts it. New members must find a group, and the controller can finish when the last member leaves.\n\nThe protocol is invented for this exercise and is not compatible with real IRC. The chapter first explains the pieces, then brings the code together so you can trace the messages yourself.",
+      "aiNarrative": "Someone types a line into a chat window and it appears on other people’s screens. Behind that simple moment, clients, connection proxies, a group controller, and a server pass the message along.\n\nThe client hands the text to a proxy; the group controller broadcasts it to members. A new participant must find the group, and the group process ends when the last person leaves. The components also exchange messages when a connection is interrupted and restored.\n\nThe protocol is invented for teaching and is not compatible with real IRC. Separating the interface, connection, and group management makes it easier to see who handles each message and how the processes cooperate.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -249,7 +249,7 @@
         "Both sides must agree on framing and encoding",
         "A linked-in driver can affect the whole runtime"
       ],
-      "aiNarrative": "To ask a C program to add two numbers, Erlang cannot simply shout the question across a process boundary. Both sides need a way to encode the request, mark its length, and return an answer.\n\nArmstrong designs a tiny byte protocol and writes both ends. The example deliberately simplifies integer size and representation; those assumptions need renewed attention in a real interface.\n\nAn external process provides isolation. A driver linked into the runtime may be faster, but its failure can have a wider impact. The chapter points toward libraries for more complicated data.",
+      "aiNarrative": "To ask a C program to add two numbers, Erlang cannot simply shout the question across a process boundary. Both sides need a way to encode the request, mark its length, and return an answer. In the example, both sides first read an agreed fixed-size length header, then receive the content according to that length.\n\nArmstrong designs a tiny byte protocol and writes both ends. The example deliberately simplifies integer size and representation; those assumptions need renewed attention in a real interface.\n\nAn external process provides isolation. A driver linked into the runtime may be faster, but its failure can have a wider impact. The chapter points toward libraries for more complicated data.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -281,15 +281,15 @@
         "flow control"
       ],
       "inspectionQuestions": [
-        "How can a receiver find the end of a request in a TCP stream?",
-        "How can active-once mode help when a receiver cannot keep up?"
+        "Why need the number of TCP receives differ from the number of complete messages?",
+        "How do sequential and concurrent servers divide the work of handling connections?"
       ],
       "keySentences": [
         "TCP and UDP have different transport properties",
         "Applications need message framing",
         "Receivers must manage traffic and connections"
       ],
-      "aiNarrative": "A client sends a request, but the network may deliver it in pieces. The server cannot assume each arrival is a complete message; both sides need a convention for finding the boundaries.\n\nArmstrong builds from a TCP client to sequential and concurrent servers, then compares reception modes. UDP introduces another concern: a reply may arrive late, arrive twice, or never arrive.\n\nA streaming server brings file tags, playlists, and sockets together. These are teaching examples; the expression-evaluating server should not be exposed to an untrusted network.",
+      "aiNarrative": "A client sends a request, but the network may deliver it in pieces. The server cannot assume each arrival is a complete message; both sides need a convention for finding the boundaries.\n\nArmstrong compares a server that handles connections sequentially with one that assigns work for connections concurrently, then examines reception modes. UDP introduces another concern: a reply may arrive late, arrive twice, or never arrive.\n\nA streaming server brings file tags, playlists, and sockets together. These are teaching examples; the expression-evaluating server should not be exposed to an untrusted network.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -322,14 +322,14 @@
       ],
       "inspectionQuestions": [
         "What can be reused when a server framework is separated from business logic?",
-        "Where do calls, casts, and other messages arrive?"
+        "How does the example separate synchronous requests, asynchronous messages and business logic?"
       ],
       "keySentences": [
         "A behavior captures recurring server patterns",
         "A callback supplies application-specific work",
         "gen_server coordinates requests and state"
       ],
-      "aiNarrative": "Armstrong starts with a tiny server that delegates its work to a callback. He changes the framework to preserve old state after an error and to swap callbacks, while keeping much of the application logic intact.\n\nAfter that buildup, gen_server feels less mysterious. It receives requests, invokes business logic, and carries the resulting state into the next turn. A bank account makes the relationship concrete.\n\nCalls, casts, and other messages reach different callbacks. Live changes are powerful but complicate diagnosis; consult current OTP documentation for exact callback rules.",
+      "aiNarrative": "Armstrong starts with a tiny server that delegates its work to a callback. He changes the framework to preserve old state after an error and to swap callbacks, while keeping much of the application logic intact.\n\nAfter that buildup, gen_server feels less mysterious. It receives requests, invokes business logic, and carries the resulting state into the next turn. A bank account makes the relationship concrete.\n\nCalls, casts, and other messages reach different callbacks. Live changes can complicate diagnosis; the callback details in this book reflect its 2007 edition.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -389,7 +389,7 @@
         "Isolating state can reduce interference",
         "Program structure affects opportunities for parallelism"
       ],
-      "aiNarrative": "One person editing a sheet of paper is easy to follow. Several people changing the same sheet at once need an agreement about who may write when. Armstrong uses that problem to introduce multicore coordination.\n\nErlang processes keep much of their state separate and communicate with messages. That does not eliminate every concurrency problem; it changes how the programmer can organize the work.\n\nThe author argues forcefully for this model. Read alongside the chapters on ETS and process dictionaries, and the claim becomes more nuanced: mutable state still exists and needs thought.",
+      "aiNarrative": "One person editing a sheet of paper is easy to follow. Several people changing the same sheet at once need an agreement about who may write when. Armstrong uses that problem to introduce multicore coordination.\n\nErlang processes keep much of their state separate and communicate with messages. That does not eliminate every concurrency problem; it changes how the programmer can organize the work.\n\nErlang still has mutable state: a process dictionary can change data within a process, and ETS tables can hold updateable data. Message passing helps organize concurrency, but does not remove the need to reason about state access and coordination.",
       "structure": [],
       "estimatedMinutes": 5
     },

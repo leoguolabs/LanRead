@@ -1,0 +1,6 @@
+# Automate the Boring Stuff: first-edition range example
+
+- Sources: author's [first-edition Chapter 2](https://automatetheboringstuff.com/1e/chapter2/) and the [Python documentation for range](https://docs.python.org/3/library/stdtypes.html#range). The book's first-edition source and the current Python documentation are different dated sources; this check concerns their shared basic range behavior, not general compatibility of the book's historical code.
+- The book's example sums `range(101)` to 5,050, correctly including 0 through 100, but its accompanying prose says 100 iterations. With the stop value excluded, the range contains 101 integers. The sum remains correct; adding zero does not change it.
+- All five existing Chapter 2 guides say the stop value is excluded and describe adding 0 through 100; none repeat the erroneous 100-iteration claim. The Chinese guide also gives the correct total. No guide correction was needed for this issue.
+- Only the online example and the five corresponding guide entries were checked. The rest of the chapter, its flowcharts, other Python-version differences, and execution of the book's examples were not independently verified. The author's accessible first-edition page does not itself establish unrestricted rights to reproduce or republish the book; no source image or full text was downloaded or copied.

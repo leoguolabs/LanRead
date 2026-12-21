@@ -1,0 +1,122 @@
+{
+  "zh-Hans": {
+    "40": {
+      "chapterTitle": "第32章 · 半夜读到一句纪念贝多芬",
+      "keySentences": [
+        "变量名里写明单位，能帮人发现不该直接相赋的量。",
+        "函数说明应交代调用者必须遵守的前提。",
+        "为外部库绕路时，宜记下将来检查这条路是否还需要的依据。"
+      ],
+      "keywords": [
+        "设计理由",
+        "计量单位",
+        "接口说明",
+        "变通办法",
+        "交叉引用"
+      ],
+      "inspectionQuestions": [
+        "十六进制的 723 和贝多芬有什么关系？",
+        "参数传 499 或 501 都好好的，为什么偏偏要给 500 留条注释？"
+      ],
+      "aiNarrative": "半夜被叫起来修程序，翻了好一阵，只见到一句纪念贝多芬的注释。几个月后开会才弄明白，那里的十六进制 723 换成十进制恰好是 1827，贝多芬去世的年份。至于程序为什么非用这个数，半个字也没留下。\n\n再看作者假想的一个库。调用 WriteData，第三个参数传 499、501 都行，偏偏 500 会出错。为了这个数单独绕个弯，得把缘故留下。否则下回遇上一位热心整理程序的同事，很可能顺手把这段怪写法删了。\n\n也有些说明挪进名字里更管用。着陆高度交给距离，看起来没什么。等到名字一边带上英尺，一边带上米，那条赋值语句突然变得很可疑。一个好名字能让人停下来问，换算那一步谁做了？ 接口说明还应让调用者知道输入输出、精度、先决条件和可能影响的全局状态，这些信息比每个小函数的冗长履历更有用。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "40": {
+      "chapterTitle": "Chapter 32 · Beethoven in the Middle of the Night",
+      "keySentences": [
+        "Putting units into names can expose an inappropriate assignment.",
+        "A caller needs to know the conditions a routine expects.",
+        "A workaround for a library deserves a reason someone can check later."
+      ],
+      "keywords": [
+        "rationale",
+        "units",
+        "interface documentation",
+        "workarounds",
+        "cross-references"
+      ],
+      "inspectionQuestions": [
+        "What has hexadecimal 723 got to do with Beethoven?",
+        "If 499 and 501 both work, why does a call with 500 deserve a comment?"
+      ],
+      "aiNarrative": "Called out of bed to fix a program, a maintainer finds one comment, a tribute to Beethoven. Months later, at a meeting, the penny drops. Hexadecimal 723 happens to be decimal 1827, the year Beethoven died. As for why the program needs that particular value, the author left no word.\n\nConsider McConnell’s imaginary library. Pass 499 or 501 as the third argument to WriteData and all is well. Precisely 500 causes trouble. If you go out of your way to avoid that one value, leave the reason behind. Otherwise a helpful colleague tidying the code may remove the odd-looking detour.\n\nSome explanations work better in names. Assigning a landing altitude to a distance looks plausible. Let one name say feet and the other meters and the assignment looks distinctly suspicious. A good name can make someone stop and ask who did the conversion. An interface description should also tell callers about inputs and outputs, precision, preconditions, and effects on global state. That is more useful than a long biography for every small routine.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "40": {
+      "chapterTitle": "第32章 · 真夜中のベートーヴェン",
+      "keySentences": [
+        "単位を名前に入れると怪しい代入が見えてくる。",
+        "呼び出す人には守るべき前提条件を知らせたい。",
+        "外部ライブラリの都合で遠回りしたら、後で確かめられる理由を残す。"
+      ],
+      "keywords": [
+        "設計理由",
+        "単位",
+        "インターフェイスの説明",
+        "回避策",
+        "相互参照"
+      ],
+      "inspectionQuestions": [
+        "16進の723とベートーヴェンに何の関係があるのか？",
+        "499も501も通るのに、500にはどんな説明が欲しいか？"
+      ],
+      "aiNarrative": "真夜中に起こされてプログラムを直す人が、ようやく見つけた唯一のコメントはベートーヴェンをしのぶ一言。数か月後、会議で謎が解ける。そこにある16進の723は10進で1827。たまたまベートーヴェンの没年だ。なぜその値がプログラムに必要かは一言も書いてない。\n\n次はマコネルが仮に考えたライブラリだ。WriteData の第三引数は499も501も通るのに、500に限って失敗する。その一つを避けて遠回りしたのなら、理由も残したい。でないと整理の好きな同僚が親切心から妙な回り道を消してくれそうだ。\n\n名前に移したほうが効く説明もある。着陸時の高度を距離に代入する。もっともらしい。片方の名前にフィート、もう片方にメートルがつくと、急にその代入が怪しくなる。換算は誰が済ませたのだろう。 インターフェースの説明には、入力と出力、精度、前提条件、影響する大域状態も必要です。小さな関数ごとに長い履歴を書くより、呼び出す人の役に立ちます。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "40": {
+      "chapterTitle": "32장 · 한밤중에 만난 베토벤",
+      "keySentences": [
+        "이름에 단위를 넣으면 잘못 대입한 자리가 보이기도 한다.",
+        "호출할 사람에게는 지켜야 할 전제 조건을 알려 준다.",
+        "외부 라이브러리 탓에 돌아가는 길을 택했으면 나중에 필요성을 다시 따질 근거를 남긴다."
+      ],
+      "keywords": [
+        "설계 근거",
+        "측정 단위",
+        "인터페이스 설명",
+        "우회 처리",
+        "상호 참조"
+      ],
+      "inspectionQuestions": [
+        "16진수 723이 베토벤과 무슨 관계가 있을까?",
+        "499와 501은 잘되는데 500에만 왜 주석이 필요할까?"
+      ],
+      "aiNarrative": "밤중에 자다 일어나 프로그램을 고치던 사람이 간신히 찾아낸 유일한 주석은 베토벤을 기리는 말이었다. 몇 달 뒤 회의에서야 영문을 알았다. 그 자리에 있는 16진수 723을 십진수로 바꾸면 마침 베토벤이 세상을 떠난 해인 1827이다. 프로그램에 왜 하필 그 수가 필요한지는 한마디도 없었다.\n\n이번에는 저자가 예로 든 가상의 라이브러리다. WriteData의 세 번째 인자로 499나 501은 괜찮은데 딱 500을 건네면 탈이 난다. 그 수 하나 때문에 일부러 돌아갔으면 이유를 적어 두자. 안 그러면 정리를 좋아하는 동료가 친절하게도 그 이상한 길을 없애 줄지 모른다.\n\n이름으로 옮기는 편이 더 나은 설명도 있다. 착륙 고도를 거리에 대입하면 그럴듯하다. 한쪽 이름에 피트, 다른 쪽에 미터를 붙이면 그 줄이 대뜸 수상해진다. 단위를 바꾸는 일은 누가 했더라? 인터페이스 설명에는 입력과 출력, 정밀도, 선행 조건, 영향을 받는 전역 상태도 담아야 합니다. 작은 함수마다 긴 이력서를 쓰는 것보다 호출자에게 도움이 됩니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "40": {
+      "chapterTitle": "अध्याय 32 · आधी रात को बीथोवन",
+      "keySentences": [
+        "नाम में इकाई डालने से संदिग्ध मान दिखने लगते हैं।",
+        "रूटीन बुलाने वाले को उसकी ज़रूरी शर्तों का पता हो।",
+        "बाहरी लाइब्रेरी की वजह से घुमाव लिया हो तो कारण छोड़ दें ताकि बाद में फिर परख सकें।"
+      ],
+      "keywords": [
+        "डिज़ाइन की वजह",
+        "इकाई",
+        "इंटरफ़ेस का विवरण",
+        "वैकल्पिक रास्ता",
+        "आपसी संदर्भ"
+      ],
+      "inspectionQuestions": [
+        "सोलह के आधार पर लिखे 723 से बीथोवन का क्या नाता है?",
+        "499 और 501 ठीक हैं तो ख़ास 500 के लिए टिप्पणी क्यों लिखें?"
+      ],
+      "aiNarrative": "आधी रात को प्रोग्राम ठीक करने के लिए जगाए गए साथी को ले-देकर एक टिप्पणी मिली। बीथोवन की याद में। महीनों बाद एक बैठक में गुत्थी खुली। सोलह के आधार में लिखा 723 दस के आधार पर 1827 है, वही साल जब बीथोवन चल बसे। प्रोग्राम में उस मान की ज़रूरत क्यों थी, एक अक्षर नहीं मिला।\n\nलेखक एक काल्पनिक लाइब्रेरी लेते हैं। WriteData के तीसरे मान में 499 और 501 ठीक हैं। ठीक 500 पर गड़बड़ है। वह एक संख्या टालने को घुमाव लिया तो वजह लिख दें। वरना कल कोई सफ़ाई पसंद साथी भलाई करने को वह अटपटा मोड़ हटा देगा।\n\nकुछ बातें नाम में बेहतर लगती हैं। उतरने की ऊँचाई को दूरी में रखा। सहज लगा। एक नाम में फ़ीट और दूसरे में मीटर जोड़ दिए तो वही पंक्ति शक के घेरे में आ गई। किसी को रुककर पूछना होगा, इकाइयाँ बदलने का काम किसने किया? इंटरफ़ेस का विवरण इनपुट और आउटपुट, सटीकता, पूर्व शर्तें और वैश्विक स्थिति पर असर भी बताए। हर छोटे रूटीन की लंबी जीवनी से यह कॉल करने वाले के अधिक काम आता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

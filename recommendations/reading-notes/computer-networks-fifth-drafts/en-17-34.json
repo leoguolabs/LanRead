@@ -1,0 +1,326 @@
+[
+  {
+    "chapterTitle": "17 Reducing collisions",
+    "keywords": [
+      "Tokens and reservation",
+      "Hidden terminals",
+      "RTS/CTS"
+    ],
+    "inspectionQuestions": [
+      "What does coordination cost when stations take turns?",
+      "Why can wireless senders collide at a receiver they both reach?"
+    ],
+    "keySentences": [
+      "Collision-free protocols coordinate access.",
+      "Limited contention adapts the competition for a channel.",
+      "RTS/CTS can reduce hidden-terminal problems without eliminating collisions."
+    ],
+    "aiNarrative": "A token or bitmap can give stations orderly turns on a channel. Collisions become less likely, but stations must spend time passing the token or announcing demand. At light load, that coordination may dominate the wait.\n\nLimited-contention schemes seek a middle ground. The book uses binary countdown and tree search to show how competing stations can narrow the field until one may transmit.\n\nWireless links add the hidden-terminal problem. Two senders can be unable to hear each other while both reach one receiver. RTS and CTS exchange short control frames to warn nearby stations, though those frames can collide too."
+  },
+  {
+    "chapterTitle": "18 Ethernet from shared media to switches",
+    "keywords": [
+      "Ethernet frames",
+      "CSMA/CD",
+      "Switches"
+    ],
+    "inspectionQuestions": [
+      "How did shared-cable Ethernet detect collisions?",
+      "How does a switch change contention for the medium?"
+    ],
+    "keySentences": [
+      "Classic shared Ethernet used collision detection and backoff.",
+      "Frames carry addresses, data, and error-detection information.",
+      "Switches forward traffic to ports rather than repeating everything on one shared cable."
+    ],
+    "aiNarrative": "Early Ethernet stations shared a cable. A station listened, transmitted, and stopped if it detected a collision, then waited for a randomized backoff. Frame length and propagation time affected whether a collision could be detected in time.\n\nAn Ethernet frame carries source and destination addresses along with data and an error check. A switch gives devices separate ports, but frames arriving on multiple inputs can still compete for the same output.\n\nEthernet speeds grew across several generations. Classic shared-medium CSMA/CD should not be applied unconditionally to modern full-duplex switched links. The examples trace the technology through the fifth edition."
+  },
+  {
+    "chapterTitle": "19 How wireless LANs cooperate",
+    "keywords": [
+      "802.11",
+      "Backoff and acknowledgement",
+      "Access points"
+    ],
+    "inspectionQuestions": [
+      "Why does a wireless sender need an acknowledgement?",
+      "How does random backoff help when several stations are waiting?"
+    ],
+    "keySentences": [
+      "Wireless LANs organize communication through access points or other arrangements.",
+      "Sensing, backoff, and acknowledgements coordinate access.",
+      "Optional mechanisms address different problems."
+    ],
+    "aiNarrative": "A laptop cannot assume that a frame arrived merely because it did not hear a collision. Hidden terminals and radio conditions complicate reception, so 802.11 uses link-layer acknowledgements and retransmissions when needed.\n\nStations sense the channel and use randomized backoff before transmitting. Virtual carrier sensing announces an expected period of use, while optional RTS/CTS adds coordination for hidden terminals.\n\nThe book also discusses fragmentation, power saving, quality of service, and association with an access point. Each has a cost: control frames use airtime, and waiting can add delay. These examples describe the edition’s historical context."
+  },
+  {
+    "chapterTitle": "20 Wireless access, Bluetooth, and tags",
+    "keywords": [
+      "WiMAX",
+      "Bluetooth",
+      "RFID"
+    ],
+    "inspectionQuestions": [
+      "How does base-station scheduling differ from open contention?",
+      "How can a batteryless tag answer a reader?"
+    ],
+    "keySentences": [
+      "Wireless systems make different choices for range and device capabilities.",
+      "Bluetooth connects nearby devices.",
+      "Some RFID tags respond using backscatter."
+    ],
+    "aiNarrative": "In the WiMAX example, a base station coordinates radio resources among subscribers. The architecture and frequencies in the book describe the versions available when it was written.\n\nBluetooth addresses communication over shorter distances. The authors introduce discovery, network organization, and pairing. Security depends on the version and mode, so the historical description is not a current configuration guide.\n\nAn RFID reader can energize a passive tag, which responds by changing the reflected signal. Several tags answering together may collide, so the book examines random time slots for coordinating them."
+  },
+  {
+    "chapterTitle": "21 Bridges and virtual LANs",
+    "keywords": [
+      "Learning bridges",
+      "Spanning tree",
+      "VLANs"
+    ],
+    "inspectionQuestions": [
+      "How does a switch learn which port leads to a device?",
+      "Why can redundant links cause broadcast frames to circulate?"
+    ],
+    "keySentences": [
+      "A learning bridge records source addresses and ports.",
+      "A spanning tree prevents forwarding loops.",
+      "VLANs create logical networks over shared physical equipment."
+    ],
+    "aiNarrative": "A switch starts without knowing where every device is. It learns from the source address of each arriving frame. If it does not know the destination, it forwards copies to the other relevant ports.\n\nRedundant connections can provide alternate paths, but they can also create a loop. Broadcast frames may be copied repeatedly and learned addresses can move between ports. A spanning tree selects loop-free active paths while preserving redundancy for failures.\n\nVLANs divide a physical switching infrastructure into logical broadcast domains. Tags identify VLAN traffic across shared links. Communication between VLANs still needs appropriate layer-three forwarding."
+  },
+  {
+    "chapterTitle": "22 How packets cross a network",
+    "keywords": [
+      "Store and forward",
+      "Datagrams",
+      "Virtual circuits"
+    ],
+    "inspectionQuestions": [
+      "Why does a router receive a packet before forwarding it?",
+      "Where do datagram and virtual-circuit networks keep state?"
+    ],
+    "keySentences": [
+      "Store-and-forward nodes receive and process packets before sending them onward.",
+      "Datagrams can be routed independently.",
+      "Virtual circuits generally establish a path and forwarding state first."
+    ],
+    "aiNarrative": "A host divides a long message into packets. Each router receives a packet, processes it, and sends it toward the next hop. Different link speeds and traffic levels can make packets wait along the way.\n\nIn a datagram network, each packet carries a destination and is forwarded independently. If routing information changes, packets from one message can follow different paths.\n\nA virtual circuit establishes a path and keeps connection state at routers. Later packets use shorter identifiers to find forwarding entries. A router failure may affect circuits passing through it; the datagram design leaves other complications to per-packet forwarding and endpoints."
+  },
+  {
+    "chapterTitle": "23 Finding routes",
+    "keywords": [
+      "Shortest paths",
+      "Distance vectors",
+      "Link state"
+    ],
+    "inspectionQuestions": [
+      "How can a router learn about distant destinations from neighbors?",
+      "Why can bad news travel slowly in distance-vector routing?"
+    ],
+    "keySentences": [
+      "Shortest paths depend on the chosen link costs.",
+      "Distance-vector routers exchange estimates with neighbors.",
+      "Link-state routers calculate routes from topology information."
+    ],
+    "aiNarrative": "A network can be drawn as a weighted graph. Nodes represent routers, and edges represent links. The shortest path depends on the chosen cost, which might count hops or represent another measure. Dijkstra’s algorithm repeatedly settles the best tentative route and updates its neighbors.\n\nDistance-vector routing takes a different view. A router combines each neighbor’s estimate with the cost of reaching that neighbor. After a failure, neighbors can mistakenly rely on each other’s stale routes, producing the count-to-infinity problem.\n\nLink-state routing distributes information about links so routers can construct a topology and calculate paths. Hierarchy reduces the information needed in large networks, though a summarized route can be longer than one chosen with complete detail."
+  },
+  {
+    "chapterTitle": "24 One-to-many, mobile, and ad hoc routing",
+    "keywords": [
+      "Broadcast and multicast",
+      "Anycast",
+      "Mobile routing"
+    ],
+    "inspectionQuestions": [
+      "How does sending to a group differ from broadcasting to everyone?",
+      "How can a host retain its address after leaving its home network?"
+    ],
+    "keySentences": [
+      "Broadcast, multicast, and anycast choose different sets of recipients.",
+      "A home agent can forward packets to a mobile host’s current address.",
+      "An ad hoc network can discover routes on demand."
+    ],
+    "aiNarrative": "Broadcast aims at all nodes, multicast at members of a group, and anycast at a suitable member of a group. A shared multicast tree reduces routing state, though a sender may take a detour through its core.\n\nPackets addressed to a mobile host’s home address continue toward its home network. The home agent can encapsulate and forward them to the host’s current care-of address. Direct replies or route optimization can reduce some detours.\n\nIn an ad hoc network without fixed infrastructure, AODV can broadcast a route request when needed. Intermediate nodes retain reverse information so a reply can find its way back. Mobility or a failed link may later require repair."
+  },
+  {
+    "chapterTitle": "25 Congestion and quality of service",
+    "keywords": [
+      "Congestion feedback",
+      "Token bucket",
+      "Quality of service"
+    ],
+    "inspectionQuestions": [
+      "How does network congestion differ from a slow receiver?",
+      "Why can two flows with the same average rate stress a router differently?"
+    ],
+    "keySentences": [
+      "Congestion control addresses overloaded network resources.",
+      "Traffic shaping limits sustained rate and bursts.",
+      "Quality of service combines scheduling, resources, and admission."
+    ],
+    "aiNarrative": "When packets compete for one output, a queue grows and a full buffer drops traffic. More buffering is not always a cure: packets may become obsolete while delayed, and unnecessary retransmissions add more load. A receiver that cannot keep up is a separate flow-control problem.\n\nA token bucket permits a bounded burst while limiting the long-term rate. Stored tokens allow a short burst; once they run out, the sender waits as tokens accumulate again.\n\nWeighted fair queueing, admission control, and reservations can be combined. Integrated services attempts per-flow reservations, while differentiated services treats classes of traffic. An end-to-end guarantee depends on the capabilities of every network along the path."
+  },
+  {
+    "chapterTitle": "26 Forwarding across networks",
+    "keywords": [
+      "Heterogeneous networks",
+      "Tunnels",
+      "Fragmentation"
+    ],
+    "inspectionQuestions": [
+      "How can IPv6 packets cross an intervening IPv4 network?",
+      "What does splitting a packet cost at the receiver?"
+    ],
+    "keySentences": [
+      "Networks differ in addressing, service, and maximum packet size.",
+      "A tunnel encapsulates one protocol inside another.",
+      "Fragments require identification and reassembly."
+    ],
+    "aiNarrative": "Networks can differ in frame formats, addresses, and maximum packet sizes. A common network layer can hide some differences, but it cannot make a best-effort segment promise a strict end-to-end delay.\n\nThe book compares a tunnel to a car riding a train beneath the English Channel. A boundary router wraps an IPv6 packet inside an IPv4 packet; the far end removes the wrapper and forwards the original.\n\nA packet that does not fit a later link can be fragmented and reassembled, but losing one fragment can affect the whole packet. Path MTU discovery uses feedback to find a suitable size, potentially adding startup delay."
+  },
+  {
+    "chapterTitle": "27 IP addresses and control",
+    "keywords": [
+      "IPv4 and IPv6",
+      "NAT",
+      "MPLS"
+    ],
+    "inspectionQuestions": [
+      "Does an IP address identify a whole computer or an interface?",
+      "What roles do IP addresses and MPLS labels play?"
+    ],
+    "keySentences": [
+      "Prefixes let routers aggregate destinations.",
+      "NAT maps internal addresses and ports to public ones.",
+      "IPv6, control protocols, and MPLS perform distinct functions."
+    ],
+    "aiNarrative": "An IPv4 address contains a network prefix and a host portion. Routers use the longest matching prefix to choose a direction. A university can divide an allocation into internal subnets while advertising an aggregate externally.\n\nNAT maps internal addresses and ports to the public side, allowing devices to share scarce addresses. The mapping keeps state and affects unsolicited incoming connections. IPv6 uses longer addresses and extension headers for some optional information.\n\nICMP carries errors and diagnostic messages, ARP resolves IPv4 next-hop addresses on a local link, and DHCP supplies configuration. MPLS uses labels to guide packets through a network; after a label is removed, IP forwarding can continue."
+  },
+  {
+    "chapterTitle": "28 Internet routing and mobility",
+    "keywords": [
+      "OSPF",
+      "BGP",
+      "Mobile IP"
+    ],
+    "inspectionQuestions": [
+      "Why is the shortest path not always an operator’s preferred route?",
+      "What detour can occur when a mobile host keeps its home address?"
+    ],
+    "keySentences": [
+      "OSPF calculates paths inside an autonomous system.",
+      "BGP carries routes and policies between autonomous systems.",
+      "Mobile IP can use an agent and tunnel to retain reachability."
+    ],
+    "aiNarrative": "Inside an organization’s network, OSPF models routers and links as a graph and computes paths using link-state information. Areas reduce the topology detail that distant routers must retain.\n\nAcross operators, business relationships influence routing. A customer buys transit, while peers may exchange only their own traffic. BGP advertises prefixes and autonomous-system paths and permits policy choices; the return path can differ from the outward path.\n\nMulticast serves a group of receivers. Mobile IP addresses a different change: after a device leaves home, its home agent can tunnel packets to its current location. This can introduce a detour, and location updates need authentication."
+  },
+  {
+    "chapterTitle": "29 End-to-end service and sockets",
+    "keywords": [
+      "Transport service",
+      "Sockets",
+      "File server"
+    ],
+    "inspectionQuestions": [
+      "Which operations let an application establish and use a connection?",
+      "How does the example server return a requested file?"
+    ],
+    "keySentences": [
+      "Transport provides communication between application processes.",
+      "Sockets expose operations such as bind, listen, and connect.",
+      "The example server illustrates a flow with deliberate simplifications."
+    ],
+    "aiNarrative": "The network layer moves packets toward a machine. An application also needs to reach the right process there. Transport uses endpoints such as ports and can offer a reliable, ordered stream over an unreliable network.\n\nThe socket example shows the two sides working together. A server creates and binds an endpoint, listens, and accepts a connection. A client creates its endpoint and connects; both sides can then read and write.\n\nThe sample server reads a requested filename and sends the file in blocks. The authors point out its weak error handling, lack of security, sequential processing, and assumption that the filename arrives in one piece. It is a teaching example."
+  },
+  {
+    "chapterTitle": "30 The life of a connection",
+    "keywords": [
+      "Handshake",
+      "Flow control",
+      "Crash recovery"
+    ],
+    "inspectionQuestions": [
+      "Why can a delayed old request interfere with a new connection?",
+      "What uncertainty remains when a server crashes around a write?"
+    ],
+    "keySentences": [
+      "Handshakes and sequence numbers help distinguish current traffic from old duplicates.",
+      "Flow control protects the receiver from excessive sending.",
+      "Transport acknowledgement does not prove application work is complete."
+    ],
+    "aiNarrative": "A network can delay or duplicate packets. The book uses a bank transfer to show the danger: an old request arriving after a connection ends must not be mistaken for a new transaction. A handshake and appropriate sequence numbers help establish which conversation is current.\n\nClosing has its own problems. One side finishing its sends does not mean data in the other direction has arrived. Symmetric close treats the two directions separately; timeouts and retries help, but unreliable communication cannot provide unlimited certainty.\n\nA crash exposes the application boundary. If a server acknowledges before writing, it can lose data after the acknowledgement. If it writes first, a retry can duplicate work. A transport acknowledgement alone does not prove a database transaction completed."
+  },
+  {
+    "chapterTitle": "31 Fair allocation and UDP",
+    "keywords": [
+      "Congestion control",
+      "UDP",
+      "Real-time transport"
+    ],
+    "inspectionQuestions": [
+      "Why do a slow receiver and a congested network need different feedback?",
+      "Why might a live call skip late data?"
+    ],
+    "keySentences": [
+      "Fair allocation balances utilization among competing flows.",
+      "UDP supplies ports and datagrams; applications add other mechanisms.",
+      "Real-time playback trades buffering against delay."
+    ],
+    "aiNarrative": "A sender can overwhelm the receiver or fill queues inside the network. Flow control addresses the first limit; congestion control addresses the second. Max-min fairness illustrates why a flow bottlenecked elsewhere need not consume an equal share of every link.\n\nUDP provides ports and independent datagrams without TCP-style reliability, flow control, or congestion control. A short request and reply can use it, but the application must still account for loss and duplication.\n\nRTP adds sequence numbers and timestamps for media. A receiver can buffer packets to smooth variation in arrival time. A longer buffer makes playback steadier but can make a conversation feel slow, so applications choose according to their needs."
+  },
+  {
+    "chapterTitle": "32 TCP creates a reliable byte stream",
+    "keywords": [
+      "Byte stream",
+      "Sequence numbers",
+      "Three-way handshake"
+    ],
+    "inspectionQuestions": [
+      "If an application writes four times, must the receiver read four times?",
+      "How do handshake sequence numbers help with old packets?"
+    ],
+    "keySentences": [
+      "TCP provides a bidirectional, ordered byte stream.",
+      "Segment boundaries do not preserve application message boundaries.",
+      "Connection establishment and release coordinate state at both ends."
+    ],
+    "aiNarrative": "TCP treats application data as a sequence of bytes. Four writes may arrive in one read or several. An application that needs message boundaries must describe them itself.\n\nEach direction has sequence numbers, and an acknowledgement identifies the next byte expected. The TCP header also carries ports, a window, and control flags that help both endpoints manage the connection.\n\nA normal three-way handshake exchanges and confirms initial sequence numbers. FIN closes one sending direction, while traffic can continue in the other. A state machine records these transitions so events from different stages are not confused."
+  },
+  {
+    "chapterTitle": "33 TCP windows, timers, and congestion",
+    "keywords": [
+      "Receive window",
+      "Retransmission timer",
+      "Slow start"
+    ],
+    "inspectionQuestions": [
+      "Why can a receiver acknowledge data but ask for no more yet?",
+      "How does a sender adjust data in flight using feedback?"
+    ],
+    "keySentences": [
+      "Receive and congestion windows express different limits.",
+      "Retransmission timing accounts for round-trip delay and variation.",
+      "Slow start and subsequent control adjust sending over time."
+    ],
+    "aiNarrative": "A receiver acknowledges data already received and separately advertises available buffer space. A zero window pauses ordinary data; a probe can recover when a later window update is lost.\n\nA timeout that is too short mistakes delay for loss, while one that is too long slows recovery. The book describes smoothing round-trip samples and their variation, and explains why acknowledgements after retransmission are ambiguous timing samples.\n\nSlow start begins with a small window and grows as acknowledgements arrive. Later growth can be more gradual. Duplicate acknowledgements, selective acknowledgements, and congestion signals help the sender decide what to resend and how to adjust its window. Tahoe and Reno are historical examples, not every current implementation."
+  },
+  {
+    "chapterTitle": "34 Performance and long-delay networks",
+    "keywords": [
+      "Measurement",
+      "Bandwidth-delay product",
+      "Delay-tolerant networking"
+    ],
+    "inspectionQuestions": [
+      "How can a test appear to exceed link capacity?",
+      "How can data progress when no end-to-end path exists at once?"
+    ],
+    "keySentences": [
+      "Measurements must account for caches, buffers, and background load.",
+      "High bandwidth and long delay require enough data in flight.",
+      "Delay-tolerant networks can store and forward later."
+    ],
+    "aiNarrative": "Before interpreting a measurement, ask what it actually measures. UDP send calls may return while data is still queued in the kernel. Repeated name lookups can measure a cache instead of the network.\n\nA long, fast link resembles a long pipe. If the sending window is too small, the sender pauses before the first acknowledgement returns. Bandwidth multiplied by round-trip time estimates the amount of data needed in flight.\n\nSome networks have no continuous end-to-end path. In the book’s delay-tolerant example, a satellite transfers images during contacts with ground stations. Ground nodes store the data and forward it when later links are available. The protocol details reflect the edition’s period."
+  }
+]

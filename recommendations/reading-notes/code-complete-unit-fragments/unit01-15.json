@@ -1,0 +1,1662 @@
+{
+  "en": [
+    {
+      "chapterTitle": "Front Matter · What Comes After Advanced Java?",
+      "keySentences": [
+        "The book addresses practical construction questions after language basics.",
+        "Its readers include occasional programmers, new graduates and team leads.",
+        "The refactoring checklists distinguish reasons to act, possible changes and safe execution."
+      ],
+      "keywords": [
+        "second edition",
+        "preface",
+        "construction",
+        "code examples",
+        "checklists"
+      ],
+      "inspectionQuestions": [
+        "What question could this book answer that an API manual beside the keyboard might leave open?",
+        "Why would someone about to refactor a routine want three separate checklists?"
+      ],
+      "aiNarrative": "One reader moved an API manual out of its place beside the keyboard to make room for this substantial book. The preface suggests a reason. After introductory Java and advanced Java, what comes next? More advanced Java? At some point you want help with the program you wrote last month and can barely follow today.\n\nMcConnell has accountants and teachers who write a little code in mind, as well as new graduates and team leads. Even people who work in different languages can get stuck on the same question. Is a little defect worth the trouble of fixing? He wants to know what it costs to leave it alone.\n\nThe refactoring checklists separate three questions: when to act, what to change and how to make the change safely. Each can help with an old routine that has become hard to maintain.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1 · Where Does Construction End?",
+      "keySentences": [
+        "The book emphasizes coding and debugging; its coverage is not a project timesheet.",
+        "Design, programming, and testing overlap.",
+        "Getting separately written pieces to work together is part of the job."
+      ],
+      "keywords": [
+        "software construction",
+        "detailed design",
+        "debugging",
+        "integration",
+        "source code"
+      ],
+      "inspectionQuestions": [
+        "Does trying out two newly connected modules count as construction?",
+        "When the design document is out of date, where can a maintainer check what the program does?"
+      ],
+      "aiNarrative": "McConnell puts software construction at the center of the book, with particular attention to coding and debugging and some attention to adjoining design and testing. He jokes that if the book were a dog, it would stay close to construction while wagging its tail at the other two. The emphasis describes the book, not how a project should divide its hours.\n\nPlanning a test, naming a variable, asking a colleague to review a detailed design and trying two modules together all fit inside the circle. Independent testing of the whole system falls outside it.\n\nConstruction has another claim on your attention. The software may have gone through several rounds of changes while the design document still describes the first release. When someone asks how the program works today, the source may be the only account left. Every name you choose adds a little to that account.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · Fido Has a Nameplate. Where’s the Door?",
+      "keySentences": [
+        "A heuristic points to a way of looking for an answer.",
+        "An incremental system can begin as a shell that runs.",
+        "The scale of a job affects how much to settle in advance."
+      ],
+      "keywords": [
+        "metaphor",
+        "heuristic",
+        "incremental development",
+        "architecture",
+        "cost of change"
+      ],
+      "inspectionQuestions": [
+        "What work disappears if shipping software feels like mailing a letter?",
+        "Why ask what a wall supports before moving it just six inches?"
+      ],
+      "aiNarrative": "The doghouse looks quite presentable, right down to Fido’s name over the entrance. Except there’s no entrance. Imagine a house with carefully specified dimensions and the joke takes on some weight. You can cut a door in a kennel. Before shifting a wall six inches in a house, you’d want to know what rests on it.\n\nEven the phrase “writing software” carries a suggestion. A letter goes through drafts, goes into the mail, and you’re done. A program may still have most of its working life ahead of it when the first copy goes out.\n\nA pearl offers a different idea. Start with a shell of a program that runs, bring in real input, then replace the temporary output. Each addition leaves you something to try. For decisions that can wait, go back to the house. There’s still time to choose the carpet long after you need to know which walls carry weight.\n\nA heuristic offers a direction for finding an answer, rather than a guaranteed sequence that solves every problem.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · The Price of Asking Too Late",
+      "keySentences": [
+        "A description of the trouble leaves room to choose a remedy.",
+        "People keep learning what they need after they sign off.",
+        "The costs in the comparison are hypothetical."
+      ],
+      "keywords": [
+        "problem definition",
+        "requirements",
+        "iteration",
+        "rework",
+        "staged delivery"
+      ],
+      "inspectionQuestions": [
+        "Who needs an annual reporting program when the four quarterly profits are already on the desk?",
+        "How can five rounds of rework cost more than one at the end?"
+      ],
+      "aiNarrative": "Four quarterly reports are on the desk. The boss wants the year’s profit. A programmer could build an annual reporting feature. A secretary with a calculator might add four numbers in a minute. Start the job description with “build an annual reporting feature” and the second candidate is out of the running.\n\nThere’s a social cost to waiting. McConnell remembers a general touring an office of a hundred people and finally spotting someone busy at a computer. That engineer was working on a document formatting tool. Colleagues were interviewing people and sketching designs. Who looked busy?\n\nIn the tables, five stages cost $100,000 apiece before rework. Skimp on preparation, add $75,000 per iteration in rework, and the job costs $875,000. In the other table a well-prepared sequential project, with rework at the end, totals $600,000. Missing the right question early can be expensive even in installments. These figures are a hypothetical calculation in the book, used to compare preparation and rework.\n\nA signed requirements document does not freeze understanding. Users can discover new needs as work proceeds, so changes still require discussion of their cost and value.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · How Big Was Grandma’s Pot?",
+      "keySentences": [
+        "Knowing an old constraint helps a maintainer decide whether it still applies.",
+        "Architecture describes how separate pieces cooperate.",
+        "A little provision for change can buy time for a later decision."
+      ],
+      "keywords": [
+        "architecture",
+        "design rationale",
+        "synchronization",
+        "file format",
+        "deferred decisions"
+      ],
+      "inspectionQuestions": [
+        "Why did the family recipe call for cutting both ends off the roast?",
+        "Who has work to do if customer data may be at most thirty seconds out of date?"
+      ],
+      "aiNarrative": "Beth asks Abdul why the family recipe calls for cutting both ends off the roast. They trace the instruction back to Grandma. Her pot was too small. Several generations of cookware later, people are still making those two cuts.\n\nAn architecture document might specify a sequential search through customer numbers. That’s about as helpful as writing down the cuts. Why did the designer pass up a hash table? Someone looking at a customer list several times its old size would appreciate knowing what went into that decision.\n\nNow consider a crisp promise that customer information will never be more than thirty seconds out of date. Who updates it? How do the other copies catch up? When does the clock start? Teams working separately need answers. Some choices can wait. If an input format is likely to change, a version number gives a future reader a way to tell two generations of files apart.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · A New Language and an Old Accent",
+      "keySentences": [
+        "Familiarity affects the cost of switching languages.",
+        "The statement ratios in the table say nothing about execution speed.",
+        "A team can agree early on where a particular responsibility belongs."
+      ],
+      "keywords": [
+        "language choice",
+        "conventions",
+        "forms",
+        "validation",
+        "business logic"
+      ],
+      "inspectionQuestions": [
+        "What gave away the Fortran programmers in a program that compiled as C++?",
+        "Why might checking a single value require loading an entire form?"
+      ],
+      "aiNarrative": "The compiler recognized C++. The programmers reading it recognized Fortran. In the story, a team had switched languages and carried over its jumps and global variables, leaving classes and polymorphism almost untouched. The 2.5 beside C++ and Java in the table estimates equivalent C statements. It won’t tell you how much faster this team will work.\n\nMcConnell remembers a project in early Visual Basic. A form seems a handy place to put the code that checks an entry. Then another part of the program wants the same check. Should it quietly load a whole form just to borrow a few lines?\n\nHis team paired each form with a module that held validation and business rules. The form could still read and write the database. Outsiders had just one question to put to it. Had the user saved the work? That agreement told a colleague where to make tomorrow’s change.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Disconnecting the Graphics Subsystem",
+      "keySentences": [
+        "A discovery deep in a design can send you back to an earlier interface.",
+        "A widely used component can get by with very few acquaintances of its own.",
+        "Separate the difficulties of the job from those introduced by the implementation."
+      ],
+      "keywords": [
+        "complexity",
+        "subsystems",
+        "abstraction",
+        "encapsulation",
+        "dependencies"
+      ],
+      "inspectionQuestions": [
+        "How can reducing dependencies among six subsystems make graphics easier to replace?",
+        "What do abstraction and encapsulation each do for the person opening a door?"
+      ],
+      "aiNarrative": "McConnell uses six subsystems to illustrate coupling: if each depends directly on many others, replacing one means dealing with many connections. He likens disconnecting them to pulling apart water-filled hoses. Once only the user interface calls the graphics subsystem, replacing the drawing part involves fewer connections.\n\nA design can be examined at the system, subsystem, class, data and routine levels, down to the inside of a routine. Details may expose a mistaken high-level relationship: a timecard can be complete while its invoice has not yet been created, so the two should not automatically be assumed to coexist.\n\nThink about opening a door. Abstraction spares you a lesson in the grain of the wood. Encapsulation keeps you from getting attached to a way of opening it that depends on that particular wood. Someone can fit a door of another material and the person outside still knows what to do.\n\nMcConnell distinguishes complexity inherent in the problem from complexity introduced by an implementation. A useful component can serve many clients while depending on only a few others.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Two Secrets in a New ID",
+      "keySentences": [
+        "Keeping a volatile decision in one place limits the reach of a change.",
+        "Parameter count alone says little about the burden on the caller.",
+        "An experimental prototype needs a specific question it can answer."
+      ],
+      "keywords": [
+        "information hiding",
+        "coupling",
+        "contract",
+        "prototype",
+        "design tradeoffs"
+      ],
+      "inspectionQuestions": [
+        "Once NewId hands out all the numbers, what work remains if IDs become strings?",
+        "Why might a vacation calculator be easier to use with two arguments than with one?"
+      ],
+      "aiNarrative": "Need a fresh ID? Add one to the largest number in use. If everyone does that locally, the day someone wants to reserve a block of numbers you’ll be hunting down additions all over the program. Put NewId in charge and you’ve tucked one secret away.\n\nThere’s another. Suppose tomorrow’s IDs can contain letters. All those integers waiting to receive a new number will need attention. Give the ID a type name of its own, IdType, and you have a place to change its representation too. Most callers only wanted an ID in the first place. A type alias centralizes the representation, but callers may still rely on integer operations. Changing to strings still requires checking those callers.\n\nA vacation calculator raises a similar question. Pass an entire employee and you’re down to one argument. But another module has only the hire date and job classification, exactly enough to do the calculation. Must it invent an employee and guess which fields can stay empty? Asking for two items saves that caller considerable trouble.\n\nFor an experimental prototype, specify the question first: for example, whether a database framework can support a proposed transaction rate under stated conditions. The experiment may be discarded after it answers that question.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6 · Why Set Twelve-Point Type to Sixteen?",
+      "keySentences": [
+        "An operation’s name can specify its units.",
+        "An abstract data type can be described independently of its storage.",
+        "Every public operation gives a future replacement another possible use to support."
+      ],
+      "keywords": [
+        "abstract data type",
+        "units",
+        "interface",
+        "grid",
+        "encapsulation"
+      ],
+      "inspectionQuestions": [
+        "If both points and pixels are stored, who keeps the two values in step?",
+        "How does a request for colored cells turn into a commitment to about 150 operations?"
+      ],
+      "aiNarrative": "For twelve-point type, the programmer puts sixteen in a field called size. In this example twelve points happens to come to sixteen pixels. It’s tempting to add a field for points so that both are handy. The next time someone updates only one field, which one should you believe?\n\nLet the font handle conversion. Give it one operation for setting points and another for pixels. Someone who wants bold type can turn it on or off without remembering which bit to set. Such small nuisances give McConnell a way into abstract data types.\n\nHis own team wanted about fifteen grid operations plus a way to color a cell. A programmer who thought a wrapper was needless work took about two days to expose roughly 150 spreadsheet operations instead. That settled the immediate request. When the team wanted a different control, who would honor all those extra promises?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6 · A Cat That Can’t Scratch",
+      "keySentences": [
+        "Clients of a derived class should be able to rely on the original contract.",
+        "Repeatedly choosing an action by object type may suggest polymorphism.",
+        "Isolating differences among customers makes the rest of the software easier to reuse."
+      ],
+      "keywords": [
+        "inheritance",
+        "substitution",
+        "containment",
+        "polymorphism",
+        "reuse"
+      ],
+      "inspectionQuestions": [
+        "What went wrong if every caller has to reverse the sign of the interest rate for a car loan?",
+        "How could McConnell deliver an insurance program to another company in a few days?"
+      ],
+      "aiNarrative": "A cat class comes with a scratch operation. Along comes a cat that can’t scratch. Should you derive a class and have the operation do nothing? What about the next cat, missing some other habit? McConnell lets the class names grow gloriously unwieldy. Why did the original design count on every cat having that particular talent?\n\nWith accounts, the trouble earns interest. If every caller has to reverse the sign of the rate on a car loan, the instructions for an ordinary account no longer suffice. The language may allow the inheritance, but every client has acquired an exception to remember.\n\nMcConnell once spent about three months writing an insurance system. Rates and quotation formats varied from one company to another, so he kept those differences separate. A few substitutions could prepare it for another customer in days. Reusing the greater part depended on knowing which small parts wouldn’t travel.\n\nRepeated type checks can also suggest polymorphism, though a small, clear menu can be better served by a simple branch.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7 · Does One Line Deserve a Routine?",
+      "keySentences": [
+        "A routine’s name should help callers anticipate the result.",
+        "An unexpected change to an input can easily escape notice.",
+        "Length is a reason to look more closely at how the work fits together."
+      ],
+      "keywords": [
+        "routine",
+        "cohesion",
+        "conversion",
+        "parameters",
+        "side effects"
+      ],
+      "inspectionQuestions": [
+        "How many lines would a zero reading cost if the formula still appeared in twelve places?",
+        "Would cutting HandleStuff into fifteen-line pieces solve its problem?"
+      ],
+      "aiNarrative": "HandleStuff accepts eleven parameters, calculates profit, deals with colors and dips into a database. Two screen coordinates go unused. A record marked as input gets changed. McConnell once met a programmer who cut routines every fifteen lines and numbered the pieces. Which piece would you trust with your record?\n\nAt the other extreme there’s a single line that converts device units to points. The formula appeared in about a dozen places. McConnell collected it in a tiny function. Later he discovered that some devices occasionally claimed to have zero units per inch. That made the division a problem.\n\nThree extra lines in the function took care of it. The old arrangement would have taken about thirty-six, assuming someone remembered every occurrence. At first the little function saved readers the trouble of recognizing the formula over and over. Now it saved every caller from having to know about a quirk of the equipment.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8 · Can We Use the Last Good Answer?",
+      "keySentences": [
+        "An unexpected external value needs an explicit response.",
+        "Assertions can check internal agreements during development.",
+        "Report a failure in terms the receiving layer understands."
+      ],
+      "keywords": [
+        "defensive programming",
+        "assertions",
+        "error handling",
+        "robustness",
+        "exceptions"
+      ],
+      "inspectionQuestions": [
+        "What can a thermometer sampling a hundred times a second get away with that a cash machine can’t?",
+        "Why did an operation disappear when someone turned off assertions?"
+      ],
+      "aiNarrative": "A sensor supplies a hundred temperatures a second and occasionally sends a bad one. If the temperature changes slowly, perhaps the previous reading will do. Or wait for the next one. Now try that sensible little policy at a cash machine. The last account number it read successfully belonged to the previous customer.\n\nDevelopers use assertions to catch things they feel certain can’t happen. In one example the programmer tucks an operation inside the assertion that checks its success. Switch assertions off for delivery and the operation disappears too. Do the work first, save the result, then check it.\n\nOne customer actually called to read a programmer’s colorful error message back to him. Luckily she could take a joke. Someone looking up an employee’s details probably wants to hear that the information is unavailable. The news that a file ended belongs with someone who can do something about it.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9 · When Reporting an Error Fails",
+      "keySentences": [
+        "A draft can name the work before committing to language details.",
+        "Even the error code supplied by a caller might be invalid.",
+        "One unusually detailed step may merit a routine of its own."
+      ],
+      "keywords": [
+        "pseudocode",
+        "intent",
+        "error code",
+        "logging",
+        "desk checking"
+      ],
+      "inspectionQuestions": [
+        "Why give a colleague eleven lines of rough work to read first?",
+        "Once a message has been found, what could still prevent the routine from reporting success?"
+      ],
+      "aiNarrative": "Write a routine to report an error. Take a code, find the corresponding text, tell the user and let the caller know whether the job succeeded. It sounds almost ready to type. McConnell begins by setting the result to failure.\n\nThe code might have no corresponding message. Even with the text in hand, there’s a choice. An interactive user can see it on the screen. In command-line mode the program has to check the log object, queue the message and get it written out. The caller deserves to know if reporting the trouble ran into trouble itself.\n\nA colleague reading about eleven lines of pseudocode has more attention to spare for these possibilities than one reading thirty-five lines of implementation. Two branches of the finished routine deal with failures in reporting. Give the logging details a separate name and the draft can stay behind as comments explaining the intent.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10 · Moving the Zero Closer",
+      "keySentences": [
+        "Keeping declarations, assignments and first uses together makes them easier to check.",
+        "Scope determines where the code can refer to a variable.",
+        "When a window color is bound affects how soon a user can see a new choice."
+      ],
+      "keywords": [
+        "initialization",
+        "scope",
+        "span",
+        "live time",
+        "binding"
+      ],
+      "inspectionQuestions": [
+        "How can a variable used on every line have an average span of zero?",
+        "Why might a flag set to zero at the top cause trouble inside a new loop?"
+      ],
+      "aiNarrative": "Thirty-two terms, one point for each data type you recognize. McConnell jokes that anyone scoring thirty or more has not answered honestly. He slipped in three impostors. A later example separates two ways to count a variable’s use across lines.\n\nA variable appears on every line from the first through the twenty-fifth. With no intervening lines between references, its average span is zero. Yet a reader has to keep track of it for twenty-five lines. The two numbers answer different questions.\n\nA flag called done gets used near the end. Setting it to zero up front looks conscientious until someone puts a loop around that last stretch. What resets it on the second trip? Moving initial values for an index, a total and a flag closer to their uses cuts the average distance from first to last use in the example from roughly fifty-four lines to seven.\n\nScope describes where a variable can be referenced. Binding time asks when a value is chosen: a window color read on each redraw can respond differently from one fixed at compilation.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11 · Can You Say That Name Over the Phone?",
+      "keySentences": [
+        "A name can identify what a value means in the work at hand.",
+        "Positive Boolean names usually make conditions easier to read.",
+        "Keep agreed abbreviations where a reader can look them up by the full word."
+      ],
+      "keywords": [
+        "variable names",
+        "counts",
+        "indexes",
+        "Booleans",
+        "abbreviations"
+      ],
+      "inspectionQuestions": [
+        "Is numCustomers the count or is that customerNum?",
+        "How can a team working with six-character names spare the next programmer some guesswork?"
+      ],
+      "aiNarrative": "Fido is a fine name for a dog. What’s it doing on a bill attracting sales tax? Give the arithmetic a fresh set of names and you can see this month’s purchases and tax separately from the old balance, payments and interest.\n\nTry deciding which of numCustomers and customerNum tells you how many customers there are and which picks out the current one. Word order and a little plural ending are easy to miss. Reserve Count for quantities and Index for positions and your eyes have less work to do in a nested loop.\n\nAs late as 2003 McConnell saw a substantial RPG project with a six-character limit on names. Where abbreviations are unavoidable, sort the agreed list by full words and keep it under version control. For another test, phone a colleague and explain whether the name you want changed is Goal Donor or Gold Owner.\n\nFor Boolean values, a positive name can make a condition easier to understand than a double negative.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "hi": [
+    {
+      "chapterTitle": "आरंभिक पृष्ठ · जावा की अगली किताब भी पढ़ ली, अब क्या पढ़ें",
+      "keySentences": [
+        "भाषा की बुनियाद के बाद किताब निर्माण की व्यावहारिक समस्याएँ उठाती है।",
+        "इसके पाठकों में कभी-कभी प्रोग्राम लिखने वाले, नए स्नातक और टीम लीडर हैं।",
+        "रीफ़ैक्टरिंग की सूचियाँ बदलाव का कारण, तरीका और सुरक्षित अमल अलग जाँचती हैं।"
+      ],
+      "keywords": [
+        "दूसरा संस्करण",
+        "भूमिका",
+        "सॉफ़्टवेयर निर्माण",
+        "कोड के उदाहरण",
+        "जाँच सूची"
+      ],
+      "inspectionQuestions": [
+        "किस सवाल का जवाब पाने के लिए एक पाठक ने कीबोर्ड के पास से एपीआई की किताब हटा दी?",
+        "सिर्फ़ रीफ़ैक्टरिंग के लिए तीन जाँच सूचियाँ क्यों हैं?"
+      ],
+      "aiNarrative": "एक पाठक ने कीबोर्ड के पास से एपीआई की किताब हटाकर इस मोटी किताब के लिए जगह बनाई। भूमिका पढ़ते हुए उसकी बात समझ आती है। जावा की शुरुआती किताब पढ़ी, फिर आगे की भी पढ़ ली। अब उससे भी आगे की जावा? पिछले महीने अपने हाथ से लिखा प्रोग्राम आज ख़ुद पढ़ना मुश्किल हो रहा है। कोई बताए, इसका क्या करें?\n\nमैकॉनेल की नज़र में वे शिक्षक और मुनीम भी हैं जो कभी-कभार प्रोग्राम लिखते हैं, नए स्नातक भी और टीम के अगुआ भी। भाषाएँ अलग सही, सवाल सबका हो सकता है। ज़रा सी ग़लती सुधारने की मेहनत वसूल होगी? लेखक पूछते हैं, छोड़ देने की क़ीमत कितनी होगी?\n\nरीफ़ैक्टरिंग की तीन सूचियाँ अलग सवाल उठाती हैं: बदलाव कब ज़रूरी है, क्या बदला जाए और उसे सुरक्षित कैसे किया जाए। इन्हें अपने पुराने प्रोग्राम पर भी आज़माया जा सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 1 · निर्माण का घेरा कहाँ तक है",
+      "keySentences": [
+        "किताब कोड लिखने और डीबगिंग पर ज़ोर देती है; उसकी जगह का अनुपात परियोजना के घंटों का हिसाब नहीं है।",
+        "डिज़ाइन, प्रोग्राम लिखने और जाँचने के काम कुछ जगह एक साथ होते हैं।",
+        "अलग बने हिस्सों को साथ चलाने की ज़िम्मेदारी भी बनाने वालों की है।"
+      ],
+      "keywords": [
+        "सॉफ़्टवेयर निर्माण",
+        "विस्तृत डिज़ाइन",
+        "डीबगिंग",
+        "एकीकरण",
+        "सोर्स कोड"
+      ],
+      "inspectionQuestions": [
+        "दो लोगों के बनाए हिस्से जोड़कर चलाना भी निर्माण में आता है क्या?",
+        "डिज़ाइन का काग़ज़ पुराना पड़ जाए तो आज का व्यवहार कहाँ जाँचें?"
+      ],
+      "aiNarrative": "मैकॉनेल इस किताब के केंद्र में सॉफ़्टवेयर निर्माण रखते हैं और कोड लिखने तथा डीबगिंग पर ख़ास ध्यान देते हैं। वे उससे जुड़े डिज़ाइन और परीक्षण की भी बात करते हैं। उनका मज़ाक है कि किताब कुत्ता होती तो निर्माण के पास बैठकर बाकी दोनों की ओर भी दुम हिलाती। यह किताब की प्राथमिकता है, परियोजना के घंटे बाँटने का अनुपात नहीं।\n\nकैसे जाँचें, सोचना है। चर को नाम देना है। साथी से बारीक डिज़ाइन पढ़वाना है। दोनों के अलग बनाए हिस्से जोड़कर चलाने हैं। सब घेरे में है। जाँच ही का काम जब कोई स्वतंत्र रूप से पूरे सिस्टम का करता है तो घेरे से बाहर निकल जाता है।\n\nनिर्माण पर एक और भार है। प्रोग्राम कई बार बदल चुका होगा और डिज़ाइन का काग़ज़ पहले संस्करण पर अटका होगा। आज यह क्या करता है? जवाब जाँचने के लिए शायद बस सोर्स कोड बचे। जब भी आप कोई नाम चुनते हैं, उस दस्तावेज़ में कुछ जोड़ते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 2 · फ़ाइडो की तख़्ती तो है, दरवाज़ा कहाँ है",
+      "keySentences": [
+        "खोज का एक संकेत जवाब ढूँढ़ने की दिशा दे सकता है।",
+        "थोड़ा-थोड़ा बनाते हुए पहले चलने लायक ढाँचा खड़ा कर सकते हैं।",
+        "काम का आकार बदलने पर पहले तय करने वाली बातें भी बदलती हैं।"
+      ],
+      "keywords": [
+        "उपमा",
+        "खोज का संकेत",
+        "क्रमिक विकास",
+        "सॉफ़्टवेयर का ढाँचा",
+        "बदलाव की लागत"
+      ],
+      "inspectionQuestions": [
+        "सॉफ़्टवेयर सौंपने को चिट्ठी भेजना मानें तो कौन सा काम भूल जाएँगे?",
+        "दीवार छह इंच ही खिसकानी है, फिर उस पर टिका क्या है यह क्यों पूछें?"
+      ],
+      "aiNarrative": "कुत्ते का घर बढ़िया बना है। फ़ाइडो के नाम की तख़्ती भी लग गई। बस, कुत्ता अंदर कहाँ से जाए? अब बारीक नाप वाले मकान की कल्पना करें। हँसी ज़रा कम आती है। कुत्ते के घर में बाद में भी दरवाज़ा काट लेंगे। मकान की दीवार छह इंच खिसकाने से पहले पूछेंगे कि ऊपर की मंज़िल कहीं उसी पर तो नहीं टिकी।\n\nप्रोग्राम ‘लिखने’ में भी एक तुलना छिपी है। चिट्ठी लिखी, काटी-छाँटी, डाक में डाली और छुट्टी। सॉफ़्टवेयर पहली बार किसी को सौंपते समय आधे से ज़्यादा काम अभी बाक़ी हो सकता है।\n\nमोती में एक-एक परत जुड़ती है। पहले चलने लायक ढाँचा बनाइए। फिर असली इनपुट जोड़िए, अस्थायी नतीजों की जगह असली लगाइए। हर परत के बाद कुछ आज़माने को है। कौन सी बात बाद तक टले, इसके लिए फिर मकान पर लौटें। दीवारें तय होने के बहुत बाद तक भी क़ालीन चुन सकते हैं।\n\nखोज का संकेत उत्तर तक पहुँचने की दिशा देता है; वह हर समस्या के लिए तयशुदा समाधान की गारंटी नहीं है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 3 · देर से पूछने का ख़र्च",
+      "keySentences": [
+        "पहले तकलीफ़ बताने से उपाय चुनने की गुंजाइश रहती है।",
+        "दस्तख़त के बाद भी लोगों को अपनी ज़रूरतें समझ आती रहती हैं।",
+        "तुलना के लिए तालिका में रक़में मान ली गई हैं।"
+      ],
+      "keywords": [
+        "समस्या का बयान",
+        "ज़रूरतें",
+        "दोहराव",
+        "दोबारा काम",
+        "क़िस्तों में आपूर्ति"
+      ],
+      "inspectionQuestions": [
+        "चारों तिमाहियों का मुनाफ़ा सामने हो तो सालाना रिपोर्ट का प्रोग्राम किसे चाहिए?",
+        "पाँच क़िस्तों में दोबारा काम करना आख़िर में एक बार करने से महँगा कैसे पड़ा?"
+      ],
+      "aiNarrative": "मेज़ पर चारों तिमाहियों की रिपोर्टें रखी हैं। साहब को साल का मुनाफ़ा जानना है। प्रोग्रामर सालाना रिपोर्ट की सुविधा बना सकता है। सचिव कैलकुलेटर से चार रक़में एक मिनट में जोड़ सकता है। काम का नाम पहले ही ‘सालाना रिपोर्ट का प्रोग्राम बनाना’ रख दें तो दूसरा रास्ता बंद।\n\nकोड लिखने की जल्दी का एक कारण और है। मैकॉनेल को एक जनरल याद हैं। सौ लोगों का दफ़्तर घूमकर बड़ी मुश्किल से उन्हें एक आदमी कंप्यूटर पर व्यस्त दिखा। वह दस्तावेज़ सजाने के औज़ार में लगा था। साथी लोगों से बात कर रहे थे, डिज़ाइन का ख़ाका खींच रहे थे। काम करता कौन दिखा?\n\nतालिका में पाँच चरण हैं, हरेक का ख़र्च एक लाख डॉलर। तैयारी छोड़िए, हर बार 75 हज़ार डॉलर दोबारा काम पर लगाइए। कुल 8 लाख 75 हज़ार। दूसरी तालिका में तैयारी से क्रमवार चले तो आख़िरी सुधार समेत 6 लाख डॉलर लगे। छूटा सवाल क़िस्तों में भी महँगा पड़ सकता है। ये आँकड़े तैयारी और दोबारा काम की लागत की तुलना करने के लिए किताब में की गई काल्पनिक गणना हैं।\n\nहस्ताक्षर से समझ स्थिर नहीं हो जाती। काम के दौरान उपयोगकर्ता नई ज़रूरतें पहचान सकते हैं, इसलिए बदलाव की लागत और लाभ पर फिर बात करनी होती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 3 · दादी की पतीली कितनी बड़ी थी",
+      "keySentences": [
+        "पुरानी पाबंदी मालूम हो तो पता कर सकते हैं कि आज भी है या नहीं।",
+        "ढाँचे में हिस्सों का आपसी काम समझाना होता है।",
+        "बदलने वाली चीज़ में थोड़ी जगह छोड़कर कुछ फ़ैसले बाद में ले सकते हैं।"
+      ],
+      "keywords": [
+        "आर्किटेक्चर",
+        "फ़ैसले की वजह",
+        "तालमेल",
+        "फ़ाइल का प्रारूप",
+        "फ़ैसले का समय"
+      ],
+      "inspectionQuestions": [
+        "पुश्तैनी विधि में गोश्त के दोनों सिरे काटने की हिदायत क्यों थी?",
+        "ग्राहक की जानकारी तीस सेकंड से ज़्यादा पुरानी न हो, इसके लिए किसे क्या तय करना होगा?"
+      ],
+      "aiNarrative": "बेथ ने अब्दुल से पूछा, घर की पुरानी विधि से गोश्त पकाते समय दोनों सिरे क्यों काटते हो? सवाल दादी तक पहुँचा तो जवाब मिला। उनकी पतीली में पूरा टुकड़ा समाता नहीं था। पतीलियों की कई पीढ़ियाँ बदल गईं, चाकू दो बार चलाने की मेहनत बची रही।\n\nडिज़ाइन में बस लिख देना कि ग्राहक नंबर क्रम से ढूँढ़ेंगे, गोश्त काटने का तरीक़ा बताने जैसा है। हैश टेबल क्यों छोड़ी थी? आज कई गुना लंबी सूची लिए बैठे साथी को पुराने फ़ैसले की वजह मालूम हो तो फिर चुनने में आसानी हो।\n\nग्राहक की जानकारी अधिक से अधिक तीस सेकंड पुरानी होगी। साफ़ वादा है। अब कौन उसे बदलेगा, बाक़ी नक़लें कैसे बराबरी पर आएँगी, घड़ी कब से चलेगी? अलग-अलग काम करने वालों को जवाब चाहिए। कुछ बातें रुक सकती हैं। इनपुट फ़ाइल का रूप बदलने वाला है तो संस्करण का नंबर रखने की जगह छोड़ दें। आगे पुरानी और नई फ़ाइल पहचान लेंगे।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 4 · भाषा बदली, लहजा वही रहा",
+      "keySentences": [
+        "भाषा बदलने का ख़र्च परिचय पर भी निर्भर करता है।",
+        "कथनों की गिनती वाली तालिका प्रोग्राम की रफ़्तार नहीं बताती।",
+        "ज़िम्मेदारियाँ पहले बाँटने से कल बदलाव करने की जगह ढूँढ़ना आसान होता है।"
+      ],
+      "keywords": [
+        "भाषा का चुनाव",
+        "साझा नियम",
+        "फ़ॉर्म",
+        "इनपुट की जाँच",
+        "कारोबारी नियम"
+      ],
+      "inspectionQuestions": [
+        "कंपाइलर ने C++ माना तो साथियों को फ़ॉरट्रान कहाँ दिखा?",
+        "एक मान जाँचने के लिए पूरा फ़ॉर्म क्यों खोलना पड़ा?"
+      ],
+      "aiNarrative": "कंपाइलर ने C++ पहचाना। साथियों ने फ़ॉरट्रान। क़िस्सा है कि एक टीम ने भाषा तो बदल ली, पर यहाँ से वहाँ छलाँग लगाने और पूरे प्रोग्राम में दिखने वाले चर रखने की आदत साथ ले गई। क्लास और बहुरूपता का शायद ही इस्तेमाल हुआ। तालिका में C++ और जावा का 2.5 बताता है कि एक कथन लगभग कितने C कथनों के बराबर है। इस टीम का काम कितना तेज़ होगा, कौन जाने।\n\nमैकॉनेल को शुरुआती विज़ुअल बेसिक के दिन याद हैं। भरे गए मान की जाँच फ़ॉर्म में रखना सुविधाजनक था। फिर किसी और हिस्से में वही जाँच चाहिए थी। चंद पंक्तियाँ उधार लेने को चुपके से पूरा फ़ॉर्म खोलें?\n\nटीम ने हर फ़ॉर्म का साथी मॉड्यूल बनाया। जाँच और कारोबारी नियम उसके ज़िम्मे। फ़ॉर्म अब भी डेटाबेस पढ़ और लिख सकता था। बाहर से उससे एक ही सवाल था। उपयोगकर्ता ने काम सहेज लिया? कल प्रोग्राम बदलने वाले साथी को अब पता था कि कहाँ देखना है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 5 · चित्र बनाने वाला हिस्सा अलग करके देखिए",
+      "keySentences": [
+        "बारीकी में मिली बात ऊपर के इंटरफ़ेस में सुधार करा सकती है।",
+        "बहुतों के काम आने वाले हिस्से को ख़ुद बहुत कम पड़ोसियों को जानने की ज़रूरत हो सकती है।",
+        "काम की अपनी उलझन और उसे करने के तरीक़े से बनी उलझन अलग देखिए।"
+      ],
+      "keywords": [
+        "जटिलता",
+        "उपतंत्र",
+        "अमूर्तन",
+        "एनकैप्सुलेशन",
+        "निर्भरता"
+      ],
+      "inspectionQuestions": [
+        "छह उपतंत्रों के बीच निर्भरता कैसे घटाएँ कि चित्र बनाने वाला हिस्सा आसानी से बदला जा सके?",
+        "दरवाज़ा खोलने में अमूर्तन और एनकैप्सुलेशन अलग-अलग किस काम आते हैं?"
+      ],
+      "aiNarrative": "मैकॉनेल छह उपतंत्रों से जुड़ाव समझाते हैं। हर हिस्सा कई दूसरों पर सीधे निर्भर हो तो एक को बदलते समय बहुत से जोड़ सँभालने पड़ते हैं। वे जोड़ खोलने की तुलना पानी भरी नली निकालने से करते हैं। निर्भरता घटाकर केवल यूज़र इंटरफ़ेस को ग्राफ़िक्स उपतंत्र बुलाने दें तो ड्रॉइंग वाला हिस्सा बदलते समय कम जोड़ देखने पड़ेंगे।\n\nडिज़ाइन को सिस्टम से उपतंत्र, क्लास, डेटा और रूटीन होते हुए एक रूटीन के अंदर तक देखा जा सकता है। बारीकियों से ऊपर के रिश्ते की ग़लत धारणा भी दिखती है। उदाहरण के लिए समय दर्ज करने वाला कार्ड पूरा हो सकता है जबकि बिल अभी बना न हो; दोनों का हमेशा एक साथ मौजूद होना मान लेना ठीक नहीं।\n\nदरवाज़ा खोलने के लिए लकड़ी के रेशे नहीं समझने पड़ते। यह अमूर्तन की मेहरबानी है। बाहर वाला दरवाज़ा खोलने की ऐसी तरकीब पर निर्भर न हो जाए जो इसी लकड़ी पर चले, यह एनकैप्सुलेशन सँभालता है। कल किसी और चीज़ का दरवाज़ा लग जाए, आदमी अपने पुराने ढंग से अंदर आ सकेगा।\n\nमैकॉनेल समस्या की अपनी जटिलता और लागू करने के तरीके से पैदा हुई जटिलता को अलग देखते हैं। बहुतों के काम आने वाला हिस्सा खुद कम हिस्सों पर निर्भर हो सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 5 · एक नए नंबर के दो राज़",
+      "keySentences": [
+        "बदलते फ़ैसले एक जगह हों तो बदलाव कम जगह करना पड़ता है।",
+        "सिर्फ़ पैरामीटर गिनने से बुलाने वाले की मेहनत का अंदाज़ा नहीं लगता।",
+        "प्रायोगिक नमूना बनाने से पहले एक ठोस सवाल तय करें।"
+      ],
+      "keywords": [
+        "जानकारी छिपाना",
+        "आपसी निर्भरता",
+        "अनुबंध",
+        "प्रायोगिक नमूना",
+        "डिज़ाइन का चुनाव"
+      ],
+      "inspectionQuestions": [
+        "नंबर NewId से मिलने लगे, फिर भी स्ट्रिंग अपनाने पर क्या काम बचा?",
+        "छुट्टी के दिन गिनने में एक के बजाय दो मान देना आसान कब है?"
+      ],
+      "aiNarrative": "नया नंबर चाहिए तो अभी के सबसे बड़े नंबर में एक जोड़ दें। सब अपनी जगह यही लिखें। फिर कोई कहे कि बीच के कुछ नंबर अलग रखने हैं तो प्रोग्राम भर में जोड़ तलाशते फिरेंगे। नंबर देने का काम NewId को सौंपा तो एक राज़ उसी के पास रह गया।\n\nदूसरा क्या है? कल से नंबर में अक्षर भी आ सकते हैं। उसे लेने के लिए जगह-जगह जो पूर्णांक वाले चर बनाए थे, उनका क्या होगा? नंबर के टाइप को अपना नाम IdType दिया तो उसे किस रूप में रखें यह भी एक जगह बदल सकेंगे। माँगने वालों को तो सिर्फ़ एक नंबर चाहिए था। टाइप का दूसरा नाम प्रतिनिधित्व को एक जगह समेटता है, लेकिन बुलाने वाला अब भी पूर्णांक की गणनाओं पर निर्भर हो सकता है। स्ट्रिंग अपनाते समय उस कोड की भी जाँच करनी होगी।\n\nछुट्टी निकालने के लिए पूरा कर्मचारी ऑब्जेक्ट दें तो एक ही चीज़ देनी हुई। मगर दूसरे मॉड्यूल के पास सिर्फ़ नियुक्ति की तारीख़ और काम की श्रेणी है। हिसाब के लिए इतना काफ़ी है। नक़ली कर्मचारी बनाकर कौन से खाने ख़ाली छोड़ सकते हैं, यह सोचने से अच्छा है साफ़ माँग लें कि ये दो मान दीजिए।\n\nप्रायोगिक नमूने से पहले ठोस सवाल तय करें: जैसे निर्धारित परिस्थितियों में डेटाबेस ढाँचा प्रस्तावित दर से लेनदेन संभाल सकता है या नहीं। उत्तर मिलने पर नमूना फेंका भी जा सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 6 · बारह पॉइंट के अक्षर के लिए सोलह क्यों लिखें",
+      "keySentences": [
+        "काम के नाम में इकाई दिखे तो बुलाने वाले को अटकल नहीं लगानी पड़ती।",
+        "अमूर्त डेटा टाइप का मतलब उसका भंडारण बताए बिना समझा सकते हैं।",
+        "हर सार्वजनिक सुविधा नई व्यवस्था पर एक और ज़िम्मेदारी डालती है।"
+      ],
+      "keywords": [
+        "अमूर्त डेटा टाइप",
+        "इकाई",
+        "इंटरफ़ेस",
+        "खानों की जाली",
+        "एनकैप्सुलेशन"
+      ],
+      "inspectionQuestions": [
+        "पॉइंट और पिक्सेल दोनों रखें तो दोनों में मेल कौन बैठाएगा?",
+        "खाने में रंग भरना था, साथ में लगभग 150 सुविधाएँ कैसे आ गईं?"
+      ],
+      "aiNarrative": "बारह पॉइंट के अक्षर चाहिए और प्रोग्रामर size वाले खाने में सोलह डालता है। इस मिसाल में बारह पॉइंट के सोलह पिक्सेल बनते हैं। सहूलियत के लिए बगल में पॉइंट का अलग खाना खोल दें? अगली बार किसी ने एक ही बदला तो भरोसा किसका करें?\n\nहिसाब फ़ॉन्ट को सँभालने दें। पॉइंट बताने की अलग जगह हो, पिक्सेल की अलग। मोटे अक्षर चाहने वाला भी बस इतना बताए कि मोटाई चालू करनी है या बंद। हर बार कौन सी बिट बदलें, याद करने से बचेगा। इन्हीं छोटी झंझटों से मैकॉनेल अमूर्त डेटा टाइप की बात छेड़ते हैं।\n\nउनकी अपनी टीम को खानों की जाली के क़रीब पंद्रह काम और एक खाने को रंगने की सुविधा चाहिए थी। अलग इंटरफ़ेस बनाना फ़िज़ूल समझकर एक प्रोग्रामर ने दो दिन में स्प्रेडशीट के क़रीब डेढ़ सौ काम सबके लिए खोल दिए। उस दिन तो आसानी हुई। जब इस हिस्से को बदलना हो, बाक़ी वादे कौन निभाएगा?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 6 · वह बिल्ली जो पंजा नहीं मार सकती",
+      "keySentences": [
+        "मूल क्लास की शर्तों पर उससे बनी क्लास का उपयोगकर्ता भी भरोसा कर सके।",
+        "बार-बार प्रकार देखकर काम चुनना पड़े तो बहुरूपता पर ग़ौर करें।",
+        "ग्राहकों के बीच के फ़र्क़ अलग रखने से बाक़ी प्रोग्राम फिर काम आ सकता है।"
+      ],
+      "keywords": [
+        "इनहेरिटेंस",
+        "प्रतिस्थापन",
+        "समावेश",
+        "बहुरूपता",
+        "दोबारा इस्तेमाल"
+      ],
+      "inspectionQuestions": [
+        "कार ऋण का खाता मिलते ही बुलाने वाले को ब्याज दर का चिह्न पलटना पड़े तो वादे का क्या हुआ?",
+        "तीन महीने की मेहनत का प्रोग्राम दूसरी कंपनी को कुछ दिनों में कैसे मिला?"
+      ],
+      "aiNarrative": "बिल्ली की क्लास में पंजा मारने का काम है। अब एक बिल्ली आई जो पंजा नहीं मार सकती। क्या उसके लिए नई क्लास बनाएँ जो पंजा मारने को कहने पर कुछ न करे? अगली बिल्ली में कोई और आदत न हुई तो? मैकॉनेल क्लास के नाम मज़े से लंबे करते जाते हैं। आख़िर किसने तय किया था कि हर बिल्ली यह कर सकती है?\n\nखाते में इस झंझट पर ब्याज भी है। कार ऋण का खाता आते ही हर बार दर का चिह्न ख़ुद पलटना पड़े तो साधारण खाते का ब्यौरा मानकर चलने वाले का हिसाब बिगड़ेगा। भाषा ने रिश्ता बनाने दिया, सबके हिस्से याद रखने को एक अपवाद आया।\n\nलेखक को बीमा का एक सिस्टम बनाने में क़रीब तीन महीने लगे। हर कंपनी की दरें और दाम बताने का प्रारूप अलग था। उन्होंने दोनों चीज़ें अलग रखीं। अगली कंपनी के लिए कुछ जगह बदलकर चंद दिनों में दे दिया। कौन से छोटे हिस्से साथ नहीं जाएँगे, यह पहचानकर वे बाक़ी पूरा काम फिर इस्तेमाल कर सके।\n\nबार-बार प्रकार देखकर व्यवहार चुनना बहुरूपता पर विचार करने का संकेत हो सकता है; छोटा साफ़ मेन्यू साधारण शाखाओं से भी ठीक रह सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 7 · क्या एक पंक्ति का भी रूटीन बनता है",
+      "keySentences": [
+        "नाम से बुलाने के बाद का नतीजा भाँप सकें तो अच्छा है।",
+        "इनपुट के तौर पर दिया मान बदल जाए तो आसानी से नज़र चूक सकती है।",
+        "लंबाई देखकर भीतर के कामों का रिश्ता भी जाँचना चाहिए।"
+      ],
+      "keywords": [
+        "रूटीन",
+        "एकजुटता",
+        "इकाई बदलना",
+        "पैरामीटर",
+        "अनचाहा असर"
+      ],
+      "inspectionQuestions": [
+        "बारह जगह सूत्र रहता तो शून्य के लिए कितनी पंक्तियाँ जोड़नी पड़तीं?",
+        "HandleStuff को पंद्रह-पंद्रह पंक्तियों में काटने से मुश्किल हल हो जाती क्या?"
+      ],
+      "aiNarrative": "HandleStuff ग्यारह मान लेता है। मुनाफ़ा निकालता है, रंग बदलता है और डेटाबेस भी छूता है। स्क्रीन के दो निर्देशांक धरे रहे। जिस रिकॉर्ड पर इनपुट लिखा था, उसे बदल दिया। लेखक एक प्रोग्रामर से मिले थे जो हर पंद्रह पंक्तियों पर टुकड़े करके पहला हिस्सा, दूसरा हिस्सा नाम रखता था। कैसे बताएँगे कि आपका रिकॉर्ड किसने बदला?\n\nदूसरी तरफ़ उपकरण की इकाइयों को पॉइंट में बदलने का एक पंक्ति का सूत्र था। क़रीब बारह जगह बिखरे सूत्र को मैकॉनेल ने एक छोटे फ़ंक्शन में समेटा। बाद में पता चला कि कुछ उपकरण कभी-कभी प्रति इंच इकाइयों की संख्या शून्य बताते हैं। अब उससे भाग कैसे दें?\n\nफ़ंक्शन में तीन पंक्तियों से काम बन गया। पहले कोई जगह छूटती नहीं तो भी क़रीब छत्तीस लगतीं। शुरू में फ़ंक्शन ने बार-बार सूत्र पहचानने की मेहनत बचाई। अब हर इस्तेमाल करने वाले को उपकरण की अजीब आदत याद रखने से भी छुट्टी मिली।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 8 · क्या पिछला जवाब चलेगा",
+      "keySentences": [
+        "बाहर से अनपेक्षित मान आए तो प्रोग्राम को उससे निपटना होगा।",
+        "बनाते समय असर्शन से अंदर की शर्त जाँच सकते हैं।",
+        "नाकामी की ख़बर पाने वाले की समझ में आने वाली भाषा में दें।"
+      ],
+      "keywords": [
+        "रक्षात्मक प्रोग्रामिंग",
+        "असर्शन",
+        "त्रुटि प्रबंधन",
+        "सहनशीलता",
+        "अपवाद"
+      ],
+      "inspectionQuestions": [
+        "सेकंड में सौ बार तापमान नापते वक़्त जो उपाय चले, एटीएम में उससे क्या होगा?",
+        "असर्शन हटाया तो असली काम भी क्यों रुक गया?"
+      ],
+      "aiNarrative": "थर्मामीटर हर सेकंड सौ बार तापमान भेजता है। कभी एक मान ग़लत आ गया। अगर तापमान धीरे बदलता है तो कुछ देर पिछला मान रख सकते हैं। या अगली रीडिंग का इंतज़ार कर लें। अब यह समझदार तरकीब एटीएम पर लगाइए। पिछली बार जो खाता नंबर सही पढ़ा गया था वह पिछले ग्राहक का था।\n\nजिस बात का होना नामुमकिन समझते हैं, प्रोग्रामर उसे पकड़ने को असर्शन लगाते हैं। एक मिसाल में काम सफल हुआ या नहीं, इसकी जाँच के भीतर ही काम रख दिया। ग्राहकों को देने के वक़्त असर्शन बंद किया तो काम भी ग़ायब। पहले काम करके नतीजा रख लें, फिर जाँचें तो दोनों अलग रहते हैं।\n\nएक ग्राहक ने फ़ोन पर प्रोग्रामर को उसके त्रुटि संदेश की गालियाँ पढ़ सुनाईं। ग़नीमत थी कि वह मज़ाक समझती थी। कर्मचारी का ब्यौरा खोजने वाले को जानना है कि सूचना नहीं मिली। फ़ाइल ख़त्म होने की बात उसे बताएँ जो उसका कुछ कर सके।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 9 · ग़लती बताने में भी ग़लती हो गई",
+      "keySentences": [
+        "मसौदे में भाषा की बारीकियों से पहले काम का नाम लिख सकते हैं।",
+        "बुलाने वाले से मिला त्रुटि कोड भी अमान्य हो सकता है।",
+        "किसी एक क़दम का ब्यौरा लंबा होने लगे तो उसका अपना रूटीन बन सकता है।"
+      ],
+      "keywords": [
+        "छद्म कोड",
+        "डिज़ाइन का मक़सद",
+        "त्रुटि कोड",
+        "लॉग",
+        "काग़ज़ पर जाँच"
+      ],
+      "inspectionQuestions": [
+        "साथी को पहले ग्यारह पंक्तियों का मसौदा क्यों दिखाएँ?",
+        "संदेश मिल भी गया तो बुलाने वाले को सफलता बताने में क्या अड़चन रह गई?"
+      ],
+      "aiNarrative": "एक रूटीन चाहिए जो ग़लती बताए। नंबर ले, उसके मुताबिक़ संदेश ढूँढ़े, उपयोगकर्ता को बताए और बुलाने वाले को ख़बर दे कि काम हुआ या नहीं। सुनकर लगता है अभी लिख डालेंगे। मैकॉनेल पहले नतीजे में नाकामी दर्ज करके रखते हैं।\n\nमुमकिन है उस नंबर का संदेश ही न हो। मिल भी जाए तो सामने बैठे उपयोगकर्ता को स्क्रीन पर दिखा देंगे। प्रोग्राम कमांड लाइन पर चल रहा है तो देखना होगा कि लॉग तैयार है, संदेश क़तार में लग सकता है और लिखा जा सकता है। ग़लती बताने में जो गड़बड़ हुई, उसका जवाब भी देना होगा।\n\nपैंतीस पंक्तियों के प्रोग्राम के बजाय ग्यारह पंक्तियों का छद्म कोड पहले पढ़े तो साथी को ये मोड़ देखने की फ़ुरसत मिले। आख़िर में बने रूटीन की दो शाखाएँ संदेश देने में हुई नाकामी सँभालती हैं। लॉग की बारीकियों को अलग नाम दे दें तो मसौदा टिप्पणी बनकर रह सकता है, अगले पाठक को मक़सद बताने के लिए।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 10 · शून्य रखने वाली पंक्ति पास लाइए",
+      "keySentences": [
+        "चर की घोषणा, पहला मान और पहला इस्तेमाल पास हों तो जाँच आसान है।",
+        "दायरा बताता है कि कहाँ से इस चर का नाम ले सकते हैं।",
+        "खिड़की का रंग कब तय होता है, इससे तय होता है कि बदलाव कब दिखेगा।"
+      ],
+      "keywords": [
+        "शुरुआती मान",
+        "दायरा",
+        "उपयोग का अंतर",
+        "उपयोग की अवधि",
+        "मान तय करना"
+      ],
+      "inspectionQuestions": [
+        "हर पंक्ति में इस्तेमाल होने वाले चर का औसत अंतर शून्य कैसे है?",
+        "शुरू में done को शून्य रखा, फिर लूप जोड़ने से क्या मुश्किल आई?"
+      ],
+      "aiNarrative": "बत्तीस शब्द हैं। जितने डेटा टाइप पहचानते हैं, उतने अंक। मैकॉनेल मज़ाक करते हैं कि तीस या अधिक अंक पाने वाले ने शायद ईमानदारी से जवाब नहीं दिया। तीन नक़ली शब्द उन्होंने ख़ुद मिलाए थे। आगे के उदाहरण में चर के इस्तेमाल को पंक्तियों में मापने के दो तरीके हैं।\n\nपहली से पच्चीसवीं तक हर पंक्ति में एक चर आता है। दो इस्तेमालों के बीच कोई पंक्ति नहीं बची, औसत अंतर शून्य हुआ। फिर भी पढ़ने वाले को पहली से आख़िरी बार तक पच्चीस पंक्तियों में उसका ध्यान रखना है। दोनों अंक अलग सवालों के जवाब हैं।\n\ndone की ज़रूरत आख़िर में है। पहले ही शून्य रख दिया तो तसल्ली हुई। आख़िरी हिस्से को लूप में डालें तो दूसरी बार कौन वापस शून्य करेगा? किताब में सूचकांक, कुल और समाप्ति के संकेत के शुरुआती मान इस्तेमाल के पास लाते हैं। तीनों पर नज़र रखने की औसत अवधि क़रीब चौवन से घटकर सात पंक्तियों की रह जाती है।\n\nदायरा बताता है कि चर को कहाँ संदर्भित किया जा सकता है। मान कब तय होता है, यह अलग सवाल है: हर बार खिड़की चित्रित करते समय रंग पढ़ने और उसे कंपाइल पर तय करने का असर अलग होगा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 11 · क्या यह नाम फ़ोन पर समझ आएगा",
+      "keySentences": [
+        "नाम बता सकता है कि काम में इस मान का क्या मतलब है।",
+        "हाँ या न वाले नाम सीधे हों तो शर्त पढ़ने में आसानी रहती है।",
+        "संक्षेप की सूची में पूरे शब्द के सहारे तलाश की गुंजाइश रखें।"
+      ],
+      "keywords": [
+        "चर के नाम",
+        "गिनती",
+        "इंडेक्स",
+        "सही या ग़लत",
+        "संक्षेप"
+      ],
+      "inspectionQuestions": [
+        "numCustomers और customerNum में से कौन ग्राहकों की गिनती रखता है?",
+        "जहाँ छह ही अक्षर मिलते हैं वहाँ अगले प्रोग्रामर की मेहनत कैसे बचाएँ?"
+      ],
+      "aiNarrative": "कुत्ते का नाम फ़ाइडो ठीक है। बिल में fido पर बिक्री कर किसलिए लग रहा है? जोड़-घटाव को छुए बिना नाम बदलते ही इस महीने की ख़रीदारी और उसका कर पुराने बक़ाए, भुगतान और ब्याज से अलग दिखने लगते हैं।\n\nबताइए numCustomers और customerNum में से कौन बताएगा कितने ग्राहक हैं और कौन किसकी बारी है। शब्दों के क्रम और बहुवचन के आख़िरी अक्षर के भरोसे जल्दी में चूक होगी। गिनती के लिए Count और जगह के लिए Index तय कर लें। एक लूप के अंदर दूसरा पढ़ते वक़्त नज़र कम भटकेगी।\n\n2003 में भी मैकॉनेल ने आरपीजी की एक बड़ी परियोजना देखी जहाँ नाम छह अक्षर तक ही जाते थे। नाम छोटे करने ही हों तो संक्षेप की साझा सूची पूरे शब्दों के क्रम में बनाकर कोड के साथ उसके संस्करण भी सँभालें। एक कसौटी और है। साथी को फ़ोन करके बताइए कि नाम Goal Donor बदलना है या Gold Owner। सुनकर फ़र्क़ पता चल सकता है?\n\nबूलियन मान के लिए सकारात्मक नाम दोहरे निषेध की तुलना में शर्त समझना आसान बना सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ja": [
+    {
+      "chapterTitle": "巻頭 · Java の上級書を読み終えたら",
+      "keySentences": [
+        "言語の基礎を学んだ後に直面する、構築の実践的な問題を扱う。",
+        "時々プログラムを書く人、新卒者、チームリーダーも対象に含む。",
+        "リファクタリングの三つのリストは、理由、方法、安全な実施を分けて考える。"
+      ],
+      "keywords": [
+        "第2版",
+        "序文",
+        "コンストラクション",
+        "コード例",
+        "チェックリスト"
+      ],
+      "inspectionQuestions": [
+        "キーボード脇の API リファレンスをどけてまで、この本に聞きたいことは何だろう？",
+        "リファクタリングだけで三つのチェックリストがあるのはなぜか？"
+      ],
+      "aiNarrative": "キーボードの脇に置いていた API リファレンスをどけて、この分厚い本に席を譲った読者がいる。序文を読むと気持ちがわかる。Java の入門書を読んで上級書も済ませたら、その次は超上級書か。先月自分で書いたのに、もう読むのに骨が折れる。そんなプログラムをどうしたらいいか、そろそろ誰かに聞きたい。\n\nマコネルの念頭には仕事の合間にプログラムを書く会計士や先生も、新卒の人も、チームを率いる人もいる。使う言語は違っても、小さな不具合に手をかける値打ちがあるかは気になる。著者のほうからも聞きたいことがある。放っておくといくらかかりますか。\n\nリファクタリングの三つのチェックリストは、手を入れる理由、変更の方法、安全な進め方をそれぞれ扱う。手元の古いプログラムにも当てはめて考えられる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · コンストラクションの輪はどこまでか",
+      "keySentences": [
+        "本はコーディングとデバッグを重視するが、篇幅はプロジェクトの工数配分を示さない。",
+        "設計、プログラミング、テストには重なりがある。",
+        "別々に書いた部分を一緒に動かすのも開発者の仕事だ。"
+      ],
+      "keywords": [
+        "ソフトウェア構築",
+        "詳細設計",
+        "デバッグ",
+        "統合",
+        "ソースコード"
+      ],
+      "inspectionQuestions": [
+        "二人で書いた部品を初めてつないで試すのも構築に入るか？",
+        "設計書が古くなったら、今の動作をどこで確かめよう？"
+      ],
+      "aiNarrative": "マコネルはソフトウェア構築を本の中心に置き、特にコーディングとデバッグに力を注ぐ。隣り合う設計やテストにも触れる。この本が犬なら、構築に寄り添い、設計とテストにも尻尾を振るだろうという冗談も添える。これは本の重点であり、プロジェクトの工数配分ではない。\n\nどう試すか考える。変数に名前をつける。詳細設計を同僚に見てもらい、二人が別々に作った部品をつないで試す。ここまでが輪の中だ。同じテストでも、独立した立場でシステム全体を試すとなると輪の外に出る。\n\n構築にはもう一つ重い役目がある。プログラムに何度も手が入って、設計書は初版のまま。今はどう動くのかと聞かれた人が、最後に頼れる資料はソースコードだけかもしれない。名前を一つ選ぶたびに、その資料に一筆書き加えている。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · ファイドの表札はある。入り口は？",
+      "keySentences": [
+        "ヒューリスティックは答えを探す方向を教えてくれる。",
+        "段階的に作るなら、動く骨組みから始められる。",
+        "規模によって前もって決めておくべきことも違ってくる。"
+      ],
+      "keywords": [
+        "比喩",
+        "ヒューリスティック",
+        "インクリメンタル開発",
+        "アーキテクチャ",
+        "変更コスト"
+      ],
+      "inspectionQuestions": [
+        "出荷を手紙の投函にたとえると、どの仕事が見えなくなるか？",
+        "壁をわずか6インチ動かすのに、上に何が載っているか聞くのはなぜか？"
+      ],
+      "aiNarrative": "犬小屋は立派にできた。ファイドの表札もかかっている。ところで犬はどこから入るのだろう。寸法を細かく決めた住宅を思い浮かべると、笑ってばかりもいられなくなる。犬小屋に入り口を切り抜くくらいなら何とかなる。家の壁を6インチずらすとなれば、まず何を支えている壁か知りたい。\n\nプログラムを「書く」という言い方にもたとえが潜んでいる。手紙なら下書きに手を入れて投函すればおしまい。ソフトウェアは初めて人手に渡った時点で、まだ仕事の大半が残っているかもしれない。\n\n真珠なら一層ずつ厚みを増していく。まず動く骨組みを作り、本物の入力をつなぎ、仮の出力を取り替える。一段進むたびに試せるものがある。後で決めてよいことを探すなら、また家に戻ろう。じゅうたんを選ぶのは壁のずっと後でいい。\n\nヒューリスティックは答えを探す方向を示す。どんな問題も必ず解ける手順を保証するものではない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 聞きそびれた一言の値段",
+      "keySentences": [
+        "困っていることを先に書けば、解決法を選ぶ余地が残る。",
+        "署名した後も使い手の理解は深まる。",
+        "表の金額は比較のための仮の数字だ。"
+      ],
+      "keywords": [
+        "問題定義",
+        "要求",
+        "反復",
+        "手戻り",
+        "段階的な納入"
+      ],
+      "inspectionQuestions": [
+        "四半期ごとの利益が手元にある人に、年次報告プログラムは必要か？",
+        "五回に分けた手戻りが最後の一回より高くつくのはどんなときか？"
+      ],
+      "aiNarrative": "四半期ごとの報告書が四冊、机に載っている。上司が知りたいのは年間の利益。年次報告の機能を作る手もあるし、秘書が電卓で四つの数字を足せば一分で済むかもしれない。最初に「年次報告プログラムを開発する」と書いてしまえば、後の案は出番を失う。\n\n早くコードを書きたくなる事情もある。百人の職場を視察した将軍がようやく一人、パソコンに向かって忙しそうな人を見つけた。文書の書式を整えるツールをいじっていたのだ。ほかの人は聞き取りや設計の下書きの最中だった。働いているように見えたのは誰だろう。\n\n表では五段階に各10万ドル。準備を省いて反復のたびに7万5千ドルの手戻りが出ると総額87万5千ドル。もう一つの表で準備をした順次開発は、最後の手戻り込みで60万ドル。聞きそびれたことは分割払いでも高くつく。 これらは準備と手戻りの費用を比べるための、本の中の仮定に基づく試算だ。\n\n要求書に署名しても理解は固定されない。作業中に使い手が新しい必要に気づくことがあり、変更の価値と費用を話し合う必要がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · おばあさんの鍋の大きさ",
+      "keySentences": [
+        "当初の制約がわかれば、今も有効かどうかを判断できる。",
+        "各部分の連携の仕方も設計に含まれる。",
+        "変わりそうな部分に余地を作っておくと、決定を後に回せる。"
+      ],
+      "keywords": [
+        "アーキテクチャ",
+        "設計の根拠",
+        "同期",
+        "ファイル形式",
+        "決定の時期"
+      ],
+      "inspectionQuestions": [
+        "代々伝わるレシピでは、なぜ肉の両端を切り落とすのか？",
+        "顧客情報の遅れを30秒以内に収めるには、誰が何を決める必要があるか？"
+      ],
+      "aiNarrative": "ベスがアブドゥルに聞く。家に伝わるレシピで肉を煮込むとき、なぜいつも両端を切り落とすのか。おばあさんまでたどって、ようやくわかった。当時の鍋に入らなかったのだ。鍋が何代替わっても、包丁を二度入れる手間は残った。\n\n顧客番号は順に探す、とだけ設計書にあっても、肉の切り方だけが伝わったのとよく似ている。どうしてハッシュテーブルを見送ったのか。名簿が何倍にも長くなった今、選び直す人には当時の理由がありがたい。\n\n顧客情報の遅れは最長30秒とする。すっきりした約束だ。では誰が更新し、ほかの場所にある写しはどう追いつき、どこから時計を回すのか。分担して作るには答えが要る。待てることもある。入力の形式が変わりそうなら、版番号を入れる場所を作っておけば、後から新旧を見分けられる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · 言語を替えても残る癖",
+      "keySentences": [
+        "使い慣れているかどうかも言語を替える費用に響く。",
+        "文の換算表から実行速度は読み取れない。",
+        "役割を先に決めておけば、後から直す場所を探しやすい。"
+      ],
+      "keywords": [
+        "言語の選択",
+        "規約",
+        "フォーム",
+        "入力チェック",
+        "業務ロジック"
+      ],
+      "inspectionQuestions": [
+        "C++ でコンパイルできるのに、どこで Fortran 育ちとわかったのか？",
+        "値を一つ調べるためにフォームを丸ごと読み込む羽目になるのはなぜか？"
+      ],
+      "aiNarrative": "コンパイラには C++ とわかった。読んだ同僚には Fortran とわかった。言語を替えたチームがジャンプとグローバル変数を持ち込み、クラスも多態性もほぼ使わずに済ませたという話だ。表で C++ と Java に並ぶ 2.5 は一文が C の何文に相当するかの目安だ。この人たちの仕事がどれだけ速くなるかはわからない。\n\nマコネルには初期の Visual Basic での経験がある。入力のチェックはフォームに書くと便利だ。よそでも同じ値を調べたくなったらどうする。数行借りるためにこっそりフォームを丸ごと読み込むのか。\n\nそこでフォームごとに相棒のモジュールを用意し、検査や業務上の判断を任せた。フォームからデータベースを読み書きしてもよい。外からフォームに尋ねることは一つ、利用者が保存を済ませたかどうか。明日直す人は、これで行き先がわかる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 描画のサブシステムを外してみる",
+      "keySentences": [
+        "細部でわかったことを上位のインターフェイスに反映できる。",
+        "大勢が使う部品でも、自分から頼る相手は少なくて済む。",
+        "仕事そのものに伴う難しさと作り方から来る難しさを分けて考える。"
+      ],
+      "keywords": [
+        "複雑さ",
+        "サブシステム",
+        "抽象化",
+        "カプセル化",
+        "依存関係"
+      ],
+      "inspectionQuestions": [
+        "六つのサブシステムの依存関係をどう減らせば、描画部分を交換しやすくなるか？",
+        "ドアを例にすると、抽象化とカプセル化はそれぞれ何をしてくれるか？"
+      ],
+      "aiNarrative": "マコネルは六つのサブシステムで結合を説明する。それぞれが多くの相手に直接依存すると、一つを交換するにも多数の接続を扱わなければならない。彼は接続を外すことを水の入ったホースを抜くことにたとえる。描画機能を呼ぶのをユーザーインターフェースだけに絞れば、交換時に考える接続は減る。\n\n設計はシステムからサブシステム、クラス、データ、ルーチン、さらにルーチン内部へと細かく見られる。詳細を調べると上位の関係の誤りに気づくこともある。例えば勤務票が完成していても請求書はまだ作られていない場合があり、両者が常に同時に存在するとは限らない。\n\nドアを開けるのに木の繊維を知らずに済むのは抽象化のおかげ。外から開ける人がその材質に頼った開け方を覚えずに済むようにするのがカプセル化の役目だ。別の材質のドアに付け替えても、外の人はいつものように開けられる。\n\nマコネルは問題そのものの複雑さと、実装方法が持ち込む複雑さを分ける。多くの利用者に使われても、自身の依存先は少なくできる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 番号を振るときに隠す二つのこと",
+      "keySentences": [
+        "変わりやすい決定をまとめると変更箇所を絞れる。",
+        "引数の数だけでは呼び出す側の苦労はわからない。",
+        "試作品で確かめたい問いを具体的に決めておく。"
+      ],
+      "keywords": [
+        "情報隠蔽",
+        "結合度",
+        "契約",
+        "試作",
+        "設計の選択"
+      ],
+      "inspectionQuestions": [
+        "採番を NewId に任せても、文字列に移るときに残る仕事は何か？",
+        "休暇日数を求める引数が一つより二つのほうが楽な場面とは？"
+      ],
+      "aiNarrative": "新しい番号が欲しければ、今ある最大の番号に一を足せばいい。皆がそれぞれにそう書いた後で、途中のひと区切りを予約したいと言われたら、あちこちの足し算を探し回ることになる。窓口を NewId に絞れば、一つ目の秘密は守れる。\n\n二つ目は何か。明日から番号に文字も使えるようにしよう。すると、番号を受け取るために宣言してきた整数の変数が一斉に問題になる。IdType と型に名前をつければ、番号の表し方も一か所にしまえる。呼び出す人はただ番号が欲しかっただけだ。 型の別名で表し方をまとめられるが、呼び出し側が整数の演算に依存するのを防げるわけではない。文字列に変えるときは呼び出し側も確かめる必要がある。\n\n休暇日数を求めるにも似たところがある。社員を丸ごと渡せば引数は一つで済む。ところが別のモジュールの手元には入社日と職種しかない。計算には十分だ。仮の社員を作ってどの欄なら空でもよいか悩むより、要るものを二つ指定してもらうほうが助かる。\n\n実験用プロトタイプでは、まず具体的な問いを定める。例えば、指定条件でデータベースが想定処理件数を支えられるかを試す。答えを得た試作品は捨ててもよい。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 12ポイントの字に16と書くわけ",
+      "keySentences": [
+        "操作名に単位が入っていれば呼び出す人は迷わない。",
+        "抽象データ型はデータの格納方法から独立して説明できる。",
+        "公開した操作が増えるほど、実装の交換時に引き継ぐ仕事が増える。"
+      ],
+      "keywords": [
+        "抽象データ型",
+        "単位",
+        "インターフェイス",
+        "グリッド",
+        "カプセル化"
+      ],
+      "inspectionQuestions": [
+        "ポイント数とピクセル数を両方保存すると、誰がつじつまを合わせるのか？",
+        "セルに色をつけたいだけなのに、なぜ約150の操作がついてきたのか？"
+      ],
+      "aiNarrative": "12ポイントの字を出すのに size という欄に16と書く。この例ではたまたま12ポイントが16ピクセルに当たるからだ。両方すぐわかるようにポイント数の欄も作ろうか。今度誰かが片方だけ直したら、どちらを信用しよう。\n\n換算はフォントに任せて、ポイントで指定する入り口とピクセルで指定する入り口を用意する。太字にしたい人もオンとオフだけ言えればいい。立てるビットの位置を毎回思い出す手間が省ける。マコネルはこんな身近な面倒から抽象データ型の話を始める。\n\n著者自身のチームが欲しかったのはグリッドの操作が十五ほどと、セルに色をつける機能だった。専用の窓口を一つ作るのを面倒がったプログラマーが二日ほどで表計算の操作を約150も公開してくれた。さて、部品を替えたくなった日、余分に交わした約束は誰が守るのか。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 爪で引っかくことのできない猫",
+      "keySentences": [
+        "派生クラスを使う人も元の取り決めを頼りにできるはずだ。",
+        "型ごとに動作を選ぶ分岐が繰り返されたら多態性を検討できる。",
+        "顧客ごとの差を分けておくと残りを再利用しやすくなる。"
+      ],
+      "keywords": [
+        "継承",
+        "置換原則",
+        "包含",
+        "多態性",
+        "再利用"
+      ],
+      "inspectionQuestions": [
+        "自動車ローン口座のたびに呼び出し側が金利の符号を変えるなら、何が困るか？",
+        "別の会社に数日で保険のプログラムを納められたのはなぜか？"
+      ],
+      "aiNarrative": "猫クラスには引っかくという操作がある。そこに爪で引っかくことのできない猫がやって来た。派生クラスを作って、その猫だけは何もせずに処理を終えるようにするか。別の習性を欠く猫も来たらどうしよう。マコネルが愉快なほど長いクラス名を並べるうちに、そもそもどの猫も引っかくと決めたのは誰だろうと思えてくる。\n\n口座なら金利の話になる。自動車ローンの口座に当たるたびに使う側で符号を逆にするなら、普通の口座の説明だけでは計算が合わない。継承はできても、誰もが例外を覚え込む羽目になる。\n\n著者はある保険システムを三か月ほどで作った。会社ごとに違う料率と見積書の書式は別にまとめておいた。次の会社には数か所を入れ替えるだけで、数日のうちに納められた。大部分を使い回すには、持ち越せない小さな部分を知っておくのが肝心だった。\n\n型を繰り返し調べて動作を選ぶなら、多態性を検討できる。ただし小さく明快なメニューなら単純な分岐が適することもある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 一行の式にもルーチンは要るか",
+      "keySentences": [
+        "名前を読んで呼び出し後の結果が見当づくとよい。",
+        "入力のつもりで渡した値の書き換えは見落としやすい。",
+        "長さが気になったら、中の仕事同士の関係も見る。"
+      ],
+      "keywords": [
+        "ルーチン",
+        "凝集度",
+        "単位換算",
+        "引数",
+        "副作用"
+      ],
+      "inspectionQuestions": [
+        "換算式が十二か所に残っていたら、ゼロの対処に何行用意することになるか？",
+        "HandleStuff を十五行ごとに切り分けたら困りごとは消えるか？"
+      ],
+      "aiNarrative": "HandleStuff は引数を十一個受け取り、利益の計算から色の変更、データベースの操作まで引き受ける。画面の座標二つは使わず、入力と書かれたレコードには手を加える。著者が出会った人のように十五行ずつ切って第一部、第二部と名づけたら、どの部がレコードを変えるかわかるだろうか。\n\nもう一方の端には、機器の単位をポイントに直す一行の式がある。十二か所ほどに散らばっていた式をマコネルは小さな関数にまとめた。後で、一部の機器がときどき1インチ当たりの単位数をゼロと答えることがわかった。そのまま割ると困る。\n\n関数に三行加えれば済んだ。前のままなら、一か所も忘れなかったとして約三十六行だ。当初は式をいちいち読み解く手間が省けた。今度は機器の妙な癖まで呼び出す人が覚えずに済む。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · 前の答えをもう一度使えるか",
+      "keySentences": [
+        "外部から想定外の値が来たときの対応を決めておく。",
+        "開発時のアサーションで内部の約束を確認できる。",
+        "失敗は受け取る側がわかる言葉で知らせたい。"
+      ],
+      "keywords": [
+        "防御的プログラミング",
+        "アサーション",
+        "エラー処理",
+        "堅牢性",
+        "例外"
+      ],
+      "inspectionQuestions": [
+        "毎秒百回温度を測るときに許せる処置が、現金自動預払機ではなぜ危ないか？",
+        "アサーションを切ったら、本来の処理まで止まったのはなぜか？"
+      ],
+      "aiNarrative": "温度計が毎秒百回値を送ってきて、たまに一つおかしい。温度がゆっくり変わるなら、前の値でしばらく代用できそうだ。次の一回を待ってもいい。この気の利いたやり方を現金自動預払機に持ち込んでみよう。前回正しく読めた口座番号といえば、前のお客さんのものだ。\n\n起きるはずのないことを見つけるために、開発者はアサーションを使う。ところが例の一つでは、成功を確かめる式の中に動作そのものを入れてある。出荷時に検査を切ると動作まで消えた。先に仕事を済ませ、結果をとっておいて調べれば両者を分けられる。\n\nプログラマーがエラー表示に仕込んだ悪態を、電話で読み上げてくれた利用者もいる。冗談の通じる人で助かった。社員情報が欲しい人には今回それが取れなかったと伝えたい。ファイルの末尾に達したという話は、対処できる人に届けよう。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第9章 · エラーを知らせるのに失敗したら",
+      "keySentences": [
+        "下書きなら言語の細かな決まりに先立って仕事の内容を書ける。",
+        "受け取ったエラーコード自体が不正かもしれない。",
+        "一段だけ説明が細かくなるところは別のルーチンの候補だ。"
+      ],
+      "keywords": [
+        "擬似コード",
+        "設計意図",
+        "エラーコード",
+        "ログ",
+        "机上確認"
+      ],
+      "inspectionQuestions": [
+        "なぜ同僚にまず十一行ほどの下書きを渡すのか？",
+        "メッセージが見つかっても、まだ成功を報告できない事情は何か？"
+      ],
+      "aiNarrative": "エラーを報告する。番号を受け取り、対応する文面を探し、利用者に知らせて、うまくいったかどうか呼び出し側に返す。もう書き始められそうな簡単な仕事だ。マコネルは最初にひとまず結果を失敗にしておく。\n\nその番号に当たる文面がないかもしれない。見つかっても、対話中の利用者なら画面に出せるが、コマンドラインでの実行ではログの状態を確かめ、メッセージを待ち行列に入れて書き出さなければならない。エラーを知らせるところで起きたエラーも返事のうちだ。\n\n三十五行のプログラムより十一行ほどの擬似コードを先に読んでもらえば、同僚にもこんな分かれ道を問う余裕がある。できあがった処理のうち二つの分岐が報告中の失敗を扱う。ログの細部に別の名前をつければ、下書きは意図を伝えるコメントとして残せる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · ゼロに戻す行を引き寄せる",
+      "keySentences": [
+        "宣言、代入、最初の使用が近いと確認しやすい。",
+        "スコープを見れば変数を参照できる範囲がわかる。",
+        "窓の色をいつ決めるかで設定変更の反映時期も変わる。"
+      ],
+      "keywords": [
+        "初期化",
+        "スコープ",
+        "スパン",
+        "生存期間",
+        "束縛"
+      ],
+      "inspectionQuestions": [
+        "毎行使う変数の平均スパンがゼロになるのはなぜか？",
+        "冒頭で done をゼロにしてあっても、ループを一つ加えるとなぜ困るか？"
+      ],
+      "aiNarrative": "三十二の用語のうち、知っているデータ型一つにつき一点。三十点以上なら正直に答えていないのでは、とマコネルは冗談を言う。実は三つ、にせものを紛れ込ませてある。別の例では、変数の使用を行数で測る二つの方法を比べる。\n\n一行目から二十五行目まで毎行使う変数がある。参照と次の参照の間にほかの行は挟まらないから、平均スパンはゼロ。ところが使い始めから使い終わりまで、読者は二十五行にわたってその変数を気にかける。二つの数字は別々の問いに答えている。\n\n終盤にしか使わない done を冒頭でゼロにしておく。終盤をループで囲んだ途端、二巡目は誰がゼロに戻すのかが気になってくる。添字、合計、終了フラグの初期値を使い道のそばに移すと、この例の使用範囲の平均行数は約五十四行から七行に縮んだ。\n\nスコープは変数をどこから参照できるかを表す。値をいつ決めるかは別の話で、窓の色を毎回描画時に読むか、コンパイル時に固定するかで変更の反映が変わる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · その名前、電話でも通じますか",
+      "keySentences": [
+        "名前にはその仕事での値の意味を込めたい。",
+        "真偽を問うには肯定形の名前が読みやすい。",
+        "略語を調べるときには略す前の単語から引けると助かる。"
+      ],
+      "keywords": [
+        "変数名",
+        "件数",
+        "添字",
+        "真偽値",
+        "略語"
+      ],
+      "inspectionQuestions": [
+        "numCustomers と customerNum のどちらが顧客数だろう？",
+        "名前に六文字しか使えない職場では、後に来る人のために何ができるか？"
+      ],
+      "aiNarrative": "犬にファイドと名づけるのはいい。ところが請求書の計算にまで fido が出てきて、売上税を足されている。名前を入れ替えると、今月の買い物と税金が、以前の残高、支払い済みの額、利息とは別に見えてくる。\n\nnumCustomers と customerNum はどちらが人数でどちらが今の顧客を指すのか。語順と複数形の語尾が頼りでは、急ぐと見落とす。件数に Count、位置に Index と決めておけば、ループが二重になっても目の往復が少し減る。\n\n2003年にもマコネルは名前が六文字に限られる大きな RPG のプロジェクトに出会っている。どうしても縮めるなら、元の単語順に略語を並べてコードと一緒に版を管理しよう。もう一つの試し方は同僚に電話すること。直したいのは Goal Donor か Gold Owner か、聞き分けてもらえるだろうか。\n\n真偽値には肯定形の名前を使うと、二重否定を読む手間を減らせる場合がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ko": [
+    {
+      "chapterTitle": "책머리 · 자바 고급편을 다 읽고 나면",
+      "keySentences": [
+        "언어의 기초를 배운 뒤 만나는 구축의 실질적인 문제를 다룬다.",
+        "가끔 코드를 쓰는 사람과 신입, 팀 리더도 독자에 포함한다.",
+        "리팩터링 점검표는 고칠 이유와 방법, 안전한 진행을 나누어 살핀다."
+      ],
+      "keywords": [
+        "제2판",
+        "서문",
+        "소프트웨어 구축",
+        "코드 예제",
+        "점검표"
+      ],
+      "inspectionQuestions": [
+        "키보드 옆에 있던 API 설명서를 치우고 이 책을 놓은 독자는 무슨 답을 찾고 싶었을까?",
+        "리팩터링에만 점검표가 세 개나 필요한 까닭은 뭘까?"
+      ],
+      "aiNarrative": "키보드 옆에 놓아두었던 API 설명서를 치우고 이 두툼한 책에 자리를 내줬다는 독자가 있다. 서문을 읽다 보면 그 마음을 알 것도 같다. 자바 입문서에 이어 고급편까지 다 읽었다. 다음 차례는 자바 최고급편일까? 지난달에 내 손으로 짠 프로그램인데 벌써 읽기가 벅차다. 이럴 땐 어떻게 해야 하는지 누군가에게 묻고 싶다.\n\n매코널은 틈틈이 프로그램을 짜는 회계사나 교사도, 갓 졸업한 신입도, 팀을 이끄는 사람도 떠올린다. 다루는 언어는 달라도 사소한 흠을 굳이 고칠 필요가 있을까 하는 고민은 비슷하다. 저자도 궁금한 게 있다. 그냥 두면 비용이 얼마나 들죠?\n\n리팩터링 점검표는 손댈 이유, 바꿀 방법, 안전하게 고치는 방법을 따로 살핀다. 지난달에 짠 코드를 고칠 때도 각각 따져 볼 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "1장 · 어디까지가 소프트웨어 구축일까",
+      "keySentences": [
+        "책은 코딩과 디버깅을 강조하지만 그 비중이 프로젝트의 시간 배분을 뜻하지는 않는다.",
+        "설계와 프로그래밍, 테스트는 서로 겹치는 곳이 있다.",
+        "개발자는 따로 만든 부분을 함께 돌아가게 하는 일까지 맡는다."
+      ],
+      "keywords": [
+        "소프트웨어 구축",
+        "상세 설계",
+        "디버깅",
+        "통합",
+        "소스 코드"
+      ],
+      "inspectionQuestions": [
+        "두 사람이 따로 만든 모듈을 연결해 시험해 보는 일도 구축에 들어갈까?",
+        "설계 문서가 낡았을 때 지금의 동작을 확인할 곳은 어디일까?"
+      ],
+      "aiNarrative": "매코널은 소프트웨어 구축을 책의 중심에 놓고 특히 코딩과 디버깅을 비중 있게 다룬다. 구축과 맞닿은 설계와 테스트도 살핀다. 이 책이 개라면 구축 옆에 붙어 있으면서 설계와 테스트에도 꼬리를 흔들 거라고 농담한다. 이는 책의 비중이지 프로젝트 시간을 나누는 기준은 아니다.\n\n어떻게 시험할지 생각하고, 변수에 이름을 붙이고, 동료에게 상세 설계를 봐 달라고 한다. 둘이 따로 만든 부분을 이어서 돌려 보는 일도 원 안에 들어간다. 같은 테스트라도 독립적인 입장에서 시스템 전체를 살피는 일은 원 밖이다.\n\n구축이 중요한 이유가 하나 더 있다. 프로그램은 벌써 몇 차례 바뀌었는데 설계서는 첫판 그대로일 수 있다. 지금은 어떻게 동작하느냐는 질문을 받은 사람이 마지막으로 기댈 자료는 소스 코드뿐일지도 모른다. 이름을 하나 고를 때마다 그 자료에 한 줄씩 보태는 셈이다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2장 · 파이도 문패는 있는데 문은 어디 있지?",
+      "keySentences": [
+        "발견법은 답을 찾아 나설 방향을 알려 준다.",
+        "조금씩 키우는 프로그램은 일단 돌릴 수 있는 뼈대부터 만들 수 있다.",
+        "규모에 따라 미리 정해 둘 일도 달라진다."
+      ],
+      "keywords": [
+        "비유",
+        "발견법",
+        "점진적 개발",
+        "아키텍처",
+        "변경 비용"
+      ],
+      "inspectionQuestions": [
+        "제품을 내보내는 일을 편지를 부치는 데 비유하면 어떤 일이 빠질까?",
+        "벽을 겨우 6인치 옮기는데 그 위에 뭐가 얹혔는지부터 묻는 이유는 뭘까?"
+      ],
+      "aiNarrative": "개집은 그럴싸하다. 파이도라는 이름이 적힌 문패까지 달려 있다. 그런데 개는 어디로 들어갈까? 치수를 꼼꼼히 정한 주택을 떠올리면 웃고만 있기도 어렵다. 개집에야 뒤늦게 문 하나 뚫으면 그만이다. 집 안의 벽을 6인치만 옮겨도 그 벽이 위층을 떠받치고 있는지 먼저 알아야 한다.\n\n프로그램을 ‘쓴다’는 말에도 비유가 숨어 있다. 편지는 초고를 고쳐 우체통에 넣으면 일단 끝이다. 소프트웨어는 처음 남의 손에 건너간 시점에 아직 할 일의 절반 이상이 남아 있을 수도 있다.\n\n진주는 한 겹씩 두꺼워진다. 먼저 돌아가는 뼈대를 만들고 실제 입력을 연결한 뒤 임시로 마련한 출력을 바꿔 끼운다. 한 겹 늘 때마다 시험해 볼 게 생긴다. 나중에 결정해도 좋은 일을 찾으려면 다시 집으로 돌아가자. 바닥에 깔 카펫은 벽 자리를 정하고도 한참 뒤에 고를 수 있다.\n\n발견법은 답을 찾을 방향을 알려 준다. 모든 문제를 반드시 푸는 고정된 절차를 보장하지는 않는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3장 · 뒤늦게 물어본 대가",
+      "keySentences": [
+        "겪고 있는 어려움을 먼저 적으면 해결책을 고를 여지가 생긴다.",
+        "서명한 뒤에도 사용자는 무엇이 필요한지 새롭게 알아 간다.",
+        "표에 나온 액수는 비교를 위해 가정한 값이다."
+      ],
+      "keywords": [
+        "문제 정의",
+        "요구 사항",
+        "반복",
+        "재작업",
+        "단계별 인도"
+      ],
+      "inspectionQuestions": [
+        "분기별 이익이 다 나와 있는데 연간 보고서 프로그램이 꼭 필요할까?",
+        "다섯 번 나눠 고치는 비용이 마지막에 한 번 고치는 비용보다 비싸질 수 있을까?"
+      ],
+      "aiNarrative": "책상에 분기 보고서 네 권이 놓여 있다. 상사가 궁금한 건 한 해 이익이다. 프로그래머에게 연간 보고 기능을 만들어 달라고 할 수도 있고 비서가 계산기로 숫자 네 개를 1분 만에 더할 수도 있다. 일감을 처음부터 ‘연간 보고서 프로그램 개발’로 적어 놓으면 두 번째 후보는 나올 기회조차 없다.\n\n얼른 코드를 쓰고 싶은 데는 사정도 있다. 매코널이 본 한 장군은 백 명이 일하는 사무실을 돌다가 겨우 한 사람이 컴퓨터 앞에서 바쁜 모습을 봤다. 그는 문서 서식을 다듬는 도구를 만지고 있었다. 동료들은 면담과 설계 스케치에 한창이었다. 누가 일하는 것처럼 보였을까?\n\n표에서 다섯 단계는 각각 10만 달러가 든다. 준비를 생략하고 매번 7만 5천 달러씩 다시 작업하면 총 87만 5천 달러다. 다른 표에서 충분히 준비한 순차 개발은 마지막 재작업까지 60만 달러다. 일찍 물어보지 않은 대가는 나눠 내도 비싸다. 이 숫자는 준비와 재작업 비용을 비교하려고 책에서 가정한 계산이다.\n\n요구사항에 서명해도 이해가 고정되지는 않는다. 작업 중 사용자가 새 필요를 발견할 수 있으므로 변경의 비용과 가치를 다시 논의해야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3장 · 할머니 냄비는 얼마나 컸을까",
+      "keySentences": [
+        "당시의 제약을 알아야 지금도 그 제약이 있는지 판단할 수 있다.",
+        "아키텍처에는 각 부분이 협력하는 방식이 담긴다.",
+        "바뀔 가능성이 큰 곳에 여지를 두면 일부 결정은 나중에 할 수 있다."
+      ],
+      "keywords": [
+        "아키텍처",
+        "설계 근거",
+        "동기화",
+        "파일 형식",
+        "결정 시점"
+      ],
+      "inspectionQuestions": [
+        "대대로 내려온 요리법에서 고기 양끝을 잘라 내는 이유는 뭘까?",
+        "고객 정보가 늦어도 30초 안에 반영되려면 누가 무엇을 정해야 할까?"
+      ],
+      "aiNarrative": "베스가 압둘에게 묻는다. 집안에 전해 오는 요리법으로 고기를 익힐 때 왜 꼭 양끝을 잘라 내느냐고. 할머니한테까지 거슬러 올라가서야 답이 나온다. 그때는 냄비에 고기가 다 안 들어갔다. 냄비가 몇 대째 바뀌어도 두 번 칼을 대는 수고는 고스란히 남았다.\n\n설계서에 고객 번호는 순서대로 찾는다고만 쓰면 고기 자르는 순서만 물려주는 셈이다. 해시 테이블을 쓰지 않은 이유는 뭘까? 고객 명단이 몇 배로 늘어난 지금 다른 방법을 검토하는 사람에겐 그때 무얼 따졌는지가 귀한 정보다.\n\n고객 정보는 30초 안에 반영해야 한다. 간단한 약속 같다. 누가 갱신할까? 다른 곳의 사본은 어떻게 맞추고 언제부터 시간을 잴까? 나눠 일하려면 답이 필요하다. 미뤄도 되는 일도 있다. 입력 파일의 형식이 바뀔 것 같으면 버전 번호를 넣을 자리를 마련해 두자. 나중에 신구 형식을 가릴 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4장 · 언어를 바꿔도 남은 말투",
+      "keySentences": [
+        "언어를 바꾸는 비용은 숙련도에도 달려 있다.",
+        "문장 수 환산표는 프로그램의 실행 속도를 재지 않는다.",
+        "어떤 일을 어디서 맡을지 정해 두면 다음에 손댈 곳을 찾기 편하다."
+      ],
+      "keywords": [
+        "언어 선택",
+        "코딩 규약",
+        "폼",
+        "입력 검사",
+        "업무 로직"
+      ],
+      "inspectionQuestions": [
+        "C++로 컴파일되는 프로그램에서 동료들은 어떻게 포트란의 흔적을 알아봤을까?",
+        "값 하나 확인하려고 왜 폼 전체를 불러와야 할까?"
+      ],
+      "aiNarrative": "컴파일러는 C++로 알아봤다. 동료들 눈에는 영락없는 포트란이었다. 언어를 바꾼 팀이 예전처럼 여기저기 뛰어넘고 전역 변수를 쓰면서 클래스와 다형성은 거의 건드리지 않았다는 이야기다. 표에서 C++와 자바 옆에 나란히 적힌 2.5는 한 문장이 대략 C 몇 문장에 해당하는지 추산한 값이다. 이 팀이 몇 배 빨라질지 알려 주지는 않는다.\n\n매코널은 초창기 비주얼 베이식으로 일하던 때를 떠올린다. 입력값 검사 코드를 폼 안에 두면 편하다. 그러다 다른 곳에서도 같은 검사가 필요해졌다. 그 몇 줄 빌리겠다고 몰래 폼 전체를 불러올까?\n\n팀은 폼마다 짝이 되는 모듈을 두고 검사와 업무 규칙을 맡겼다. 폼이 데이터베이스를 읽고 쓰는 건 여전히 괜찮다. 남이 폼에 물어볼 일은 하나뿐이다. 사용자가 저장을 마쳤나요? 내일 프로그램을 고칠 동료는 이 약속 덕에 어디부터 찾아갈지 안다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5장 · 그림을 그리는 서브시스템 떼어 내기",
+      "keySentences": [
+        "세부 설계에서 알게 된 사실로 상위 인터페이스를 고칠 수 있다.",
+        "많은 사람이 찾는 부품도 정작 자신이 아는 이웃은 적을 수 있다.",
+        "일 자체가 복잡한 것과 구현 때문에 생긴 어려움을 가려 본다."
+      ],
+      "keywords": [
+        "복잡성",
+        "서브시스템",
+        "추상화",
+        "캡슐화",
+        "의존 관계"
+      ],
+      "inspectionQuestions": [
+        "서브시스템 여섯 개 사이의 의존 관계를 어떻게 줄이면 그리기 기능을 바꾸기 쉬울까?",
+        "문을 열 때 추상화와 캡슐화는 각각 무슨 일을 덜어 줄까?"
+      ],
+      "aiNarrative": "매코널은 여섯 서브시스템으로 결합도를 설명한다. 각 부분이 다른 여러 부분에 직접 의존하면 하나를 교체할 때 처리할 연결도 많아진다. 그는 연결을 끊는 일을 물이 든 호스를 빼는 일에 비유한다. 사용자 인터페이스만 그래픽 서브시스템을 호출하도록 의존을 줄이면 그 부분을 교체할 때 고려할 연결도 줄어든다.\n\n설계는 시스템에서 서브시스템, 클래스, 데이터와 루틴, 루틴 내부까지 세분해 살펴볼 수 있다. 세부 사항을 보다 상위 관계의 잘못된 가정을 발견하기도 한다. 예를 들어 근무 시간표가 완성됐어도 청구서는 아직 만들어지지 않았을 수 있으므로 둘이 항상 함께 존재한다고 가정할 수 없다.\n\n문을 여는 데 나무의 섬유 구조까지 몰라도 되는 건 추상화 덕이다. 바깥사람이 그 나무라야만 통하는 방법으로 문을 여는 일까지 막아 주는 게 캡슐화다. 문을 다른 재질로 바꿔 달아도 사람들은 하던 대로 열고 들어올 수 있다.\n\n매코널은 문제 자체의 복잡성과 구현 방식이 더한 복잡성을 구분한다. 많은 곳에서 쓰이는 부품도 자신이 의존하는 곳은 적을 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5장 · 번호 하나에 숨길 것 두 가지",
+      "keySentences": [
+        "자주 달라지는 결정을 한곳에 두면 고칠 범위를 줄일 수 있다.",
+        "인자 수만 세서는 호출하는 쪽의 수고를 알기 어렵다.",
+        "실험용 시제품으로 대답할 질문부터 구체적으로 정한다."
+      ],
+      "keywords": [
+        "정보 은닉",
+        "결합도",
+        "계약",
+        "시제품",
+        "설계 선택"
+      ],
+      "inspectionQuestions": [
+        "번호 발급을 NewId에 맡겨도 번호가 문자열로 바뀌면 무슨 일이 남을까?",
+        "휴가 일수를 계산할 때 인자 하나보다 둘이 더 편한 경우는 언제일까?"
+      ],
+      "aiNarrative": "새 번호가 필요하면 지금 제일 큰 수에 하나를 더하면 된다. 여기저기서 그렇게 쓰다가 누군가 중간에 번호 한 묶음을 비워 달라고 한다. 프로그램 곳곳을 뒤져 덧셈을 다 찾아낼 판이다. NewId 한 곳에서 번호를 내주면 비밀 하나는 잘 감춘 셈이다.\n\n또 하나는 뭘까? 내일부터 번호에 글자를 넣어도 된다고 해 보자. 새 번호를 받으려고 선언해 둔 정수 변수들이 일제히 말썽이다. 번호에 IdType이라는 자료형 이름을 지어 주면 무엇으로 번호를 나타낼지도 한곳에서 바꿀 수 있다. 호출하는 쪽은 애초에 번호 하나가 필요했을 뿐이다. 자료형 별칭은 표현 방식을 한곳에 모으지만 호출자가 정수 연산에 의존하는 것까지 막지는 못한다. 문자열로 바꿀 때는 호출하는 쪽도 확인해야 한다.\n\n휴가를 계산할 때 직원 객체를 통째로 넘기면 인자는 하나다. 그런데 다른 모듈에 입사일과 직종만 있다면 어떨까? 계산에는 그걸로 충분하다. 가짜 직원을 하나 만들고 어느 칸까지 비워도 되나 고민하느니 필요한 것 두 가지를 콕 집어 달라는 편이 훨씬 편하다.\n\n실험용 시제품을 만들 때는 먼저 구체적인 질문을 정한다. 예를 들어 정해진 조건에서 데이터베이스가 목표 거래량을 감당하는지 시험하고, 답을 얻은 시제품은 버릴 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6장 · 12포인트 글씨인데 왜 16이라고 쓸까",
+      "keySentences": [
+        "작업 이름에 단위가 보이면 호출하는 사람이 짐작할 필요가 없다.",
+        "추상 자료형은 저장 방식과 별개로 설명할 수 있다.",
+        "공개한 기능이 많을수록 나중에 구현을 바꿀 때 챙길 약속이 늘어난다."
+      ],
+      "keywords": [
+        "추상 자료형",
+        "단위",
+        "인터페이스",
+        "격자",
+        "캡슐화"
+      ],
+      "inspectionQuestions": [
+        "포인트와 픽셀을 둘 다 저장하면 누가 두 값을 맞춰 줄까?",
+        "칸에 색을 칠하고 싶었을 뿐인데 어쩌다 기능이 150개나 따라왔을까?"
+      ],
+      "aiNarrative": "12포인트 글씨를 내려는데 프로그래머가 size라는 칸에 16을 넣는다. 이 예에서 12포인트가 마침 16픽셀이기 때문이다. 양쪽 다 편하게 보도록 옆에 포인트 전용 칸을 하나 더 만들까? 다음에 누군가 한쪽만 바꾸면 둘 중 어느 쪽을 믿어야 할까?\n\n환산은 글꼴에 맡기고 포인트로 지정하는 곳과 픽셀로 지정하는 곳을 따로 둔다. 굵게 쓰고 싶은 사람도 어느 비트를 건드려야 하나 매번 떠올릴 필요 없이 켜고 끄기만 하면 된다. 매코널이 추상 자료형 이야기를 꺼내는 출발점은 이런 자잘한 불편이다.\n\n정작 저자의 팀에 필요했던 건 격자를 다루는 기능 열다섯 가지쯤에 칸을 칠하는 기능 하나였다. 따로 감싸는 일이 번거롭다고 여긴 프로그래머가 이틀쯤 들여 스프레드시트 기능 150여 개를 통째로 공개했다. 당장은 편하다. 부품을 바꿀 날이 오면 그사이 늘어난 약속은 누가 지킬까?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6장 · 발톱으로 긁지 못하는 고양이",
+      "keySentences": [
+        "파생 클래스를 쓰는 사람도 기존의 약속을 믿을 수 있어야 한다.",
+        "객체 종류에 따라 매번 행동을 고른다면 다형성을 생각해 볼 만하다.",
+        "고객마다 다른 부분을 따로 두면 나머지를 다시 쓰기 편하다."
+      ],
+      "keywords": [
+        "상속",
+        "대체 원칙",
+        "포함",
+        "다형성",
+        "재사용"
+      ],
+      "inspectionQuestions": [
+        "자동차 대출 계좌를 만날 때마다 호출자가 금리 부호를 바꿔야 하면 뭐가 문제일까?",
+        "세 달 걸려 만든 보험 프로그램을 다른 회사에는 어떻게 며칠 만에 납품할 수 있었을까?"
+      ],
+      "aiNarrative": "고양이 클래스에는 긁기 동작이 있다. 그런데 발톱으로 긁지 못하는 고양이가 왔다. 파생 클래스를 만들고 긁으라는 말을 들으면 아무 일도 하지 않도록 할까? 또 다른 습성이 없는 고양이까지 오면? 매코널이 웃음이 날 만큼 긴 클래스 이름을 늘어놓다 보면 처음에 누가 모든 고양이가 긁을 수 있다고 정했는지 궁금해진다.\n\n계좌에는 이자가 붙는다. 자동차 대출 계좌가 나올 때마다 호출하는 쪽에서 금리의 부호를 뒤집어야 한다면 보통 계좌 설명만 믿고는 계산이 틀린다. 언어가 상속을 허용해도 모든 사용자가 예외 하나를 더 외우게 됐다.\n\n매코널이 보험 시스템을 처음 만드는 데는 석 달쯤 걸렸다. 회사마다 다른 요율과 견적서 양식을 따로 묶어 뒀다. 다음 회사에는 몇 군데를 갈아 끼워 며칠 만에 납품했다. 많은 부분을 다시 쓰려면 함께 들고 갈 수 없는 작은 부분이 어디인지 알아야 했다.\n\n유형을 반복해서 확인해 동작을 고른다면 다형성을 고려할 수 있다. 작고 명확한 메뉴라면 단순한 분기가 더 나을 수도 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7장 · 한 줄짜리 식에도 루틴이 필요할까",
+      "keySentences": [
+        "호출한 뒤 일어날 일을 이름에서 짐작할 수 있으면 좋다.",
+        "입력값이 몰래 바뀌면 호출자가 놓치기 쉽다.",
+        "길이가 눈에 걸리면 그 안의 일들이 서로 어떤 관계인지 살필 때다."
+      ],
+      "keywords": [
+        "루틴",
+        "응집도",
+        "단위 환산",
+        "인자",
+        "부수 효과"
+      ],
+      "inspectionQuestions": [
+        "열두 곳에 남아 있던 환산식에 0을 처리할 코드까지 넣었다면 몇 줄이 필요할까?",
+        "HandleStuff를 열다섯 줄씩 자르면 난처한 점이 사라질까?"
+      ],
+      "aiNarrative": "HandleStuff는 인자 열한 개를 받아 이익을 계산하고 색을 바꾸고 데이터베이스까지 건드린다. 화면 좌표 두 개는 쓰지도 않고 입력이라고 해 놓은 레코드는 바꿔 버린다. 저자가 본 어느 프로그래머처럼 열다섯 줄씩 잘라 첫째 부분, 둘째 부분이라 이름을 붙이면 누가 내 레코드를 바꾸는지 알 수 있을까?\n\n반대쪽 끝에는 장치의 단위를 포인트로 환산하는 한 줄짜리 식이 있다. 열두 군데쯤 흩어져 있던 식을 매코널이 작은 함수 하나로 모았다. 나중에 보니 가끔 1인치당 단위 수가 0이라고 알려 오는 장치가 있었다. 그 값으로 나누면 큰일이다.\n\n함수 안에 세 줄을 보태자 해결됐다. 예전대로라면 한 곳도 빼먹지 않았을 때 서른여섯 줄쯤 더 썼을 것이다. 처음에는 매번 식을 알아보는 수고를 덜었다. 이제는 함수를 쓰는 사람마다 장치의 묘한 버릇까지 기억할 필요도 없어졌다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8장 · 저번에 받은 값으로 대신해도 될까",
+      "keySentences": [
+        "밖에서 예상치 못한 값이 왔을 때 어떻게 할지 정해 두어야 한다.",
+        "개발 중에는 단언문으로 내부 약속을 확인할 수 있다.",
+        "실패를 윗단에 알릴 때는 받는 사람이 이해할 말로 전한다."
+      ],
+      "keywords": [
+        "방어적 프로그래밍",
+        "단언문",
+        "오류 처리",
+        "견고성",
+        "예외"
+      ],
+      "inspectionQuestions": [
+        "초당 백 번 재는 온도에 쓸 수 있는 방법을 현금 인출기에 옮기면 무슨 일이 벌어질까?",
+        "단언문을 껐는데 정작 해야 할 일까지 멈춰 버린 이유는 뭘까?"
+      ],
+      "aiNarrative": "온도계가 1초에 백 번 값을 보내는데 어쩌다 한 번 틀린다. 온도가 천천히 변한다면 직전 값을 잠시 대신 써도 괜찮을지 모른다. 다음 값을 기다릴 수도 있다. 꽤 융통성 있는 이 방법을 현금 인출기로 가져가 보자. 직전에 제대로 읽은 계좌 번호라면 바로 앞 손님 것이다.\n\n개발자는 절대 일어날 리 없다고 믿는 일이 생겼을 때 알아채려고 단언문을 쓴다. 그런데 책에 나온 코드 하나는 일이 잘됐는지 확인하는 식에 일 자체를 집어넣었다. 제품을 내놓을 때 단언문을 끄자 그 일까지 사라졌다. 먼저 할 일을 하고 결과를 남겨 따로 확인하면 둘이 분리된다.\n\n프로그래머가 오류 메시지에 남긴 욕을 전화로 읽어 준 사용자도 있었다. 농담으로 받아 줘서 다행이었다. 직원 정보를 찾는 사람에게는 이번에 자료를 가져오지 못했다고 알리고 싶다. 파일 끝에 닿았다는 소식은 그 말로 뭔가 할 수 있는 사람에게 보내자.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "9장 · 오류를 알리려다 오류가 나면",
+      "keySentences": [
+        "초안은 문법을 정하기 전에 할 일부터 적어 볼 기회다.",
+        "호출자가 건네준 오류 코드 자체가 잘못됐을 수도 있다.",
+        "유독 설명이 길어지는 한 단계는 루틴을 따로 만들 만한 후보다."
+      ],
+      "keywords": [
+        "의사 코드",
+        "설계 의도",
+        "오류 코드",
+        "로그",
+        "책상 위 검토"
+      ],
+      "inspectionQuestions": [
+        "동료에게 왜 열한 줄 남짓한 초안부터 읽어 달라고 할까?",
+        "오류 문구를 찾았는데도 호출자에게 성공했다고 대답하기 어려운 이유는 뭘까?"
+      ],
+      "aiNarrative": "오류를 알리는 루틴을 쓰자. 번호를 받아 해당 문구를 찾고 사용자에게 알린 다음 일의 성패를 호출한 곳에 전하면 된다. 이렇게 말하고 보니 바로 키보드를 두드려도 좋을 듯하다. 매코널은 우선 결과를 실패로 잡아 둔다.\n\n그 번호에 맞는 문구가 없을 수 있다. 찾았다 해도 사용자와 대화 중이라면 화면에 보이면 되지만 명령줄로 실행할 때는 로그 객체가 쓸 만한지 확인하고 메시지를 대기열에 넣고 기록해야 한다. 오류를 알리던 중에 난 오류도 호출자에게 전할 소식이다.\n\n서른다섯 줄짜리 프로그램보다 열한 줄쯤 되는 의사 코드를 먼저 읽으면 동료도 이런 갈림길을 짚어 볼 여유가 생긴다. 다 짠 루틴의 두 갈래는 보고 중에 생긴 문제를 다룬다. 로그를 남기는 세부 작업에 이름을 따로 붙이면 처음의 초안은 의도를 설명하는 주석으로 남을 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10장 · 0을 대입한 줄을 가까이 옮겨 보자",
+      "keySentences": [
+        "선언과 대입, 처음 쓰는 곳이 모여 있으면 확인하기 편하다.",
+        "유효 범위를 보면 어디서 변수를 가리킬 수 있는지 안다.",
+        "창 색을 결정하는 시점에 따라 설정이 화면에 반영되는 때가 달라진다."
+      ],
+      "keywords": [
+        "초기화",
+        "유효 범위",
+        "참조 간격",
+        "사용 기간",
+        "바인딩"
+      ],
+      "inspectionQuestions": [
+        "줄마다 쓰이는 변수의 평균 참조 간격이 왜 0일까?",
+        "처음에 done을 0으로 뒀는데 반복문을 하나 더 씌우면 왜 문제가 될까?"
+      ],
+      "aiNarrative": "서른두 용어 중 아는 자료형마다 1점이다. 매코널은 30점 이상 받았다면 정직하게 답하지 않은 게 아니냐고 농담한다. 슬쩍 끼워 둔 가짜가 세 개나 된다. 이어지는 예에서는 변수가 쓰이는 줄을 재는 두 방법을 비교한다.\n\n첫 줄부터 스물다섯째 줄까지 매번 등장하는 변수가 있다. 한 번 쓰고 다음에 쓸 때까지 끼어든 줄이 없으니 평균 간격은 0이다. 그런데 처음 쓰는 데서 마지막까지 독자는 꼬박 스물다섯 줄을 읽으며 그 변수를 신경 써야 한다. 두 숫자가 답하는 질문은 다르다.\n\n끝에 가서야 쓰는 done을 처음부터 0으로 두면 마음이 놓인다. 마지막 부분에 반복문을 씌워 보자. 둘째 바퀴에 누가 다시 0으로 돌려놓을까? 책에서는 첨자와 합계, 종료 표시의 초깃값을 쓸 곳 가까이 옮겼더니 세 변수를 눈여겨볼 기간이 평균 약 쉰네 줄에서 일곱 줄로 줄었다.\n\n유효 범위는 변수를 어디서 참조할 수 있는지 뜻한다. 값을 언제 정하는지는 별개다. 창 색을 그릴 때마다 읽는지 컴파일할 때 고정하는지에 따라 변경 반영이 달라진다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11장 · 전화로 말해도 통하는 이름일까",
+      "keySentences": [
+        "변수가 일에서 무슨 뜻인지 이름으로 전할 수 있다.",
+        "참거짓을 물을 때는 긍정형 이름이 읽기 편하다.",
+        "약어를 정했다면 원래 단어로 찾을 수 있게 모아 둔다."
+      ],
+      "keywords": [
+        "변수 이름",
+        "개수",
+        "인덱스",
+        "참거짓",
+        "줄임말"
+      ],
+      "inspectionQuestions": [
+        "numCustomers와 customerNum 중 고객 수를 담은 쪽은 어느 쪽일까?",
+        "이름을 여섯 글자밖에 못 쓰는 팀은 다음 사람을 위해 무엇을 남길 수 있을까?"
+      ],
+      "aiNarrative": "개 이름이 파이도라면 어울린다. 그런데 청구서에 fido가 나타나 판매세까지 붙는다. 연산은 그대로 두고 이름을 바꿔 보니 이번 달에 새로 산 물건의 값과 세금이 예전 잔액, 이미 낸 돈, 이자와 구분된다.\n\nnumCustomers와 customerNum 중 어느 쪽이 고객 수고 어느 쪽이 지금 보고 있는 고객을 가리킬까? 어순과 복수형 어미에만 기대다 보면 얼른 읽을 때 헷갈리기 쉽다. 개수에는 Count, 위치에는 Index라고 정하면 반복문이 겹쳤을 때 시선이 덜 오간다.\n\n매코널은 2003년에도 이름이 여섯 글자로 제한된 큰 RPG 프로젝트를 본 적이 있다. 줄일 수밖에 없다면 약어 목록을 원래 단어 순으로 정리해 코드와 함께 버전을 관리할 수 있다. 이름을 시험하는 방법이 하나 더 있다. 동료에게 전화를 걸어 바꿀 이름이 Goal Donor인지 Gold Owner인지 말해 보라. 귀로 알아들을 수 있을까?\n\n참거짓 값의 이름을 긍정형으로 지으면 이중 부정보다 조건을 이해하기 쉬울 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "zh-Hans": [
+    {
+      "chapterTitle": "卷首 · 读完 Java 进阶，下一本读什么",
+      "keySentences": [
+        "本书关注学过语言基础后仍会遇到的软件构建难题。",
+        "读者包括偶尔写程序的人、刚毕业的新人和团队负责人。",
+        "三份重构清单分别帮助判断动机、选择改法和安全实施。"
+      ],
+      "keywords": [
+        "第二版",
+        "前言",
+        "构建",
+        "正反例",
+        "清单"
+      ],
+      "inspectionQuestions": [
+        "接口手册让出了键盘旁的位置，这本书能回答手册没答的什么问题？",
+        "重构的三份清单各帮助判断什么？"
+      ],
+      "aiNarrative": "有人把键盘旁的接口手册挪开，给这本厚书腾了个位置。读到前言就知道他图什么了。学完 Java 入门，又读了进阶，往后难道再读一本更高阶的 Java？总得有人说说，眼前这段自己也快读不懂的程序该怎么办。\n\n麦康奈尔想到了平时也会动手写几行的会计、教师，刚毕业的新人，还有带队的老手。几个人认得的语法各有不同，倒可能为同一件事犯难。一个小毛病改起来便宜，值得动手吗？他追问，那留着不改要花多少钱？\n\n重构时，先辨认哪些迹象值得动手，再选择改法，最后想清怎样安全地实施。三份清单把这些问题拆开，方便对照手头的旧代码。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · 软件构建的圈子画到哪儿",
+      "keySentences": [
+        "本书侧重写代码和调试，但不把篇幅比例当作项目工时比例。",
+        "设计、编程和测试有交叠的地方。",
+        "开发者还得设法让各自写好的部分一起工作。"
+      ],
+      "keywords": [
+        "软件构建",
+        "详细设计",
+        "调试",
+        "集成",
+        "源代码"
+      ],
+      "inspectionQuestions": [
+        "开发者刚把两个模块接起来试跑，算在构建里吗？",
+        "写明设计的文档过时以后，去哪里查程序今天的行为？"
+      ],
+      "aiNarrative": "麦康奈尔把软件构建放在本书中心，尤其重视写代码和调试，同时也讨论与构建相接的设计和测试。他笑称，如果这本书是条狗，就会紧挨着构建，还冲设计和测试摇尾巴。这种侧重说明的是书的篇幅，并不是项目工时的分配比例。\n\n先想好怎么测，替变量起名，请同事帮着看看详细设计，再把两个人各写的一块接起来试跑，这些都在圈子里。同一个测试字眼，轮到另有人独立检查整套系统，就走到了书的范围以外。\n\n还有一件事让构建格外要紧。程序已经改过几轮，设计说明却可能停在头一版。维护者接到一句“现在它到底怎么做”，最后能拿来核对的也许只剩源代码。平时顺手做的每次起名、拆分、安排先后，都在给这个人留一份说明。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · 菲多有门牌，没门",
+      "keySentences": [
+        "启发法给人寻找答案的方向。",
+        "按增量做事可以从能运行的简版开始。",
+        "规模一变，事先该定下的细节也会变。"
+      ],
+      "keywords": [
+        "比喻",
+        "启发法",
+        "增量开发",
+        "软件架构",
+        "改动成本"
+      ],
+      "inspectionQuestions": [
+        "把交付软件想成寄出一封信，会把哪段工作忘了？",
+        "一堵墙只挪六英寸，为什么先得问它托着什么？"
+      ],
+      "aiNarrative": "狗窝钉得像模像样，连菲多的名牌都挂好了，可狗从哪儿进去？再想想一栋标着尺寸的房屋，玩笑就有了分量。小木屋少留个门还能补，高楼的墙要挪六英寸，先得知道楼上是不是靠它撑着。\n\n“写程序”也自带一个比喻。写封信，涂涂改改寄出去就算完事。软件头回交到别人手里，往后却可能还有大半的活儿。要是觉得它会像地里的庄稼一样自己长好，就更容易忘了自己还得动手。\n\n养珍珠倒能提醒人一层层来。先让一个空架子跑得动，接上真的输入，再换掉临时的输出。每添一层，手里就有一份可以试用的东西。至于哪些决定等得起，还可以回到盖房子的说法。住户晚些挑地毯没关系，承重墙可得早些问清。\n\n启发法给人寻找答案的方向，并不保证一套固定步骤能解决所有问题。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 动工前，先算哪一笔账",
+      "keySentences": [
+        "先把困扰说清楚，解法才有得选。",
+        "用户签过字，需求仍会随了解加深而改变。",
+        "书里的费用表用假设金额比较几种安排。"
+      ],
+      "keywords": [
+        "问题定义",
+        "需求",
+        "迭代",
+        "返工",
+        "分段交付"
+      ],
+      "inspectionQuestions": [
+        "只想知道全年利润，为什么有人会接到开发年报程序的任务？",
+        "分五次返工，怎么还会比最后返一次更贵？"
+      ],
+      "aiNarrative": "四张季报都在桌上，老板想知道全年利润。接下来，可以请程序员做张年报，也可以请秘书拿计算器用一分钟加四个数。只要问题一开头就写成“开发年报程序”，第二个办法准没机会露面。\n\n急着开工也有人情上的缘故。麦康奈尔记得一位将军巡视上百人的办公室，好不容易才找着一个坐在电脑前忙活的人。那人在摆弄文档排版工具，同伴们正在访谈、画设计图。谁看起来更像在干活？\n\n表里五段工作各十万美元。省了准备，迭代方案每段返工七万五，合计八十七万五。换到另一张表，准备做足的顺序方案到末尾才返工一次，总共六十万。两张表里项目的起价一样，动工前漏问的那些话，分五次补也未必便宜。 这些数字是书中的假设演算，用来比较准备和返工的代价。\n\n需求文件签过字，理解也不会就此停止。用户可能在工作中发现新需要，因此还得讨论变更的价值和成本。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 祖母的锅有多大",
+      "keySentences": [
+        "说明当初的限制，维护者才能判断限制是否还在。",
+        "架构要交代各部分如何协作。",
+        "为易变的数据留出调整余地，可以晚些做决定。"
+      ],
+      "keywords": [
+        "架构",
+        "设计理由",
+        "同步",
+        "文件格式",
+        "推迟决策"
+      ],
+      "inspectionQuestions": [
+        "传家的食谱为何总要切掉肉的两头？",
+        "客户资料最多能旧三十秒，这句话给设计者留下什么问题？"
+      ],
+      "aiNarrative": "贝丝问阿卜杜勒，照家传食谱炖肉，为什么总得先把肉的两头切掉？一路问到祖母，原来她当年的锅没那么大。换了几代人的锅，菜谱传下来，那两刀还照切不误。\n\n一份架构说明写明客户编号按顺序查，这跟只把切肉的步骤记下来差不多。当时为什么没用哈希表？以后接手的人若知道做决定时考虑了什么，手里的客户名单长到原先的好几倍，才有依据决定要不要重选。\n\n再看一句看似爽快的承诺，客户资料至多落后三十秒。谁负责更新，各处怎样跟上，哪一刻算起？这些问题关系到几组人能不能分头做事。有些细节倒可以等。输入文件明知还要变，先给格式留个版本号，以后就有办法把新旧两种分开。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · 换了语言，写法跟着换了吗",
+      "keySentences": [
+        "熟练程度会影响换语言的代价。",
+        "表中的语句折算数没有比较程序跑多快。",
+        "早些约好哪些事交给谁做，能省去以后逐个猜的工夫。"
+      ],
+      "keywords": [
+        "语言选择",
+        "编程约定",
+        "窗体",
+        "输入校验",
+        "业务逻辑"
+      ],
+      "inspectionQuestions": [
+        "一段能通过 C++ 编译的程序，为什么让人一眼认出 Fortran？",
+        "只想核对一个输入值，怎么还得把整个窗体装进来？"
+      ],
+      "aiNarrative": "编译器认得这是 C++，同事读来却满眼都是 Fortran。传说一支队伍换了语言，跳转和全局变量照用，类和多态几乎闲着。表里给 C++ 和 Java 都列了个 2.5，估的是一句大致抵几条 C 语句，没法替这支队伍算出能快多少。\n\n麦康奈尔回忆自己用早期 Visual Basic 做项目。把校验输入的代码写在窗体里挺方便，直到别处也想验同一个值。难道要偷偷把整个窗体装进来，只为借那几行？\n\n他们约定给窗体配一个模块，专放校验和业务规则。窗体仍能读写数据库，外面向它打听的却只剩一件事，用户把这一份存下来了没有。语言能给什么是一回事，队友明早知道该去哪里改，靠的是这份约定。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 把图形子系统拆下来",
+      "keySentences": [
+        "设计过程中发现了新限制，可以回头改上层接口。",
+        "一个部件能为许多人所用，自己却只需了解很少几个邻居。",
+        "业务本身的复杂之处和写法带来的麻烦要分开看。"
+      ],
+      "keywords": [
+        "复杂性",
+        "子系统",
+        "抽象",
+        "封装",
+        "依赖关系"
+      ],
+      "inspectionQuestions": [
+        "六个子系统之间减少哪些依赖，才能更容易替换画图的部分？",
+        "用一扇门来讲抽象和封装，两者各管哪一件事？"
+      ],
+      "aiNarrative": "麦康奈尔用六个子系统说明耦合：如果每个部分都直接依赖许多其他部分，替换其中一个时就有许多连接需要处理。他把拆连接比作拔开装水的软管。减少依赖后，图形子系统只由用户界面调用，替换绘图部分时需要考虑的连接就少了。\n\n设计可以从系统逐层细化到子系统、类、数据、子程序以及子程序内部；深入细节时，也可能发现高层关系需要修改。例如工时卡可以已经填写完成，账单却还没有开出，不能假定两者总是同时存在。\n\n开一扇门用不着先弄懂木头的纤维，这是抽象给人省的心。封装再管一件事，别让外面的人把开门的动作偷偷做成非得靠木头才行。哪天换一扇别的材质的门，门口那个人照样知道该怎么办。\n\n麦康奈尔区分问题本身的复杂性与实现方式带来的复杂性。一个部件可以服务许多调用者，同时让自己只依赖少数其他部件。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 发新编号，有两件事得藏",
+      "keySentences": [
+        "把常变的决定收在少数地方，可以限制改动范围。",
+        "接口给调用者添了多少负担，数参数看不全。",
+        "实验原型要先定好它能回答的具体问题。"
+      ],
+      "keywords": [
+        "信息隐藏",
+        "耦合",
+        "契约",
+        "原型",
+        "设计取舍"
+      ],
+      "inspectionQuestions": [
+        "发号已经归 NewId 管，改用字符串还要改多少处？",
+        "查年假，为什么传两个参数有时比传一个方便？"
+      ],
+      "aiNarrative": "要个新编号，把眼下最大的数加一就行。大家都这么写，等到要预留一段号给别人，就得把散落各处的加一逐个找回来。改成统一向 NewId 要号，算是藏好了一件事。\n\n还有一件呢？如果明天的编号可以带字母，满地用来接号的整数变量照样得改。为编号另起一个类型名 IdType，连它用什么表示也一并收好。许多调用者本来只想拿个号，却替发号人做了决定。 类型别名能集中修改表示方式，但它不会阻止调用方依赖整数运算。改成字符串时仍要检查这些调用方。\n\n算年假也有这层麻烦。把整个雇员对象递过去，参数倒只剩一个。偏巧另一个模块手里只有入职日期和工种，这已经够算了。让它临时凑出一个雇员，还得猜别的栏能不能空着。干脆明说要哪两项，调用的人反倒省心。\n\n做实验原型前，要先说清它要回答什么问题。例如，在约定条件下数据库能否达到设想的交易量？得到答案后，原型可以丢弃。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 十二磅的字，尺寸栏里为什么填十六",
+      "keySentences": [
+        "用操作的名字把单位写明，调用者就不用猜。",
+        "抽象数据类型可以独立于存储办法来描述。",
+        "公开的操作越多，替换内部实现时要兼顾的用法也越多。"
+      ],
+      "keywords": [
+        "抽象数据类型",
+        "单位",
+        "接口",
+        "网格",
+        "封装"
+      ],
+      "inspectionQuestions": [
+        "既存磅数又存像素数，谁来保证两个值一起改？",
+        "只想给格子上色，怎么就得到了约一百五十个操作？"
+      ],
+      "aiNarrative": "调出十二磅的字，程序员往 size 里填了十六。在这个例子里，十二磅恰好对应十六个像素。要是为了两边都方便，在旁边再开一栏专放磅数，下回有人只改了其中一个，该信谁的？\n\n让字体自己管换算，按磅设置和按像素设置各有一个入口。想加粗的人也只消说打开或关上，不必每次都先琢磨那一位该写成哪个数。麦康奈尔讲抽象数据类型，就是从这些琐碎的麻烦说起的。\n\n轮到他自己的团队，要的不过是网格里约十五种操作，再加上给格子上色。嫌多包一层费事，程序员花了约两天，干脆把电子表格约一百五十项操作全交出去。眼前省事了，等到要换一种控件，谁去兑现多出来的那些承诺？",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 有一种猫不会抓挠",
+      "keySentences": [
+        "派生类应当守住调用者从基类得来的约定。",
+        "一再按类别分派动作时，可以考虑多态。",
+        "把客户间的差异单独放置，日后更容易重用其余部分。"
+      ],
+      "keywords": [
+        "继承",
+        "替换原则",
+        "包含",
+        "多态",
+        "复用"
+      ],
+      "inspectionQuestions": [
+        "客户每次遇到车贷账户都得给利率变号，哪里出了岔子？",
+        "同一套保险程序换家公司，怎样才能几天就交出来？"
+      ],
+      "aiNarrative": "有个猫类，会抓挠。现在来了一只不会抓挠的猫，要不要派生一个新类，把抓挠改成什么也不做？再来一只少了别的习性的呢？麦康奈尔故意把猫的名字取得越来越长，逼人回头问一句，最初凭什么认定每只猫都会这一手？\n\n换到账户上，问题就有了利息。假如每个调用者碰到车贷账户都得自己给利率变号，光凭账户原来的说明，已经没法把账算对。即使语言容许这种继承，调用者还是被迫多懂了一种例外。\n\n作者写过一套保险程序，起初花了大约三个月。各家公司的费率和报价格式容易不同，他把这些差异分别包起来。下一家再来，换掉几处，几天就能交差。想复用一大块程序，先要认出哪几小块留不住。\n\n如果程序反复按类型选择行为，可以考虑多态；但小而清楚的菜单也可能更适合直接使用分支。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 一行算式也值得单写吗",
+      "keySentences": [
+        "名字应让人猜得中调用后的结果。",
+        "输入参数若遭改写，调用者很容易看漏。",
+        "长度能提醒人多看一眼，还得查里面的事情是否相干。"
+      ],
+      "keywords": [
+        "子程序",
+        "内聚",
+        "单位换算",
+        "参数",
+        "副作用"
+      ],
+      "inspectionQuestions": [
+        "分散在十二处的换算公式，遇到零值要补多少行？",
+        "每十五行切一段，能解决 HandleStuff 的问题吗？"
+      ],
+      "aiNarrative": "HandleStuff 收下十一个参数，算利润、摆弄颜色，还去碰数据库。两个屏幕坐标根本没用，标作输入的记录倒给改了。要是学作者遇到过的那位程序员，每十五行切一段，依次叫第一段、第二段，谁能指出哪一段会动自己的记录？\n\n另一个极端是一行算式。把设备单位换成磅的公式散在大约十二处，麦康奈尔把它收进一个小函数。后来才发现，有些设备偶尔会报出一条怪消息，说每英寸有零个单位，照原式一除就出事。\n\n现在只消在函数里添三行，换回旧写法差不多得添三十六行，还得一处不落。小函数起初省下的是大家反复认公式的功夫。等到要改，所有用它的人还多得了一样好处，谁也不用单独记住设备的这个怪脾气。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · 上一次的答案还能用吗",
+      "keySentences": [
+        "来自外面的值可能不合要求，程序得有应对办法。",
+        "开发时可用断言核对内部约定。",
+        "把错误交给上层，应当用上层能理解的说法。"
+      ],
+      "keywords": [
+        "防御式编程",
+        "断言",
+        "错误处理",
+        "健壮性",
+        "异常"
+      ],
+      "inspectionQuestions": [
+        "每秒量一百次温度，坏了一次怎么办？换成取款机呢？",
+        "关掉断言，怎么会连原本要做的事也停了？"
+      ],
+      "aiNarrative": "温度计每秒送来一百个读数，偶尔坏一个。若温度变得很慢，也许可以暂且沿用上次的数，或者干脆等下一次。现在把这个颇通情理的办法搬到取款机上。上一次成功读出的账号，可是上一位顾客的。\n\n遇到自己确信绝不会发生的事，开发者常用断言叫程序停下来看看。书里有人把执行动作和检查动作成功与否写在同一条断言里。交付时一关断言，连动作也没了。把动作先做完，留下结果再查，才分得开两者。\n\n还有一位用户打来电话，把程序员在出错提示里留下的骂人话念给他听。幸好她开得起玩笑。查雇员资料的人最想知道的，恐怕是这回资料没取到。文件读到了末尾这样的解释，留给能处理它的人才有用。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第9章 · 报错这件事也会失败",
+      "keySentences": [
+        "先用业务动作写草稿，可以稍后再挑语法。",
+        "调用者交来的错误码也可能无效。",
+        "某一步突然需要交代许多细节，往往值得另写一个子程序。"
+      ],
+      "keywords": [
+        "伪代码",
+        "设计意图",
+        "错误码",
+        "日志",
+        "走查"
+      ],
+      "inspectionQuestions": [
+        "为什么让同事先看十一行草稿？",
+        "消息都找到了，怎么还不能向调用者报告成功？"
+      ],
+      "aiNarrative": "写个报错的子程序，给它一个错误码，找出相应的文字，告诉用户，再回话说办妥了没有。短短几句说完，看上去几乎可以直接敲代码。麦康奈尔却先把结果暂定为失败。\n\n错误码也许压根查不到。查到了，用户正坐在屏幕前，可以把消息显示出来。换成命令行模式，还要看日志对象能不能用，消息能不能排进去、写出去。报错这件事本身出了错，程序也得给调用者一个交代。\n\n同事看十一行左右的草稿，比读三十五行程序容易腾出心思追问这些岔路。五句说明渐渐长成一段代码，其中两处分支专管报错时的麻烦。把记日志的细节另取个名字，留下的草稿就能接着当注释，告诉下一位读者这一段原想做什么。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · 把清零的那行搬近一点",
+      "keySentences": [
+        "声明、赋值和第一次使用尽量靠近，方便读者核对。",
+        "作用域说明哪一处能引用这个变量。",
+        "窗口颜色何时确定，影响用户能否立刻看见新设置。"
+      ],
+      "keywords": [
+        "初始化",
+        "作用域",
+        "跨度",
+        "存活时间",
+        "绑定"
+      ],
+      "inspectionQuestions": [
+        "变量行行都用，平均跨度怎么会是零？",
+        "done 早早清了零，再套一层循环为什么会出事？"
+      ],
+      "aiNarrative": "三十二个词，认识几个数据类型就得几分。麦康奈尔开玩笑说，拿到三十分以上的人恐怕没有如实回答。原来有三个词是他混进去充数的。另一个例子区分了按行衡量变量使用情况的两种方法。\n\n一个变量从第一行用到第二十五行，行行都用。相邻两次引用之间没隔别的行，平均跨度自然是零。可是从头到尾，读者仍要惦记它整整二十五行。两个数答的各是一个问题。\n\ndone 只在末尾那段用，开头就清零，看起来万无一失。给末尾那段再套一层循环，第二回进来可未必是零了。书里把下标、合计和结束标志的初值移到各自用处附近，三者平均要挂在心上的长度从大约五十四行缩到了七行。\n\n作用域说的是哪些地方能引用变量；值何时确定是另一回事。窗口颜色若在每次绘制时读取，与编译时就固定下来，设置变化的反映时机会不同。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · 电话里听得清这个名字吗",
+      "keySentences": [
+        "名字要说清它在所办的事情里代表什么。",
+        "表示真假时，肯定说法通常容易读。",
+        "固定缩写应当方便人按完整的词去查。"
+      ],
+      "keywords": [
+        "变量名",
+        "计数",
+        "下标",
+        "布尔值",
+        "缩写"
+      ],
+      "inspectionQuestions": [
+        "numCustomers 和 customerNum，哪一个能当人数？",
+        "只能用六个字符的团队，怎么让下一位程序员猜得少一点？"
+      ],
+      "aiNarrative": "菲多这名字安在狗身上挺好。到了账单上，怎么给 fido 加起销售税来了？头几行算术换上像样的名字，读者才认出本月新购的金额和税金，能把它们跟旧欠款、已付款和利息分开。\n\n猜猜 numCustomers 和 customerNum 哪个是客户总数，哪个告诉你轮到哪一位。靠词序和复数的尾巴来分辨，看快一点就容易糊涂。约好 Count 管个数，Index 管位置，下回两个循环套在一起，眼睛能少来回跑几趟。\n\n麦康奈尔到 2003 年还见过一个大项目，RPG 名字限六个字符。实在非缩不可，就把约好的缩写按全词排好，跟程序一起管起来。要检验名字好不好，试试打电话给同事，说说你要改的是 Goal Donor 还是 Gold Owner。\n\n给布尔值取肯定形式的名字，往往比在条件里反复读否定更容易理解。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

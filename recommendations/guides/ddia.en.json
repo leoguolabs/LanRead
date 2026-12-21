@@ -4,7 +4,7 @@
   "title": "Designing Data-Intensive Applications",
   "edition": "Martin Kleppmann. O’Reilly, first edition, first release March 1, 2017. ISBN on the copyright page 978-1-449-37332-0.",
   "language": "en",
-  "summary": "The World Cup final is over. Alice refreshes the page on her phone and shouts out the result. Bob, sitting right beside her, hears her, taps reload on his own phone, and finds the match still in progress. Try taking the shout out of figure 9-1. Can you still make a case that the website has sent Bob back in time?\n\nIf they'd both tapped at once, good luck figuring out whose request got through first. The shout gives us something much better than two watches. Alice had her answer before Bob even asked. Follow his request across the diagram and you'll find a replica that's running behind. Chapter 5 offers a way to make sure you can see your own comment as soon as you've posted it. How much good would that do the fellow on the next phone?\n\nNow Alice checks her bank balance. She's moving $100 from the second of two $500 accounts into the first. She looks up the first account and sees $500. The second says $400. Where did the other hundred go? Put a finger on each of the two reads in figure 7-6. There's room for a whole transfer between them. Both answers can be perfectly fresh and still give Alice a fright.\n\nIn the last chapter, imagine the bank looking Alice up. Too risky for a loan, says a computer. The bank loses one piece of business. What does Alice lose if the next bank agrees, and so does a prospective employer? Whom could she ask to check the figures?",
+  "summary": "A data system needs to recover from faults, cope with growing load, and remain manageable as it changes. Pratik Singhal’s chapter-by-chapter overview starts there. Relational, document, and graph models suit different needs and offer different ways to query data. On disk, indexes, SSTables, LSM trees, and B-trees organize reads and writes differently; transaction processing and analytical queries place different demands on storage.\n\nAs a system evolves, encoding and schemas must accommodate old and new versions. Replication can improve availability, but copies may temporarily disagree. Partitioning spreads data and load while introducing rebalancing and request-routing questions. Transactions concern the behavior and isolation of groups of operations; distributed systems must also contend with unreliable networks, clock errors, and process pauses. Getting nodes to agree requires clear guarantees and coordination when failures occur.\n\nThe overview then follows two ways to process data. Batch processing develops from Unix tools and MapReduce to modern dataflow engines. Stream processing handles continuing events, messages, windows, and late data. Data integration, derived data, end-to-end correctness, privacy, and fairness bring those choices back together.\n\nTranslated and edited from Pratik Singhal’s existing chapter overview, checked against existing reading notes. Source: https://github.com/ps06756/Designing-Data-Intensive-Applications/blob/5e81c94ae8eec41c8ad9b8341c793ac03122ad43/README.md\nhttps://github.com/ps06756/Designing-Data-Intensive-Applications/blob/5e81c94ae8eec41c8ad9b8341c793ac03122ad43/LICENSE\n\nMIT License\n\nCopyright (c) 2025 Pratik Singhal\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
   "keyPoints": [
     "Without the shout, in what order could the site have handled those two requests?",
     "If I can see my own post, what might keep me from seeing your reply?",
@@ -16,7 +16,7 @@
       "chapterTitle": "Opening and preface · How little data can give you trouble?",
       "keySentences": [
         "Volume, complexity and the pace of change can each make data hard to manage.",
-        "Building for scale you do not need can leave you with an inflexible design.",
+        "Building for scale you do not need can add complexity.",
         "The three parts cover foundations, distribution across machines and deriving new data from existing records."
       ],
       "keywords": [
@@ -30,7 +30,7 @@
         "How can a modest collection of records still be difficult to manage?",
         "What do you need to know about a workload that the label “big data” leaves out?"
       ],
-      "aiNarrative": "Someone tells you to adopt the latest technology. Someone else tells you to come back when you have as many users as Google. Kleppmann has heard both arguments. Suppose all your records fit on a single machine, but the relationships between them are so intricate that changing one means chasing down a dozen others. How many more users would make that a real problem?\n\nThe preface offers questions with more useful answers. One machine or several? Is someone waiting at a screen for an answer, or can you collect a batch of work and run it later?\n\nThere are two ways to find your bearings here. Each chapter opens with a hand-drawn map. At the other end you'll find the people who have actually been there. Among the book's 800-plus references are conference talks, mailing list exchanges and reports from engineers who ran into trouble first.",
+      "aiNarrative": "Someone tells you to adopt the latest technology. Someone else tells you to come back when you have as many users as Google. Kleppmann has heard both arguments. Suppose all your records fit on a single machine, but the relationships between them are so intricate that changing one means chasing down a dozen others. How many more users would make that a real problem?\n\nThe preface offers questions with more useful answers. One machine or several? Is someone waiting at a screen for an answer, or can you collect a batch of work and run it later?\n\nAmong the book's 800-plus references are conference talks, mailing list exchanges and reports from engineers who ran into trouble first. The book moves from system foundations to distribution across machines and then to data derived from existing records. Its author cautions that building for unneeded scale can itself add complexity.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -52,7 +52,7 @@
         "If a roomful of 10,000 drives loses one a day on average, must users lose pictures every day?",
         "What could bring down the machines meant to take over for one another?"
       ],
-      "aiNarrative": "Suppose a website holds the only copies of every picture and video of your children growing up. Then the pictures disappear. Would it reassure you to learn that the site takes regular backups? Kleppmann has a follow-up question for the people running it. Do they know how to restore one?\n\nHe estimates that with 10,000 hard drives you'd expect roughly one drive to fail every day. An extraordinary rate of trouble for a service that might look perfectly reliable to a parent opening an album. An intact copy elsewhere could save the day.\n\nNow look at what happened when the clocks got an extra second on June 30, 2012. Many applications hung at about the same time because of a shared kernel bug. If the machine standing by to take over runs the same software, who exactly is standing by?",
+      "aiNarrative": "Suppose a website holds the only copies of every picture and video of your children growing up. Then the pictures disappear. Would it reassure you to learn that the site takes regular backups? Kleppmann has a follow-up question for the people running it. Do they know how to restore one?\n\nHe estimates that with 10,000 hard drives you'd expect roughly one drive to fail every day. An extraordinary rate of trouble for a service that might look perfectly reliable to a parent opening an album. An intact copy elsewhere could save the day.\n\nNow look at what happened when the clocks got an extra second on June 30, 2012. Many applications hung at about the same time because of a shared kernel bug. If the machine standing by to take over runs the same software, who exactly is standing by? Application code may also have to keep the cache and search index in step with the primary database. A component fault need not become a failure of the whole service.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -72,9 +72,9 @@
       ],
       "inspectionQuestions": [
         "How can 4,600 tweets per second turn into 345,000 cache writes per second?",
-        "Which of the seven calls in Figure 1-5 holds up a page that needs all seven results?"
+        "When seven back-end calls run in parallel and every result is needed, which one determines completion time?"
       ],
-      "aiNarrative": "You open your home timeline. The site looks up everyone you follow, fetches their recent tweets and sorts the results. Now put Twitter's November 2012 figures beside that plan. An average of 4,600 tweets arrived each second, against 300,000 requests to read a home timeline. Why wait until someone asks to do all that work?\n\nTry putting a copy in each follower's timeline cache when a tweet goes out. At 75 deliveries per tweet on average, that's 345,000 writes a second. Then someone with over 30 million followers taps the button. How's that five-second delivery target looking?\n\nThe compromise Kleppmann describes gives celebrities special treatment. Ordinary tweets go straight into followers' timelines. Celebrity tweets get mixed in when you come to read. Keep that change in mind when considering maintainability. How would you make the switch with people still scrolling?",
+      "aiNarrative": "You open your home timeline. The site looks up everyone you follow, fetches their recent tweets and sorts the results. Now put Twitter's November 2012 figures beside that plan. An average of 4,600 tweets arrived each second, against 300,000 requests to read a home timeline. Why wait until someone asks to do all that work?\n\nTry putting a copy in each follower's timeline cache when a tweet goes out. At 75 deliveries per tweet on average, that's 345,000 writes a second. Then someone with over 30 million followers taps the button. How's that five-second delivery target looking?\n\nThe compromise Kleppmann describes gives celebrities special treatment. Ordinary tweets go straight into followers' timelines. Celebrity tweets get mixed in when you come to read. Switching an existing service to that approach requires coordinating changes while users continue reading. If seven back-end calls run in parallel and all their results are needed, the slowest call holds up the response. The 95th percentile describes requests, not a fixed five percent of users.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -96,7 +96,7 @@
         "How do a table and a document each show that two jobs belong to one person?",
         "Where should a new headshot appear when someone who wrote a recommendation changes photos?"
       ],
-      "aiNarrative": "One number keeps turning up in Bill Gates's résumé in Figure 2-1. Follow 251 across the tables and you'll collect his employment history and contact details. In the JSON example the jobs are tucked inside the résumé itself. Fetch one document and you can see at a glance which jobs go with which person.\n\nThe trouble starts when you hover over Microsoft. A little card pops up with information about the company. Other employees ought to see the same company details. If everybody keeps a copy, how many places need editing when a company changes its name?\n\nThe dotted lines in Figure 2-4 mark the edges of individual résumés. Find the recommendation that connects 251 and 467. If the writer changes their picture, you'd like the new face to appear beside every recommendation they've ever written. Follow that one link and you're already outside the document.",
+      "aiNarrative": "The book uses Bill Gates’s résumé to illustrate data models. Relational tables use identifier 251 to connect the person’s profile, employment, education and contact information. A JSON document can instead nest employment history inside the résumé, retrieving information about one person together.\n\nThe trouble starts when you hover over Microsoft. A little card pops up with information about the company. Other employees ought to see the same company details. If everybody keeps a copy, how many places need editing when a company changes its name?\n\nRésumés are not always independent, however. In the example, a recommendation links user 251 to user 467. When a recommender changes their picture, the recommendations they wrote should show the update. Shared companies, schools and relationships between people make it harder for one document to contain everything independently. A reader of an older document still needs to understand its fields and their meanings, even when the stored document has no rigid schema.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -118,7 +118,7 @@
         "Why does the shark heading keep its blue background after the selection changes?",
         "Which two paths must meet at the same person in the search for people born in the US and living in Europe?"
       ],
-      "aiNarrative": "Select sharks in a website menu and the heading gets a blue background. Select something else and run the book's little script again. Why are the sharks still blue? The script knew how to put the color on. Nobody told it when to take it off. With CSS the background disappears as soon as the condition no longer holds.\n\nHere's a trickier condition. Lucy and Alain both live in London. Who was born in the US and now lives in Europe? Lucy's birthplace goes only as far as Idaho. Alain was born in Beaune, France. Neither record needs to mention Europe.\n\nFollow the links in Figure 2-5 from London through England and the UK to Europe. Both qualify so far. Idaho's link to the US settles it for Lucy alone. Cypher can follow a relationship repeatedly, and recursive SQL can do it too. No shortcuts across the marriage link allowed.",
+      "aiNarrative": "When sharks are selected in a website menu, the heading gets a blue background. After the selection changes, the sharks heading remains blue. The script knew how to put the color on. Nobody told it when to take it off. With CSS the background disappears as soon as the condition no longer holds.\n\nHere's a trickier condition. Lucy and Alain both live in London. Who was born in the US and now lives in Europe? Lucy's birthplace goes only as far as Idaho. Alain was born in Beaune, France. Neither record needs to mention Europe.\n\nBoth satisfy the residence condition: London belongs to England, the UK and Europe. For birthplace, only Lucy’s Idaho lies in the US, so Lucy is the answer. Cypher can traverse containment relationships over multiple steps, and recursive SQL can also express the query. Both conditions must hold for the same person; the marriage edge cannot be used to combine two people’s facts. A recursive rule can use facts it has already inferred to discover further containment relationships.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -137,10 +137,10 @@
         "B-tree"
       ],
       "inspectionQuestions": [
-        "When the cat video's count rises from 2,103 to 2,108, which value survives compaction in Figure 3-2?",
-        "Why does inserting 334 add 337 to the parent page?"
+        "If a counter is written as 2,103 and later 2,108, which value should compaction retain?",
+        "Inserting 334 splits a full B-tree page into 333, 334, 335 and 337, 340, 342. Why is 337 added to the parent?"
       ],
-      "aiNarrative": "San Francisco's attraction has changed, but the Golden Gate Bridge is still in the file. The tiny database at the start of the chapter appends the new attraction, scans the file and takes the last match. Keeping the latest position of every key in memory would speed things up. What happens when the keys no longer fit?\n\nLook up handiwork in Figure 3-5. It doesn't even have an index entry. But it falls alphabetically between handbag and handsome. Start at the position given for handbag, read a little way and there's your value, 45521.\n\nTwo families of trees do the work of keeping things in order at different times. An LSM-tree writes new sorted files and merges them in the background. The B-tree in Figure 3-7 tries to squeeze 334 into a full page. The page splits, and the parent needs a new signpost to the right half, 337.",
+      "aiNarrative": "San Francisco's attraction has changed, but the Golden Gate Bridge is still in the file. The tiny database at the start of the chapter appends the new attraction, scans the file and takes the last match. Keeping the latest position of every key in memory would speed things up. What happens when the keys no longer fit?\n\nSuppose you need handiwork. It doesn't even have an index entry. But it falls alphabetically between handbag and handsome. Start at the position given for handbag, read a little way and there's your value, 45521.\n\nTwo families of trees do the work of keeping things in order at different times. An LSM-tree writes new sorted files and merges them in the background. The book’s B-tree tries to squeeze 334 into a full page. The page splits, and the parent needs a new signpost to the right half, 337. When compaction sees a counter written as 2,103 and then 2,108, it retains the newer value, 2,108. Background merges and page splits can both increase disk writes.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -162,7 +162,7 @@
         "Which three columns of the fact table let you compare fruit and candy sales by weekday?",
         "Can daily store totals tell you the share of revenue from products priced above $100?"
       ],
-      "aiNarrative": "A shopper buys fish food. The checkout needs to record that sale promptly. Head office has quite a different question. When in the week do people buy fresh fruit? How about candy? In Figure 3-9 each product in a purchase gets a row, with numbers pointing out to the tables around it.\n\nExample 3-1 asks about quantities sold in 2013. However wide the sales table, we need only the date key, product key and quantity. Two other tables tell us the weekday and which products count as fruit. Store each column separately and we can skip the customer numbers altogether.\n\nHow do we put a row back together? In Figure 3-10, take the same position in each column. Figure 3-12 goes further. Each cell already totals net prices for one product on one day. Yesterday's revenue is easy to find. Try asking how much came from expensive items. Where did the individual prices go?",
+      "aiNarrative": "A shopper buys fish food. The checkout needs to record that sale promptly. Head office has quite a different question. When in the week do people buy fresh fruit? How about candy? In the warehouse’s fact table, each product in a purchase gets a row, with numbers pointing out to the tables around it.\n\nOne query asks about quantities sold in 2013. However wide the sales table, we need only the date key, product key and quantity. Two other tables tell us the weekday and which products count as fruit. Store each column separately and we can skip the customer numbers altogether.\n\nHow do we put a row back together? Within the same sorted version, take the same position in each column. A pre-aggregated table goes further. Each cell already totals net prices for one product on one day. Yesterday's revenue is easy to find. Try asking how much came from expensive items. Where did the individual prices go? Precomputed totals make repeated queries faster, but cannot answer every question once the necessary detail has been discarded.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -184,7 +184,7 @@
         "Which words are still in the message after it shrinks from 81 bytes to 66?",
         "How can an Avro reader find its way without even a field number?"
       ],
-      "aiNarrative": "Martin's favorite number is 1337. Add a username and two interests, and his record takes 81 bytes in the book's compact JSON. Turn to the MessagePack diagram and we're down to 66. Trace the lettering and you'll find every last character of field names like userName still traveling with the record.\n\nAgree on numbers for the fields and every record can dispense with the same little spelling lesson. Thrift's compact encoding also fits 1337 into two bytes where its binary protocol used eight. The whole record now takes 34.\n\nAvro manages 32 in Figure 4-5, with no tags at all. A file full of records in the same format can carry the writer's schema just once, at the front. A reader uses those instructions to unpack the bytes, then matches fields to its own schema by name. Somebody had better hang on to those old instructions.",
+      "aiNarrative": "Martin’s record contains a username, his favorite number 1337 and two interests. The book’s compact JSON encoding takes 81 bytes; MessagePack reduces it to 66 while still carrying complete field names such as userName in each record.\n\nAgree on numbers for the fields and every record can dispense with the same little spelling lesson. Thrift's compact encoding also fits 1337 into two bytes where its binary protocol used eight. The whole record now takes 34.\n\nAvro encodes the same record in 32 bytes without field names or tags. A file of similarly structured records can store the writer’s schema once in its header. The reader decodes with that schema and then matches fields by name to its own schema. Saving space depends on being able to obtain the correct writer’s schema. Backward compatibility means new code can read old data; forward compatibility means old code can read new data. Reusing a field tag for a different meaning can mislead older readers.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -206,7 +206,7 @@
         "At what point does photoURL disappear if the old program could read the record just fine?",
         "If every server upgrades before the clients, who has to read old requests and who has to read new replies?"
       ],
-      "aiNarrative": "The new program has added a photo URL to Martin's profile. The old program opens it and copies the three fields it recognizes into a Person object. Change the favorite number from 1337 to 42 and save. Open the record again. There's 42, right where you left it. Where's photoURL?\n\nWatch the return arrow in Figure 4-7. One number changed, but the entire object went back to the database. The old code made no room for that unfamiliar field. It took a round trip to expose the cost of that omission. The photo itself might still be there.\n\nA service forwarding messages has a similar responsibility. The next stop may need a field this service never uses. Now consider a request and a reply. Upgrade the servers first and they'll have to make sense of requests in the old format. On the return journey it's the old client doing the reading.",
+      "aiNarrative": "The new program has added a photo URL to Martin's profile. The old program opens it and copies the three fields it recognizes into a Person object. Change the favorite number from 1337 to 42 and save. Open the record again. There's 42, right where you left it. Where's photoURL?\n\nThe crucial step comes when the record is written back. One number changed, but the entire object went back to the database. The old code made no room for that unfamiliar field. It took a round trip to expose the cost of that omission. The photo itself might still be there.\n\nA service forwarding messages has a similar responsibility. The next stop may need a field this service never uses. Now consider a request and a reply. Upgrade the servers first and they'll have to make sense of requests in the old format. On the return journey it's the old client doing the reading. A remote call that times out may already have completed its work; a retry can repeat the operation if the design does not account for it.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -225,10 +225,10 @@
         "consistent prefix reads"
       ],
       "inspectionQuestions": [
-        "Which follower in Figure 5-2 might still be waiting for the write when the user receives confirmation?",
+        "When a leader confirms after one synchronous follower acknowledges, what might still be true of an asynchronous follower?",
         "How does a reply disappearing on refresh differ from seeing an answer ahead of its question?"
       ],
-      "aiNarrative": "About ten seconds, says Mrs. Cake. Ten seconds of what? Only later do you see Mr. Poons asking how far into the future she can see. Apparently far enough to have the answer ready before the question.\n\nFollow the two lines of dialogue in Figure 5-5. They land in separate partitions. Each has a leader that accepts new messages and sends them on to followers. You're watching the conversation through two followers, and the one carrying the question happens to be behind. Those ten seconds belong to the dialogue. They tell you nothing about the network delay.\n\nMaking sure the questioner can see his own words immediately won't help you. Even a guarantee that you'll never go backward from a version you've already seen can't rescue your first glimpse of the conversation. You need a way to see the earlier message that the reply depends on.",
+      "aiNarrative": "About ten seconds, says Mrs. Cake. Ten seconds of what? Only later do you see Mr. Poons asking how far into the future she can see. Apparently far enough to have the answer ready before the question.\n\nThe two lines of dialogue take different paths. They land in separate partitions. Each has a leader that accepts new messages and sends them on to followers. You're watching the conversation through two followers, and the one carrying the question happens to be behind. Those ten seconds belong to the dialogue. They tell you nothing about the network delay.\n\nMaking sure the questioner can see his own words immediately won't help you. Even a guarantee that you'll never go backward from a version you've already seen can't rescue your first glimpse of the conversation. You need a way to see the earlier message that the reply depends on. In the example with one synchronous follower and one asynchronous follower, the leader can reply after the synchronous acknowledgement while the asynchronous copy is still behind. Waiting for every follower can let a slow one delay the write.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "What does an offline calendar on your phone have in common with two datacenters accepting writes?",
         "How can both edits get through and still leave two different titles?"
       ],
-      "aiNarrative": "A wiki page starts with the title A. A reader near one datacenter changes it to B. Another reader near a different datacenter changes it to C. Both sites take writes locally, so neither reader waits for news from the other. Both see a successful save.\n\nCover the right half of Figure 5-7, then cover the left. One site writes B and later receives C. The other writes C and later receives B. Keep whatever arrived last and each site ends up with the other editor's title. Every message made it through.\n\nAgree to put both titles together in alphabetical order and the sites can settle on B/C. Would you publish that heading? You could keep both versions for an editor to judge. Now consider two meeting room bookings with different IDs. Even recognizing a conflict now takes some knowledge of the business.",
+      "aiNarrative": "A wiki page starts with the title A. A reader near one datacenter changes it to B. Another reader near a different datacenter changes it to C. Both sites take writes locally, so neither reader waits for news from the other. Both see a successful save.\n\nThe two sites observe the changes in opposite orders. One site writes B and later receives C. The other writes C and later receives B. Keep whatever arrived last and each site ends up with the other editor's title. Every message made it through.\n\nAgree to put both titles together in alphabetical order and the sites can settle on B/C. Would you publish that heading? You could keep both versions for an editor to judge. Now consider two meeting room bookings with different IDs. Even recognizing a conflict now takes some knowledge of the business.\n\nAn offline calendar also accepts edits locally and exchanges changes when devices reconnect. Like the two leaders, it must handle writes made without seeing one another. An early success message does not remove the conflict.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -272,7 +272,7 @@
         "With five fixed replicas and three successes required for each read and write, what's the smallest possible overlap?",
         "Can adding flour to the milk version safely replace someone else's eggs?"
       ],
-      "aiNarrative": "You add milk to an empty shopping cart. I add eggs. Next time you remember the flour, you send back a list containing milk and flour. No eggs. Did you decide against them, or had you simply never seen me put them in?\n\nFigure 5-13 shrinks the problem to one server first. The version number you brought back tells the server you've seen the list with just the milk. Yours can replace that one. You hadn't seen the eggs, so the server keeps that version too. Our writes can count as concurrent even if we pressed the buttons at different times.\n\nEventually both lists have milk and eggs, one has ham and one has bacon. Combining them and dropping duplicates looks easy enough. Now let me remove an item. An old list might put it right back. With several replicas taking writes, version vectors help sort out the history. The cart still needs a policy for removals.",
+      "aiNarrative": "You add milk to an empty shopping cart. I add eggs. Next time you remember the flour, you send back a list containing milk and flour. No eggs. Did you decide against them, or had you simply never seen me put them in?\n\nStart with a single server. The version number you brought back tells the server you've seen the list with just the milk. Yours can replace that one. You hadn't seen the eggs, so the server keeps that version too. Our writes can count as concurrent even if we pressed the buttons at different times.\n\nEventually both lists have milk and eggs, one has ham and one has bacon. Combining them and dropping duplicates looks easy enough. Now let me remove an item. An old list might put it right back. With several replicas taking writes, version vectors help sort out the history. The cart still needs a policy for removals.\n\nFor the same fixed set of five replicas, a read and a write that each wait for three successes must overlap in at least one replica. That overlap alone does not resolve concurrent values or guarantee linearizability. With a sloppy quorum, a temporary write outside the designated set may not overlap the read.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -292,9 +292,9 @@
       ],
       "inspectionQuestions": [
         "Why can partition 0 list the Honda and Ford but miss the Volvo?",
-        "Which partitions change homes when four machines become five?"
+        "Four machines each hold five fixed partitions. When a fifth joins, why can partitions 4, 9, 14 and 19 move without assigning every key to a new partition?"
       ],
-      "aiNarrative": "You're shopping for a red used car. Partition 0 has two for you, Honda 191 and Ford 306. Don't close the page yet. The cars are filed by number, and there's a red Volvo, number 768, in partition 1. Each color index knows only the cars in its own partition.\n\nIn Figure 6-5 the cars stay put. The index gets a new arrangement. All three numbers appear together under red, so one lookup gets you the list. If someone repaints the Volvo in partition 1, there's an index elsewhere that needs to hear about it.\n\nThen the site adds a machine. Figure 6-6 starts with four machines looking after five partitions apiece. Each hands one over to the newcomer, moving partitions 4, 9, 14 and 19. A car can keep its old partition. Whoever routes your query needs to know which machine that partition lives on now.",
+      "aiNarrative": "You're shopping for a red used car. Partition 0 has two for you, Honda 191 and Ford 306. The cars are filed by number, and there's a red Volvo, number 768, in partition 1. Each color index knows only the cars in its own partition.\n\nIf the secondary index is partitioned by term such as color while the car records remain partitioned by ID, the “red” entry can list 191, 306 and 768 together. A lookup of that term reaches the corresponding index partition. The tradeoff is that changing a car may require an update to an index in another partition; asynchronous updates can leave the index temporarily behind.\n\nA change in machine count need not change which partition owns each key. In the book’s example, four machines initially hold five partitions each; when a fifth joins, partitions 4, 9, 14 and 19 move from the old machines to the newcomer. Cars can stay assigned to their existing partitions, but the query-routing component must learn the partitions’ new locations.\n\nA key range makes neighboring records convenient to retrieve together. But when new records all fall into the newest time range, their writes can crowd one partition. The partition key affects both patterns.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -316,7 +316,7 @@
         "What does the recipient see while the second write is still pending?",
         "What should happen to the first row if the second write fails and the transaction aborts?"
       ],
-      "aiNarrative": "Deliver a message saying Hello to user 2. First add a row to the mail table, then increment the recipient's unread count. The recipient happens to look between the two steps. There's the new message in plain sight. The count says zero.\n\nPut Figures 7-2 and 7-3 side by side. They start almost identically. In the first, delivery can still finish. The problem is that somebody has already seen the work half done. In the second, step two goes wrong and the transaction has to abort. Unless that new row goes too, no amount of waiting will make the count come out right.\n\nYou can see how much trouble a transaction covering both writes saves. Now move the boundary a little. Suppose the application has already handed the message over to an outside mail service. The database can put its records back the way they were. Who gets the message back?",
+      "aiNarrative": "Deliver a message saying Hello to user 2. First add a row to the mail table, then increment the recipient's unread count. The recipient happens to look between the two steps. There's the new message in plain sight. The count says zero.\n\nTwo situations begin almost identically. In the first, delivery can still finish. The problem is that somebody has already seen the work half done. In the second, step two goes wrong and the transaction has to abort. Unless that new row goes too, no amount of waiting will make the count come out right.\n\nYou can see how much trouble a transaction covering both writes saves. Now move the boundary a little. Suppose the application has already handed the message over to an outside mail service. The database can put its records back the way they were. Who gets the message back?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -335,10 +335,10 @@
         "phantoms"
       ],
       "inspectionQuestions": [
-        "Who gets the car in Figure 7-5 and who gets the invoice?",
+        "Two car purchases interleave writes to ownership and invoice records. If dirty writes are allowed, how could Bob get the car while Alice receives the invoice?",
         "How can two perfectly consistent snapshots leave a shift without a single person on duty?"
       ],
-      "aiNarrative": "Two people try to buy the same car. Bob ends up as the owner and Alice gets the invoice. In Figure 7-5, one write has overwritten another before the first has even committed. Making the second writer wait until the first transaction commits or aborts can prevent that dirty write.\n\nIn another example Alice and Bob are models of courtesy. Neither touches the other's record. They both need time off. Someone has to stay on call, so each checks shift 1234, sees two people on duty and feels free to take themselves off.\n\nEach could have read a perfectly consistent snapshot throughout. Put their changes together and nobody's left. Try pointing to the update that got overwritten. You can't. Each person changed only their own row, but each made the decision on the strength of the other person still being on duty. That's write skew.",
+      "aiNarrative": "Alice and Bob simultaneously try to buy the same car. If one transaction overwrites data written by another before it commits, their updates to the vehicle owner and invoice can interleave: Bob ends up as owner while Alice receives the invoice. This overwrite of an uncommitted write is a dirty write. Making the later writer wait for the first transaction to commit or abort can prevent it.\n\nIn another example Alice and Bob are models of courtesy. Neither touches the other's record. They both need time off. Someone has to stay on call, so each checks shift 1234, sees two people on duty and feels free to take themselves off.\n\nEach could have read a perfectly consistent snapshot throughout. Put their changes together and nobody's left. Neither update directly overwrote the other. Each person changed only their own row, but each made the decision on the strength of the other person still being on duty. That's write skew.\n\nRead committed prevents dirty reads and dirty writes, but two queries can still observe different moments. In another example, two people read a counter at 42 and each write back 43; one increment can be lost. A consistent snapshot does not by itself prevent the write skew above.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -358,9 +358,9 @@
       ],
       "inspectionQuestions": [
         "What good is locking the rows returned by a search if room 123 is free at noon?",
-        "Why must a transaction in Figure 7-11 start over when the reads and writes never blocked one another?"
+        "Two transactions each read a snapshot with two doctors on duty and remove one. Why can serializable snapshot isolation abort the later commit?"
       ],
-      "aiNarrative": "Has anyone booked room 123 from noon to one? No. Good, lock all the rows that query returned. Hang on. There weren't any. A second person can come along, ask the same question and happily reserve the same room.\n\nA predicate lock puts the question itself to work. A new booking that would change the answer has to wait. If checking the exact condition is too expensive, an index can give you a broader range to lock. You might cover every booking for room 123, at the expense of someone planning a late afternoon meeting.\n\nAnother approach lets people get on with their work and checks for trouble before committing. Back at the duty roster in Figure 7-11, an index can remember who looked up the shift. As each person signs off, the system spots a write in the range the other read. Transaction 42 commits first. Number 43 tries again and gets quite a different head count.",
+      "aiNarrative": "Has anyone booked room 123 from noon to one? No. Good, lock all the rows that query returned. Hang on. There weren't any. A second person can come along, ask the same question and happily reserve the same room.\n\nA predicate lock puts the question itself to work. A new booking that would change the answer has to wait. If checking the exact condition is too expensive, an index can give you a broader range to lock. You might cover every booking for room 123, at the expense of someone planning a late afternoon meeting.\n\nSerializable snapshot isolation takes another approach: transactions read from snapshots while the system tracks read–write conflicts and checks whether they can commit. In the duty-roster example, transactions 42 and 43 both read shift 1234 before each removes one person. The index can record the read range so a later write is recognized as affecting another transaction’s read. In the book’s example 42 commits first; 43 aborts and retries, seeing a changed head count.\n\nSerializability concerns the result: transactions may interleave as long as their effect matches some serial order. Two-phase locking is one approach; serializable snapshot isolation instead checks conflicts and may require a retry.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -380,9 +380,9 @@
       ],
       "inspectionQuestions": [
         "When would handing the job straight to another machine send the email twice?",
-        "In Figure 8-2, what happens when three inputs need output 3 at once?"
+        "What happens when packets from several inputs need the same output at once?"
       ],
-      "aiNarrative": "The job of sending an email went out ages ago. Nobody's heard back. Shall we give another machine a go? Look along the client's line in Figure 8-1. Three question marks in a row, and very little to tell them apart.\n\nFollow the arrows away from the client. The first request got lost. The second got no response from the other end. The third went through and the work got done. It was the reply that went missing. Your recipient may already have a copy. From where you're waiting, you can't even rule out the request still being on its way.\n\nFigure 8-2 gives it somewhere to wait. Packets from inputs 1, 2 and 4 all want output 3. A queue forms. Call a machine dead every time it takes too long and its neighbors inherit the backlog. Now their queues grow and their replies start coming in late too.",
+      "aiNarrative": "The job of sending an email went out ages ago. Nobody's heard back. Shall we give another machine a go? From the waiting client, several possible causes look much the same.\n\nConsider three possible outcomes. The first request got lost. The second got no response from the other end. The third went through and the work got done. It was the reply that went missing. Your recipient may already have a copy. From where you're waiting, you can't even rule out the request still being on its way.\n\nNetwork congestion gives packets somewhere to wait. Packets from inputs 1, 2 and 4 all want output 3. A queue forms. Call a machine dead every time it takes too long and its neighbors inherit the backlog. Now their queues grow and their replies start coming in late too.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -401,10 +401,10 @@
         "fencing token"
       ],
       "inspectionQuestions": [
-        "How can a machine read 1 and add one, only for 2 to get the earlier timestamp?",
+        "A node reads 1 and writes 2, but its physical clock is behind the original writer’s. What can happen if the larger timestamp wins?",
         "What must the storage service have seen before it can reject the old token?"
       ],
-      "aiNarrative": "One machine writes 1 at 42.004 seconds past the minute. Another reads that value and adds one. Its clock says 42.003. Keep only the write with the later timestamp and you've just thrown away the 2 that couldn't have existed without the 1.\n\nEven perfectly synchronized clocks leave room for trouble. A process checks its lease and finds ten seconds to spare. Just as it's about to write, it stops for fifteen seconds. On waking it picks up where it left off. It still thinks it's the leader. Someone else has taken over.\n\nIn Figure 8-5, successive holders of the right to write get tokens 33 and 34. The newcomer gets to the file first with 34. Here comes the sleepy client with 33. Now the storage service has a job to do. Only by remembering that it has already accepted 34 can it tell that this write is out of date.",
+      "aiNarrative": "One machine writes 1 at 42.004 seconds past the minute. Another reads that value and adds one. Its clock says 42.003. Keep only the write with the later timestamp and you've just thrown away the 2 that couldn't have existed without the 1.\n\nEven perfectly synchronized clocks leave room for trouble. A process checks its lease and finds ten seconds to spare. Just as it's about to write, it stops for fifteen seconds. On waking it picks up where it left off. It still thinks it's the leader. Someone else has taken over.\n\nOne safeguard is a monotonically increasing fencing token issued with each lock or lease grant. In the book’s example, the old client receives 33 and pauses until its lease expires; the new client receives 34 and writes first. The storage service must retain the newer accepted token and reject the late write carrying 33. A client-side lease check alone cannot prevent a delayed write after a pause.\n\nTo measure elapsed time on one machine, subtract two readings from its monotonic clock. Those readings do not directly compare absolute times across machines. A physical clock can display fine-grained time without being accurately synchronized to another.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -424,9 +424,9 @@
       ],
       "inspectionQuestions": [
         "How could the instruction to make a thumbnail beat the photo to its destination?",
-        "After A reads 1 in Figure 9-6, which two replicas give B a 0?"
+        "If one reader sees a new value during a write, may a later read return the old value when no other writes occur?"
       ],
-      "aiNarrative": "The full-size photo has changed. The thumbnail still shows yesterday's picture. Give it time, you think. The replicas will catch up. By tomorrow every copy of the big picture is current and the thumbnail is still wrong.\n\nFigure 9-5 shows two routes. The application saves the new picture, then puts a request for a thumbnail on a message queue. That instruction travels fast. When the worker checks a nearby replica, the new picture hasn't arrived. The worker dutifully makes a small copy of the old one and goes home. When the picture arrives, who calls the worker back?\n\nIf everyone saw one logical copy, a read starting after the write completed couldn't return the old picture. Figure 9-6 adds a twist. Even while a write is in progress, once someone has read the new value, a read starting afterward can't go back to the old one, assuming no other writes.",
+      "aiNarrative": "The full-size photo has changed. The thumbnail still shows yesterday's picture. Give it time, you think. The replicas will catch up. By tomorrow every copy of the big picture is current and the thumbnail is still wrong.\n\nThe picture and the task travel by two routes. The application saves the new picture, then puts a request for a thumbnail on a message queue. That instruction travels fast. When the worker checks a nearby replica, the new picture hasn't arrived. The worker dutifully makes a small copy of the old one and goes home. When the picture arrives, who calls the worker back?\n\nIf everyone saw one logical copy, a read starting after the write completed couldn't return the old picture. There is another condition. Even while a write is in progress, once someone has read the new value, a read starting afterward can't go back to the old one, assuming no other writes.\n\nLinearizability requires operations to behave as if each took effect at an instant between invocation and response. Serializability instead asks whether whole transactions have an equivalent serial order. If datacenters are partitioned, preserving linearizability can require one side to wait or return errors; that tradeoff does not describe every kind of failure.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -448,7 +448,7 @@
         "How does node 1 jump from a count of 1 to issuing 6?",
         "If yours is the smallest number in sight, when can I safely promise you the name?"
       ],
-      "aiNarrative": "Two people in different places ask for the same username. Give each request a number, lowest wins. Surely all we need is to avoid duplicates. Let one office issue odd numbers and the other evens. How does the office issuing 3 know the other one won't issue 2 a little later?\n\nIn Figure 9-8 the client carries news between offices. A brings a count of 5 back from node 2 and visits node 1, which has only reached 1. On hearing about 5 it issues 6. If both nodes issue 6, the node numbers break the tie.\n\nNow we can compare any two tickets. But there's only one at the counter. What if a smaller number is still in the mail? Have everyone work from the same append-only list. Wait for your request to appear, then look back for earlier claims to that name. Now the clerk can give you an answer.",
+      "aiNarrative": "Two people in different places ask for the same username. Give each request a number, lowest wins. Surely all we need is to avoid duplicates. Let one office issue odd numbers and the other evens. How does the office issuing 3 know the other one won't issue 2 a little later?\n\nLamport clocks carry a known counter with messages. In the book’s example, client A receives counter 5 from node 2 and visits node 1, whose local counter is 1. Node 1 first advances its counter to at least 5, then increments and assigns the new event timestamp (6,1). If both nodes issue counter 6, node IDs break the tie. The resulting order preserves causality, but an earlier timestamp alone does not prove a causal relationship.\n\nNow we can compare any two tickets. But there's only one at the counter. What if a smaller number is still in the mail? Have everyone work from the same append-only list. Wait for your request to appear, then look back for earlier claims to that name. Now the clerk can give you an answer.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -467,10 +467,10 @@
         "epoch"
       ],
       "inspectionQuestions": [
-        "Why can't database 1 in Figure 9-10 just change its mind when the final message fails to arrive?",
+        "In two-phase commit, one database is prepared, another has received the commit decision and the coordinator crashes. Why can’t the waiting database abort on its own?",
         "If only three of five nodes can communicate, how does a majority differ from getting every participant ready?"
       ],
-      "aiNarrative": "You get as far as saying yes at your wedding and pass out. When you come to, you have questions. What did the other person say? Did the officiant pronounce you married? You can't work it out from your own answer.\n\nIn Figure 9-10 both databases have promised they're ready. The coordinator records the decision to commit, tells database 2 and crashes before reaching database 1. Number 1 gave its word. If it backs out now the two databases will disagree. Should the coordinator take twenty minutes to return, those locks might stay held for twenty minutes too.\n\nWho can take over if the coordinator never returns? When you get to electing a leader for a term, draw five circles. Pick any three, then pick another three. There's always an overlap. Consensus protocols make use of that overlap. It doesn't entitle a majority to say yes on behalf of an unwilling participant in a transaction.",
+      "aiNarrative": "You get as far as saying yes at your wedding and pass out. When you come to, you have questions. What did the other person say? Did the officiant pronounce you married? You can't work it out from your own answer.\n\nIn a two-phase commit example, both databases have promised they are ready. The coordinator records the commit decision, notifies database 2 and crashes before notifying database 1. The prepared database cannot simply abort on timeout without risking disagreement. If recovery takes twenty minutes, the associated locks may remain held that long.\n\nWho can take over if the coordinator never returns? Among five nodes, any two majorities of three must overlap. Consensus protocols make use of that overlap. It doesn't entitle a majority to say yes on behalf of an unwilling participant in a transaction.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -490,9 +490,9 @@
       ],
       "inspectionQuestions": [
         "What determines the order in each of the two sorts of the access log?",
-        "Why send user 104's birth year ahead of two page visits in Figure 10-3?"
+        "When records are grouped by user ID, why put user 104’s birth year before that user’s /x and /z visits?"
       ],
-      "aiNarrative": "Time to name the five most popular pages on the site. First prize goes to the little site icon with 4,189 requests. Even the typography stylesheet sneaks into fifth with 915. Before you congratulate the designer, check the seventh space-separated field in each log line. Any path that got a request got a vote.\n\nThe list takes two sorts. The first puts identical paths together so you can count consecutive matches. The second puts the biggest counts first. If you're after popular articles, stop in the middle and see which paths you might want to filter out.\n\nSpread the log over several machines and related records still need to meet. Figure 10-3 groups them by person. User 104's details arrive first, followed by visits to /x and /z. With the birth year 1989 already in hand, the worker can spare the live user database a call for every click.",
+      "aiNarrative": "Time to name the five most popular pages on the site. First prize goes to the little site icon with 4,189 requests. Even the typography stylesheet sneaks into fifth with 915. The count comes from the seventh space-separated field in each log line. Any path that got a request got a vote.\n\nThe list takes two sorts. The first puts identical paths together so you can count consecutive matches. The second puts the biggest counts first. Finding popular articles requires filtering out asset paths such as icons and stylesheets.\n\nSpread the log over several machines and related records still need to meet. Another batch job groups records by user. User 104's details arrive first, followed by visits to /x and /z. With the birth year 1989 already in hand, the worker can spare the live user database a call for every click.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -512,7 +512,7 @@
       ],
       "inspectionQuestions": [
         "Which list can a shopper see while new files are being copied over?",
-        "Why can some work begin halfway through an input while a sort might not even have its first result?"
+        "Why can reading the current time make a rerun produce a different result?"
       ],
       "aiNarrative": "You're recalculating recommendations for every customer. Why not update each row in the live database as soon as it's ready? Halfway through you find a mistake. Customers have already seen some of the new results. To go back to yesterday's list you first have to find out which rows you touched.\n\nThe book describes a neat trick in Voldemort. Build the new lists as files and copy them over to the machines handling queries. The old files keep serving customers until the new ones are ready. Switch over in one go. Keep the old files around and you can switch back.\n\nDoes every step along the way deserve that treatment? A recommendation workflow might involve 50 to 100 jobs. That's a lot of waiting and copying. A tiny result that took ages to produce might be worth keeping. Before rerunning an easy step, check whether it ever glanced at the clock.",
       "estimatedMinutes": 7,
@@ -533,10 +533,10 @@
         "change data capture"
       ],
       "inspectionQuestions": [
-        "How can one consumer end up handling message 4 before message 3?",
+        "Why can four successful writes leave the database and the search index with different values?",
         "Both clients update the database first. Which two writes can leave the index with a different value?"
       ],
-      "aiNarrative": "The application does things in an orderly fashion. Client A updates the database, then the search index. Client B does the same. All four writes come back successful. When both clients have finished, look up the record in the database and you get B's value. Try a search and there's A's.\n\nRead Figure 11-4 in time order. A finishes with the database but is slow getting to the index. B manages to update both places in the meantime. A's late second write neatly overwrites B's value in the index. Leave everything alone overnight and it'll still be wrong.\n\nFigure 11-5 takes a different route. Let both clients write to the database alone. Feed the index changes from the database, A followed by B. If the indexing process stops for a while, it can pick up at its saved position as long as the log still goes back that far. Now waiting might actually help.",
+      "aiNarrative": "The application does things in an orderly fashion. Client A updates the database, then the search index. Client B does the same. All four writes come back successful. When both clients have finished, look up the record in the database and you get B's value. Try a search and there's A's.\n\nIn order of events, A finishes with the database but is slow getting to the index. B manages to update both places in the meantime. A's late second write neatly overwrites B's value in the index. Leave everything alone overnight and it'll still be wrong.\n\nChange data capture offers another arrangement: clients write only to the database, while the index service consumes updates in database change-log order, A then B in this example. The index may temporarily lag. If processing stops, the log is retained and the saved position is reliable, it can resume there; catching up still depends on processing restarting and applying later updates correctly.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -544,7 +544,7 @@
       "chapterTitle": "Chapter 11 · A traffic spike or a counter catching up?",
       "keySentences": [
         "Counting by event time calls for a decision about correcting results when data arrives late.",
-        "Recreating an old invoice can require the tax rate in force at the time.",
+        "Processing a backlog can create a misleading spike in a processing-time graph.",
         "Whether retries leave a single effect depends in part on where the output goes."
       ],
       "keywords": [
@@ -558,7 +558,7 @@
         "Does a frantic burst of work after a restart mean the site had a rush of visitors?",
         "Which five-minute windows can miss a pair of events just four minutes and thirty-three seconds apart?"
       ],
-      "aiNarrative": "Traffic in Figure 11-7 falls to zero and jumps sky-high a little later. Check the other line. Requests have been coming in at the same steady rate all along. The counting process took a break. It came back to a pile of work, and the graph by processing time makes quite a spectacle of the recovery.\n\nEven with the original event times, what counts as within five minutes? Take two events, one 3 minutes 39 seconds past ten, the other 8 minutes 12 seconds past. They're four minutes and thirty-three seconds apart. Start a five-minute window on every whole minute and the one starting at three minutes past closes too soon. The next starts too late. A sliding window can catch both.\n\nLate events need attention and unfinished work may need another try. Setting a value to the same number again is one thing. Incrementing it again is quite another. And if you sent a notification, restoring your checkpoint won't rewind anybody's inbox.",
+      "aiNarrative": "In a stream-processing example, requests arrive at a steady rate, but the counting process pauses and then restarts to work through its backlog. A graph by processing time falls to zero and later spikes; that does not mean the number of visitors actually surged.\n\nEven with the original event times, what counts as within five minutes? Take two events, one 3 minutes 39 seconds past ten, the other 8 minutes 12 seconds past. They're four minutes and thirty-three seconds apart. Start a five-minute window on every whole minute and the one starting at three minutes past closes too soon. The next starts too late. A sliding window can catch both.\n\nLate events need attention and unfinished work may need another try. Setting a value to the same number again is one thing. Incrementing it again is quite another. And if you sent a notification, restoring your checkpoint won't rewind anybody's inbox.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -567,7 +567,7 @@
       "keySentences": [
         "Kleppmann imagines updates across tools becoming as easy to arrange as index maintenance inside a database.",
         "Keeping an old view running lets a few users try the new one first.",
-        "Caching popular queries moves work from reads to writes."
+        "A new index must catch up with changes made while it was being built."
       ],
       "keywords": [
         "unbundling databases",
@@ -580,7 +580,7 @@
         "A change of gauge called for an extra rail. What extra work would you take on during a data migration?",
         "What reason is there to split things up if one database already meets all your needs?"
       ],
-      "aiNarrative": "Once England settled on a standard railway gauge, what happened to the trains with the wrong distance between their wheels? One solution was to lay a third rail. Old and new trains could each use two of the three. Only after the last train had been converted could the surplus rail come up.\n\nThe same data can support two views. Keep the old search index serving queries. Build a new one from a consistent snapshot, then catch up with changes made during construction. Send a little traffic its way. If it disappoints, there's still a working index to go back to.\n\nInside one database, a single instruction can set all this work in motion. Kleppmann wants that convenience across tools. Think of a spreadsheet back in 1979. Change one cell and the total updates itself. In Figure 12-1 documents come in at one end and queries at the other. Who keeps the index in between up to date?",
+      "aiNarrative": "Once England settled on a standard railway gauge, what happened to the trains with the wrong distance between their wheels? One solution was to lay a third rail. Old and new trains could each use two of the three. Only after the last train had been converted could the surplus rail come up.\n\nThe same data can support two views. Keep the old search index serving queries. Build a new one from a consistent snapshot, then catch up with changes made during construction. Send a little traffic its way. If it disappoints, there's still a working index to go back to.\n\nKleppmann envisions a derived-data relationship across a database and a search tool, much like a spreadsheet: a written document is analyzed into a search index, which queries then use to find matches. As when a changed cell updates a total, the challenge is to propagate source changes to the index continuously. Real systems still have to handle lag, failures and catching up.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -607,7 +607,7 @@
       "structure": []
     },
     {
-      "chapterTitle": "Chapter 12 · Who wanted to remember that?",
+      "chapterTitle": "Chapter 12 · How a late bill can become a vicious circle",
       "keySentences": [
         "Patterns learned from the past can preserve old prejudices.",
         "A valuable service can also be socially costly to leave.",
@@ -621,32 +621,10 @@
         "data retention"
       ],
       "inspectionQuestions": [
-        "How can a reminder get every detail right and still be a mistake?",
+        "How might one late bill make it harder to find work and pay the next bill?",
         "If you set a post to friends only, who else might still analyze it?"
       ],
-      "aiNarrative": "Right date, right people, a perfectly accurate memory. The one person who doesn't want to see it again is the one the service shows it to. Did anyone leave them a way to say, please don't remind me of this again? After discussing errors in data, Kleppmann asks what happens when the facts are right.\n\nYour click on a search result can help the next person get a better answer. Save years of clicks and combine them with records from elsewhere and an advertiser can pick out a particular audience. You might happily tell a friend something. How much say do you have over what others infer from it?\n\nGo back to the event log in Chapter 11. A moment ago we wanted to keep everything in case we had to fix our code and run it again. Now the purpose has expired. How do we make a record genuinely disappear?",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Epilogue · Following the Sharks",
-      "keySentences": [
-        "Recurring examples connect data modeling and system reliability.",
-        "Booking systems face concurrent conflicts and may require distributed coordination.",
-        "Two-phase locking and two-phase commit serve different purposes."
-      ],
-      "keywords": [
-        "data models",
-        "sharks",
-        "concurrent booking",
-        "two-phase locking",
-        "two-phase commit"
-      ],
-      "inspectionQuestions": [
-        "How does the shark example connect data queries with infrastructure failure?",
-        "What problems do two-phase locking and two-phase commit solve?"
-      ],
-      "aiNarrative": "Sharks have several jobs in the book: they are animals to filter from a collection, a website navigation category, and subjects of monthly counts. Elsewhere they bite undersea cables. One word connects data modeling to a real-world infrastructure failure.\n\nMeeting-room booking connects another set of problems. If two people both see a room as free, how can you stop both from booking it? Locks can protect against new reservations that change the query result; across machines, participants also need to agree who may decide.\n\nTwo similarly named concepts appear in the index: two-phase locking concerns concurrency control, while two-phase commit coordinates a commit among participants. Similar names, different problems.",
+      "aiNarrative": "One late bill after an unexpected setback lowers a person’s credit score. If employers use that score to screen applicants, finding work may become harder, making the next bill harder to pay. A prediction can help create the future it predicts. Kleppmann asks who is accountable for such effects and how people can challenge them.\n\nYour click on a search result can help the next person get a better answer. Save years of clicks and combine them with records from elsewhere and an advertiser can pick out a particular audience. You might happily tell a friend something. How much say do you have over what others infer from it?\n\nAn event log keeps a history of changes, so a team can fix faulty code and replay the events to build a fresh result. But when a personal record should be erased, removing it from the visible result is not enough: if it remains in the log, a replay may bring it back. The people building the system have to decide how retaining history and deleting data can work together.",
       "estimatedMinutes": 7,
       "structure": []
     }

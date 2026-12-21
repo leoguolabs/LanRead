@@ -4,7 +4,7 @@
   "title": "Refactoring",
   "language": "en",
   "edition": "Martin Fowler, Refactoring: Improving the Design of Existing Code, first-edition text (1999)",
-  "summary": "A video-store statement works until the team needs an HTML version and new pricing rules. Copying the calculation would leave two versions to maintain. Martin Fowler starts with that small program and shows how tests and a sequence of checkable changes can reshape its design.\n\nThe book moves from code smells and individual transformations to large changes carried out over time. Kent Beck, William Opdyke, Don Roberts and John Brant add perspectives on stopping, industrial adoption and the limits of tools.\n\nThis guide follows the first edition. Its Java examples belong to their period. Database migration, external interfaces, concurrency and performance still require decisions suited to the actual system, and neither tests nor tools eliminate every risk.",
+  "summary": "Working software is not necessarily easy to change. The first edition of Refactoring discusses how to improve the internal structure of existing code while preserving its observable behaviour. Martin Fowler and the book's contributors break transformations into small steps, so developers can gradually change a design and use tests to check their work.\n\nThe book opens with an example of the process, then discusses principles, “code smells” that can signal a need for attention, and testing. Much of it is a catalogue of specific refactorings: each explains when it may help, why to use it and how to carry it out. Articles by other contributors follow. In a 1999 review, SEGV found the catalogue practical and useful for understanding the ideas behind refactoring; the reviewer also noted that the examples are mainly in Java.\n\nIn his 2001 review, Charles Ashbacher values small, local changes because they can reduce reluctance to alter a working system. He also cautions that finding opportunities does not mean there is time to make every change. Some refactorings pull in opposite directions, so choosing among them requires judgment. He would have liked clearer criteria for some choices.\n\nThe first edition appeared in 1999, and its examples and discussion of tools reflect that period. Refactoring aims to preserve observable behaviour; small steps and tests help uncover problems but cannot automatically guarantee the absence of errors.\n\nAdapted from SEGV's first-edition review on Slashdot, Charles Ashbacher's review in ADTmag and the publisher's description: https://news.slashdot.org/story/99/09/16/1333202/refactoring-improving-the-design-of-existing-code https://adtmag.com/articles/2001/07/13/refactoring-improving-the-design-of-existing-code.aspx https://www.informit.com/store/refactoring-improving-the-design-of-existing-code-9780201485677",
   "keyPoints": [
     "Separate adding behavior from restructuring that aims to preserve it.",
     "Use self-checking tests and small changes to narrow the search for mistakes.",
@@ -25,11 +25,11 @@
         "Why are movie subclasses awkward when a movie can change category?"
       ],
       "keySentences": [
-        "Build self-checking tests before moving calculations in small steps.",
-        "Separate charges and points from the statement’s presentation.",
+        "Fowler builds self-checking tests before moving calculations in small steps.",
+        "He separates charge and point calculations from the statement’s presentation.",
         "A replaceable price object can handle a change of category."
       ],
-      "aiNarrative": "A video-store statement calculates charges and points while building its text. Customers now want an HTML statement, and the pricing categories may change. Copying the existing method would leave two sets of rules to keep in sync.\n\nFowler first prepares tests that compare complete statements with expected results. He extracts the charge calculation and moves it to a more suitable object. An incorrect return type makes the tests fail early, while the change is still small enough to inspect.\n\nHe eventually delegates category-specific behavior to a price object. A movie can move from new release to regular, so fixing its Java class at creation is awkward. Extracted queries also increase the number of loops, and Fowler acknowledges the need to measure the performance cost.",
+      "aiNarrative": "A video-store statement calculates charges and points while building its text. Customers now want an HTML statement, and the pricing categories may change. Copying the existing method would leave two sets of rules to keep in sync.\n\nFowler first prepares tests that compare complete statements with expected results. He extracts the charge calculation and moves it to a more suitable object. He initially returns an integer for the charge, truncating the amount; the test fails while the change is still small enough to inspect.\n\nHe eventually delegates category-specific behavior to a price object. A movie can move from new release to regular, so fixing its Java class at creation is awkward. Extracted queries also increase the number of loops, and Fowler acknowledges the need to measure the performance cost.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -89,7 +89,7 @@
         "Boundary conditions and expected errors deserve attention.",
         "Passing tests increase confidence without proving the absence of bugs."
       ],
-      "aiNarrative": "Fowler moved from tests that printed results for a person to inspect to tests that checked those results themselves. He could run them frequently. When a test failed after a small change, there was much less recent work to search.\n\nHis file-reader examples cover the first and last characters, the end of a file, an empty file and a read after close. He even makes a test fail deliberately to check that it really runs and detects the intended condition. Setup and teardown keep tests from depending on one another.\n\nHe chooses tests according to risk rather than trying to test every trivial accessor. More combinations can always exist, especially with inheritance. Tests are a practical way to find defects, not a proof that no defect remains.",
+      "aiNarrative": "Fowler moved from tests that printed results for a person to inspect to tests that checked those results themselves. He could run them frequently. When a test failed after a small change, there was much less recent work to search.\n\nHis file-reader examples cover the first and last characters, the end of a file, an empty file and a read after close. He even makes a test fail deliberately to check that it really runs and detects the intended condition. Setup and teardown help reduce dependencies between tests.\n\nHe chooses tests according to risk rather than trying to test every trivial accessor. More combinations can always exist, especially with inheritance. Tests are a practical way to find defects, not a proof that no defect remains.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -107,7 +107,7 @@
       "keySentences": [
         "Each entry names a situation, motivation, mechanics and example.",
         "Inspect references before changing them.",
-        "The examples principally address single-process software."
+        "The book’s examples do not cover concurrent or distributed contexts."
       ],
       "aiNarrative": "The catalog is a working reference. Each entry names a transformation, explains when it helps and when it may not, lists small steps, and often shows a simple example. The steps help with mechanics; the motivation helps with judgment.\n\nFinding every reference is less simple than replacing matching text. The same name may belong to different methods. Reflection can also hide calls from a compiler’s ordinary checks. A search result needs interpretation before it is changed.\n\nFowler describes the catalog as a starting point rather than a complete set of rules. The examples use Java from the book’s period, and he explicitly warns against copying their floating-point representation of commercial money. Concurrent and distributed programs introduce additional concerns.",
       "structure": [],
@@ -225,11 +225,11 @@
         "When is a shared interface more appropriate than shared implementation?"
       ],
       "keySentences": [
-        "Move identical behavior up and behavior needed by only some subclasses down.",
+        "Identical behavior can move up; behavior needed by only some subclasses can move down.",
         "An interface shares a contract rather than implementation.",
         "Changing inheritance to delegation must preserve contracts and shared state."
       ],
-      "aiNarrative": "Two subclasses may produce bills using the same sequence but different charge calculations. Before pulling the common method up, inspect whether the behavior really matches. Constructor work also needs care: a superclass cannot depend on a subclass field before that field is initialized.\n\nEmployee and Department both have a name and an annual cost, so Fowler introduces a common Party. Allowing a department to contain another department would add a new capability. It is not merely a behavior-preserving restructuring.\n\nThe video-store text and HTML statements share a traversal but differ in headers and details. A template method puts the shared sequence in a superclass and leaves the format-specific steps to subclasses. When clients only need a small role, an interface may express that role without sharing code.",
+      "aiNarrative": "Two subclasses may produce bills using the same sequence but different charge calculations. Fowler checks whether the behavior really matches before pulling a common method up. Constructor work also needs care: a superclass cannot depend on a subclass field before that field is initialized.\n\nEmployee and Department both have a name and an annual cost, so Fowler introduces a common Party. Allowing a department to contain another department would add a new capability. It is not merely a behavior-preserving restructuring.\n\nThe video-store text and HTML statements share a traversal but differ in headers and details. A template method puts the shared sequence in a superclass and leaves the format-specific steps to subclasses. When clients only need a small role, an interface may express that role without sharing code.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -246,7 +246,7 @@
       ],
       "keySentences": [
         "A large refactoring consists of many verifiable small changes.",
-        "Identify the independent dimensions tangled together.",
+        "The authors identify the independent dimensions tangled together.",
         "The team needs a shared direction for changes made over time."
       ],
       "aiNarrative": "A Deal hierarchy represents both active versus passive deals and single versus tabular display. Each new deal type can bring another set of presentation subclasses. Two kinds of variation have become tangled.\n\nThe authors extract presentation style into its own object and move behavior gradually. The intermediate design can have more classes before each side can be simplified. An electricity-billing example similarly starts with one special case and works toward a clearer family of plans.\n\nLarge refactorings can take months, and their exact steps depend on the system. A team can move toward an agreed direction while adding features and fixing bugs, addressing the riskiest area first and keeping each stage verifiable.",
@@ -269,7 +269,7 @@
         "Structural analysis suggests candidates; a person still decides whether to act.",
         "Tools, tests and reviews have different limits."
       ],
-      "aiNarrative": "William Opdyke returned from research expecting developers to share his enthusiasm. Instead, he heard practical questions. Schedules were tight, benefits could be distant, and changes might break a running system.\n\nIn the Choices file-system example, a team first copied and adapted an existing implementation for another format. It then extracted common behavior. Shared defects had a more central place to fix, and later work had a clearer starting point.\n\nOpdyke studied tools that check preconditions before applying a transformation. Such checks can catch references a person might miss, but a tool may reject a change it cannot prove safe. Tests, reviews and system-level checks remain useful, particularly when timing or outside systems matter.",
+      "aiNarrative": "William Opdyke returned from research expecting developers to share his enthusiasm. Instead, he heard practical questions. Schedules were tight, benefits could be distant, and changes might break a running system.\n\nIn the Choices file-system example, a team first copied and adapted an existing implementation for another format, then gradually extracted common code. The aim was to reduce duplication and make the shared parts easier to maintain.\n\nOpdyke studied tools that check preconditions before applying a transformation. Such checks can catch references a person might miss, but a tool may reject a change it cannot prove safe. Tests, reviews and system-level checks remain useful, particularly when timing or outside systems matter.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -305,11 +305,11 @@
         "After several untested changes fail, why return to a known good state?"
       ],
       "keySentences": [
-        "Choose a goal and approach it in verifiable steps.",
-        "Stop or backtrack when confidence is lost.",
-        "A partner can notice consequences and help maintain the rhythm."
+        "Beck chooses a goal and approaches it in verifiable steps.",
+        "He stops or backtracks when confidence is lost.",
+        "Inadequate tests call for a pause; after failure, a known good state offers a restart."
       ],
-      "aiNarrative": "Kent Beck compares refactoring to walking a narrow path. The destination may be close, but if the light has gone, the tests are inadequate or fatigue has set in, it is time to stop. Keep an improvement if it is ready; discard an experiment that has not helped.\n\nHe admits making several changes before running tests and then finding a failure whose cause was unclear. Returning to the last known good state and replaying changes one at a time can restore control more predictably than pressing forward while guessing.\n\nBeck encourages partners to discuss what they expect, what happened and what to do next. He also keeps a note of unrelated defects and ideas so they are not lost or mixed into the current restructuring. The immediate aim remains a clearer structure with the existing behavior preserved.",
+      "aiNarrative": "Kent Beck compares refactoring to walking a narrow path. The destination may be close, but if the light has gone, the tests are inadequate or fatigue has set in, it is time to stop. Keep an improvement if it is ready; discard an experiment that has not helped.\n\nHe admits making several changes before running tests and then finding a failure whose cause was unclear. Returning to the last known good state and replaying changes one at a time can restore control more predictably than pressing forward while guessing.\n\nBeck emphasizes a clear goal and enough tests to support small changes. When fatigue, inadequate tests or uncertainty about preserving behavior makes the next step unclear, he recommends stopping.",
       "structure": [],
       "estimatedMinutes": 5
     }

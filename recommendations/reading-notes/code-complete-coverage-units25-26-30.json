@@ -1,0 +1,342 @@
+{
+  "zh-Hans": {
+    "25": {
+      "chapterTitle": "第21章 · 同事还没开口，答案就来了",
+      "keySentences": [
+        "向同事解释排查过程时，自己也可能发现遗漏。",
+        "正式检查包括会前阅读、会上记录问题和修改后的复查。",
+        "初版经多轮检查后，筹备第二版时仍发现数百处问题。"
+      ],
+      "keywords": [
+        "协作",
+        "结对编程",
+        "正式检查",
+        "复述",
+        "复查"
+      ],
+      "inspectionQuestions": [
+        "两人共用一副键盘，没在打字的那一个忙什么？",
+        "初版问世十多年，正式检查怎么还能找出几百处问题？"
+      ],
+      "aiNarrative": "钻进同事的隔间求助，先把试过的办法一五一十讲一遍。对方还没开口，你已经听出了自己漏掉的一种可能。麦康奈尔对两个人一起写程序的要求可比当听众高得多。没在敲键盘的那位得想想下一步的设计，看看还少了哪项测试。两个人都需要看清屏幕上的字。\n\n正式检查又多了一道功夫。各人会前自己读，会上请作者以外的人把分支一条条讲出来。记下哪儿说不通，交回去改，主持人还得看改完要怎么复查。\n\n这本书就挨过这样的检查。初版曾经搁进抽屉，隔一两周再读，还请了同行和编辑。十多年间读者又寄来约两百条更正。筹备第二版时，三四个人一组重查初版，居然又找出几百处。\n\n检查半成品是为了找问题；若把发现的缺陷直接用于评价作者的个人绩效，大家就可能不愿坦诚讨论。 正式检查还需要会前个人准备、记录问题并会后跟踪修复；会议主要发现问题，讨论解法可以另约。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "26": {
+      "chapterTitle": "第22章 · 发薪程序为什么要试第十回",
+      "keySentences": [
+        "六个初始用例来自对循环、判断和逻辑与的计数。",
+        "走过每一行，也可能漏掉某次赋值和某次使用的组合。",
+        "上限以下和以上都试过，恰好等于上限仍值得单独测试。"
+      ],
+      "keywords": [
+        "开发者测试",
+        "控制流",
+        "数据流",
+        "边界值",
+        "等价类"
+      ],
+      "inspectionQuestions": [
+        "六个例子走过了主要分支，还有哪些数据没走到该去的地方？",
+        "上限少一、多一都试了，正好等于上限还值得试吗？"
+      ],
+      "aiNarrative": "一张工资单，先看几种代表性的测试情形。有正常发薪，也有一个人都没有、已经到了缴款上限、自己不想参加、想参加却没资格的情形。麦康奈尔从一开始数，算上循环、三处判断和一个逻辑与，正好给了他六个起点。\n\n眼睛从分支挪到钱上，题目就变了。公司缴款沿用起初定的数，还是中途重新算过？拿这个数先去算个人计划，还是先拿去算实发额？把赋值和第一次使用连起来，又添了三个例子。\n\n第十回留给一个特别老实的数。比上限少一和多一都已经试过，偏偏没人正好踩在上面。把小于写成小于等于，前九回也许照样过关。后面一直添到十七例，才把几种平常到容易忽略的发薪情况也请回来。 测试用于发现错误，调试用于追查原因。作者建议把测试留作回归用例，并检查测试数据本身是否有错。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "30": {
+      "chapterTitle": "第25章 · 快了十倍，怎么一点也没省",
+      "keySentences": [
+        "耗时多的一处未必拦住了用户。",
+        "改动前先留下一份能给出正确结果的程序。",
+        "比较两次运行时要考虑启动和计时本身花的工夫。"
+      ],
+      "keywords": [
+        "性能目标",
+        "测量",
+        "瓶颈",
+        "输入输出",
+        "计时开销"
+      ],
+      "inspectionQuestions": [
+        "一个循环占去一半时间，加快十倍怎么还没用？",
+        "每周要挑五十多张照片，哪一步最值得省掉？"
+      ],
+      "aiNarrative": "麦康奈尔每周至少有五十张照片要处理。软件一屏摆六张，得一张张选。换了读卡器，进文件管理器全选，一次拖过去。哪怕传一张照片的时间一秒没变，手指也能歇口气了。\n\n另有一组人发现，一个循环占了程序一半的时间。把它加快十倍，总该看得出来吧？偏偏这段时间系统正在空等。让它在等候时多转几圈，原来要等的事一点也没提前，用户坐在屏幕前还是得等那么久。\n\n轮到一张图得画四十五分钟的程序，有人主张干脆全换成汇编。作者花一天找出慢在哪里，动了几处，就让时间降到三十秒以内。离发布还隔了几个月，那时才到一秒多。把两个时间分开记，就知道找对地方的一天究竟做成了什么。\n\n计时前先保留能给出正确结果的版本，并把启动及计时工具本身的开销考虑进去。 优化前先找出真正耗时的部分。书中有人把占一半时间的循环加速十倍，却没改善整体速度，因为那段时间系统正在空等。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "25": {
+      "chapterTitle": "Chapter 21 · Before Your Colleague Says a Word",
+      "keySentences": [
+        "Explaining an investigation to a colleague can reveal a missed possibility.",
+        "Formal inspection includes preparation, recording issues and checking the rework.",
+        "Hundreds of further issues were found in the first edition despite earlier reviews."
+      ],
+      "keywords": [
+        "collaboration",
+        "pair programming",
+        "inspection",
+        "paraphrasing",
+        "follow-up"
+      ],
+      "inspectionQuestions": [
+        "What work is there for the programmer without the keyboard?",
+        "After more than a decade of scrutiny, how could an inspection still turn up hundreds of problems in the first edition?"
+      ],
+      "aiNarrative": "You step into a colleague’s cubicle for help and explain everything you’ve tried. Before the other person can answer, you hear yourself leaving out a possibility. McConnell expects considerably more of a programming partner than a sympathetic ear. The person away from the keyboard can think ahead about design and missing tests. Both partners need to be able to read the screen.\n\nA formal inspection adds a twist. Everyone reads beforehand, then someone other than the author explains the branches to the group. A recorder notes the problems. After rework, the moderator decides what needs another look.\n\nThis very book got the treatment. Chapters of the first edition had spent a week or two in a drawer before rereading. Peers and editors had seen them. Readers sent about two hundred corrections over the years. Preparing the second edition, groups of three or four inspected the first and found hundreds more.\n\nAn inspection of unfinished work is meant to find problems. Using its defect count to rate the author can discourage an honest discussion. Formal inspections also require individual preparation, recording findings, and following up on fixes. The meeting identifies problems; detailed solutions can be discussed separately.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "26": {
+      "chapterTitle": "Chapter 22 · Why Payroll Needs a Tenth Test",
+      "keySentences": [
+        "The six starting cases follow a count of the loop, decisions and logical AND.",
+        "Executing every line can still miss a pairing of an assignment and a use.",
+        "Testing below and above a limit does not replace testing equality."
+      ],
+      "keywords": [
+        "developer testing",
+        "control flow",
+        "data flow",
+        "boundaries",
+        "equivalence classes"
+      ],
+      "inspectionQuestions": [
+        "What journeys can a value still make after six tests have covered the main decisions?",
+        "If you’ve tried one below and one above the limit, why test equality?"
+      ],
+      "aiNarrative": "Start with representative payroll cases. There’s an ordinary run, an empty payroll, a limit already reached and employees who decline a plan or want in but lack eligibility. Starting at one and counting a loop, three decisions and a logical AND gives McConnell six places to begin.\n\nNow follow the money. Does the company contribution keep its initial value or get calculated again? Is the first use of that value in an individual plan calculation or in take-home pay? Pair the sources of values with their first uses and three more tests suggest themselves.\n\nSave the tenth for a particularly well-behaved number. Someone has tried one below the limit and one above, yet nobody has landed right on it. A less-than sign changed to less-than-or-equal might survive all nine earlier tests. By the time the list reaches seventeen, some surprisingly ordinary payrolls have finally had a turn too. Tests expose errors; debugging investigates their causes. The author recommends retaining regression cases and checking the test data itself for mistakes.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "30": {
+      "chapterTitle": "Chapter 25 · Ten Times Faster and Still Waiting",
+      "keySentences": [
+        "Time spent in a routine may have little bearing on the user’s wait.",
+        "Save a correct version before tuning.",
+        "Allow for startup and the cost of the timer itself."
+      ],
+      "keywords": [
+        "performance goals",
+        "measurement",
+        "bottlenecks",
+        "input and output",
+        "timing overhead"
+      ],
+      "inspectionQuestions": [
+        "How could speeding up a loop that occupied half the running time make no practical difference?",
+        "When choosing at least fifty photos a week, which step would you like to lose?"
+      ],
+      "aiNarrative": "McConnell had at least fifty photographs to process every week. The software showed six at a time, each requiring a separate selection. With a card reader and a file manager he could select everything and drag it across in one move. His fingers got a break even if the transfer time per picture stayed the same.\n\nAnother team found a loop eating half its program’s time. Make it ten times faster and surely someone would notice. Unfortunately, the system was idling. Spinning around a few more times while it waited did nothing to bring the awaited event closer.\n\nA program that took forty-five minutes to draw a picture prompted a proposal to rewrite everything in assembly. McConnell spent a day locating the bottleneck and a few changes brought the time under thirty seconds. A little over a second came months later, by release. Keep the two timings separate to appreciate what that first day bought.\n\nKeep a version that produces correct results before tuning, and account for startup and measurement overhead when timing. Before optimizing, find what actually consumes time. In one example, making a loop ten times faster did not improve the overall result because the system was idle during that loop.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "25": {
+      "chapterTitle": "第21章 · 同僚が口を開く前に",
+      "keySentences": [
+        "同僚に経緯を話すと自分で見落としに気づくことがある。",
+        "正式な検査では事前に読み、問題を記録し、修正後に再確認する。",
+        "初版は以前の点検を経ても、第2版の準備で何百もの問題が見つかった。"
+      ],
+      "keywords": [
+        "共同作業",
+        "ペアプログラミング",
+        "インスペクション",
+        "言い換え",
+        "再確認"
+      ],
+      "inspectionQuestions": [
+        "キーボードを持たない一人は何を考えているのか？",
+        "十年以上読まれてきた初版に、なぜまだ何百もの指摘が出たのか？"
+      ],
+      "aiNarrative": "同僚の席に助けを求めに行き、試したことを順に話す。相手がまだ一言も発しないうちに、まだ試していないことに自分で気づく。ペアで書く相棒には、話を聞くほかにも仕事がある。キーを打っていない人は次の設計や足りないテストを考える。二人とも画面の文字を読める必要がある。\n\n正式なインスペクションにはもう一工夫ある。各自が前もって読み、会議では書いた人以外の誰かが分岐を一つずつ説明する。問題を記録し、手直しの後の確認方法まで進行役が考える。\n\n実はこの本も同じ手順で点検を受けた。初版は章ごとに一、二週間引き出しで寝かせて読み直し、同業者にも編集者にも見てもらった。十年余りの間に読者から訂正が約二百件。第2版に向けて三、四人ずつで初版を点検すると、また何百件も見つかった。\n\n未完成の仕事を検査する目的は問題の発見だ。見つかった欠陥をそのまま作者の人事評価に使えば、率直な議論が難しくなる。 正式なインスペクションでは、事前に各自で準備し、問題を記録して修正後も確認します。会議は問題の発見を中心にし、解決策は別に話し合えます。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "26": {
+      "chapterTitle": "第22章 · 給与計算を十回目に試すわけ",
+      "keySentences": [
+        "六つの出発点はループ、判断、論理積の数え方から得た。",
+        "全行を通っても代入と使用の組み合わせは漏れうる。",
+        "上限の上下を試しても、ちょうど等しい値を別に試す必要がある。"
+      ],
+      "keywords": [
+        "開発者テスト",
+        "制御フロー",
+        "データフロー",
+        "境界値",
+        "同値クラス"
+      ],
+      "inspectionQuestions": [
+        "主な分岐を六例で通っても、値がたどるどんな道を見落とすか？",
+        "上限より一つ下と一つ上を試しても、ぴったりの額が要るのはなぜか？"
+      ],
+      "aiNarrative": "まず代表的な給与計算の例を考える。普通に支給する場合、対象者ゼロ、すでに拠出の上限に達した人、加入を望まない人、入りたくても資格がない人もいる。まず一点。ループで一点、三か所の判断で三点、論理積で一点を足して、マコネルは六つの出発点を得る。\n\n今度はお金を追う。会社の拠出額には初めの値が残るのか、途中で計算し直すのか。その値を最初に使うのは個人のプランの計算か、それとも手取りの計算か。値が決まる箇所と最初に使う箇所を結ぶと、もう三例出てきた。\n\n十回目はごく行儀のいい数字の番だ。上限より一つ下も一つ上も試したのに、ちょうど上限に来た人がいない。不等号に余計な等号がついていても、九回は通ったかもしれない。十七例まで増やすうち、あまりに普通で忘れそうな給与の例もようやく出番を迎える。 テストは誤りを見つけ、デバッグは原因を追います。著者は回帰テストを残し、テストデータ自体の誤りも調べるよう勧めます。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "30": {
+      "chapterTitle": "第25章 · 十倍速くなっても待ち時間は同じ",
+      "keySentences": [
+        "時間を使う場所が人を待たせる場所とは限らない。",
+        "調整に入る前に正しい答えを出す版を保存する。",
+        "計測には起動や時計を読む時間も入りうる。"
+      ],
+      "keywords": [
+        "性能目標",
+        "測定",
+        "ボトルネック",
+        "入出力",
+        "計時の負担"
+      ],
+      "inspectionQuestions": [
+        "時間の半分を占めるループを十倍速くしても効果がなかったのはなぜか？",
+        "週に五十枚以上の写真を扱うなら、どの手間を省きたいか？"
+      ],
+      "aiNarrative": "マコネルが毎週扱う写真は少なくとも五十枚。ソフトには一画面に六枚出てきて、一枚ずつ選ばなければならない。カードリーダーを使い、ファイル管理の画面で全選択すれば、一度にドラッグできる。一枚送る時間がまったく同じでも指は休める。\n\n別のチームはプログラムの時間の半分を食うループを発見した。十倍速くしたらさすがに気づくだろう。困ったことに、そこはシステムが待機している時間だった。待つ間に余計に何周しても、待っているものは早く来ない。\n\n一枚描くのに四十五分かかるプログラムでは、全部アセンブリ言語に書き直そうという声が上がった。著者は一日かけて遅い場所を探り、数か所の変更で三十秒を切った。一秒余りに縮んだのは数か月後の出荷のころ。二つの記録を分けておくと、最初の一日の働きがよくわかる。\n\n調整前に正しい結果を出す版を保存し、計測時には起動と計測自体の費用も考慮する。 最適化の前に実際の時間の使われ方を調べます。ある例ではループを十倍速くしても、そこで待機していたため全体は速くなりませんでした。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "25": {
+      "chapterTitle": "21장 · 동료가 입을 열기도 전에",
+      "keySentences": [
+        "동료에게 조사 과정을 설명하다가 빠진 가능성을 발견할 수 있다.",
+        "정식 검사는 사전 읽기, 문제 기록, 수정 후 확인을 포함한다.",
+        "초판은 여러 검토를 거쳤지만 2판 준비 때 수백 건이 더 발견됐다."
+      ],
+      "keywords": [
+        "협업",
+        "짝 프로그래밍",
+        "정식 검사",
+        "풀어 말하기",
+        "후속 확인"
+      ],
+      "inspectionQuestions": [
+        "키보드를 잡지 않은 사람은 무슨 일을 할까?",
+        "십 년 넘게 읽힌 초판에서 어떻게 지적할 곳이 수백 군데나 더 나왔을까?"
+      ],
+      "aiNarrative": "도움을 청하러 동료 자리로 가서 해 본 일을 빠짐없이 설명한다. 상대가 입을 열기도 전에 아차, 아직 안 해 본 게 생각난다. 짝을 지어 코드를 쓸 때 상대가 맡을 일은 들어 주는 데서 더 나아간다. 키보드에서 손을 뗀 사람이 다음 설계와 빠뜨린 테스트를 생각할 수 있다. 두 사람 모두 화면의 글자를 읽을 수 있어야 한다.\n\n정식 검사에는 한 가지 장치가 더 있다. 각자 미리 읽고 회의에서는 작성자 말고 다른 사람이 분기마다 하는 일을 설명한다. 문제가 보이면 적어 두고, 진행자는 고친 뒤 어떻게 확인할지도 챙긴다.\n\n이 책도 같은 과정을 거쳤다. 초판은 장마다 서랍에 한두 주 묵혔다 다시 읽고 동료와 편집자에게도 보였다. 십여 년간 독자가 보낸 수정 의견도 200개쯤 됐다. 2판을 준비하며 서너 명씩 한 조가 되어 초판을 다시 살피자 수백 건이 더 나왔다.\n\n미완성 작업의 검사는 문제를 찾기 위한 것이다. 발견된 결함을 작성자의 성과 평가에 그대로 쓰면 솔직한 토론이 어려워질 수 있다. 공식 검토에서는 각자 미리 준비하고 발견 사항을 기록한 뒤 수정도 확인합니다. 회의에서는 문제를 찾고 자세한 해결책은 따로 논의할 수 있습니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "26": {
+      "chapterTitle": "22장 · 급여 계산을 열 번째 시험하는 이유",
+      "keySentences": [
+        "여섯 가지 출발점은 반복문, 분기와 논리곱을 세어 얻었다.",
+        "모든 줄을 실행해도 대입과 사용의 조합을 놓칠 수 있다.",
+        "한도 위아래를 시험해도 정확히 같은 값은 따로 시험해야 한다."
+      ],
+      "keywords": [
+        "개발자 테스트",
+        "제어 흐름",
+        "데이터 흐름",
+        "경곗값",
+        "동등 분할"
+      ],
+      "inspectionQuestions": [
+        "여섯 가지로 주요 분기를 거쳐도 금액이 지나갈 어떤 길이 남을까?",
+        "상한보다 하나 적은 값과 하나 큰 값을 시험했는데도 딱 맞는 값이 필요할까?"
+      ],
+      "aiNarrative": "급여 계산에서 대표적인 경우들을 먼저 살핀다. 보통의 급여 지급도 있고 한 명도 없는 경우, 이미 한도에 닿은 직원, 가입을 원하지 않거나 원해도 자격이 없는 직원도 있다. 매코널은 1부터 시작해 반복문 하나와 판단 세 곳, 논리곱 하나를 보태 여섯 가지 출발점을 잡는다.\n\n이번엔 돈을 따라가자. 회사 부담금이 처음 잡아 둔 금액 그대로인가, 중간에 다시 정했는가? 그 값을 처음 쓰는 곳은 개인 납입금 계산일까, 실수령액 계산일까? 값이 정해진 자리와 처음 쓰인 자리를 이어 보니 시험할 게 세 가지 더 생겼다.\n\n열 번째는 유난히 얌전한 수의 차례다. 한도보다 하나 적은 값도 하나 큰 값도 해 봤는데 아무도 딱 한도에 서지 않았다. 작다는 부등호에 등호를 잘못 붙여도 앞선 아홉 번은 통과했을 수 있다. 열일곱 가지까지 늘어나자 너무 평범해 잊기 쉬운 급여도 드디어 차례가 온다. 테스트는 오류를 발견하고 디버깅은 원인을 추적합니다. 저자는 회귀 테스트를 남기고 테스트 데이터 자체의 실수도 확인하라고 권합니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "30": {
+      "chapterTitle": "25장 · 열 배 빨라졌는데 기다리는 시간은 그대로",
+      "keySentences": [
+        "시간을 많이 쓰는 곳과 사용자를 기다리게 하는 곳은 다를 수 있다.",
+        "조정하기 전에 정확한 결과가 나오는 버전을 보관한다.",
+        "시작하는 데 걸리는 시간과 측정 자체의 수고도 계산에 넣어야 한다."
+      ],
+      "keywords": [
+        "성능 목표",
+        "측정",
+        "병목",
+        "입출력",
+        "측정 비용"
+      ],
+      "inspectionQuestions": [
+        "시간을 절반이나 잡아먹는 반복문을 열 배 빠르게 했는데 왜 소용없었을까?",
+        "매주 사진을 쉰 장 이상 고른다면 어느 단계부터 덜어 내고 싶을까?"
+      ],
+      "aiNarrative": "매코널이 매주 다루는 사진은 적어도 쉰 장이다. 프로그램에는 한 화면에 여섯 장씩 나오고 하나하나 골라야 했다. 카드 리더를 쓰고 파일 관리 창에서 모두 선택하면 한 번에 끌어다 놓을 수 있다. 사진 한 장을 옮기는 시간이 똑같아도 손가락은 한결 편하다.\n\n어느 팀은 프로그램이 쓰는 시간의 절반을 잡아먹는 반복문을 찾았다. 열 배로 빠르게 만들면 눈에 띄겠지 싶다. 하필 그때 시스템은 기다리는 중이었다. 기다리는 동안 몇 바퀴 더 돈다고 기다리던 일이 일찍 벌어지진 않는다.\n\n그림 한 장에 45분이나 걸리는 프로그램을 두고는 전부 어셈블리어로 다시 쓰자는 말이 나왔다. 저자는 하루를 들여 느린 곳을 찾고 몇 군데 손봐 30초 안으로 줄였다. 1초 남짓으로 줄어든 때는 몇 달 뒤 제품이 나올 무렵이다. 두 기록을 구분하면 첫날 해낸 일이 또렷해진다.\n\n성능을 손보기 전에는 올바른 결과가 나오는 버전을 보관하고, 시간을 잴 때 시작과 측정 자체의 비용도 고려한다. 최적화하기 전에 실제로 시간이 어디에 쓰이는지 살펴야 합니다. 한 예에서는 루프를 열 배 빠르게 해도 그동안 시스템이 대기 중이어서 전체 속도는 나아지지 않았습니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "25": {
+      "chapterTitle": "अध्याय 21 · साथी के बोलने से पहले",
+      "keySentences": [
+        "जाँच का क्रम किसी साथी को बताने से छूटी संभावना खुद दिख सकती है।",
+        "औपचारिक निरीक्षण में पहले पढ़ना, समस्या दर्ज करना और सुधार की जाँच शामिल है।",
+        "कई दौर की समीक्षा के बाद भी दूसरे संस्करण की तैयारी में सैकड़ों समस्याएँ मिलीं।"
+      ],
+      "keywords": [
+        "साझा काम",
+        "जोड़ी में प्रोग्रामिंग",
+        "औपचारिक निरीक्षण",
+        "अपने शब्दों में बताना",
+        "दोबारा जाँच"
+      ],
+      "inspectionQuestions": [
+        "जिसके हाथ में कीबोर्ड नहीं है वह क्या सोचे?",
+        "दस साल से ज़्यादा पढ़े गए पहले संस्करण में सैकड़ों नई बातें कैसे पकड़ में आईं?"
+      ],
+      "aiNarrative": "साथी की मेज़ पर मदद माँगने गए। जो कुछ आज़माया, सिलसिले से बताने लगे। सामने वाले के बोलने से पहले ख़ुद याद आया कि एक रास्ता अभी बाक़ी है। जोड़ी में लिखते वक़्त साथी के पास सुनने से आगे भी काम है। कीबोर्ड से हाथ हटे तो अगला डिज़ाइन और छूटे परीक्षण सोच सकता है। दोनों साथियों का स्क्रीन पर लिखा पढ़ पाना ज़रूरी है।\n\nऔपचारिक निरीक्षण में एक और बात है। सब पहले अपने आप पढ़ते हैं। बैठक में लेखक के अलावा कोई हर शाखा का मतलब बताता है। गड़बड़ी लिख लेते हैं। संचालक देखता है कि सुधार के बाद जाँच कैसी हो।\n\nइस किताब ने भी यह इम्तिहान दिया। पहले संस्करण के अध्याय दराज़ में हफ़्ता-दो हफ़्ते रखकर फिर पढ़े गए। साथियों और संपादकों ने पढ़े। दस साल से ज़्यादा में क़रीब दो सौ सुधार पाठकों ने भेजे। दूसरे संस्करण की तैयारी में तीन-चार के दलों ने पहला संस्करण फिर जाँचा। सैकड़ों और निकले।\n\nअधूरे काम की जाँच का मकसद समस्या ढूँढ़ना है। मिले दोषों से सीधे लेखक का प्रदर्शन आँकेंगे तो खुलकर चर्चा करना मुश्किल हो सकता है। औपचारिक जाँच में सभी पहले अलग तैयारी करते हैं, समस्याएँ दर्ज करते हैं और सुधार की जाँच करते हैं। बैठक में समस्याएँ खोजी जाती हैं; समाधान पर अलग चर्चा हो सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "26": {
+      "chapterTitle": "अध्याय 22 · तनख़्वाह की दसवीं जाँच क्यों",
+      "keySentences": [
+        "छह शुरुआती मामलों का आधार लूप, निर्णय और लॉजिकल AND की गिनती है।",
+        "हर पंक्ति चलने पर भी मान तय होने और इस्तेमाल की कोई जोड़ी छूट सकती है।",
+        "हद के नीचे और ऊपर जाँचने के बाद ठीक बराबर मान भी अलग आजमाना चाहिए।"
+      ],
+      "keywords": [
+        "डेवलपर की जाँच",
+        "नियंत्रण का प्रवाह",
+        "डेटा का प्रवाह",
+        "सीमा के मान",
+        "समतुल्य वर्ग"
+      ],
+      "inspectionQuestions": [
+        "छह उदाहरण मुख्य शाखाओं से गुज़र गए, मगर रक़म के कौन से रास्ते बचे?",
+        "हद से एक नीचे और एक ऊपर देखा है तो ठीक बराबर भी क्यों जाँचें?"
+      ],
+      "aiNarrative": "पहले वेतन के कुछ प्रतिनिधि मामले लें। साधारण भुगतान भी है, एक भी कर्मचारी न होना भी। कोई अंशदान की हद पर पहुँच चुका है, कोई शामिल नहीं होना चाहता, कोई चाहकर भी पात्र नहीं। मैकॉनेल एक से शुरू करके लूप, तीन फ़ैसले और एक AND जोड़ते हैं। शुरुआत की छह जगहें मिल गईं।\n\nअब पैसे का पीछा करें। कंपनी के अंशदान में शुरुआती रक़म रही या बीच में फिर हिसाब हुआ? उसका पहला इस्तेमाल कर्मचारी की योजना में हुआ या हाथ में आने वाली तनख़्वाह निकालने में? जहाँ मान तय हुआ उसे पहले इस्तेमाल से जोड़ें तो तीन और जाँचें मिलीं।\n\nदसवीं बारी बहुत ही सीधे-सादे अंक की है। हद से एक नीचे भी आज़माया और एक ऊपर भी। ठीक हद पर कोई खड़ा ही नहीं हुआ। ‘इससे कम’ की जगह ‘इससे कम या बराबर’ लिख दिया हो तो पहली नौ बार पता भी न चले। सूची सत्रह तक पहुँचते हुए तनख़्वाह के कुछ इतने आम मामले भी आ गए कि अक्सर उन पर ध्यान ही नहीं जाता। परीक्षण गलती खोजता है और डिबगिंग उसका कारण तलाशती है। लेखक पुराने परीक्षण दोबारा चलाने के लिए रखने और परीक्षण डेटा की भी जाँच करने को कहते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "30": {
+      "chapterTitle": "अध्याय 25 · दस गुनी रफ़्तार, उतना ही इंतज़ार",
+      "keySentences": [
+        "जहाँ बहुत समय लगता है वहाँ उपयोगकर्ता का काम ज़रूर ही रुका हो, ऐसा नहीं।",
+        "रफ़्तार बढ़ाने से पहले सही जवाब देने वाला संस्करण सहेजते हैं।",
+        "शुरू करने और घड़ी पढ़ने में भी वक़्त जाता है।"
+      ],
+      "keywords": [
+        "रफ़्तार का लक्ष्य",
+        "माप",
+        "रुकावट",
+        "इनपुट और आउटपुट",
+        "समय नापने का ख़र्च"
+      ],
+      "inspectionQuestions": [
+        "आधा वक़्त खाने वाला लूप दस गुना तेज़ हुआ तो भी क्या नहीं बदला?",
+        "हर हफ़्ते कम से कम पचास तस्वीरें चुननी हों तो कौन सा क़दम हटाना चाहेंगे?"
+      ],
+      "aiNarrative": "मैकॉनेल के पास हर हफ़्ते कम से कम पचास तस्वीरें होती थीं। स्क्रीन पर छह आतीं। एक-एक करके चुननी पड़तीं। कार्ड रीडर लगाया, फ़ाइलों की खिड़की में सब चुनीं और एक साथ खींचकर रख दीं। प्रति तस्वीर भेजने का समय ज़रा न घटा हो तो भी उँगलियों को आराम मिला।\n\nकिसी और टीम को एक लूप मिला जो प्रोग्राम का आधा वक़्त खाता था। दस गुना तेज़ किया तो फ़र्क़ तो दिखेगा? उस वक़्त सिस्टम ख़ाली बैठा इंतज़ार कर रहा था। बीच में कुछ चक्कर और काट लेने से जिसका इंतज़ार था वह जल्दी नहीं आया।\n\nएक चित्र बनने में पैंतालीस मिनट लगते थे। किसी ने सब असेंबली भाषा में फिर लिखने को कहा। लेखक ने एक दिन लगाकर रुकावट खोजी और चंद बदलावों से तीस सेकंड के अंदर ले आए। एक सेकंड से थोड़ा ऊपर का वक़्त महीनों बाद, उत्पाद निकलते समय मिला। दोनों को अलग रखें तो पहले दिन का काम साफ़ दिखेगा।\n\nसुधार से पहले सही नतीजा देने वाला संस्करण सहेजें। समय मापते हुए शुरुआत और मापने की प्रक्रिया की अपनी लागत भी ध्यान में रखें। सुधार से पहले पता लगाएँ कि समय सचमुच कहाँ खर्च हो रहा है। एक उदाहरण में लूप दस गुना तेज़ करने पर भी कुल गति नहीं बढ़ी, क्योंकि उस दौरान सिस्टम खाली इंतज़ार कर रहा था।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

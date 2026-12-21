@@ -15,11 +15,11 @@
   "chapters": [
     {
       "chapterTitle": "Preface: Find a route through the book",
-      "aiNarrative": "Flip to Appendix A. There's a small compiler front end written in Java. If you'd like to build one, start with its much shorter cousin in Chapter 2. Come back when you can tell where a name gets registered and where a jump gets emitted. The pieces spread across all those Java packages will fit together quite nicely.\n\nAlready comfortable translating a program into intermediate code? Take a second look at the instructions. Which ones could go, and which of the survivors could run together? The authors take that question from data flow to instruction-level parallelism, locality and analysis across procedures. You can also follow a function call out to the heap and into garbage collection.\n\nThe suggested courses leave room to choose. Try a small exercise before diving into the references. When a result hinges on C, Java or a particular processor, check which assumptions belong to that classroom in 2007.",
+      "aiNarrative": "An assignment enters the compiler as a stream of characters. The front end identifies names and symbols, builds a structure and checks types. It then represents the computation in intermediate code.\n\nWhich calculations can disappear, and which instructions can run together? The answer depends on data dependencies, side effects and the target machine, not merely on whether two expressions look alike.\n\nFunction calls, heap objects and garbage collection carry the story into runtime. The book’s C, Java and processor examples reflect conditions from 2007, so their assumptions matter when applying them.",
       "keySentences": [
-        "The little translator in Chapter 2 makes a useful companion to the full front end in Appendix A.",
-        "The second edition gives garbage collection and the demands of modern processors room of their own.",
-        "A worked exercise can settle a question about a calculation. The references can tell you where the method came from."
+        "The front end recognizes program structure, resolves names and checks types.",
+        "Optimization and code generation depend on the target and observable program behavior.",
+        "Garbage collection, parallel execution and interprocedural analysis each involve tradeoffs."
       ],
       "keywords": [
         "Second edition",
@@ -29,15 +29,15 @@
         "Appendix A"
       ],
       "inspectionQuestions": [
-        "Which chapters would help you explain the code generated for an assignment?",
-        "If you already have a parser, what could the same assignment teach you about optimization?"
+        "How does a compiler turn an assignment into steps a machine can execute?",
+        "What conditions determine whether an optimization is safe?"
       ],
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 1: Introduction",
-      "aiNarrative": "In position = initial + rate * 60, the plus sign gets there first. A scanner picks out the names, operators and number. The parser puts the product underneath the addition. By the time the addition needs its right operand, the multiplication will have supplied it. A look at the symbol table tells the semantic analyzer whether 60 needs converting.\n\nCompare the intermediate and target code. A constant conversion is easy to do in advance. Two identical reads take more thought. Could a pointer have written to the same location in between? Zoom out and you can place preprocessing, assembly and linking in the picture, too, and see what interpreters and just-in-time compilers leave until run time.\n\nTry the C example. Substitute x+1 for a and find the x in scope at each use. The calls to b() and c() print 2 and 3. The text drops the extra one. You can settle this by looking at the declarations on the page, without walking back up the call stack.",
+      "aiNarrative": "In position = initial + rate * 60, the plus sign gets there first. A scanner picks out the names, operators and number. The parser puts the product underneath the addition. By the time the addition needs its right operand, the multiplication will have supplied it. A look at the symbol table tells the semantic analyzer whether 60 needs converting.\n\nCompare the intermediate and target code. A constant conversion is easy to do in advance. Two identical reads take more thought. Could a pointer have written to the same location in between? Zoom out and you can place preprocessing, assembly and linking in the picture, too, and see what interpreters and just-in-time compilers leave until run time.\n\nTry the C example. Substitute x+1 for a and find the x in scope at each use. The calls to b() and c() print 2 and 3. The text drops the extra one. You can settle this by looking at the relevant declarations, without walking back up the call stack.",
       "keySentences": [
         "The symbol table ties uses of a name to its declaration.",
         "A compiler can convert a constant ahead of time. Combining two loads may take proof that memory hasn't changed.",
@@ -81,7 +81,7 @@
     },
     {
       "chapterTitle": "Chapter 3: Lexical Analysis",
-      "aiNarrative": "The scanner has read if. There's a perfectly good keyword rule that fits. One more peek turns up an x. Under the book's identifier rule, ifx is a longer match and all three characters go out together. Buffering, lookahead and retraction buy the scanner time to make that decision.\n\nWalk through Figure 3.13 twice. Given >=, state 7 returns GE. Given a greater-than sign followed by a space, state 8 backs up one character and returns GT. The nearby prose gives state 8 the wrong job. Trust the arrows here.\n\nHow do you get a recognizer from a regular expression? One route builds an NFA and turns sets of its possible states into single DFA states. Another works straight from the expression tree. Either way, you can then minimize the DFA. Backreferences in some libraries go beyond this classical model, and the Unicode counts and tool timings date from the book's era.",
+      "aiNarrative": "The scanner has read if. There's a perfectly good keyword rule that fits. One more peek turns up an x. Under the book's identifier rule, ifx is a longer match and all three characters go out together. Buffering, lookahead and retraction buy the scanner time to make that decision.\n\nFor >=, the scanner returns GE. If a space follows >, it returns GT and puts the extra character back so the next scan can handle it.\n\nHow do you get a recognizer from a regular expression? One route builds an NFA and turns sets of its possible states into single DFA states. Another works straight from the expression tree. Either way, you can then minimize the DFA. Backreferences in some libraries go beyond this classical model, and the Unicode counts and tool timings date from the book's era.",
       "keySentences": [
         "A lexeme is the actual text. A token classifies it and can carry a link to a symbol-table entry.",
         "Lex takes the longest match first and breaks ties by rule order.",
@@ -96,7 +96,7 @@
       ],
       "inspectionQuestions": [
         "How does the x in ifx change the fate of the first two letters?",
-        "In Figure 3.13, which state gives back a space read just after >?"
+        "Why must the scanner give back a space read immediately after >?"
       ],
       "estimatedMinutes": 18,
       "structure": []
@@ -213,7 +213,7 @@
     },
     {
       "chapterTitle": "Chapter 9: Machine-Independent Optimizations",
-      "aiNarrative": "On one path x is 2 and y is 3. On the other they're the other way around. You'd happily write z=x+y=5. Give constant propagation a single slot for each variable at the join, though, and there's no definite value to put in either slot. The relationship between them has slipped away.\n\nTake that small disappointment back to the opening quicksort. What evidence would justify sharing a calculation, propagating a copy or deleting dead code? At a join, reaching definitions take a union and available expressions take an intersection. Semilattices and transfer functions make those choices precise enough to repeat over a flow graph.\n\nDominators help identify natural loops. Induction variables, partial redundancy elimination and region analysis draw your eye to larger stretches of code. Pay particular attention to the path around a loop. Hoist a division above the test and the program could raise an exception on a path that never used to divide at all.",
+      "aiNarrative": "On one path x is 2 and y is 3. On the other they're the other way around. You'd happily write z=x+y=5. Give constant propagation a single slot for each variable at the join, though, and there's no definite value to put in either slot. The relationship between them has slipped away.\n\nConsider quicksort as an example. What evidence would justify sharing a calculation, propagating a copy or deleting dead code? At a join, reaching definitions take a union and available expressions take an intersection. Semilattices and transfer functions make those choices precise enough to repeat over a flow graph.\n\nDominators help identify natural loops. Induction variables, partial redundancy elimination and region analysis draw your eye to larger stretches of code. Pay particular attention to the path around a loop. Hoist a division above the test and the program could raise an exception on a path that never used to divide at all.",
       "keySentences": [
         "A definition needs just one path to reach a point. An available expression needs evidence from every relevant path.",
         "At a fixed point another pass under the same rules won't change the answer.",
@@ -235,7 +235,7 @@
     },
     {
       "chapterTitle": "Chapter 10: Instruction-Level Parallelism",
-      "aiNarrative": "While the multiply in D[i]=A[i]*B[i]+c is under way, the next iteration could already be reading its inputs, provided the memory accesses don't interfere and the machine has resources to spare. A list scheduler has to watch the critical path. Keeping several iterations' values alive can make registers scarce.\n\nUnroll a loop and you can interleave instructions from different iterations. A software pipeline fills in the prolog, starts fresh iterations at regular intervals in steady state and finishes outstanding work in the epilog. When speculating across a branch, check each path for compensation code, exceptions and visible effects.\n\nNow trace A[i] in the summation loop in Example 10.16. Both schedules in Figure 10.23 add R4, labeled b, to the sum. Even with the right register, check that the next iteration hasn't overwritten the element. For cycle counts, remember which figures belong to the book's Itanium example.",
+      "aiNarrative": "While the multiply in D[i]=A[i]*B[i]+c is under way, the next iteration could already be reading its inputs, provided the memory accesses don't interfere and the machine has resources to spare. A list scheduler has to watch the critical path. Keeping several iterations' values alive can make registers scarce.\n\nUnroll a loop and you can interleave instructions from different iterations. A software pipeline fills in the prolog, starts fresh iterations at regular intervals in steady state and finishes outstanding work in the epilog. When speculating across a branch, check each path for compensation code, exceptions and visible effects.\n\nIn a summation loop, each iteration must add its own A[i], not the multiplier b. Even after choosing the right register, the scheduler must keep that value from being overwritten before use. The Itanium cycle counts apply to the book’s specific example.",
       "keySentences": [
         "Renaming can remove certain anti- and output dependences. A consumer still needs its producer's result.",
         "Resources and loop-carried dependences both set limits on how often iterations can start.",
@@ -250,14 +250,14 @@
       ],
       "inspectionQuestions": [
         "Can the next iteration read A[i+1] before the current one writes D[i]?",
-        "In Figure 10.23, does the sum receive an array element or the multiplier b?"
+        "In a summation loop, why must the value added be A[i] rather than the multiplier b?"
       ],
       "estimatedMinutes": 18,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 11: Optimizing for Parallelism and Locality",
-      "aiNarrative": "Start with the numbers 1 through 9. Connect each to the next. Nine iterations give eight immediate-predecessor pairs. The book accidentally includes the upper limit 10. Now try 2x=1. Its real solution falls neatly between two integers. Fourier–Motzkin projection over the reals leaves divisibility and integer bounds to check.\n\nWith matrix multiplication, three loops fill out a grid in space. Affine subscripts tell you which elements each point touches. Swap two loops or work in small blocks and you may revisit an element while it's still in cache. Check read and write order, partial blocks at the edges and the order of floating-point sums.\n\nSpace partitions say who does the work, time partitions when. Tighter waves can mean more synchronization, and distributed memory adds communication costs. The block indices in Figure 11.55(b) don't add up. Use the earlier matrix product to check the limits before trusting a timing.",
+      "aiNarrative": "Start with the numbers 1 through 9. Connect each to the next. Nine iterations give eight immediate-predecessor pairs. The book accidentally includes the upper limit 10. Now try 2x=1. Its real solution falls neatly between two integers. Fourier–Motzkin projection over the reals leaves divisibility and integer bounds to check.\n\nWith matrix multiplication, three loops fill out a grid in space. Affine subscripts tell you which elements each point touches. Swap two loops or work in small blocks and you may revisit an element while it's still in cache. Check read and write order, partial blocks at the edges and the order of floating-point sums.\n\nSpace partitions say who does the work, time partitions when. Tighter waves can mean more synchronization, and distributed memory adds communication costs. Check the start and end of each block before measuring its performance.",
       "keySentences": [
         "One inner step of matrix multiplication occupies a point in a three-dimensional iteration space.",
         "Independent work in a wave can run together. Successive waves still need coordination.",
@@ -301,11 +301,11 @@
     },
     {
       "chapterTitle": "Appendix A: A Complete Front End",
-      "aiNarrative": "The little language in Appendix A has declarations, assignments, conditionals and loops. Pick an array name and follow it through the Java packages. The scanner recognizes an identifier. The parser looks for its declaration in the current block's environment. Later, when it's time to compute an address, the element type supplies a width.\n\nFollow the loop condition next. A Boolean expression can emit jumps straight to labels, skipping its right half when the result is settled. At a break you need the exit of the nearest enclosing loop. The walk feels different when each kind of node owns some of the work you'd otherwise look for in a separate compiler pass.\n\nFinally, leave off a closing parenthesis and end the input there. Does the scanner notice the end? Can the parser tell you what's missing? The authors also point out that some type conversions never get emitted. A working path through the front end leaves a few fine exercises on either side.",
+      "aiNarrative": "A teaching front end written in Java supports declarations, assignments, conditionals and loops. After the scanner recognizes an array name, the parser starts looking for its declaration in the current block. The element type supplies the width used to calculate its address.\n\nA Boolean condition can generate jumps directly. Short-circuit evaluation can skip the right operand once the result is known, while a break in an inner loop must lead to that loop’s exit.\n\nThe example also exposes work left for a production front end. Its handling of unexpected end of input is incomplete, and the authors note that some type conversions do not generate code.",
       "keySentences": [
         "The parser builds nodes that can check types and emit three-address code.",
         "An index counts elements. Multiplying by element width gives the byte offset in a flat one-dimensional array.",
-        "An unexpected end of input is a revealing test of a teaching compiler's diagnostics."
+        "The teaching front end has limitations around end of input and some type conversions."
       ],
       "keywords": [
         "Java front end",
@@ -323,7 +323,7 @@
     },
     {
       "chapterTitle": "Appendix B: Finding Linearly Independent Solutions",
-      "aiNarrative": "Suppose you've found two sets of coefficients for the schedule in Chapter 11. Both pass every inequality. Look a little closer and every entry in the second row is twice the one above it. Both rows pick out the same direction in iteration space. Appendix B is looking for a linearly independent set of solutions.\n\nFollow the pseudocode with a tiny matrix and keep a copy of the original constraints handy. Find a pivot, work on rows and columns, and stop each time you construct another candidate. How does it look in the original coordinates? Does it still satisfy the inequalities? Could you build it from the rows already in hand?\n\nBack in the loop, even a good choice of directions leaves a question about the points between the new bounds. Are any of them integers with the remainder required by the stride? Turn back to the grid in Chapter 11 and see what each row of the matrix buys you.",
+      "aiNarrative": "Suppose you've found two sets of coefficients for the schedule in Chapter 11. Both pass every inequality. Look a little closer and every entry in the second row is twice the one above it. Both rows pick out the same direction in iteration space. Appendix B is looking for a linearly independent set of solutions.\n\nFollow the pseudocode with a tiny matrix and keep a copy of the original constraints handy. Find a pivot, work on rows and columns, and stop each time you construct another candidate. How does it look in the original coordinates? Does it still satisfy the inequalities? Could you build it from the rows already in hand?\n\nChoosing independent directions is only part of the job: the transformed loop must still visit the right points. The constraint 2i = 1 has the real solution i = 1/2, for example, but no solution when the loop index must be an integer. When bounds are rewritten, rounding and the remainder required by a stride can therefore matter; a loop that looks feasible over the reals may otherwise add or miss iterations.",
       "keySentences": [
         "Feasibility and independence call for separate checks.",
         "With solution vectors as rows, rank counts the independent directions.",

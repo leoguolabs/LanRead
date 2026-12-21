@@ -4,7 +4,7 @@
   "title": "Coders at Work",
   "language": "en",
   "edition": "Peter Seibel, Coders at Work, Apress (2009), electronic ISBN 9781430219491",
-  "summary": "One programmer designs TeX on paper before touching a machine. Another wants to see a small result on the screen as soon as possible. In Peter Seibel’s conversations with fifteen programmers, these habits sit alongside disagreements about concurrency, languages and what makes code understandable.\n\nThe interviews follow concrete work: LiveJournal’s growth, elusive faults in the early ARPANET, and the effort to turn compiler theory into working software. The subjects also discuss mistakes, exhaustion and colleagues who changed their minds.\n\nThere is no single recipe for every project here. Read each opinion alongside the conditions that shaped it, and keep the interview period in mind when the speakers assess tools or predict the future.",
+  "summary": "Faced with unfamiliar code, one programmer may run it early, another may think about the interface first, and another may prefer working on paper. In Coders at Work, Peter Seibel interviews fifteen programmers across generations and fields about learning, design, and debugging.\n\nReviewer Russ Allbery notes that similar questions lead to very different answers. Joshua Bloch emphasizes understanding an API’s users; Bernie Cosell recalls sometimes rewriting code he found hard to understand. That choice has costs too: in the interview, Cosell acknowledges that a rewrite can introduce mistakes. His experience is not a universal prescription.\n\nAllbery finds the conversations inspiring in their appetite for learning and experimentation, though he cautions that some interviews assume technical background. He also enjoys the stories and software history, while finding the index frustrating.\n\nAdapted from Russ Allbery’s review of Coders at Work (February 27, 2010), with the rewrite caveat added from the book’s existing reading record: https://www.eyrie.org/~eagle/reviews/books/1-4302-1948-3.html",
   "keyPoints": [
     "Connect design decisions to the constraints of actual projects.",
     "Compare disagreements about testing, rewrites and language design.",
@@ -69,7 +69,7 @@
         "A rewrite can discard history that existing code never explains.",
         "His standards arguments belong to a particular period in JavaScript’s development."
       ],
-      "aiNarrative": "In Crockford’s code-reading sessions, the author explains the program line by line while colleagues identify what they cannot follow. The conversation needs trust. The aim is to understand the code, not to catch someone out.\n\nHe changes indentation and names while studying unfamiliar code. He also recognizes that a rewrite can throw away knowledge hidden in the old implementation. Looking back at Electric Communities, he wonders whether rebuilding Habitat and a distributed platform should have happened in stages.\n\nHe worries about putting insufficiently tested ideas into a language standard. Seibel asks whether a smaller standard can simply move complexity elsewhere. Crockford favors selecting approaches already tried in practice. Brendan Eich offers a different view later in the book.",
+      "aiNarrative": "In Crockford’s code-reading sessions, the author explains the program line by line while colleagues identify what they cannot follow. The conversation needs trust. The aim is to understand the code, not to catch someone out.\n\nHe changes indentation and names while studying unfamiliar code. He also recognizes that a rewrite can throw away knowledge hidden in the old implementation. Looking back at Electric Communities, he wonders whether rebuilding Habitat and a distributed platform should have happened in stages.\n\nHe worries about putting insufficiently tested ideas into a language standard. Seibel asks whether a smaller standard can simply move complexity elsewhere. Crockford favors selecting approaches already tried in practice. Brendan Eich takes a different view of language evolution and rejects Crockford’s speculation about participants’ motives.\n\nHe also recalls a Basic Four terminal that occasionally went blank. The device could read a linked list through DMA while the CPU was changing it. His account illustrates how individually sensible steps can conflict when they happen concurrently; it is his recollection of the investigation.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -105,7 +105,7 @@
         "What can a stress test reveal about assumptions deep in a system?"
       ],
       "keySentences": [
-        "Start by learning what users need to do, then try an interface draft.",
+        "Bloch begins by learning what users need to do, then tries an interface draft.",
         "A concise interface still needs precise documentation.",
         "Concurrency tests can expose faults deep below the application."
       ],
@@ -129,7 +129,7 @@
         "Documentation can explain intent and feed back into code.",
         "Armstrong says message passing is not a universal solution to concurrency."
       ],
-      "aiNarrative": "Armstrong and colleagues built an early telecommunications prototype and measured a large performance shortfall. They did more than debate the result. Armstrong, Robert Virding and Mike Williams reworked the compiler and virtual machine.\n\nHe likes to draw, ask colleagues and build small experiments around what he does not yet understand. During OTP’s early work, colleagues met frequently, wrote code and documentation, and brought what they learned back into the design.\n\nArmstrong favors independent processes that exchange messages, but he does not claim that the model solves every concurrency problem. He suggests that some image processing might be a poor fit for Erlang and admits he has not tried that example himself.",
+      "aiNarrative": "Armstrong and colleagues built an early telecommunications prototype and were told after measurement that it needed to be about seventy times faster. They did more than debate the result. Armstrong, Robert Virding and Mike Williams reworked the compiler and virtual machine.\n\nHe likes to draw, ask colleagues and build small experiments around what he does not yet understand. During OTP’s early work, colleagues met frequently, wrote code and documentation, and brought what they learned back into the design.\n\nArmstrong favors independent processes that exchange messages, but he does not claim that the model solves every concurrency problem. He suggests that some image processing might be a poor fit for Erlang and admits he has not tried that example himself.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -249,7 +249,7 @@
         "A reproducible failure can expose a hardware fault.",
         "A personal prototype and a production system have different completion criteria."
       ],
-      "aiNarrative": "After a small group discussed a file system, Thompson implemented it on a PDP-7. He wrote a shell and other programs to exercise it, then realized that an editor would give him the beginnings of an operating system.\n\nAn intermittent PDP-11 memory corruption was elusive until a program heavy in multiplication and division made crashes frequent. The team eventually inspected circuit diagrams and found a conflict between a peripheral and address translation. Reproduction made the investigation possible.\n\nHe favors simple algorithms and prints intermediate values, while calling this his own habit. On C and memory safety, Seibel presses the distinction between a crash and an exploitable overflow. Cosell later gives a sharply different assessment of the same language.",
+      "aiNarrative": "After a small group discussed a file system, Thompson implemented it on a PDP-7. He wrote a shell and other programs to exercise it, then realized that an editor would give him the beginnings of an operating system.\n\nAn intermittent PDP-11 memory corruption was elusive until a program heavy in multiplication and division made crashes frequent. The team eventually inspected circuit diagrams and found a conflict between a peripheral and address translation. Reproduction made the investigation possible.\n\nHe favors simple algorithms and prints intermediate values, while calling this his own habit. On C and memory safety, Seibel presses the distinction between a crash and an exploitable overflow. Cosell gives a sharply different assessment of the same language.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -309,7 +309,7 @@
         "A simple implementation can check an optimized one.",
         "Formal verification increases confidence while specifications and tools can also contain errors."
       ],
-      "aiNarrative": "Knuth’s first prime-factor program was about one hundred lines long and produced more than a hundred bugs for him to fix. Years later, he spent months designing the first TeX on paper before debugging it on a machine. Both experiences shaped his thinking about how programs are understood.\n\nLiterate programming lets him present explanation and code in the order that makes sense to a reader. For debugging, he also adds expensive consistency checks, such as recounting references, so a defect can appear before the final crash.\n\nHe wants to open and adapt software black boxes. Seibel points out that a fix to a shared library can benefit all its users and that handwritten binary search is easy to get wrong. Knuth accepts the point while maintaining the value of seeing inside a component when adaptation is needed.",
+      "aiNarrative": "Knuth recalled making more than a hundred corrections to an early prime-factor program. Years later, he spent months designing the first TeX on paper before debugging it on a machine. He recounts these experiences from different stages of his career.\n\nLiterate programming lets him present explanation and code in the order that makes sense to a reader. For debugging, he also adds expensive consistency checks, such as recounting references, so a defect can appear before the final crash.\n\nHe wants to open and adapt software black boxes. Seibel points out that a fix to a shared library can benefit all its users. Knuth also acknowledges that handwritten binary search is easy to get wrong, while maintaining the value of seeing inside a component when adaptation is needed.",
       "structure": [],
       "estimatedMinutes": 5
     }

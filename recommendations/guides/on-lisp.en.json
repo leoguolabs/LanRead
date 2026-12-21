@@ -162,7 +162,7 @@
         "How does a while macro insert a cat’s several actions into its loop?",
         "Why might a compiled caller still use an old macro definition?"
       ],
-      "aiNarrative": "While the cat is hungry, it stares, meows and rubs against your legs. The while macro assembles those actions into a loop before the resulting code runs. Backquote provides a template. A comma inserts a form, and comma-at splices in a sequence.\n\nTrace the arrows from the body of the call to the generated loop. You want three separate actions in the right place. What would happen if the list of three arrived there in one lump?\n\nWhen a macro misbehaves, look at what it produced. macroexpand-1 shows one step of expansion. Graham also reconstructs a do loop, explaining parallel assignment and why a generated label needs a fresh name.",
+      "aiNarrative": "While the cat is hungry, it stares, meows and rubs against your legs. Graham’s while macro assembles the test and these three actions into loop code: expansion produces an expression first, and running that expression performs the repeated actions later.\n\nBackquote supplies a code template, comma inserts one expression, and comma-at splices the expressions of a list into the surrounding form. In the cat example, splicing places staring, meowing and rubbing as three separate forms in the loop body. Inserting the whole list as one item would produce a different code structure.\n\nWhen a macro misbehaves, look at what it produced. macroexpand-1 shows one step of expansion. Graham also reconstructs a do loop, explaining parallel assignment and why a generated label needs a fresh name.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "If the attempt to take a lock signals an error and exits before the query even starts, which line still tries to give the lock back?",
         "Starting at (1 0 0), why does one loop print (2 0 2) next and the other (2 0 1)?"
       ],
-      "aiNarrative": "Set x to A. Print a little message, raise an error on purpose and wait for the prompt. What’s in x? B. If you’re hunting for an assignment somewhere past the line that failed, look up. An unwind-protect has already arranged a little job for the way out.\n\nAnother example follows. You might find the database example reassuring. Remember the old database, switch to another, acquire the lock and run a query. Even if the query fails halfway through, the cleanup will try to release the lock. What if acquiring it fails first? Trace both versions in Figure 11.4. Both reach release, empty-handed.\n\nNear the end of the chapter there’s another little test of timing. Write (1 0 0) on paper. Add one to the first number. The last number is supposed to copy the first. Do you copy the 2 you just wrote or the 1 on the previous line? One star in a loop’s name makes a difference by the second round.",
+      "aiNarrative": "Set x to A. Print a little message, raise an error on purpose and wait for the prompt. What’s in x? B. If you’re hunting for an assignment somewhere past the line that failed, look up. An unwind-protect has already arranged a little job for the way out.\n\nAnother example follows. You might find the database example reassuring. Remember the old database, switch to another, acquire the lock and run a query. Even if the query fails halfway through, the cleanup will try to release the lock. What if acquiring it fails first? Both versions reach release, empty-handed.\n\nNear the end of the chapter there’s another little test of timing. Write (1 0 0) on paper. Add one to the first number. The last number is supposed to copy the first. Do you copy the 2 you just wrote or the 1 on the previous line? One star in a loop’s name makes a difference by the second round.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -272,7 +272,7 @@
         "What happens if the place you update increments an index every time it is evaluated?",
         "Can a reader fetch from a database while updates go into a cache?"
       ],
-      "aiNarrative": "A town is divided into factions. When someone changes sides, a relationship table needs updating. The first toggle macro repeats its place expression. If finding that place increments an index, the index advances twice.\n\nThe fix starts with taking the place apart. Save the intermediate results in temporary variables so the read and the write agree on whom to update. The two operations can even go to different places underneath, a database for reads and a cache for writes.\n\nLook up get-setf-expansion in the current standard where the book uses the CLTL2-era get-setf-method. One more margin note from Graham’s errata concerns sortf. Count the pairs and you get n(n−1)/2 comparisons. The generated code grows quadratically.",
+      "aiNarrative": "A town is divided into factions. When someone changes sides, a relationship table needs updating. The first toggle macro repeats its place expression. If finding that place increments an index, the index advances twice.\n\nThe fix starts with taking the place apart. Save the intermediate results in temporary variables so the read and the write agree on whom to update. The two operations can even go to different places underneath, a database for reads and a cache for writes.\n\nThe book uses the CLTL2-era get-setf-method; the current standard uses get-setf-expansion. Graham’s errata also correct sortf. Count the pairs and you get n(n−1)/2 comparisons. The generated code grows quadratically.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -294,7 +294,7 @@
         "To find the third-largest cookie, must you sort the whole plate?",
         "When is a long optimization macro too costly to maintain?"
       ],
-      "aiNarrative": "To find the third-largest cookie, you can sort the plate or keep the three largest seen so far. Circle that three. When the desired rank is a small constant known at expansion time, a macro can generate code tailored to it.\n\nFor most-of, count the arguments at expansion time and you know how many votes it takes to win. The payoff comes later. As soon as the votes are in, some of those tests may never have to run.\n\nA Bezier-curve example precomputes coefficients for a fixed number of segments and inserts them into generated code. Less work on paper does not guarantee faster results on every modern machine. Compiler and workload matter.",
+      "aiNarrative": "To find the third-largest cookie, you can sort the plate or keep the three largest seen so far. When the desired rank is a small constant known at expansion time, a macro can generate code tailored to it.\n\nFor most-of, count the arguments at expansion time and you know how many votes it takes to win. The payoff comes later. As soon as the votes are in, some of those tests may never have to run.\n\nA Bezier-curve example precomputes coefficients for a fixed number of segments and inserts them into generated code. Less work on paper does not guarantee faster results on every modern machine. Compiler and workload matter.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -382,7 +382,7 @@
         "What would go wrong if the reader handed over just (2 3 4 5 6 7) for #[2 7]?",
         "How many levels of quotation do you get from two apostrophes? What happens to the inner q if you nest Graham’s ordinary macro instead?"
       ],
-      "aiNarrative": "A word has vanished from Figure 17.3. Type #[2 7] under Graham’s new rules and six integers come back, 2 through 7. Look a few lines up. Just before the reader handed that list over, it wrapped it in a form beginning with quote. Where did that go?\n\nTry leaving it out. The evaluator receives (2 3 4 5 6 7) and looks in the usual place for the name of a function. The number 2? Put quote back and the whole list comes through intact. What you saw at the prompt was already one step beyond the reader’s handiwork.\n\nNow let an ordinary macro called q do the quoting. Once, it works like an apostrophe. Twice? By the time the reader finishes with ''a, both apostrophes have done their work. Expand the outer q in (q (q a)) and you’ve just quoted the inner (q a). That second q is still sitting there, with nothing left to do.",
+      "aiNarrative": "Under Graham’s new rules, #[2 7] produces the six integers from 2 through 7. The reader hands the evaluator a form beginning with quote. What does that extra word do?\n\nTry leaving it out. The evaluator receives (2 3 4 5 6 7) and looks in the usual place for the name of a function. The number 2? Put quote back and the whole list comes through intact. What you saw at the prompt was already one step beyond the reader’s handiwork.\n\nNow let an ordinary macro called q do the quoting. Once, it works like an apostrophe. Twice? By the time the reader finishes with ''a, both apostrophes have done their work. Expand the outer q in (q (q a)) and you’ve just quoted the inner (q a). That second q is still sitting there, with nothing left to do.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -492,7 +492,7 @@
         "If each city has at most one winning candy box, must you inspect the rest after finding it?",
         "What answers could be lost if that assumption is false?"
       ],
-      "aiNarrative": "At a fork, choose appears to know which route will work. Underneath, continuations keep the alternatives on hand. When a path fails, fail sends the search back for another try. All that looking around still takes time.\n\nTrace a to b to c in the diagram. You’re back at a. A depth-first walk could go around forever and never try the route from a through d to e. Breadth-first search can give it a turn at the price of more paths to remember.\n\nA candy company needs to recover prize tokens that children might swallow. If each city has at most one winning box, you can skip the rest of that city after finding it. If a second one slipped in, that discarded branch may be exactly where it is.",
+      "aiNarrative": "At a fork, choose appears to know which route will work. Underneath, continuations keep the alternatives on hand. When a path fails, fail sends the search back for another try. All that looking around still takes time.\n\nA path from a to b to c can lead back to a. A depth-first walk could go around forever and never try the route from a through d to e. Breadth-first search can give it a turn at the price of more paths to remember.\n\nA candy company needs to recover prize tokens that children might swallow. If each city has at most one winning box, you can skip the rest of that city after finding it. If a second one slipped in, that discarded branch may be exactly where it is.",
       "estimatedMinutes": 6,
       "structure": []
     },
@@ -500,7 +500,7 @@
       "chapterTitle": "23. How many ways can a sentence be parsed?",
       "keySentences": [
         "A dictionary can offer a word a job that the sentence network has no use for in that particular spot.",
-        "The statement in Figure 23.12 uses LIKE as its verb. The command uses TIME.",
+        "The parser’s statement uses LIKE as its verb; its command uses TIME.",
         "Backtracking can try another available arc, but it can’t supply a missing one."
       ],
       "keywords": [
@@ -512,9 +512,9 @@
       ],
       "inspectionQuestions": [
         "If FLIES names insects both times, which two words take turns being verbs?",
-        "The dictionary accepts flies as a verb. Where in Figure 23.11 does the rest of the familiar reading get stuck?"
+        "The dictionary permits flies as a verb. Why does the parser still miss the familiar reading?"
       ],
-      "aiNarrative": "Give the little parser Time flies like an arrow. Out come two readings. Before you laugh at the second, find the one about the passage of time. Look closely at Figure 23.12. Both occurrences of FLIES have NOUN printed right beside them.\n\nIn the first tree there’s apparently a species of insect called a time fly. These creatures are fond of an arrow. In the next tree there’s a subject you can’t see in the original sentence. It’s you. You’re being told to get a stopwatch and time the flies that resemble an arrow.\n\nBut the dictionary does list flies as a verb. Run a finger along Figure 23.11. After a subject and a verb, you can finish the sentence or take a noun phrase as an object. You’ve got like an arrow left over, a prepositional phrase with nowhere to go. The parser can back up and try again all day. The most familiar reading needs a new route.",
+      "aiNarrative": "Give the little parser Time flies like an arrow. It produces two readings, neither the familiar statement about time passing. In both, FLIES is a noun.\n\nIn the first tree there’s apparently a species of insect called a time fly. These creatures are fond of an arrow. In the next tree there’s a subject you can’t see in the original sentence. It’s you. You’re being told to get a stopwatch and time the flies that resemble an arrow.\n\nThe dictionary also permits flies as a verb. But after subject and verb, this network can end the sentence or accept a noun phrase as object; the remaining prepositional phrase like an arrow has no route. Backtracking can retry existing routes, but cannot create the missing one.",
       "estimatedMinutes": 6,
       "structure": []
     },

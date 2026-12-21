@@ -14,6 +14,27 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Author’s Preface: Modeling Nature in Code",
+      "keySentences": [
+        "The preface presents practical simulation and programming rather than rigorous scientific research.",
+        "The author assumes basic programming and object-oriented experience.",
+        "A digital ecosystem can bring motion, behavior and adaptation together."
+      ],
+      "keywords": [
+        "simulation",
+        "Processing",
+        "digital ecosystem",
+        "object-oriented programming"
+      ],
+      "inspectionQuestions": [
+        "What programming problem does the author draw from a moving ball?",
+        "How can a digital ecosystem connect different models?"
+      ],
+      "aiNarrative": "A kicked football is pulled by gravity and pushed by wind. Daniel Shiffman uses examples like this to ask how code can model motion in an environment. His focus is on building visual programming examples, not claiming that simplified models are rigorous scientific studies.\n\nHe chooses Processing for the first edition but notes that the ideas are not tied to that environment. He assumes readers know basic programming and object-oriented concepts. Processing 2.0b6 is the historical context of this edition, not a guarantee that its code runs on current releases.\n\nHe proposes a continuing project: make a digital ecosystem for a science museum, with animated creatures that gradually gain rules for motion, behavior and adaptation. It gives the models a shared setting while leaving room for a reader’s own creative choices.\n\nThis unit adapts Daniel Shiffman’s [first-edition preface](https://github.com/nature-of-code/The-Nature-of-Code-archive/blob/64b8c978666f74382d45b7849ae28a31de6d3c7f/raw/chapters/00_5_preface.asc), licensed under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/); the content has been summarized.",
+      "estimatedMinutes": 10,
+      "structure": []
+    },
+    {
       "chapterTitle": "Introduction: Random Walks and Noise",
       "keywords": [
         "random walks",
@@ -29,7 +50,7 @@
         "A distribution determines which random outcomes are common or rare.",
         "Nearby samples of Perlin noise tend to change smoothly."
       ],
-      "aiNarrative": "Picture a dot in the middle of a window. It chooses a direction, takes a step, and leaves a crooked trail behind it. Shiffman uses that modest walker to revisit objects and methods, then asks a question that will follow us through the book: what rules should govern this little world?\n\nThe choices need not be equally likely. Give the walker a 40 percent chance of moving right and its path gains a bias. A normal distribution clusters values near an average; a second random number can decide whether a candidate is accepted, making some outcomes more common than others.\n\nPerlin noise gives movement a different rhythm because nearby samples are related. Using separate offsets for x and y keeps the coordinates from following the same sequence along a diagonal. Neither randomness nor noise chooses the design for you; each simply gives you another way to shape it.",
+      "aiNarrative": "Picture a dot in the middle of a window. It chooses a direction, takes a step, and leaves a crooked trail behind it. Shiffman uses that modest walker to revisit objects and methods, then asks: what rules should govern this little world?\n\nThe choices need not be equally likely. Give the walker a 40 percent chance of moving right and its path gains a bias. A normal distribution clusters values near an average; a second random number can decide whether a candidate is accepted, making some outcomes more common than others.\n\nPerlin noise gives movement a different rhythm because nearby samples are related. Using separate offsets for x and y keeps the coordinates from following the same sequence along a diagonal. Neither randomness nor noise chooses the design for you; each simply gives you another way to shape it.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -49,7 +70,7 @@
         "Velocity changes position. Acceleration changes velocity.",
         "A unit vector keeps direction while scaling controls magnitude."
       ],
-      "aiNarrative": "A bouncing ball has a position and a distance it travels each frame. Shiffman first handles horizontal and vertical values separately, then gathers them into vectors: add velocity to position and the ball moves. Reverse a component when it meets a boundary.\n\nVectors soon do more than tidy the code. Subtract the ball's position from the mouse position and the result points toward the mouse. Normalize that direction, then scale it to choose the strength of the acceleration. Length, components, and unit vectors give each step a geometric meaning.\n\nSet the ball after the cursor and it may rush straight past, turn, and rush back. It has been told to accelerate toward the target, but nobody taught it to slow down. That lively overshoot sets up the steering behaviors later in the book.",
+      "aiNarrative": "A bouncing ball has a position and a distance it travels each frame. Shiffman first handles horizontal and vertical values separately, then gathers them into vectors: add velocity to position and the ball moves. Reverse a component when it meets a boundary.\n\nVectors soon do more than tidy the code. Subtract the ball's position from the mouse position and the result points toward the mouse. When that direction is nonzero, normalize it and then scale it to choose the strength of the acceleration. If the ball and mouse coincide, the zero vector needs separate handling. Length, components, and unit vectors give each step a geometric meaning.\n\nSet the ball after the cursor and it may rush straight past, turn, and rush back. It has been told to accelerate toward the target, but nobody taught it to slow down. The overshoot reveals the difference between accelerating toward a target and slowing down near it.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -89,7 +110,7 @@
         "Sine and cosine provide a way to control periodic motion.",
         "Pendulum and spring examples use simplified restoring behavior."
       ],
-      "aiNarrative": "The moving bodies from earlier chapters can now turn as well as travel. Angular velocity changes an angle, while the direction of a velocity vector can tell an arrow which way to face.\n\nSine and cosine give the motion a steady rhythm. One point can sway back and forth; a row of points with different phases can form a wave. Amplitude sets the span of the movement, and period controls how long a cycle takes.\n\nA pendulum and a spring introduce restoring forces: move the body away from equilibrium and the model pulls it back. Damping gradually reduces the swing. The author cautions that connecting simple pendulums is not automatically a physically accurate double pendulum; with a spring, check the direction of the force when it is stretched or compressed.",
+      "aiNarrative": "A moving body can turn as well as travel. Angular velocity changes an angle, while the direction of a velocity vector can tell an arrow which way to face.\n\nSine and cosine give the motion a steady rhythm. One point can sway back and forth; a row of points with different phases can form a wave. Amplitude sets the span of the movement, and period controls how long a cycle takes.\n\nA pendulum and a spring introduce restoring forces: move the body away from equilibrium and the model pulls it back. Damping gradually reduces the swing. The author cautions that connecting simple pendulums is not automatically a physically accurate double pendulum; with a spring, check the direction of the force when it is stretched or compressed.",
       "structure": [],
       "estimatedMinutes": 5
     },

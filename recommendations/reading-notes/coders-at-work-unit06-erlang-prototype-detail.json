@@ -1,0 +1,27 @@
+{
+  "zh-Hans": {
+    "6": {
+      "aiNarrative": "Armstrong 和同事曾做出一个电信系统原型，测量后，同事估计它需要提速约七十倍才能满足要求。团队没有只靠争论决定方向，而是和 Robert Virding、Mike Williams 一起重做编译器与虚拟机。\n\n他习惯画图、找人讨论，并对拿不准的地方写小实验。OTP 初期，他与同事持续碰面：有人写代码，有人写文档，再把发现带回讨论。文档因此有机会说明代码为什么这样设计。\n\nArmstrong 喜欢用独立进程和消息处理并发，也承认这不是万能钥匙。他提到某些图像处理任务可能不适合 Erlang，同时坦率说自己没有亲自试过那个例子。"
+    }
+  },
+  "en": {
+    "6": {
+      "aiNarrative": "Armstrong and colleagues built an early telecommunications prototype and were told after measurement that it needed to be about seventy times faster. They did more than debate the result. Armstrong, Robert Virding and Mike Williams reworked the compiler and virtual machine.\n\nHe likes to draw, ask colleagues and build small experiments around what he does not yet understand. During OTP’s early work, colleagues met frequently, wrote code and documentation, and brought what they learned back into the design.\n\nArmstrong favors independent processes that exchange messages, but he does not claim that the model solves every concurrency problem. He suggests that some image processing might be a poor fit for Erlang and admits he has not tried that example himself."
+    }
+  },
+  "ja": {
+    "6": {
+      "aiNarrative": "Armstrong は図を描き、同僚に尋ね、不確かなところを小さな実験で試すと話します。疲れたまま書き続けると、後でやり直すこともあります。PostScript のプログラムで図を生成した経験も語り、部品の内部が複雑でも、それらを組み合わせるインタフェースは明快にできると考えます。\n\nErlang の初期プロトタイプを測ると、必要な速度にするには約70倍の高速化が要ると言われ、Robert Virding や Mike Williams らとコンパイラと仮想マシンを作り直しました。OTP でも仲間との日々の議論と文書へのフィードバックがありました。\n\n彼はメッセージ渡しを好みますが、それが並行処理のすべての問題を解くわけではないと明言します。小さなメッセージのコピーとロックの費用も、状況によって比較が変わります。"
+    }
+  },
+  "ko": {
+    "6": {
+      "aiNarrative": "조 암스트롱은 천공카드를 쓰던 시절, 반복해서 오래 기다리지 않으려고 하위 프로그램을 나누어 제출했다. 이후 통신 분야에서 동료들과 서로 배우며 Erlang을 발전시켰다.\n\n시제품을 측정하고 약 70배 빨라져야 한다는 평가를 받은 뒤 로버트 버딩, 마이크 윌리엄스와 컴파일러와 가상 머신을 다시 만들었다. 불확실한 부분은 그림을 그리고 동료에게 묻거나 작은 실험으로 확인했다. 피곤할 때 억지로 코딩하면 되돌아가야 한다는 경험도 말한다.\n\n그는 메시지 전달을 선호하지만 이것이 동시성의 만능 해결책은 아니라고 분명히 말한다. 작은 메시지 복사와 잠금의 비용 비교도 조건에 따라 달라진다."
+    }
+  },
+  "hi": {
+    "6": {
+      "aiNarrative": "जो आर्मस्ट्रॉन्ग को पंच कार्ड के दौर में परिणाम की प्रतीक्षा करनी पड़ती थी। उन्होंने उपप्रोग्राम अलग-अलग भेजकर काम आगे बढ़ाया। बाद में दूरसंचार टीम के साथ सीखते हुए Erlang विकसित किया।\n\nप्रोटोटाइप को मापने के बाद साथियों ने कहा कि उसे लगभग 70 गुना तेज़ होना होगा; इसके बाद उन्होंने रॉबर्ट वर्डिंग और माइक विलियम्स के साथ कंपाइलर और वर्चुअल मशीन दोबारा बनाए। अनिश्चित हिस्सों के लिए वे चित्र बनाते, सहकर्मी से पूछते और छोटा प्रयोग करते थे।\n\nथककर जबरन कोड लिखना दोबारा काम पैदा कर सकता है, वे कहते हैं। संदेश भेजने को प्राथमिकता देने के बावजूद वे स्पष्ट करते हैं कि यह समवर्ती समस्याओं की जादुई दवा नहीं है।"
+    }
+  }
+}

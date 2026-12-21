@@ -232,11 +232,11 @@
   },
   "readingUnits": 23,
   "guideHashes": {
-    "zh-Hans": "17ec95878d429b00b85757790affca592d4c9761a7f5ca5d00afe00e32e5a1d2",
-    "en": "71fc6c8face963375e09c2cac2485d64014a57aca5779da14ed043613b90ecd9",
-    "ja": "858f208abdd7464e01df59ffaf32ba3c63d954f8f1fe696437e4f144ff2d1574",
-    "ko": "0e71f95c8c1c5af266000b2c036a050970db13d130b7c10166e5fd3828277b3a",
-    "hi": "f2935a9a568d49b01db29d7aaaf9983b052d57d34efe4574bfc3c31d713f4e18"
+    "zh-Hans": "a57b0e6381814c8234a9393cef3af25ae66d572954b0d75155ae823aa978b185",
+    "en": "977e3c9bafe1a7a80001626c8a51a44262c86b8307c7608caa24e0cc3b651c7c",
+    "ja": "7d312426eeec003c6e2e36154cdbeb69f43daf9e2f94f85ea16f3276d9eff4f3",
+    "ko": "a8f28c986f53ad1a1d47c101f83c7a2d87187a0330888a2f82a3dde9001115f2",
+    "hi": "46e51607270d68640dfc51a515990dc5b89cb0154c56cbdf369db2dc59bd1888"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 115 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "publicationHistoryNote": "The publishedGuides entries preserve the earlier preview verification. guideHashes is the current local index. These edits have not been deployed.",
@@ -287,6 +287,9 @@
   "editorialUpdates": [
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Rephrased source code page length as the concise robot-game example. Local only.",
-    "2026-12-15: Rephrased source-page references while preserving the original examples. Local only."
-  ]
+    "2026-12-15: Rephrased source-page references while preserving the original examples. Local only.",
+    "2026-12-20: Rechecked 23 five-language units against prior reading notes, clarified examples and platform/security context, and recast many reader operations. Not all indirect second-person phrasing or questions were independently reviewed for style. Existing original summary remains pending replacement; no licensed comprehensive review found. Local API/hashes verified; source distribution authority, code execution and independent native-language review remain unverified; no remote deployment.",
+    "2026-12-21: Confirmed prior five-language review against existing complete text and comic reading notes, spot-checked examples and removed reader instructions found. Overview based on attributed Helmke and Hafner reviews. Validated 23 units and hashes via local API; code not executed."
+  ],
+  "completionStatus": "partial-whole-book-source-and-language-style-outstanding"
 }

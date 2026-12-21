@@ -1,0 +1,122 @@
+{
+  "zh-Hans": {
+    "7": {
+      "chapterTitle": "第5章 · 把图形子系统拆下来",
+      "keySentences": [
+        "设计过程中发现了新限制，可以回头改上层接口。",
+        "一个部件能为许多人所用，自己却只需了解很少几个邻居。",
+        "业务本身的复杂之处和写法带来的麻烦要分开看。"
+      ],
+      "keywords": [
+        "复杂性",
+        "子系统",
+        "抽象",
+        "封装",
+        "依赖关系"
+      ],
+      "inspectionQuestions": [
+        "六个子系统之间减少哪些依赖，才能更容易替换画图的部分？",
+        "用一扇门来讲抽象和封装，两者各管哪一件事？"
+      ],
+      "aiNarrative": "麦康奈尔用六个子系统说明耦合：如果每个部分都直接依赖许多其他部分，替换其中一个时就有许多连接需要处理。他把拆连接比作拔开装水的软管。减少依赖后，图形子系统只由用户界面调用，替换绘图部分时需要考虑的连接就少了。\n\n设计可以从系统逐层细化到子系统、类、数据、子程序以及子程序内部；深入细节时，也可能发现高层关系需要修改。例如工时卡可以已经填写完成，账单却还没有开出，不能假定两者总是同时存在。\n\n开一扇门用不着先弄懂木头的纤维，这是抽象给人省的心。封装再管一件事，别让外面的人把开门的动作偷偷做成非得靠木头才行。哪天换一扇别的材质的门，门口那个人照样知道该怎么办。\n\n麦康奈尔区分问题本身的复杂性与实现方式带来的复杂性。一个部件可以服务许多调用者，同时让自己只依赖少数其他部件。 设计不必靠争论猜胜负。作者还举了一个可丢弃的原型：先装入假数据，只测试数据库框架在约定条件下能否每秒处理一千笔，问题答完就可以丢掉。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "7": {
+      "chapterTitle": "Chapter 5 · Disconnecting the Graphics Subsystem",
+      "keySentences": [
+        "A discovery deep in a design can send you back to an earlier interface.",
+        "A widely used component can get by with very few acquaintances of its own.",
+        "Separate the difficulties of the job from those introduced by the implementation."
+      ],
+      "keywords": [
+        "complexity",
+        "subsystems",
+        "abstraction",
+        "encapsulation",
+        "dependencies"
+      ],
+      "inspectionQuestions": [
+        "How can reducing dependencies among six subsystems make graphics easier to replace?",
+        "What do abstraction and encapsulation each do for the person opening a door?"
+      ],
+      "aiNarrative": "McConnell uses six subsystems to illustrate coupling: if each depends directly on many others, replacing one means dealing with many connections. He likens disconnecting them to pulling apart water-filled hoses. Once only the user interface calls the graphics subsystem, replacing the drawing part involves fewer connections.\n\nA design can be examined at the system, subsystem, class, data and routine levels, down to the inside of a routine. Details may expose a mistaken high-level relationship: a timecard can be complete while its invoice has not yet been created, so the two should not automatically be assumed to coexist.\n\nThink about opening a door. Abstraction spares you a lesson in the grain of the wood. Encapsulation keeps you from getting attached to a way of opening it that depends on that particular wood. Someone can fit a door of another material and the person outside still knows what to do.\n\nMcConnell distinguishes complexity inherent in the problem from complexity introduced by an implementation. A useful component can serve many clients while depending on only a few others. Design need not be settled by argument alone. McConnell also describes a disposable prototype loaded with dummy data to answer a narrow question: can a database framework handle 1,000 transactions per second under the stated conditions? Once it answers, the prototype can be discarded.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "7": {
+      "chapterTitle": "第5章 · 描画のサブシステムを外してみる",
+      "keySentences": [
+        "細部でわかったことを上位のインターフェイスに反映できる。",
+        "大勢が使う部品でも、自分から頼る相手は少なくて済む。",
+        "仕事そのものに伴う難しさと作り方から来る難しさを分けて考える。"
+      ],
+      "keywords": [
+        "複雑さ",
+        "サブシステム",
+        "抽象化",
+        "カプセル化",
+        "依存関係"
+      ],
+      "inspectionQuestions": [
+        "六つのサブシステムの依存関係をどう減らせば、描画部分を交換しやすくなるか？",
+        "ドアを例にすると、抽象化とカプセル化はそれぞれ何をしてくれるか？"
+      ],
+      "aiNarrative": "マコネルは六つのサブシステムで結合を説明する。それぞれが多くの相手に直接依存すると、一つを交換するにも多数の接続を扱わなければならない。彼は接続を外すことを水の入ったホースを抜くことにたとえる。描画機能を呼ぶのをユーザーインターフェースだけに絞れば、交換時に考える接続は減る。\n\n設計はシステムからサブシステム、クラス、データ、ルーチン、さらにルーチン内部へと細かく見られる。詳細を調べると上位の関係の誤りに気づくこともある。例えば勤務票が完成していても請求書はまだ作られていない場合があり、両者が常に同時に存在するとは限らない。\n\nドアを開けるのに木の繊維を知らずに済むのは抽象化のおかげ。外から開ける人がその材質に頼った開け方を覚えずに済むようにするのがカプセル化の役目だ。別の材質のドアに付け替えても、外の人はいつものように開けられる。\n\nマコネルは問題そのものの複雑さと、実装方法が持ち込む複雑さを分ける。多くの利用者に使われても、自身の依存先は少なくできる。 設計を議論だけで決める必要はありません。著者は仮データを使う使い捨ての試作も挙げます。決めた条件でデータベースの枠組みが毎秒千件のトランザクションを処理できるかだけを試し、答えが出たら捨てられます。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "7": {
+      "chapterTitle": "5장 · 그림을 그리는 서브시스템 떼어 내기",
+      "keySentences": [
+        "세부 설계에서 알게 된 사실로 상위 인터페이스를 고칠 수 있다.",
+        "많은 사람이 찾는 부품도 정작 자신이 아는 이웃은 적을 수 있다.",
+        "일 자체가 복잡한 것과 구현 때문에 생긴 어려움을 가려 본다."
+      ],
+      "keywords": [
+        "복잡성",
+        "서브시스템",
+        "추상화",
+        "캡슐화",
+        "의존 관계"
+      ],
+      "inspectionQuestions": [
+        "서브시스템 여섯 개 사이의 의존 관계를 어떻게 줄이면 그리기 기능을 바꾸기 쉬울까?",
+        "문을 열 때 추상화와 캡슐화는 각각 무슨 일을 덜어 줄까?"
+      ],
+      "aiNarrative": "매코널은 여섯 서브시스템으로 결합도를 설명한다. 각 부분이 다른 여러 부분에 직접 의존하면 하나를 교체할 때 처리할 연결도 많아진다. 그는 연결을 끊는 일을 물이 든 호스를 빼는 일에 비유한다. 사용자 인터페이스만 그래픽 서브시스템을 호출하도록 의존을 줄이면 그 부분을 교체할 때 고려할 연결도 줄어든다.\n\n설계는 시스템에서 서브시스템, 클래스, 데이터와 루틴, 루틴 내부까지 세분해 살펴볼 수 있다. 세부 사항을 보다 상위 관계의 잘못된 가정을 발견하기도 한다. 예를 들어 근무 시간표가 완성됐어도 청구서는 아직 만들어지지 않았을 수 있으므로 둘이 항상 함께 존재한다고 가정할 수 없다.\n\n문을 여는 데 나무의 섬유 구조까지 몰라도 되는 건 추상화 덕이다. 바깥사람이 그 나무라야만 통하는 방법으로 문을 여는 일까지 막아 주는 게 캡슐화다. 문을 다른 재질로 바꿔 달아도 사람들은 하던 대로 열고 들어올 수 있다.\n\n매코널은 문제 자체의 복잡성과 구현 방식이 더한 복잡성을 구분한다. 많은 곳에서 쓰이는 부품도 자신이 의존하는 곳은 적을 수 있다. 설계를 말싸움만으로 결정할 필요는 없습니다. 저자는 가짜 데이터를 넣은 일회용 시제품으로 정해진 조건에서 데이터베이스 도구가 초당 거래 천 건을 처리하는지 한 가지만 시험하는 예도 듭니다. 답을 얻으면 시제품은 버릴 수 있습니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "7": {
+      "chapterTitle": "अध्याय 5 · चित्र बनाने वाले उपतंत्र को अलग करना",
+      "keySentences": [
+        "बारीकी में मिली बात ऊपर के इंटरफ़ेस में सुधार करा सकती है।",
+        "बहुतों के काम आने वाले हिस्से को ख़ुद बहुत कम पड़ोसियों को जानने की ज़रूरत हो सकती है।",
+        "काम की अपनी उलझन और उसे करने के तरीक़े से बनी उलझन अलग होती हैं।"
+      ],
+      "keywords": [
+        "जटिलता",
+        "उपतंत्र",
+        "अमूर्तन",
+        "एनकैप्सुलेशन",
+        "निर्भरता"
+      ],
+      "inspectionQuestions": [
+        "छह उपतंत्रों के बीच निर्भरता कैसे घटाएँ कि चित्र बनाने वाला हिस्सा आसानी से बदला जा सके?",
+        "दरवाज़ा खोलने में अमूर्तन और एनकैप्सुलेशन अलग-अलग किस काम आते हैं?"
+      ],
+      "aiNarrative": "मैकॉनेल छह उपतंत्रों से जुड़ाव समझाते हैं। हर हिस्सा कई दूसरों पर सीधे निर्भर हो तो एक को बदलते समय बहुत से जोड़ सँभालने पड़ते हैं। वे जोड़ खोलने की तुलना पानी भरी नली निकालने से करते हैं। निर्भरता घटाकर केवल यूज़र इंटरफ़ेस को ग्राफ़िक्स उपतंत्र बुलाने दें तो ड्रॉइंग वाला हिस्सा बदलते समय कम जोड़ देखने पड़ेंगे।\n\nडिज़ाइन को सिस्टम से उपतंत्र, क्लास, डेटा और रूटीन होते हुए एक रूटीन के अंदर तक देखा जा सकता है। बारीकियों से ऊपर के रिश्ते की ग़लत धारणा भी दिखती है। उदाहरण के लिए समय दर्ज करने वाला कार्ड पूरा हो सकता है जबकि बिल अभी बना न हो; दोनों का हमेशा एक साथ मौजूद होना मान लेना ठीक नहीं।\n\nदरवाज़ा खोलने के लिए लकड़ी के रेशे नहीं समझने पड़ते। यह अमूर्तन की मेहरबानी है। बाहर वाला दरवाज़ा खोलने की ऐसी तरकीब पर निर्भर न हो जाए जो इसी लकड़ी पर चले, यह एनकैप्सुलेशन सँभालता है। कल किसी और चीज़ का दरवाज़ा लग जाए, आदमी अपने पुराने ढंग से अंदर आ सकेगा।\n\nमैकॉनेल समस्या की अपनी जटिलता और लागू करने के तरीके से पैदा हुई जटिलता को अलग देखते हैं। बहुतों के काम आने वाला हिस्सा खुद कम हिस्सों पर निर्भर हो सकता है। डिज़ाइन का फ़ैसला सिर्फ़ बहस से नहीं होता। लेखक नकली डेटा वाले एक फेंक देने योग्य प्रोटोटाइप का उदाहरण देते हैं: तय हालात में डेटाबेस ढाँचा प्रति सेकंड एक हज़ार लेनदेन सँभालता है या नहीं? जवाब मिलने पर प्रोटोटाइप फेंका जा सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

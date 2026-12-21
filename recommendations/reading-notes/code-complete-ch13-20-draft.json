@@ -1,0 +1,892 @@
+{
+  "zh-Hans": {
+    "17": {
+      "chapterTitle": "第13章 · 两个消息框为什么都报五",
+      "keySentences": [
+        "结构能把属于同一条记录的各项放在一处。",
+        "多给链表中的一个节点起名，可以少追几根箭头。",
+        "能从两处改到同一个值，读代码时就得把两处合着看。"
+      ],
+      "keywords": [
+        "结构",
+        "整体赋值",
+        "指针",
+        "按引用传递",
+        "全局变量"
+      ],
+      "inspectionQuestions": [
+        "交换两份雇员记录，新添预扣项后要补几句？",
+        "明明给形参赋了零，怎么回头一看它也成了五？"
+      ],
+      "aiNarrative": "两位雇员各有姓名、地址、电话等六项资料。逐项交换，借个临时变量倒三次手，要写十八句。把六项放进一个结构，书里的 Visual Basic 只用三句就能整份交换。下月加个预扣项，交换的地方一句也不用补。\n\n有时多写一行反倒划算。双向链表要插个节点，当前节点和新来的都有名字，排在后面的那位却得顺着箭头找。趁箭头还没改，先记住它是谁。画到表尾，读者也容易看出这里压根没有下一位。\n\n再看两个消息框。形参先清零，全局变量再取形参的值加五。按说一个报零，一个报五，怎么两个都报五？传进来的正是那个全局变量，还是按引用传的。两个名字从头到尾指着同一份数。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "18": {
+      "chapterTitle": "第14章 · 为什么非得先算营销费",
+      "keySentences": [
+        "同一级的名字可能把额外的职责遮住。",
+        "将上一步的结果交给下一步，能让读者看出先后。",
+        "没有次序要求的语句可以按要办的事归拢。"
+      ],
+      "keywords": [
+        "顺序代码",
+        "初始化",
+        "依赖",
+        "参数",
+        "就近原则"
+      ],
+      "inspectionQuestions": [
+        "把营销费挪到差旅费后面，哪一步会跟着迟到？",
+        "各项开支互不依赖时，怎样画框才能看出代码来回穿插？"
+      ],
+      "aiNarrative": "算营销费，算销售费，算差旅费，算人事费。四行念起来一般齐。维护者觉得先算差旅费也无妨，挪了两行，结果全乱了。原来营销费那一步还暗地里替大伙儿把数据准备好了。\n\n让准备工作单独露个面，余下的次序才好商量。若每一步都得接过上一笔的合计，就把这个数明明白白地传下去。若四项各算各的，只要等四份都交齐再汇总，便没人非得抢第一。\n\n麦康奈尔另举一段打印开支的程序：营销费用的季度数、年度数和打印语句之间，夹进了几行销售费用的处理。小任务包含在大任务里并无妨碍；但同一项开支散落在几处，两项工作来回交错，读者跟到一半就得转去记另一笔账。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "第15章 · 海鲜宴为什么变成了复制命令",
+      "keySentences": [
+        "只看首字母会把 clambake 错认成 copy，默认分支也拦不住。",
+        "单键快捷键可以按一个字符判断，并显式列出不采取动作的 p。",
+        "把正常路径排得清楚，有助于检查失败和遗漏的情况。"
+      ],
+      "keywords": [
+        "条件判断",
+        "正常路径",
+        "完整匹配",
+        "默认分支",
+        "遗漏"
+      ],
+      "inspectionQuestions": [
+        "加了默认分支，为什么还会把 clambake 当成 copy？",
+        "报表快捷键 p 不做任何事，跟漏写这个分支有什么差别？"
+      ],
+      "aiNarrative": "在提示符后敲一个 clambake，也就是一顿海鲜宴，程序居然听话地执行了复制。它只看首字母，copy 以 c 开头，这顿海鲜也一样。哪怕末尾安了一个专门接收陌生命令的分支，人家早在前面就被认领了。\n\n把整个词拿来比，闹剧就收场了。可是报表快捷键的例子里，一个字母又够用。用户按的本来就只有一个键。连 p 这个不必采取行动的选择，也可以特地列出来，让下一位读代码的人知道作者考虑过它。\n\n回头读开文件、读取、汇总、保存那一串判断。每一步都可能办不成，成功之后的路却可以一直往下读。等眼睛熟悉了这条路，就容易看出哪处拐了弯，又有哪种输入从来没人接手。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "第16章 · 是谁让文件往前走了一条",
+      "keySentences": [
+        "文件计数器不能代替读取下一条记录。",
+        "将退出条件放在循环中间可减少重复，但需要读者深入循环体。",
+        "将单人计算扩展到多人时，名册下标也要跟着变化。"
+      ],
+      "keywords": [
+        "循环",
+        "终止条件",
+        "计数器",
+        "循环下标",
+        "出口"
+      ],
+      "inspectionQuestions": [
+        "计数器一刻不停地加，为什么还可能读不到文件尾？",
+        "给每个人累加费率，套上循环时哪一个下标容易忘改？"
+      ],
+      "aiNarrative": "文件里还有记录就继续，处理一条，计数器加一。数字一直在涨，程序却可能盯着同一条记录忙到明天。要让文件走向结尾，得有读下一条的动作。一眼看过去最忙的那个计数器记的是账，替不了这一步。\n\n另一段程序先读评级的变化量，累加，再决定要不要停。若把出口安在这一趟的中间，开头和末尾就不必各抄一遍读数和累加。省了重复，读者得往里看几行才知道在哪儿收手，这笔交换值不值？\n\n麦康奈尔还倒过来搭循环。先算一个人的费率，按年龄和性别去表里取数，加进总额。再让人一个个轮过来，别忘了查名册时也得跟着换人。最后才把总额清零那句放到循环外头，免得辛苦算完只留下末一位。\n\n查找时一旦找到目标，可以当场记录结果，免得事后再从循环下标推测是否找到。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "21": {
+      "chapterTitle": "第17章 · 负一到底处理过没有",
+      "keySentences": [
+        "改写控制流程时，要核对特殊输入是否仍被处理。",
+        "迷宫算法标记走过的位置，避免反复绕圈。",
+        "文件清单的收尾逻辑可以在语言支持时交由 finally 处理。"
+      ],
+      "keywords": [
+        "提前返回",
+        "递归",
+        "终止条件",
+        "跳转",
+        "清理"
+      ],
+      "inspectionQuestions": [
+        "文件还没到底就读出负一，改写前后各做了什么？",
+        "迷宫里明明还有路可走，为什么有的格子一到就得退出来？"
+      ],
+      "aiNarrative": "一本教材给跳转程序换了个写法，说两段做的是同一件事。如果文件还没到底时读到负一，两个版本的结果就不同。原版先处理这条记录，然后停下。新版先看见该停的信号，负一根本没进处理那一步。\n\n另一个例子处理一份文件清单。无论哪一步失败，末尾都有一份收尾工作。把判断一层层套进去，发现查找失败的地方和处理失败的地方隔了十三行。若每一步都能用异常报错，语言又有 finally，收尾就另有一个清楚的去处。如果保留 goto，作者建议说明理由并让跳转路径易于理解。若理由是性能，就先实际测量。\n\n迷宫算法在走过的格子留下标记，再次遇到时便退回并尝试别的方向。靠记住到过哪里，才不会绕着圈子永远走下去。至于最先摸到的出口，一路留下记号的那条路可未必最短。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "22": {
+      "chapterTitle": "第18章 · 浮标发来第二十一种消息",
+      "keySentences": [
+        "查表前先想清拿什么当键、取回什么。",
+        "编号稀疏时可以让一张小索引指向实际记录。",
+        "用上限分段要讲清等号归哪一边。"
+      ],
+      "keywords": [
+        "表驱动法",
+        "报文",
+        "字段类型",
+        "索引",
+        "区间端点"
+      ],
+      "inspectionQuestions": [
+        "浮标的消息换了格式，什么时候只改一份说明就够？",
+        "分数正好九十，碰上九十那条分界线该停还是往下走？"
+      ],
+      "aiNarrative": "浮标一趟送来的文件通常有五百条左右的消息，约二十种格式，次序不定。报温度要带上平均值、温差和样本数，报漂移又换成经纬度的变化。要是每种消息写一段专门程序，客户添第二十一种，程序员就得再来一趟。\n\n换个办法，把字段的名字、类型、个数和排列次序写进一份说明。程序拿消息编号去查，再按各字段的类型逐项读。新消息若只是原有六种字段的重新搭配，补一份说明就成。碰上从没读过的字段类型，才需要添一种读法。\n\n查成绩表看似容易，偏偏有人正好考了九十。书里的程序找第一个比分数高的上限。走到九十，还没比它高呢。接着走，最后落在 A。一个等号，就能替考生改掉成绩。\n\n编号稀疏时，仓库还可以用一张较小的索引表指向实际记录，避免为每个可能编号都留一份完整记录。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "23": {
+      "chapterTitle": "第19章 · 括号挡不住的除法",
+      "keySentences": [
+        "把一串判断收进名字贴切的函数，哪怕只用一次也有价值。",
+        "重新检查条件前要确认值没变，也没重复做额外的动作。",
+        "决策点计数有助于发现简短代码中需要理清的多个判断。"
+      ],
+      "keywords": [
+        "布尔表达式",
+        "短路求值",
+        "整数除法",
+        "嵌套",
+        "复杂度"
+      ],
+      "inspectionQuestions": [
+        "条件外面加了括号，怎么还会除以零？",
+        "纸上只有一个 if，书里为什么算出了五分？"
+      ],
+      "aiNarrative": "文件读完了，没出输入错误，行数在规定内，状态也对。四件事凑在一起才算文件有效。给这一串检查起个好名字，外面负责打印的人就能把精力用在想该打哪一份报表上。\n\n可别以为把括号配齐就能放心。在 Java 里做整数除法，用 && 连两项检查，先问分母是不是非零，答案为假，后半句就不用算了。把除法挪到前面，或者只留一个 &，分母是零时都可能当场出错。\n\n书中举了一个只有一条 if 的判断：计数从一分开始，if 加一分，两个“与”和一个“或”再加三分，总共五分。条件虽然只占一行，读者仍要理清多道判断；把这一组条件封装在名字贴切的函数里，可以减轻理解负担。\n\n如果为了减少嵌套而重新检查条件，先确认相关值没有改变，检查过程也不会重复产生副作用。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "24": {
+      "chapterTitle": "第20章 · 五支队伍，各争哪一项第一",
+      "keySentences": [
+        "同一道题中，五组人的质量目标优先级不同。",
+        "以输出可读性为首要目标的组，同时写出了最易读的代码。",
+        "独立找出的缺陷可能互补；发现和修复的成本也应分开计算。"
+      ],
+      "keywords": [
+        "质量目标",
+        "可读性",
+        "内存",
+        "缺陷",
+        "评审"
+      ],
+      "inspectionQuestions": [
+        "哪一组写出了最好读的代码，它原来争的是什么？",
+        "一种找错办法没显出优势，为什么还值得再请一个人看一遍？"
+      ],
+      "aiNarrative": "一九七四年的一项研究让五组人做同一道题。大家拿到的目标清单一样，只是每组要力争的头一项不同。最想省内存的那组果然用得最少，用工时来比，却是五组里花得最多的。\n\n那最好读的代码归谁？专攻代码可读性的组只拿了第二。想让输出好读的那一组，连代码这一项也拿了第一。不同目标可能争用同一份精力，也可能互相促进。光说质量要好，五组人都能点头。\n\n另一项实验把十五个已知错误交给人找，平均找到五点一个。三种办法单看没分出明显高下。把两份独立结果放在一起，找到的数却接近翻番。你我都只看出五个，可你找到的偏巧有好几个是我漏掉的。\n\n评价找错方法时，还要把发现缺陷的成本与修复缺陷的成本分开。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "17": {
+      "chapterTitle": "Chapter 13 · Why Both Message Boxes Say Five",
+      "keySentences": [
+        "Structures can group the fields belonging to one record.",
+        "An extra name for a list node saves a reader some arrow chasing.",
+        "When two routes lead to the same value, a reader needs to follow both."
+      ],
+      "keywords": [
+        "structures",
+        "whole-record assignment",
+        "pointers",
+        "reference parameters",
+        "global variables"
+      ],
+      "inspectionQuestions": [
+        "How many assignments need changing when a withholding field joins the employee record?",
+        "How did the parameter you just set to zero become five too?"
+      ],
+      "aiNarrative": "Each employee has six fields, including a name, address and phone number. Swapping two sets of values with a temporary takes three assignments per field, eighteen in all. Group them into a structure and the Visual Basic example does the entire swap in three. Add withholding next month and the swap needs no work.\n\nSometimes it pays to write an extra line. To insert a node in a doubly linked list, name the old successor while the arrows still point its way. At the end of the list there may be no successor at all.\n\nThen come two message boxes. A parameter gets zero. A global gets the value of the parameter plus five. Expecting a zero and a five? Both boxes say five. The caller passed that very global by reference. The two names have referred to the same piece of storage all along.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "18": {
+      "chapterTitle": "Chapter 14 · Why Must Marketing Go First?",
+      "keySentences": [
+        "Similar names can conceal an extra responsibility.",
+        "Passing a result along makes the next step’s dependence visible.",
+        "Statements free of ordering constraints can be grouped by the job they do."
+      ],
+      "keywords": [
+        "straight-line code",
+        "initialization",
+        "dependencies",
+        "parameters",
+        "proximity"
+      ],
+      "inspectionQuestions": [
+        "What else gets postponed if travel expenses move ahead of marketing?",
+        "When expenses are independent, what do overlapping boxes tell a reader?"
+      ],
+      "aiNarrative": "Calculate marketing expenses, sales expenses, travel expenses and personnel expenses. Four lines with an inviting symmetry. A maintainer sees no reason to leave marketing first, moves travel ahead of it and gets a surprise. Marketing was quietly preparing the data for everybody else.\n\nGive preparation a line of its own and you can start asking which order matters. If each step needs the running total from the one before it, pass that total along in plain sight. If the four calculations are independent, only the final addition has to wait for all four.\n\nIn another expense program, marketing’s quarterly and annual calculations and printing are interrupted by sales-related statements. A smaller task can sit inside a larger one, but interleaving separate expenses makes readers leave one account half finished to follow another.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "Chapter 15 · A Clambake Turns Into a Copy",
+      "keySentences": [
+        "Checking only the first letter mistakes clambake for copy before the default branch is reached.",
+        "A single-key shortcut can be checked as one character, with the no-op p made explicit.",
+        "A clear success path helps readers inspect failures and omissions."
+      ],
+      "keywords": [
+        "conditionals",
+        "normal path",
+        "exact match",
+        "default branch",
+        "missing cases"
+      ],
+      "inspectionQuestions": [
+        "Why won’t a default branch stop clambake from doing a copy?",
+        "How does deliberately doing nothing for the report key p differ from forgetting it?"
+      ],
+      "aiNarrative": "Type clambake at the prompt and the program obligingly makes a copy. It examines the first letter. Copy begins with c, and there’s the c at the start of dinner. A default branch for unfamiliar commands at the very end can’t help. An earlier branch has already claimed this one.\n\nComparing the entire word clears things up. Yet in the report example a single letter is plenty. The user pressed just one key. Even p, which requires no action, can have an entry so that the next reader knows the programmer remembered it.\n\nThe example checks each stage: opening a file, reading it, computing a summary and saving the result. Any step can fail, but the successful route can read straight down the page. Once your eye knows that route, it gets easier to spot where a choice takes a turn and where no one has made provision for it.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "Chapter 16 · What Moves the File Along?",
+      "keySentences": [
+        "A record counter cannot replace reading the next file record.",
+        "A mid-loop exit can remove duplication but requires readers to inspect the loop body.",
+        "When a single-person calculation becomes a loop, the roster index must advance too."
+      ],
+      "keywords": [
+        "loops",
+        "termination",
+        "counter",
+        "index",
+        "exit"
+      ],
+      "inspectionQuestions": [
+        "How can a counter keep climbing without the program ever reaching the end of a file?",
+        "Which lookup is easy to overlook when putting a rate calculation inside a loop?"
+      ],
+      "aiNarrative": "While records remain, process a record and add one to the count. The count can keep climbing while the program spends tomorrow poring over the same record. Reading the next one moves the file along. That busy little counter just keeps the books.\n\nAnother loop reads a change in rating, accumulates it, then decides whether to stop. Put the exit in the middle and you can avoid writing the read and addition at both ends. In exchange, a reader has to look a few lines inside to discover when the loop finishes.\n\nMcConnell also builds a loop from the inside out. Start with one person, look up a rate by age and sex and add it to the total. Now take people in turn. The roster lookup must advance to the next person too. Finally, set the total to zero outside the loop, or you’ll have only the last person’s contribution.\n\nWhen a search finds its target, recording success immediately avoids having to infer it later from the final index.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "21": {
+      "chapterTitle": "Chapter 17 · Did Anyone Process Minus One?",
+      "keySentences": [
+        "When rewriting control flow, check whether exceptional inputs are still processed.",
+        "The maze algorithm marks visited squares to avoid cycling.",
+        "Where the language supports it, finally can hold cleanup for a file list."
+      ],
+      "keywords": [
+        "early returns",
+        "recursion",
+        "termination",
+        "goto",
+        "cleanup"
+      ],
+      "inspectionQuestions": [
+        "What happens to a minus one encountered before the end of the file in each version?",
+        "Why retreat from a square in the maze that still has ways out?"
+      ],
+      "aiNarrative": "A textbook replaces a piece of code containing a jump and declares the two versions equivalent. A minus one before the end of the file exposes a difference. The original processes the record and then stops. The rewrite sees the signal to stop before the record ever reaches the processing step.\n\nAnother example handles a list of files. Whatever goes wrong, there’s some tidying up to do at the end. Nesting the tests puts thirteen lines between discovering a failed lookup and dealing with it. If each step signals failure with an exception and the language offers finally, the cleanup has another natural home. If retaining goto, McConnell advises explaining the reason and keeping the path readable. If speed is the reason, measure it first.\n\nThe maze algorithm marks visited squares. On meeting one again, it backs up and tries another direction. Remembering where you’ve been keeps you from going in circles. It makes no promise that the first route out will be the shortest.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "22": {
+      "chapterTitle": "Chapter 18 · The Buoy Sends a Twenty-First Message Type",
+      "keySentences": [
+        "First decide what to look up and what to bring back.",
+        "A small index can point from sparse numbers to the actual records.",
+        "A range table needs a clear rule for equality."
+      ],
+      "keywords": [
+        "table-driven methods",
+        "messages",
+        "field types",
+        "indexes",
+        "endpoints"
+      ],
+      "inspectionQuestions": [
+        "When can a change in message format be handled by editing a description alone?",
+        "For a score of exactly ninety, do you stop at the limit of ninety or keep going?"
+      ],
+      "aiNarrative": "A file from a buoy typically carries about five hundred messages in roughly twenty formats, in no particular order. Temperature reports include an average, a variation and a sample count. A drift report brings changes in latitude and longitude. Give every format its own routine and the customer will need a programmer for number twenty-one.\n\nInstead, write down the field names, types, counts and order. The program looks up a description by message number and reads the fields according to type. A fresh combination of the six familiar types needs only a description. An unfamiliar field type calls for a new reader.\n\nA grade table looks easy until a student scores exactly ninety. The program seeks the first upper limit greater than the score. At ninety it hasn’t found one. Keep going and the student gets an A. That’s quite a responsibility for one small equality sign.\n\nFor sparse warehouse numbers, a smaller index can point to actual records instead of reserving a complete record for every possible number.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "23": {
+      "chapterTitle": "Chapter 19 · Where Parentheses Can’t Save You",
+      "keySentences": [
+        "Even a condition used once may deserve a function with a good name.",
+        "Before repeating a test, check for changed values and side effects.",
+        "A decision count can reveal several choices hidden in a short expression."
+      ],
+      "keywords": [
+        "Boolean expressions",
+        "short-circuit evaluation",
+        "integer division",
+        "nesting",
+        "complexity"
+      ],
+      "inspectionQuestions": [
+        "How can a carefully parenthesized expression still divide by zero?",
+        "Why does the book give a single if a score of five?"
+      ],
+      "aiNarrative": "The file is complete, the input came through without error, the line count is within bounds and the status looks right. Together those checks establish that a file is valid. Give them a name and the person reading the printing code can concentrate on which report to print.\n\nBalanced parentheses only get you so far. For integer division in Java, join two checks with && and ask first whether the divisor is nonzero. A false answer spares you the second check. Move the division to the front or replace && with a single & and a zero divisor can still cause trouble.\n\nIn one example a single if scores five: the count starts at one, adds one for the if, and adds three for two ANDs and an OR. Even a short line can contain several decisions to understand; a well-named function can make the condition easier to follow.\n\nIf reducing nesting means checking a condition again, first make sure its values have not changed and the check will not repeat side effects.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "24": {
+      "chapterTitle": "Chapter 20 · Five Teams with Different Priorities",
+      "keySentences": [
+        "The five teams assigned different priorities to the same quality goals.",
+        "The team prioritizing readable output also produced the most readable code.",
+        "Independent defect findings can complement each other; finding and fixing costs are separate."
+      ],
+      "keywords": [
+        "quality objectives",
+        "readability",
+        "memory",
+        "defects",
+        "review"
+      ],
+      "inspectionQuestions": [
+        "What prize was the team with the most readable code trying to win?",
+        "If no method of finding defects pulled clearly ahead, what did another reader contribute?"
+      ],
+      "aiNarrative": "In a 1974 study five teams tackled the same problem with the same list of objectives. Each team had a different item to put first. The group aiming to conserve memory duly used the least. It also used more hours of labor than any other team.\n\nWho wrote the most readable code? The team assigned to do that came second. The group trying to produce readable output took first place for both output and code. Goals can compete for attention, but they can also help each other along. All five teams could have agreed that quality mattered.\n\nAnother experiment gave people fifteen known defects to find. They spotted an average of 5.1. Three methods showed no clear individual winner. Putting two independent sets of results together nearly doubled the yield. You and I can each find five and still have quite a lot to show each other.\n\nWhen comparing defect-finding methods, count the cost of finding a defect separately from the cost of fixing it.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "17": {
+      "chapterTitle": "第13章 · どちらのメッセージ欄も5になる理由",
+      "keySentences": [
+        "一つの記録に属する項目を構造体にまとめられる。",
+        "リストの節点にもう一つ名前をつけると矢印を追う手間が減る。",
+        "二か所から同じ値を変えられるときは両方の動きを見る。"
+      ],
+      "keywords": [
+        "構造体",
+        "一括代入",
+        "ポインタ",
+        "参照渡し",
+        "グローバル変数"
+      ],
+      "inspectionQuestions": [
+        "源泉徴収の項目が一つ増えると、交換する箇所は何行直すか？",
+        "ゼロにした仮引数までいつの間に5になったのか？"
+      ],
+      "aiNarrative": "二人の社員に氏名、住所、電話番号など六項目のデータがある。一時変数を使って交換すると一項目につき代入が三回、計十八回。構造体にまとめた Visual Basic の例では丸ごと三回で済む。翌月、源泉徴収の項目が増えても交換の箇所は一行も触らずに済む。\n\n一行増やすほうが楽なこともある。双方向リストに節点を挿入するとき、今いる節点と新しい節点には名前がある。元から次にいた節点にも、矢印を変える前に名前をつけておこう。末尾に挿入する場合は、そもそも次の節点がない。\n\n今度は二つのメッセージ欄。仮引数をゼロにして、その値に5を足しグローバル変数に入れる。表示はゼロと5のはずが両方とも5。渡したのがまさにそのグローバル変数で、しかも参照渡しだった。名前は二つでも置き場所は初めから一つだ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "18": {
+      "chapterTitle": "第14章 · マーケティング費を先に計算する理由",
+      "keySentences": [
+        "同列の名前の下に余分な役割が隠れることがある。",
+        "前の結果を次に渡せば、順番の理由が目に見える。",
+        "前後を入れ替えられる文は目的ごとに集められる。"
+      ],
+      "keywords": [
+        "逐次処理",
+        "初期化",
+        "依存関係",
+        "引数",
+        "近接の原則"
+      ],
+      "inspectionQuestions": [
+        "旅費を先にすると、どの準備が遅れてしまうか？",
+        "各費目に依存関係がないとき、交差する枠から何がわかるか？"
+      ],
+      "aiNarrative": "マーケティング費を計算する。販売費を計算する。旅費を計算する。人件費を計算する。四行が気持ちよくそろっている。旅費を先にしてもいいだろうと動かしたら、計算がめちゃくちゃになった。マーケティングの担当がこっそり全員のデータを用意していたのだ。\n\n準備を一行に独立させると、どの順番が大事か考えられる。直前までの合計が要るなら、その値を次へ手渡す。四つを別々に計算できるなら、全部がそろうのを待つのは最後の集計だけだ。\n\n別の経費プログラムでは、マーケティング費の四半期計算、年間計算、印刷の間に販売費の処理が入り込む。小さな仕事を大きな仕事に含めるのはよいが、別々の費目が交錯すると、一つの計算を途中にして次を追わなければならない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "第15章 · 貝料理を頼むとコピーが始まる",
+      "keySentences": [
+        "頭文字だけでは clambake が copy と誤認され、既定の枝に届かない。",
+        "一文字のショートカットでは、何もしない p も明示できる。",
+        "成功する道筋を見やすくすると失敗や漏れを調べやすい。"
+      ],
+      "keywords": [
+        "条件分岐",
+        "正常時の流れ",
+        "完全一致",
+        "既定の処理",
+        "場合分け"
+      ],
+      "inspectionQuestions": [
+        "未知の命令を受ける枝があるのに、なぜ clambake が copy になるか？",
+        "帳票のキー p で何もしないことと、書き忘れることにはどんな違いがあるか？"
+      ],
+      "aiNarrative": "命令を入れるところに clambake と打つ。貝を蒸し焼きにする食事会を頼んだつもりが、律義にコピーを始める。プログラムが見るのは頭文字だけ。copy もごちそうも c で始まる。最後に知らない命令を引き受ける枝を用意しても、もう手前の枝に引き取られた後だ。\n\n単語全体を比べれば騒ぎは収まる。ところが帳票のショートカットの例なら、一文字で十分だ。利用者はそもそも一つのキーしか押していない。何もしなくていい p までわざわざ書いておけば、次の人には考えた上でのことだとわかる。\n\nファイルを開き、読み、集計し、保存する例では、それぞれの段階で判断がある。どこでも失敗は起こりうるが、うまくいく道は上から下へ続けて読めるようにできる。道筋が目になじむと、どこで曲がったか、どの入力には行き先が用意されていないかも探しやすい。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "第16章 · ファイルを一件進めたのは誰か",
+      "keySentences": [
+        "件数を増やしても次のレコードを読む操作の代わりにはならない。",
+        "途中で抜けるループは重複を減らす一方、終了箇所を中まで探す必要がある。",
+        "一人分を繰り返すときは名簿の添字も進める。"
+      ],
+      "keywords": [
+        "ループ",
+        "終了条件",
+        "カウンタ",
+        "添字",
+        "出口"
+      ],
+      "inspectionQuestions": [
+        "件数が増え続けるのにファイルの末尾に着けないのはなぜか？",
+        "一人の料率計算を繰り返すとき、どの添字を変え忘れそうか？"
+      ],
+      "aiNarrative": "ファイルにデータが残っている間、一件処理して件数を一つ増やす。数は増える一方でも、プログラムは明日まで同じ一件とにらめっこしているかもしれない。末尾に向かって進めてくれるのは次の一件を読む動作だ。忙しそうなカウンタは勘定をつけているだけだ。\n\n別のループは評価の変化分を読み、足し合わせてから、終えるか決める。途中に出口を置くと、読み取りと加算を前と後ろに二度書かずに済む。代わりに読者は何行か中まで入らないと出口が見えない。\n\nマコネルは内側からも組み立ててみせる。一人分の料率を年齢と性別で表から引き、合計に足す。次に一人ずつ順に回るようにする。名簿から誰の情報を引くかも一緒に動かすのを忘れずに。最後に合計をゼロにする行をループの外に置く。中では最後の人の分しか残らない。\n\n探索で目的のものを見つけたら、その場で結果を記録できる。最後の添字から後で成否を推測せずに済む。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "21": {
+      "chapterTitle": "第17章 · マイナス1は処理されたか",
+      "keySentences": [
+        "制御の書き換えでは特殊な入力が引き続き処理されるか確認する。",
+        "迷路では訪問済みの場所を記し、同じ場所を回り続けない。",
+        "対応する言語ではファイル一覧の後始末を finally に置ける。"
+      ],
+      "keywords": [
+        "早期リターン",
+        "再帰",
+        "終了条件",
+        "goto",
+        "後始末"
+      ],
+      "inspectionQuestions": [
+        "ファイルの途中でマイナス1を読んだとき、書き換えの前後で何が変わったか？",
+        "迷路で行き先がまだあるのに引き返すのはどんなときか？"
+      ],
+      "aiNarrative": "ある教科書がジャンプのあるプログラムを書き直して、両方とも同じ動きをすると言っている。ファイルの途中でマイナス1を読むと、両者の違いが表れる。元の版はその一件を処理してから止まる。書き直したほうは止まる合図を先に見つけるので、処理の出番がない。\n\n次はファイルの一覧だ。どこで失敗しても最後に後始末が要る。判定を入れ子にすると、検索の失敗に気づいた場所と対処する場所が十三行離れた。各段階が例外で失敗を伝え、言語に finally があるなら、後始末にちょうどいい場所がもう一つある。 gotoを残すなら、理由を説明し、飛び先までの道筋を読みやすくする。速度を理由にするなら、まず測定するよう著者は勧める。\n\n迷路のアルゴリズムは通ったマスに印を残し、再び訪れると引き返して別の方角を試す。通った場所を覚えておくので、同じところをぐるぐる回らずに済む。最初に見つけた道がいちばん短いという保証まではない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "22": {
+      "chapterTitle": "第18章 · ブイから二十一種類目のメッセージ",
+      "keySentences": [
+        "表を引く鍵と取り出すものを先に考える。",
+        "飛び飛びの番号なら小さな索引から実際の記録を指せる。",
+        "範囲を区切るときは等号の行き先を決める。"
+      ],
+      "keywords": [
+        "テーブル駆動",
+        "メッセージ",
+        "フィールド型",
+        "インデックス",
+        "境界値"
+      ],
+      "inspectionQuestions": [
+        "ブイの送信形式が変わっても、説明を一つ足すだけで済むのはどんなときか？",
+        "ちょうど90点なら上限90で止まるのか、先に進むのか？"
+      ],
+      "aiNarrative": "ブイから来る一つのファイルに五百件ほどのメッセージ。形式は約二十種類、順番はまちまちだ。水温なら平均や温度差、標本数が入り、漂流なら緯度や経度の変化が来る。形式ごとに処理を書いていたら、お客さんが二十一種類目を増やした途端にプログラマーの出番になる。\n\nそこで項目の名前、型、数、並びを別に書いておく。プログラムはメッセージ番号で説明を引いて、各項目を型に応じて読む。おなじみの六つの型を組み直すだけなら、説明を一つ足せば済む。初めての型が来たら新しい読み方が要る。\n\n成績表を引くくらい簡単だと思ったら、ちょうど90点の人がいた。例のプログラムが探すのは得点を上回る最初の上限だ。90に来てもまだ上回っていない。その先へ進んで評価は A になる。等号一つで成績が変わる。\n\n倉庫の番号がまばらなら、小さな索引から実際の記録を指せる。考えられる番号すべてに完全な記録を用意せずに済む。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "23": {
+      "chapterTitle": "第19章 · 括弧では防げないゼロ除算",
+      "keySentences": [
+        "一度しか使わない条件にも関数名をつける値打ちがある。",
+        "条件の再検査では値の変化と副作用の重複に気をつける。",
+        "判定の数は短い式に潜む複数の判断を見つける手がかりになる。"
+      ],
+      "keywords": [
+        "論理式",
+        "短絡評価",
+        "整数の除算",
+        "入れ子",
+        "複雑度"
+      ],
+      "inspectionQuestions": [
+        "括弧を丁寧につけた式でもゼロで割ってしまうのはなぜか？",
+        "一つしかない if をどう数えると五点になるか？"
+      ],
+      "aiNarrative": "ファイルを最後まで読めた。入力エラーはなく、行数は範囲内で、状態も正常だ。これだけそろってファイルが有効だと言える。四つまとめて名前をつければ、印刷のコードを読む人はどの帳票を出すかに集中できる。\n\n括弧をきちんと対応させても安心はできない。Java の整数の割り算で二つの条件を && で結び、先に分母がゼロでないことを確かめる。偽なら後半は計算せずに済む。割り算を前に動かすか、& を一つに減らすと、分母がゼロでも割りに行ってしまう。\n\n本書の例では、if が一つでも点数は五になる。一点から始め、if に一点、二つの論理積と一つの論理和に三点を加えるからだ。短い一行にも複数の判断があり、条件を適切な名前の関数にまとめると理解しやすくなる。\n\n入れ子を減らすため条件を再確認するときは、値が変わっておらず、副作用も繰り返さないことを確かめる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "24": {
+      "chapterTitle": "第20章 · 五組が別々の一位を目指す",
+      "keySentences": [
+        "五組は同じ品質目標に異なる優先順位をつけた。",
+        "出力の読みやすさを優先した組はコードの読みやすさでも一位だった。",
+        "独立した発見は補い合いうる。発見と修正の費用は別に数える。"
+      ],
+      "keywords": [
+        "品質目標",
+        "可読性",
+        "メモリ",
+        "欠陥",
+        "レビュー"
+      ],
+      "inspectionQuestions": [
+        "最も読みやすいコードを書いた組が狙っていたのは何の一位か？",
+        "欠陥を探す方法に大差がないなら、別の人に見てもらう値打ちはどこにあるか？"
+      ],
+      "aiNarrative": "1974年の研究で五組が同じ課題に取り組んだ。渡された目標の一覧も同じ。ただし最優先の項目を一組ずつ変えてある。メモリを節約する役の組は見事に使用量を最小に抑えた。ところが費やした工数は五組でいちばん多かった。\n\nいちばん読みやすいコードを書いたのは誰か。そこを狙った組は二位だった。出力を読みやすくするのが目標の組が、出力とコードの両方で一位をさらった。目標同士は労力を奪い合うこともあれば、互いの達成を助けることもある。品質を大事にするというだけなら、全員が賛成できそうだ。\n\n別の実験では既知の欠陥十五件のうち平均5.1件が見つかった。三つの方法に明らかな勝者はない。ところが独立した二人分の結果を合わせると、発見数は倍近くに増えた。互いに五件ずつでも、見せ合うものはけっこうある。\n\n欠陥を見つける方法を比べる際は、発見の費用と修正の費用も分けて数える。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "17": {
+      "chapterTitle": "13장 · 두 메시지 창에 모두 5가 뜬 까닭",
+      "keySentences": [
+        "구조체로 한 기록에 속한 값을 한데 모을 수 있다.",
+        "연결 리스트에서 노드 하나에 이름을 더 주면 화살표를 덜 따라가도 된다.",
+        "한 값을 두 경로로 바꿀 수 있으면 두 곳을 함께 읽어야 한다."
+      ],
+      "keywords": [
+        "구조체",
+        "통째로 대입",
+        "포인터",
+        "참조 전달",
+        "전역 변수"
+      ],
+      "inspectionQuestions": [
+        "원천 징수 항목을 추가하면 기록을 맞바꾸는 코드를 몇 줄 고쳐야 할까?",
+        "0으로 둔 매개변수까지 어떻게 5가 됐을까?"
+      ],
+      "aiNarrative": "직원 두 명에게 이름, 주소, 전화번호 등 여섯 항목씩 있다. 임시 변수를 써서 맞바꾸려면 항목마다 세 번, 총 열여덟 번 대입한다. 비주얼 베이식 예제에서 구조체에 합치고 나니 통째로 세 번이면 끝이다. 다음 달에 원천 징수 항목이 늘어도 교환하는 부분은 한 줄도 손댈 게 없다.\n\n한 줄 더 쓰는 게 편할 때도 있다. 양방향 연결 리스트에 노드를 끼워 넣을 때 현재 노드와 새 노드에는 이름이 있다. 화살표를 바꾸기 전에 원래 뒤따르던 노드에도 이름을 붙이면 관계가 분명해진다. 맨 끝에 삽입할 때는 다음 노드가 없다.\n\n이번엔 메시지 창 두 개다. 매개변수를 0으로 두고 그 값에 5를 더해 전역 변수에 넣었다. 0과 5가 뜰 줄 알았더니 둘 다 5다. 넘겨준 게 바로 그 전역 변수였고 참조로 전달했다. 이름이 둘일 뿐 저장된 곳은 처음부터 하나였다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "18": {
+      "chapterTitle": "14장 · 마케팅 비용을 꼭 먼저 계산해야 할까",
+      "keySentences": [
+        "대등해 보이는 이름 뒤에 한 가지 일이 더 숨을 수 있다.",
+        "앞의 결과를 다음에 넘기면 순서의 이유가 보인다.",
+        "앞뒤가 상관없는 문장은 하는 일끼리 모을 수 있다."
+      ],
+      "keywords": [
+        "순차 실행",
+        "초기화",
+        "의존 관계",
+        "인자",
+        "근접 원칙"
+      ],
+      "inspectionQuestions": [
+        "출장비를 앞으로 옮기면 어떤 준비가 늦어질까?",
+        "각 비용을 따로 계산해도 될 때 서로 엇갈린 네모가 말해 주는 건 뭘까?"
+      ],
+      "aiNarrative": "마케팅 비용을 계산한다. 판매비를 계산한다. 출장비를 계산한다. 인건비를 계산한다. 네 줄이 참 고르다. 유지 보수를 맡은 사람이 출장비부터 계산해도 되겠거니 하고 앞뒤를 바꿨더니 결과가 뒤죽박죽이다. 마케팅 비용을 계산하는 곳에서 다 같이 쓸 자료까지 남몰래 준비하고 있었다.\n\n준비하는 일에 따로 한 줄을 내주고 나면 어느 순서가 중요한지 따져 볼 수 있다. 앞의 합계를 받아야 계산이 된다면 그 수를 다음으로 넘겨주자. 네 가지를 따로 구할 수 있다면 마지막에 총액을 구할 때만 넷이 모이길 기다리면 된다.\n\n다른 경비 프로그램에서는 마케팅의 분기 합계, 연간 합계와 출력 사이에 판매비 처리가 끼어 있다. 작은 작업이 큰 작업에 포함되는 것은 괜찮지만, 별개 항목이 엇갈리면 한 계산을 중단하고 다른 계산을 따라가야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "15장 · 조개 요리를 시켰더니 복사가 시작됐다",
+      "keySentences": [
+        "첫 글자만 보면 clambake가 copy로 잘못 처리되어 기본 분기까지 가지 않는다.",
+        "한 글자 단축키에서는 아무 일도 하지 않는 p를 명시할 수 있다.",
+        "성공 경로를 분명히 하면 실패와 빠진 경우를 살피기 쉽다."
+      ],
+      "keywords": [
+        "조건문",
+        "정상 흐름",
+        "전체 일치",
+        "기본 분기",
+        "빠진 경우"
+      ],
+      "inspectionQuestions": [
+        "모르는 명령을 받는 곳이 따로 있는데 왜 clambake가 copy로 통했을까?",
+        "보고서 단축키 p에 아무 일도 하지 않는 것과 그 키를 잊는 건 어떻게 다를까?"
+      ],
+      "aiNarrative": "명령을 넣는 곳에 clambake라고 쳤다. 조개를 쪄 먹는 야외 잔치인데 프로그램은 부지런히 복사를 시작한다. 첫 글자만 본 탓이다. copy도 잔치도 c로 시작한다. 마지막에 모르는 명령을 따로 받게 해 둬도 소용없다. 앞에서 이미 잔치를 복사 명령으로 받아들였다.\n\n단어를 통째로 비교하면 소동은 끝난다. 그런데 보고서 단축키 예제에는 한 글자면 충분하다. 애초에 누른 게 키 하나였다. 할 일이 없는 p까지 따로 적어 두면 다음 사람이 봐도 이 경우를 잊지 않았다는 걸 알 수 있다.\n\n이 예제는 파일을 열고 읽고 합계를 내고 저장하는 각 단계의 판단을 보여 준다. 어느 단계든 실패할 수 있지만 잘되는 길은 위에서 아래까지 줄곧 읽히게 할 수 있다. 눈에 그 길이 익으면 어디서 옆으로 샜는지, 어떤 입력에 아예 갈 곳이 없는지도 보인다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "16장 · 파일을 한 건 앞으로 보낸 건 누구일까",
+      "keySentences": [
+        "기록 개수를 늘리는 일은 다음 파일 기록을 읽는 일을 대신하지 못한다.",
+        "반복 중간에서 빠져나오면 중복이 줄지만 종료 지점을 안쪽에서 찾아야 한다.",
+        "한 사람의 계산을 반복할 때 명단 첨자도 함께 바꿔야 한다."
+      ],
+      "keywords": [
+        "반복문",
+        "종료 조건",
+        "카운터",
+        "첨자",
+        "출구"
+      ],
+      "inspectionQuestions": [
+        "카운터가 계속 올라가도 파일 끝에 이르지 못하는 이유는 뭘까?",
+        "한 사람의 요율 계산에 반복문을 씌울 때 어느 첨자를 바꾸는 걸 잊기 쉬울까?"
+      ],
+      "aiNarrative": "파일에 자료가 남아 있으면 한 건을 처리하고 수를 하나 늘린다. 숫자는 끝없이 올라가는데 프로그램은 내일까지도 같은 자료 한 건만 붙들고 있을 수 있다. 파일 끝으로 한 걸음 다가가게 하는 건 다음 건을 읽는 동작이다. 제일 바빠 보이는 카운터는 셈을 맡았을 뿐이다.\n\n다른 반복문은 평점의 변화량을 읽고 누적한 다음 그만둘지 판단한다. 중간에 출구를 두면 읽고 더하는 코드를 처음과 끝에 두 번 쓰지 않아도 된다. 대신 어디서 끝나는지 알려면 몇 줄 안으로 들어가야 한다. 맞바꿀 만할까?\n\n매코널은 안에서 밖으로 반복문을 만들기도 한다. 먼저 나이와 성별로 한 사람의 요율을 찾아 합계에 넣는다. 이제 한 사람씩 차례를 돌린다. 명단에서 정보를 읽어 올 사람도 함께 바꿔야 한다. 마지막에 합계를 0으로 돌리는 줄을 반복문 밖에 둔다. 안에 두면 마지막 사람 몫만 남는다.\n\n찾던 대상을 발견한 순간 결과를 기록하면 마지막 인덱스로 성공 여부를 다시 추측하지 않아도 된다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "21": {
+      "chapterTitle": "17장 · 마이너스 1은 처리됐을까",
+      "keySentences": [
+        "제어 흐름을 바꿀 때 특수한 입력이 여전히 처리되는지 확인한다.",
+        "미로에서는 방문한 칸을 표시해 같은 곳을 계속 돌지 않는다.",
+        "언어가 지원하면 파일 목록의 뒷정리를 finally에 둘 수 있다."
+      ],
+      "keywords": [
+        "조기 반환",
+        "재귀",
+        "종료 조건",
+        "goto",
+        "뒷정리"
+      ],
+      "inspectionQuestions": [
+        "파일이 아직 남았는데 마이너스 1을 읽으면 고치기 전후 동작이 어떻게 달라질까?",
+        "미로에서 아직 길이 있는데도 돌아서야 하는 곳은 어디일까?"
+      ],
+      "aiNarrative": "어느 교재가 중간에 건너뛰는 코드의 모양을 고쳐 놓고 두 프로그램은 같은 일을 한다고 설명한다. 파일이 끝나기 전에 마이너스 1을 읽으면 두 방식의 차이가 드러난다. 원래 코드는 이 값을 처리한 뒤 멈춘다. 바꾼 쪽은 그만두라는 신호부터 보고 멈춰 서니 처리할 차례가 안 온다.\n\n다음은 파일 목록이다. 어디서 실패하든 끝에 정리할 일이 있다. 조건 안에 또 조건을 넣다 보니 검색 실패를 알아챈 곳과 그 실패를 처리할 곳이 열세 줄이나 떨어졌다. 단계마다 예외로 실패를 알리고 언어에 finally가 있다면 뒷정리에 어울리는 자리가 하나 더 생긴다. goto를 남긴다면 이유를 밝히고 이동 경로를 읽기 쉽게 하라고 저자는 권한다. 속도가 이유라면 먼저 측정한다.\n\n미로 알고리즘은 지나간 칸에 표시를 남기고, 다시 만나면 돌아서서 다른 방향을 시도한다. 지나온 자리를 기억해야 한없이 같은 곳을 맴돌지 않는다. 처음 찾은 탈출로가 가장 짧다는 보장까지 해 주는 건 아니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "22": {
+      "chapterTitle": "18장 · 부표가 보낸 스물한 번째 형식의 메시지",
+      "keySentences": [
+        "무엇을 열쇠로 무엇을 찾아올지 먼저 정한다.",
+        "번호가 듬성듬성 쓰일 때 작은 색인이 실제 항목을 가리키게 할 수 있다.",
+        "구간을 가를 때는 등호가 어느 쪽인지 분명히 해 둔다."
+      ],
+      "keywords": [
+        "테이블 기반 설계",
+        "메시지",
+        "필드 형식",
+        "색인",
+        "경곗값"
+      ],
+      "inspectionQuestions": [
+        "부표가 보내는 정보의 형식이 달라져도 설명만 보태면 되는 때는 언제일까?",
+        "점수가 딱 90점이면 상한 90에서 멈출까, 더 갈까?"
+      ],
+      "aiNarrative": "부표에서 온 파일 하나에 보통 메시지 500개쯤이 섞여 있다. 형식은 스무 종류 남짓이고 순서도 제멋대로다. 수온에는 평균과 온도 차, 표본 수가 들어가고 표류를 알릴 때는 위도와 경도의 변화가 온다. 형식마다 처리 코드를 따로 짜면 고객이 스물한 번째 형식을 보태는 날 프로그래머를 다시 불러야 한다.\n\n대신 각 항목의 이름, 형식, 개수와 순서를 적어 둔다. 프로그램은 메시지 번호로 설명을 찾아 항목의 형식에 따라 읽는다. 익숙한 여섯 가지를 새로 조합한 거라면 설명만 보태면 된다. 처음 보는 형식의 항목이 오면 그때는 새로 읽는 법이 필요하다.\n\n성적표야 쉽겠다 싶었더니 딱 90점을 받은 학생이 나왔다. 이 프로그램은 점수보다 큰 첫 상한을 찾는다. 90에 닿아도 아직 더 크지는 않다. 한 번 더 가서 A를 받는다. 등호 하나에 성적이 달렸다.\n\n창고 번호가 듬성듬성하다면 작은 색인에서 실제 기록을 가리킬 수 있다. 가능한 번호마다 완전한 기록을 둘 필요가 없다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "23": {
+      "chapterTitle": "19장 · 괄호로는 막지 못하는 나눗셈",
+      "keySentences": [
+        "한 번 쓰는 조건에도 좋은 함수 이름을 붙일 값어치가 있다.",
+        "같은 조건을 또 검사하려면 그사이 값이 변했는지 부수 효과가 반복되는지 봐야 한다.",
+        "판단 횟수는 짧은 식에 숨어 있는 여러 갈림길을 드러내는 단서다."
+      ],
+      "keywords": [
+        "논리식",
+        "단락 평가",
+        "정수 나눗셈",
+        "중첩",
+        "복잡도"
+      ],
+      "inspectionQuestions": [
+        "괄호를 꼼꼼히 맞춘 식에서도 어떻게 0으로 나누는 일이 생길까?",
+        "종이에 if 하나밖에 없는데 왜 5점일까?"
+      ],
+      "aiNarrative": "파일 끝까지 읽었고 입력 오류도 없고 줄 수도 허용 범위 안에 있고 상태도 정상이다. 넷을 모아야 파일을 쓸 수 있다고 말할 수 있다. 이 일에 이름을 잘 붙여 놓으면 인쇄 코드를 보는 사람은 어느 보고서를 뽑을지에 마음을 쓸 수 있다.\n\n괄호를 짝 맞춰 놓아도 안심은 이르다. 자바에서 정수 나눗셈을 할 때 &&로 두 검사를 잇고 분모가 0이 아닌지 먼저 묻는다. 거짓이면 뒷부분은 계산할 일이 없다. 나눗셈을 앞으로 옮기거나 &를 하나만 남기면 분모가 0이어도 나누러 간다.\n\n책의 예에서는 if가 하나여도 점수가 5다. 1점에서 시작해 if에 1점, 논리곱 둘과 논리합 하나에 3점을 더하기 때문이다. 짧은 한 줄에도 여러 판단이 숨어 있으므로 조건들을 뜻이 드러나는 함수로 묶으면 이해하기 쉬워진다.\n\n중첩을 줄이려고 조건을 다시 검사한다면 값이 바뀌지 않았고 부수 효과가 반복되지 않는지 먼저 확인한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "24": {
+      "chapterTitle": "20장 · 다섯 팀이 노린 서로 다른 1등",
+      "keySentences": [
+        "다섯 팀은 같은 품질 목표에 서로 다른 우선순위를 두었다.",
+        "출력의 가독성을 우선한 팀이 코드 가독성에서도 1등이었다.",
+        "독립적으로 찾은 결함은 서로 보완할 수 있고 발견 비용과 수정 비용은 다르다."
+      ],
+      "keywords": [
+        "품질 목표",
+        "가독성",
+        "메모리",
+        "결함",
+        "검토"
+      ],
+      "inspectionQuestions": [
+        "가장 읽기 좋은 코드를 쓴 팀이 애초에 노린 1등은 뭘까?",
+        "결함 찾기 방법에 뚜렷한 승자가 없다면 한 사람 더 읽어 보는 게 무슨 도움이 될까?"
+      ],
+      "aiNarrative": "1974년 한 연구에서 다섯 팀이 같은 문제를 풀었다. 손에 쥔 목표 목록도 똑같았다. 다만 팀마다 최우선으로 삼을 항목 하나가 달랐다. 메모리를 아끼는 역할을 맡은 팀이 과연 가장 적게 썼다. 들인 작업 시간으로는 꼴찌였다.\n\n가장 읽기 좋은 코드를 쓴 팀은 어디일까? 그 일을 맡은 팀은 2등이었다. 출력물을 읽기 좋게 만드는 팀이 출력과 코드 양쪽에서 1등을 차지했다. 목표끼리 노력과 시간을 놓고 경쟁할 수도 있고 서로의 달성을 도울 수도 있다. 그저 품질이 좋아야 한다고 하면 다섯 팀 다 고개를 끄덕일 텐데 말이다.\n\n다른 실험에서는 미리 알고 있던 결함 열다섯 개 중 평균 5.1개를 찾았다. 세 가지 방법 중 뚜렷하게 앞선 건 없었다. 그런데 독립적으로 얻은 결과 둘을 합치니 발견 건수가 거의 두 배가 됐다. 나도 다섯 개, 당신도 다섯 개를 찾아도 보여 줄 게 꽤 많다.\n\n결함 찾기 방법을 비교할 때는 발견 비용과 수정 비용도 따로 계산한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "17": {
+      "chapterTitle": "अध्याय 13 · दोनों खिड़कियों ने पाँच क्यों बताया",
+      "keySentences": [
+        "एक रिकॉर्ड के सारे खाने एक स्ट्रक्चर में रह सकते हैं।",
+        "सूची की एक और कड़ी को नाम देने से कुछ तीरों का पीछा बचता है।",
+        "एक मान दो रास्तों से बदले तो दोनों का हिसाब साथ देखना होगा।"
+      ],
+      "keywords": [
+        "स्ट्रक्चर",
+        "पूरा रिकॉर्ड सौंपना",
+        "पॉइंटर",
+        "संदर्भ से देना",
+        "ग्लोबल चर"
+      ],
+      "inspectionQuestions": [
+        "कर कटौती का खाना जोड़ने पर अदला-बदली की कितनी पंक्तियाँ बदलेंगी?",
+        "जिस पैरामीटर में शून्य रखा था वह भी पाँच कैसे हो गया?"
+      ],
+      "aiNarrative": "दो कर्मचारियों के नाम, पते, फ़ोन समेत छह-छह खाने हैं। अस्थायी चर लेकर अदला-बदली करें तो हर खाने के लिए तीन बार, कुल अठारह बार मान रखने होंगे। विज़ुअल बेसिक की मिसाल में स्ट्रक्चर बनाकर पूरा रिकॉर्ड तीन बार में बदल गया। अगले महीने कर कटौती का खाना बढ़े तो यहाँ एक पंक्ति भी बदलनी नहीं पड़ती।\n\nकभी एक पंक्ति और लिखना सस्ता पड़ता है। दोनों दिशाओं में जुड़ी सूची में नई कड़ी डालनी है। मौजूदा और नई के नाम हैं। तीर बदलने से पहले अगली कड़ी का नाम रखने से संबंध स्पष्ट होता है। सूची के अंत में जोड़ते समय अगली कड़ी होती ही नहीं।\n\nदो खिड़कियों पर आइए। पैरामीटर में शून्य रखा। उसमें पाँच जोड़कर ग्लोबल चर में रखे। जवाब शून्य और पाँच की उम्मीद थी। दोनों में पाँच निकला। पैरामीटर में उसी ग्लोबल चर का संदर्भ दिया गया था। नाम दो, रखने की जगह एक थी।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "18": {
+      "chapterTitle": "अध्याय 14 · पहले मार्केटिंग का ख़र्च ही क्यों निकालें",
+      "keySentences": [
+        "एक से दिखते नामों के पीछे अतिरिक्त काम छिप सकता है।",
+        "पहले क़दम का नतीजा आगे देने से क्रम की वजह दिखती है।",
+        "जिन कथनों में क्रम की पाबंदी न हो उन्हें काम के मुताबिक़ सजा सकते हैं।"
+      ],
+      "keywords": [
+        "क्रम से चलते कथन",
+        "आरंभिक तैयारी",
+        "निर्भरता",
+        "पैरामीटर",
+        "पास रखने का नियम"
+      ],
+      "inspectionQuestions": [
+        "यात्रा का ख़र्च पहले निकालें तो क्या तैयारी देर से होगी?",
+        "अलग-अलग ख़र्चों की गणना आज़ाद हो तो काटते चौखटे क्या बताएँगे?"
+      ],
+      "aiNarrative": "मार्केटिंग का ख़र्च निकालो, बिक्री का ख़र्च निकालो, यात्रा का ख़र्च निकालो, कर्मचारियों का ख़र्च निकालो। चारों पंक्तियाँ बराबरी पर हैं। देखभाल करने वाले ने सोचा यात्रा पहले ही सही। क्रम बदला और हिसाब गड़बड़ा गया। मार्केटिंग वाली पंक्ति चुपके से सबका डेटा तैयार करती थी।\n\nतैयारी की अलग पंक्ति हो तो तय कर सकेंगे कि बाक़ी क्रम का क्या मतलब है। हर क़दम को पिछला जोड़ चाहिए तो वह रक़म सीधे आगे दीजिए। चारों हिसाब अलग हो सकते हैं तो बस आख़िरी जोड़ के लिए सबके आने का इंतज़ार है।\n\nख़र्च के दूसरे प्रोग्राम में मार्केटिंग की तिमाही और सालाना गणना तथा छपाई के बीच बिक्री की पंक्तियाँ आ जाती हैं। एक छोटा काम बड़े काम का हिस्सा हो सकता है; अलग ख़र्चों की पंक्तियाँ उलझें तो पाठक को एक हिसाब छोड़कर दूसरा पकड़ना पड़ता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "19": {
+      "chapterTitle": "अध्याय 15 · सीपियों की दावत माँगी, नक़ल मिलने लगी",
+      "keySentences": [
+        "सिर्फ पहला अक्षर देखने पर clambake को copy मान लिया जाता है और डिफॉल्ट शाखा तक बात नहीं पहुँचती।",
+        "एक कुंजी वाले शॉर्टकट में कुछ न करने वाला p भी स्पष्ट दिखाया जा सकता है।",
+        "सफलता का रास्ता साफ हो तो विफलता और छूटे मामले जाँचना आसान होता है।"
+      ],
+      "keywords": [
+        "शर्त",
+        "सामान्य रास्ता",
+        "पूरा मिलान",
+        "डिफ़ॉल्ट शाखा",
+        "छूटी स्थिति"
+      ],
+      "inspectionQuestions": [
+        "अनजान आदेश की अलग शाखा थी तो clambake को copy क्यों समझा?",
+        "रिपोर्ट की कुंजी p पर कुछ न करना और उसे भूल जाना अलग कैसे हैं?"
+      ],
+      "aiNarrative": "आदेश की जगह clambake लिखने पर अजीब बात होती है। सीपियाँ पकाकर दावत की बात हुई और प्रोग्राम ने आज्ञाकारी ढंग से नक़ल बनानी शुरू कर दी। उसने पहला अक्षर देखा था। copy और आपकी दावत दोनों c से शुरू होते हैं। आख़िर में अनजान आदेश सँभालने की जगह का क्या फ़ायदा? उससे पहले ही एक शाखा ने दावत को नक़ल का आदेश मान लिया है।\n\nपूरे शब्द मिलाने से झंझट ख़त्म। मगर रिपोर्ट की शॉर्टकट कुंजियों में एक ही अक्षर काफ़ी है। दबाई ही एक कुंजी थी। p के लिए कोई काम नहीं करना, फिर भी उसे लिखकर जताया जा सकता है कि लिखने वाले को उसकी याद थी।\n\nउदाहरण में फ़ाइल खोलने, पढ़ने, सार निकालने और सहेजने के हर क़दम की जाँच होती है। हर क़दम पर कुछ ग़लत हो सकता है। फिर भी ठीक चलते वक़्त का रास्ता ऊपर से नीचे पढ़ा जा सकता है। आँख को रास्ता याद हो तो मोड़ भी दिखेंगे और वह इनपुट भी जिसके लिए कोई रास्ता ही नहीं छोड़ा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "अध्याय 16 · फ़ाइल में एक रिकॉर्ड आगे कैसे बढ़ें",
+      "keySentences": [
+        "रिकॉर्ड गिनने वाला काउंटर अगला रिकॉर्ड पढ़ने की जगह नहीं लेता।",
+        "लूप के बीच निकलने से दोहराव घट सकता है, लेकिन निकास अंदर देखना पड़ता है।",
+        "एक व्यक्ति की गणना दोहराते समय नामों की सूची का सूचकांक भी बदलना चाहिए।"
+      ],
+      "keywords": [
+        "लूप",
+        "रुकने की शर्त",
+        "काउंटर",
+        "सूचकांक",
+        "निकास"
+      ],
+      "inspectionQuestions": [
+        "गिनती बढ़ती रहे तो भी फ़ाइल का आख़िर क्यों नहीं आता?",
+        "एक आदमी की दर निकालने पर लूप लगाते समय कौन सा सूचकांक बदलना भूल सकते हैं?"
+      ],
+      "aiNarrative": "फ़ाइल में रिकॉर्ड बचे हों तो एक रिकॉर्ड का काम कीजिए और गिनती एक बढ़ा दीजिए। अंक बढ़ते जाएँगे, मगर प्रोग्राम कल तक उसी रिकॉर्ड को ताकता रह सकता है। फ़ाइल के अंत तक पहुँचाता है अगला रिकॉर्ड पढ़ने का काम। सबसे व्यस्त दिखता काउंटर तो मुनीम है।\n\nदूसरा लूप रेटिंग में बदलाव पढ़ता है, जोड़ता है, फिर देखता है कि अब रुकें क्या। बीच में निकलने की जगह रख दें तो पढ़ना और जोड़ना शुरू और अंत में दो बार नहीं लिखना पड़ेगा। बदले में बाहर जाने का रास्ता देखने को कुछ पंक्तियाँ अंदर पढ़नी होंगी।\n\nमैकॉनेल अंदर से बाहर भी बनाते हैं। पहले एक आदमी की उम्र और लिंग से तालिका में दर खोजकर कुल में जोड़ें। फिर एक-एक करके लोगों की बारी लगाएँ। सूची में भी हर बार आदमी बदलना याद रखें। आख़िर में कुल को शून्य करने की पंक्ति लूप के बाहर रखें। अंदर रखी तो आख़िरी आदमी का हिस्सा ही बचेगा।\n\nखोज में लक्ष्य मिलते ही सफलता दर्ज कर सकते हैं। बाद में आखिरी इंडेक्स से अंदाज़ा लगाने की जरूरत नहीं पड़ती।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "21": {
+      "chapterTitle": "अध्याय 17 · माइनस एक का काम हुआ या नहीं",
+      "keySentences": [
+        "नियंत्रण प्रवाह बदलते समय जाँचें कि विशेष इनपुट अभी भी संभलता है या नहीं।",
+        "भूलभुलैया में देखी जगहों पर निशान चक्कर काटने से बचाते हैं।",
+        "भाषा सुविधा दे तो फाइल सूची की सफाई finally में रखी जा सकती है।"
+      ],
+      "keywords": [
+        "जल्दी लौटना",
+        "रिकर्शन",
+        "रुकने की शर्त",
+        "goto",
+        "समेटने का काम"
+      ],
+      "inspectionQuestions": [
+        "फ़ाइल अभी बाक़ी है और माइनस एक मिला तो दोनों प्रोग्रामों ने क्या किया?",
+        "भूलभुलैया में रास्ते रहते हुए भी कहाँ से पीछे लौटना है?"
+      ],
+      "aiNarrative": "एक पाठ्यपुस्तक छलाँग वाला प्रोग्राम फिर लिखकर कहती है कि दोनों एक काम करते हैं। फ़ाइल खत्म होने से पहले माइनस एक आने पर दोनों का अंतर दिखता है। पहला उस रिकॉर्ड पर काम करके रुकता है। नया रूप पहले रुकने का इशारा देख लेता है। माइनस एक पर काम की बारी ही नहीं आई।\n\nअब फ़ाइलों की सूची है। जहाँ भी गड़बड़ी हो, आख़िर में कुछ काम समेटना है। शर्त के अंदर शर्त लिखते गए तो तलाश की नाकामी पता लगने और उससे निपटने के बीच तेरह पंक्तियाँ आ गईं। हर क़दम अपवाद से विफलता जताए और भाषा में finally हो तो समेटने की एक और अच्छी जगह मिलती है। goto रखना हो तो लेखक कारण स्पष्ट करने और रास्ता पढ़ने योग्य रखने को कहते हैं। गति कारण हो तो पहले उसे मापें।\n\nभूलभुलैया का एल्गोरिद्म चले हुए खाने पर निशान छोड़ता है। दोबारा वहाँ पहुँचे तो लौटकर दूसरी दिशा आज़माता है। अपना रास्ता याद रहे तो चक्कर में फँसने से बचेंगे। पहले मिला रास्ता सबसे छोटा होगा, इसका भरोसा फिर भी नहीं मिला।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "22": {
+      "chapterTitle": "अध्याय 18 · समुद्र से आया इक्कीसवें ढंग का संदेश",
+      "keySentences": [
+        "पहले तय करें कि किसके सहारे क्या ढूँढ़ना है।",
+        "नंबर छितरे हों तो एक छोटी सूची असली रिकॉर्ड का पता दे सकती है।",
+        "हद लगाते वक़्त बराबरी किस ओर है यह मालूम हो।"
+      ],
+      "keywords": [
+        "तालिका से संचालन",
+        "संदेश",
+        "खाने का प्रकार",
+        "सूचकांक",
+        "सीमा"
+      ],
+      "inspectionQuestions": [
+        "तैरते यंत्र से आए संदेश का रूप बदले तो सिर्फ़ एक विवरण जोड़ने से कब काम चलेगा?",
+        "ठीक नब्बे अंक हों तो नब्बे की हद पर रुकें या आगे जाएँ?"
+      ],
+      "aiNarrative": "समुद्र में तैरते मापक यंत्र की एक फ़ाइल में आम तौर पर क़रीब पाँच सौ संदेश आते हैं। बीस तरह की बनावट, कोई तय क्रम नहीं। तापमान में औसत, अंतर और नमूनों की गिनती आएगी। बहाव में अक्षांश और देशांतर का बदलाव। हरेक का अलग प्रोग्राम हो तो ग्राहक इक्कीसवीं तरह का संदेश जोड़े और प्रोग्रामर फिर हाज़िर हो।\n\nएक रास्ता है खानों के नाम, प्रकार, संख्या और क्रम लिख लेना। प्रोग्राम संदेश के नंबर से विवरण ढूँढ़ता है और हर खाना उसके प्रकार के हिसाब से पढ़ता है। पुराने छह प्रकारों का नया मेल है तो बस विवरण जोड़ दें। अनदेखा प्रकार आए तो पढ़ने का नया तरीक़ा लिखना होगा।\n\nअंकों की तालिका आसान लगी, मगर एक विद्यार्थी के ठीक नब्बे अंक आ गए। प्रोग्राम अंकों से बड़ी पहली हद ढूँढ़ता है। नब्बे पर पहुँचे तो अभी बड़ी कहाँ हुई? आगे बढ़े और ग्रेड A मिला। बराबरी के एक छोटे से निशान पर इतना दारोमदार है।\n\nगोदाम के नंबर बहुत विरले हों तो छोटी इंडेक्स तालिका असली रिकॉर्ड की ओर इशारा कर सकती है। हर संभावित नंबर के लिए पूरा रिकॉर्ड रखना जरूरी नहीं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "23": {
+      "chapterTitle": "अध्याय 19 · कोष्ठक शून्य से भाग देने से नहीं बचाएँगे",
+      "keySentences": [
+        "एक बार काम आने वाली शर्त को भी फ़ंक्शन का नाम देना सार्थक हो सकता है।",
+        "जाँच दोहराने से पहले देखें कि मान बदले या कोई अतिरिक्त काम दो बार हुआ क्या।",
+        "निर्णयों की गिनती छोटी शर्त में छिपे कई चुनाव सामने ला सकती है।"
+      ],
+      "keywords": [
+        "तार्किक व्यंजक",
+        "शॉर्ट सर्किट",
+        "पूर्णांक का भाग",
+        "भीतर की शर्तें",
+        "जटिलता"
+      ],
+      "inspectionQuestions": [
+        "सारे कोष्ठक मिलाकर भी शून्य से भाग देने का मौक़ा कैसे आया?",
+        "काग़ज़ पर एक ही if है तो पाँच अंक कैसे बने?"
+      ],
+      "aiNarrative": "फ़ाइल पूरी पढ़ी गई, इनपुट में ग़लती नहीं आई, पंक्तियाँ तय सीमा में हैं और स्थिति भी ठीक है। चारों मिलकर बताते हैं कि फ़ाइल मान्य है। इस जाँच को अच्छा नाम दे दें तो छपाई का कोड पढ़ने वाला इस पर ध्यान लगाए कि कौन सी रिपोर्ट निकालनी है।\n\nकोष्ठक की जोड़ियाँ मिलना काफ़ी नहीं। जावा में पूर्णांकों का भाग देते वक़्त दो जाँचें && से जोड़कर पहले पूछें कि भाजक शून्य से अलग है क्या। जवाब नहीं हुआ तो दूसरी जाँच बची। भाग पहले रखें या सिर्फ़ एक & छोड़ें तो शून्य से भी भाग देने की नौबत आ सकती है।\n\nकिताब के एक उदाहरण में सिर्फ़ एक if होने पर भी गिनती पाँच है: शुरुआत में एक, if के लिए एक, दो AND और एक OR के लिए तीन। छोटी पंक्ति में भी कई निर्णय समझने पड़ते हैं; शर्तों को साफ़ नाम वाले फ़ंक्शन में रखने से बात समझना आसान हो सकता है।\n\nनेस्टिंग घटाने के लिए वही शर्त दोबारा जाँचें तो पहले देखें कि मान बदला नहीं और जाँच का कोई अतिरिक्त प्रभाव फिर से नहीं होगा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "24": {
+      "chapterTitle": "अध्याय 20 · पाँच टीमों को अलग-अलग जगह पहला आना था",
+      "keySentences": [
+        "पाँच टीमों ने समान गुणवत्ता लक्ष्यों को अलग प्राथमिकता दी।",
+        "पढ़ने योग्य आउटपुट को प्राथमिकता देने वाली टीम का कोड भी सबसे पठनीय निकला।",
+        "स्वतंत्र खोज एक-दूसरे की पूरक हो सकती है; दोष ढूँढ़ने और सुधारने की लागत अलग है।"
+      ],
+      "keywords": [
+        "गुणवत्ता के लक्ष्य",
+        "पढ़ने में आसानी",
+        "मेमोरी",
+        "दोष",
+        "समीक्षा"
+      ],
+      "inspectionQuestions": [
+        "सबसे साफ़ कोड लिखने वाली टीम किस काम में जीतना चाहती थी?",
+        "दोष खोजने के किसी एक तरीक़े की साफ़ जीत नहीं हुई तो एक और पाठक ने क्या जोड़ा?"
+      ],
+      "aiNarrative": "1974 के एक अध्ययन में पाँच टीमों को एक ही काम मिला। लक्ष्यों की फ़ेहरिस्त भी एक थी। बस सबसे ज़रूरी मद हरेक के लिए अलग थी। मेमोरी बचाने वाली टीम ने सचमुच सबसे कम मेमोरी ली। मगर काम के घंटे भी उसी के सबसे ज़्यादा निकले।\n\nसबसे आसानी से पढ़ा जाने वाला कोड किसने लिखा? जिसे यही ज़िम्मेदारी मिली थी वह दूसरे नंबर पर रही। नतीजों को पढ़ना आसान बनाने वाली टीम नतीजों और कोड दोनों में अव्वल आई। लक्ष्य कभी एक ही समय और मेहनत के लिए होड़ कर सकते हैं, तो कभी एक-दूसरे को आगे बढ़ा सकते हैं। गुणवत्ता अच्छी हो, इस बात पर पाँचों राज़ी होंगी।\n\nदूसरे प्रयोग में पंद्रह मालूम दोषों में औसतन 5.1 मिले। तीन तरीक़ों में कोई साफ़ विजेता नहीं था। लेकिन दो स्वतंत्र नतीजे मिलाए तो मिले दोष लगभग दुगुने हो गए। आपने भी पाँच ढूँढ़े और मैंने भी पाँच, फिर भी एक-दूसरे को दिखाने के लिए बहुत कुछ हो सकता है।\n\nत्रुटि ढूँढ़ने के तरीकों की तुलना में उसे खोजने की लागत और सुधारने की लागत अलग गिननी चाहिए।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

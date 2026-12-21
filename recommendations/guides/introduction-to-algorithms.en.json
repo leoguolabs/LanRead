@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL4781294W",
   "title": "Introduction to Algorithms",
-  "edition": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein. MIT Press, third edition, 2009. Hardcover ISBN 978-0-262-03384-8. Page references count all 1,313 PDF pages, including the cover.",
+  "edition": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein. MIT Press, third edition, 2009. Hardcover ISBN 978-0-262-03384-8.",
   "language": "en",
   "summary": "A four-inch steel rod sells for nine dollars. You can get eight for three inches and a dollar for the odd inch. All that sawing for nothing. Suppose someone in the shop insists you got it right. Three inches fetches the best price per inch on the table for a rod this short. How quickly can you talk them out of it?\n\nSlide the saw an inch. Two inches sell for five dollars. So do the other two. That extra dollar in Chapter 15 comes from paying attention to the scrap. Try a longer rod and every possible first cut leaves you a shorter rod to price all over again. By the third time you get down to four inches, you'll want to jot down that ten. Now the shop calls. Where should the cut go? What did you forget to write down?\n\nBack in Chapter 2 someone is holding the seven of clubs over a hand of four cards. Two, four, five, ten. A child could tell you where the seven goes. Try proving the whole routine works. Say the cards in the left hand are always in order. While you were talking I slipped out the five. Still in order, aren't they?\n\nBy Chapter 35 the authors are making a decidedly odd promise. Take a graph and circle as few vertices as you can so that every edge has at least one end circled. They can promise to use at most twice the minimum number of circles without knowing what that minimum is. Watch the edges they pick, the ones with no endpoints in common. See if even the cleverest opponent could get away with leaving both ends of one of those edges bare.",
   "keyPoints": [
@@ -74,7 +74,7 @@
         "Putting 1 ahead of 2, 4, 5, 6 moves how many cards and tests the inner condition how many times?",
         "What could go wrong if a real card had the same value as the sentinel?"
       ],
-      "aiNarrative": "Four cards in the left hand, 2, 4, 5, 6, and up comes a 1. Shift all four to the right to make room at the front. The inner loop tests its condition five times. It takes that last check to find out you've run out of cards on the left.\n\nNow put down two sorted piles, 2, 4, 5, 7 and 1, 2, 3, 6. Take the 1 from the right. Both 2s are showing. The book takes the left one first. Put names on the backs of the cards and the people with the same score keep their places in line.\n\nA sentinel bigger than any real card goes under each pile. Let a real card tie it and a sentinel might end up in the answer. This merge takes eight writes. Look up the next drawing from the bottom. Merging into pairs, then fours, then eights takes eight writes at each level.",
+      "aiNarrative": "Four cards in the left hand, 2, 4, 5, 6, and up comes a 1. Shift all four to the right to make room at the front. The inner loop tests its condition five times. It takes that last check to find out you've run out of cards on the left.\n\nNow put down two sorted piles, 2, 4, 5, 7 and 1, 2, 3, 6. Take the 1 from the right. Both 2s are showing. The book takes the left one first. Put names on the backs of the cards and the people with the same score keep their places in line.\n\nA sentinel bigger than any real card goes under each pile. Let a real card tie it and a sentinel might end up in the answer. This merge takes eight writes. Merge into pairs, then fours, then eights: each level takes eight writes in total.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -96,7 +96,7 @@
         "Can the lower bound n²/14 for n²/2−3n start at 6?",
         "How much does the iterated logarithm change if you replace 65536 with 2 raised to 65536?"
       ],
-      "aiNarrative": "A vertical dashed line cuts across each plot in Figure 3.1. To its left, the curves can wander across one another as often as they please. One more crossing on the wrong side and you may have to rethink your constants or move the line.\n\nTry trapping n²/2−3n between n²/14 and n²/2. At 6 the expression is zero, already below the floor. At 7 it just touches the lower curve. Divide through by n² and watch 1/2−3/n rise toward a half. Now you can stop testing numbers.\n\nA few examples are especially deceptive when growth is slow. Take the base-two logarithm of 65536 and keep going. You get 16, 4, 2, 1. Raise 2 to the power 65536 and start there instead. All that extra height buys just one more step. Slow as this count grows, it eventually exceeds any fixed number.",
+      "aiNarrative": "To show the asymptotically tight bound f(n)=Θ(g(n)), find positive constants c₁ and c₂ and a threshold n₀ such that c₁g(n)≤f(n)≤c₂g(n) for every n≥n₀. The curves may cross before the threshold; a violation after it invalidates that particular choice of constants and threshold.\n\nTry trapping n²/2−3n between n²/14 and n²/2. At 6 the expression is zero, already below the floor. At 7 it just touches the lower curve. Divide through by n² and watch 1/2−3/n rise toward a half. Now you can stop testing numbers.\n\nA few examples are especially deceptive when growth is slow. Take the base-two logarithm of 65536 and keep going. You get 16, 4, 2, 1. Raise 2 to the power 65536 and start there instead. All that extra height buys just one more step. Slow as this count grows, it eventually exceeds any fixed number.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -118,7 +118,7 @@
         "Why keep the −7 between gains of 18, 20 and 12?",
         "What extra arithmetic can save one of eight half-size matrix multiplications?"
       ],
-      "aiNarrative": "Take a finished price chart and pick two dates to maximize the later price minus the earlier one. Start with the little counterexample, 10, 11, 7, 10, 6. Circle the low of 6 first and you're stuck. There isn't a later date.\n\nSwitch to the longer table in Figure 4.1 and write down daily changes. The eighth through eleventh changes are 18, 20, −7, 12. Together they make 43, exactly the difference between 106 on day 11 and 63 on day 7. Drop the loss and the dates no longer run together. To find the best stretch across a split, scan outward in each direction and join the best pieces that start at the cut.\n\nQuarter two square matrices and ordinary multiplication still needs eight smaller products. Strassen spends extra additions and subtractions on blocks so that unwanted terms cancel out. Seven products do the job. The saving repeats at every level.",
+      "aiNarrative": "Take a finished price chart and pick two dates to maximize the later price minus the earlier one. Start with the little counterexample, 10, 11, 7, 10, 6. Circle the low of 6 first and you're stuck. There isn't a later date.\n\nRewrite prices as daily changes and the question becomes finding a contiguous subarray with maximum sum. In the book’s longer example, changes 8 through 11 are 18, 20, −7 and 12, summing to 43: day 11’s price of 106 minus day 7’s 63. The −7 cannot simply be dropped because the chosen period must remain contiguous. For a segment crossing the midpoint, join the maximum left suffix to the maximum right prefix.\n\nQuarter two square matrices and ordinary multiplication still needs eight smaller products. Strassen spends extra additions and subtractions on blocks so that unwanted terms cancel out. Seven products do the job. The saving repeats at every level.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -206,7 +206,7 @@
         "Why swap the 4 at position 2 with 14 instead of 7?",
         "Why can construction start at position 5 in a ten-element array?"
       ],
-      "aiNarrative": "The 4 at position 2 in Figure 6.2 sits above a 14 and a 7. Move the 7 up and the 14 still has a smaller parent. Send the 14 up, then let an 8 take over, and the 4 finally comes to rest at position 9.\n\nA trip like that can run the full height of the tree. Should all ten numbers pay full fare when you build a heap? Positions 6 through 10 have no children. Each is already a little heap. Work backward from position 5. Only the root can sink three levels. Add up the distances the nodes could travel and construction takes linear time.\n\nNow 16 sits at the front. Swap it with the last item and leave it alone. Sift the newcomer down and 14 takes the lead. After its turn the array ends in 14, 16, with a working priority queue still out front.",
+      "aiNarrative": "A max-heap requires every parent to be at least as large as its children. In the book’s example, 4 occupies array position 2 with children 14 and 7, violating that condition. Swap 4 with the larger child, 14, then with 8 on the next level. It settles at position 9 and the max-heap condition is restored along the path.\n\nA trip like that can run the full height of the tree. Should all ten numbers pay full fare when you build a heap? Positions 6 through 10 have no children. Each is already a little heap. Work backward from position 5. Only the root can sink three levels. Add up the distances the nodes could travel and construction takes linear time.\n\nNow 16 sits at the front. Swap it with the last item and leave it alone. Sift the newcomer down and 14 takes the lead. After its turn the array ends in 14, 16, with a working priority queue still out front.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -225,10 +225,10 @@
         "expected comparisons"
       ],
       "inspectionQuestions": [
-        "Why is 2 still ahead of 1 once the 4 settles in Figure 7.1?",
+        "After quicksort partitions around 4, its left side is 2, 1, 3. Why may 2 still precede 1?",
         "For the numbers 1 through 10, how does drawing 7 first differ from drawing 10 for the prospects of 2 meeting 9?"
       ],
-      "aiNarrative": "The 4 moves from the end of the array to fourth place in Figure 7.1. Ahead of it stand 2, 1, 3. Why is 1 still behind 2? This pass only gathers everything at most 4 on the left. The 4 is home for good. Once the two sides are sorted there's no merging left to do.\n\nTake the numbers 1 through 10 in any order. Choose a pivot uniformly from the current stretch each time. Draw 7 first and 2 and 9 part company forever. Draw 10 and both stay together to await another turn.\n\nKeep an eye on the eight numbers from 2 through 9. For the endpoints to meet, one of them must be the first of those eight picked as a pivot. Two chances in eight. A pair can meet only once, so adding these probabilities over all pairs gives the expected comparison count. The farther apart two keys rank, the more chances someone else has to separate them.",
+      "aiNarrative": "A partition moves pivot 4 from the end of the array to fourth place. Ahead of it stand 2, 1, 3. Why is 1 still behind 2? This pass only gathers everything at most 4 on the left. The 4 is home for good. Once the two sides are sorted there's no merging left to do.\n\nTake the numbers 1 through 10 in any order. Choose a pivot uniformly from the current stretch each time. Draw 7 first and 2 and 9 part company forever. Draw 10 and both stay together to await another turn.\n\nKeep an eye on the eight numbers from 2 through 9. For the endpoints to meet, one of them must be the first of those eight picked as a pivot. Two chances in eight. A pair can meet only once, so adding these probabilities over all pairs gives the expected comparison count. The farther apart two keys rank, the more chances someone else has to separate them.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "With positions 5 through 7 reserved for the three 3s, who claims position 7?",
         "How does 720 stay ahead of 329 on the tens pass?"
       ],
-      "aiNarrative": "Write A, B and C on the backs of the three cards marked 3. Seven of the eight entries in Figure 8.2 are at most 3. Work backward and C takes seventh place, B sixth and A fifth. Work forward with the same rule and the digits still look fine. Turn the cards over and the line has reversed.\n\nSort punched cards by units first. The 720 comes back before 329. Both go into bin 2 on the tens pass. Why insist they come back out in the same order? The hundreds will separate them anyway. Now try 320 in place of 720. A reversal in that bin would survive the final pass.\n\nCounting sort can use the keys as array indices and escape the comparison bound. There's a price. For eight cards numbered anywhere up to a hundred million, a slot for every possible number seems extravagant.",
+      "aiNarrative": "Counting sort’s stability can be seen with the input 2, 5, 3, 0, 2, 3, 0, 3. Label the three records with key 3 A, B and C in their original order. Seven records have keys at most 3. Placing input records from right to left puts C, B and A in output positions 7, 6 and 5, preserving A–B–C order among equal keys.\n\nSort punched cards by units first. The 720 comes back before 329. Both go into bin 2 on the tens pass. Why insist they come back out in the same order? The hundreds will separate them anyway. Now try 320 in place of 720. A reversal in that bin would survive the final pass.\n\nCounting sort can use the keys as array indices and escape the comparison bound. There's a price. For eight cards numbered anywhere up to a hundred million, a slot for every possible number seems extravagant.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -270,9 +270,9 @@
       ],
       "inspectionQuestions": [
         "If the pivot ranks fourth, which rank on the right gives seventh overall?",
-        "In a full group of five, how many entries must be smaller than the pivot if the white dot is smaller?"
+        "Five distinct numbers form a group. If its median is smaller than the pivot, how many group members are guaranteed smaller than the pivot?"
       ],
-      "aiNarrative": "An east-west pipeline will pass near a collection of wells. Each well gets a north-south connection. To minimize their combined length, line up the north-south coordinates and take a median. Do we really need to put every other coordinate in its proper place just to pick one?\n\nPartition as in quicksort. If you want seventh place and the pivot lands fourth, look only for third place on the right. Bad luck can still be expensive. Look for the smallest and keep picking the largest as pivot, and each round eliminates just one candidate.\n\nIn Figure 9.1 the median of each group of five gets a white dot. Find a median of those dots. Each dot in a full group below it brings along two smaller companions. Discount the short group and the pivot's own group. Each side still accounts for at least 3n/10−6 entries. That's enough to make a linear bound hold even in the worst case.",
+      "aiNarrative": "An east-west pipeline will pass near a collection of wells. Each well gets a north-south connection. To minimize their combined length, line up the north-south coordinates and take a median. Do we really need to put every other coordinate in its proper place just to pick one?\n\nPartition as in quicksort. If you want seventh place and the pivot lands fourth, look only for third place on the right. Bad luck can still be expensive. Look for the smallest and keep picking the largest as pivot, and each round eliminates just one candidate.\n\nThe algorithm groups the numbers in fives, finds each group’s median and selects a median of those medians as the pivot. A full group whose median is smaller than the pivot contributes two smaller companions as well. Discounting the short group and the pivot’s group still guarantees at least 3n/10−6 entries on each side. That bound supports linear worst-case running time.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -291,10 +291,10 @@
         "free list"
       ],
       "inspectionQuestions": [
-        "After the pop in Figure 10.1, what tells you that the 3 in slot 6 has left the stack?",
+        "After pushing 17 and 3 and popping 3, slot 6 still contains 3. Why is it no longer part of the stack?",
         "Why sacrifice a slot in a twelve-slot queue?"
       ],
-      "aiNarrative": "Start with 15, 6, 2, 9 on the stack and push 17 and 3. Pop the 3 and stare at slot 6. There it sits. What moved was the top of the stack, back to slot 5. Ask for one more item and you'll get 17.\n\nA twelve-slot queue is even easier to misread. Five entries run from slot 7 through slot 11. Three more arrivals, 17, 3 and 5, wrap around into slots 12, 1 and 2. The tail points to slot 3, waiting for the next arrival. Use every last slot and the tail would catch the head, exactly how this queue signals empty.\n\nAn empty circular doubly linked list can have a node in it. Both links of the sentinel point back to itself. Insert the first item and the sentinel serves as both neighbors. Even deleting that last item needs no special rule.",
+      "aiNarrative": "Start with 15, 6, 2, 9 on the stack and push 17 and 3. After popping 3, slot 6 still contains the old value, but the top is back at slot 5. Pop again and you get 17.\n\nA twelve-slot queue is even easier to misread. Five entries run from slot 7 through slot 11. Three more arrivals, 17, 3 and 5, wrap around into slots 12, 1 and 2. The tail points to slot 3, waiting for the next arrival. Use every last slot and the tail would catch the head, exactly how this queue signals empty.\n\nAn empty circular doubly linked list can have a node in it. Both links of the sentinel point back to itself. Insert the first item and the sentinel serves as both neighbors. Even deleting that last item needs no special rule.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -316,7 +316,7 @@
         "If 14 is sitting in slot 9, how can an empty slot 1 hide it?",
         "Why spend nine slots on three fixed keys in a secondary table?"
       ],
-      "aiNarrative": "Thirteen slots, and 14 tries slot 1 first. Taken by 79. Advance four places to slot 5, already home to 98. Slot 9 finally has room. The next day someone deletes 79. Ask for 14 again and the table may report that there's no such key.\n\nThe search starts at slot 1 too. A space that's never been occupied is good evidence that 14 never came this way. Wipe away every trace of 79 and you erase the reason to keep looking. Leave a deletion marker and the search carries on through slot 5 to slot 9.\n\nA compiler's dictionary of reserved words can take attendance in advance. In Figure 11.6, keys 60, 72 and 75 all claim the same first slot. Give them nine places in a second table and pick a function that keeps them apart. Once the tables are ready, looking up 75 takes you straight to slot 2, then slot 7 in its little table.",
+      "aiNarrative": "Thirteen slots, and 14 tries slot 1 first. Taken by 79. Advance four places to slot 5, already home to 98. Slot 9 finally has room. The next day someone deletes 79. Ask for 14 again and the table may report that there's no such key.\n\nThe search starts at slot 1 too. A space that's never been occupied is good evidence that 14 never came this way. Wipe away every trace of 79 and you erase the reason to keep looking. Leave a deletion marker and the search carries on through slot 5 to slot 9.\n\nWhen the key set is fixed in advance, two levels of hash functions can be chosen during construction. In the book’s example, 60, 72 and 75 all land in first-level slot 2. Its second-level table gives the three keys nine slots and uses a separately chosen function to place them without collisions. Once built, looking up 75 visits first-level slot 2 and then slot 7 of its secondary table.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -357,10 +357,10 @@
         "rotation"
       ],
       "inspectionQuestions": [
-        "Excluding 26, how many black nodes do the far left and right paths in Figure 13.1 contain?",
+        "In a red-black tree, one path from node 26 to a NIL leaf has three black nodes excluding 26. How many must another such path contain?",
         "On a left rotation at 11, where does 14 go from the left of 18?"
       ],
-      "aiNarrative": "Go left from 26 through 17, 14, 10, 7 and 3 before you reach an empty leaf. Go right and you're there after 41 and 47. How can the tree in Figure 13.1 claim any sort of balance? Leave out the starting point and count the black leaf at the end. Each route sees black three times. No two reds can be neighbors on the way down, so there's a limit to the detour.\n\nFigure 13.4 adds a red 4 under a red 5. Uncle 8 is red too. Paint 5 and 8 black and grandfather 7 red. Peace below, but now 7 and 2 are red neighbors.\n\nThis time uncle 14 is black. Rotate left at 2 to straighten the bend, change colors and rotate right at 11. The old root moves right and 7 takes over. Read in increasing order. Apart from the new 4, nobody has cut in line.",
+      "aiNarrative": "A red-black tree requires every path from a node to a descendant empty leaf to contain the same number of black nodes, and a red node cannot have a red child. In the book’s tree rooted at 26, one route reaches an empty leaf through 17, 14, 10, 7 and 3; another goes through 41 and 47. Excluding the start and including the black empty leaf, each route has three black nodes.\n\nInserting red node 4 beneath red parent 5 creates a violation; its uncle 8 is also red. Recolor 5 and 8 black and grandfather 7 red. The lower conflict is fixed, but red 7 now has red parent 2.\n\nThe new uncle, 14, is black. Rotate left at 2, change colors, and rotate right at 11; 7 becomes the black root. Rotations change the tree’s shape but preserve the in-order ordering of the existing keys, with the new 4 inserted in its proper place.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -382,7 +382,7 @@
         "When a node with two children goes, does the successor's old color or its new one determine whether repairs are needed?",
         "What colors on the sibling and its children can send the repair up a level?"
       ],
-      "aiNarrative": "Inserting 4 just cost 11 its job as root and put 7 in charge. Change your mind and delete 4 immediately. Will 11 come back? In the drawing, 4 is still red with just two empty leaves below. Remove it and no path loses a black node. Repairs never even start. The 7 stays put.\n\nMoving a black node is another matter. A successor taking over someone else's position inherits the color there. Look back at the color it wore when it left home. If the old path lost a black, charge an extra black to the child that moved up, even an empty leaf.\n\nSuppose that child's sibling is black with two black children. Color the sibling red. Now both sides are short one black and the parent can take over the debt. A red node can settle it by turning black. At the root every route can afford to lose one together.",
+      "aiNarrative": "Inserting 4 just cost 11 its job as root and put 7 in charge. Change your mind and delete 4 immediately. Will 11 come back? In the drawing, 4 is still red with just two empty leaves below. Remove it and no path loses a black node. Repairs never even start. The 7 stays put.\n\nWhen the deleted node has two children, the algorithm moves its successor into its place and gives the successor the deleted node’s former color. Whether repair is needed depends on the successor’s original color at the position it left. If that color was black, paths through the old position lost a black node, so the algorithm accounts for an extra black at the child replacing it, even if that child is the empty-leaf sentinel.\n\nSuppose that child's sibling is black with two black children. Color the sibling red. Now both sides are short one black and the parent can take over the debt. A red node can settle it by turning black. At the root every route can afford to lose one together.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -426,7 +426,7 @@
         "With eight ways to sell four inches of rod, why does length zero alone appear eight times in the call tree?",
         "How can moving parentheses without moving matrices save 67,500 multiplications?"
       ],
-      "aiNarrative": "Four inches of rod offer three places to cut. Make or skip each cut and you have eight ways to sell it. Unfold the call tree in Figure 15.2 and you'll count sixteen requests for a price. Eight of them ask what a nonexistent scrap is worth.\n\nFold identical questions together. Just five lengths remain, zero through four. Answer each question the first time it comes up and save the answer, or start at zero and fill upward. Each positive length tries every possible first piece, giving quadratic time for n lengths.\n\nMatrix chains call for a different table. Take three matrices measuring 10×100, 100×5 and 5×50. Ordinary multiplication takes 7,500 scalar multiplications altogether if you start with the first pair. Start at the other end and it takes 75,000. To place parentheses in a long chain, track where each stretch begins and ends. Keeping only stretches starting with the first matrix won't do.",
+      "aiNarrative": "A four-inch rod has three possible cut positions, each cut or uncut, giving eight cutting patterns. In the book’s price example the whole rod sells for 9, while two two-inch pieces sell for 5+5=10. Naive recursion makes 16 calls to find the best revenue, eight of them base cases with zero length remaining.\n\nMany calls ask about the same remaining length. Combining identical subproblems leaves just five answers for lengths zero through four; compute and memoize them on demand, or fill a table from short lengths upward. Trying every possible first piece for each length up to n takes Θ(n²) time.\n\nMatrix chains call for a different table. Take three matrices measuring 10×100, 100×5 and 5×50. Ordinary multiplication takes 7,500 scalar multiplications altogether if you start with the first pair. Start at the other end and it takes 75,000. To place parentheses in a long chain, track where each stretch begins and ends. Keeping only stretches starting with the first matrix won't do.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -446,7 +446,7 @@
       ],
       "inspectionQuestions": [
         "Which two strings yield both BCBA and BDAB in order?",
-        "Where does Figure 15.9 charge for words the dictionary doesn't contain?"
+        "An optimal binary search tree charges for successful searches. Where does it account for an unsuccessful search between adjacent keys?"
       ],
       "aiNarrative": "You can read BCA out of both ABCBDAB and BDCABA. Look again and you might squeeze in an extra B to make BCBA. Your neighbor hands in BDAB. Can you both get full marks?\n\nTake a prefix of each string and compare their last letters. If they match, add one to the entry diagonally above and to the left. Otherwise take the larger neighbor above or to the left. The corner of the completed table says four. Follow the arrows backward, going up on ties and collecting a letter only on diagonal steps. Reverse your handful and out comes BCBA. The arrows chose just one route for you.\n\nNow consider five dictionary entries. The fifth gets the most requests, with probability 0.20. Put it at the root and even the best arrangement costs 2.85 visits on average, counting the six gaps for misses. Put the second at the root and you can get 2.75.",
       "estimatedMinutes": 7,
@@ -536,7 +536,7 @@
         "How can a page of a thousand keys point to a thousand and one children?",
         "Why does T move up a page before Q even arrives?"
       ],
-      "aiNarrative": "Look for the consonant R in Figure 18.1. The root says M, so go right. The next page has Q, T and X. Between Q and T lies the way to R. Turn one more page and there it is beside S. A single disk read buys several comparisons.\n\nA page with a thousand keys separates a thousand and one ranges, counting both ends. Give every internal node that many children as in Figure 18.3. Two levels below the root there are over a million leaf pages, enough for over a billion keys in the leaves alone. Keep the root in memory and a search reads at most two more pages.\n\nOn the way down to insert Q in Figure 18.7, the page holding R through V is full. Send the middle key T upstairs, leaving R and S together and U and V together. Now Q can go straight into the left page.",
+      "aiNarrative": "To find R in a B-tree, compare it with M at the root and go right. The next node contains Q, T and X; R falls between Q and T, leading to a leaf containing R and S. One node can support several comparisons, so key comparisons and disk reads are counted separately.\n\nIn a separate scale example, each internal node has a thousand keys and 1,001 children. Two levels below the root yield over a million leaves, with room for over a billion keys in the leaves alone. If the root stays in memory, a search needs at most two more node reads. This is a different tree from the letter example.\n\nWhen inserting Q, the target node containing R, S, T, U and V is full. Promote the middle key T to the parent, leaving R and S on one side and U and V on the other; Q can then enter the left node. A 2-3-4 tree is a B-tree of minimum degree two, with two, three or four children per internal node. Splits and merges preserve its structural rules.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -558,7 +558,7 @@
         "Why does lowering 46 to 15 leave 24 with just a mark?",
         "Why do 26 and 24 both become roots when 35 drops to 5?"
       ],
-      "aiNarrative": "Lower 46 to 15 and its parent, 24, is suddenly too big. In Figure 19.5 the entire branch headed by 15 gets cut loose and 15 becomes a root. This is the first child 24 has lost since it joined its parent. It gets a mark and stays put.\n\nNow lower 35 to 5. Watch what this cut sets off. Its parent 26 already had a mark and breaks away too. There goes another child of 24, so 24 has to leave as well. The chain stops at root 7. The new minimum is 5.\n\nWhy allow just one loss? Line up a node's current children by arrival. Child i matched its parent's degree when it joined, so it already had at least i−1 children. Staying put lets it lose at most one. Count downward and a tree whose root has k children needs at least F(k+2) nodes. Height can still surprise you. Degree is under control.",
+      "aiNarrative": "In the Fibonacci-heap decrease-key example, lowering node 46 to 15 makes it smaller than its parent, 24, violating min-heap order. The algorithm cuts the subtree rooted at 15 and adds it to the root list. Because 24 has lost its first child since becoming a child itself, it is marked but remains in place.\n\nNext, lowering node 35 to 5 cuts it from its parent. Parent 26 was already marked, so it too is cut to the root list. Losing 26 costs the already marked 24 another child, so 24 is cut as well. The cascade stops at root 7, and the minimum pointer is updated to 5.\n\nWhy allow just one loss? Line up a node's current children by arrival. Child i matched its parent's degree when it joined, so it already had at least i−1 children. Staying put lets it lose at most one. Count downward and a tree whose root has k children needs at least F(k+2) nodes. Height can still surprise you. Degree is under control.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -624,7 +624,7 @@
         "After scanning w, why must r stand ahead of t and x?",
         "If the adjacency lists change order, which can change for u, its predecessor or its distance from the source?"
       ],
-      "aiNarrative": "Start at s and discover w and r. When w gets its turn, send the newcomers t and x to the back of the queue. The vertex at the front, r, is one step from the start. Both behind it are two steps away. The queue in Figure 22.3 never spans more than two adjacent levels.\n\nFrom t it's one step to u. The route through x works too. By the time x comes looking, though, t has already put u in line. Give x an earlier turn and it might become the parent of u in the tree. Either way, getting from s to u takes three steps at best.\n\nHow long does the search take? Five vertices and seven undirected edges give fourteen adjacency-list entries. Read a list as its owner leaves the queue and total time is linear in vertices plus edges. A matrix answers a particular edge question in one glance, but listing a vertex's neighbors may take a whole row.",
+      "aiNarrative": "Breadth-first search starts at s and enqueues the newly discovered w and r. Processing w adds t and x to the back: r at the front is distance 1 from s, while t and x are distance 2. The first-in, first-out queue contains vertices from at most two adjacent distance levels at any time.\n\nFrom t it's one step to u. The route through x works too. By the time x comes looking, though, t has already put u in line. Give x an earlier turn and it might become the parent of u in the tree. Either way, getting from s to u takes three steps at best.\n\nHow long does the search take? Five vertices and seven undirected edges give fourteen adjacency-list entries. Read a list as its owner leaves the queue and total time is linear in vertices plus edges. A matrix answers a particular edge question in one glance, but listing a vertex's neighbors may take a whole row.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -646,7 +646,7 @@
         "If the jacket finishes at time 4, why wear it after the tie?",
         "How does a second search in a graph with cycles keep a, b and e together?"
       ],
-      "aiNarrative": "The shirt carries the numbers 1 and 8, the tie 2 and 5, the jacket 3 and 4. Get dressed as the search finishes each item and the professor starts with the jacket. The arrows say the tie goes on first. Read the finishing times backward and all three come out right.\n\nRecord one time when you reach an item and another when you've explored its branches. In a directed graph without cycles every arrow leads to something that finishes earlier. The watch has no arrows at all. Wear it whenever you like.\n\nEven with cycles, reverse finishing order has its uses. Figure 22.9 turns every arrow around for a second search, starting with the last vertex to finish the first time. Starting at b brings out a, b and e together, followed by three more groups. Within a group everyone can reach everyone else. Reversed links to other groups lead only to territory already visited.",
+      "aiNarrative": "The shirt carries the numbers 1 and 8, the tie 2 and 5, the jacket 3 and 4. Get dressed as the search finishes each item and the professor starts with the jacket. The arrows say the tie goes on first. Read the finishing times backward and all three come out right.\n\nRecord one time when you reach an item and another when you've explored its branches. In a directed graph without cycles every arrow leads to something that finishes earlier. The watch has no arrows at all. Wear it whenever you like.\n\nEven when a directed graph has cycles, two depth-first searches can find its strongly connected components. Record finishing times in the original graph, reverse every edge, then start searches in decreasing order of the first finishing times. The book’s example yields {a,b,e}, {c,d}, {f,g} and {h}. Within each group every pair is mutually reachable, and no additional vertex can be included while preserving that property. At each start of the second pass, reversed edges to other components lead only to ones already visited.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -690,7 +690,7 @@
         "If each lap between e and f saves 3, why does g lose its finite distance too?",
         "With negative edges but no directed cycle, why is one topological pass enough?"
       ],
-      "aiNarrative": "Spend 3 on the first leg and take an edge worth −4 to reach b. The total is −1, a perfectly respectable shortest distance. Trouble starts between e and f. Going out costs 3, coming back costs −6. Once you can enter this loop from the source, every extra lap saves another 3.\n\nEven g shares the trouble. Whatever price you offer for getting there, take another lap before leaving the loop and you can beat it. The distances to e, f and g get recorded as negative infinity. On the other side of the picture h, i and j have a negative cycle too. The source can't reach them. All three distances are positive infinity.\n\nTake cycles out of the directed graph altogether and life gets easier. Process each vertex in topological order and all news from upstream has arrived by its turn. The route to z in Figure 24.5 costs 6, −1 and −2. One pass settles it at 3.",
+      "aiNarrative": "Spend 3 on the first leg and take an edge worth −4 to reach b. The total is −1, a perfectly respectable shortest distance. Trouble starts between e and f. Going out costs 3, coming back costs −6. Once you can enter this loop from the source, every extra lap saves another 3.\n\nEven g shares the trouble. Whatever price you offer for getting there, take another lap before leaving the loop and you can beat it. The distances to e, f and g get recorded as negative infinity. On the other side of the picture h, i and j have a negative cycle too. The source can't reach them. All three distances are positive infinity.\n\nIn a directed acyclic graph, shortest paths can be computed in topological order: maintain distance estimates from the source and relax each vertex’s outgoing edges in turn. Negative-weight edges are allowed because there are no cycles. In the book’s example, the shortest path to z has edge weights 6, −1 and −2, for a total distance of 3.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -756,7 +756,7 @@
         "How can Calgary keep shipping the same amount after losing four boxes from Saskatoon?",
         "If three outgoing routes carry at most 12, 7 and 4 boxes, why won't another detour help?"
       ],
-      "aiNarrative": "A hockey puck factory in Vancouver sends out nineteen boxes a day. The warehouse in Winnipeg receives nineteen. To increase deliveries, the revised plan in Figure 26.4 begins with a subtraction. Cancel all four boxes that Saskatoon used to send to Calgary.\n\nCalgary now takes four more boxes straight from the factory, keeping its outgoing shipments intact. What about the four boxes freed up in Saskatoon? There's room to send them straight to the warehouse. The backward arrow makes a correction to the schedule. Nobody needs to drive hockey pucks back across the country. Daily deliveries rise from nineteen to twenty-three.\n\nCan we squeeze in one more? Figure 26.6 starts again from zero. At the end, draw a circle around the factory and several intermediate cities. Just three routes leave that circle, with capacities of twelve, seven and four. Any box reaching the warehouse has to leave the circle somewhere. Twenty-three spaces, every one taken.",
+      "aiNarrative": "A hockey puck factory in Vancouver sends out nineteen boxes a day. The warehouse in Winnipeg receives nineteen. To increase deliveries, the revised plan begins by canceling an existing shipment. Cancel all four boxes that Saskatoon used to send to Calgary.\n\nCalgary now takes four more boxes straight from the factory, keeping its outgoing shipments intact. What about the four boxes freed up in Saskatoon? There's room to send them straight to the warehouse. A reverse edge in the residual network represents that correction to the schedule. Nobody needs to drive hockey pucks back across the country. Daily deliveries rise from nineteen to twenty-three.\n\nCan we squeeze in one more? A separate plan built from zero also reaches twenty-three. Group the factory with several intermediate cities. Just three routes leave that circle, with capacities of twelve, seven and four. Any box reaching the warehouse has to leave the circle somewhere. Twenty-three spaces, every one taken.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -778,7 +778,7 @@
         "Why raise y twice more after it sends out eight units?",
         "With no augmenting path left, why can't we announce a maximum flow yet?"
       ],
-      "aiNarrative": "Fill every outgoing edge of the source at once. What if the intermediate vertices can't keep up? Give each one a water tank you can raise and let water collect there for a while. In Figure 26.9, y has taken in fourteen units from one side and five from another. Nineteen need somewhere to go.\n\nAt height zero there's no downhill route. Raise y to one and eight units can go to z, filling the available capacity. At height two it can return the five units that came from x. Six left. Raise the tank all the way to six, one above the source, and those six can go back home.\n\nOnly three of fifteen checks actually move water. Saturating the source edges had already eliminated any residual route to the sink. With nineteen units sitting at y, though, who'd count them as delivered? Only once every intermediate tank has emptied do we have a maximum flow.",
+      "aiNarrative": "Fill every outgoing edge of the source at once. What if the intermediate vertices can't keep up? Give each one a water tank you can raise and let water collect there for a while. In the example, vertex y has taken in fourteen units from one side and five from another. Nineteen need somewhere to go.\n\nAt height zero there's no downhill route. Raise y to one and eight units can go to z, filling the available capacity. At height two it can return the five units that came from x. Six left. Raise the tank all the way to six, one above the source, and those six can go back home.\n\nOnly three of fifteen checks actually move water. Saturating the source edges had already eliminated any residual route to the sink. With nineteen units sitting at y, though, who'd count them as delivered? Only once every intermediate tank has emptied do we have a maximum flow.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -797,10 +797,10 @@
         "determinacy race"
       ],
       "inspectionQuestions": [
-        "Why can't seventeen processors finish the seventeen strands in Figure 27.2 in one step?",
+        "A parallel computation of F₄ has 17 work strands and a longest dependency chain of 8. Why can’t 17 processors finish it in one step?",
         "What cost catches up with a faster program when the processor count goes from 32 to 512?"
       ],
-      "aiNarrative": "On 32 processors the revised chess program could finish a 65-second job in 40 seconds. The team did some arithmetic and took the improvement back. They had their eyes on the much larger machine for the competition.\n\nFirst consider a tiny computation. Figure 27.2 draws seventeen strands of work to compute the fourth Fibonacci number. Charge one step apiece. Two branches can run independently, but addition has to wait for both. The longest chain of dependencies takes eight steps. Give all seventeen strands their own processors and you still wait at least eight.\n\nIn the authors' simplified figures, the change cut total work from 2,048 seconds to 1,024 and stretched the longest chain from one second to eight. Estimate the time on 512 processors by adding the span to the evenly shared work. The original comes to about five seconds, the revision to ten. With that much help, those extra seven seconds really hurt.",
+      "aiNarrative": "On 32 processors the revised chess program could finish a 65-second job in 40 seconds. The team did some arithmetic and took the improvement back. They had their eyes on the much larger machine for the competition.\n\nIn the book’s parallel calculation of the fourth Fibonacci number, the work consists of 17 one-step strands. Branches can run together, but an addition waits for both results, and the longest dependency chain takes 8 steps. With P processors the completion time is therefore at least the larger of 17/P and 8.\n\nIn the authors' simplified figures, the change cut total work from 2,048 seconds to 1,024 and stretched the longest chain from one second to eight. Estimate the time on 512 processors by adding the span to the evenly shared work. The original comes to about five seconds, the revision to ten. With that much help, those extra seven seconds really hurt.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -822,7 +822,7 @@
         "Which output slot belongs to the middle element x of the longer run?",
         "If the other run has a key equal to x, which half gets the first such key?"
       ],
-      "aiNarrative": "Two people sort half a deck each and hand the results to a third person to merge one card at a time. However many hands you enlist for sorting, that last person still touches every card. Could two people agree on a boundary and share the merge too?\n\nFigure 27.6 takes the middle card x from the longer pile. Binary search locates the first card at least as large as x in the other pile, if one exists. Count the cards before the two cuts. That's exactly how many places to leave ahead of x. Put x there and the two teams have separate stretches of table.\n\nWatch the cut in the second pile. The caption starts the right part one position past q₂. Count the cards in the picture and text. When q₂ points to a card, nobody has taken it yet. It goes on the right. Repeating the splits keeps merge work linear while bringing its span down to the order of a squared logarithm.",
+      "aiNarrative": "Two people sort half a deck each and hand the results to a third person to merge one card at a time. However many hands you enlist for sorting, that last person still touches every card. Could two people agree on a boundary and share the merge too?\n\nThe algorithm chooses the middle card x from the longer sorted pile, then uses binary search in the other pile to find the first card at least as large as x, or the end if there is none. Counts before the two cuts determine x’s output position, leaving separate left and right merges.\n\nA card at the second cut has not yet been placed, so it belongs to the right half. Repeating the split gives Θ(n) total merge work and Θ(log² n) span; swapping the piles by length does not guarantee the original order of equal elements.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -842,9 +842,9 @@
       ],
       "inspectionQuestions": [
         "When must the right side change from 3, 7, 8 to 8, 3, 7?",
-        "In what direction are the five gaps between black and white points measured in Figure 28.3?"
+        "When least squares fits y as a quadratic function of x, in which direction are differences measured between observations and predictions at the same x?"
       ],
-      "aiNarrative": "Three equations have 1, 3 and 5 in the first column and 3, 7 and 8 on the right. Elimination rearranges the equations to bring suitable pivots to the front. Copy the right side in its old order and you're solving a different problem.\n\nRecord the rearrangement in P and factor PA as LU. The right side becomes Pb, putting the numbers in the order 8, 3, 7. Work down the lower triangle to get 8, 1.4, 1.5. Coming back up the upper triangle gives the last component, 0.6, then the middle one, 2.2, then the first, −1.4.\n\nFigure 28.3 offers five black points but only three coefficients for a quadratic. A curve through them all may be too much to ask. Mark a white point on the curve directly above or below each black one. Minimize the sum of those five squared vertical gaps. Measuring the shortest slanting distance to the curve would answer another question.",
+      "aiNarrative": "Three equations have 1, 3 and 5 in the first column and 3, 7 and 8 on the right. Elimination rearranges the equations to bring suitable pivots to the front. Copy the right side in its old order and you're solving a different problem.\n\nRecord the rearrangement in P and factor PA as LU. The right side becomes Pb, putting the numbers in the order 8, 3, 7. Work down the lower triangle to get 8, 1.4, 1.5. Coming back up the upper triangle gives the last component, 0.6, then the middle one, 2.2, then the first, −1.4.\n\nFive data points, (−1, 2), (1, 1), (2, 1), (3, 0), and (5, 3), must share a quadratic with only three coefficients, so the curve need not pass through every point. Least squares chooses the coefficients that minimize the sum of the squared differences between each observed y value and the prediction at the same x. Here the approximate fit is y = 1.200 − 0.757x + 0.214x². Those differences are vertical: minimizing the shortest slanting distance to the curve would be a different problem.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -866,7 +866,7 @@
         "Where does the line of slope −1 make its last contact with the shading?",
         "Why ask for the largest possible destination label when you want the shortest route?"
       ],
-      "aiNarrative": "In Figure 29.2 a dashed line of slope −1 slides outward. The coordinates of every point on it add up to zero at first, then four. At eight just one point still touches the shaded region, (2,6). Push farther and the numbers keep climbing but the constraints object.\n\nCuriously, finding a shortest route can also mean pushing a number upward. Assume every vertex is reachable from the source and there are no negative cycles. Give the source label zero. Make one rule for every edge. The next stop's label can be no larger than the previous label plus the fare.\n\nAdd the rules along any route and all the intermediate labels cancel. The destination label can't exceed the total fare, whichever route you take. Try putting the actual shortest distances on all the vertices. They obey every rule. The highest label you can give the destination turns out to be the shortest distance.",
+      "aiNarrative": "In the book’s linear-programming example, three linear inequalities restrict a feasible region in the nonnegative quadrant, and the objective is to maximize x₁ + x₂. Each objective value gives a line of slope −1. Move it outward from totals of 0 and 4: at 8 it touches the feasible region only at (2,6). Any larger total misses the region.\n\nCuriously, finding a shortest route can also mean pushing a number upward. Assume every vertex is reachable from the source and there are no negative cycles. Give the source label zero. Make one rule for every edge. The next stop's label can be no larger than the previous label plus the fare.\n\nAdd the rules along any route and all the intermediate labels cancel. The destination label can't exceed the total fare, whichever route you take. Try putting the actual shortest distances on all the vertices. They obey every rule. The highest label you can give the destination turns out to be the shortest distance.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -910,7 +910,7 @@
         "Which two contributions make 44 in the fourth-degree term of the product of two cubics?",
         "What work can x and −x share across a diameter?"
       ],
-      "aiNarrative": "Multiply the two cubics at the start of the chapter and the coefficient of x⁴ is 44. Find the pieces. The 6x³ meets 4x to contribute 24, and −10x meets −2x³ to add 20. Even for one coefficient you have to track down the pairs of exponents that add to four.\n\nChange the description. Pick enough points and record the values of both polynomials at each one. Multiplication takes a single product per point. The work shifts to the ends. How quickly can you turn coefficients into values and recover coefficients from the result?\n\nFigure 30.2 spaces eight points evenly around the unit circle. Opposite points x and −x land together when squared. Separate the even and odd coefficients. Each smaller polynomial needs evaluation at only four points. Multiply the odd result by x once, then add for one end of the diameter and subtract for the other. Eight points become four, and four can become two.",
+      "aiNarrative": "Multiply the two cubics at the start of the chapter and the coefficient of x⁴ is 44. The contributions are concrete: The 6x³ meets 4x to contribute 24, and −10x meets −2x³ to add 20. Even for one coefficient you have to track down the pairs of exponents that add to four.\n\nChange the description. Pick enough points and record the values of both polynomials at each one. Multiplication takes a single product per point. The work shifts to the ends. How quickly can you turn coefficients into values and recover coefficients from the result?\n\nThe eight eighth roots of unity lie evenly spaced around the unit circle. Opposite points x and −x land together when squared. Separate the even and odd coefficients. Each smaller polynomial needs evaluation at only four points. Multiply the odd result by x once, then add for one end of the diameter and subtract for the other. Eight points become four, and four can become two.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -954,7 +954,7 @@
         "What can we conclude from 7 raised to 560 leaving remainder 1 modulo 561?",
         "How does the preceding remainder of 67 give 561 away?"
       ],
-      "aiNarrative": "Raise 7 to the power 560 and divide by 561. Remainder 1, exactly what you'd expect if 561 were prime. Yet 561 is 3 times 11 times 17. Change to any other base relatively prime to 561 and it still slips through this test.\n\nRead Figure 31.4 backward. Just before that final 1 comes 67. Its square is 4,489, exactly eight times 561 plus one. Yet 67 is neither 1 nor 560. If the modulus were prime and divided the product of 67−1 and 67+1, it would have to divide at least one of those factors. Neither qualifies.\n\nNow fix an odd composite greater than 2. With independent uniform choices of base, the book bounds the chance that s rounds of the stronger Miller–Rabin test all miss it by 2⁻ˢ. Turn the question around. How likely is a number that passed to be prime? First tell us how the number was chosen.",
+      "aiNarrative": "Raise 7 to the power 560 and divide by 561. Remainder 1, exactly what you'd expect if 561 were prime. Yet 561 is 3 times 11 times 17. Change to any other base relatively prime to 561 and it still slips through this test.\n\nThe modular exponentiation ends with 67 followed by 1. Its square is 4,489, exactly eight times 561 plus one. Yet 67 is neither 1 nor 560. If the modulus were prime and divided the product of 67−1 and 67+1, it would have to divide at least one of those factors. Neither qualifies.\n\nNow fix an odd composite greater than 2. With independent uniform choices of base, the book bounds the chance that s rounds of the stronger Miller–Rabin test all miss it by 2⁻ˢ. Turn the question around. How likely is a number that passed to be prime? First tell us how the number was chosen.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -998,7 +998,7 @@
         "Which two segments become neighbors at the right endpoint of c?",
         "Why check only the next seven positions per point in the strip when a closest pair might straddle the divide?"
       ],
-      "aiNarrative": "A vertical line sweeps from left to right. In Figure 33.5 segment c sits between d and b. Remove it at its right endpoint. The new neighbors d and b get a quick check, and sure enough they intersect somewhere ahead. The sweep can go home early.\n\nWhy trust a test of neighbors? Assume no vertical segments and no three segments meeting at one point. If the sweep hasn't already found an intersection, just before the leftmost crossing there can be nothing between the two segments about to meet. They had a chance to be checked when they became neighbors.\n\nFinding the closest two points brings another saving in comparisons. Solve each half and call the shorter distance δ. If it's positive, any improvement lies in a strip extending δ to each side of the divide. Order the points by height and look just seven places ahead per point. Pack them any tighter into the relevant rectangle and one side would already have yielded a closer pair.",
+      "aiNarrative": "A vertical line sweeps from left to right. In one example, segment c sits between d and b. Remove it at its right endpoint. The new neighbors d and b get a quick check, and sure enough they intersect somewhere ahead. The sweep can go home early.\n\nWhy trust a test of neighbors? Assume no vertical segments and no three segments meeting at one point. If the sweep hasn't already found an intersection, just before the leftmost crossing there can be nothing between the two segments about to meet. They had a chance to be checked when they became neighbors.\n\nFinding the closest two points brings another saving in comparisons. Solve each half and call the shorter distance δ. If it's positive, any improvement lies in a strip extending δ to each side of the divide. Order the points by height and look just seven places ahead per point. Pack them any tighter into the relevant rectangle and one side would already have yielded a closer pair.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1042,7 +1042,7 @@
         "Why draw two vertices for the same x₃ in different clauses?",
         "If a clause contributes no true literal, can the extra numbers fill its target digit of 4?"
       ],
-      "aiNarrative": "Three clauses with three literals each give nine vertices. In Figure 34.14 a triangle joins ¬x₂, x₃ and x₃. The last two vertices wear the same name, but each speaks for a different clause. One truth value gets to help twice.\n\nThe drawing leaves out edges within a clause and between contradictory literals. Find a triangle and you've picked one compatible literal per clause. In the other direction, if all three clauses can hold together, pick a true literal from each and all three edges will be there.\n\nIn Figure 34.19 four clauses occupy the last four columns of the target 1114444. After the truth choices, those columns total 1, 2, 3 and 1. Each has an extra 1 and 2 available, enough to reach 4. A column starting at zero would be beyond help. Could a carry from next door rescue it? Even adding every row gives at most 6 in any column.",
+      "aiNarrative": "Three clauses with three literals each become nine vertices in the reduction. One triangle consists of ¬x₂, x₃ and x₃. The last two vertices share a name but belong to different clauses; setting x₂ false and x₃ true makes all three selected literals true.\n\nThe drawing leaves out edges within a clause and between contradictory literals. Find a triangle and you've picked one compatible literal per clause. In the other direction, if all three clauses can hold together, pick a true literal from each and all three edges will be there.\n\nAnother reduction assigns four clause columns to the final four digits of the base-seven target 1114444. One truth assignment gives column totals 1, 2, 3 and 1; optional entries of 1 and 2 let each reach 4. A zero column cannot reach 4 using both. Even all candidate rows together sum to at most 6 per column, so no base-seven carry can rescue it.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1064,7 +1064,7 @@
         "How does removing one edge from the best tour let us compare its cost with a tree's?",
         "Why can hiring someone with six of twelve needed skills lead to an extra hire?"
       ],
-      "aiNarrative": "Nobody tells you the cost of the best tour. Remove one edge from that tour, though, and what remains is a tree connecting every stop. With nonnegative fares a minimum spanning tree can cost no more than the whole tour.\n\nStart at a in Figure 35.2. Walk each branch out and back, taking every edge twice. Several places look familiar by the time you get home. Write down just the first visits, from a through b, c, h, d, e, f, g and back to a. Direct connections everywhere and the triangle inequality make those shortcuts safe. This trip costs about 19.074 against an optimum of about 14.715.\n\nNow hire a team covering twelve skills. Someone can supply six in one go. What a bargain! Keep picking whoever adds the most missing skills and you end up paying four people. The skills in sets 3, 4 and 5 alone would have covered everything.",
+      "aiNarrative": "Nobody tells you the cost of the best tour. Remove one edge from that tour, though, and what remains is a tree connecting every stop. With nonnegative fares a minimum spanning tree can cost no more than the whole tour.\n\nIn the book’s complete-graph example, a walk from a traverses every edge of a minimum spanning tree twice. Keeping the first-visit order yields a, b, c, h, d, e, f, g and back to a. The triangle inequality ensures that shortcutting repeated stops does not increase cost. The resulting tour costs about 19.074, compared with the example’s optimum of about 14.715.\n\nAnother example covers twelve skills with as few sets as possible. Greedily choosing the set that adds the most uncovered skills each time takes four sets; sets 3, 4 and 5 alone cover everything. The largest immediate gain does not guarantee the fewest sets overall.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1152,7 +1152,7 @@
         "Given at least one head on two independent fair tosses, why does a pair of heads have probability one third?",
         "Pick fairly between a fair and a double-headed coin. After two heads, what's the chance you picked the latter?"
       ],
-      "aiNarrative": "Toss two fair coins independently. Someone tells you only that at least one came up heads. Cross out TT and the remaining HH, HT and TH are equally likely. Both heads? One chance in three. Had you heard that the first coin came up heads, it would be one in two.\n\nGive the problem a twist. One coin on the table is fair and the other has heads on both sides. Pick one with equal chances, toss it twice and see two heads. How confident are you that you picked the coin guaranteed to oblige?\n\nImagine each coin getting four turns at the experiment. The double-headed coin produces two heads all four times. The fair one does it once on average. Given two heads, the double-headed coin has probability four fifths. If you knew which coin you held, the tosses would be independent. While its identity is in doubt, the first toss tells you something about the second.",
+      "aiNarrative": "Toss two fair coins independently. Someone tells you only that at least one came up heads. Cross out TT and the remaining HH, HT and TH are equally likely. Both heads? One chance in three. Had you heard that the first coin came up heads, it would be one in two.\n\nGive the problem a twist. One coin on the table is fair and the other has heads on both sides. Pick one with equal chances, toss it twice and see two heads. How confident are you that you picked the coin guaranteed to oblige?\n\nImagine each coin getting four turns at the experiment. The double-headed coin produces two heads all four times. The fair one does it once on average. Given two heads, the double-headed coin has probability four fifths. If you knew which coin you held, the tosses would be independent. While its identity is in doubt, the first toss tells you something about the second. In the three-door problem, the host knows where the prize is and opens a door without it. How the host chooses that door is part of the probability model when assessing a switch.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -1181,44 +1181,22 @@
     {
       "chapterTitle": "Bibliography · Which Quicksort Paper?",
       "keySentences": [
-        "The 362 entries are arranged mainly by author surname.",
-        "The partition in the main text differs from Hoare's version in Problem 7-1.",
-        "Chapter notes explain a reference's role and the bibliography supplies names, venue and year."
+        "Quicksort has different partition methods with implementation-specific recursive boundaries.",
+        "Hoare, Sedgewick and McIlroy investigated different aspects of the algorithm.",
+        "Performance comparisons depend on input assumptions and implementation details."
       ],
       "keywords": [
-        "bibliography",
-        "Hoare",
-        "partition",
         "quicksort",
-        "string matching"
+        "partition",
+        "recursive boundaries",
+        "adversarial inputs",
+        "algorithm history"
       ],
       "inspectionQuestions": [
-        "Of Hoare's entries [169] and [170], which has Quicksort for a title?",
-        "Which of [248] and [305] appeared more than twenty years later despite coming earlier on the list?"
+        "How do Lomuto’s and Hoare’s partition methods move elements?",
+        "Why does the order of a bibliography not necessarily trace an algorithm’s history?"
       ],
-      "aiNarrative": "Say you've finished quicksort and want to find Hoare's original approach. Two neighboring entries in the bibliography have his name. Entry [169] contains two more numbers, 63 and 65, for partitioning and finding. That paper dates from 1961. The next one, [170], bears the title Quicksort and appeared a year later.\n\nThe chapter notes give Lomuto credit for the partition in Section 7.1. Problem 7-1 presents Hoare's version, scanning from both ends. Even the question of which elements remain to be sorted after partitioning gets different answers in the two versions.\n\nFollow [305] to Sedgewick on implementing quicksort in 1978. Now turn back to [248], where McIlroy considers an adversary that can give quicksort trouble. The reference number has dropped by more than fifty and the calendar has advanced twenty-one years to 1999.",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Epilogue · Check the Conditions Before Comparing",
-      "keySentences": [
-        "In the three-door problem, how the host chooses and opens an empty door is part of the probability analysis.",
-        "A 2-3-4 tree can be viewed as a B-tree of minimum degree two, with two to four children per internal node.",
-        "Comparisons of sorting running times depend on the cases and assumptions analyzed."
-      ],
-      "keywords": [
-        "Monty Hall",
-        "probability",
-        "2-3-4 trees",
-        "sorting",
-        "assumptions"
-      ],
-      "inspectionQuestions": [
-        "Why does the host’s knowledge of an empty door matter when analyzing the three-door problem?",
-        "Why examine the assumptions behind average running times before comparing sorting methods?"
-      ],
-      "aiNarrative": "Behind three doors is one prize. You choose a door; a host who knows where the prize is opens another empty door and offers you a switch. Before simply counting the doors left, make the conditions explicit: what the host knows and how that door is chosen are part of the probability problem.\n\nIn data structures, the name 2-3-4 tree gives a clue. It can be viewed as a B-tree of minimum degree two, whose internal nodes have two, three or four children. Exercises on joining and splitting such trees ask what properties must survive when the structure changes.\n\nComparing sorting algorithms calls for the same care. Numbers do not stand alone without their assumptions. The book’s table leaves some average times unanalyzed, and its analyses of quicksort and bucket sort also depend on particular conditions. Carrying the conditions with the result is more useful than memorizing a speed ranking.",
+      "aiNarrative": "Quicksort has more than one partition method. The book presents Lomuto’s approach and Hoare’s two-ended scan. Both divide an array, but their recursive boundaries need not match; borrowing the wrong boundary can skip elements or repeat work.\n\nThe methods have a history. Hoare published work on partitioning and finding in 1961, followed by a paper titled Quicksort the next year. Sedgewick later investigated how to implement the algorithm.\n\nIn 1999 McIlroy considered adversarial inputs that can make quicksort struggle. A performance claim needs its implementation and input assumptions; an author-sorted bibliography does not itself show the order of discovery.",
       "estimatedMinutes": 7,
       "structure": []
     }

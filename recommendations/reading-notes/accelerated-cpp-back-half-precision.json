@@ -1,0 +1,102 @@
+{
+  "zh-Hans": {
+    "15": {
+      "aiNarrative": "研究生的 Grad 记录多了一项论文分。假设考试和作业算出 80 分，论文只有 50 分，课程规定取较低值，总评应是 50。若把 Grad 按值放进只存 Core 的容器，编译器会接受，取出来算出的却可能是 80。\n\n原因是对象切片：容器新建的是 Core 对象，只复制 Grad 中属于 Core 的部分；论文分仍在原来的 Grad 里，没有进入副本。对这个副本调用虚函数也无济于事，因为副本本身已经是 Core，不再是 Grad。\n\n通过基类引用或指针访问原对象，才能保留它的实际类型并调用相应的 grade。书中的 Student_info 句柄把指针包起来，读到 U 或 G 时创建对应类型；复制句柄时用虚 clone 复制实际对象。这样，成绩单程序仍可通过统一接口处理不同学生。\n\nGrad 的 grade 若不写 Core::，同名查找会再次调用 Grad 自己的 grade，递归无法正常结束。"
+    },
+    "16": {
+      "aiNarrative": "把学生记录 s1 复制给 s2，在 s2 上改期末成绩，s1 的分数也跟着变了。原因是两个 Ref_handle 仍指向同一份记录，并共同持有一个值为 2 的引用计数器；通过其中一个直接修改记录，另一个看到的也是修改后的结果。\n\n最初那版 Handle 逢复制就另做一份记录，省心，可要是紧接着就往 s2 读入另一个学生，刚才那份工夫全白费。换成 Ptr，s1 和 s2 可以先共用一份记录。读新记录，换掉 s2 指向的对象就好。原地改成绩，才轮到接口先用书中 Ptr 的 make_unique 成员 把共享的那一份分开。\n\n字符串还有个更早的关口。下标操作一旦把可写的字符引用交出去，下一步人家是读是改，它就管不着了。两份字符串还共用字符时，哪怕最后只读了一眼，也可能在交出引用前就付过复制的代价。\n\n自赋值时若先把计数从 1 减到 0，就会销毁对象；应先增加右侧计数，再释放左侧。"
+    },
+    "17": {
+      "aiNarrative": "字符画里有一颗星。它是用户敲进去的，还是后来加框时添的？旧程序把成品一行行存好，两颗星早已分不清。现在试着只换框上的星，画里的一个也别动。\n\n书中的组合图上半部是加框的原画，下半部是未加框的原画。框对象通过 Ptr 指向原画，上下拼接对象也通过 Ptr 指向各自的部分；两条路径最终都通向同一个保存文字的 String_Pic。\n\n并排输出时，两幅图逐行写出。左图已经结束而右图还有两行时，左侧仍需用空格占满自己的宽度，否则右图剩余的行会滑到左边。\n\n如果把两行的图在四行高度中垂直居中，较矮一侧的第一行和第四行留白。"
+    },
+    "18": {
+      "aiNarrative": "有人拿着钢琴独奏会的票在纽约迷了路，打听怎么去卡内基音乐厅。路人给的办法是勤练。两位作者讲完这则老笑话就拿出一张成绩图。八个名字，一排排等号，Pat 那条短得让人多看一眼。\n\n程序把字符画与成绩计算结合起来。把姓名一行行往下接，另起一幅图，按同样的顺序把每个人的成绩换成一串等号。两幅横着一拼，左图最宽的那行替所有人留足了地方。最后套上星号框。\n\n作者用了多年的字符画，这回碰上了专为本书写的学生记录。连他们自己都说，直到琢磨怎么收尾，才想到这两样能搭在一块儿。\n\n每五分画一个等号时会舍去不足五分的部分，所以十二个等号无法说明 Pat 的成绩恰好是 60 分。"
+    },
+    "20": {
+      "inspectionQuestions": [
+        "在空计数表中用下标读取不存在的词，得到零后，这个词是否已加入表中？",
+        "三个词排成甲、乙、甲，交给 unique 之后，第二个甲还在吗？"
+      ]
+    }
+  },
+  "en": {
+    "15": {
+      "aiNarrative": "A graduate student’s Grad record has an extra thesis mark. Suppose exams and homework produce 80, while the thesis is 50. The course takes the lower mark, so the result should be 50. Put that Grad by value into a container of Core objects, though, and the compiler accepts it; the grade calculated from the copy can rise to 80.\n\nThis is object slicing. The container creates a Core object and copies only the Core part of Grad. The thesis mark remains in the original and never reaches the copy. Making grade virtual cannot bring it back: the new object really is a Core, not a Grad.\n\nA base-class reference or pointer can still address the original object, retain its actual type and dispatch to the appropriate grade function. The book wraps a pointer in Student_info, creates the right type for U or G input, and uses virtual clone to copy the actual object. The report can then handle different students through one interface.\n\nWithout Core::, the call inside Grad::grade resolves to Grad::grade again, causing unbounded recursion rather than computing the base grade."
+    },
+    "16": {
+      "aiNarrative": "Copy the student record s1 to s2 and change the final exam mark through s2; the mark seen through s1 changes too. Both Ref_handle objects still point to the same record and share a reference counter holding 2, so an in-place change through either handle is visible through the other.\n\nThe original Handle made a fresh record with every copy. Reassuring, but a waste if the very next step was to read a different student into s2. With Ptr, s1 and s2 can share one record for now. Reading new data replaces the object s2 points to. Editing a grade in place calls for the interface to call the book’s Ptr member make_unique first to separate any shared data.\n\nA string has to decide even sooner. Once the subscript operator hands out a writable reference to a character, the caller can do as it pleases. If two strings still share their characters, you may already have paid for a copy by the time you get that reference, even if all you do is look.\n\nOn self-assignment, decrementing the sole reference first reaches zero and destroys the object. Increment the right-hand count before releasing the left."
+    },
+    "17": {
+      "aiNarrative": "A character picture contains an asterisk. Did the user type it or did it come with a frame? The old program stored the finished rows. By then the stars looked exactly alike. Try changing just the ones in the frame.\n\nIn the book’s composite picture, the framed original sits above the unframed original. The frame holds a Ptr to its inner picture, and the vertical composition holds Ptr objects for both parts. Both paths reach the same String_Pic holding the original lines.\n\nSide-by-side pictures are printed one row at a time. If the left picture runs out while the right has two rows left, spaces must still fill the left picture’s width; otherwise those last right-hand rows shift to the left.\n\nTo center two rows alongside four, leave the first and fourth rows blank on the shorter side."
+    },
+    "18": {
+      "aiNarrative": "A visitor lost in New York, ticket to a piano recital in hand, asks the way to Carnegie Hall. The passerby recommends practice. The authors follow that old joke with a chart. Eight names, rows of equals signs, and one bar beside Pat short enough to make you look twice.\n\nThe program combines character pictures with grade calculations. Stack the names one below another. Build a second picture in the same order, turning each grade into a string of equals signs. Join the two side by side and the widest line on the left reserves room for everyone. Now put a frame of stars around the lot.\n\nThe authors had been using character pictures for years. They wrote the student classes from scratch for this book. It only occurred to them to put the two together as they were wondering how to end it.\n\nThe chart discards the fractional remainder when it divides a nonnegative grade by five, so twelve signs do not prove Pat scored exactly 60."
+    },
+    "20": {
+      "inspectionQuestions": [
+        "In an empty frequency map, you subscript a missing word and get zero. Is that word in the map now?",
+        "If you give unique the sequence A, B, A, what happens to the second A?"
+      ]
+    }
+  },
+  "ja": {
+    "15": {
+      "aiNarrative": "大学院生の Grad には論文点がある。試験と宿題の点が80点、論文が50点なら、低いほうを採る規則では総合成績は50点だ。ところが Grad を Core の値だけを格納するコンテナに入れると、コンパイルは通り、取り出した成績が80点になることがある。\n\nこれがオブジェクトのスライシングだ。コンテナが新しく作るのは Core なので、Grad のうち Core に属する部分しかコピーされない。論文点は元の Grad に残る。コピー自体が Core になった以上、grade を仮想関数にしても論文点は戻らない。\n\n基底クラスの参照やポインタなら、元のオブジェクトを指したまま実際の型に応じた grade を呼べる。書中の Student_info はポインタを包み、U または G を読んで対応する型を作る。コピー時には仮想 clone で実際のオブジェクトを複製し、異なる学生を共通の窓口で扱う。\n\nGrad::grade の中で Core:: を省くと、再び自分自身を呼び、基底部分の計算ではなく再帰になってしまう。"
+    },
+    "16": {
+      "aiNarrative": "学生の記録 s1 を s2 にコピーし、s2 から期末試験の点を直すと、s1 から見た点も変わる。二つの Ref_handle が同じ記録と、値が 2 の参照カウンタを共有しているためだ。一方から記録を直接変えれば、もう一方にもその結果が見える。\n\n最初の Handle はコピーのたびに別の記録を作った。安心だが、次の瞬間に s2 に別の学生を読み込むのなら無駄骨だ。Ptr ならひとまず共有しておける。読み直すなら s2 の指す先を替えればいい。その場で点を直すときは、先にインターフェース側で本書の Ptr のメンバ make_unique を呼び、共有していた記録を切り離す。\n\n文字列ではさらに早く決断を迫られる。添字演算子が書き換え可能な文字への参照を渡したら、あとの使い方は相手次第。二つの文字列がまだ中身を共有していれば、結局は一目見ただけでも、参照を受け取る前にコピーが済んでいるかもしれない。\n\n自己代入で先に参照数1を減らすと0になり、対象が破棄される。右辺の参照数を先に増やしてから左辺を解放する。"
+    },
+    "17": {
+      "aiNarrative": "文字で描いた絵に星印が一つある。利用者が打ち込んだのか、あとから枠をつけたときに入ったのか。前のプログラムでは完成した絵を一行ずつ保存した。その時点で星印の見分けはつかない。さて、絵の中には手を触れずに枠だけ変えられるだろうか。\n\n本書の合成した絵は、上に枠つきの元の絵、下に枠なしの元の絵を置く。枠は内側の絵を Ptr で保持し、上下の合成も二つの部分をそれぞれ Ptr で保持する。どちらの経路も、元の文字列を保存する同じ String_Pic に行き着く。\n\n左右に並べた絵は一行ずつ出力する。左が終わっても右に二行残るなら、左側には幅いっぱいの空白が必要だ。省くと右の最後の二行が左へずれる。\n\n二行の絵を四行の中央に置くなら、短い側の一行目と四行目を空白にする。"
+    },
+    "18": {
+      "aiNarrative": "ピアノ独奏会の切符を手に、ニューヨークで道に迷った人がカーネギーホールへの行き方を尋ねる。通りがかりの人が勧めたのは、ひたすら練習すること。この古い小話に続いて著者たちが出してくるのは一枚の成績表だ。八人の名前の横に等号がずらりと並んでいる。Pat の横の短い棒が目に留まる。\n\nプログラムは文字の絵と成績計算を組み合わせる。名前を縦につなぐ。もう一枚、同じ順番で点数を等号の列に換えて積み重ねる。左右に並べれば左の一番長い行が全員分の幅を確保してくれる。仕上げに星印の枠をつける。\n\n文字の絵は著者たちが長年使ってきたもの。学生のクラスはこの本のために一から書いた。二つを組み合わせる案は、どう本を締めくくろうかと考えていて初めて浮かんだそうだ。\n\n非負の成績を5で割って端数を捨てるため、等号が12個でも Pat の成績がちょうど60点とは限らない。"
+    },
+    "20": {
+      "inspectionQuestions": [
+        "空の集計用 map で存在しない単語を添字で読み、ゼロを得た。その単語は表に追加されたか？",
+        "甲、乙、甲の順に三つの語を並べて unique に渡すと、二つ目の甲はどうなる？"
+      ]
+    }
+  },
+  "ko": {
+    "15": {
+      "aiNarrative": "대학원생의 Grad 기록에는 논문 점수가 더 있다. 시험과 과제로 계산한 점수가 80점이고 논문이 50점이라면, 둘 중 낮은 점수를 택하는 규칙에 따라 최종 성적은 50점이다. 그런데 Grad를 Core 값만 담는 컨테이너에 넣으면 컴파일은 되지만, 복사본으로 계산한 성적이 80점이 될 수 있다.\n\n이것이 객체 슬라이싱이다. 컨테이너는 새 Core 객체를 만들면서 Grad의 Core 부분만 복사한다. 논문 점수는 원래 Grad에 남고 복사본에는 들어가지 않는다. 새 객체 자체가 Core이므로 grade를 가상 함수로 만들어도 잘린 점수가 돌아오지는 않는다.\n\n기반 클래스의 참조나 포인터로 원래 객체를 가리키면 실제 타입을 유지하고 그에 맞는 grade를 호출할 수 있다. 책의 Student_info 핸들은 포인터를 감싸고 U나 G를 읽어 알맞은 타입을 만든다. 핸들을 복사할 때는 가상 clone으로 실제 객체를 복제해 여러 학생을 같은 인터페이스로 다룬다.\n\nGrad::grade 안에서 Core::를 빼면 기반 클래스의 계산 대신 자기 자신을 다시 불러 재귀에 빠진다."
+    },
+    "16": {
+      "aiNarrative": "학생 기록 s1을 s2에 복사한 뒤 s2를 통해 기말시험 점수를 고치면 s1에서 보는 점수도 바뀐다. 두 Ref_handle이 같은 기록과 값이 2인 참조 카운터를 공유하기 때문이다. 한쪽에서 기록을 직접 수정하면 다른 쪽에서도 그 결과가 보인다.\n\n처음 만든 Handle은 복사할 때마다 새 기록을 만들었다. 마음은 놓이지만 바로 다음에 s2로 다른 학생을 읽어 들인다면 헛수고다. Ptr을 쓰면 일단 같이 써도 된다. 새로 읽을 때는 s2가 가리키는 객체만 바꾸면 된다. 그 자리에서 점수를 바꿀 때는 인터페이스 쪽에서 먼저 책의 Ptr 멤버 make_unique를 불러 공유하던 기록을 떼어 낸다.\n\n문자열은 이보다 한발 일찍 결정해야 한다. 첨자 연산자가 글자를 고칠 수 있는 참조를 건네주고 나면 그걸로 뭘 할지는 받은 쪽 마음이다. 두 문자열이 여전히 같은 내용을 공유한다면 결국 눈으로 읽기만 하더라도 참조를 받기 전에 이미 복사 비용을 치렀을 수 있다.\n\n자기 대입에서 참조 횟수 1을 먼저 줄이면 0이 되어 객체가 사라진다. 오른쪽 횟수를 먼저 늘린 뒤 왼쪽을 해제해야 한다."
+    },
+    "17": {
+      "aiNarrative": "문자로 그린 그림에 별표 하나가 있다. 사용자가 입력한 걸까, 나중에 테두리를 두르면서 생긴 걸까? 예전 프로그램은 완성된 그림을 한 줄씩 저장했다. 그러고 나면 두 별표는 구분이 안 된다. 이제 그림 속 별표는 그대로 두고 테두리만 바꿔 보자.\n\n책의 합성 그림은 위에 테두리를 두른 원본을, 아래에 테두리 없는 원본을 놓는다. 테두리는 안쪽 그림을 Ptr로 보유하고 세로 결합도 두 부분을 각각 Ptr로 보유한다. 두 경로는 원래 글자를 저장한 같은 String_Pic에 닿는다.\n\n좌우로 놓은 그림은 한 줄씩 출력한다. 왼쪽이 끝나고 오른쪽에 두 줄이 남아도 왼쪽 너비만큼 공백을 채워야 한다. 빼먹으면 오른쪽의 마지막 두 줄이 왼쪽으로 밀린다.\n\n두 줄짜리 그림을 네 줄의 가운데 놓으려면 짧은 쪽의 첫째 줄과 넷째 줄을 비운다."
+    },
+    "18": {
+      "aiNarrative": "피아노 독주회 표를 손에 쥐고 뉴욕에서 길을 잃은 사람이 카네기 홀에 어떻게 가느냐고 묻는다. 지나가던 사람은 연습을 많이 하라고 일러 준다. 저자들이 이 오래된 농담 다음에 내미는 건 성적 그래프다. 이름 여덟 개와 줄줄이 늘어선 등호들. Pat 옆의 짧은 막대에 눈길이 한 번 더 간다.\n\n프로그램은 문자 그림과 성적 계산을 결합한다. 이름을 한 줄씩 아래로 이어 붙인다. 다른 그림 한 장에는 같은 순서로 점수를 등호 줄로 바꿔 쌓는다. 둘을 나란히 붙이면 왼쪽의 가장 긴 줄이 모두의 자리를 넉넉히 확보해 준다. 끝으로 별표 테두리를 두른다.\n\n문자 그림은 저자들이 여러 해 써 온 예제다. 학생 기록 클래스는 이 책을 위해 처음부터 새로 썼다. 책을 어떻게 마무리할까 고민하다가 비로소 둘을 합칠 생각이 떠올랐다고 한다. \n\n음수가 아닌 점수를 5로 나눌 때 나머지를 버리므로 등호가 12개여도 Pat의 점수가 정확히 60점인지는 알 수 없다."
+    },
+    "20": {
+      "inspectionQuestions": [
+        "빈 빈도 map에서 없는 단어를 첨자로 읽어 0을 얻었다. 이제 그 단어가 map에 들어 있을까?",
+        "세 글자 ‘가, 나, 가’를 unique에 넘기면 두 번째 ‘가’는 어떻게 될까?"
+      ]
+    }
+  },
+  "hi": {
+    "15": {
+      "aiNarrative": "स्नातकोत्तर छात्र के Grad रिकॉर्ड में थीसिस का अंक भी है। मान लें परीक्षा और होमवर्क से 80 अंक बने, लेकिन थीसिस में 50 हैं। नियम दोनों में से कम अंक लेने का है, इसलिए परिणाम 50 होना चाहिए। मगर Grad को ऐसे कंटेनर में मान के रूप में डालें जो केवल Core रखता है, तो कंपाइलर स्वीकार कर लेता है और कॉपी से निकला अंक 80 हो सकता है।\n\nइसे ऑब्जेक्ट स्लाइसिंग कहते हैं। कंटेनर नया Core बनाते समय Grad का सिर्फ Core वाला हिस्सा कॉपी करता है। थीसिस का अंक मूल Grad में रह जाता है; कॉपी में आता ही नहीं। grade को वर्चुअल बनाने से भी वह वापस नहीं मिलेगा, क्योंकि नई कॉपी सचमुच Core है, Grad नहीं।\n\nबेस क्लास का रेफरेंस या पॉइंटर मूल ऑब्जेक्ट तक पहुँचकर उसका असली प्रकार बनाए रख सकता है और उसी के अनुसार grade बुला सकता है। किताब का Student_info हैंडल पॉइंटर को संभालता है, U या G पढ़कर सही प्रकार बनाता है और कॉपी करते समय वर्चुअल clone से असली ऑब्जेक्ट की प्रति बनवाता है। इस तरह अलग छात्रों को एक ही इंटरफेस से संभाला जा सकता है।\n\nGrad::grade में Core:: हटाने पर बेस वाला हिसाब बुलाने के बजाय वही फ़ंक्शन फिर खुद को बुलाता है और अनंत रिकर्शन में फँसता है।"
+    },
+    "16": {
+      "aiNarrative": "छात्र का रिकॉर्ड s1 से s2 में कॉपी करके s2 से परीक्षा के अंक बदलें तो s1 में दिखने वाले अंक भी बदल जाते हैं। दोनों Ref_handle उसी एक रिकॉर्ड और 2 मान वाले रेफ़रेंस काउंटर को साझा करते हैं। इसलिए किसी एक से रिकॉर्ड में सीधे किया बदलाव दूसरे को भी दिखता है।\n\nपहले वाले Handle के साथ हर बार रिकॉर्ड की अलग नक़ल बनती थी। इत्मीनान तो हुआ, मगर अगले ही पल s2 में किसी दूसरे छात्र का रिकॉर्ड पढ़ना हो तो वह मेहनत बेकार गई। Ptr के साथ फ़िलहाल दोनों एक ही रिकॉर्ड रख सकते हैं। नया रिकॉर्ड पढ़ें तो s2 का तीर दूसरी ओर कर दें। उसी रिकॉर्ड में अंक बदलने हों तो इंटरफ़ेस पहले किताब के Ptr मेंबर make_unique को बुलाकर साझा रिकॉर्ड की अलग नक़ल बना लेता है।\n\nस्ट्रिंग को यह फ़ैसला और पहले करना पड़ता है। सबस्क्रिप्ट ऑपरेटर ने अक्षर बदलने की छूट वाला रेफ़रेंस दे दिया, तो आगे पाने वाले की मर्ज़ी। अगर दोनों स्ट्रिंग अब तक अक्षर साझा कर रही थीं तो हो सकता है रेफ़रेंस मिलने से पहले ही पूरी नक़ल का ख़र्च हो चुका हो। भले ही आपने सिर्फ़ एक नज़र डाली हो।\n\nखुद को असाइन करते समय पहले काउंट 1 से 0 कर दिया तो ऑब्जेक्ट नष्ट हो जाएगा। पहले दाईं ओर का काउंट बढ़ाएँ, फिर बाईं ओर का संदर्भ छोड़ें।"
+    },
+    "17": {
+      "aiNarrative": "अक्षरों से बनी एक तस्वीर में तारा है। क्या इसे किसी ने टाइप किया था या यह बाद में चौखटे के साथ आया? पहले वाला प्रोग्राम बनी-बनाई तस्वीर को पंक्ति दर पंक्ति सहेजता था। उसके बाद दोनों तारे एक जैसे दिखते थे। अब ज़रा तस्वीर के अंदर के तारे को छुए बिना चौखटे वाले बदलकर देखिए।\n\nपुस्तक की संयुक्त तस्वीर में चौखटे वाला मूल चित्र ऊपर और बिना चौखटे वाला मूल चित्र नीचे है। चौखटा अपने अंदर की तस्वीर को Ptr से रखता है और ऊर्ध्व संयोजन दोनों हिस्सों को अलग-अलग Ptr से रखता है। दोनों रास्ते मूल पंक्तियाँ रखने वाले उसी String_Pic तक पहुँचते हैं।\n\nदो तस्वीरें अगल-बग़ल पंक्ति दर पंक्ति छपती हैं। बाईं तस्वीर समाप्त हो जाए और दाईं में दो पंक्तियाँ बचें तो बाईं चौड़ाई भर स्पेस देना पड़ता है; वरना दाईं तस्वीर की आख़िरी पंक्तियाँ बाईं ओर खिसक जाएँगी।\n\nदो पंक्तियों को चार के बीच में रखने के लिए छोटी तस्वीर की पहली और चौथी पंक्ति खाली रखें।"
+    },
+    "18": {
+      "aiNarrative": "न्यूयॉर्क में एक मुसाफ़िर रास्ता भटक गया है। हाथ में पियानो के कार्यक्रम का टिकट है। उसने किसी राहगीर से कार्नेगी हॉल पहुँचने का तरीक़ा पूछा। सलाह मिली कि ख़ूब अभ्यास करो। इस पुराने चुटकुले के बाद लेखक एक ग्राफ़ दिखाते हैं। आठ नाम, बराबरी के निशानों की कतारें और Pat के आगे इतनी छोटी पट्टी कि उस पर नज़र ठहर जाए।\n\nप्रोग्राम अक्षरों की तस्वीरों को अंकों की गणना से जोड़ता है। एक के नीचे एक नाम लगाते जाइए। दूसरी तस्वीर में उसी क्रम से हरेक के अंक को बराबरी के निशानों की कतार में बदलकर रखिए। दोनों को अगल-बग़ल जोड़ दें तो बाईं तरफ़ का सबसे लंबा नाम सबके लिए जगह बचा लेता है। आख़िर में तारों का चौखटा लगाइए।\n\nअक्षरों की तस्वीरें लेखक बरसों से इस्तेमाल कर रहे थे। छात्रों के रिकॉर्ड वाली क्लास उन्होंने इस किताब के लिए शुरू से लिखी। दोनों को जोड़ने का ख़याल तब आया जब वे सोच रहे थे कि किताब ख़त्म कैसे करें। \n\nगैर-ऋणात्मक अंक को 5 से भाग देकर शेष छोड़ दिया जाता है, इसलिए बारह निशानों से Pat के ठीक 60 अंक सिद्ध नहीं होते।"
+    },
+    "20": {
+      "inspectionQuestions": [
+        "खाली गिनती वाले map में न मिले शब्द को सबस्क्रिप्ट से पढ़ने पर शून्य मिला। क्या अब वह शब्द map में जुड़ गया है?",
+        "क, ख, क के क्रम में तीन अक्षर unique को दें तो दूसरे क का क्या होगा?"
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL6030812W",
   "title": "Design Patterns",
-  "edition": "Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides. Addison-Wesley, copyright 1995, 37th printing, March 2009. ISBN 0-201-63361-2. English scan, 417 pages. Add 20 to printed page numbers in the main text for the PDF pages used here.",
+  "edition": "Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides. Addison-Wesley, copyright 1995, 37th printing, March 2009. ISBN 0-201-63361-2.",
   "language": "en",
   "summary": "Suppose you change the font of a sentence to Garamond. You squint at it. Was that really Garamond? You open the menu and pick Garamond again. Three times, in fact. Now you want your old sentence back. How many times should you have to hit Undo?\n\nOnce, surely. In Chapter 2 the authors hand this little nuisance to the people building a document editor called Lexi. As far as the menu can tell, you gave a perfectly good order every time. Somebody has to go and look at the letters to find out whether anything changed. And suppose two words in the original sentence were in Courier. Remembering just one old font will do those two words very little good.\n\nA few lines down, four small circles stand for four edits worth keeping. A vertical stroke sits just to their right. Undo twice and the stroke moves two places to the left. The delightful thing about this drawing is that both circles on the right are still there. Change your mind again and you can move the stroke one place to the right. Turn to Chapter 5 to meet the thing inside each circle under its formal name, Command.\n\nThere are twenty-three patterns in this book. Keep a finger in the Lexi chapter. Whenever you find yourself staring at a diagram and wondering who on earth needs all those classes, flip back. Find the spot where a reader clicks. Who has to remember what to give that reader one good Undo?",
   "keyPoints": [
@@ -52,7 +52,7 @@
         "Which row in the table accounts for the three slices of the pie?",
         "Whom would you replace to make a view temporarily ignore input?"
       ],
-      "aiNarrative": "Read across row y in the table. The entries are 50%, 30%, and 20%. Beside the table are a bar chart and a pie divided in just those proportions. Suppose you change the figures. How much does the object keeping the numbers need to know about cutting up a pie?\n\nVery little. The model alerts the views that care about the figures. Each goes back for fresh values and draws its own picture. Pick that one arrangement out of Smalltalk’s Model/View/Controller and you have a pattern you can take elsewhere, Observer.\n\nNow put a row of buttons inside a larger view. A view containing smaller views can serve anywhere an ordinary view will do. That’s Composite. Give a view a controller that ignores input and you’ve used Strategy. The picture even leaves the controllers out. Quite a lot of design goes missing if all you keep is the drawing.",
+      "aiNarrative": "The table’s y row contains 50%, 30%, and 20%. A bar chart and a pie chart can present those same values in different forms. When the values change, the model storing them need not know how to draw each chart.\n\nVery little. The model alerts the views that care about the figures. Each goes back for fresh values and draws its own picture. Pick that one arrangement out of Smalltalk’s Model/View/Controller and you have a pattern you can take elsewhere, Observer.\n\nA view may contain smaller views such as buttons while still being used as a view: that is Composite. A view can also switch controllers to change how it handles input, illustrating Strategy. The book’s illustration omits the controllers, though they remain part of the design being discussed.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -116,9 +116,9 @@
       ],
       "inspectionQuestions": [
         "Suppose the tenth item on the fifth line of column two is a picture. How should the line draw it?",
-        "Who put the dark rows and columns into Figure 2.6?"
+        "When Lexi arranges content into rows and columns, which component creates those structures?"
       ],
-      "aiNarrative": "A capital G, a lowercase g, a space, and a car all sit on the same line in Lexi. A character code won’t get the car very far. Fortunately, the editor has other questions to ask. How big are you? Can you draw yourself here? Did that mouse click land inside you? The car can answer all three.\n\nTake a step back. The row is a Glyph too. Ask it to draw itself and it asks each of its children in turn. Put several rows in a column and the column is another Glyph. That gives Lexi a Composite. Someone still has to decide where each row ends.\n\nLook for the dark shading in Figure 2.6. The rows and columns appeared when the compositor ran. A simple one can make a quick pass for a preview. A slower TeX compositor can spend time evening out the spacing. Either one can start with the same material.",
+      "aiNarrative": "A capital G, a lowercase g, a space, and a car all sit on the same line in Lexi. A character code won’t get the car very far. Fortunately, the editor has other questions to ask. How big are you? Can you draw yourself here? Did that mouse click land inside you? The car can answer all three.\n\nTake a step back. The row is a Glyph too. Ask it to draw itself and it asks each of its children in turn. Put several rows in a column and the column is another Glyph. That gives Lexi a Composite. Someone still has to decide where each row ends.\n\nThe compositor creates rows and columns when it arranges the content. A simple one can make a quick pass for a preview. A slower TeX compositor can spend time evening out the spacing. Either one can start with the same material.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -137,10 +137,10 @@
         "GUIFactory"
       ],
       "inspectionQuestions": [
-        "Starting on the outside, do you meet the border or the scroller first?",
+        "What happens if Border is inside Scroller, and how can the border stay at the edge of the window?",
         "What becomes of menus already on the screen when Lexi switches factories?"
       ],
-      "aiNarrative": "Pull down the scroll bar and the top border of your document disappears. You can reproduce the trouble on paper. Move Border inside Scroller in Figure 2.8. The border now belongs to the contents that move. To keep it safely at the edge of the window, reverse those two layers again.\n\nBoth objects can stand in for a Glyph. When the border gets a drawing request, it lets the object inside finish drawing and adds its own lines last. Lexi can dress up one particular object this way without inventing a long class name for every combination it might want.\n\nNow imagine pulling down a menu in a screenful of Mac controls and seeing a Motif menu. One forgotten call to a constructor could do it. Lexi can send all its orders to a factory chosen at startup. If you change suppliers later, you’ll have to rebuild the controls already on display.",
+      "aiNarrative": "Pull down the scroll bar and the document’s top border disappears. Border is inside Scroller, so it moves with the contents. Reverse the nesting, with Border outside Scroller, and the border stays at the edge of the window.\n\nBoth objects can stand in for a Glyph. When the border gets a drawing request, it lets the object inside finish drawing and adds its own lines last. Lexi can dress up one particular object this way without inventing a long class name for every combination it might want.\n\nNow imagine pulling down a menu in a screenful of Mac controls and seeing a Motif menu. One forgotten call to a constructor could do it. Lexi can send all its orders to a factory chosen at startup. If you change suppliers later, you’ll have to rebuild the controls already on display.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -448,7 +448,7 @@
         "Who tells each p in apparent where to appear?",
         "How do three stretches of text become a single font record?"
       ],
-      "aiNarrative": "Enlarge the word apparent. Follow the two lines leading from the adjacent p’s. Both end at the very same character object. It knows it’s a p. When it’s time to draw, the row can tell it where this particular appearance belongs.\n\nEven the font can live elsewhere. The example keeps runs of text that share a font together. Set the six letters of expect in the same upright face as the letters on either side and three runs of lengths 100, 6, and 194 merge into one of 300. Changing fonts every other letter would eat into those savings.\n\nThe Doc editor made a slightly different choice. Characters carried a style index and left only their positions outside. The book reports just 480 character objects allocated for one document of 180,000 characters. Look again at those p’s. To select the second one, knowing the identity of the object wouldn’t get you very far.",
+      "aiNarrative": "In apparent, the two adjacent p’s can share one character object. That object holds the character code; the row supplies the position separately for each drawing.\n\nEven the font can live elsewhere. The example keeps runs of text that share a font together. Set the six letters of expect in the same upright face as the letters on either side and three runs of lengths 100, 6, and 194 merge into one of 300. Changing fonts every other letter would eat into those savings.\n\nThe Doc editor made a different choice: character objects carried a style index, while positions stayed outside. The book reports 480 character objects for one document containing 180,000 characters. Since two occurrences can share an object, selecting the second p also requires its position in the document.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -470,7 +470,7 @@
         "Can a proxy answer a question about size if all it has is a file name?",
         "At what point do two copies that share their contents need separate storage?"
       ],
-      "aiNarrative": "Open a long illustrated document to read the first paragraph. Would you care to wait for every big picture from the last fifty pages to load? In the opening illustration the document has company in memory, a proxy that knows where to find a picture still on disk.\n\nWhen the layout code asks how much space to leave, the proxy can answer. Scroll to that page and it gets the picture and forwards the drawing request. The C++ example makes clear what the picture took for granted.\n\nA newly created proxy with just a file name still has unknown dimensions. Even a question about size can send it off to fetch the picture. Fortunately, saving the document can preserve those dimensions for the next opening. Another useful delay turns up here too. Copies can share their contents until one needs to make a change.",
+      "aiNarrative": "When an illustrated document opens, its image file can remain on disk while an ImageProxy stands in for it in memory. The proxy and the real image support the same Graphic interface, so the document can issue layout and drawing requests as usual.\n\nIf the proxy already has the image dimensions, it can answer a layout size query directly, then load the image and forward the request when drawing is needed. If it knows only the filename and not the dimensions, the first size query may still require loading the image. Saving the dimensions with the document can avoid that on a later opening.\n\nThe chapter also discusses copy-on-write: copies initially share content, and a separate copy is made when one party needs to modify it. Both approaches defer work until needed, although proxies and shared-state management have costs of their own.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -492,7 +492,7 @@
         "What gives away whether a wrapper around a text view changes its interface or adds a service?",
         "Could you put a decoration around a whole group of objects?"
       ],
-      "aiNarrative": "Look up Wrapper at the back and the index sends you to two places. Turn to Adapter and there’s a TextView. Turn to Decorator and there it is again. Cover the names of the patterns with a slip of paper. What does the person calling on that outer object want?\n\nThe drawing editor wants a Shape, so somebody has to turn an origin and dimensions into two corners. The window in the other example already knows how to ask for a drawing. It would just like a border around the text. The same courtesy could even be extended to a whole group of pictures.\n\nProxy makes an especially convincing double for Decorator. Both can accept the very request the original would have taken and pass it inside. Yet when you ask an image proxy for dimensions, it may never have met the original. That’s quite a difference to find behind two nearly identical lines on a diagram.",
+      "aiNarrative": "Adapter and Decorator can both wrap a TextView, but they answer different needs. What does the caller want the outer object to do?\n\nThe drawing editor wants a Shape, so somebody has to turn an origin and dimensions into two corners. The window in the other example already knows how to ask for a drawing. It would just like a border around the text. The same courtesy could even be extended to a whole group of pictures.\n\nProxy makes an especially convincing double for Decorator. Both can accept the very request the original would have taken and pass it inside. Yet when you ask an image proxy for dimensions, it may never have met the original. That’s quite a difference to find behind two nearly identical lines on a diagram.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -514,7 +514,7 @@
         "How does a button with no answer find the next candidate?",
         "Does the application get a turn when the button has its own topic on paper orientation?"
       ],
-      "aiNarrative": "With the pointer over a print button, you ask for help. The button ought to be the local expert, but it has nothing to say. In the interaction picture the request moves on to the print dialog. The dialog passes too, and the request finally reaches the application. Even the application, the authors warn, could let it go unanswered.\n\nRead the code and resist the temptation to trace the same route. The button now has a help topic of its own, paper orientation. The question gets an answer on the spot. Even the dialog’s information on printing goes unused.\n\nEach candidate needs to know what it can answer and where to send the rest. A widget already knows its container, a handy next stop. Once you reach the dialog, the successor can be an application that’s no widget at all. It just has to understand the same kind of appeal.",
+      "aiNarrative": "With the pointer over a print button, you ask for help. The button ought to be the local expert, but it has nothing to say. In the interaction picture the request moves on to the print dialog. The dialog passes too, and the request finally reaches the application. Even the application, the authors warn, could let it go unanswered.\n\nA separate code example gives the button its own help topic, paper orientation. The question gets an answer on the spot. Even the dialog’s information on printing goes unused.\n\nEach candidate needs to know what it can answer and where to send the rest. A widget already knows its container, a handy next stop. Once you reach the dialog, the successor can be an application that’s no widget at all. It just has to understand the same kind of appeal.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -602,7 +602,7 @@
         "How does the selected family name get into the field above the list?",
         "How can the mediator tell when to copy text, apply a change, or simply close the dialog?"
       ],
-      "aiNarrative": "Find new century schoolbook in the font dialog. The name appears twice, once in the list and once in the field above it. Nearby are a size, a choice of weights and slants, and a couple of options in gray. How much might have to change when you pick a family?\n\nFollow the interaction diagram. The list box reports that something has changed. The FontDialogDirector turns right around and asks what was selected. Armed with the name, it fills in the entry field. Throughout this exchange the list box can remain blissfully unaware that an entry field exists.\n\nThe code pares the scene down to four widgets. If OK reports in, the director applies the changes and closes the window. If Cancel calls, it simply closes up. Take that list box to another dialog and it can go right on working. The director, meanwhile, has one more branch to look after with every new rule.",
+      "aiNarrative": "In the font dialog, new century schoolbook appears both in the list and in the entry field above it. Size, weight and slant controls share the window, and a selection can require them to coordinate.\n\nThe list box reports that its selection changed. FontDialogDirector asks it which name was selected and puts that text in the entry field. The list box need not know the entry field exists; the mediator coordinates the interaction.\n\nThe code pares the scene down to four widgets. If OK reports in, the director applies the changes and closes the window. If Cancel calls, it simply closes up. Take that list box to another dialog and it can go right on working. The director, meanwhile, has one more branch to look after with every new rule.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -668,7 +668,7 @@
         "When does a drag add a line and when does it select something already on the canvas?",
         "If a state controls its own transitions, whom else must it know?"
       ],
-      "aiNarrative": "Press and drag on the HotDraw canvas and a new line appears. Pick the selection tool and repeat the gesture. This time you select an existing figure. Much the same input reaches the drawing controller. What made it behave like a different program?\n\nLook at the little class diagram near the end. The controller holds a current tool and passes mouse and keyboard requests to it. Choosing another tool changes the object on the receiving end of a whole sequence of events. Now you can read about pressing, moving, and releasing while drawing a line in one place.\n\nThere’s another decision to make. Who calls the change to the next state? A controller can manage a fixed set of rules. Let states choose their successors and they have to know about those successors. Even the cost of keeping them around matters. An occasional heavyweight might wait until needed, while frequent switches might justify keeping a few states ready.",
+      "aiNarrative": "Press and drag on the HotDraw canvas and a new line appears. Pick the selection tool and repeat the gesture. This time you select an existing figure. Much the same input reaches the drawing controller. What made it behave like a different program?\n\nThe drawing controller holds a current tool and passes mouse and keyboard requests to it. Choosing another tool changes the object on the receiving end of a whole sequence of events. Now you can read about pressing, moving, and releasing while drawing a line in one place.\n\nThere’s another decision to make. Who calls the change to the next state? A controller can manage a fixed set of rules. Let states choose their successors and they have to know about those successors. Even the cost of keeping them around matters. An occasional heavyweight might wait until needed, while frequent switches might justify keeping a few states ready.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -712,7 +712,7 @@
         "At what point can the framework give up on a file it can’t open?",
         "Who prepares and restores the drawing environment if a subclass just draws?"
       ],
-      "aiNarrative": "There’s an easy mistake to make when writing a new view. Finish drawing and walk away, leaving your colors and fonts for the next person. The View in this example keeps the before and after jobs to itself. Call Display and it prepares the drawing environment, asks DoDisplay to draw, and restores the environment afterward.\n\nA new view can attend to just the middle part. Some hooks in a parent class start out empty and can happily stay that way. Other jobs need someone to supply the missing details. How to read a particular kind of document is one of those.\n\nGo back to the procedure for opening a document. First ask whether the application can handle the file. Stop if it can’t. Otherwise create the document, register it, give notice that it’s about to open, then open and read it. A spreadsheet and a drawing program can share that order of events despite reading very different things.",
+      "aiNarrative": "There’s an easy mistake to make when writing a new view. Finish drawing and walk away, leaving your colors and fonts for the next person. The View in this example keeps the before and after jobs to itself. Call Display and it prepares the drawing environment, asks DoDisplay to draw, and restores the environment afterward.\n\nA new view can attend to just the middle part. Some hooks in a parent class start out empty and can happily stay that way. Other jobs need someone to supply the missing details. How to read a particular kind of document is one of those.\n\nOpening a document also follows a fixed procedure. First ask whether the application can handle the file. Stop if it can’t. Otherwise create the document, register it, give notice that it’s about to open, then open and read it. A spreadsheet and a drawing program can share that order of events despite reading very different things.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -739,7 +739,7 @@
       "structure": []
     },
     {
-      "chapterTitle": "Chapter 5 · Where the three arrows start",
+      "chapterTitle": "Chapter 5 · Who notifies and who passes a request along",
       "keySentences": [
         "Someone may have wired up observers long before an update occurs.",
         "A mediator puts the rules together, though transplanting the rules as a whole can be difficult.",
@@ -756,7 +756,7 @@
         "Do the three calls to Update and the three calls to HandleHelp each have one sender?",
         "Why can reading the code of an observer leave you guessing about its connections?"
       ],
-      "aiNarrative": "Compare the interaction diagrams with the pattern names covered. One has three calls to update in succession. Another has three calls for help. Forget the names of the requests for a moment and find the vertical lines the three arrows leave from.\n\nAll three updates come from one place. Someone spreads the news and each recipient goes about its own business. The appeal for help passes from one candidate to the next. Now try the mediator picture. A colleague can both send and receive messages, with the person in the middle handling the traffic.\n\nSay you inherit a program and wonder why picking a name in a list changes an entry field. You might find the answer by reading through a mediator’s procedure. With observers you may have to go back and find who signed whom up. A few similar exchanges can send a maintainer to very different places.",
+      "aiNarrative": "In Observer, a subject sends update notifications to registered observers, each of which responds in its own way. The connections may have been established elsewhere in the program.\n\nIn Chain of Responsibility, a help request can pass from one object to the next until one handles it or the chain ends. A Mediator centralizes coordination instead: colleagues may both send and receive messages, with the mediator handling their interactions.\n\nSay you inherit a program and wonder why picking a name in a list changes an entry field. You might find the answer by reading through a mediator’s procedure. With observers you may have to go back and find who signed whom up. A few similar exchanges can send a maintainer to very different places.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -800,7 +800,7 @@
         "Which end of the link gets the diamond and what does the solid dot tell you?",
         "Who makes the request that turns back on itself, and what does it ask for?"
       ],
-      "aiNarrative": "Find the line between Drawing and Shape in Figure B.1. The diamond sits up against Drawing, the end that collects shapes into a whole. The little solid dot at the far end tells you there can be several of them. To find a class’s parent, look instead for the open triangle.\n\nIn another diagram the boxes have rounded corners. A particular drawing contains a line and a circle at this instant. To learn how the line got there, move down to the next picture. Read downward with the arrow of time. A dashed stretch marks the time before the line object exists.\n\nThe creation tool makes the line and asks the drawing to add it. Then an arrow sets off from the drawing, turns a corner, and comes straight back. The drawing has asked itself to refresh. Only then does the newcomer receive a request to draw itself.",
+      "aiNarrative": "The appendices introduce the object-modeling notation used in the book. In the class example, Drawing aggregates multiple Shapes, LineShape is a subclass of Shape, and a shape can refer to a shared Color. Aggregation, inheritance and ordinary references describe different relationships.\n\nOne object snapshot shows a drawing containing a line and a circle. A separate interaction example follows requests over time; the line object does not yet exist before its creation.\n\nIn that interaction, a creation tool constructs the line and asks Drawing to add it. Drawing then asks itself to refresh and requests that the new line draw itself. The snapshot describes object relationships, while the interaction describes the order of requests.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -822,29 +822,7 @@
         "After telling an iterator to go first, what two questions should you ask before using an item?",
         "Does the second Point in a Rect give you the opposite corner?"
       ],
-      "aiNarrative": "Seeing First in two places, it’s tempting to read both as requests to hand over the first item. Look just to the left of the operation name in the appendix. Ask a List and you do get a reference to its first item. Ask an Iterator and it simply takes up its starting position. Your hands are still empty.\n\nNext ask IsDone. If the traversal was over before it began, there’s nothing to collect. Otherwise CurrentItem gets you the item. Think of a list of pointers to Glyph. You can take out each pointer in the same way, however different the pictures it leads to.\n\nThere’s another surprise in the appendix. Earlier examples often gave two opposite corners to draw a rectangle. Here the two arguments to Rect are both Points, too. The first holds the origin, but the second puts its pair of numbers to work as width and height.",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Epilogue · The Same Letter, Different Positions",
-      "keySentences": [
-        "Flyweight can share intrinsic character information while keeping context such as position outside.",
-        "Memento lets the object responsible for state save and restore what is needed without the caretaker inspecting its internals.",
-        "Undoing a graphic move may require restoring constraint-solver state, not just reversing distance."
-      ],
-      "keywords": [
-        "Flyweight",
-        "Memento",
-        "sharing",
-        "position",
-        "undo"
-      ],
-      "inspectionQuestions": [
-        "What can two occurrences of the letter p share, and what must be supplied separately?",
-        "After moving a graphic, why might moving it back be insufficient to restore its connection?"
-      ],
-      "aiNarrative": "A document may contain many occurrences of the letter p. Does each one need a completely separate character object? Flyweight proposes sharing what is intrinsic and keeping context such as position outside. Sharing can save space, but each use still needs the right context.\n\nA different problem appears in a drawing program. Moving a rectangle can cause a constraint solver to change where a connection attaches; moving the rectangle back may not return the line to its earlier state. Memento lets the object responsible for that state save what is needed before the move and restore it during undo.\n\nThe caretaker holding a memento need not open and inspect its internals; the object that creates it decides what to save and how to restore it. The patterns answer different questions: one asks what can be shared, the other how to retain enough information to return to a previous state.",
+      "aiNarrative": "Seeing First in two places, it’s tempting to read both as requests to hand over the first item. Their return types and behavior tell different stories. Ask a List and you do get a reference to its first item. Ask an Iterator and it simply takes up its starting position. Your hands are still empty.\n\nNext ask IsDone. If the traversal was over before it began, there’s nothing to collect. Otherwise CurrentItem gets you the item. Think of a list of pointers to Glyph. You can take out each pointer in the same way, however different the pictures it leads to.\n\nThere’s another surprise in the appendix. Earlier examples often gave two opposite corners to draw a rectangle. Here the two arguments to Rect are both Points, too. The first holds the origin, but the second puts its pair of numbers to work as width and height.",
       "estimatedMinutes": 7,
       "structure": []
     }

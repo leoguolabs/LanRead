@@ -1,0 +1,232 @@
+{
+  "zh-Hans": {
+    "1": {
+      "chapterTitle": "卷首 · 会还没散，编程已经开始了",
+      "keySentences": [
+        "初版八章的四十六个话题彼此关联。",
+        "两位作者邀读者在做事时留意自己的做法。",
+        "书里有习题参考解，也有适合同行争论的开放问题。"
+      ],
+      "keywords": [
+        "沃德·坎宁安",
+        "手艺",
+        "小步改进",
+        "挑战题",
+        "排版"
+      ],
+      "inspectionQuestions": [
+        "坎宁安想象中，开会的人盼着散会，亨特和托马斯在想什么？",
+        "两位作者用了哪些写程序的工具来做书？"
+      ],
+      "aiNarrative": "沃德·坎宁安替这本书审稿，读着读着，自己开口要来写序。他想象了一场会。大家只等散会，好回去写程序。换成亨特和托马斯坐在那儿，他猜两人会琢磨，今天为什么非得开这个会？眼前这点事，能不能让电脑代劳？\n\n在坎宁安看来，这两个人已经在编程了。作者也有一条看似多余的叮嘱。干活时也想想自己怎么干的。程序员刚把客户的愿望翻成机器听得懂的指令，还得让接手的人也读得懂。\n\n这份手艺在致谢里露了一手。两人用 Linux 环境排书，用脚本处理文字，连书稿也放进版本控制。手上这本是初版的第 25 次印刷，印于 2010 年 2 月。这些工具也体现了他们对自动化和可追溯性的重视。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "10": {
+      "chapterTitle": "第4章 · 检查一下，怎么少了一半",
+      "keySentences": [
+        "调用者满足约定后，例程才对结果作保证。",
+        "类可以在内部暂时打破不变量，交还控制权时要恢复。",
+        "一旦内部状态已经不可信，继续写数据可能比停下来更糟。"
+      ],
+      "keywords": [
+        "前置条件",
+        "后置条件",
+        "类不变量",
+        "尽早失败",
+        "断言"
+      ],
+      "inspectionQuestions": [
+        "用户键入负数，是谁该在求实数平方根前拦下来？",
+        "为什么打开断言后，循环会跳过一半元素？"
+      ],
+      "aiNarrative": "往一张严格递增的表里插入新节点，调用前得知道它还不在表里，回来时应当找得到它。至于中途怎么腾位置，调用者不必过问。只要再次把表交到人手上，先后次序就得排好。\n\n这种约定管的是程序之间的交接。人坐在键盘前输进一个负数，一点也不稀奇。调用实数平方根例程之前，外层程序有机会请他重输。若负数竟一路传到了例程门口，才说明写程序的人漏了一道手续。\n\n可检查也能惹祸。书里有个循环，先取下一项看是不是空值，再取下一项来处理。乍看很稳当，实际每检查一次，迭代器已经往前挪了一格。把元素先取出来存好，检查和处理都用手上这一份，开关断言才不会改变走过的路。\n\n契约也影响继承：子类不能要求调用者满足比原来更苛刻的条件，返回时可以作出更强的保证。程序如果发现内部状态已不可信，作者主张尽早停下，同时做好日志、清理和事务收尾，避免带着错误状态继续写坏数据。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "1": {
+      "chapterTitle": "Front matter · Programming While the Meeting Is Still in Session",
+      "keySentences": [
+        "The first edition organizes eight chapters into forty-six interconnected topics.",
+        "The authors want programmers to examine their methods while they work.",
+        "Some exercises come with possible answers, while the challenges invite debate."
+      ],
+      "keywords": [
+        "Ward Cunningham",
+        "craft",
+        "small improvements",
+        "challenges",
+        "typesetting"
+      ],
+      "inspectionQuestions": [
+        "What might Hunt and Thomas be thinking while everyone else waits for a meeting to end?",
+        "Which of the tools in the acknowledgments did the authors use on their own manuscript?"
+      ],
+      "aiNarrative": "Ward Cunningham liked reviewing this manuscript so much that he asked to write the foreword. He imagines a meeting where everyone is itching to get back to programming. Put Andy Hunt and Dave Thomas in the room and he suspects they’d be wondering why the meeting was necessary. Could they get a computer to do some of this work?\n\nAs Cunningham sees it, those two are already programming. The preface makes a case for thinking about your work in the very act of doing it. Programmers have quite a translation job. Instructions that make perfect sense to a machine still have to make sense to the next person at the keyboard.\n\nThe acknowledgments offer a peek into the workshop. The authors used Linux, processed text with scripts, and kept the manuscript under version control. Those tools also reflect the authors’ interest in automation and traceable work.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "10": {
+      "chapterTitle": "Chapter 4 · Where Did Half the Items Go?",
+      "keySentences": [
+        "A routine guarantees its result to any caller that meets the agreed conditions.",
+        "An object can temporarily break an invariant if it restores it before handing back control.",
+        "Writing more data from an unreliable state may do more harm than stopping."
+      ],
+      "keywords": [
+        "preconditions",
+        "postconditions",
+        "class invariants",
+        "early failure",
+        "assertions"
+      ],
+      "inspectionQuestions": [
+        "Who should stop a negative number on its way from the keyboard to a real square root routine?",
+        "How can enabling a check make a loop skip every other item?"
+      ],
+      "aiNarrative": "To insert a new node in a strictly increasing list, first make sure the node isn’t there already. When you get the list back, you should be able to find it. Whatever shuffling took place inside, the items had better be in order again.\n\nSuch agreements govern the dealings between pieces of software. A person at the keyboard might quite reasonably enter a negative number. The outer program can ask for another one. If a negative number reaches a routine whose contract allows only nonnegative inputs, a programmer has missed a step.\n\nEven a check can cause trouble. One loop in the book fetches the next item to check that it isn’t null, then fetches the next item to process it. Every check has moved the iterator along another notch. Fetch once and save the item for both purposes, and the loop visits the same items with assertions on or off.\n\nContracts matter in inheritance too. A subtype must not demand more restrictive preconditions from callers, though it can offer stronger guarantees afterward. When internal state can no longer be trusted, the authors recommend stopping early while still logging, cleaning up and handling transactions safely, rather than continuing to write corrupt data.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "1": {
+      "chapterTitle": "巻頭 · 会議の最中にもうプログラミングが始まっている",
+      "keySentences": [
+        "英語初版の8章には互いに関連する46の話題がある。",
+        "著者たちは仕事の最中に自分のやり方を見直すよう勧める。",
+        "解答例のある練習問題のほかに、仲間と議論したくなる課題もある。"
+      ],
+      "keywords": [
+        "ウォード・カニンガム",
+        "職人の技",
+        "小さな改良",
+        "課題",
+        "組版"
+      ],
+      "inspectionQuestions": [
+        "会議が終わるのを皆が待っている間、ハントとトーマスは何を考えているだろう？",
+        "プログラムを書く道具のうち、本づくりにも役立ったものはどれだろう？"
+      ],
+      "aiNarrative": "原稿の査読を引き受けたウォード・カニンガムは、読み進むうちに自分から序文を書かせてほしいと申し出た。彼はこんな会議を思い浮かべる。皆、早く席に戻ってプログラムを書きたい。ここにハントとトーマスがいたら、そもそもなぜ集まる必要があるのか、今やっていることを機械に任せられないかと考えているだろう。\n\nカニンガムに言わせれば、二人はすでにプログラミングをしている。続くまえがきには、仕事をしながらそのやり方を考えよう、とある。注文を機械に通じる言葉に訳したら、今度は後を引き継ぐ人にも読めるかどうかが気にかかる。\n\n謝辞をのぞくと、二人の仕事場が見えてくる。Linuxで本を組み、スクリプトで文章を処理し、原稿まで版管理にかけた。この本は2010年2月に刷られた初版の第25刷だ。使った道具には、自動化や変更を追えるようにする工夫が表れている。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "10": {
+      "chapterTitle": "第4章 · 確かめたら半分消えた",
+      "keySentences": [
+        "呼び出し側が事前条件を満たせば、処理を引き受けた側は結果を保証する。",
+        "内部で一時的に崩しても、外に制御を返すときには不変条件を満たしておく。",
+        "信用できない状態で書き込みを続けると、停止する以上の被害が出かねない。"
+      ],
+      "keywords": [
+        "事前条件",
+        "事後条件",
+        "クラス不変条件",
+        "早期停止",
+        "アサーション"
+      ],
+      "inspectionQuestions": [
+        "利用者が打ち込んだ負の数を、実数の平方根を求める手前で止めるのは誰の仕事？",
+        "チェックを有効にしたとたん、なぜループが一つおきに要素を飛ばすのか？"
+      ],
+      "aiNarrative": "小さい順に重複なく並んだリストに、新しいノードを挿入する。頼む前には、まだそこにないことを確かめる。戻ってきたら、今度は見つかるはずだ。中でどんなふうに場所を空けたかは聞かない。こちらにリストを返すときに順序が整っていればいい。\n\nこの約束はプログラム同士が交わす。キーボードの前にいる人が負の数を入れるのは、ごく普通に起こることだ。外側のプログラムが、もう一度入力をお願いできる。負の数を受け付けない平方根のルーチンにまで届いてしまったら、そこで初めてプログラマーの手落ちになる。\n\nチェックにも落とし穴がある。例のループは次の要素を取って空でないと確かめ、次の要素を取って処理する。確かめるたびに一つ進んでしまった。先に取り出して手元に置き、両方にそれを使えば、チェックの有無にかかわらず同じ道を通れる。\n\n継承でも契約は大切だ。サブクラスは呼び出し側への事前条件を厳しくできず、事後条件は強められる。内部状態が信用できなくなったら、ログや後始末、トランザクションの処理をしたうえで早めに止める。壊れたまま書き続ける被害を避けるためだ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "1": {
+      "chapterTitle": "책머리 · 아직 회의 중인데 벌써 프로그래밍을 한다",
+      "keySentences": [
+        "영어 초판의 여덟 장에는 서로 연결되는 마흔여섯 주제가 있다.",
+        "두 사람은 일하는 도중에도 자기 일하는 방식을 돌아보자고 권한다.",
+        "풀이가 딸린 연습문제 옆에는 동료들과 토론할 만한 질문도 있다."
+      ],
+      "keywords": [
+        "워드 커닝햄",
+        "솜씨",
+        "작은 개선",
+        "도전 과제",
+        "조판"
+      ],
+      "inspectionQuestions": [
+        "다들 회의가 끝나길 기다릴 때 헌트와 토머스는 무슨 생각을 할까?",
+        "프로그램을 짤 때 쓰던 도구 가운데 책을 만들 때도 쓴 것은 무엇일까?"
+      ],
+      "aiNarrative": "원고를 검토해 달라는 부탁을 받은 워드 커닝햄은 읽는 도중에 자기가 머리말을 써도 되겠느냐고 물었다. 그가 회의실 풍경을 하나 그려 본다. 다들 얼른 회의를 마치고 자리로 돌아가 프로그램을 짜고 싶다. 헌트와 토머스가 여기 있다면 왜 꼭 모여야 하는지, 지금 하는 일을 컴퓨터에 맡길 수는 없는지 따져 보고 있을 것 같다.\n\n커닝햄이 보기엔 두 사람은 벌써 프로그래밍을 하고 있다. 두 저자가 쓴 서문에도 일하면서 일하는 방식을 생각해 보라는 당부가 나온다. 고객이 바라는 일을 기계가 알아듣게 옮겨 놓고 나면, 뒤에 일을 물려받을 사람도 이걸 읽을 수 있을까 마음에 걸린다.\n\n감사의 글을 보면 두 사람의 작업실이 눈에 그려진다. 리눅스에서 책을 조판하고 스크립트로 글을 다듬고 원고까지 버전 관리에 넣었다. 이 책은 2010년 2월에 찍은 초판 25쇄다. 이 도구들에서도 자동화와 변경 이력을 중시하는 태도가 드러난다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "10": {
+      "chapterTitle": "4장 · 확인했더니 절반이 사라졌다",
+      "keySentences": [
+        "호출하는 쪽에서 조건을 지키면 일을 맡은 쪽은 결과를 보장한다.",
+        "객체 안에서 잠시 깨진 불변식은 바깥에 제어를 돌려줄 때 다시 성립해야 한다.",
+        "내부 상태를 못 믿을 때 계속 기록하면 멈추는 것보다 피해가 더 클 수 있다."
+      ],
+      "keywords": [
+        "선행 조건",
+        "후행 조건",
+        "클래스 불변식",
+        "조기 중단",
+        "단정문"
+      ],
+      "inspectionQuestions": [
+        "사용자가 입력한 음수를 실수의 제곱근을 구하는 함수 앞에서 막을 사람은 누구일까?",
+        "검사를 켜자 반복문이 왜 한 항목씩 건너뛸까?"
+      ],
+      "aiNarrative": "중복 없이 오름차순으로 늘어선 목록에 새 노드를 끼워 넣는다. 부탁하기 전에 그 노드가 아직 없다는 걸 확인한다. 목록을 돌려받았을 땐 거기서 찾을 수 있어야 한다. 중간에 어떻게 자리를 냈는지는 묻지 않아도 된다. 넘겨줄 때 다시 순서대로 서 있으면 된다.\n\n이런 약속은 프로그램끼리 맺는다. 사람이 키보드로 음수를 치는 건 얼마든지 일어날 수 있는 일이다. 바깥 프로그램에서 다시 입력해 달라고 하면 된다. 음수를 받지 않기로 한 제곱근 함수에까지 그 수가 도착했다면 그때는 프로그래머가 할 일을 하나 놓친 셈이다.\n\n검사도 말썽을 일으킨다. 책의 반복문은 다음 항목을 꺼내 널인지 확인하고, 다음 항목을 꺼내 처리한다. 확인할 때마다 반복자가 이미 한 칸씩 나아갔다. 한 번 꺼내 손에 든 것 하나로 확인도 하고 처리도 하면 단정문을 켜든 끄든 같은 항목을 거치게 된다.\n\n상속에서도 계약이 중요하다. 하위 클래스는 호출자에게 원래보다 까다로운 선행 조건을 요구하면 안 되지만, 더 강한 결과를 보장할 수는 있다. 내부 상태를 믿을 수 없을 때는 로그와 정리, 트랜잭션 마무리를 하면서 일찍 멈춘다. 잘못된 상태로 데이터를 계속 쓰는 피해를 막기 위해서다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "1": {
+      "chapterTitle": "आरंभ · बैठक अभी चल रही है और प्रोग्रामिंग शुरू हो गई",
+      "keySentences": [
+        "पहले संस्करण के आठ अध्यायों में 46 विषय हैं जो आपस में जुड़े हैं।",
+        "लेखक काम के बीच में ही अपने काम करने के ढंग पर ग़ौर करने को कहते हैं।",
+        "कुछ अभ्यासों के साथ हल हैं और कुछ सवाल साथियों से बहस के लिए खुले हैं।"
+      ],
+      "keywords": [
+        "वॉर्ड कनिंघम",
+        "कारीगरी",
+        "छोटे सुधार",
+        "चुनौतियाँ",
+        "कंपोज़िंग"
+      ],
+      "inspectionQuestions": [
+        "जब सब बैठक ख़त्म होने की राह देख रहे हों तो हंट और टॉमस क्या सोच रहे होंगे?",
+        "प्रोग्राम लिखने के कौन से औज़ार दोनों ने यह किताब बनाने में भी बरते?"
+      ],
+      "aiNarrative": "वॉर्ड कनिंघम को पांडुलिपि जाँचने को मिली। पढ़ते-पढ़ते उन्होंने ख़ुद ही पूछ लिया कि भूमिका मैं लिख दूँ? वे एक बैठक का ख़याल करते हैं। सब चाहते हैं कि छुट्टी मिले तो जाकर प्रोग्राम लिखें। हंट और टॉमस उस कमरे में हों तो शायद सोच रहे होंगे कि आख़िर बैठक बुलानी ही क्यों पड़ी। यहाँ जो हो रहा है उसका कुछ हिस्सा कंप्यूटर के हवाले कर दें तो?\n\nकनिंघम की नज़र में दोनों प्रोग्रामिंग शुरू कर चुके हैं। लेखक भी एक बात पर ज़ोर देते हैं। काम करते वक़्त ज़रा यह भी सोचिए कि कैसे कर रहे हैं। ग्राहक की बात मशीन को समझा दी। अब जो आदमी कल आपकी जगह बैठेगा उसे भी तो समझ में आनी चाहिए।\n\nआभार की पंक्तियाँ पढ़कर लगता है जैसे दोनों की मेज़ पर झाँक रहे हों। लिनक्स पर किताब के पन्ने जमाए, स्क्रिप्ट से पाठ सँवारा और पांडुलिपि भी वर्ज़न कंट्रोल में रखी। यह प्रति पहले संस्करण की 25वीं छपाई है, जो फ़रवरी 2010 में छपी थी। इन औज़ारों में काम को स्वचालित करने और बदलावों का हिसाब रखने पर उनका ज़ोर दिखता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "10": {
+      "chapterTitle": "अध्याय 4 · जाँचने बैठे तो आधे कहाँ गए",
+      "keySentences": [
+        "बुलाने वाला तय शर्तें पूरी करे तो काम सँभालने वाला नतीजे का वचन देता है।",
+        "अंदर थोड़ी देर के लिए टूटा नियम नियंत्रण वापस देते वक़्त फिर पूरा होना चाहिए।",
+        "जब प्रोग्राम की हालत भरोसे लायक़ न हो तो लिखते जाना रुकने से ज़्यादा नुक़सान कर सकता है।"
+      ],
+      "keywords": [
+        "पूर्वशर्त",
+        "बाद की शर्त",
+        "क्लास का अपरिवर्तनीय गुण",
+        "जल्दी रुकना",
+        "असर्शन"
+      ],
+      "inspectionQuestions": [
+        "कीबोर्ड से आई ऋणात्मक संख्या को वास्तविक वर्गमूल निकालने वाले फ़ंक्शन तक पहुँचने से पहले कौन रोकेगा?",
+        "जाँच चालू करने से लूप एक छोड़कर एक चीज़ ही क्यों पढ़ता है?"
+      ],
+      "aiNarrative": "छोटे से बड़े के क्रम में लगी सूची में एक नया नोड जोड़ना है। हर मान पिछले से बड़ा है। जोड़ने को कहने से पहले पक्का करें कि नोड वहाँ पहले से नहीं है। सूची लौटे तो अब मिलना चाहिए। बीच में जगह कैसे बनाई, इससे क्या लेना? वापस देते वक़्त क्रम ठीक रहे।\n\nयह करार प्रोग्राम के दो हिस्सों में है। कीबोर्ड पर बैठा कोई आदमी ऋणात्मक संख्या भर दे तो हैरानी की क्या बात? बाहर का प्रोग्राम उससे फिर पूछ सकता है। अगर वही संख्या उस फ़ंक्शन तक पहुँच गई जो सिर्फ़ शून्य और धनात्मक संख्याओं का वर्गमूल निकालता है, तब प्रोग्रामर एक काम करना भूल गया।\n\nजाँच भी गड़बड़ कर सकती है। किताब में एक लूप अगली चीज़ निकालकर देखता है कि कहीं उसका मान null तो नहीं। फिर काम के लिए अगली चीज़ निकालता है। हर जाँच में इटरेटर एक क़दम आगे बढ़ चुका। एक बार निकालकर उसी को जाँचें और बरतें तो जाँच चालू हो या बंद, चीज़ें वही रहेंगी।\n\nइनहेरिटेंस में भी करार मायने रखता है। उपवर्ग बुलाने वाले से पहले से ज़्यादा कड़ी पूर्वशर्त नहीं माँग सकता, लेकिन नतीजे के बारे में बेहतर गारंटी दे सकता है। अंदर की हालत भरोसे लायक़ न रहे तो लेखक जल्दी रुकने को कहते हैं। साथ में लॉग और सफ़ाई के साथ लेनदेन भी सुरक्षित ढंग से सँभालने हैं, ताकि ख़राब हालत में डेटा लिखते रहने से नुकसान न बढ़े।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

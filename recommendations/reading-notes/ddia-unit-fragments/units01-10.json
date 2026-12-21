@@ -1,0 +1,1112 @@
+{
+  "en": [
+    {
+      "chapterTitle": "Opening and preface · How little data can give you trouble?",
+      "keySentences": [
+        "Volume, complexity and the pace of change can each make data hard to manage.",
+        "Building for scale you do not need can add complexity.",
+        "The three parts cover foundations, distribution across machines and deriving new data from existing records."
+      ],
+      "keywords": [
+        "data-intensive applications",
+        "compute-intensive applications",
+        "online services",
+        "batch processing",
+        "derived data"
+      ],
+      "inspectionQuestions": [
+        "How can a modest collection of records still be difficult to manage?",
+        "What do you need to know about a workload that the label “big data” leaves out?"
+      ],
+      "aiNarrative": "Someone tells you to adopt the latest technology. Someone else tells you to come back when you have as many users as Google. Kleppmann has heard both arguments. Suppose all your records fit on a single machine, but the relationships between them are so intricate that changing one means chasing down a dozen others. How many more users would make that a real problem?\n\nThe preface offers questions with more useful answers. One machine or several? Is someone waiting at a screen for an answer, or can you collect a batch of work and run it later?\n\nAmong the book's 800-plus references are conference talks, mailing list exchanges and reports from engineers who ran into trouble first. The book moves from system foundations to distribution across machines and then to data derived from existing records. Its author cautions that building for unneeded scale can itself add complexity.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1 · Could you get the family photos back?",
+      "keySentences": [
+        "Application code can be responsible for keeping a cache and search index in sync with a database.",
+        "A component can go wrong while the service continues to work.",
+        "Copies of the same software may all share the same bug."
+      ],
+      "keywords": [
+        "reliability",
+        "fault",
+        "service failure",
+        "redundancy",
+        "backup restoration"
+      ],
+      "inspectionQuestions": [
+        "If a roomful of 10,000 drives loses one a day on average, must users lose pictures every day?",
+        "What could bring down the machines meant to take over for one another?"
+      ],
+      "aiNarrative": "Suppose a website holds the only copies of every picture and video of your children growing up. Then the pictures disappear. Would it reassure you to learn that the site takes regular backups? Kleppmann has a follow-up question for the people running it. Do they know how to restore one?\n\nHe estimates that with 10,000 hard drives you'd expect roughly one drive to fail every day. An extraordinary rate of trouble for a service that might look perfectly reliable to a parent opening an album. An intact copy elsewhere could save the day.\n\nNow look at what happened when the clocks got an extra second on June 30, 2012. Many applications hung at about the same time because of a shared kernel bug. If the machine standing by to take over runs the same software, who exactly is standing by? Application code may also have to keep the cache and search index in step with the primary database. A component fault need not become a failure of the whole service.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1 · How many deliveries does a celebrity tweet take?",
+      "keySentences": [
+        "The distribution of follower counts can change how a timeline is built.",
+        "The slowest 5% of requests need not come from 5% of users.",
+        "Moving work from one part of an application to another can mean changing several services."
+      ],
+      "keywords": [
+        "load parameters",
+        "fan-out",
+        "home timeline",
+        "percentiles",
+        "evolvability"
+      ],
+      "inspectionQuestions": [
+        "How can 4,600 tweets per second turn into 345,000 cache writes per second?",
+        "When seven back-end calls run in parallel and every result is needed, which one determines completion time?"
+      ],
+      "aiNarrative": "You open your home timeline. The site looks up everyone you follow, fetches their recent tweets and sorts the results. Now put Twitter's November 2012 figures beside that plan. An average of 4,600 tweets arrived each second, against 300,000 requests to read a home timeline. Why wait until someone asks to do all that work?\n\nTry putting a copy in each follower's timeline cache when a tweet goes out. At 75 deliveries per tweet on average, that's 345,000 writes a second. Then someone with over 30 million followers taps the button. How's that five-second delivery target looking?\n\nThe compromise Kleppmann describes gives celebrities special treatment. Ordinary tweets go straight into followers' timelines. Celebrity tweets get mixed in when you come to read. Switching an existing service to that approach requires coordinating changes while users continue reading. If seven back-end calls run in parallel and all their results are needed, the slowest call holds up the response. The 95th percentile describes requests, not a fixed five percent of users.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · A new face on an old recommendation",
+      "keySentences": [
+        "Keeping related information together helps when you usually fetch a whole record.",
+        "A shared identifier gives a school's name one place to change.",
+        "Code reading an old document still needs to know what its fields meant."
+      ],
+      "keywords": [
+        "relational model",
+        "document model",
+        "data locality",
+        "many-to-many relationships",
+        "schema on read"
+      ],
+      "inspectionQuestions": [
+        "How do a table and a document each show that two jobs belong to one person?",
+        "Where should a new headshot appear when someone who wrote a recommendation changes photos?"
+      ],
+      "aiNarrative": "The book uses Bill Gates’s résumé to illustrate data models. Relational tables use identifier 251 to connect the person’s profile, employment, education and contact information. A JSON document can instead nest employment history inside the résumé, retrieving information about one person together.\n\nThe trouble starts when you hover over Microsoft. A little card pops up with information about the company. Other employees ought to see the same company details. If everybody keeps a copy, how many places need editing when a company changes its name?\n\nRésumés are not always independent, however. In the example, a recommendation links user 251 to user 467. When a recommender changes their picture, the recommendations they wrote should show the update. Shared companies, schools and relationships between people make it harder for one document to contain everything independently. A reader of an older document still needs to understand its fields and their meanings, even when the stored document has no rigid schema.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · Two Londoners, one match",
+      "keySentences": [
+        "A declarative query gives the system room to choose an execution order.",
+        "Edges can represent both residence and containment of one place within another.",
+        "A recursive rule can build on facts it has just inferred."
+      ],
+      "keywords": [
+        "declarative queries",
+        "property graphs",
+        "Cypher",
+        "recursive queries",
+        "Datalog"
+      ],
+      "inspectionQuestions": [
+        "Why does the shark heading keep its blue background after the selection changes?",
+        "Which two paths must meet at the same person in the search for people born in the US and living in Europe?"
+      ],
+      "aiNarrative": "When sharks are selected in a website menu, the heading gets a blue background. After the selection changes, the sharks heading remains blue. The script knew how to put the color on. Nobody told it when to take it off. With CSS the background disappears as soon as the condition no longer holds.\n\nHere's a trickier condition. Lucy and Alain both live in London. Who was born in the US and now lives in Europe? Lucy's birthplace goes only as far as Idaho. Alain was born in Beaune, France. Neither record needs to mention Europe.\n\nBoth satisfy the residence condition: London belongs to England, the UK and Europe. For birthplace, only Lucy’s Idaho lies in the US, so Lucy is the answer. Cypher can traverse containment relationships over multiple steps, and recursive SQL can also express the query. Both conditions must hold for the same person; the marriage edge cannot be used to combine two people’s facts. A recursive rule can use facts it has already inferred to discover further containment relationships.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · A word missing from the index",
+      "keySentences": [
+        "An append-only store needs a way to identify the latest value of a key.",
+        "Sorted data lets a sparse index get by with a few landmarks.",
+        "Background merges and page splits can both add disk writes to a small update."
+      ],
+      "keywords": [
+        "hash index",
+        "compaction",
+        "sorted string table",
+        "LSM-tree",
+        "B-tree"
+      ],
+      "inspectionQuestions": [
+        "If a counter is written as 2,103 and later 2,108, which value should compaction retain?",
+        "Inserting 334 splits a full B-tree page into 333, 334, 335 and 337, 340, 342. Why is 337 added to the parent?"
+      ],
+      "aiNarrative": "San Francisco's attraction has changed, but the Golden Gate Bridge is still in the file. The tiny database at the start of the chapter appends the new attraction, scans the file and takes the last match. Keeping the latest position of every key in memory would speed things up. What happens when the keys no longer fit?\n\nSuppose you need handiwork. It doesn't even have an index entry. But it falls alphabetically between handbag and handsome. Start at the position given for handbag, read a little way and there's your value, 45521.\n\nTwo families of trees do the work of keeping things in order at different times. An LSM-tree writes new sorted files and merges them in the background. The book’s B-tree tries to squeeze 334 into a full page. The page splits, and the parent needs a new signpost to the right half, 337. When compaction sees a counter written as 2,103 and then 2,108, it retains the newer value, 2,108. Background merges and page splits can both increase disk writes.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · Fruit and candy by day of the week",
+      "keySentences": [
+        "Keys connect sales records to dimensions such as product and date.",
+        "Column storage can spare a query the expense of reading unrelated fields.",
+        "A precomputed total may have lost a detail the next question needs."
+      ],
+      "keywords": [
+        "online transaction processing",
+        "online analytical processing",
+        "star schema",
+        "column-oriented storage",
+        "materialized view"
+      ],
+      "inspectionQuestions": [
+        "Which three columns of the fact table let you compare fruit and candy sales by weekday?",
+        "Can daily store totals tell you the share of revenue from products priced above $100?"
+      ],
+      "aiNarrative": "A shopper buys fish food. The checkout needs to record that sale promptly. Head office has quite a different question. When in the week do people buy fresh fruit? How about candy? In the warehouse’s fact table, each product in a purchase gets a row, with numbers pointing out to the tables around it.\n\nOne query asks about quantities sold in 2013. However wide the sales table, we need only the date key, product key and quantity. Two other tables tell us the weekday and which products count as fruit. Store each column separately and we can skip the customer numbers altogether.\n\nHow do we put a row back together? Within the same sorted version, take the same position in each column. A pre-aggregated table goes further. Each cell already totals net prices for one product on one day. Yesterday's revenue is easy to find. Try asking how much came from expensive items. Where did the individual prices go? Precomputed totals make repeated queries faster, but cannot answer every question once the necessary detail has been discarded.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · How many bytes for Martin's favorite number?",
+      "keySentences": [
+        "New code reading old data is backward compatibility, and old code reading new data is forward compatibility.",
+        "Reusing a tag can mislead a reader that remembers its original meaning.",
+        "Decoding Avro data requires the schema used to write it."
+      ],
+      "keywords": [
+        "binary encoding",
+        "field tags",
+        "forward compatibility",
+        "backward compatibility",
+        "Avro schemas"
+      ],
+      "inspectionQuestions": [
+        "Which words are still in the message after it shrinks from 81 bytes to 66?",
+        "How can an Avro reader find its way without even a field number?"
+      ],
+      "aiNarrative": "Martin’s record contains a username, his favorite number 1337 and two interests. The book’s compact JSON encoding takes 81 bytes; MessagePack reduces it to 66 while still carrying complete field names such as userName in each record.\n\nAgree on numbers for the fields and every record can dispense with the same little spelling lesson. Thrift's compact encoding also fits 1337 into two bytes where its binary protocol used eight. The whole record now takes 34.\n\nAvro encodes the same record in 32 bytes without field names or tags. A file of similarly structured records can store the writer’s schema once in its header. The reader decodes with that schema and then matches fields by name to its own schema. Saving space depends on being able to obtain the correct writer’s schema. Backward compatibility means new code can read old data; forward compatibility means old code can read new data. Reusing a field tag for a different meaning can mislead older readers.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · Change 1337 to 42 and lose a photo link",
+      "keySentences": [
+        "Stored data can long outlive the code that wrote it.",
+        "A program rewriting a whole record needs a plan for fields it doesn't recognize.",
+        "A remote call timing out leaves open the possibility that the work succeeded."
+      ],
+      "keywords": [
+        "rolling upgrade",
+        "unknown fields",
+        "remote procedure call",
+        "message broker",
+        "duplicate requests"
+      ],
+      "inspectionQuestions": [
+        "At what point does photoURL disappear if the old program could read the record just fine?",
+        "If every server upgrades before the clients, who has to read old requests and who has to read new replies?"
+      ],
+      "aiNarrative": "The new program has added a photo URL to Martin's profile. The old program opens it and copies the three fields it recognizes into a Person object. Change the favorite number from 1337 to 42 and save. Open the record again. There's 42, right where you left it. Where's photoURL?\n\nThe crucial step comes when the record is written back. One number changed, but the entire object went back to the database. The old code made no room for that unfamiliar field. It took a round trip to expose the cost of that omission. The photo itself might still be there.\n\nA service forwarding messages has a similar responsibility. The next stop may need a field this service never uses. Now consider a request and a reply. Upgrade the servers first and they'll have to make sense of requests in the old format. On the return journey it's the old client doing the reading. A remote call that times out may already have completed its work; a retry can repeat the operation if the design does not account for it.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · About ten seconds of what?",
+      "keySentences": [
+        "Partitioning divides records into groups while replication makes copies of a group.",
+        "Waiting for all followers puts even the slowest one in a position to delay a write.",
+        "Preventing a reader from going backward and preserving the order of a conversation are separate concerns."
+      ],
+      "keywords": [
+        "single-leader replication",
+        "replication lag",
+        "read-your-writes consistency",
+        "monotonic reads",
+        "consistent prefix reads"
+      ],
+      "inspectionQuestions": [
+        "When a leader confirms after one synchronous follower acknowledges, what might still be true of an asynchronous follower?",
+        "How does a reply disappearing on refresh differ from seeing an answer ahead of its question?"
+      ],
+      "aiNarrative": "About ten seconds, says Mrs. Cake. Ten seconds of what? Only later do you see Mr. Poons asking how far into the future she can see. Apparently far enough to have the answer ready before the question.\n\nThe two lines of dialogue take different paths. They land in separate partitions. Each has a leader that accepts new messages and sends them on to followers. You're watching the conversation through two followers, and the one carrying the question happens to be behind. Those ten seconds belong to the dialogue. They tell you nothing about the network delay.\n\nMaking sure the questioner can see his own words immediately won't help you. Even a guarantee that you'll never go backward from a version you've already seen can't rescue your first glimpse of the conversation. You need a way to see the earlier message that the reply depends on. In the example with one synchronous follower and one asynchronous follower, the leader can reply after the synchronous acknowledgement while the asynchronous copy is still behind. Waiting for every follower can let a slow one delay the write.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "zh-Hans": [
+    {
+      "chapterTitle": "卷首与前言 · 数据少，也会为数据伤脑筋",
+      "keySentences": [
+        "数据的规模、复杂度和变化速度都可能让应用吃不消。",
+        "选择技术要看具体用途，预先应付不需要的规模也会付出代价。",
+        "三部依次讨论数据系统的基础、分布在多台机器上的数据和从已有资料算出的新数据。"
+      ],
+      "keywords": [
+        "数据密集型应用",
+        "计算密集型应用",
+        "在线服务",
+        "批处理",
+        "派生数据"
+      ],
+      "inspectionQuestions": [
+        "一份不大的数据集，什么情况下也会让人难以应付？",
+        "给一种产品贴上“大数据”的标签，还漏问了哪些会影响选择的问题？"
+      ],
+      "aiNarrative": "一边有人劝你赶紧用上新技术，另一边有人说，等你的用户跟谷歌一样多再来操心吧。克莱普曼碰到过这两种说法。假如一台机器就装得下所有资料，可里面的人和事彼此牵连，改一条就得到处跟着改，用户还得增加多少，这个烦恼才算数呢？\n\n他在前言里给了几个更好回答的问题。机器是一台还是好几台？有人在屏幕前等你回话，还是可以攒足一批再算？这三个部分分别讨论系统基础、分布式数据和派生数据，眼前的麻烦往往能在其中找到位置。\n\n书里八百多项引文，有论文，也有工程师的演讲、邮件和缺陷记录。这些资料记录了工程师如何发现并处理问题。作者也提醒，提前为用不上的规模做准备，本身就会增加复杂度。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · 孩子的相册有备份吗",
+      "keySentences": [
+        "应用代码也承担着让缓存和搜索索引跟上主库的工作。",
+        "部件偏离预期时，系统仍有可能兑现对使用者的承诺。",
+        "同一个软件缺陷可能同时影响许多份副本。"
+      ],
+      "keywords": [
+        "可靠性",
+        "故障",
+        "服务失效",
+        "冗余",
+        "备份恢复"
+      ],
+      "inspectionQuestions": [
+        "一万块硬盘里平均每天坏一块，用户每天都得丢照片吗？",
+        "什么样的错误能让平时互相接替的机器一同停住？"
+      ],
+      "aiNarrative": "把孩子从小到大的照片和录像全放到一个网站上，家里的电脑就可以腾地方了。假如有一天照片没了，听说网站每天都做备份，你放心得下吗？克莱普曼紧跟着想知道，管网站的人清楚怎么把它们恢复出来吗？\n\n他估算有一万块硬盘的机房平均一天就会坏上一块。常出毛病的部件，照样能拼出靠得住的服务。只要还有别处存着完整副本，一块盘坏了，家长打开相册时可能毫无察觉。\n\n再看 2012 年 6 月 30 日多出来的那一秒。许多应用碰到同一个内核问题，差不多同时挂住了。平时替你接班的机器要是也用着同样的软件，还指望谁接班？说到可靠性，得把猜想中会坏的东西和出了事还能用的东西一起讲清。 应用代码还可能负责让缓存和搜索索引跟上主数据库。一个部件出了故障，整个服务不一定会失效。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · 大明星的一条推文要送多少份",
+      "keySentences": [
+        "有多少人只被少数人关注，有多少人坐拥海量粉丝，关系到怎样生成时间线。",
+        "第 95 百分位数按请求计，最慢的那 5% 请求未必来自 5% 的用户。",
+        "改动一项工作在何时完成，可能牵连好几个服务。"
+      ],
+      "keywords": [
+        "负载参数",
+        "扇出",
+        "首页时间线",
+        "百分位数",
+        "可演化性"
+      ],
+      "inspectionQuestions": [
+        "每秒发 4600 条推文，为什么可能换来每秒 34.5 万次缓存写入？",
+        "七路后端并行处理请求，必须等齐全部结果时，哪一路决定完成时间？"
+      ],
+      "aiNarrative": "有人发了条推文。等你打开首页再去查你关注了谁、这些人刚发了什么，忙的是读首页的那一头。按 Twitter 公布的 2012 年 11 月数据，每秒平均发文 4600 条，看首页却有 30 万次。把活儿挪到发文时做，看来划算。\n\n给每个关注者的首页缓存都塞进一条记录，平均一条要投 75 份，每秒就得写 34.5 万次。偏偏有人有三千多万关注者。他按一下发布，轮到排在后面的人，五秒内还看得见吗？\n\n书里写到的折中颇有意思。普通人发文，照旧送到门口。大明星发的，等你来看才并进来。把现有服务改成这种混合方案，还要考虑如何在用户继续使用时协调多个服务。 七路后端并行请求如果必须等齐结果，最慢的一路就会拖住整个响应。第95百分位描述的是请求，最慢的5%请求未必来自5%的用户。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · 写推荐语的人换了头像",
+      "keySentences": [
+        "常常一起读取的内容放得近，读一份完整资料时很方便。",
+        "共用的学校和公司有了自己的编号，改名就有一处可改。",
+        "程序读取旧文档时依然得知道当时的字段长什么样。"
+      ],
+      "keywords": [
+        "关系模型",
+        "文档模型",
+        "数据局部性",
+        "多对多关系",
+        "读时模式"
+      ],
+      "inspectionQuestions": [
+        "表格和文档各怎么表示两段工作经历属于同一个人？",
+        "推荐人换了照片，哪些页面要跟着变？"
+      ],
+      "aiNarrative": "书中以比尔·盖茨的履历说明数据模型。关系表用编号 251 把个人资料、工作经历、教育和联系方式连起来；JSON 文档则可以把工作经历嵌在履历中，一次读取就能取得属于同一人的内容。\n\n麻烦从鼠标移到微软那几个字上开始。要弹出一张公司介绍卡片，别的雇员也该看见同一家公司的资料。要是每个人各抄一份，公司改个名字得找多少地方？\n\n但履历并不总是彼此独立。示例中，编号 251 的推荐关系指向编号 467 的另一位用户。推荐人更换头像时，相关推荐也希望显示新头像；共享公司、学校和人与人之间的关系，使单份文档不再能独自保存所有信息。 旧文档即使没有固定模式，读取它的程序仍要理解其中字段及其含义。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · 两人都住伦敦，为什么只找到露西",
+      "keySentences": [
+        "声明式查询把挑选执行顺序的余地留给系统。",
+        "图上的一条边可以表示居住地，另一条表示地点之间的包含关系。",
+        "递归规则可以反复利用刚推出来的事实。"
+      ],
+      "keywords": [
+        "声明式查询",
+        "属性图",
+        "Cypher",
+        "递归查询",
+        "Datalog"
+      ],
+      "inspectionQuestions": [
+        "网页改选别的栏目，原先的鲨鱼标题为什么还留着蓝底？",
+        "找出生在美国、现在住欧洲的人，哪两条路径必须落在同一个人身上？"
+      ],
+      "aiNarrative": "在导航栏选中鲨鱼，标题底下就变蓝。换一项后，原来的鲨鱼标题依然是蓝色。程序只管涂上去，没管擦掉。CSS 只写哪种标题该有蓝底，条件一消失，颜色也跟着变了。\n\n再来看一个写条件的难题。露西和阿兰都住伦敦，谁出生在美国，如今住在欧洲？露西的出生地只写到爱达荷州，阿兰则生在法国博讷。两个人的资料里连“欧洲”这个词都用不着写。\n\n两人的现居地伦敦都经英格兰和英国属于欧洲；出生地方面，只有露西的爱达荷州属于美国，因此答案是露西。Cypher 可以沿地点包含关系走多步，递归 SQL 也能完成查询。关键是出生和居住两条条件必须对应同一个人，不能沿夫妻关系跨到另一人凑答案。 递归规则还可以利用刚推导出的事实，继续找出更远的地点包含关系。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 索引上没这个词，去哪里找",
+      "keySentences": [
+        "只往文件尾追加新值，读取时得认出哪个版本最新。",
+        "数据排好序以后，稀疏索引只记少量路标也能帮忙。",
+        "后台合并和拆分页都可能让一次小改动牵出更多磁盘写入。"
+      ],
+      "keywords": [
+        "哈希索引",
+        "压实",
+        "排序字符串表",
+        "LSM 树",
+        "B 树"
+      ],
+      "inspectionQuestions": [
+        "播放数先后写入 2103 和 2108，压实时应保留哪个值？",
+        "B 树满页插入 334 后拆成 333、334、335 和 337、340、342 两页，父页为什么增加 337？"
+      ],
+      "aiNarrative": "本章开头那个小数据库改了旧金山的景点，金门大桥却还在文件里。它把新景点写在末尾，查的时候从头扫到尾，只认最后一次。给每个键记下最新位置当然快，等所有键都得挤进内存，麻烦就来了。\n\n假设要查 handiwork。索引上根本没它。可它按字母顺序落在 handbag 和 handsome 之间，顺着前一个词给的位置读一小段，就找到了 45521。把数据排整齐，连索引都能省。\n\n两种树把维持次序的活儿放在了不同地方。LSM 树不断写出新的有序文件，留给后台合并。书中的 B 树把 334 塞进一张已经满了的页，只好拆成两张，父页还得添上右半边的起点 337。 播放数先写2103、后来写2108，压实时保留较新的2108。后台合并和分页都可能让一次更新带来额外磁盘写入。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 卖出去的水果和糖果",
+      "keySentences": [
+        "销售明细通过编号与商品、日期等维度表相连。",
+        "列存让分析查询可以跳过大批用不到的字段。",
+        "预先汇总会省去重复计算，也可能舍掉下一个问题所需的细节。"
+      ],
+      "keywords": [
+        "联机事务处理",
+        "联机分析处理",
+        "星型模式",
+        "列式存储",
+        "物化视图"
+      ],
+      "inspectionQuestions": [
+        "按星期几比较鲜果和糖果销量，事实表要交出哪三列？",
+        "有了各店每天的汇总，能直接算出单价超过 100 美元的商品贡献了几成销售额吗？"
+      ],
+      "aiNarrative": "顾客买了鱼食，收银台得赶紧把这一笔记好。总部想知道的却可能是，星期几鲜果卖得多，糖果又怎么样？仓库里的事实表把每笔购物里每种商品各排一行。哪家店、什么货，都用编号连到四周的表上。\n\n一个查询问的是 2013 年的销量。再宽的销售明细，这里只取日期键、商品键和数量。哪天是星期几、哪些商品算鲜果，去另两张表查。把每列分开存，顾客编号等一大堆无关资料就不用跟着读了。\n\n拆开存怎么拼回去？同一排序版本中，同一行在每列的位置得对齐。另一张预先汇总的表中，每格已经是某种商品某天的净价总和。昨天卖了多少钱，读个合计就成。再追问其中有多少来自高单价的商品，表里可没把单价留下来。 预先汇总能省下重复计算，但丢掉的问题细节不能从总数里凭空找回。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · 马丁最喜欢的数占几个字节",
+      "keySentences": [
+        "新程序能读旧数据叫向后兼容，旧程序能读新数据叫向前兼容。",
+        "按编号认字段的格式里，复用旧编号可能让旧程序误读。",
+        "Avro 读数据需要知道写入时用的模式。"
+      ],
+      "keywords": [
+        "二进制编码",
+        "字段编号",
+        "向前兼容",
+        "向后兼容",
+        "Avro 模式"
+      ],
+      "inspectionQuestions": [
+        "从 81 字节缩到 66 字节，哪些英文单词还在消息里？",
+        "Avro 连字段编号都省下了，读者凭什么知道从哪儿读起？"
+      ],
+      "aiNarrative": "马丁的记录包含用户名、喜欢的数字 1337 和两项兴趣。书中紧凑 JSON 编码占 81 字节；换成 MessagePack 后是 66 字节，但每条记录仍带着 userName 等完整字段名。\n\n如果大家约好，哪个编号代表用户名，哪个代表最喜欢的数，每张卡片就不用反复拼写同一串英文了。Thrift 的紧凑编码还把原来占八个字节的 1337 塞进两个字节，整张卡片缩到 34 字节。\n\n同一条记录用 Avro 编码为 32 字节，不含字段名或字段编号。一批同格式记录可以在文件头保存一次写入模式；读取时先依写入模式解码，再按字段名与读取模式匹配。节省空间的同时，也必须能取得正确的写入模式。 新程序读旧数据是向后兼容，旧程序读新数据是向前兼容。把旧字段编号换个含义重新使用，可能让旧程序误读。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · 把 1337 改成 42，头像地址怎么没了",
+      "keySentences": [
+        "数据库里保存的数据可能比写入它的程序活得久得多。",
+        "旧程序转写整条记录时，应把它不认识的内容也考虑进去。",
+        "远程操作超时，调用方无法仅凭这件事断定操作没执行。"
+      ],
+      "keywords": [
+        "滚动升级",
+        "未知字段",
+        "远程过程调用",
+        "消息代理",
+        "重复请求"
+      ],
+      "inspectionQuestions": [
+        "旧程序顺利读完记录，哪一步才让 photoURL 消失？",
+        "先升级全部服务器再升级客户端，谁得读懂旧请求，谁得读懂新回复？"
+      ],
+      "aiNarrative": "新版程序给马丁的资料添了个头像地址。旧版打开这条记录，只把自己认识的三项装进一个 Person 对象。最喜欢的数从 1337 改成 42，保存。重新打开，42 好端端地待在那里，photoURL 却找不着了。\n\n保存时，关键的变化发生在写回这一步。只改一个数，送回数据库的却是整个对象。旧程序没替那个生疏的字段留位置，写回去时就把地址抹掉了。能读完一条新记录，还得经得起这一来一回。\n\n换成负责转发消息的服务，哪怕自己用不到某一项，下一站也可能指望着它。再看一问一答的服务。假如先把服务器全升级，旧客户端还在发老格式的请求，新服务器得接得住。轮到回话，能不能听懂又得看旧客户端了。 远程调用超时，不代表操作一定没做：服务可能已经执行，只是回复丢了。若没有处理重复请求，重试可能再执行一次。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 先听见的是“十秒左右”",
+      "keySentences": [
+        "分区把不同记录分开，复制让同一批记录有多份。",
+        "等所有从库确认再回复，最慢的一台也能拖住写入。",
+        "读者不退回旧版本和按因果先后读到对话，需要分别考虑。"
+      ],
+      "keywords": [
+        "单主复制",
+        "复制延迟",
+        "读己之写",
+        "单调读",
+        "前缀一致读"
+      ],
+      "inspectionQuestions": [
+        "主库等待一个同步副本确认后回复，另一个异步副本可能处于什么状态？",
+        "看过一条新回复，刷新反倒没了，跟先读到答话再读到提问是同一件事吗？"
+      ],
+      "aiNarrative": "“通常十秒左右。”凯克太太这是在答什么？过了一会儿你才看见，原来普恩斯问她能预见多久以后的事。她的确像能预见未来，连问题都没出来，答案就到了。\n\n两句对白走了不同的路线。两人说的话落在不同的分区，各有主库接收新消息，再往从库送。你从两边的从库看热闹，存问题的那边恰好慢了。那十秒是她说的话，别拿来估算网络有多慢。\n\n让提问人一发完就能看到自己的问题，你这头仍然可能先看到答案。保证你上一次读到的内容下次不退回旧版，也管不着第一次就读反了的两句话。要把这场对话看明白，得让后来那句话所依赖的前文先到你眼前。 书中的复制示例里，主库等一个同步副本确认后就回复，另一个异步副本可能还没追上。若要等所有副本确认，慢副本就可能拖住写入。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "hi": [
+    {
+      "chapterTitle": "आरंभ और भूमिका · थोड़ा सा डेटा भी कितनी मेहनत माँग सकता है?",
+      "keySentences": [
+        "डेटा की मात्रा, आपसी रिश्तों की जटिलता और बदलाव की रफ़्तार तीनों मुश्किल खड़ी कर सकती हैं।",
+        "बिना ज़रूरत बड़े पैमाने की तैयारी जटिलता बढ़ा सकती है।",
+        "किताब के तीन हिस्सों में बुनियादी बातें, कई मशीनों में बँटा डेटा और पुराने डेटा से नई जानकारी निकालना आता है।"
+      ],
+      "keywords": [
+        "डेटा-प्रधान अनुप्रयोग",
+        "गणना का भार",
+        "ऑनलाइन सेवा",
+        "बैच प्रोसेसिंग",
+        "मूल डेटा से निकला डेटा"
+      ],
+      "inspectionQuestions": [
+        "कम रिकॉर्ड सँभालना भी कब मुश्किल हो सकता है?",
+        "किसी औज़ार के बारे में सुनें कि वह बिग डेटा के काम आता है तो चुनने से पहले क्या पूछना बाक़ी रहता है?"
+      ],
+      "aiNarrative": "कोई कहता है कि नई तकनीक फ़ौरन अपना लो। कोई कहता है कि पहले गूगल जितने लोग तो तुम्हारे पास आएँ, फिर सोचना। क्लेपमैन ने दोनों बातें सुनी हैं। मान लीजिए आपके सारे रिकॉर्ड एक मशीन में आराम से आ जाते हैं। लेकिन उनके रिश्ते इतने उलझे हैं कि एक जगह कुछ बदलने के बाद दस जगह खोजबीन करनी पड़ती है। इसे असली दिक़्क़त मानने के लिए कितने और ग्राहक चाहिए?\n\nभूमिका में कुछ ऐसे सवाल हैं जिनका जवाब देना आसान है। एक मशीन है या कई? कोई स्क्रीन पर नज़र गड़ाए बैठा है या काम इकट्ठा करके बाद में निपटा सकते हैं?\n\nकिताब के आठ सौ से ज़्यादा संदर्भों में शोधपत्रों के साथ भाषण, ईमेल और ख़ामियों की रिपोर्टें हैं। किताब पहले बुनियाद, फिर कई मशीनों पर डेटा और अंत में मौजूदा डेटा से निकली नई जानकारी पर आती है। लेखक के अनुसार बिना ज़रूरत बड़े पैमाने की तैयारी भी जटिलता बढ़ाती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 1 · बच्चों की तस्वीरें वापस ला सकेंगे?",
+      "keySentences": [
+        "कैश और खोज सूचकांक को डेटाबेस के साथ अद्यतन रखना ऐप की ज़िम्मेदारी हो सकती है।",
+        "किसी हिस्से में गड़बड़ी के बावजूद सेवा अपना वादा निभा सकती है।",
+        "एक ही सॉफ़्टवेयर की हर प्रति में एक ही ख़ामी हो सकती है।"
+      ],
+      "keywords": [
+        "भरोसेमंदी",
+        "घटक की ख़राबी",
+        "सेवा की विफलता",
+        "अतिरिक्त प्रतियाँ",
+        "बैकअप से बहाली"
+      ],
+      "inspectionQuestions": [
+        "दस हज़ार डिस्क में औसतन रोज़ एक ख़राब हो तो क्या हर दिन किसी की तस्वीरें खो जाएँगी?",
+        "एक-दूसरे का काम सँभालने वाली मशीनें एक साथ कैसे रुक सकती हैं?"
+      ],
+      "aiNarrative": "बच्चों को बड़ा होते हुए आपने जितनी बार कैमरे में क़ैद किया, सारी तस्वीरें और वीडियो एक वेबसाइट पर रखे हैं। दूसरी कोई प्रति नहीं है। एक दिन तस्वीरें ग़ायब हैं। वेबसाइट वाले बताएँ कि रोज़ बैकअप लेते हैं तो तसल्ली हो जाएगी? क्लेपमैन उनसे एक बात और पूछते हैं। उससे तस्वीरें वापस लाना आता है? ऐप का कोड कैश और खोज सूचकांक को मुख्य डेटाबेस के साथ अद्यतन रखने का काम भी कर सकता है।\n\nउनका अंदाज़ा था कि दस हज़ार हार्ड डिस्क वाली जगह पर औसतन रोज़ एक डिस्क ख़राब होगी। एक हिस्से की ख़राबी से पूरी सेवा का विफल होना ज़रूरी नहीं। फिर भी दूसरी जगह सही सलामत प्रति रखी हो तो एल्बम खोलने वाले परिवार को भनक तक न लगे।\n\nफिर आई 30 जून 2012 की वह घड़ी जब समय में एक सेकंड जोड़ा गया। कर्नेल की एक ही ख़ामी के चलते कई अनुप्रयोग तक़रीबन एक साथ अटक गए। अब जो मशीन काम सँभालने के लिए तैयार खड़ी है उसमें भी वही सॉफ़्टवेयर हो तो किसे बुलाएँगे?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 1 · मशहूर शख़्स का एक ट्वीट कितनी जगह जाएगा?",
+      "keySentences": [
+        "किसके कितने फ़ॉलोअर हैं, इसका असर टाइमलाइन बनाने के तरीक़े पर पड़ता है।",
+        "सबसे धीमे 5% अनुरोध भेजने वाले कुल लोगों के 5% हों, यह ज़रूरी नहीं।",
+        "काम का समय बदलने के लिए कई सेवाओं में फेरबदल करना पड़ सकता है।"
+      ],
+      "keywords": [
+        "काम के बोझ की माप",
+        "फ़ैन-आउट",
+        "होम टाइमलाइन",
+        "प्रतिशतक",
+        "बदलाव की गुंजाइश"
+      ],
+      "inspectionQuestions": [
+        "हर सेकंड 4,600 ट्वीट आएँ तो कैश में हर सेकंड 3,45,000 बार लिखने की नौबत कैसे आती है?",
+        "सात बैकएंड अनुरोध साथ चलें और सभी के जवाब ज़रूरी हों तो पूरा काम कब तक रुकेगा?"
+      ],
+      "aiNarrative": "आपने होम खोला। साइट ने देखा कि आप किन्हें फ़ॉलो करते हैं, उनकी ताज़ा पोस्ट जुटाईं और समय के हिसाब से सजा दीं। ट्विटर के नवंबर 2012 के आँकड़े तब के काम का पैमाना बताते हैं। हर सेकंड औसतन 4,600 ट्वीट आते थे और होम पढ़ने की तीन लाख फ़रमाइशें। पोस्ट आते ही तैयारी कर लें तो कैसा रहे?\n\nहर फ़ॉलोअर के होम के कैश में एक प्रति डाल दीजिए। औसतन एक ट्वीट की 75 प्रतियाँ, यानी हर सेकंड 3,45,000 बार लिखना। मगर किसी के तीन करोड़ से भी ज़्यादा फ़ॉलोअर थे। उनके बटन दबाने पर आख़िरी आदमी तक पाँच सेकंड में ख़बर पहुँचाने का लक्ष्य कैसे पूरा होगा? सात बैकएंड अनुरोध साथ चलें और सबके जवाब चाहिए हों तो सबसे धीमा अनुरोध पूरी प्रतिक्रिया रोकता है। 95वाँ परसेंटाइल अनुरोधों का है; धीमे पाँच प्रतिशत अनुरोध ज़रूरी नहीं कि पाँच प्रतिशत उपयोगकर्ताओं के हों।\n\nकिताब में एक बीच का रास्ता है। आम लोगों की पोस्ट पहले ही बाँट दो। मशहूर लोगों के ट्वीट तब मिलाओ जब कोई होम खोले। चलती सेवा को इस मिश्रित तरीक़े में बदलने के लिए उपयोगकर्ताओं का काम जारी रखते हुए कई सेवाओं का तालमेल बदलना पड़ता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 2 · सिफ़ारिश लिखने वाले ने तस्वीर बदल ली",
+      "keySentences": [
+        "इकट्ठी पढ़ी जाने वाली बातें पास रखने से पूरा परिचय लाना आसान होता है।",
+        "स्कूल की एक साझा पहचान हो तो नाम एक जगह बदलना पड़ता है।",
+        "पुराना दस्तावेज़ पढ़ने वाले को उसके पुराने फ़ील्ड का मतलब पता होना चाहिए।"
+      ],
+      "keywords": [
+        "रिलेशनल मॉडल",
+        "दस्तावेज़ मॉडल",
+        "डेटा को पास रखना",
+        "अनेक से अनेक का संबंध",
+        "पढ़ते समय स्कीमा"
+      ],
+      "inspectionQuestions": [
+        "दो नौकरियाँ एक ही आदमी की हैं, तालिका और दस्तावेज़ इसे कैसे दिखाते हैं?",
+        "सिफ़ारिश करने वाला तस्वीर बदले तो कहाँ तक नया चेहरा दिखना चाहिए?"
+      ],
+      "aiNarrative": "किताब बिल गेट्स के परिचय से डेटा मॉडल समझाती है। रिलेशनल तालिकाएँ पहचान संख्या 251 से व्यक्ति की जानकारी, काम, शिक्षा और संपर्क जोड़ती हैं। JSON दस्तावेज़ में काम का ब्योरा परिचय के भीतर रखा जा सकता है, जिससे एक व्यक्ति की जानकारी साथ मिलती है।\n\nअब माउस माइक्रोसॉफ़्ट के नाम पर ले जाएँ। एक छोटे से खाने में कंपनी की जानकारी उभरती है। बाक़ी कर्मचारियों के पन्नों पर भी यही दिखना चाहिए। सब अपने पास एक प्रति रखें तो कंपनी का नाम बदलने पर कितनी जगह सुधार करेंगे?\n\nलेकिन परिचय हमेशा एक-दूसरे से अलग नहीं होते। उदाहरण में उपयोगकर्ता 251 की सिफ़ारिश उपयोगकर्ता 467 से जुड़ी है। सिफ़ारिश लिखने वाला तस्वीर बदले तो पुरानी सिफ़ारिशों पर भी नई तस्वीर दिखनी चाहिए। साझा कंपनियाँ, स्कूल और लोगों के रिश्ते होने पर एक दस्तावेज़ में सारी जानकारी स्वतंत्र रूप से रखना कठिन होता है। पुराने दस्तावेज़ का ढाँचा तय न भी हो, उसे पढ़ने वाले प्रोग्राम को उसके फ़ील्ड और उनके अर्थ समझने पड़ते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 2 · लंदन में दोनों रहते हैं, मिली सिर्फ़ लूसी",
+      "keySentences": [
+        "शर्त लिखकर छोड़ दें तो सिस्टम काम का क्रम चुन सकता है।",
+        "ग्राफ़ में कड़ियाँ रहने की जगह और छोटे इलाक़े का बड़े में होना दोनों दिखा सकती हैं।",
+        "पुनरावर्ती नियम अभी निकला नतीजा अगली बार इस्तेमाल कर सकता है।"
+      ],
+      "keywords": [
+        "घोषणात्मक क्वेरी",
+        "प्रॉपर्टी ग्राफ़",
+        "Cypher",
+        "पुनरावर्ती क्वेरी",
+        "Datalog"
+      ],
+      "inspectionQuestions": [
+        "चुनाव बदलने पर भी शार्क वाले शीर्षक के पीछे नीला रंग क्यों रह गया?",
+        "अमेरिका में जन्मे और यूरोप में रहने वाले व्यक्ति की खोज में कौन से दो रास्ते एक ही व्यक्ति पर मिलने चाहिए?"
+      ],
+      "aiNarrative": "वेबसाइट के मेनू में शार्क चुनें तो शीर्षक के पीछे नीला रंग आ जाता है। दूसरा विकल्प चुनने के बाद भी शार्क का शीर्षक नीला रहता है। रंग भरना सिखाया था, हटाना भूल गए। CSS में लिख दें कि कौन सा शीर्षक नीला हो तो शर्त हटते ही रंग भी चला जाता है।\n\nअब थोड़ी मुश्किल शर्त लें। लूसी और आलैं लंदन में रहते हैं। दोनों में से किसका जन्म अमेरिका में हुआ और अब घर यूरोप में है? लूसी के जन्म की जगह बस आइडाहो राज्य तक मालूम है। आलैं का जन्म फ़्रांस के बोन में हुआ था।\n\nदोनों का निवास लंदन इंग्लैंड और ब्रिटेन होते हुए यूरोप में आता है। जन्मस्थान में केवल लूसी का आइडाहो अमेरिका में है, इसलिए जवाब लूसी है। Cypher स्थानों के समावेशन संबंध को कई कदम तक पार कर सकता है और पुनरावर्ती SQL भी यह प्रश्न व्यक्त कर सकती है। जन्म और निवास दोनों शर्तें एक ही व्यक्ति पर लागू होनी चाहिए; विवाह की कड़ी से दूसरे व्यक्ति के तथ्य जोड़कर उत्तर नहीं बना सकते। पुनरावर्ती नियम पहले निकले तथ्य से जगहों के और भी दूर के संबंध निकाल सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 3 · सूचकांक में न हो तो शब्द कहाँ खोजें?",
+      "keySentences": [
+        "जहाँ नई प्रविष्टियाँ आख़िर में जुड़ती हैं वहाँ पढ़ते वक़्त सबसे नया मान पहचानना होता है।",
+        "क्रम से रखे डेटा के लिए कुछ ही जगहों का पता रखने वाला सूचकांक काम आ सकता है।",
+        "फ़ाइलें मिलाने या पन्ने बाँटने से छोटे बदलाव के लिए भी डिस्क पर कई बार लिखना पड़ सकता है।"
+      ],
+      "keywords": [
+        "हैश सूचकांक",
+        "कम्पैक्शन",
+        "SSTable",
+        "LSM ट्री",
+        "B ट्री"
+      ],
+      "inspectionQuestions": [
+        "गिनती पहले 2103 और फिर 2108 लिखी गई हो तो कम्पैक्शन में कौन सा मान बचेगा?",
+        "भरे B-ट्री पृष्ठ में 334 डालने पर वह 333, 334, 335 और 337, 340, 342 में बँटता है। जनक पृष्ठ में 337 क्यों जोड़ा जाता है?"
+      ],
+      "aiNarrative": "सैन फ़्रांसिस्को की मशहूर जगह बदल दी, फिर भी फ़ाइल में गोल्डन गेट ब्रिज मौजूद है। अध्याय की शुरुआत में दिखा छोटा सा डेटाबेस नई जगह का नाम आख़िर में जोड़ता है। पढ़ते समय पूरी फ़ाइल छानकर आख़िरी मिलान लेता है। हर कुंजी का ताज़ा पता याद रख लें तो काम तेज़ होगा। पर जब सारी कुंजियाँ मेमोरी में न समाएँ? गिनती पहले 2103 और फिर 2108 लिखी हो तो कम्पैक्शन में नया मान 2108 रहता है।\n\nमान लीजिए handiwork खोजना है। सूचकांक में है ही नहीं। वर्णक्रम में वह handbag और handsome के बीच आएगा। handbag के पते से थोड़ा आगे पढ़ते ही मिल गया, 45521।\n\nक्रम बनाए रखने का काम कब हो, इसमें दो तरह के पेड़ अलग रास्ते लेते हैं। LSM ट्री क्रम से सजी नई फ़ाइलें लिखता है और पीछे उन्हें मिलाता रहता है। किताब में B ट्री के भरे पन्ने पर 334 डालने के लिए उसे आधा करना पड़ा। दाएँ हिस्से की शुरुआत बताने के लिए ऊपर वाले पन्ने पर भी 337 लिखना पड़ा। पीछे फ़ाइलें मिलाने और पृष्ठ बाँटने से अतिरिक्त डिस्क लेखन हो सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 3 · फल और टॉफ़ियाँ किस दिन ज़्यादा बिकते हैं?",
+      "keySentences": [
+        "कुंजियाँ बिक्री का ब्योरा उत्पाद और तारीख़ जैसी चीज़ों की तालिकाओं से जोड़ती हैं।",
+        "अलग कॉलम रखने से विश्लेषण में बेकार के फ़ील्ड पढ़ने से बचते हैं।",
+        "पहले से निकाले जोड़ में अगले सवाल के लिए ज़रूरी बारीकी गुम हो सकती है।"
+      ],
+      "keywords": [
+        "ऑनलाइन लेनदेन",
+        "ऑनलाइन विश्लेषण",
+        "स्टार स्कीमा",
+        "कॉलम के हिसाब से भंडारण",
+        "पहले से तैयार व्यू"
+      ],
+      "inspectionQuestions": [
+        "हफ़्ते के दिन के हिसाब से फल और टॉफ़ियों की बिक्री मिलानी हो तो तथ्य तालिका से कौन से तीन कॉलम चाहिए?",
+        "दुकान की रोज़ाना बिक्री के कुल से क्या पता चलेगा कि उसमें 100 डॉलर प्रति नग से महँगे सामान की कितनी हिस्सेदारी है?"
+      ],
+      "aiNarrative": "ग्राहक ने मछलियों का दाना ख़रीदा। काउंटर पर यह सौदा जल्दी दर्ज करना है। उधर मुख्य दफ़्तर जानना चाहता है कि हफ़्ते में किस दिन ताज़े फल ज़्यादा बिकते हैं। टॉफ़ियों का क्या हाल है? वेयरहाउस की तथ्य तालिका में एक बार की ख़रीद के हर उत्पाद को एक पंक्ति मिली है। अंक आसपास की तालिकाओं का रास्ता बताते हैं।\n\nएक क्वेरी में सवाल 2013 में बिकी मात्रा का है। बिक्री की तालिका चाहे जितनी चौड़ी हो, बस तारीख़ और उत्पाद की कुंजियाँ और मात्रा पढ़नी है। दिन और सामान की क़िस्म दो और तालिकाएँ बताएँगी। कॉलम अलग रखे हों तो ग्राहक का नंबर पढ़ना ही नहीं पड़ेगा।\n\nफिर पंक्ति कैसे जोड़ेंगे? एक ही क्रम में व्यवस्थित संस्करण में हर कॉलम से एक ही क्रमांक की चीज़ लें। पहले से जोड़ी गई दूसरी तालिका में एक खाने में एक दिन के एक उत्पाद का जोड़ आ गया। कल कितने की बिक्री हुई, फ़ौरन पता चलेगा। उसमें महँगी चीज़ों का हिस्सा पूछें तो एक नग की क़ीमत कहाँ गई? पहले से जोड़ा हुआ कुल बार-बार की गणना बचाता है, लेकिन हटाई गई बारीकी हर नए सवाल के लिए वापस नहीं मिलती।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 4 · मार्टिन की पसंदीदा संख्या कितने बाइट में आएगी?",
+      "keySentences": [
+        "नए प्रोग्राम का पुराना डेटा पढ़ पाना पीछे की संगतता है और पुराने का नया पढ़ पाना आगे की।",
+        "पुराना टैग किसी और अर्थ में इस्तेमाल करें तो पुराना प्रोग्राम ग़लत समझ सकता है।",
+        "Avro पढ़ने के लिए लिखते समय का स्कीमा चाहिए।"
+      ],
+      "keywords": [
+        "बाइनरी एन्कोडिंग",
+        "फ़ील्ड टैग",
+        "आगे की संगतता",
+        "पीछे की संगतता",
+        "Avro स्कीमा"
+      ],
+      "inspectionQuestions": [
+        "81 बाइट से घटकर 66 होने पर भी कौन से अंग्रेज़ी शब्द रह जाते हैं?",
+        "Avro में फ़ील्ड का नंबर तक नहीं है, पढ़ने वाला शुरुआत कहाँ से करे?"
+      ],
+      "aiNarrative": "मार्टिन के रिकॉर्ड में उपयोगकर्ता नाम, पसंदीदा संख्या 1337 और दो दिलचस्पियाँ हैं। किताब के संक्षिप्त JSON में 81 बाइट लगते हैं; MessagePack में 66, लेकिन userName जैसे पूरे फ़ील्ड नाम हर रिकॉर्ड के साथ रहते हैं।\n\nपहले से तय कर लें कि कौन सा नंबर नाम का है और कौन सा पसंदीदा संख्या का। अब हर बार अंग्रेज़ी शब्द लिखने की ज़रूरत नहीं। Thrift के कॉम्पैक्ट रूप में 1337 भी आठ की जगह दो बाइट में आ गया। कुल 34 बाइट।\n\nAvro उसी रिकॉर्ड को 32 बाइट में रखता है और उसमें फ़ील्ड नाम या टैग नहीं होते। एक जैसे ढाँचे वाले रिकॉर्ड की फ़ाइल के आरंभ में लिखने वाले का स्कीमा एक बार रखा जा सकता है। पाठक उसी से डिकोड करता है, फिर नाम के अनुसार अपने स्कीमा से फ़ील्ड मिलाता है। जगह बचाने के लिए सही लेखक स्कीमा उपलब्ध होना ज़रूरी है। नया प्रोग्राम पुराना डेटा पढ़े तो पीछे की संगतता है; पुराना प्रोग्राम नया डेटा पढ़े तो आगे की। पुराने फ़ील्ड नंबर को नया अर्थ देने से पुराना प्रोग्राम ग़लत पढ़ सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 4 · 1337 से 42 किया तो तस्वीर का पता कहाँ गया?",
+      "keySentences": [
+        "डेटाबेस में रिकॉर्ड उसे लिखने वाले प्रोग्राम से कहीं ज़्यादा दिन रह सकता है।",
+        "पूरा रिकॉर्ड वापस लिखने में अनजान फ़ील्ड का इंतज़ाम भी करना होता है।",
+        "दूर की सेवा ने वक़्त पर जवाब नहीं दिया तो भी काम पूरा हुआ हो सकता है।"
+      ],
+      "keywords": [
+        "बारी-बारी से अपग्रेड",
+        "अनजान फ़ील्ड",
+        "दूरस्थ प्रक्रिया कॉल",
+        "संदेश ब्रोकर",
+        "दोबारा आया अनुरोध"
+      ],
+      "inspectionQuestions": [
+        "पुराने प्रोग्राम ने रिकॉर्ड पढ़ लिया, फिर photoURL किस क़दम पर खोया?",
+        "सारे सर्वर पहले बदलें तो पुराना अनुरोध किसे और नया जवाब किसे पढ़ना पड़ेगा?"
+      ],
+      "aiNarrative": "नए प्रोग्राम ने मार्टिन के परिचय में तस्वीर का पता जोड़ा। पुराने प्रोग्राम ने रिकॉर्ड खोलकर अपनी पहचान के तीन फ़ील्ड एक Person ऑब्जेक्ट में रख लिए। पसंदीदा संख्या 1337 से बदलकर 42 कर दी और सहेज दिया। फिर खोला तो 42 तो अपनी जगह है, मगर photoURL कहाँ गया?\n\nअसली बात रिकॉर्ड को वापस लिखने के समय होती है। बदली एक संख्या थी, वापस डेटाबेस में गया पूरा ऑब्जेक्ट। पुराने कोड में उस अनजान फ़ील्ड के लिए जगह नहीं थी। दोबारा लिखते ही तस्वीर की कड़ी मिट गई। तस्वीर ख़ुद अब भी कहीं रखी हो सकती है।\n\nसंदेश आगे बढ़ाने वाली सेवा के सामने भी यही सवाल है। जिस चीज़ का उसे काम नहीं, अगले को शायद उसी की आस है। अब सवाल-जवाब वाली सेवा लें। सर्वर पहले बदलें तो उन्हें पुराने ढंग से लिखे अनुरोध समझने होंगे। जवाब लौटाने की बारी आए तो पढ़ने वाला अब पुराना क्लाइंट है। दूर की सेवा का जवाब समय पर न मिले तो काम पहले ही पूरा हो चुका हो सकता है। दोबारा कोशिश बिना उचित व्यवस्था के वही काम फिर कर सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 5 · पहले सुनाई दिया “क़रीब दस सेकंड”",
+      "keySentences": [
+        "विभाजन में रिकॉर्ड अलग समूहों में जाते हैं और प्रतिलिपि में एक समूह की कई नक़लें बनती हैं।",
+        "सबकी पुष्टि का इंतज़ार करें तो एक सुस्त मशीन भी लिखने वाले को रोक सकती है।",
+        "बातचीत सही क्रम में दिखना और पहले देखे रूप से पीछे न लौटना अलग गारंटियाँ हैं।"
+      ],
+      "keywords": [
+        "एक लीडर से प्रतिलिपि",
+        "प्रतिलिपि में देरी",
+        "अपना लिखा पढ़ना",
+        "पुराने रूप में न लौटना",
+        "कारण के क्रम में पढ़ना"
+      ],
+      "inspectionQuestions": [
+        "लीडर एक सिंक्रोनस फ़ॉलोअर की पुष्टि के बाद जवाब दे तो असिंक्रोनस फ़ॉलोअर की क्या स्थिति हो सकती है?",
+        "पन्ना फिर खोलने पर जवाब ग़ायब हो जाए या सवाल से पहले ही जवाब दिख जाए, तो इन दोनों गड़बड़ियों में क्या फ़र्क़ है?"
+      ],
+      "aiNarrative": "आमतौर पर दस सेकंड के आसपास, मिसेज़ केक कहती हैं। दस सेकंड किस चीज़ के? थोड़ी देर बाद मिस्टर पून्स का सवाल दिखता है। वे कितनी दूर तक भविष्य देख सकती हैं? लगता है इतना तो देख ही लेती हैं कि सवाल आने से पहले जवाब तैयार है।\n\nदोनों बातें अलग रास्तों से गुज़रती हैं। वे अलग हिस्सों में जाती हैं। दोनों के अपने लीडर हैं जो नई बात लेकर फ़ॉलोअर को भेजते हैं। आप दोनों तरफ़ के फ़ॉलोअर से पढ़ रहे हैं। सवाल वाला पीछे रह गया। दस सेकंड बातचीत का हिस्सा हैं। उनसे नेटवर्क की देरी का पता नहीं चलता। किताब के दूसरे उदाहरण में लीडर एक सिंक्रोनस फ़ॉलोअर की पुष्टि पर जवाब देता है, जबकि असिंक्रोनस फ़ॉलोअर पीछे हो सकता है। सबकी पुष्टि माँगने पर धीमा फ़ॉलोअर लेखन रोक सकता है।\n\nसवाल पूछने वाला अपनी बात फ़ौरन पढ़ सके तो भी आपको क्या फ़ायदा? एक बार जो देख लिया उससे पुराना रूप फिर नहीं दिखेगा, यह वादा भी तब बेकार है जब पहली बार में ही बातचीत उलटी दिखे। जवाब दिखाने से पहले आपको वह सवाल पढ़ने देना होगा जिससे यह जवाब निकला है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ja": [
+    {
+      "chapterTitle": "巻頭とまえがき · データが少なくても手はかかる",
+      "keySentences": [
+        "データの量、関係の複雑さ、変化の速さはどれも仕事を難しくする。",
+        "必要のない規模への備えが複雑さを増やすこともある。",
+        "全三部で基礎から複数のマシンへの分散、手元のデータから新しいデータを作る仕組みへと進む。"
+      ],
+      "keywords": [
+        "データ指向アプリケーション",
+        "計算負荷",
+        "オンラインサービス",
+        "バッチ処理",
+        "派生データ"
+      ],
+      "inspectionQuestions": [
+        "量はたいしたことがなくても、どんなデータだと扱いに苦労するか。",
+        "「ビッグデータ向け」と聞いただけでは、道具を選ぶのに何が足りないか。"
+      ],
+      "aiNarrative": "さっそく新技術を使おうと言う人もいれば、Google 並みに利用者が増えてから心配すればいいと言う人もいる。クレップマンはどちらの言い分も聞いてきた。では、データが全部一台に収まっていても、あちこちで関係が入り組んでいて、一か所直すたびに方々を探し回るとしたらどうだろう。\n\nまえがきに、もう少し答えやすい問いが出てくる。マシンは一台か、何台か。画面の前で返事を待つ人がいるのか、ある程度まとめて後で計算しても間に合うのか。\n\n全巻で八百件を超す参考文献には、論文に交じって講演やメール、不具合の報告も並ぶ。本書はシステムの基礎、複数の機械への分散、既存データからの派生へと進む。著者は、不要な規模に備えすぎることも複雑さを増すと注意する。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · 子どもの写真を取り戻せますか",
+      "keySentences": [
+        "キャッシュや検索インデックスをデータベースに追随させるのもアプリケーションの仕事になりうる。",
+        "構成要素に不具合があっても利用者との約束は守れる場合がある。",
+        "同じソフトウェアを何台に複製しても同じバグを抱えうる。"
+      ],
+      "keywords": [
+        "信頼性",
+        "フォールト",
+        "サービスの障害",
+        "冗長性",
+        "バックアップからの復元"
+      ],
+      "inspectionQuestions": [
+        "ディスクが一万台あって平均一日一台壊れたら、毎日誰かの写真が消えるのか。",
+        "互いの代役を務めるマシンが一斉に止まるとしたら、何が考えられるか。"
+      ],
+      "aiNarrative": "子どもの成長を記録した写真も動画も、あるサイトに預けたものがすべてだとする。ある日それが見えなくなった。毎日バックアップを取っていますと聞けば安心だろうか。クレップマンは運営する人にもう一つ尋ねる。そこから元に戻す手順はわかっていますか。\n\n著者はハードディスクが一万台あれば、平均して一日に一台ほど壊れると見積もる。ずいぶん頻繁だ。それでも別の場所に完全なコピーがあれば、家族がアルバムを開いたときには何事もなかったように見える。\n\nところが 2012 年 6 月 30 日、一秒余計に入ったうるう秒に、同じカーネルの不具合で多くのアプリケーションがほぼ同時に動かなくなった。交代要員にも同じソフトが入っていたら、さて、誰が代わりを務めるのか。 アプリケーションのコードがキャッシュや検索索引を主データベースに追随させる場合もある。部品の故障が直ちにサービス全体の失敗になるとは限らない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · 有名人のツイートは何人に配るのか",
+      "keySentences": [
+        "フォロワーの数がどう分布しているかでタイムラインの作り方が変わる。",
+        "遅い方から 5% のリクエストが、利用者の 5% から来るとは限らない。",
+        "処理のタイミングを変えるだけでも、いくつものサービスに手が入る。"
+      ],
+      "keywords": [
+        "負荷の指標",
+        "ファンアウト",
+        "ホームタイムライン",
+        "パーセンタイル",
+        "変更のしやすさ"
+      ],
+      "inspectionQuestions": [
+        "毎秒 4,600 件の投稿が、なぜ毎秒 34 万 5 千回ものキャッシュへの書き込みになるのか。",
+        "七つのバックエンド処理を並行し、結果がすべて必要なら、完了時刻を決めるのはどれか。"
+      ],
+      "aiNarrative": "ホームを開くと、あなたのフォロー先を調べて最近の投稿を集め、時刻順に並べてくれる。ここに Twitter が公表した 2012 年 11 月の数字を置いてみよう。投稿は毎秒平均 4,600 件、ホームの読み出しは毎秒 30 万回。投稿時に仕事を済ませておきたくなる。\n\nそこでフォロワーのホーム用キャッシュに一件ずつ入れる。一投稿につき平均 75 件、毎秒 34 万 5 千回の書き込みだ。ところがフォロワーが三千万人を超す人もいる。その人がボタンを押したら、最後の一人まで五秒以内に届けるという目標はどうなるか。\n\n本書に出てくる折衷案では、有名人だけは特別扱いだ。普通の投稿は先に配り、有名人の分はホームを開くときに混ぜる。利用者がホームを使い続ける間にこの方式へ切り替えるには、複数のサービスの変更を調整する必要がある。 七つのバックエンドを並列に呼び、全結果が必要なら、最も遅い呼び出しが応答を待たせる。95パーセンタイルはリクエストの分布であり、遅い5%が利用者の5%とは限らない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · 推薦文を書いた人が顔写真を替えたら",
+      "keySentences": [
+        "まとめて読む項目を近くに置くと一人分を取り出しやすい。",
+        "同じ学校を番号で参照しておけば改名を一か所で扱える。",
+        "古いドキュメントを読むコードにも当時の項目の知識が要る。"
+      ],
+      "keywords": [
+        "リレーショナルモデル",
+        "ドキュメントモデル",
+        "データの局所性",
+        "多対多の関係",
+        "読み取り時のスキーマ"
+      ],
+      "inspectionQuestions": [
+        "二つの職歴が一人のものだと、表とドキュメントはそれぞれどう表すか。",
+        "推薦者が写真を替えたとき、どこの表示まで変わってほしいか。"
+      ],
+      "aiNarrative": "本書はビル・ゲイツの履歴書を使ってデータモデルを説明する。関係テーブルでは番号251を使い、個人情報、職歴、学歴、連絡先を結びつける。JSON文書なら職歴を履歴書に入れ子にでき、一人分の情報をまとめて取得できる。\n\nさて、マイクロソフトという社名にマウスを置く。会社の紹介が小さな枠に出た。他の社員のページにも同じ会社の情報を出したい。各自が一部ずつ持っていたら、社名が変わったとき何か所直すことになるだろう。\n\nただし履歴書は互いに独立しているとは限らない。例では番号251から467の利用者へ推薦関係が延びる。推薦者が顔写真を替えたら、以前書いた推薦にも変更を反映したい。共有する会社や学校、人と人との関係があると、一つの文書だけで情報を完結させるのは難しくなる。 古い文書に固定スキーマがなくても、読み取るプログラムは各項目の意味を理解する必要がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · 二人ともロンドン在住、該当者はルーシーだけ",
+      "keySentences": [
+        "宣言的に条件を書くと実行順序を処理系が選べる。",
+        "グラフの辺には居住関係も場所の包含関係も表せる。",
+        "再帰的な規則は、いま導いた事実を次の推論に使える。"
+      ],
+      "keywords": [
+        "宣言的クエリ",
+        "プロパティグラフ",
+        "Cypher",
+        "再帰クエリ",
+        "Datalog"
+      ],
+      "inspectionQuestions": [
+        "選択を変えたのに、どうしてサメの見出しには青い背景が残るのか。",
+        "米国生まれで欧州在住の人を探すとき、どの二本の経路が同じ人に行き着く必要があるか。"
+      ],
+      "aiNarrative": "ウェブのメニューでサメを選ぶと見出しの背景が青くなる。別の項目に切り替えた後も、サメの見出しは青いままだ。色の付け方は書いてあったが、消し方は書いていなかった。CSS なら条件から外れた途端に色も消える。\n\nもう少し込み入った条件を考えよう。ルーシーとアランはロンドンに住んでいる。米国生まれで今は欧州に住む人はどちらか。ルーシーの出生地はアイダホ州までしかわからず、アランはフランスのボーヌ生まれだ。\n\n二人の居住地ロンドンはイングランド、英国を経て欧州に含まれる。出生地ではアイダホ州が米国に属するルーシーだけが条件を満たす。Cypher は包含関係を複数段たどることができ、再帰 SQL でも検索できる。出生と居住の両条件は同一人物に当てはまる必要があり、夫婦関係を通って別人の事実を組み合わせることはできない。 再帰規則は推論済みの事実を使い、さらに遠い場所の包含関係を導ける。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 索引に載っていない単語を探す",
+      "keySentences": [
+        "末尾に追記していく方式では、読み出すときに最新の値を見分ける必要がある。",
+        "整列済みなら所々の位置だけを覚えた疎な索引が使える。",
+        "裏でのマージもページの分割も、小さな更新に伴うディスク書き込みを増やしうる。"
+      ],
+      "keywords": [
+        "ハッシュインデックス",
+        "コンパクション",
+        "SSTable",
+        "LSM ツリー",
+        "B ツリー"
+      ],
+      "inspectionQuestions": [
+        "再生回数が 2103 から 2108 に増えた場合、コンパクションではどちらの値を残すか。",
+        "満杯のB木ページに334を挿入し、333・334・335と337・340・342に分割した。なぜ親ページに337を加えるのか？"
+      ],
+      "aiNarrative": "サンフランシスコの名所を書き換えたのに、ファイルにはまだゴールデンゲートブリッジがある。章の初めの小さなデータベースは新しい名所を末尾に足し、全部読んで最後に見つかったものを採る。キーごとに最新の位置を覚えれば速い。ではキーがメモリに収まらなくなったら？\n\nhandiwork を探すとする。索引にその語はない。けれどアルファベット順なら handbag と handsome の間だ。handbag の位置から少し読めば、目当ての 45521 が見つかる。\n\n順序を保つ仕事をいつやるか、二種類の木で違いが出る。LSM ツリーは整列したファイルを書き出しては裏でまとめる。本の B ツリーは満杯のページに 334 を入れるために二分割し、右半分の先頭を示す 337 を親にも書き足す。 カウンターに2103、次に2108と書いたなら、圧縮整理では新しい2108を残す。背景でのマージやページ分割は追加のディスク書き込みを生む。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 果物とお菓子は何曜日に売れるか",
+      "keySentences": [
+        "売上明細はキーで商品や日付などのディメンション表につながる。",
+        "列ごとに保存すれば、分析に不要な項目を読み飛ばせる。",
+        "先に合計を出すと次の問いに必要な細かい違いが消えることもある。"
+      ],
+      "keywords": [
+        "オンライントランザクション処理",
+        "オンライン分析処理",
+        "スタースキーマ",
+        "列指向ストレージ",
+        "マテリアライズドビュー"
+      ],
+      "inspectionQuestions": [
+        "果物とお菓子の販売数量を曜日別に比べるのに、ファクトテーブルのどの三列を使うか。",
+        "店ごとの日計から、単価 100 ドル超の品が売上に占める割合を出せるか。"
+      ],
+      "aiNarrative": "お客さんが魚の餌を買った。レジではこの一件をさっと記録したい。本部が知りたいのは、生鮮果物がよく売れる曜日はいつか、お菓子はどうか、といった話だ。倉庫の事実表では一回の買い物で買った商品ごとに一行を割り当て、番号で周りの表を指している。\n\nある問い合わせが尋ねるのは 2013 年の販売数量だ。明細がどんなに横に長くても、読むのは日付キー、商品キー、数量の三列。曜日と商品の分類は別の二表でわかる。列ごとに分けておくと顧客番号などには触らずに済む。\n\n分けた行はどう戻す？　同じ並び順の版なら、各列で同じ位置の値を取ればいい。事前に集計した別の表では、一ますごとにその日のその商品の金額が合計してある。昨日の売上はすぐわかる。では高い品でいくら売れたか。肝心の単価が見当たらない。 事前集計は繰り返しの計算を省けるが、捨てた詳細が別の質問に必要になることもある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · マーティンの好きな数は何バイト？",
+      "keySentences": [
+        "新しいコードが古いデータを読めるのが後方互換性、逆が前方互換性だ。",
+        "タグの使い回しは元の意味を覚えている読み手に誤解を招く。",
+        "Avro のデコードには書き手が使ったスキーマが必要になる。"
+      ],
+      "keywords": [
+        "バイナリエンコーディング",
+        "フィールドタグ",
+        "前方互換性",
+        "後方互換性",
+        "Avro のスキーマ"
+      ],
+      "inspectionQuestions": [
+        "81 バイトから 66 バイトに縮んでも残っている英単語はどれか。",
+        "フィールド番号もない Avro で読み手は何を手がかりにするか。"
+      ],
+      "aiNarrative": "マーティンの記録にはユーザー名、好きな数1337、二つの趣味がある。本書の空白を省いたJSONでは81バイト、MessagePackでは66バイトだが、userNameなどの項目名は各レコードにそのまま入る。\n\n何番が名前で何番が好きな数か、先に決めておこう。毎回同じ英単語を書かずに済む。Thrift のコンパクトな形式では通常のバイナリ形式で 8 バイトかかった 1337 も 2 バイトに収まり、全体で 34 バイトになった。\n\n同じレコードをAvroで符号化すると32バイトで、項目名も番号も含まれない。同形式のレコードをまとめたファイルなら、書き込み時のスキーマを先頭に一度保存できる。読み手はそのスキーマで復号し、自分のスキーマと項目名で照合する。省スペースのためには正しい書き込みスキーマを取得できる必要がある。 新しいプログラムが古いデータを読めるのが後方互換、古いプログラムが新しいデータを読めるのが前方互換だ。古いフィールド番号を別の意味に再利用すると誤読を招く。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · 1337 を 42 に変えたら写真の URL が消えた",
+      "keySentences": [
+        "保存されたデータは書き込んだプログラムより長生きすることがある。",
+        "全体を書き戻すコードは未知の項目の扱いも決めておく必要がある。",
+        "遠隔呼び出しがタイムアウトしても処理自体は済んでいるかもしれない。"
+      ],
+      "keywords": [
+        "ローリングアップグレード",
+        "未知のフィールド",
+        "リモートプロシージャコール",
+        "メッセージブローカー",
+        "リクエストの重複"
+      ],
+      "inspectionQuestions": [
+        "旧版でちゃんと読めたのに、どこで photoURL が消えるのか。",
+        "サーバーを先に全部更新したら、古い要求を読むのは誰で、新しい応答を読むのは誰か。"
+      ],
+      "aiNarrative": "新しいプログラムでマーティンのプロフィールに写真の URL を足した。古いプログラムで開くと、見覚えのある三項目が Person オブジェクトに入る。好きな数を 1337 から 42 に変えて保存しよう。もう一度開いてみる。42 はちゃんとある。photoURL はどこへ行った？\n\n鍵になるのは書き戻しの段階だ。変えたのは一つの数だが、送り返したのはオブジェクト丸ごとだ。古いコードには見知らぬ項目の置き場がなく、書き戻した拍子に写真へのリンクが消えてしまった。\n\nメッセージを取り次ぐサービスにも似た事情がある。自分は使わなくても次の相手が当てにしているかもしれない。では一問一答ならどうか。サーバーを先に入れ替えれば、古い形式の要求が届く。返事の番には、今度は古いクライアントが読み手になる。 遠隔呼び出しがタイムアウトしても、処理が済んで返事だけ失われた可能性がある。対策のない再試行は処理を重複させうる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 「だいたい十秒」が先に届く",
+      "keySentences": [
+        "パーティション分割はレコードを分け、複製は同じ一群を何部か持つ。",
+        "全フォロワーの確認を待つと一番遅い一台にも書き込みを待たされる。",
+        "一度見た版より前に戻らない保証と会話の因果順を守る保証は異なる。"
+      ],
+      "keywords": [
+        "シングルリーダー",
+        "レプリケーションラグ",
+        "自分の書き込みの読み取り",
+        "単調な読み取り",
+        "一貫性のあるプレフィックス読み取り"
+      ],
+      "inspectionQuestions": [
+        "リーダーが同期フォロワー一台の確認後に応答するとき、非同期フォロワーはどんな状態かもしれないか。",
+        "再読み込みで返事が消えるのと、質問より先に返事が見えるのは同じ問題か。"
+      ],
+      "aiNarrative": "だいたい十秒、とケーキ夫人が言う。何の十秒だろう。しばらくしてようやく、どのくらい先のことまで予知できるのかとプーンズ氏が尋ねているのが見える。なるほど、質問が来る前に答えられるくらいには先が読めるらしい。\n\n二人のせりふは別々の道を通る。別々のパーティションに入り、それぞれのリーダーがフォロワーに転送する。こちらは二つのフォロワーから会話を読んでいて、たまたま質問の方が遅れている。十秒というのはせりふの中身だ。通信の遅れを測ったわけではない。\n\n質問した本人がすぐ自分の投稿を読めても、見物人の助けにはならない。一度読んだところから後戻りしない約束でも、最初から逆に届いたら困る。返事を見せる前に、その前提になった質問を読めるようにしてほしい。 本書の例では、リーダーが同期フォロワー一台の確認で応答しても、非同期フォロワーは遅れたままかもしれない。全台の確認を待てば、遅い一台が書き込みを止めうる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ko": [
+    {
+      "chapterTitle": "책머리와 서문 · 데이터가 적어도 골치 아픈 이유",
+      "keySentences": [
+        "데이터의 양과 얽힌 정도, 변화 속도가 저마다 부담이 될 수 있다.",
+        "필요 없는 규모에 미리 대비하면 복잡성이 늘어날 수 있다.",
+        "세 부에 걸쳐 기초부터 여러 대에 데이터를 나누는 일, 기존 자료에서 새 자료를 얻는 일까지 다룬다."
+      ],
+      "keywords": [
+        "데이터 중심 애플리케이션",
+        "계산 집약적 애플리케이션",
+        "온라인 서비스",
+        "일괄 처리",
+        "파생 데이터"
+      ],
+      "inspectionQuestions": [
+        "기록이 얼마 안 되는데도 다루기 벅찬 경우는 언제일까?",
+        "빅데이터용이라는 말만 들어서는 도구를 고르는 데 필요한 어떤 정보가 빠져 있을까?"
+      ],
+      "aiNarrative": "누구는 어서 새 기술을 들여놓으라고 한다. 누구는 구글만큼 이용자가 많아진 뒤에나 걱정하란다. 클레프만은 양쪽 이야기를 다 들어 봤다. 자료가 한 대에 너끈히 들어가지만 서로 얽히고설켜 한 군데 고칠 때마다 온갖 곳을 뒤져야 한다면 어떨까. 이용자가 몇 명쯤 더 와야 진짜 고민으로 쳐 줄까?\n\n서문에는 좀 더 대답하기 쉬운 질문이 나온다. 한 대에서 처리하나, 여러 대가 나눠 하나? 누군가 화면 앞에서 답을 기다리나, 한꺼번에 모아 나중에 계산해도 되나?\n\n책 전체를 통틀어 800건이 넘는 참고 문헌에는 논문 곁에 강연과 이메일, 버그 보고서가 나란히 올라 있다. 책은 시스템의 기초, 여러 기계에 걸친 분산, 기존 데이터에서 파생한 데이터 순으로 살핀다. 저자는 필요 없는 규모를 미리 감당하려는 설계도 복잡성을 늘린다고 말한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "1장 · 아이 사진을 되찾을 수 있나요",
+      "keySentences": [
+        "캐시와 검색 색인에 데이터베이스의 변경을 반영하는 일도 애플리케이션의 몫일 수 있다.",
+        "구성 요소에 문제가 생겨도 사용자에게 약속한 기능은 지킬 수 있다.",
+        "같은 프로그램을 여러 벌 돌려도 같은 버그가 따라다닐 수 있다."
+      ],
+      "keywords": [
+        "신뢰성",
+        "결함",
+        "서비스 장애",
+        "중복 구성",
+        "백업 복원"
+      ],
+      "inspectionQuestions": [
+        "디스크 1만 개 가운데 하루 평균 한 개씩 고장 나면 날마다 누군가 사진을 잃을까?",
+        "서로 대신 일하도록 마련한 컴퓨터가 한꺼번에 멈출 수 있는 이유는 뭘까?"
+      ],
+      "aiNarrative": "아이가 자라는 동안 찍은 사진과 동영상을 한 사이트에 올려 두었다. 다른 데는 한 장도 없다. 어느 날 사진이 죄다 사라졌는데 매일 백업은 꼬박꼬박 한다는 답이 왔다. 이제 마음이 놓일까? 클레프만은 그 사이트를 운영하는 사람에게 한 가지 더 묻는다. 그걸로 어떻게 복원하는지 아세요?\n\n저자는 디스크가 1만 개쯤 있으면 평균 하루에 한 개꼴로 고장 나리라고 어림잡는다. 툭하면 고장이 나는 셈이다. 그래도 온전한 사본이 다른 곳에 있으면 앨범을 여는 가족은 눈치조차 못 챌 수 있다.\n\n그런데 윤초로 1초가 늘어난 2012년 6월 30일에는 같은 커널 문제로 숱한 애플리케이션이 거의 동시에 멎었다. 교대를 기다리는 컴퓨터에도 똑같은 소프트웨어가 깔려 있다면 대체 누가 대신 일을 할까? 애플리케이션 코드가 캐시와 검색 색인을 주 데이터베이스에 맞춰 갱신해야 할 수도 있다. 한 부품의 고장이 곧 전체 서비스의 실패가 되는 것은 아니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "1장 · 유명인의 트윗 한 건을 몇 군데나 배달할까",
+      "keySentences": [
+        "팔로워 수의 분포에 따라 타임라인을 만드는 방법이 달라진다.",
+        "가장 느린 요청 5%를 보낸 사람이 전체 사용자의 5%라는 보장은 없다.",
+        "일을 처리할 시점을 옮기려면 여러 서비스를 손봐야 할 수 있다."
+      ],
+      "keywords": [
+        "부하 지표",
+        "팬아웃",
+        "홈 타임라인",
+        "백분위수",
+        "변경 용이성"
+      ],
+      "inspectionQuestions": [
+        "초당 트윗 4,600건이 어떻게 초당 캐시 쓰기 34만 5천 건이 될까?",
+        "일곱 백엔드 요청을 동시에 보내고 결과가 모두 필요하다면, 어느 요청이 완료 시각을 결정할까?"
+      ],
+      "aiNarrative": "홈을 열 때마다 내가 팔로우하는 사람들을 찾고 그들의 최근 글을 모아 시간순으로 정리한다. 여기에 트위터가 공개한 2012년 11월 수치를 대입해 보자. 트윗은 초당 평균 4,600건, 홈을 읽는 요청은 초당 30만 건이다. 글을 올릴 때 미리 일을 해 두고 싶어진다.\n\n팔로워마다 홈 화면용 캐시에 한 건씩 넣어 두자. 글 하나에 평균 75곳, 초당 34만 5천 번을 써야 한다. 그런데 팔로워가 3천만 명이 넘는 사람도 있다. 그 사람이 게시 버튼을 누르면 맨 뒤에 선 사람에게도 5초 안에 전하겠다는 목표는 어떻게 될까?\n\n책에 나온 절충안은 유명인을 특별 대우한다. 보통 사람의 글은 미리 돌리고 유명인의 글은 내가 홈을 열 때 끼워 넣는다. 사용자가 계속 홈을 보는 동안 이 혼합 방식으로 전환하려면 여러 서비스의 변경을 조율해야 한다. 백엔드 요청 일곱 개를 동시에 보내고 결과가 모두 필요하다면 가장 느린 요청이 응답을 붙잡는다. 95백분위는 요청을 기준으로 하며, 느린 5%의 요청이 사용자 5%에게서만 오는 것은 아니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2장 · 추천 글을 쓴 사람이 사진을 바꿨다",
+      "keySentences": [
+        "한꺼번에 읽는 내용을 가까이 두면 한 사람의 자료를 가져오기 쉽다.",
+        "같은 학교를 번호로 참조하면 교명이 바뀌어도 한 곳만 고치면 된다.",
+        "오래된 문서를 읽는 프로그램도 예전 항목의 뜻을 알아야 한다."
+      ],
+      "keywords": [
+        "관계형 모델",
+        "문서 모델",
+        "데이터 지역성",
+        "다대다 관계",
+        "읽기 시점 스키마"
+      ],
+      "inspectionQuestions": [
+        "두 직장 경력이 한 사람 것임을 표와 문서는 각각 어떻게 나타낼까?",
+        "추천인이 사진을 바꿨을 때 어느 화면까지 새 얼굴이 나와야 할까?"
+      ],
+      "aiNarrative": "책은 빌 게이츠의 이력서로 데이터 모델을 설명한다. 관계형 표에서는 번호 251로 개인 정보, 경력, 학력과 연락처를 연결한다. JSON 문서라면 경력을 이력서 안에 중첩해 한 사람의 정보를 함께 가져올 수 있다.\n\n이제 마이크로소프트라는 이름에 마우스를 올려 보자. 작은 회사 소개 카드가 뜬다. 다른 직원의 화면에도 같은 회사 정보가 떠야 할 텐데, 저마다 한 부씩 들고 있다면 회사 이름이 바뀔 때 몇 군데나 고쳐야 할까?\n\n그러나 이력서가 늘 서로 독립적인 것은 아니다. 예에서는 사용자 251의 추천 관계가 사용자 467로 이어진다. 추천인이 사진을 바꾸면 과거에 쓴 추천에도 새 사진이 반영되기를 바란다. 회사와 학교를 공유하고 사람끼리 관계를 맺으면 한 문서만으로 모든 정보를 독립적으로 담기 어려워진다. 오래된 문서에 고정 스키마가 없어도 읽는 프로그램은 필드와 그 의미를 알아야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2장 · 둘 다 런던에 사는데 루시만 찾은 까닭",
+      "keySentences": [
+        "선언형 질의는 시스템에 실행 순서를 고를 여지를 준다.",
+        "그래프의 간선으로 거주 관계도 지역 간 포함 관계도 나타낼 수 있다.",
+        "재귀 규칙은 방금 알아낸 사실을 다음 추론에 쓸 수 있다."
+      ],
+      "keywords": [
+        "선언형 질의",
+        "속성 그래프",
+        "Cypher",
+        "재귀 질의",
+        "Datalog"
+      ],
+      "inspectionQuestions": [
+        "다른 항목을 골랐는데도 왜 상어 제목에 파란 바탕이 남아 있을까?",
+        "미국에서 태어나 유럽에 사는 사람을 찾을 때 어느 두 길이 같은 사람에게 닿아야 할까?"
+      ],
+      "aiNarrative": "웹 메뉴에서 상어를 고르면 제목 바탕이 파랗게 된다. 다른 항목으로 선택이 바뀐 뒤에도 상어 제목은 여전히 파랗다. 색칠하는 법만 쓰고 지우는 법은 빼먹었다. CSS로 어느 제목에 파란색을 칠할지 적어 두면 조건에서 벗어나는 순간 색도 사라진다.\n\n이번엔 조건이 조금 까다롭다. 루시와 알랭은 런던에 산다. 미국에서 태어나 지금 유럽에 사는 사람은 누구일까? 루시의 출생지는 아이다호주까지만 나와 있고 알랭은 프랑스 본에서 태어났다. 두 사람의 기록에 유럽이라는 단어를 따로 적을 필요는 없다.\n\n두 사람의 거주지 런던은 잉글랜드와 영국을 거쳐 유럽에 속한다. 출생지는 아이다호주가 미국에 속하는 루시만 조건에 맞는다. Cypher는 포함 관계를 여러 단계 따라갈 수 있고 재귀 SQL로도 이 질의를 표현할 수 있다. 출생과 거주 조건은 반드시 같은 사람에게 적용해야 하며, 부부 관계를 건너 두 사람의 사실을 합치면 안 된다. 재귀 규칙은 이미 알아낸 사실을 이용해 더 먼 장소의 포함 관계도 찾아낼 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3장 · 색인에 빠진 단어를 어디서 찾을까",
+      "keySentences": [
+        "파일 끝에 덧붙이는 방식이라면 읽을 때 어느 값이 최신인지 가려야 한다.",
+        "정렬된 자료는 드문드문 위치를 적어 둔 희소 색인으로도 찾을 수 있다.",
+        "백그라운드 병합과 페이지 분할 모두 작은 수정에 따른 디스크 쓰기를 늘릴 수 있다."
+      ],
+      "keywords": [
+        "해시 색인",
+        "컴팩션",
+        "SSTable",
+        "LSM 트리",
+        "B 트리"
+      ],
+      "inspectionQuestions": [
+        "조회 수가 2103에서 2108로 바뀌었다면 컴팩션할 때 어느 값을 남길까?",
+        "가득 찬 B 트리 페이지에 334를 넣어 333·334·335와 337·340·342로 나눴다. 부모 페이지에 왜 337을 더할까?"
+      ],
+      "aiNarrative": "샌프란시스코의 명소를 바꿨는데 파일에는 아직 금문교가 남아 있다. 이 장 첫머리의 작은 데이터베이스는 새 명소를 맨 끝에 덧붙인다. 찾을 때는 처음부터 훑어 마지막에 걸린 값을 택한다. 키마다 최신 위치를 기억하면 빠르겠지만, 키가 메모리에 다 안 들어가면 어떻게 할까?\n\nhandiwork를 찾는다고 해 보자. 색인에는 실려 있지도 않다. 그래도 알파벳순으로 handbag과 handsome 사이에 놓인다. handbag 옆에 적힌 위치부터 조금만 읽어 가면 찾던 값 45521이 있다.\n\n순서를 지키는 일을 언제 하느냐에서 두 트리가 갈린다. LSM 트리는 정렬한 파일을 새로 써 놓고 뒤에서 합친다. 책의 B 트리는 꽉 찬 페이지에 334를 끼워 넣느라 둘로 나눈다. 부모 페이지에도 오른쪽 절반의 시작을 알리는 337을 적어야 한다. 조회 수를 2103, 2108 순서로 기록했다면 압축 정리에서는 더 최근 값인 2108을 남긴다. 백그라운드 병합과 페이지 분할은 디스크 쓰기를 늘릴 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3장 · 과일과 사탕은 무슨 요일에 많이 팔릴까",
+      "keySentences": [
+        "매출 내역은 키를 통해 상품과 날짜 등의 차원 테이블에 연결된다.",
+        "열마다 따로 저장하면 분석에 쓰지 않는 필드를 건너뛸 수 있다.",
+        "미리 합계를 구하면 다음 질문에 필요한 세부 내역을 잃을 수 있다."
+      ],
+      "keywords": [
+        "온라인 트랜잭션 처리",
+        "온라인 분석 처리",
+        "별 모양 스키마",
+        "열 지향 저장소",
+        "구체화 뷰"
+      ],
+      "inspectionQuestions": [
+        "과일과 사탕의 요일별 판매량을 비교하려면 사실 테이블에서 어느 세 열이 필요할까?",
+        "점포별 하루 매출만으로 단가 100달러가 넘는 상품의 매출 비중을 알 수 있을까?"
+      ],
+      "aiNarrative": "손님이 물고기 먹이를 샀다. 계산대에서는 이 한 건을 얼른 기록해야 한다. 본사에서 궁금한 건 어느 요일에 신선 과일이 많이 팔리는지, 사탕은 어떤지 같은 일이다. 웨어하우스의 사실 테이블은 한 번 장을 볼 때 산 상품마다 한 줄씩 내주고 번호로 주변 표를 가리킨다.\n\n한 쿼리는 2013년 판매량을 묻는다. 명세가 옆으로 아무리 길어도 날짜 키와 상품 키, 수량만 읽는다. 요일과 상품 분류는 두 표를 더 찾아보면 된다. 열을 따로 저장해 두면 고객 번호 같은 건 아예 읽지 않고 지나갈 수 있다.\n\n나눈 걸 어떻게 한 줄로 합칠까? 같은 정렬 버전에서는 열마다 같은 순번의 값을 꺼내면 된다. 미리 집계한 다른 표에서는 한 칸이 벌써 어느 날 한 상품의 금액을 더한 값이다. 어제 총매출은 금방 나온다. 비싼 물건으로 얼마나 벌었는지 더 물으면 정작 단가가 보이지 않는다. 미리 합산하면 반복 계산을 줄이지만, 버린 세부 정보가 다른 질문에 필요할 수도 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4장 · 마틴이 좋아하는 수는 몇 바이트일까",
+      "keySentences": [
+        "새 코드가 옛 데이터를 읽으면 후방 호환성, 옛 코드가 새 데이터를 읽으면 전방 호환성이 있다.",
+        "쓰던 번호를 다른 뜻으로 재사용하면 예전 프로그램이 잘못 읽을 수 있다.",
+        "아브로를 해독하려면 쓸 때 적용한 스키마가 필요하다."
+      ],
+      "keywords": [
+        "이진 인코딩",
+        "필드 태그",
+        "전방 호환성",
+        "후방 호환성",
+        "아브로 스키마"
+      ],
+      "inspectionQuestions": [
+        "81바이트에서 66바이트로 줄었는데도 그대로 남은 영어 단어는 뭘까?",
+        "필드 번호조차 없는 아브로에서 읽는 쪽은 무엇에 의지할까?"
+      ],
+      "aiNarrative": "마틴의 기록에는 사용자 이름, 좋아하는 수 1337과 관심사 두 가지가 있다. 책의 공백 없는 JSON 인코딩은 81바이트이고 메시지팩은 66바이트지만, userName 같은 필드 이름 전체가 각 기록에 함께 들어간다.\n\n몇 번이 이름이고 몇 번이 좋아하는 수인지 미리 약속하면 매번 같은 영어 단어를 쓰지 않아도 된다. 스리프트의 압축 형식은 일반 이진 형식에서 8바이트나 들던 1337도 2바이트에 넣는다. 통틀어 34바이트면 된다.\n\n같은 기록을 아브로로 인코딩하면 32바이트이며 필드 이름과 번호가 없다. 같은 형식의 기록을 모은 파일은 작성 시 스키마를 머리말에 한 번 저장할 수 있다. 읽는 쪽은 그 스키마로 디코딩하고 자기 스키마의 필드 이름과 맞춘다. 공간을 아끼려면 올바른 작성 스키마를 구할 수 있어야 한다. 새 프로그램이 옛 데이터를 읽으면 하위 호환, 옛 프로그램이 새 데이터를 읽으면 상위 호환이다. 예전 필드 번호를 다른 뜻으로 재사용하면 옛 프로그램이 잘못 읽을 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4장 · 1337을 42로 고쳤는데 사진 주소가 사라졌다",
+      "keySentences": [
+        "저장된 자료의 수명이 그 자료를 쓴 프로그램보다 훨씬 길 수 있다.",
+        "레코드를 통째로 다시 쓸 때는 모르는 필드도 어떻게 다룰지 정해야 한다.",
+        "원격 호출이 시간 초과로 끝나도 작업은 이미 끝났을 수 있다."
+      ],
+      "keywords": [
+        "순차 업그레이드",
+        "알 수 없는 필드",
+        "원격 프로시저 호출",
+        "메시지 브로커",
+        "중복 요청"
+      ],
+      "inspectionQuestions": [
+        "옛 프로그램이 잘 읽었는데 어느 단계에서 photoURL을 잃어버렸을까?",
+        "서버를 먼저 모두 바꾸면 누가 예전 요청을 읽고 누가 새 응답을 읽을까?"
+      ],
+      "aiNarrative": "새 프로그램으로 마틴의 프로필에 사진 주소를 넣었다. 예전 프로그램으로 열면 자기가 아는 세 항목을 Person 객체에 담는다. 좋아하는 수를 1337에서 42로 바꿔 저장하자. 다시 열어 보니 42는 제자리에 멀쩡히 있는데 photoURL은 어디 갔을까?\n\n문제는 데이터를 다시 쓸 때 생긴다. 고친 건 숫자 하나지만 데이터베이스에 돌려보낸 건 객체 전체다. 예전 코드에 낯선 항목이 들어갈 자리가 없었다. 다시 쓰는 순간 사진으로 가는 링크가 사라졌다.\n\n메시지를 전달하는 서비스도 비슷한 고민이 있다. 자기는 안 쓰는 항목을 다음 사람이 기다리고 있을 수 있다. 그럼 한 번 묻고 한 번 답하는 경우는 어떨까. 서버부터 새것으로 바꾸면 옛 형식의 요청을 받아들여야 한다. 답을 보낼 차례가 되면 이번에는 옛 클라이언트가 읽는 쪽이 된다. 원격 호출이 시간 초과돼도 작업은 끝나고 응답만 사라졌을 수 있다. 중복을 처리하지 않은 재시도는 작업을 다시 실행할 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5장 · “보통 10초쯤”이라는 대답이 먼저 왔다",
+      "keySentences": [
+        "파티셔닝은 레코드를 여러 묶음으로 나누고 복제는 한 묶음을 여러 벌 둔다.",
+        "모든 팔로워가 확인해 줄 때까지 기다리면 가장 느린 한 대도 쓰기를 붙잡을 수 있다.",
+        "이미 본 버전보다 과거로 돌아가지 않는 일과 대화의 인과 순서를 지키는 일은 구별해야 한다."
+      ],
+      "keywords": [
+        "단일 리더 복제",
+        "복제 지연",
+        "자신이 쓴 내용 읽기",
+        "단조 읽기",
+        "일관된 순서로 읽기"
+      ],
+      "inspectionQuestions": [
+        "리더가 동기 팔로워 한 대의 확인을 받고 응답할 때 비동기 팔로워는 어떤 상태일 수 있을까?",
+        "새로 고침을 하니 답글이 사라지는 일과 질문보다 답이 먼저 보이는 일은 같은 문제일까?"
+      ],
+      "aiNarrative": "보통 10초쯤이라고 케이크 부인이 답한다. 뭐가 10초라는 걸까? 한참 뒤에야 푼스 씨의 질문이 보인다. 얼마나 먼 앞일까지 내다볼 수 있느냐고 물었구나. 과연 질문이 나오기도 전에 대답할 만큼 앞날을 잘 내다보는 모양이다.\n\n두 마디는 서로 다른 길을 거쳐 온다. 서로 다른 파티션에 글이 들어가면 각각 리더가 받아 팔로워에게 전한다. 구경꾼인 나는 양쪽 팔로워에서 읽는데 마침 질문이 담긴 쪽이 뒤처졌다. 10초는 대화 내용이다. 통신이 얼마나 늦었는지는 알 수 없다.\n\n질문한 사람이 자기 글을 올리자마자 읽을 수 있어도 구경꾼에게는 소용이 없다. 내가 한 번 본 것보다 옛 버전으로 돌아가지 않는다고 해도 첫눈에 거꾸로 보인 두 마디는 어쩔 수 없다. 답을 보여 주려면 그 답이 나오게 한 질문부터 읽게 해 줘야 한다. 책의 예에서 리더는 동기 팔로워 하나의 확인을 받고 답하지만 비동기 팔로워는 아직 뒤처져 있을 수 있다. 모두의 확인을 기다리면 느린 한 대가 쓰기를 지연시킬 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

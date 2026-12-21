@@ -4,7 +4,7 @@
   "language": "en",
   "title": "Don't Make Me Think, Revisited",
   "edition": "Steve Krug, Don't Make Me Think, Revisited: A Common Sense Approach to Web Usability, third edition, New Riders, 2014, ISBN 9780321965516.",
-  "summary": "Janice wants somebody to build her a deck. The site offers her a choice between “RFP” and “Fixed Price.” She hasn't a clue what RFP means. Fixed price she knows. Unfortunately the people who built the site have quite a different idea of what it means. If you were sitting next to her, could you keep your hands off the mouse?\n\nSteve Krug made up this usability session. It's a nice chance to catch the moment when something perfectly clear to everyone in the meeting room leaves a visitor guessing. Try booking a flight yourself. You put in New York. The site says your destination is invalid. Where did it say you had to know the airport code?\n\nThe phones and websites in this 2014 edition are showing their age. Those few seconds of hesitation still repay a close look. A handful of tests can turn up a real snag without telling you how often it occurs. To find out how a design works for disabled people, invite them to try it.",
+  "summary": "Can a website help people complete what they came to do with ease? Steve Krug's Don't Make Me Think examines human-computer interaction and web usability. The book considers how people often choose the first solution that looks workable. The Wikipedia article cites the 2014 third edition and identifies Amazon as an example discussed in the book.\n\nReviewer Romana Popocovski asks whether users can see what is clickable. Familiar navigation, clear visual hierarchy and consistent link cues can make an interface easier to understand; breadcrumbs can show a visitor’s location. Design choices depend on context. Her review describes watching people attempt real tasks, noting where they get stuck and deciding what to fix. A small test can uncover specific problems, but cannot represent every user.\n\nThis is a thematic introduction, not a full summary. Adapted from Wikipedia contributors, shared under the same license: https://en.wikipedia.org/w/index.php?title=Don%27t_Make_Me_Think&oldid=1187474295. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/\n\nAdditional material summarized and adapted from Romana Popocovski, “Review: Don’t Make Me Think, Revisited” (2023): https://nightingaledvs.com/review-dont-make-me-think-revisited/",
   "keyPoints": [
     "Visitors coming from a search engine have to get their bearings without the benefit of your home page.",
     "To settle a dispute about a menu, decide who needs to find which item.",
@@ -15,7 +15,7 @@
   "chapters": [
     {
       "chapterTitle": "Preface: About This Edition",
-      "aiNarrative": "Same US senator, two campaign sites. One picture dates from 1999. The other comes more than a decade later. Cover up the dates and try to put the pictures in order. You can probably do it without reading a full line of type.\n\nKrug knows what will happen to the examples he's just picked for his third edition. Some will already look old by the time we see them. And now there's the phone to contend with. Try finding out by touch what you used to learn by hovering a mouse over a link.\n\nPick a reason to visit a campaign site. Say you want to know where the senator stands on an issue. Where would you look first in each picture? Picking the newer site was easy. Picking the one that gets you an answer might take a little fieldwork.",
+      "aiNarrative": "Krug looks again at Orrin Hatch's 2000 campaign site, an example he used in an earlier edition. A familiar page can look surprisingly old after a decade of changing web design.\n\nKrug knows what will happen to the examples he's just picked for his third edition. Some will already look old by the time we see them. And now there's the phone to contend with. Try finding out by touch what you used to learn by hovering a mouse over a link.\n\nA newer appearance doesn't settle another question: can someone who wants to learn about the candidate's policies find an answer? That depends on the labels, layout and paths the site offers.",
       "keySentences": [
         "A screenshot preserves clues to what visitors had to figure out at the time.",
         "Mobile devices get a chapter of their own in this edition.",
@@ -29,15 +29,15 @@
         "conventions"
       ],
       "inspectionQuestions": [
-        "Cover the dates. Which details give away the older site?",
-        "Which easy task on a desktop might get awkward on a borrowed phone?"
+        "Why can a once-familiar page come to look old-fashioned?",
+        "What would help a visitor find the candidate's position on an issue?"
       ],
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Introduction: Read Me First",
-      "aiNarrative": "Someone at a computer is trying to get something done. Krug sits beside them, interested in whatever is going through their head. You may find yourself getting impatient. There's the link, right there on the right. Why keep looking left?\n\nPart of a usability consultant's job is to sit through those few seconds. Reach over and the visitor can be on their way in no time. There goes your chance to learn which bit of the page sent them off in the wrong direction.\n\nKrug gets a lot of jokes and illustrations out of his working life. Watch out for the ones you find yourself nodding along to. Substitute a likely visitor to your own site. How much time do they have? Have they seen a control like this before? Krug can't answer those two for you.",
+      "aiNarrative": "Krug is a usability consultant. Through illustrations and humor drawn from his work, he shows how observing people attempt tasks can reveal difficulties designers miss.\n\nFor example, imagine a link on the right while a visitor keeps looking left. Pointing it out would finish the task quickly, but could also hide what made the page confusing. This is an illustrative scenario.\n\nKrug says teams can make useful observations even without a full-time specialist. The third edition also discusses mobile devices, while visitors’ experience and circumstances vary.",
       "keySentences": [
         "It's possible to like a site very much and still get lost in it.",
         "A change of errand can turn a helpful feature into a nuisance.",
@@ -59,29 +59,29 @@
     },
     {
       "chapterTitle": "Chapter 1: Don’t Make Me Think",
-      "aiNarrative": "You're looking for work. Spot “Jobs” and your finger is probably halfway there. How about “Job-o-Rama”? Is that where the openings are, or is there an event on? Krug draws a little question mark over the visitor's head. More are on the way.\n\nIn the flight example you enter Boston and see it change to BOS. Fair enough. You try an abbreviation for New York. Only when you've sent off the whole form does the site object to your destination. Now that little question mark costs a trip back through the form.\n\nTry the other version. A few letters bring up a choice of cities and airports. New York has several airports. Which one is closest to where you're staying? At last you get to spend a little thought on your trip.",
+      "aiNarrative": "You're looking for work. A link marked “Jobs” is easy to recognize. What about “Job-o-Rama”? Is it a recruiting page or an event? Krug uses the label to show how a playful name can leave a visitor guessing.\n\nNames aren't the only source of hesitation. If a page gives no clue about what can be clicked or what will happen next, people have to experiment. One small pause may not matter much. A succession of them can wear down attention.\n\nKrug wants a page to be self-evident wherever possible. When that isn't achievable, it should at least explain itself. People still need to think about important choices; they shouldn't have to spend that effort deciphering the interface.",
       "keySentences": [
-        "A playful label can make a newcomer wonder if they're in the right place.",
-        "A button can advertise what it does before anyone touches it.",
-        "An early list of matching airports lets the traveler check the destination on the spot."
+        "A playful label can leave a newcomer unsure where it leads.",
+        "Clickable elements need recognizable cues.",
+        "A page that cannot be self-evident should at least explain itself."
       ],
       "keywords": [
         "job listings",
-        "airport codes",
-        "buttons",
-        "feedback",
-        "attention"
+        "clear labels",
+        "click cues",
+        "self-evidence",
+        "explanation"
       ],
       "inspectionQuestions": [
-        "What would a job hunter have to guess about a link called Job-o-Rama?",
-        "Once Boston turns into BOS, how long does the traveler have to wait to learn that the next abbreviation won't work?"
+        "What does a job hunter need to work out before choosing Job-o-Rama?",
+        "If an action cannot be immediately obvious, how can the page explain it?"
       ],
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 2: How We Really Use the Web",
-      "aiNarrative": "Every word is in its appointed place in the designer's drawing. Krug sketches the same page again, keeping just the bits likely to catch the eye of someone in a hurry. If you're hunting for a flight, several paragraphs of painstaking copy may have vanished.\n\nHe borrows a word for a familiar habit, satisficing. That link looks promising. Try it. If it's a dud there's always the back button. By the time someone else has weighed the merits of every link you may be there already.\n\nNow suppose it costs a small fortune to change this particular ticket. Yesterday's skimmer may well read the fine print twice. Alongside your notes about what someone skipped, jot down how much time they had and what a wrong turn would cost them.",
+      "aiNarrative": "Every word is in its appointed place in the designer's drawing. Krug sketches the same page again, keeping just the bits likely to catch the eye of someone in a hurry. If you're hunting for a flight, several paragraphs of painstaking copy may have vanished.\n\nKrug borrows the term satisficing for a familiar habit: a visitor chooses the first link that looks promising instead of comparing every option. If it leads nowhere, the back button offers a way to try again.\n\nPeople also muddle through. Someone may use the same method to find things every day without knowing the difference between a browser and a search engine. If it works, they may keep using it without investigating how it works.\n\nIf changing the ticket carries a large fee, the same visitor may read the fine print twice. Time pressure and the cost of a mistake help explain what a person chooses to read.",
       "keySentences": [
         "A visitor's purpose has a lot to do with which words register.",
         "When backing up is cheap, the first decent prospect is worth a try.",
@@ -95,7 +95,7 @@
         "close reading"
       ],
       "inspectionQuestions": [
-        "Which words catch your eye when you're in a hurry to book a flight? What if you need to change a nonrefundable ticket?",
+        "How might attention differ between a hurried flight search and a ticket with a high change fee?",
         "How much more would you read if the next click charged your card?"
       ],
       "estimatedMinutes": 12,
@@ -103,7 +103,7 @@
     },
     {
       "chapterTitle": "Chapter 3: Billboard Design 101",
-      "aiNarrative": "Find a news site in a language you can't read. Try pointing to the search box and the navigation. Krug's example is in Japanese. Long before you can make out a headline, familiar shapes and positions have given quite a bit away.\n\nOn a Harlem jazz site Krug is delighted with a less familiar arrangement. Click a musician in a group photograph to get acquainted. Lovely if you're here to browse. Hard going if all you have is a name or a vague memory of the instrument.\n\nLuckily there are lists by name and instrument too. Now stand back a little. Which lines sit together? Where's the breathing room? Which heading gets your eye first? If everything on the page calls for attention at once, you might never notice that useful list.",
+      "aiNarrative": "A visitor may recognize search and navigation on a news site even without knowing its language. Familiar shapes and positions offer clues. Krug uses the example to show how conventions reduce the need to relearn a page.\n\nOn a Harlem jazz site, Krug enjoys an unusual arrangement. Visitors can select a musician in a group photograph to learn about that person. It is inviting for browsing, though harder for someone who knows only a name or an instrument.\n\nThe site also offers lists by name, instrument and style. Grouping, spacing and the prominence of headings affect whether visitors notice those useful routes.",
       "keySentences": [
         "Shape and position can tell us where to click well before the words do.",
         "The gap beneath a heading can change which paragraph it seems to belong to.",
@@ -125,7 +125,7 @@
     },
     {
       "chapterTitle": "Chapter 4: Animal, Vegetable, or Mineral?",
-      "aiNarrative": "Buying office equipment, Krug has to choose between Home and Office. He works at home. Here he is again at a mailbox with a business reply card in his hand and a choice of slots for different kinds of postage. His hand is halfway there when he has to stop and think.\n\nA few extra clicks can be quite agreeable if you can tell you're getting warmer. That's the idea behind information scent. Make someone wait for a full page to load each time, or take the same route dozens of times a day, and those clicks add up.\n\nSometimes a couple of extra words save the trouble. London's reminder to look right meets you just as you're about to step off the curb. Think of that hand still hovering at the mailbox. Where would you put a hint?",
+      "aiNarrative": "Buying office equipment, Krug has to choose between Home and Office. He works at home. Here he is again at a mailbox with a business reply card in his hand and a choice of slots for different kinds of postage. His hand is halfway there when he has to stop and think.\n\nA few extra clicks can feel worthwhile when each step seems closer to the goal. This is the idea behind information scent. Clicks matter more when every page takes time to load or a person repeats the route many times a day.\n\nA timely hint can ease hesitation. In London, “Look Right” appears at the curb where a pedestrian is about to step into the road.",
       "keySentences": [
         "Two buttons can be one too many when both describe you.",
         "A link can give a reassuring hint of what's further down the trail.",
@@ -147,7 +147,7 @@
     },
     {
       "chapterTitle": "Chapter 5: Omit Needless Words",
-      "aiNarrative": "Suppose you have a bone to pick with a company and you're hoping for an answer. Buried in a survey introduction of over a hundred words are two useful facts. It takes two or three minutes. If you want an answer, talk to customer service. That second bit could save you days of waiting.\n\nKrug starts pruning the things a reader can already see. He likes to suggest cutting half the words and then half of what's left. The second cut is there to stiffen your resolve. You can leave the news desk out of this exercise.\n\nThe welcome you labored over may be the hardest thing to cut. A short instruction can be all too easy to lose. Cover it up. If someone filling out the form by keyboard suddenly has no idea how to proceed, put it back.",
+      "aiNarrative": "A survey introduction of more than a hundred words contains two useful facts: it takes two or three minutes to complete, and anyone seeking a reply should contact customer service. The second point can prevent a long wait for an answer.\n\nKrug removes words that repeat what readers can already see. He suggests cutting half the words and then half of what remains. The second cut is an intentionally forceful prompt to edit, not a fixed rule for every kind of writing.\n\nA welcome message can be hard to cut after so much work went into it. A brief necessary instruction can be easy to lose, even when someone using a keyboard needs it to finish a form.",
       "keySentences": [
         "People often need a time estimate before they'll agree to start.",
         "A warm welcome can turn out to be a company congratulating itself.",
@@ -169,7 +169,7 @@
     },
     {
       "chapterTitle": "Chapter 6: Street Signs and Breadcrumbs",
-      "aiNarrative": "Walk into a department store for a chainsaw. Tools or Garden? Even while you're wondering, you have a pretty good idea which door you came in. Online, one click can land you right in front of the shelf with no clear idea whose store you're in.\n\nTry Krug's trunk test. Pick a page well inside the site. Imagine you couldn't see anything on the way over and you've just been let out here. What's the site called? Which page is this? Where can you go next? Where's the equivalent of asking a clerk?\n\nA trail of breadcrumbs can be a real help with the first few questions. But click Nuts and come face to face with a page headed Parts and you may still want a quick look back. Say both names out loud to hear the reason for the detour.",
+      "aiNarrative": "Krug compares web navigation with buying a chainsaw in a department store. A shopper may hesitate between Tools and Garden, yet still knows which store they entered. A link can take a web visitor deep into a site without that context.\n\nKrug’s trunk test imagines a visitor suddenly arriving on a deep page. The site name, page title, next choices and search box can help that person work out where they are.\n\nBreadcrumbs help visitors see where a page belongs. In an illustrative example, a link called “Nuts” leads to a page headed only “Parts.” The visitor may need to check whether they arrived in the right place. Consistent names make that check easier.",
       "keySentences": [
         "A single click can carry you a distance you'd have felt on foot.",
         "Breadcrumbs can tell you which section a page belongs to.",
@@ -184,14 +184,14 @@
       ],
       "inspectionQuestions": [
         "On an unfamiliar page, can you point out the site name, page name and next level of choices?",
-        "You clicked Nuts and the heading says Parts. What would convince you you're in the right place?"
+        "Suppose you click Nuts and the destination says only Parts. What would reassure you that you're in the right place?"
       ],
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 7: The Big Bang Theory of Web Design",
-      "aiNarrative": "You've reached the university gates. You're late. Open the home page on your phone and there's just one thing you want to know. Where can I park? In a cartoon Krug reproduces, one circle holds the things a university puts on its site. Another holds what people come looking for. The overlap is a sliver.\n\nEvery department has something that deserves a little more space. A newcomer can end up wondering what the whole place is for. Look at the Kickstarter of the day. Crowdfunding needed some explaining. The site made room for an introduction and a way for the curious to learn more.\n\nA friend might send you straight to a project. Cover up the home page explanation and try the project page on its own. Can you tell what you can do here and where your money would go?",
+      "aiNarrative": "A visitor arriving at a university may be looking for parking while the home page promotes the institution’s own priorities. A cartoon Krug includes puts the two sets in circles with little overlap.\n\nMany departments compete for home-page space. New visitors also need to know what the site is for and where they can learn more.\n\nKickstarter offered an example in the book: crowdfunding was unfamiliar to many people, so its home page explained the service and provided a “What is Kickstarter?” link.",
       "keySentences": [
         "The people bargaining for space on the home page may seldom need it to find anything.",
         "An unfamiliar service needs room to explain how it works.",
@@ -206,14 +206,14 @@
       ],
       "inspectionQuestions": [
         "How much of what you'd want on the way to campus lands in both circles of the cartoon?",
-        "If you arrive straight at a fundraising project, which words tell you what the whole site does?"
+        "Why should a home page explain the site and offer a way to learn more?"
       ],
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 8: The Farmer and the Cowman Should Be Friends",
-      "aiNarrative": "One colleague can't stand pull-down menus. Another loves the space they save. The conversation in the cartoon is getting lively. The average user everyone keeps talking about has yet to turn up. Chances are you've already picked a side.\n\nTurn the sketch around. Say it's an order form. Could someone who's just moved house choose a delivery area for their new address? Stop there. Resist the urge to work the words “pull-down menu” into the request.\n\nIf they hunt in vain for the little arrow, both sides have something new to talk about. If they find it easily but can't tell which district they live in, the next meeting might be about place names. Their feelings about pull-down menus can wait.",
+      "aiNarrative": "One colleague can't stand pull-down menus. Another loves the space they save. The conversation in the cartoon is getting lively. The average user everyone keeps talking about has yet to turn up. Chances are you've already picked a side.\n\nOne illustrative task asks a person who has just moved to choose a delivery area on an order form. It describes the goal without naming the pull-down menu, so the request does not lead the participant.\n\nIf they hunt in vain for the little arrow, both sides have something new to talk about. If they find it easily but can't tell which district they live in, the next meeting might be about place names. Their feelings about pull-down menus can wait.",
       "keySentences": [
         "Saving space and saving time spent searching are two claims you can check separately.",
         "Picking your own region and browsing all the regions make different demands on a menu.",
@@ -228,16 +228,16 @@
       ],
       "inspectionQuestions": [
         "Who has the person who hates pull-downs actually seen using this page?",
-        "How could you ask someone to choose a delivery area without giving away the location of the menu?"
+        "How can a test task avoid revealing the menu’s location?"
       ],
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 9: Usability Testing on 10 Cents a Day",
-      "aiNarrative": "In Krug's imaginary session Janice wants to hire someone to build a deck. RFP is a mystery. Fixed Price she knows. If the facilitator were to put a satisfied tick in a box just then, we'd miss the best part. Give her another moment to talk and it turns out she and the site mean quite different things.\n\nA roomful of people discussing the site might have plenty of suggestions. Watching Janice try it lets you see how confidently someone can go astray. Even a sketch can get an early session going. Ask before you record.\n\nKrug likes to bring in three people one morning a month. Their troubles alone could keep a team busy for weeks. An expert or a disabled visitor might turn up quite different ones. Three visits tell you very little about the fraction of your customers who share a particular problem.",
+      "aiNarrative": "In Krug’s imaginary session Janice wants to hire someone to build a deck. RFP is a mystery, but she thinks she understands Fixed Price. As she explains further, the difference becomes clear: she expects a fixed total quote, while the site means a fixed hourly rate. RFP is the route to the kind of quote she wants.\n\nA focus group can gather opinions about the site. Watching Janice attempt a task shows how confidently someone can go astray. A sketch can support an early test; recording requires the participant’s consent.\n\nKrug likes to bring in three people one morning a month. Their troubles alone could keep a team busy for weeks. An expert or a disabled visitor might turn up quite different ones. Three visits tell you very little about the fraction of your customers who share a particular problem. After watching, the team discusses the most serious problems and agrees who will fix them.",
       "keySentences": [
-        "A focus group can gather opinions. An individual session lets you see what someone does with an opinion.",
+        "Focus groups discuss opinions; usability tests observe individuals attempting tasks.",
         "A facilitator can offer reassurance without giving away the answer.",
         "At the end of a round the team needs to choose the most serious obstacles and name someone to fix them."
       ],
@@ -257,7 +257,7 @@
     },
     {
       "chapterTitle": "Chapter 10: Mobile",
-      "aiNarrative": "Two paragraphs into a news story Krug turns the page. A pause, then a large picture fills his phone. A fine picture. He saw it on the last page. He scrolls past it to find out what happened next. At this rate, how many waits will it take to finish the story?\n\nThe list app Clear has a lovely introduction. Now it's a volunteer's turn to make a trip list. There's a whole level between the list and the jobs on it. What takes you from one to the other? The graceful move in the tutorial has left no trace on the screen.\n\nKrug spends time figuring out how to record a test on a phone. Today's tools may make that easier. Try stopping the video on the frame where the finger hovers. If someone can't make the gesture, what other route can you see?",
+      "aiNarrative": "Two paragraphs into a news story Krug turns the page. A pause, then a large picture fills his phone. A fine picture. He saw it on the last page. He scrolls past it to find out what happened next. At this rate, how many waits will it take to finish the story?\n\nThe list app Clear has a polished introduction. A volunteer then tries to make a trip list with a hotel booking, car rental and flight choice. Lists, items and settings sit at different levels, but the graceful gesture shown in the tutorial has left no trace on the screen.\n\nThe book also describes recording mobile tests with equipment available in 2014. Watching someone get stuck gives a team a chance to make an action easier to discover and to consider how someone could complete it without that particular gesture.",
       "keySentences": [
         "Every page break gives the connection another chance to keep the reader waiting.",
         "Following a demonstration is easier than recalling a gesture on demand.",
@@ -279,7 +279,7 @@
     },
     {
       "chapterTitle": "Chapter 11: Usability as Common Courtesy",
-      "aiNarrative": "Labor talks could disrupt flights. Krug has a ticket. He heads straight to the airline's site and finds it doing a brisk job of selling more tickets. On the one subject he most wants to hear about, silence.\n\nHe doesn't know what kept the company quiet. He can feel himself getting a little less kindly disposed toward it. Picture goodwill in a reservoir. A fee sprung on you at checkout or a demand for needless personal details lets some out. Discovering the form saved your work after an error can put a little back.\n\nThere's no scale on the side of that reservoir. How long would you give the airline if your trip were three weeks away? What if you flew tomorrow? If it's the only carrier on the route, the less patient traveler may spend longer on the site.",
+      "aiNarrative": "Labor talks could disrupt flights. Krug had a ticket, but the airline website offered no information about the talks while continuing to sell tickets. He did not know why the company was silent.\n\nKrug compares goodwill to water in a reservoir. Surprise fees at checkout and unnecessary requests for personal details can drain it. A form that preserves entries after an error can put some back.\n\nThe reservoir has no scale. A traveler leaving tomorrow may have less patience than one leaving in three weeks. Someone with no alternative airline may stay on the site despite being dissatisfied.",
       "keySentences": [
         "The patience someone brings to a page depends in part on the time they have left.",
         "Being able to pick up where you left off can do more good than an elegant apology.",
@@ -294,14 +294,14 @@
       ],
       "inspectionQuestions": [
         "With a flight tomorrow, what would you still want to know after seeing business as usual on the home page?",
-        "If a fee shows up just before payment, what kind of way out would help?"
+        "How do unexpected fees and preserved form entries affect goodwill?"
       ],
       "estimatedMinutes": 12,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 12: Accessibility and You",
-      "aiNarrative": "In a Chicago cab Krug notices a sign. Printed lettering sits under a transparent sheet with raised Braille on it. Fingers can travel over the top and eyes can read right through. In the tight quarters of a cab both sets of characters have all the space they need.\n\nOn a web page a screen reader can go straight through the links. Imagine you could tell five items apart a moment ago from the pictures and the surrounding copy. In your headphones all five now go by the name “Details.” Which words would you add?\n\nA checker can flag a missing form label. Try getting through that form by keyboard and keeping track of the focus against a pale background. Find out how people who rely on those controls fare with it. Check the standards that apply today as well.",
+      "aiNarrative": "In a Chicago cab Krug notices a sign. Printed lettering sits under a transparent sheet with raised Braille on it. Fingers can travel over the top and eyes can read right through. In the tight quarters of a cab both sets of characters have all the space they need.\n\nA screen reader can present the links on a page one by one. If five different items all have a link called “Details,” they are hard to distinguish without the pictures and surrounding text.\n\nMeaningful images need alternative text that conveys their purpose, and clear headings help readers move through the page. An automated checker can flag missing form labels. Observing people who use keyboard navigation can reveal whether they can complete the form and track focus. Current applicable accessibility standards also matter.",
       "keySentences": [
         "Some readers skim by jumping from heading to heading.",
         "Once an image has alternative text, someone still has to judge whether it's helpful.",
@@ -323,7 +323,7 @@
     },
     {
       "chapterTitle": "Chapter 13: Guide for the Perplexed",
-      "aiNarrative": "If the person who calls the shots never has time to watch a test, Krug suggests taking a little of the test to them. Get the participant's permission first. Which bit would you show? Just the few seconds it takes someone to pick the wrong button with great care might be enough.\n\nSeveral big buttons say “Download.” The actual link is tucked off to the side. A visitor can click promptly and end up installing software they never wanted. Next time somebody brings good news about the click count, ask what people took home.\n\nWith the book nearly over, Krug still has his eye on tiny pale type and hints that vanish when you start to type. He leaves room for exceptions. If you have a good one, stop a volunteer halfway through the form and ask what that hint said.",
+      "aiNarrative": "Krug recommends that decision-makers watch usability tests themselves. When they cannot attend, a short clip can show where a participant hesitates or chooses the wrong button. Obtaining consent before recording and sharing is an additional practice noted here.\n\nHe criticizes misleading download buttons. A page with several prominent buttons labeled “Download” can lead visitors to install software they did not want. Click counts alone do not establish whether people got what they came for.\n\nSmall pale text and hints that disappear during typing can also cause trouble. Teams can consider exceptions in context and observe where participants struggle with a form.",
       "keySentences": [
         "A clip shared with permission can bring the session to someone who missed it.",
         "A rise in clicks may mean more people left without the thing they came for.",
@@ -338,7 +338,7 @@
       ],
       "inspectionQuestions": [
         "If you had thirty seconds of someone's attention, which hesitation would you show them?",
-        "Once the hint in a field disappears, where can you look up the format halfway through typing?"
+        "Which designs can confuse users, and why should decision-makers watch tests?"
       ],
       "estimatedMinutes": 12,
       "structure": []

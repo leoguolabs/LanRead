@@ -189,7 +189,7 @@
         "Each offers different design ideas.",
         "His evaluations reflect personal preferences."
       ],
-      "aiNarrative": "Hoyte steps outside Lisp to consider what he learned from C, Perl, Forth, Smalltalk and Haskell. Each offers a different way to think about programs.\n\nHe picks ideas that interest him and brings them back into his discussion of Lisp. His experience and preferences shape that selection.\n\nWritten in 2008, this appendix is a route into those ideas, not a final verdict on today’s languages.",
+      "aiNarrative": "Hoyte admits his comparison favors Lisp. He values C for widespread use and pointers, and Perl for varied, convenient expression.\n\nHe also considers Forth’s abstract machine, Smalltalk’s objects and Haskell’s lazy evaluation as ideas to bring back to Lisp.\n\nHis rankings and judgment of static typing are personal views from 2008, not settled conclusions.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -209,7 +209,7 @@
         "He questions rigid style constraints.",
         "These are his arguments rather than universal conclusions."
       ],
-      "aiNarrative": "Hoyte worries that programming languages can become too much alike. He also challenges rules that, in his view, exclude useful ways to express a solution.\n\nThe question connects with the book: can programmers adapt a tool to a problem? Teams may weigh consistency, maintenance and collaboration differently.\n\nRead his sharp claims as an invitation to debate. They reflect a 2008 perspective, not a current survey of the language landscape.",
+      "aiNarrative": "Hoyte calls similarities among mainstream languages “Blub Central.” He compares them to clustered shops: one business moving away alone may lose customers.\n\nHe speculates that market pressure similarly makes language designers follow one another. This is his analogy, not a proven causal account.\n\nHe also criticizes changes driven by a single ideal of style and favors building domain languages in Common Lisp.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -229,7 +229,7 @@
         "His comparison draws on experience at the time.",
         "Behavior and performance can change with versions and environments."
       ],
-      "aiNarrative": "Common Lisp implementations share a language but differ in tools and practical behavior. Hoyte discusses CMUCL, SBCL and CLISP from his own experience.\n\nThe comparison helps explain the environment behind his examples. What one implementation did is distinct from what the language guarantees.\n\nThese observations date from 2008. For a choice today, consult the relevant versions and measure in the environment where the program will run.",
+      "aiNarrative": "Hoyte describes SBCL as a CMUCL fork and says most examples came from CMUCL. The compiler called Python is distinct from the programming language.\n\nHe discusses CLISP portability, ECL for embedding, GCL through C, and Armed Bear on the JVM.\n\nHe favors open-source implementations. Performance judgments reflect 2008 experience; this review did not run benchmarks.",
       "structure": [],
       "estimatedMinutes": 5
     },
@@ -249,7 +249,7 @@
         "Editor habits shape interactions with code.",
         "His historical preference is not a universal recommendation."
       ],
-      "aiNarrative": "Working in Lisp also means choosing how to interact with code every day. Hoyte contrasts Emacs and vi in his characteristically direct voice.\n\nThis is a personal account, not a neutral product review. Notice the interactions he values, while making room to disagree with his preferences.\n\nTools and working habits change. Read the appendix as a programmer’s 2008 perspective, not as a prescription for every reader.",
+      "aiNarrative": "Hoyte admits his dislike of Emacs is a minority view. He recognizes Lisp extensibility and an integrated REPL but considers configuration a possible distraction.\n\nHe prefers vi’s modal editing and familiar keys, especially his own choice, nvi.\n\nThis is his personal 2008 preference. Editor features, performance and Emacs Lisp scoping can vary with version and configuration.",
       "structure": [],
       "estimatedMinutes": 5
     }

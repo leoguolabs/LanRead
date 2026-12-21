@@ -1,0 +1,105 @@
+{
+  "language": "en",
+  "chapters": [
+    {
+      "chapterTitle": "Appendix A: The awkward parts",
+      "keywords": [
+        "globals",
+        "automatic semicolons",
+        "numeric limits"
+      ],
+      "inspectionQuestions": [
+        "How can separate scripts interfere?",
+        "Why can an integer-looking result still be unsafe?"
+      ],
+      "keySentences": [
+        "Shared global names can collide.",
+        "A line break immediately after return ends the statement.",
+        "Floating-point values and NaN need careful interpretation."
+      ],
+      "aiNarrative": "Two scripts can choose the same global name; a later assignment can disrupt code that seemed unrelated. Crockford treats that hidden coupling as a serious problem and discusses var in its historical function-scope setting.\n\nA line break immediately after return triggers automatic semicolon insertion, so the function returns undefined. String length counts UTF-16 code units, and typeof null produces a result that can mislead.\n\nHe also discusses parseInt, NaN and floating-point numbers. Integer calculations are not exact at every magnitude. Some claims about leading zeros, undefined and scope describe an older environment, not a current rulebook.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix B: The easily misused parts",
+      "keywords": [
+        "equality",
+        "coercion",
+        "style"
+      ],
+      "inspectionQuestions": [
+        "Why can loose equality surprise a reader?",
+        "Which recommendations describe risks, and which express taste?"
+      ],
+      "keySentences": [
+        "Loose equality can coerce values.",
+        "Evaluating a string can execute code.",
+        "Avoiding increment and continue is a style choice."
+      ],
+      "aiNarrative": "Two values that look different may be converted before loose equality compares them. The author prefers strict equality and asks readers to pay attention to the types they actually have.\n\nHe also points to with, evaluating strings, omitting new from a constructor call, and accidental switch fall-through. He recalls defending fall-through and then being caught by his own mistake.\n\nNot every recommendation is a language prohibition. Avoiding increment operators or continue reflects his preferences; strict mode and modern modules also change the conditions behind some older examples.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix C: JSLint",
+      "keywords": [
+        "static checks",
+        "global names",
+        "tool limits"
+      ],
+      "inspectionQuestions": [
+        "What can a tool flag before a program runs?",
+        "Does a clean report prove correctness?"
+      ],
+      "keySentences": [
+        "The historical JSLint checks the author’s selected subset.",
+        "Reports can list globals, closures and unused variables.",
+        "Static checks cannot prove a program correct."
+      ],
+      "aiNarrative": "JSLint acts like a demanding code reader, flagging declarations, punctuation and constructs the author considers risky. A warning gives a developer a place to investigate, not an automatic diagnosis.\n\nIts reports can list global names, closures and unused variables; the version in the book also handles supported HTML and JSON. Its options and rules reflect that historical tool, not every current linter.\n\nThe author says the tool cannot prove correctness. This version does not perform complete whole-program or variable-assignment flow analysis, so testing and human judgment still matter.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix D: Syntax diagrams",
+      "keywords": [
+        "railroad diagrams",
+        "branches",
+        "repetition"
+      ],
+      "inspectionQuestions": [
+        "What can a path through a diagram tell you?",
+        "Why is the diagram not a map of all modern JavaScript?"
+      ],
+      "keySentences": [
+        "Branches and loops show alternative and repeated structures.",
+        "The diagrams include literals, functions and regular expressions.",
+        "They cover the author’s selected older subset."
+      ],
+      "aiNarrative": "Enter at one side and follow a line to the other. A branch shows an alternative; a loop shows where a structure may repeat. The diagrams turn punctuation into routes you can trace.\n\nBlocks, conditions, functions, loops and regular-expression groups, classes and quantifiers all have diagrams. They help identify how symbols fit together, but they do not decide whether a program solves the right problem.\n\nThe diagrams describe the author’s selected ES3 subset. Modern JavaScript has gained many forms since then; the diagrams remain useful for fundamentals but are not a complete current grammar.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Appendix E: JSON",
+      "keywords": [
+        "JSON values",
+        "parsing",
+        "input boundaries"
+      ],
+      "inspectionQuestions": [
+        "How is JSON data different from executable JavaScript?",
+        "What still needs checking after parsing succeeds?"
+      ],
+      "keySentences": [
+        "JSON combines objects, arrays, strings, numbers, booleans and null.",
+        "JSON.parse cannot guarantee semantic validity or safe rendering.",
+        "A recursive parser illustrates the structure of the format."
+      ],
+      "aiNarrative": "JSON combines objects and arrays with strings, numbers, true, false and null. Strings use double quotes and defined escapes. The format describes data; it is not an invitation to execute arbitrary statements.\n\nThe author warns that eval can execute untrusted text and recommends JSON.parse. A successful parse only establishes valid JSON syntax. Applications still need to validate the expected data and handle output safely.\n\nThe recursive-descent example walks through strings, numbers, arrays and objects, with a reviver discussed as well. It reveals the layers of parsing; check examples against their environment and corrections before using them in production.",
+      "structure": [],
+      "estimatedMinutes": 5
+    }
+  ]
+}

@@ -14,6 +14,46 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Foreword · Scaling beyond machines",
+      "keywords": [
+        "scaling",
+        "organizational experience",
+        "multiple authors"
+      ],
+      "inspectionQuestions": [
+        "Why does scaling involve more than machines?",
+        "How should the authors’ different judgments be understood?"
+      ],
+      "keySentences": [
+        "Mark Burgess presents the book as accounts by engineers from one organization.",
+        "Scaling also involves people, data and business processes.",
+        "Choices depend on context rather than providing a universal recipe."
+      ],
+      "aiNarrative": "In his foreword, Mark Burgess describes the movement of system administration toward software engineering and automation. He values the contributors’ explanations of the problems behind their tools.\n\nFor Burgess, scaling a service involves people, data and business processes alongside machines. The essays come from one organization, but their authors bring different perspectives and styles.\n\nHe encourages attention to the conditions behind each choice. His assessments of Google and the industry are his own; another organization’s constraints may lead to different decisions.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
+      "chapterTitle": "Preface · Reliability across a service’s life",
+      "keywords": [
+        "service lifecycle",
+        "reliability trade-offs",
+        "Apollo example"
+      ],
+      "inspectionQuestions": [
+        "What can a team prioritize once a service is reliable enough?",
+        "What roles did documentation and safeguards play in the P01 story?"
+      ],
+      "keySentences": [
+        "The editors place reliability work across deployment, operation and retirement.",
+        "Once reliability is sufficient, effort can shift to features or new products.",
+        "The P01 account illustrates documentation and safeguards as told in the book."
+      ],
+      "aiNarrative": "The editors argue that deployment is not the end of software work. Services must be operated, maintained, improved and eventually retired; SRE applies engineering throughout that life while weighing reliability against other work.\n\nThey recount how Margaret Hamilton’s team discovered in simulation that selecting P01 could reset navigation data. A proposed safeguard was initially rejected, so the risk was documented. The book says a similar mistake occurred on Apollo 8, data was restored using that documentation, and the safeguard was later approved.\n\nThe editors suggest that smaller organizations can establish lightweight reliability practices early without copying a large team’s structure. The Apollo account is presented as the book tells it, not as independently verified history.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
       "chapterTitle": "Chapter 1 · Introduction",
       "keywords": [
         "reliability",
@@ -409,7 +449,7 @@
         "Request cost, machine differences and warm-up can make round-robin uneven.",
         "Error rates and resource use can inform load feedback."
       ],
-      "aiNarrative": "Round robin gives backends turns, but requests do not all cost the same. Machines differ too, and a freshly restarted node may need time to warm up. Equal request counts can therefore produce unequal pressure.\n\nKeeping a connection from every client to every backend is expensive. Choosing only a subset reduces that cost but risks uneven distribution. The book describes a deterministic selection approach intended to spread connections and redistribute load when nodes fail. The algorithm is an example from the book’s historical setting.\n\nA least-active-request policy has its own trap: a broken node that fails immediately may look perpetually available. Accounting for recent errors and resource use can improve the signal. The right policy still depends on testing the behavior of the actual service.",
+      "aiNarrative": "Round robin gives backends turns, but requests do not all cost the same. Machines differ too, and a freshly restarted node may need time to warm up. Equal request counts can therefore produce unequal pressure.\n\nKeeping a connection from every client to every backend is expensive, while random subsets can distribute connections unevenly. The book’s example uses deterministic rounds and a different shuffle in each round to spread connections and redistribute load when nodes fail. Its model assumes backends are roughly interchangeable and total demand generally fits within capacity.\n\nA least-active-request policy has its own trap: a broken node that fails immediately may look perpetually available. Accounting for recent errors and resource use can improve the signal. The right policy still depends on testing the behavior of the actual service.",
       "structure": [],
       "estimatedMinutes": 8
     },

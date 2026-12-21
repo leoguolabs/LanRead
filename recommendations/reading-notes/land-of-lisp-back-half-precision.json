@@ -1,0 +1,30 @@
+{
+  "zh-Hans": {
+    "18": {
+      "aiNarrative": "巴斯基的例子本想把 x 中的 100 与列表 (2 3) 的首项 2 相加，却收到列表不能用于加法的错误。问题出在宏引入的同名变量。\n\n最初的 split 对非空列表把带消息的表达式求值三次：一次判断是否为空，一次取头，一次取尾。macroexpand 展示了展开结果；巴斯基随后把表达式的结果暂存到局部变量 x。\n\n这个 x 恰好遮住调用者原先的 x，于是加法拿到了列表，而非外层的 100。gensym 生成新的临时符号，避免名称冲突，结果才是 102。head 和 tail 则是有意提供给调用者使用的名字。\n\n如果第一次求值得到空表，判空后就走空分支，不再取头和尾，因此只求值一次。"
+    },
+    "19": {
+      "aiNarrative": "巫师在沙发上睡着。玩家把链条焊到水桶、从井里打水，再泼醒他。若身上带着巫师的青蛙就会输；没带则会得到甜甜圈。\n\n焊东西、打水、泼水，每添一个动作，都得先问人在哪儿，手里有什么。头一回写得挺起劲，写到第三回，巴不得只写下这一回的规矩。game-action 这个宏就是这么来的。\n\nSVG 的例子也在处理重复：普通函数能输出图形标签，宏则把成对的起止标签包在嵌套内容外。游戏动作和绘图各有规则，都可以借助小语言省去反复书写的公共结构。"
+    }
+  },
+  "en": {
+    "18": {
+      "aiNarrative": "Barski’s example should add 100, stored in x, to the first item of (2 3). Instead Lisp complains that a list is not a number. The problem comes from a name introduced by the macro.\n\nAn earlier split evaluates an expression that prints a message and returns a nonempty list three times: once for the empty check, once for the head and once for the tail. macroexpand reveals those repeated evaluations. Barski first saves the result in a local variable named x.\n\nThat x shadows the caller’s x, so the addition receives a list instead of the outer 100. A fresh symbol from gensym prevents the collision and gives 102. The names head and tail, by contrast, are deliberately made available to the caller.\n\nIf the first evaluation returns an empty list, the empty check selects the empty branch, so it is evaluated once rather than three times."
+    }
+  },
+  "ja": {
+    "18": {
+      "aiNarrative": "著者の例では x の 100 とリスト (2 3) の先頭の 2 を足すはずが、リストは数ではないというエラーになる。マクロが導入した同名の変数が原因だ。\n\n最初の split は、空でないリストを返す式を、空かどうかの判定、先頭、残りの取得で三度評価する。macroexpand でその展開が分かる。著者は次に、結果を一度だけ計算し局所変数 x に保存した。\n\nその x が呼び出し元の x を隠し、加算には外側の 100 ではなくリストが渡る。gensym で新しい一時シンボルを作ると衝突を避けられ、結果は 102 になる。head と tail は呼び出し元が使うため、意図的に残される。\n\n最初の評価が空リストを返す場合は、判定後に空の分岐へ進むため、評価は一度だけだ。"
+    }
+  },
+  "ko": {
+    "18": {
+      "aiNarrative": "바르스키의 예제는 x의 100과 리스트 (2 3)의 첫 항목 2를 더하려다가 리스트는 숫자가 아니라는 오류를 낸다. 매크로가 도입한 같은 이름의 변수가 원인이다.\n\n처음 만든 split은 비어 있지 않은 리스트를 반환하는 식을 빈 목록 확인, 첫 항목과 나머지 추출에 각각 한 번씩 평가한다. macroexpand가 이를 보여 준다. 바르스키는 결과를 한 번만 계산해 지역 변수 x에 저장한다.\n\n이 x가 호출자의 x를 가려 덧셈에는 바깥의 100 대신 리스트가 전달된다. gensym으로 새 임시 심벌을 만들면 충돌을 피하고 102를 얻는다. head와 tail은 호출자가 쓰도록 의도적으로 남긴 이름이다.\n\n첫 평가에서 빈 리스트가 나오면 확인 뒤 바로 빈 경우의 분기로 가므로 평가는 한 번만 일어난다."
+    }
+  },
+  "hi": {
+    "18": {
+      "aiNarrative": "बार्स्की के उदाहरण में x के 100 और सूची (2 3) के पहले अंक 2 को जोड़ना था। लिस्प ने शिकायत की कि सूची संख्या नहीं है। कारण मैक्रो का जोड़ा हुआ समान नाम का वैरिएबल है।\n\nशुरुआती split खाली न होने वाली सूची लौटाने वाले व्यंजक का तीन बार मूल्यांकन करता है: खालीपन, पहला हिस्सा और बाकी हिस्सा लेने के लिए। macroexpand में यह विस्तार दिखता है। बार्स्की अगली कोशिश में परिणाम एक बार निकालकर स्थानीय x में रखते हैं।\n\nस्थानीय x बुलाने वाले के x को ढक देता है, इसलिए जोड़ को बाहर का 100 नहीं बल्कि सूची मिलती है। gensym नया अस्थायी प्रतीक बनाकर टकराव हटाता है और परिणाम 102 आता है। head और tail जानबूझकर बुलाने वाले के लिए उपलब्ध रहते हैं।\n\nअगर पहले मूल्यांकन में खाली सूची मिले तो जाँच के बाद खाली सूची वाली शाखा में चला जाता है; पहला और बाकी हिस्सा नहीं निकालता, इसलिए मूल्यांकन एक ही बार होता है।"
+    }
+  }
+}

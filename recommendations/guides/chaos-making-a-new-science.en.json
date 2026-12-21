@@ -50,9 +50,9 @@
       ],
       "inspectionQuestions": [
         "If a vacuum tube had just gone bad, what was the machine doing right for so long?",
-        "What happens on the two-winged plot when the wheel changes direction?"
+        "If three variables form a state point for the wheel, what happens to its trajectory when the wheel reverses?"
       ],
-      "aiNarrative": "The computer broke down practically every week. When Edward Lorenz came back from coffee one winter day in 1961 and found it getting the weather wrong, he had a pretty good suspect. Another vacuum tube.\n\nLay one plot over the other, though. For a while there’s practically one line. A little daylight shows through. A few months of machine weather later even the peaks are in the wrong places. Where the machine had kept a number like 0.506127, the printout said 0.506. Lorenz had copied it back in perfectly.\n\nBy the time you come to the butterfly wings he’s working with a different set of equations. Look first at the waterwheel with its leaky buckets. How fast it turns helps determine how much water the buckets catch, and the weight of the water helps determine how fast it turns. Follow three changing numbers as a single moving dot. Around and around it goes on one wing. Over it goes to the other. The wheel has reversed.",
+      "aiNarrative": "The computer broke down practically every week. When Edward Lorenz came back from coffee one winter day in 1961 and found it getting the weather wrong, he had a pretty good suspect. Another vacuum tube.\n\nLay one plot over the other, though. For a while there’s practically one line. A little daylight shows through. A few months of machine weather later even the peaks are in the wrong places. Where the machine had kept a number like 0.506127, the printout said 0.506. Lorenz had copied it back in perfectly.\n\nThe later butterfly-shaped portrait comes from a different set of equations. Look first at the waterwheel with its leaky buckets. How fast it turns helps determine how much water the buckets catch, and the weight of the water helps determine how fast it turns. Follow three changing numbers as a single moving dot. Around and around it goes on one wing. Over it goes to the other. The wheel has reversed.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -82,7 +82,7 @@
       "chapterTitle": "Chapter 3 · How many dots for one pond?",
       "keySentences": [
         "Each year hands its result back to the same rule for the next year.",
-        "Moving sideways on the diagram changes a parameter of the model.",
+        "In this model, a fixed parameter can lead to a stable long-run value or a cycle among several values; at 3.5, it produces a four-year cycle.",
         "A ragged stretch in a population record needn’t have come from a disturbance outside the pond."
       ],
       "keywords": [
@@ -93,10 +93,10 @@
         "periodic windows"
       ],
       "inspectionQuestions": [
-        "When four dots line up vertically, are you looking at four ponds or four years?",
-        "Why does a light streak in the dark part of the picture resolve into three fine lines?"
+        "With the pond model’s parameter fixed at 3.5, its long-term population follows a four-year cycle. What do the four values represent?",
+        "A three-year cycle appears for some parameter values. What other cycles can appear as the parameter changes?"
       ],
-      "aiNarrative": "Robert May once put a problem on a hallway blackboard in Sydney for his graduate students. It kept bothering him. Suppose fish do well with room to spare and start to suffer as the pond fills up. Use the same rule year after year. How many fish do you end up with?\n\nTry looking at the great branching diagram through a vertical slit in a piece of paper. A single dot means the population eventually settles down. Two dots, and now big years alternate with lean ones. Slide over to 3.5 and you have to keep books for four years to get the whole cycle. In moving the paper you’ve changed the terms of life in the pond.\n\nOver on the right the ink gets so thick you can hardly pick out a dot. Then a light streak. Look inside. There’s a regular three-year cycle, followed by six, twelve and on it goes. Imagine how little of this country you’d see from the bank of one pond.",
+      "aiNarrative": "Robert May once put a problem on a hallway blackboard in Sydney for his graduate students. It kept bothering him. Suppose fish do well with room to spare and start to suffer as the pond fills up. Use the same rule year after year. How many fish do you end up with?\n\nFor a fixed parameter, the model may settle to one population after its initial fluctuations, or cycle among several values. At 3.5, the population repeats on a four-year cycle: those are successive values of one model, not four separate ponds.\n\nOther parameter ranges contain a three-year periodic window amid irregular behavior; further changes can produce six- and twelve-year cycles. These outcomes belong to particular model conditions and cannot all be inferred from a few years of observations at one pond.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -140,7 +140,7 @@
         "If two photographs agree down to the last detail, what could make the very next frames different?",
         "What do you give up when you keep only the dots where a curve cuts a sheet of paper?"
       ],
-      "aiNarrative": "Snap a picture just as the bob of a pendulum goes through the bottom of its swing. Catch it at the same spot on the way back. Shuffle the prints. Now which one goes first?\n\nPut position along the horizontal axis of a graph. Up the side put velocity, with a plus sign for one direction and a minus for the other. The two pictures land on opposite sides of the axis. Take away friction for a moment and watch the moving point trace a closed loop. Put friction back and the loop winds in on itself. A clock has a little help to keep its pendulum going. Nudge it and it can settle back into its old swing.\n\nGo back to Lorenz’s tangle of loops. Surely two of the lines cross? Turn the picture a little. Better still, slip a piece of paper through the tangle. Let the line make a dot each time it passes through one way. Suddenly there’s room to see between the layers.",
+      "aiNarrative": "Snap a picture just as the bob of a pendulum goes through the bottom of its swing. Catch it at the same spot on the way back. Shuffle the prints. Now which one goes first?\n\nPut position along the horizontal axis of a graph. Up the side put velocity, with a plus sign for one direction and a minus for the other. The two pictures land on opposite sides of the axis. Take away friction for a moment and watch the moving point trace a closed loop. Put friction back and the loop winds in on itself. A clock has a little help to keep its pendulum going. Nudge it and it can settle back into its old swing.\n\nConsider Lorenz’s tangle of loops. Surely two of the lines cross? Turn the picture a little. Better still, slip a piece of paper through the tangle. Let the line make a dot each time it passes through one way. Suddenly there’s room to see between the layers.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -228,7 +228,7 @@
         "Once you spot the pattern, why is left, right, left, right as short on news as a string of lefts?",
         "If the waits alternate between exactly 150 and 80 milliseconds, how many distinct dots do you get?"
       ],
-      "aiNarrative": "Upstairs Rob Shaw was a few months away from a doctorate in superconductivity. Downstairs sat an analog computer nobody wanted. It took him hours to get the connections right. A few minutes watching a luminous green dot trace the face of an owl were enough to put an end to the dissertation upstairs.\n\nHis next great enthusiasm came with a tap. Each falling drop of water cut a beam of light. A computer kept time. The faucet could pick up the footsteps of somebody passing in the hall, so Shaw often worked at night.\n\nSay the first wait is 150 milliseconds and the next is 80. Go across to 150 and up to 80. Make a dot. Move along one place in the record and now 80 goes on the bottom axis. Long, short, long, short gives you two little clouds. The fun starts when the ear loses the beat. You’d expect the dots to go everywhere. Look how choosy they are about their company.",
+      "aiNarrative": "Upstairs Rob Shaw was a few months away from a doctorate in superconductivity. Downstairs sat an analog computer nobody wanted. It took him hours to get the connections right. A few minutes watching a luminous green dot trace the face of an owl were enough to put an end to the dissertation upstairs.\n\nHis next great enthusiasm came with a tap. Each falling drop of water cut a beam of light. A computer kept time. The faucet could pick up the footsteps of somebody passing in the hall, so Shaw often worked at night.\n\nSay the first wait is 150 milliseconds and the next is 80. Go across to 150 and up to 80. Make a dot. Move along one place in the record and now 80 goes on the bottom axis. Exactly alternating long and short waits give two points; measurement noise can spread them into small clouds. The fun starts when the ear loses the beat. You’d expect the dots to go everywhere. Look how choosy they are about their company.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -272,7 +272,7 @@
         "How does a tip on one side of a snowflake know when to branch in much the same way as a tip across the gap?",
         "Why did a few ants complicate William Schaffer’s years of counting bees?"
       ],
-      "aiNarrative": "If you try comparing two snowflakes in the palm of your hand you may run short of time. Fortunately we have pictures. Cover one flake and look at the six arms of the other. A little fork here. Turn the picture sixty degrees. Another fork much like it. Did one tip get a message across to the other?\n\nIce has six favorite directions. A bit of the edge that sticks out can catch more water molecules and pull farther ahead. Surface tension tends to smooth things over. Much depends on the weather along the way. All six tips, mere millimeters apart, take the same ride.\n\nUncover the second flake. It might have come miles out of its way to land beside the first. The moment it found damp air, the turn into a cold draft, all written into its branches. At the close we’re back on a hillside counting bees. Look up. There go those clouds again.",
+      "aiNarrative": "Snowflakes melt quickly in the palm of a hand, but imagine the six arms of one crystal. A little fork here. Turn the picture sixty degrees. Another fork much like it. Did one tip get a message across to the other?\n\nIce has six favorite directions. A bit of the edge that sticks out can catch more water molecules and pull farther ahead. Surface tension tends to smooth things over. Much depends on the weather along the way. All six tips, mere millimeters apart, take the same ride.\n\nA second flake might have come miles out of its way to land beside the first. The moment it found damp air, the turn into a cold draft, all written into its branches. On a hillside, Schaffer counts bees and confronts the ants missing from his model. Above him, clouds present another changing pattern.",
       "estimatedMinutes": 7,
       "structure": []
     }

@@ -516,15 +516,39 @@
   ],
   "readingUnits": 43,
   "guideHashes": {
-    "zh-Hans": "e05eea651b83205143145ae9292203a279767efc06e786d3aa35c43c167e2bf6",
-    "en": "42b68b9cacf36f4ddee45f84a131bbfe77017bb1ee1bbdb1c49d41ec9aaa3c76",
-    "ja": "9093145f2c8fd26e87b696663a83fa6197c98141399d4205f3efcebe5909536c",
-    "ko": "8a81a60427482ce1f63397957d762a927aa939e61095039026bee868f046ecde",
-    "hi": "53e0c6d0fd2e10505dd6d4496bcd5ccdeccbd9ec48c1d6780f91fff1f0de784b"
+    "zh-Hans": "cdd9248744b5097f3b90bdbcd3968bcb2ded093422fa8dd68da477fd8df7b1f8",
+    "en": "e57a9ffc6286894d3d7d96f653bac75bac5bafbb08f8dd9dfba0d5e29a5d8723",
+    "ja": "6fca666f7631cceebd6c7a02161e71a897f3bc90287bb69b78e6475e0d7041cf",
+    "ko": "e20634083eb52936422b58e81922a5b2a97d7c9ba53c14e5d66e6ac0eabaaa58",
+    "hi": "f2bf2c8b3fd0d802f6f0fb13ee19e05a7627a647bcd6d267f381ce39cfb65cdc"
   },
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 215 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 215 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
-    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only."
-  ]
+    "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
+    "2026-12-19: Checked all 43 units against existing 2011 edition reading notes; source not reread, studies not independently replicated and distribution rights unverified.",
+    "2026-12-19: Clarified the Linda example and conjunction rule in chapter 15 in all five languages using existing reading notes; source not reread. Local publication only.",
+    "2026-12-20: Added the financial officers forecasting example in all five languages from the existing reading notes and edited a Chinese instruction. Local index verified; source text not reread this round.",
+    "2026-12-20: Compared selected middle and later units against prior reading notes, added wine forecasting and experience-memory studies, revised five-language overview from attributed review, and verified local API. The book was not reread during this pass.",
+    "2026-12-20: Revised identified reader instructions in Chinese, English and Hindi; preserved experiment conditions and checked local API. This pass was a targeted review and did not reread the book.",
+    "2026-12-20: Revised identified English, Japanese, Korean and Hindi reader-directed instructions while retaining experiment settings; local API and hash checks passed. This pass used a wording scan, not a complete source-line review.",
+    "2026-12-20: Corrected hypothetical-versus-observed distinction, timing of later evaluations, and unsupported competitor framing; added anchoring results from prior reading notes. Local API verified; this pass did not reread the source book.",
+    "2026-12-20: Clarified the introduction from prior reading notes; corrected Japanese hypothetical case and identified Korean/Hindi reader-directed phrasing. Local API verified. Non-Chinese review was targeted and incomplete.",
+    "2026-12-20: Corrected graduate-student qualification and distinguished an illustration from a real experiment; revised identified instructions. Local API verified. Audit batches were incomplete, as recorded in tfas-audit-a/b/c.",
+    "2026-12-20: All 43 five-language narratives compared in small batches with existing reading notes for main examples and numbers; identified wording refined and local API verified. Keywords and inspection questions were not fully checked in this pass, and the original book was not reread.",
+    "2026-12-20: Compared five-language keywords, questions and key points with guide narratives and available notes in batches; corrected unsupported reunion duration, ambiguous table references, and added the ticket-loss results. Some source-note comparisons remain partial; no new reading of the source book.",
+    "2026-12-20: Compared questions and key points against narratives and available reading notes; added risk pooling and project-manager examples and replaced an unsupported car question with the existing California comparison. Local API verified. Some original-note comparisons remain partial.",
+    "2026-12-20: Reviewed all five-language questions and key points against existing narratives, with targeted note comparisons. Expanded the overview from attributed CC BY-NC review and verified local API. Some question-to-reading-note checks remain partial.",
+    "2026-12-20: Completed local five-language editorial review of questions and key points against existing reading notes, fixed missing and unsupported assumptions, and verified local API and source ledger.",
+    "2026-12-21: Confirmed prior five-language field review against existing complete reading record; spot-checked key examples and verified source attribution, corrected Hindi grammar. Validated 43 units and hashes through the local API."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports complete reading of the 2011 source and deletion of the local source file.",
+    "overview": "Five-language overview adapted from attributed Kara Babcock review under CC BY-NC 4.0; the reviewer did not read the two appended papers, as disclosed.",
+    "chapters": "Five languages, 43 units each. Narratives and questions/key points were reviewed in batches against existing notes, with identified issues revised.",
+    "sourceLink": "The original reading URL is recorded in book-source-links.csv; distribution rights of that upload remain unverified.",
+    "verification": "Local guide API returned five valid documents with matching SHA-256; no public deployment in this task.",
+    "limitations": "This is a local editorial completion, not independent verification of every scientific claim or native-speaker proofreading."
+  }
 }

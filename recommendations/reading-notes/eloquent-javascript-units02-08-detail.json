@@ -1,0 +1,232 @@
+{
+  "zh-Hans": {
+    "2": {
+      "chapterTitle": "第1章 · 值和类型，零能不能留下",
+      "keySentences": [
+        "通常的数值用64位浮点格式表示，许多小数只能近似存放。",
+        "NaN属于数值类型，用严格相等和自己比也得假。",
+        "逻辑或可以把某一边的值原样交出来。"
+      ],
+      "keywords": [
+        "数值",
+        "字符串",
+        "隐式转换",
+        "短路求值",
+        "空值合并"
+      ],
+      "inspectionQuestions": [
+        "同一个文本5遇到数字1，怎么一次变成4，一次变成51？",
+        "备用值是100时，哪种选择能尊重已经填好的0？"
+      ],
+      "aiNarrative": "开头那幅图把十三拆成八、四和一。换几处明暗，就能表示别的数。可程序收到一个写成文字的5时，该拿它做算术，还是当成一句话的开头？结果取决于接下来的运算。\n\n书中让它减去数字1，减法要用数，结果是4。换成加号后，眼前已经有一段文字，加法便把1也写成文字，接出个51。光看屏幕上两个数字挨着，还真像是算错了。\n\n到了给缺项填默认值的时候，一点小差别就会把好好的数据弄丢。手头明明有个0，拿逻辑或给它备个100，偏偏就取走了100，因为0在这里算假。倘若只有遇到null或undefined才算没填，用空值合并运算就能留下0。两种写法都能提前收手，分歧全在什么时候该去看右边。\n\n写成代码就是 `0 || 100` 得到 100，而 `0 ?? 100` 得到 0。前者把所有假值当作需要备用值的情况；后者只针对 null 和 undefined。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "8": {
+      "chapterTitle": "第5章 · 高阶函数，两地的狗怎么叫",
+      "keySentences": [
+        "高阶函数能接收函数，也能把函数作为结果交还。",
+        "遍历字符串可以按码点前进，长度属性数的却是16位代码单元。",
+        "这张表区分书写系统，不能凭它判定一句话用的是哪种语言。"
+      ],
+      "keywords": [
+        "高阶函数",
+        "码点",
+        "筛选",
+        "归约",
+        "书写系统"
+      ],
+      "inspectionQuestions": [
+        "马头和鞋明明是两个表情，怎么长度是4？",
+        "算出61%、22%、17%时，分母里留下了哪些字符？"
+      ],
+      "aiNarrative": "两份豌豆汤食谱，有一份省掉好多话。写下“小火煮”，就把怎样调火候留给了认得这三个字的人。程序里也能这样省。轮到给一段文字分类，先写个专管计数的函数，至于凭什么分组，让调用它的人另交一个函数来定。\n\n书中把马头和鞋两个表情排在一起。长度居然是4。要是照着下标一步一步去查，半个马头能算哪种文字？这里要按码点往前走。JavaScript 的 length 计算的是 UTF-16 代码单元。这里每个表情各占两个代码单元。\n\n书里那句话说两地的狗怎么叫。一处写woof，另一处写тяв。查表归组后，留下11个汉字、4个拉丁字母和3个西里尔字母。把没分到书写系统的字符撇开，拿18作分母，四舍五入得61%、22%和17%。换个分类函数，同一套计数办法还可以拿去看书写方向。\n\n按码点遍历比逐个代码单元更适合这个例子，但一个人眼中的字符仍可能由多个码点组成；它不保证每一步都是人眼看到的完整字符。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "2": {
+      "chapterTitle": "Chapter 1 · Values and Types. Can We Keep the Zero?",
+      "keySentences": [
+        "Many fractions have only approximate representations in the usual 64-bit floating-point format.",
+        "NaN has type number and fails a strict equality test even against itself.",
+        "Logical OR can return either operand unchanged."
+      ],
+      "keywords": [
+        "number",
+        "string",
+        "type coercion",
+        "short-circuit evaluation",
+        "nullish coalescing"
+      ],
+      "inspectionQuestions": [
+        "How can a textual 5 and a numerical 1 give us both 4 and 51?",
+        "If the fallback is 100, which operator respects a zero we deliberately supplied?"
+      ],
+      "aiNarrative": "The opening picture takes thirteen apart into eight, four, and one. Change a few lights and you have a different number. The example then gives the program a 5 written as text. Its treatment depends on the operation that follows.\n\nSubtracting the number 1 gives the first result. Subtraction needs numbers here, so the answer is 4. Addition behaves differently. With a string already present, the 1 becomes text too, and the answer reads 51. On a screen that can look suspiciously like bad arithmetic.\n\nA fallback can make perfectly good data disappear just as quietly. We have a zero and offer 100 as a backup. Logical OR takes the hundred because zero counts as false here. If only null and undefined mean something is missing, nullish coalescing keeps our zero. Both operations can stop early. They disagree about when to consult the right side.\n\nIn code, `0 || 100` gives 100, while `0 ?? 100` gives 0. The first falls back for any falsy value; the second does so only for null or undefined.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "8": {
+      "chapterTitle": "Chapter 5 · Higher-Order Functions and the Sound of Dogs Abroad",
+      "keySentences": [
+        "A higher-order function can take a function or give one back.",
+        "String iteration can follow code points while the length property counts 16-bit units.",
+        "Knowing the script alone won’t identify the language."
+      ],
+      "keywords": [
+        "higher-order function",
+        "code point",
+        "filtering",
+        "reduction",
+        "writing system"
+      ],
+      "inspectionQuestions": [
+        "Why do a horse’s head and a shoe make a string of length 4?",
+        "Which characters go into the denominator behind 61%, 22%, and 17%?"
+      ],
+      "aiNarrative": "One of the two recipes for pea soup leaves an awful lot out. A word like “simmer” passes responsibility for the heat to someone who knows what it means. A program can take a similar shortcut. The example counts items by group, while a function supplied by the caller decides what belongs together.\n\nThe example places a horse’s head and a shoe emoji side by side. Their combined length is 4. Look up one unit at a time and what writing system would you assign half a horse to? We want whole code points. JavaScript length counts UTF-16 code units. Each emoji in this example takes two units.\n\nThe sentence about dogs has them saying woof in one place and тяв in another. Once characters without an assigned script drop out, we have 11 Han characters, 4 Latin letters, and 3 Cyrillic letters. Dividing by 18 and rounding gives 61%, 22%, and 17%. A different grouping function lets the same counter tally writing directions.\n\nIterating by code point avoids splitting the emoji in this example, but a character as a person sees it can contain several code points. A code point is not always a complete visible character.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "2": {
+      "chapterTitle": "第1章 · 値と型、ゼロを残せるか",
+      "keySentences": [
+        "通常の数値は64ビットの浮動小数点数で表し、近似しかできない小数も多い。",
+        "NaNは数値の仲間だが、自分自身との厳密な等価比較でも偽になる。",
+        "論理和は左右どちらかの値をそのまま返せる。"
+      ],
+      "keywords": [
+        "数値",
+        "文字列",
+        "暗黙の型変換",
+        "短絡評価",
+        "Null合体演算子"
+      ],
+      "inspectionQuestions": [
+        "文字の5と数値の1から、どうして4と51の両方が出てくるのか？",
+        "予備に100を用意しても、入力済みの0を尊重するのはどの演算子か？"
+      ],
+      "aiNarrative": "冒頭の図は十三を八、四、一に分けてみせる。明るいところと暗いところをいくつか入れ替えれば、別の数になる。さて、文字で書いた5が届いた。これは計算に使うのか、それとも何かの書き出しか。次の演算によって扱いが変わる。\n\n数値の1を引く。引き算には数が要るので、結果は4だ。ところが足し算に替えると、片方に文字列があるので1も文字になり、後ろにくっついて51になる。画面で二桁の数字を見ると、ずいぶん派手な計算違いに見える。\n\nもっと静かに値が消えることもある。せっかく0が入っているのに、論理和で予備の100を用意すると、0は偽と見なされて100のほうが選ばれる。未入力とするのがnullとundefinedだけなら、Null合体演算子で0を残せる。右側まで見に行くのはいつか。違いはそこにある。\n\nコードでは `0 || 100` は100、`0 ?? 100` は0になる。前者は偽とみなされる値で代替値を選び、後者は null または undefined の場合だけ選ぶ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "8": {
+      "chapterTitle": "第5章 · 高階関数、よその国の犬はどう鳴くか",
+      "keySentences": [
+        "高階関数は関数を引数に取ったり、結果として返したりする。",
+        "文字列はコードポイントごとにたどれるが、長さは16ビットの単位で数える。",
+        "文字体系がわかっても、言語まで特定できるとは限らない。"
+      ],
+      "keywords": [
+        "高階関数",
+        "コードポイント",
+        "絞り込み",
+        "畳み込み",
+        "文字体系"
+      ],
+      "inspectionQuestions": [
+        "馬の顔と靴の絵文字が一つずつで、どうして長さは4になるか？",
+        "61%、22%、17%を出すとき、分母に残ったのはどの文字か？"
+      ],
+      "aiNarrative": "エンドウ豆のスープの作り方が二通りある。片方はずいぶん言葉が少ない。「弱火で煮る」と書けば、火加減はその言葉のわかる人に任せられる。文字の分類では、グループごとに数える役を一つの関数にする。何を同じ仲間と見るかは、呼び出す人から別の関数を渡してもらえばいい。\n\n例では馬の顔と靴の絵文字を並べる。長さを聞くと4だ。添字を一つずつ進めたら、馬の顔半分をいったいどの文字に入れよう。ここはコードポイントごとに歩きたい。JavaScript の length は UTF-16 のコード単位を数える。この例では絵文字がそれぞれ二単位を使う。\n\n犬の鳴き声を二か所で比べた文では、片方がwoof、もう片方がтяв。表を引いて所属の決まらないものを除くと、漢字11字、ラテン文字4字、キリル文字3字が残る。18で割って丸めると61%、22%、17%。分類役だけ替えれば、今度は同じ仕組みで書く方向を数えられる。\n\nこの例ではコードポイント単位なら絵文字を分割せずに済む。ただし、人の目に一文字と見えるものが複数のコードポイントから成る場合もある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "2": {
+      "chapterTitle": "1장 · 값과 타입, 0도 남겨 두고 싶다면",
+      "keySentences": [
+        "보통 수는 64비트 부동소수점으로 나타내므로 근삿값만 담을 수 있는 소수도 많다.",
+        "NaN의 타입은 숫자지만 자기 자신과 엄격하게 비교해도 같다는 답이 안 나온다.",
+        "논리합은 어느 한쪽 값을 그대로 돌려줄 수 있다."
+      ],
+      "keywords": [
+        "숫자",
+        "문자열",
+        "암묵적 형 변환",
+        "단축 평가",
+        "null 병합 연산자"
+      ],
+      "inspectionQuestions": [
+        "글자 5와 숫자 1이 만났는데 어떻게 한 번은 4, 한 번은 51이 될까?",
+        "예비로 100을 준비해 둬도 일부러 적어 둔 0을 살려 주는 연산자는 뭘까?"
+      ],
+      "aiNarrative": "첫 그림에서 13을 8과 4와 1로 쪼개 놓았다. 몇 군데만 불을 켜고 끄면 다른 수가 된다. 이번엔 글자로 쓰인 5가 프로그램에 도착했다. 이걸 셈에 쓸지, 문장 첫머리로 삼을지 어떻게 알까? 뒤에 오는 연산에 따라 다르게 처리된다.\n\n숫자 1을 빼는 경우가 먼저 나온다. 뺄셈에는 수가 필요하니 답은 4다. 더하기로 바꾸면 먼저 와 있던 게 문자열이라 1까지 글자로 바뀌어 뒤에 붙는다. 그리하여 51. 화면에 숫자 두 자리가 나란히 놓인 걸 보면 영락없이 계산을 잘못한 것 같다.\n\n더 조용히 멀쩡한 값이 사라질 때도 있다. 분명 0을 넣었는데 논리합으로 예비 값 100을 붙여 놓으니 덜컥 100을 골라 버린다. 여기서 0은 거짓으로 치기 때문이다. null과 undefined만 빈자리로 본다면 null 병합 연산자가 0을 지켜 준다. 둘 다 일찍 멈출 수 있다. 언제 오른쪽까지 가 보느냐가 다르다.\n\n코드로 쓰면 `0 || 100`은 100이고 `0 ?? 100`은 0이다. 앞의 연산자는 거짓으로 취급되는 값에서 대체값을 고르고, 뒤의 연산자는 null이나 undefined일 때만 고른다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "8": {
+      "chapterTitle": "5장 · 고차 함수, 다른 나라 개는 어떻게 짖을까",
+      "keySentences": [
+        "고차 함수는 함수를 인수로 받거나 결과로 돌려줄 수 있다.",
+        "문자열은 코드 포인트 단위로 훑을 수 있지만 길이는 16비트 단위로 센다.",
+        "문자 체계를 알아도 어느 언어로 쓴 글인지 단정할 수는 없다."
+      ],
+      "keywords": [
+        "고차 함수",
+        "코드 포인트",
+        "걸러 내기",
+        "누적 계산",
+        "문자 체계"
+      ],
+      "inspectionQuestions": [
+        "말 머리와 구두 그림 문자 하나씩인데 왜 길이가 4일까?",
+        "61%, 22%, 17%를 낼 때 분모에 남은 글자는 뭘까?"
+      ],
+      "aiNarrative": "완두콩 수프 조리법이 두 가지 있다. 그중 하나는 말을 꽤 아꼈다. 약한 불에 끓이라고 쓰면 불을 얼마나 줄일지는 그 말을 아는 사람에게 맡길 수 있다. 글자도 비슷한 방식으로 나누어 센다. 무리마다 개수를 세는 함수 하나를 짜고 무엇을 한 무리로 볼지는 부르는 쪽에서 함수를 하나 더 건네 정하게 한다.\n\n예에서는 말 머리와 구두 그림 문자를 나란히 놓는다. 길이가 4란다. 인덱스를 하나씩 올리며 찾다가는 말 머리 반쪽을 어느 문자에 넣을까? 여기서는 코드 포인트 하나씩 움직여야 한다. JavaScript의 length는 UTF-16 코드 단위를 센다. 이 예에서 이모지 하나는 각각 두 단위를 차지한다.\n\n두 고장에서 개가 짖는 소리를 적은 문장에 한쪽은 woof, 다른 쪽은 тяв가 나온다. 표에서 소속을 못 찾은 건 빼니 한자 11자, 라틴 문자 4자, 키릴 문자 3자가 남았다. 18로 나누고 반올림하면 61%, 22%, 17%다. 분류하는 함수만 바꾸면 이번엔 글을 쓰는 방향별로도 셀 수 있다.\n\n이 예에서는 코드 포인트로 순회하면 이모지를 반으로 나누지 않는다. 다만 사람이 한 글자로 보는 모습도 여러 코드 포인트로 이루어질 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "2": {
+      "chapterTitle": "अध्याय 1 · मान और प्रकार, शून्य को बचाना हो तो",
+      "keySentences": [
+        "सामान्य संख्याओं के 64 बिट वाले फ़्लोटिंग पॉइंट रूप में कई दशमलवों का क़रीबी मान ही मिलता है।",
+        "NaN का प्रकार संख्या है, फिर भी सख़्त बराबरी की जाँच में वह अपने बराबर भी नहीं निकलता।",
+        "तार्किक OR किसी एक तरफ़ का मान ज्यों का त्यों दे सकता है।"
+      ],
+      "keywords": [
+        "संख्या",
+        "स्ट्रिंग",
+        "अपने आप प्रकार बदलना",
+        "शॉर्ट सर्किट",
+        "नलिश कोअलेसिंग"
+      ],
+      "inspectionQuestions": [
+        "लिखे हुए 5 और संख्या 1 से कभी 4 और कभी 51 कैसे मिल सकता है?",
+        "विकल्प में 100 रखकर भी जानबूझकर भरे हुए 0 को कौन बचा सकता है?"
+      ],
+      "aiNarrative": "पहली तस्वीर में तेरह को आठ, चार और एक में बाँट दिया है। कुछ बत्तियाँ जलाएँ और कुछ बुझाएँ तो दूसरी संख्या बन जाएगी। अब प्रोग्राम के पास अक्षर की तरह लिखा हुआ 5 आया है। इससे हिसाब करना है या कोई वाक्य शुरू करना है? आगे का ऑपरेशन तय करता है कि मान कैसे इस्तेमाल होगा।\n\nपहले उदाहरण में संख्या 1 घटाई जाती है। घटाने में संख्याएँ चाहिए, इसलिए जवाब 4 है। जोड़ का परिणाम अलग है। एक तरफ़ पहले से स्ट्रिंग है, लिहाज़ा 1 भी लिखावट बनकर पीछे जुड़ गया। सामने है 51। स्क्रीन पर दोनों अंकों को सटा हुआ देखकर लगेगा कि हिसाब में भारी भूल हुई है।\n\nसही मान कभी और भी चुपचाप ग़ायब होता है। रखा था 0, तार्किक OR के सहारे दूसरा विकल्प 100 दिया और मिल गया 100। यहाँ 0 को असत्य मानते हैं। अगर सिर्फ़ null और undefined का मतलब ख़ाली है तो नलिश कोअलेसिंग से 0 बचेगा। दोनों क्रियाएँ बीच में रुक सकती हैं। फ़र्क़ है कि दाईं ओर देखने की ज़रूरत कब पड़ती है।\n\nकोड में `0 || 100` का परिणाम 100 और `0 ?? 100` का परिणाम 0 है। पहला किसी भी falsy मान पर विकल्प लेता है; दूसरा केवल null या undefined पर।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "8": {
+      "chapterTitle": "अध्याय 5 · उच्चतर फ़ंक्शन, दूसरे मुल्क में कुत्ते कैसे भौंकते हैं?",
+      "keySentences": [
+        "उच्चतर फ़ंक्शन किसी फ़ंक्शन को ले सकता है या बदले में दे सकता है।",
+        "स्ट्रिंग को कोड पॉइंट के हिसाब से पढ़ सकते हैं जबकि उसकी लंबाई 16 बिट की इकाइयाँ गिनती है।",
+        "लिपि पहचानने से ज़रूरी नहीं कि भाषा भी पता चल जाए।"
+      ],
+      "keywords": [
+        "उच्चतर फ़ंक्शन",
+        "कोड पॉइंट",
+        "छँटाई",
+        "रिड्यूस",
+        "लिपि"
+      ],
+      "inspectionQuestions": [
+        "घोड़े के सिर और जूते के दो इमोजी की लंबाई 4 कैसे हुई?",
+        "61%, 22% और 17% के हिसाब में किन अक्षरों को गिनकर हर मिला?"
+      ],
+      "aiNarrative": "मटर का सूप बनाने की दो विधियाँ हैं। एक में बड़े काम की किफ़ायत है। धीमी आँच पर पकाने को कह दिया तो आँच सँभालना उसके ज़िम्मे हुआ जो ये शब्द समझता है। अक्षरों की गिनती भी इसी तरह होती है। एक फ़ंक्शन हर समूह की गिनती रखता है। उसे दिया गया दूसरा फ़ंक्शन तय करता है कि कौन किस समूह में है।\n\nउदाहरण में घोड़े के सिर और जूते के इमोजी साथ रखे हैं। लंबाई निकली 4। एक-एक इंडेक्स बढ़ाकर चले तो आधे घोड़े का सिर किस लिपि में गिनेंगे? यहाँ हमें पूरा कोड पॉइंट लेकर चलना है। JavaScript का length UTF-16 कोड इकाइयाँ गिनता है। इस उदाहरण में हर इमोजी दो इकाइयाँ लेता है।\n\nकिताब के वाक्य में एक जगह कुत्ते woof करते हैं और दूसरी जगह тяв। तालिका में जिनकी लिपि तय नहीं हुई उन्हें हटाकर बचे 11 हान अक्षर, 4 लैटिन और 3 सिरिलिक। कुल 18 से भाग देकर प्रतिशत निकाले और पास के पूर्णांक लिए तो 61%, 22% और 17%। दल बनाने वाला फ़ंक्शन बदलें तो इसी गिनती से लिखने की दिशा भी जाँच लेंगे।\n\nइस उदाहरण में कोड पॉइंट के हिसाब से चलने पर इमोजी आधा नहीं टूटता। फिर भी आँख को एक अक्षर दिखने वाली चीज़ कई कोड पॉइंट से बनी हो सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

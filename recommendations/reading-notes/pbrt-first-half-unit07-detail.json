@@ -1,0 +1,27 @@
+{
+  "zh-Hans": {
+    "7": {
+      "aiNarrative": "一片森林可能包含成千上万株植物。让每条射线都检查每片叶子，代价很快就会失控。层次包围盒先把物体装进较大的盒子，射线错过盒子时，里面的细节就不用再逐个检查。\n\n书中先将形状和材质组合成图元，再介绍如何递归划分、压平和遍历 BVH。实例还可以共享几何数据，只为每次出现的位置保存变换。\n\n表面积启发式用模型估计遍历与求交的代价，但它依赖对射线分布和成本的简化假设。另一种并行构建方法可能更快建树，最后的渲染表现仍取决于具体场景。\n\n本章的 BVH 实现用于 CPU。构建时，表面积启发式在简化的随机射线假设下估计子包围盒被命中的概率，再比较拆分与保留叶结点的成本。HLBVH 则先按图元中心的 Morton 编码并行组织小树，再用表面积启发式构建上层；它只看中心，可能忽略图元大小的差异。GPU 路径使用不同的表示和接口。"
+    }
+  },
+  "en": {
+    "7": {
+      "aiNarrative": "A forest can contain thousands of plants. Testing every leaf against every ray quickly becomes impractical. A bounding volume hierarchy groups objects so a ray that misses a box can skip everything inside it.\n\nThe renderer combines shapes with materials into primitives, divides them into a tree, and flattens the result for traversal. Instances share geometry while using different transforms.\n\nThe surface-area heuristic estimates traversal and intersection costs under simplifying assumptions. A more parallel construction method can build a tree faster, but the resulting rendering speed depends on the scene and implementation.\n\nThe BVH implementation in this chapter is for the CPU. Under simplified random-ray assumptions, the surface-area heuristic estimates how likely a ray is to hit each child bound, then compares the cost of splitting with keeping a leaf. HLBVH first uses Morton codes of primitive centroids to build small trees in parallel, then uses the surface-area heuristic for the upper levels. Looking only at centroids can overlook differences in primitive size. The GPU path uses different representations and interfaces."
+    }
+  },
+  "ja": {
+    "7": {
+      "aiNarrative": "森には何千本もの植物があり、それぞれに葉があります。すべての光線とすべての葉を調べるのは大変です。境界ボリューム階層は物体を箱にまとめ、光線が箱を外せば中を調べずに済ませます。\n\n形状と材質をプリミティブにまとめ、階層を構築し、探索しやすい配列に並べます。インスタンスは同じ形状を共有しながら、それぞれ別の位置に置けます。\n\n表面積ヒューリスティックは、簡単化した前提の下で探索と交差判定の費用を見積もります。並列化しやすい別の構築法もありますが、実際の速さは場面や実装によって変わります。\n\nこの章の BVH 実装は CPU 用です。表面積ヒューリスティックは、単純化したランダムな光線の仮定の下で子の境界箱に当たる確率を推定し、分割と葉のままにする費用を比べます。HLBVH はまずプリミティブの重心から作る Morton コードを使って小さな木を並列に構築し、上部を表面積ヒューリスティックで組み立てます。重心だけを見ると大きさの違いを見落とすことがあります。GPU 側は別の表現とインターフェースを使います。"
+    }
+  },
+  "ko": {
+    "7": {
+      "aiNarrative": "숲에는 수많은 식물과 잎이 있습니다. 모든 광선이 모든 잎을 검사하면 비용이 커집니다. 경계 볼륨 계층은 물체를 상자에 묶어 광선이 상자를 빗나가면 내부를 통째로 건너뜁니다.\n\n렌더러는 형상과 재질을 프리미티브로 묶고 계층을 만든 뒤 탐색하기 쉬운 배열로 정리합니다. 인스턴스는 형상을 공유하면서 위치마다 다른 변환을 사용할 수 있습니다.\n\n표면적 휴리스틱은 단순화한 가정 아래 탐색과 교차 비용을 추정합니다. 병렬화하기 쉬운 다른 구축법도 있지만 실제 렌더링 속도는 장면과 구현에 따라 달라집니다.\n\n이 장의 BVH 구현은 CPU용입니다. 표면적 휴리스틱은 단순화한 무작위 광선 가정 아래 자식 경계 상자에 맞을 확률을 추정하고, 분할 비용과 리프로 남기는 비용을 비교합니다. HLBVH는 먼저 프리미티브 중심의 Morton 코드로 작은 트리를 병렬 구축한 뒤, 위쪽 계층에 표면적 휴리스틱을 적용합니다. 중심만 보면 프리미티브의 크기 차이를 놓칠 수 있습니다. GPU 경로는 다른 표현과 인터페이스를 사용합니다."
+    }
+  },
+  "hi": {
+    "7": {
+      "aiNarrative": "घने जंगल की हर पत्ती से हर किरण का मुकाबला कराना बहुत धीमा होगा। पहले एक आसान बाउंडिंग डिब्बे को जाँचकर रेंडरर कई वस्तुओं को एक साथ छोड़ सकता है।\n\nबाउंडिंग वॉल्यूम पदानुक्रम, या BVH, ऐसे डिब्बों को पेड़ में रखता है। किरण केवल उन शाखाओं में आगे जाती है जहाँ प्रतिच्छेदन संभव है।\n\nपेड़ जितना उपयोगी हो, खोज उतनी तेज हो सकती है; लेकिन उसे बनाने में भी समय लगता है। अच्छा चुनाव दृश्य और उसे कितनी बार रेंडर करना है, दोनों पर निर्भर करता है।\n\nइस अध्याय का BVH कार्यान्वयन CPU के लिए है। सतह क्षेत्रफल अनुमानी विधि यादृच्छिक किरणों की सरल मान्यताओं पर हर बच्चे के बाउंड से टकराने की संभावना आँकती है। फिर वह बाँटने और लीफ बनाए रखने की लागत की तुलना करती है। HLBVH पहले प्रिमिटिव के केंद्रों के Morton कोड से छोटे पेड़ समानांतर बनाता है, फिर ऊपरी स्तर सतह क्षेत्रफल अनुमानी विधि से जोड़ता है। केवल केंद्र देखने से प्रिमिटिव के आकार का अंतर छूट सकता है। GPU पथ अलग निरूपण और इंटरफेस इस्तेमाल करता है।"
+    }
+  }
+}

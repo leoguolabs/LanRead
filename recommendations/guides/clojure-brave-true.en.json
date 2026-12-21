@@ -14,6 +14,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Foreword and introduction: four labyrinths",
+      "keywords": [
+        "Lisp",
+        "Four labyrinths",
+        "Experimentation"
+      ],
+      "inspectionQuestions": [
+        "What must a learner discover beyond syntax?",
+        "Why does the author encourage early experiments?"
+      ],
+      "keySentences": [
+        "Alan Dipert places Clojure in the Lisp tradition and praises the book’s humorous teaching.",
+        "Higginbotham frames learning around tools, language, program artifacts, and mindset.",
+        "The book introduces tools early and uses playful exercises to explore concepts."
+      ],
+      "aiNarrative": "In the foreword, Alan Dipert enjoys the way jokes lead into serious technical ideas. He places Clojure in the Lisp family and makes clear that his enthusiasm for the language is his own view.\n\nHigginbotham describes four labyrinths: finding tools, learning syntax and data, building and sharing programs, and discovering Lisp and functional ways of thinking. Each presents a different kind of challenge.\n\nThe author wants readers to run small programs early and try ideas in a REPL. Glittery vampires and hobbits turn abstract concepts into things to play with. The tools and examples reflect the book’s original period.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
       "chapterTitle": "Chapter 1 · Building, Running, and the REPL",
       "keywords": [
         "Leiningen",
@@ -69,7 +89,7 @@
         "Vectors, lists, maps and sets organize data in different ways.",
         "A hobbit model brings local bindings, recursion, regular expressions and reduce together."
       ],
-      "aiNarrative": "The chapter makes parentheses less mysterious. An operator comes first, followed by its arguments; if, do and when control what happens next. Only nil and false are false in a conditional, so an empty collection remains truthy.\n\nThe basic collections then get a workout. Vectors support indexed access, maps look up values by key and sets keep unique values. The same conj adds in different places for a vector and a list, a small distinction with practical consequences.\n\nThe final example models a hobbit with left-side body parts. A regular expression produces matching right-side names, a set avoids duplicates, and loop/recur or reduce builds the complete collection. A weighted random choice then selects a part to hit. Functions and destructuring finally have a common job.",
+      "aiNarrative": "The chapter makes parentheses less mysterious. An operator comes first, followed by its arguments; if, do and when control what happens next. Only nil and false are false in a conditional, so an empty collection remains truthy.\n\nThe basic collections then get a workout. Vectors support indexed access, maps look up values by key and sets keep unique values. Conj adds an item at the end of a vector but at the front of a list, a small distinction with practical consequences.\n\nThe final example models a hobbit with left-side body parts. A regular expression produces matching right-side names, a set avoids duplicates, and loop/recur or reduce builds the complete collection. A weighted random choice then selects a part to hit. Functions and destructuring finally have a common job.",
       "structure": [],
       "estimatedMinutes": 9
     },
@@ -189,7 +209,7 @@
         "Futures, delays and promises separate when work starts from when its result is needed.",
         "Waiting for a result can block, and a timeout can bound that wait."
       ],
-      "aiNarrative": "Alternating between two activities and doing both at once are different pictures. The author starts with that distinction, then shows lost updates to shared data, interleaved file writes and deadlock when each worker holds a resource another needs.\n\nA future can start work now and provide the result later. A delay waits until its value is requested before doing its work. A promise represents a value to be delivered once. Dereferencing before a result is ready may block; a timeout gives the program a way to stop waiting.\n\nA mock yak-butter search runs several checks and delivers the first satisfactory result to a promise. A later queue example computes work concurrently while arranging output in order. The jokes carry a practical point: defining work, starting it and needing its answer can be separate events.",
+      "aiNarrative": "Alternating between two activities and doing both at once are different pictures. The author starts with that distinction, then shows lost updates to shared data, interleaved file writes and deadlock when each worker holds a resource another needs.\n\nA future can start work now and provide the result later. A delay waits until its value is first requested, then caches the result. A promise represents a value to be delivered once. Dereferencing before a result is ready may block; a timeout gives the program a way to stop waiting.\n\nA mock yak-butter search runs several checks and delivers the first satisfactory result to a promise. A later queue example computes work concurrently while arranging output in order. The jokes carry a practical point: defining work, starting it and needing its answer can be separate events.",
       "structure": [],
       "estimatedMinutes": 9
     },
@@ -205,7 +225,7 @@
         "Why does transferring a sock between two identities require coordination?"
       ],
       "keySentences": [
-        "An atom safely points to a succession of immutable values.",
+        "In the example an atom safely references a current value, and updates produce new immutable states.",
         "Refs can coordinate changes to multiple identities within a transaction.",
         "The benefit of pmap depends on task size and scheduling overhead."
       ],
@@ -312,6 +332,26 @@
       "aiNarrative": "Boot is another build tool presented in the book. The author starts with a task that announces something is on fire, then adds an object and a plural option so readers can see how command-line arguments reach a task.\n\nTo make tasks cooperate, the appendix introduces middleware. A function receives the next handler and can call it or return early. A task can package configuration with that behaviour, producing a step that composes with other steps.\n\nA fileset carries build context between tasks instead of requiring each one to alter the same shared temporary directory. A later task can work with a new state while an earlier state remains a separate reference. This describes the tool's design at the time of writing; check its current status before choosing it for a project.",
       "structure": [],
       "estimatedMinutes": 8
+    },
+    {
+      "chapterTitle": "Afterword: beyond the journey",
+      "keywords": [
+        "Clojure ecosystem",
+        "Logic programming",
+        "Learning resources"
+      ],
+      "inspectionQuestions": [
+        "Which directions can follow the language basics?",
+        "What kinds of help do the author’s resources offer?"
+      ],
+      "keySentences": [
+        "The author suggests logic programming, parsers, and type systems as areas to explore.",
+        "Clojure Toolbox groups projects by problem, and Luminus is a web framework mentioned in the book.",
+        "News and community discussions offer places to exchange ideas; individual resources may change."
+      ],
+      "aiNarrative": "At the farewell, the author opens the door to more of computer science: logic programming, parsers, and type systems can all become subjects for a new Clojure experiment.\n\nHe points to Clojure Toolbox for finding projects by the problems they address, and mentions the Luminus framework and its documentation for web development. These are recommendations from the book’s era, not promises about current versions or links.\n\nHe also names news sources and places for community discussion. The list shows how a language grows through projects and people. Check a particular resource’s present status before relying on it.",
+      "estimatedMinutes": 5,
+      "structure": []
     }
   ]
 }

@@ -1,0 +1,342 @@
+{
+  "zh-Hans": {
+    "35": {
+      "chapterTitle": "第29章 · 十七日还好好的",
+      "keySentences": [
+        "球场施工事故提醒人们考虑建造中间阶段的稳定性。",
+        "增量接入功能能缩小新问题的排查范围，也便于演示进度。",
+        "构建成功之后仍要用冒烟测试走一遍主要功能。"
+      ],
+      "keywords": [
+        "增量集成",
+        "桩程序",
+        "驱动程序",
+        "每日构建",
+        "冒烟测试"
+      ],
+      "inspectionQuestions": [
+        "这场施工事故提醒我们，建造过程中也要考虑什么风险？",
+        "十七日能用的功能十八日坏了，先查哪几处？"
+      ],
+      "aiNarrative": "华盛顿大学的球场在扩建中坍塌。麦康奈尔拿照片提醒读者，哪怕按图盖到最后能站住，也得想想盖到一半时靠什么撑着。软件也有这样的半成品。所有人都说自己写完了九成九，拼起来却没人知道哪里出了错。\n\n试着先从菜单走通一个功能，沿途需要的几层一个个接上，再向两旁展开。开发者也就能当着顾客的面，演示哪一半已经能用了。新加一块出了问题，也有个起点，先看看这块和它刚接上的几个地方。\n\n十七日的版本好好的，十八日忽然坏了，先查这两回构建之间改过的东西。前提是每天都真试过。只编译、链接完还不知道，得让一套跟着系统长大的冒烟测试把主要功能走一遍，才好交给人细测。 自上而下集成能先检验整体流程，但常需要替身；自下而上能早试底层接口，却可能较晚暴露整体设计问题。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "36": {
+      "chapterTitle": "第30章 · 五个小时的两种花法",
+      "keySentences": [
+        "编写与运行工具首次花费总时长，可能和手工工作相同。",
+        "选择性重编依赖准确的依赖关系记录，也要计算维护记录的成本。",
+        "用另一种途径算出预期结果，可以帮助判断哪边出了错。"
+      ],
+      "keywords": [
+        "工具",
+        "依赖关系",
+        "重建",
+        "文件比较",
+        "独立核算"
+      ],
+      "inspectionQuestions": [
+        "花四小时四十五分写工具，再跑十五分钟，头一回省了多少？",
+        "二百五十份源文件中需要重编多少份？这个判断依赖什么前提？"
+      ],
+      "aiNarrative": "给程序员五小时，要他慢悠悠地手工做完一件事，或者忙四小时四十五分写个工具，再用十五分钟跑完。作者打趣说，多半人会选后一种。头一回两边刚好打平。若明天又来几百个要逐个核对的费率呢？\n\n有家保险公司手算一个要几分钟，另写的小程序几秒就能算出一个，用它逐项核对容易多了。碰到正式程序报出的数有出入，手里便有一份独立算出的答案可供追查。\n\n轮到编译，二百五十份源文件中只有五份用到改过的头文件。关系记得全，工具就只重编这五份。偏偏当年的 Word 团队整理过文件之后，报告从头重建约十三分钟，比细查一遍依赖还快。光数省了几份，容易漏算查清该省哪几份的时间。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "41": {
+      "chapterTitle": "第33章 · 伯特没说出口的加班",
+      "keySentences": [
+        "经理要决定是否值得做，程序员得说清照此做的代价。",
+        "伯特的压缩计划依赖削减培训和休假，还隐含加班。",
+        "作者以过度延长工作时间的例子提醒读者留意返工。"
+      ],
+      "keywords": [
+        "诚实",
+        "估算",
+        "谦逊",
+        "习惯",
+        "好奇心"
+      ],
+      "inspectionQuestions": [
+        "八人六个月变成六人四个月，伯特把哪些事情藏在心里没说？",
+        "下午两点还意犹未尽，多写三小时可能欠下几天的账？"
+      ],
+      "aiNarrative": "新数据库产品要八个人做六个月。经理听了，希望六个人四个月交差。伯特心里飞快地减掉培训，削去休假，再填进一串加班，终于答应下来。经理很满意，临走又补了一句，预算里没钱加班。\n\n麦康奈尔把这段对话放在诚实一节。伯特若把心里的算式念出来，两人本来可以商量少做哪几样，或者分几次交。现在他们点头同意的明明是两个计划，却连数字都一模一样。\n\n对自己的精力，人也会这样打算盘。书里那位从早八点到下午两点写得又快又好，再撑到五点，余下一周却都花在修后三小时的代码上。作者建议编译之前仔细读一遍刚写的代码。 估算不是只能接受或拒绝一个日期：经理可以调整范围、性能要求或交付批次，再与开发者重新估算。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "35": {
+      "chapterTitle": "Chapter 29 · It Worked on the Seventeenth",
+      "keySentences": [
+        "The stadium collapse prompts a question about stability during construction.",
+        "Adding functions incrementally narrows the search for new faults and makes progress visible.",
+        "A successful build still needs smoke tests through the main functions."
+      ],
+      "keywords": [
+        "incremental integration",
+        "stubs",
+        "drivers",
+        "daily build",
+        "smoke test"
+      ],
+      "inspectionQuestions": [
+        "What could go wrong during construction even if the finished stadium would stand?",
+        "Where would you look first for the fault in a feature that broke on the eighteenth?"
+      ],
+      "aiNarrative": "Part of the University of Washington stadium collapsed during expansion. McConnell uses the photograph to ask what holds a structure up halfway through construction, even if the finished design would stand. Software has its own precarious halfway point. Everyone says the code is 99% complete. Put it together and nobody knows where the trouble lies.\n\nStart with a menu choice, connect the layers one feature needs, then spread out on either side. You can show customers which half works. When adding a part breaks something, you can start with that part and the connections it just made.\n\nIf the version on the seventeenth worked and the eighteenth brought trouble, examine the changes between builds. That clue depends on actually trying each one. After compilation and linking, a smoke test that grows with the product needs to exercise its major functions before it goes on to detailed testing. Top-down integration exposes the overall flow early but often needs stubs; bottom-up integration exercises lower-level interfaces sooner but may reveal system-level design problems later.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "36": {
+      "chapterTitle": "Chapter 30 · Two Ways to Spend Five Hours",
+      "keySentences": [
+        "Writing and running a tool may cost as much as manual work on its first use.",
+        "Selective compilation depends on accurate dependencies and the cost of maintaining them.",
+        "An independently calculated result offers another way to investigate a discrepancy."
+      ],
+      "keywords": [
+        "tools",
+        "dependencies",
+        "rebuild",
+        "file comparison",
+        "independent calculation"
+      ],
+      "inspectionQuestions": [
+        "How much does a tool save on its first run if writing it takes four hours and forty-five minutes and running it takes fifteen?",
+        "Why might someone favor a full rebuild when just five files need compiling?"
+      ],
+      "aiNarrative": "Offer a programmer five hours to do a job by hand at a leisurely pace or four hours and forty-five minutes of frantic tool building followed by a fifteen-minute run. McConnell suspects most will take the second deal. It’s a tie the first time. What if hundreds more rates need checking tomorrow?\n\nAt one insurance company each calculation took minutes by hand. A separate little program could work out a rate in seconds. When the production program came up with a different figure, there was an independent answer to investigate.\n\nIn a build example, only five of 250 source files use the header that changed. With complete dependencies a tool can recompile just those five. Yet after reorganizing files, the Word team reported a full rebuild in about thirteen minutes, quicker than a thorough dependency check. Counting files saved can miss the cost of deciding which ones to skip.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "41": {
+      "chapterTitle": "Chapter 33 · The Overtime Bert Didn’t Mention",
+      "keySentences": [
+        "A manager needs the real cost to decide whether work is worth doing.",
+        "Bert’s compressed plan assumes less training and leave, plus overtime.",
+        "The overtime example asks readers to consider the cost of rework."
+      ],
+      "keywords": [
+        "honesty",
+        "estimation",
+        "humility",
+        "habits",
+        "curiosity"
+      ],
+      "inspectionQuestions": [
+        "What went into turning eight people for six months into six people for four?",
+        "How much of a week can three extra hours at the keyboard cost?"
+      ],
+      "aiNarrative": "The new database product needs eight people for six months. The manager would like six people to deliver in four. Bert does some quick arithmetic in his head, cutting training, trimming vacations and adding a generous allowance for overtime. He agrees. Delighted, the manager adds a parting detail. The budget won’t cover overtime.\n\nMcConnell puts the exchange under honesty. Had Bert read his calculation aloud, the two could have discussed features to drop or deliveries to separate. As it is, they’ve agreed to two different plans with exactly the same numbers.\n\nWe can do the same arithmetic with our own energy. A programmer in the example does excellent work from eight in the morning until two, pushes on until five and spends the rest of the week repairing those last three hours. McConnell recommends reading newly written code carefully before compiling. An estimate is not just a date to accept or reject. A manager can change scope, performance requirements, or delivery stages and ask developers to estimate again.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "35": {
+      "chapterTitle": "第29章 · 十七日には動いていた",
+      "keySentences": [
+        "球場の崩落は建設途中の安定性を考えるきっかけになる。",
+        "機能を少しずつつなぐと問題の調査範囲を絞り、進捗も示せる。",
+        "ビルド成功後もスモークテストで主な機能を試す。"
+      ],
+      "keywords": [
+        "段階的な統合",
+        "スタブ",
+        "ドライバ",
+        "毎日のビルド",
+        "スモークテスト"
+      ],
+      "inspectionQuestions": [
+        "完成すれば持ちこたえる設計でも工事中に起こりうることは何か？",
+        "十八日に動かなくなった機能をどこから調べるか？"
+      ],
+      "aiNarrative": "ワシントン大学で増築中の競技場が崩れた。マコネルは写真を見せて問いかける。できあがれば立つ設計でも、半分できたところでは何が支えるのか。ソフトウェアにも危うい途中がある。全員が自分の分は99%できたと言う。つないだ途端、どこが悪いのか見当がつかない。\n\nまずメニューの一項目から、それに要る層を縦につないで動かし、両側へ広げていく。半分まで来れば、もう動く機能を顧客の目の前で実演できる。一つ加えて動かなくなっても、新しい部分と今つないだ箇所から調べ始められる。\n\n十七日の版が動いて十八日に故障したら、二度のビルドの間に何を変えたかを見よう。毎日本当に試してあってこその手がかりだ。コンパイルしてリンクしたら、製品と一緒に育つスモークテストで主要な機能を通し、詳しいテストに回せるかを見極める。 トップダウンの統合は全体の流れを早く試せますが、代役が多く必要になることがあります。ボトムアップは下位のインターフェースを早く試せる一方、全体設計の問題が遅れて見つかることがあります。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "36": {
+      "chapterTitle": "第30章 · 五時間の使い道を二通り",
+      "keySentences": [
+        "道具の製作と実行の合計は初回には手作業と同じ時間かもしれない。",
+        "選択的な再コンパイルには正確な依存関係とその管理費用の考慮が必要だ。",
+        "別の方法で求めた答えは食い違いの調査に役立つ。"
+      ],
+      "keywords": [
+        "ツール",
+        "依存関係",
+        "再ビルド",
+        "差分",
+        "独立した計算"
+      ],
+      "inspectionQuestions": [
+        "四時間四十五分で道具を作り、十五分動かすと、初回はどれだけ得か？",
+        "五つだけコンパイルすればいい場面があるのに、全部やり直す人もいるのはなぜか？"
+      ],
+      "aiNarrative": "五時間の仕事をゆっくり手でするか、四時間四十五分大急ぎでツールを書いて十五分で片づけるか。プログラマーならまず後者だろうとマコネルは笑う。初回は引き分けだ。では明日また、確かめたい料率が何百と来たらどうか。\n\nある保険会社では一つひとつ手で計算すると一件に数分かかる。別に書いた小さなプログラムなら数秒だ。本番のプログラムと数字が違えば、独立に求めた答えを手元に置いて原因を追える。\n\nビルドの例ではソースファイル250個のうち変更したヘッダーを使うのは五つ。依存関係に漏れがなければ五つだけ作り直せる。ところが当時の Word チームの報告では、ファイルを整理した後の全体の再ビルドは約十三分。依存関係を詳しく調べるより速かった。省けた数だけ見ると、どれを省けるか決める時間を忘れがちだ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "41": {
+      "chapterTitle": "第33章 · バートが口にしなかった残業",
+      "keySentences": [
+        "管理者が判断するには実際の費用を伝える必要がある。",
+        "バートの短縮案は研修と休暇の削減、残業を前提としている。",
+        "働く時間を延ばしすぎた例は手戻りの費用を考えさせる。"
+      ],
+      "keywords": [
+        "正直さ",
+        "見積もり",
+        "謙虚さ",
+        "習慣",
+        "好奇心"
+      ],
+      "inspectionQuestions": [
+        "八人で六か月を六人で四か月にするとき、バートが黙っていた前提は何か？",
+        "午後の三時間のために一週間のうち何日費やすことになるか？"
+      ],
+      "aiNarrative": "新しいデータベース製品には八人で六か月必要だ。上司は六人で四か月にしてほしい。バートは頭の中で研修を削り、休暇を減らし、たっぷり残業を足して、ようやく引き受ける。上機嫌の上司が立ち去り際に一言。予算がないので残業はなしだよ。\n\nマコネルがこのやりとりを置いたのは正直さの節だ。頭の中の計算を声に出していたら、何を削るか、何回に分けて納めるかを相談できた。今や二人がうなずいた計画は二通り。数字だけがぴったり合っている。\n\n自分の気力にも同じそろばんをはじける。例のプログラマーは朝八時から午後二時まで快調に書き、五時まで粘ったあげく、その週の残りを丸ごと、最後の三時間に書いた分の修正に費やす。著者はコンパイル前に書いたばかりのコードを注意深く読むよう勧める。 見積もりは日付を受け入れるか断るかだけではありません。管理者は範囲、性能要求、納品の区切りを調整し、開発者と再見積もりできます。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "35": {
+      "chapterTitle": "29장 · 17일에는 잘됐는데",
+      "keySentences": [
+        "경기장 붕괴 사례는 건설 중간 단계의 안정성을 묻게 한다.",
+        "기능을 조금씩 통합하면 새 문제의 조사 범위를 좁히고 진행 상황도 보여 줄 수 있다.",
+        "빌드 성공 후에도 스모크 테스트로 주요 기능을 실행해 본다."
+      ],
+      "keywords": [
+        "점진적 통합",
+        "스텁",
+        "드라이버",
+        "일일 빌드",
+        "스모크 테스트"
+      ],
+      "inspectionQuestions": [
+        "완공하면 튼튼할 경기장도 공사 도중에는 어떤 일을 겪을 수 있을까?",
+        "18일에 고장 난 기능이라면 어디부터 살펴볼까?"
+      ],
+      "aiNarrative": "워싱턴 대학교 경기장이 증축 중에 무너졌다. 매코널은 사진을 보여 주며 완성하면 서 있을 구조물이라도 절반 지었을 때는 무엇이 받쳐 주는지 묻는다. 소프트웨어에도 위태로운 중간 지점이 있다. 다들 자기 코드는 99% 끝났다고 말한다. 막상 한꺼번에 연결해 보니 어디서 말썽인지 아무도 모른다.\n\n먼저 메뉴에서 기능 하나를 골라 필요한 층을 위아래로 쭉 이어 본다. 그런 다음 양옆으로 넓힌다. 중간쯤에 벌써 돌아가는 기능을 고객 앞에서 보여 줄 수 있다. 하나 더 붙여서 문제가 생겼다면 새로 붙인 부분과 그 연결부터 볼 수 있다.\n\n17일에 잘된 버전이 18일에 고장 났다면 두 빌드 사이에 바뀐 것을 먼저 찾아보자. 날마다 정말 시험해 봤어야 쓸 수 있는 단서다. 컴파일하고 나서 링크까지 마치면 제품과 함께 커 가는 스모크 테스트로 주요 기능을 돌려 상세한 테스트에 넘길 만한지 확인한다. 하향식 통합은 전체 흐름을 일찍 시험하지만 대역이 많이 필요할 수 있습니다. 상향식은 하위 인터페이스를 먼저 시험하는 대신 전체 설계 문제가 늦게 드러날 수 있습니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "36": {
+      "chapterTitle": "30장 · 다섯 시간을 쓰는 두 가지 방법",
+      "keySentences": [
+        "도구를 만들고 실행하는 첫 비용은 수작업과 같을 수도 있다.",
+        "선택적 재컴파일에는 정확한 의존 관계와 그 기록을 관리하는 비용이 따른다.",
+        "다른 방법으로 계산한 결과는 차이를 조사하는 실마리가 된다."
+      ],
+      "keywords": [
+        "도구",
+        "의존 관계",
+        "재빌드",
+        "파일 비교",
+        "독립 계산"
+      ],
+      "inspectionQuestions": [
+        "4시간 45분 동안 도구를 짜고 15분 돌리면 첫날 아낀 시간이 얼마일까?",
+        "파일 다섯 개만 다시 컴파일해도 되는 예가 있는데도 전부 다시 만드는 팀이 있는 이유는 뭘까?"
+      ],
+      "aiNarrative": "다섯 시간 여유 있게 손으로 끝낼까, 4시간 45분 동안 부지런히 도구를 짜고 15분 돌려서 끝낼까? 프로그래머라면 십중팔구 두 번째를 고를 거라고 매코널은 웃는다. 첫판은 무승부다. 내일 또 하나하나 확인해야 할 요율이 몇백 개씩 들어오면 어떨까?\n\n어느 보험사에서 한 건을 손으로 계산하면 몇 분씩 걸렸다. 따로 쓴 작은 프로그램은 몇 초면 한 건을 계산했다. 정식 프로그램이 내놓은 숫자와 차이가 생기면 독립적으로 구한 답을 놓고 원인을 살필 수 있었다.\n\n빌드 예제에서는 소스 파일 250개 중 다섯 개만 바뀐 헤더를 쓴다. 의존 관계를 빠짐없이 적어 놓으면 그 다섯 개만 다시 컴파일하면 된다. 그런데 당시 워드 팀은 파일을 정리하고 나니 몽땅 다시 빌드하는 데 약 13분, 의존 관계를 꼼꼼히 확인하는 것보다 빨랐다고 한다. 몇 개를 아꼈는지만 세면 뭘 아낄지 판단한 시간을 빼먹기 쉽다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "41": {
+      "chapterTitle": "33장 · 버트가 입 밖에 내지 않은 야근",
+      "keySentences": [
+        "관리자가 결정하려면 실제 비용을 알려야 한다.",
+        "버트의 압축 계획은 교육과 휴가를 줄이고 초과 근무를 전제한다.",
+        "지나친 장시간 작업의 사례는 재작업 비용을 생각하게 한다."
+      ],
+      "keywords": [
+        "정직",
+        "추정",
+        "겸손",
+        "습관",
+        "호기심"
+      ],
+      "inspectionQuestions": [
+        "여덟 명이 여섯 달 일할 분량을 여섯 명이 넉 달에 끝내려면 버트의 머릿속에서 무엇이 달라져야 할까?",
+        "오후에 세 시간 더 일한 대가로 그 주에 며칠을 내줄 수 있을까?"
+      ],
+      "aiNarrative": "새 데이터베이스 제품을 만드는 데 여덟 명이 여섯 달 필요하다. 상사는 여섯 명이 넉 달에 해내면 좋겠다고 한다. 버트는 머릿속으로 재빨리 교육을 덜어 내고 휴가를 줄이고 야근을 듬뿍 더한 뒤 그러겠다고 답한다. 흡족한 상사가 나가며 한마디 보탠다. 예산이 없으니 야근은 안 돼요.\n\n매코널이 이 대화를 넣은 대목은 정직이다. 버트가 속으로 한 계산을 소리 내 읽었다면 어떤 기능을 뺄지, 몇 차례에 나눠 내놓을지 의논했을 것이다. 이제 둘이 고개를 끄덕인 계획은 두 가지다. 숫자만 딱 맞는다.\n\n자기 기운을 셀 때도 이런 계산을 하기 쉽다. 책 속 한 프로그래머는 아침 여덟 시부터 오후 두 시까지 쌩쌩하게 일한다. 다섯 시까지 버텼더니 그 주 나머지 시간을 마지막 세 시간에 짠 코드를 고치는 데 다 썼다. 저자는 컴파일하기 전에 방금 쓴 코드를 주의 깊게 읽으라고 권한다. 견적은 날짜를 받아들이거나 거절하는 일만이 아닙니다. 관리자는 범위, 성능 요구, 전달 단계를 조정하고 개발자와 다시 견적을 낼 수 있습니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "35": {
+      "chapterTitle": "अध्याय 29 · सत्रह को तो चलता था",
+      "keySentences": [
+        "स्टेडियम का गिरना निर्माण के बीच की स्थिरता का सवाल उठाता है।",
+        "सुविधाएँ थोड़ी-थोड़ी जोड़ने से नई गड़बड़ी की खोज सीमित और प्रगति दिखाना आसान होता है।",
+        "बिल्ड सफल होने के बाद भी स्मोक टेस्ट से मुख्य काम चलाकर देखें।"
+      ],
+      "keywords": [
+        "क्रमिक एकीकरण",
+        "स्टब",
+        "ड्राइवर",
+        "रोज़ का बिल्ड",
+        "स्मोक टेस्ट"
+      ],
+      "inspectionQuestions": [
+        "पूरा होकर मज़बूत खड़ा रहने वाला स्टेडियम बनने के बीच में किस मुश्किल में घिर सकता है?",
+        "अठारह को बंद हुई सुविधा की जाँच कहाँ से शुरू करेंगे?"
+      ],
+      "aiNarrative": "वॉशिंगटन विश्वविद्यालय में स्टेडियम का एक हिस्सा विस्तार के दौरान गिरा। तस्वीर दिखाकर मैकॉनेल पूछते हैं, मान लिया पूरा बनकर टिकेगा, आधा बनने पर उसे क्या थामेगा? सॉफ़्टवेयर में भी ऐसा नाज़ुक पड़ाव है। सब कहते हैं अपना कोड 99% पूरा है। जोड़कर देखा तो कोई नहीं बता सकता कि गड़बड़ी कहाँ है।\n\nपहले मेन्यू की एक सुविधा लीजिए। उसकी ज़रूरत की परतें ऊपर से नीचे जोड़िए। फिर दोनों तरफ़ फैलें। ग्राहक को दिखा सकते हैं कि कौन सा आधा हिस्सा चल रहा है। नया टुकड़ा लगाने पर मुश्किल हुई तो उसके और उसके ताज़ा जोड़ से जाँच शुरू होगी।\n\nसत्रह को चलता था, अठारह को ख़राब निकला। दोनों बिल्ड के बीच क्या बदला? यह सुराग़ तभी है जब रोज़ सचमुच आज़माया हो। कंपाइल और लिंक करने के बाद सिस्टम के साथ बढ़ता स्मोक टेस्ट मुख्य कामों का एक चक्कर लगा ले। फिर तय कर सकेंगे कि बारीक जाँच के लिए देना ठीक है या नहीं। ऊपर से नीचे एकीकरण पूरी प्रक्रिया जल्दी जाँचता है, पर अक्सर स्टब चाहिए। नीचे से ऊपर काम करने पर निचले इंटरफ़ेस जल्दी जाँचते हैं, लेकिन समग्र डिज़ाइन की समस्याएँ देर से दिख सकती हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "36": {
+      "chapterTitle": "अध्याय 30 · पाँच घंटे बिताने के दो तरीक़े",
+      "keySentences": [
+        "औजार बनाने और चलाने का पहला कुल समय हाथ से करने जितना हो सकता है।",
+        "चुनकर दोबारा कंपाइल करने के लिए सही निर्भरताएँ और उनका रखरखाव जरूरी है।",
+        "अलग तरीके से निकला परिणाम अंतर की जाँच में मदद करता है।"
+      ],
+      "keywords": [
+        "औज़ार",
+        "निर्भरता",
+        "फिर से बिल्ड",
+        "फ़ाइल का मिलान",
+        "अलग हिसाब"
+      ],
+      "inspectionQuestions": [
+        "चार घंटे पैंतालीस मिनट औज़ार लिखकर पंद्रह मिनट चलाएँ तो पहली बार कितनी बचत हुई?",
+        "पाँच ही फ़ाइलें फिर कंपाइल करने की मिसाल के बावजूद कोई सारी क्यों बनाएगा?"
+      ],
+      "aiNarrative": "पाँच घंटे में आराम से हाथ से काम पूरा कर लें या चार घंटे पैंतालीस मिनट तेज़ी से औज़ार लिखें, फिर पंद्रह मिनट चलाएँ। मैकॉनेल हँसते हैं कि प्रोग्रामर से पूछें तो लगभग सभी दूसरा चुनेंगे। पहली बार तो बराबरी रही। कल फिर सैकड़ों दरें एक-एक करके जाँचने को मिलीं तो?\n\nएक बीमा कंपनी में हर दर हाथ से निकालने में मिनट लगते थे। अलग लिखा छोटा प्रोग्राम एक दर सेकंडों में निकालता था। असली प्रोग्राम से उत्तर अलग मिला तो कारण खोजने के लिए हाथ में एक और हिसाब था।\n\nएक बिल्ड में 250 सोर्स फ़ाइलों में सिर्फ़ पाँच बदली हुई हेडर फ़ाइल इस्तेमाल करती हैं। रिश्ते सही दर्ज हों तो पाँच ही फिर कंपाइल करनी हैं। मगर तब वर्ड की टीम ने फ़ाइलें सँवारने के बाद बताया कि पूरा फिर बनाने में क़रीब तेरह मिनट लगे। निर्भरता की बारीक जाँच में ज़्यादा लगते। बची फ़ाइलें गिनीं तो उन्हें चुनने का समय छूट सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "41": {
+      "chapterTitle": "अध्याय 33 · बर्ट ने ओवरटाइम की बात नहीं बताई",
+      "keySentences": [
+        "काम का निर्णय लेने वाले को असली लागत बतानी चाहिए।",
+        "बर्ट की छोटी समयसीमा प्रशिक्षण और छुट्टी घटाने तथा ओवरटाइम पर निर्भर है।",
+        "बहुत देर तक काम करने का उदाहरण दोबारा सुधारने की लागत दिखाता है।"
+      ],
+      "keywords": [
+        "ईमानदारी",
+        "अनुमान",
+        "विनम्रता",
+        "आदत",
+        "जिज्ञासा"
+      ],
+      "inspectionQuestions": [
+        "आठ लोगों के छह महीने को छह लोगों के चार महीने करते हुए बर्ट ने मन में क्या हिसाब लगाया?",
+        "दोपहर के बाद के तीन घंटे हफ़्ते के कितने दिन ले सकते हैं?"
+      ],
+      "aiNarrative": "नया डेटाबेस उत्पाद बनाने में आठ लोगों को छह महीने लगेंगे। मैनेजर चाहते हैं कि छह लोग चार महीने में दे दें। बर्ट मन में झटपट प्रशिक्षण काटते हैं, छुट्टियाँ कम करते हैं, ख़ूब ओवरटाइम जोड़कर मान जाते हैं। ख़ुश मैनेजर निकलते हुए एक बात और कहते हैं। बजट में ओवरटाइम की गुंजाइश नहीं है।\n\nमैकॉनेल ने यह बातचीत ईमानदारी वाली जगह रखी है। बर्ट हिसाब ज़ोर से बोल देते तो दोनों सोच सकते थे कि कौन सी सुविधाएँ छोड़ें या कितनी बार में सौंपें। अभी दोनों ने अलग-अलग योजनाओं पर हामी भरी है। नंबर बिल्कुल एक से हैं।\n\nअपनी ताक़त का हिसाब भी ऐसा हो सकता है। मिसाल का प्रोग्रामर सुबह आठ से दोपहर दो तक शानदार काम करता है। पाँच तक खींचता है तो बाक़ी हफ़्ता उन तीन घंटों का लिखा सुधारने में निकलता है। लेखक कंपाइल करने से पहले अभी लिखा कोड ध्यान से पढ़ने की सलाह देते हैं। अनुमान सिर्फ़ तारीख़ मान लेने या ठुकराने की बात नहीं है। प्रबंधक दायरा, प्रदर्शन की माँग या डिलीवरी के चरण बदलकर डेवलपर से नया अनुमान ले सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

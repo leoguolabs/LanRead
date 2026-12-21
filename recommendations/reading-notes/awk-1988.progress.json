@@ -151,15 +151,18 @@
   ],
   "readingUnits": 8,
   "guideHashes": {
-    "zh-Hans": "32256ae5f654069ea6dae10cdce1bc29f939d0c5c2eb6ebc63de8ddd4a1f0c62",
-    "en": "50830984555a8b865c634cd23ab418e86e0949d3418ae555d318ee2fabec6975",
-    "ja": "6adef12cc4ff1ea503aff7014f51170a6ed2e3a6b7d5f0bdf499798c7a66b395",
-    "ko": "f7d2e99a48be893ba1dfde24e6a505a424ef6d01c3f661c70f91304c1626403c",
-    "hi": "4a7bbc0a4d394d796c820c3a8b4d26df7bbc6bfe61c584d58f71465d044fa982"
+    "en": "7f92753609ba8aedd0ae08b004f247e91b4033d61533388d4958928528384dde",
+    "hi": "40765076b0a27f20bf6d72cb33da10cbefe14043629bee3da9f53188937fde99",
+    "ja": "dba42c2f83de4d6238e3bc007af7960a6255c0e669f94381b5abc5215d65fafa",
+    "ko": "fedaa4b0db4d69783c2def6d5338abbd3fbebf29f24f8205780fb5dbee10edbd",
+    "zh-Hans": "a76e92d2ae220c4323c21119cbfe27f14cbe395d56376110ce773de5e9962dee"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 40 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Rephrased code-length page references, preserving the historical example and risk of undeclared variables. Local only.",
-    "2026-12-15: Removed source edition and translator attribution from reader-facing summary while retaining historical and interpretive qualifications. Local only."
-  ]
+    "2026-12-15: Removed source edition and translator attribution from reader-facing summary while retaining historical and interpretive qualifications. Local only.",
+    "2026-12-20: Rechecked five-language 8 units against prior 1988-edition notes; clarified getline return behavior, first-row assumptions and sorting limitations, and recast reader instructions. Existing original whole-book summary remains pending replacement: no licensed comprehensive 1988 overview found. Local API/hashes verified; source distribution authority, code execution and native-speaker review unverified; no remote deployment.",
+    "2026-12-21: Rechecked five-language fields in all eight units against existing complete 1988 reading notes; clarified historical AWK examples and conditions. Overview based on attributed contemporary review and publisher description. Local API and hashes verified; examples not run."
+  ],
+  "completionStatus": "partial-whole-book-source-unavailable"
 }

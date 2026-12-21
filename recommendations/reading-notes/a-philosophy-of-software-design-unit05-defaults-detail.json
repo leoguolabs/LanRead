@@ -1,0 +1,27 @@
+{
+  "zh-Hans": {
+    "6": {
+      "aiNarrative": "有人给一张宝宝照片留了句夸奖。请求发到服务器，照片编号在第一行，评论在正文里。学生把活儿分给两个类，一个负责把请求读完，另一个负责弄懂读到的东西。顺序听来再自然不过。\n\n可第一个类怎么知道读完了？正文有多长，写在请求头的 Content-Length 里。想把这一条请求收齐，它得先读懂一部分格式。轮到第二个类，还得再认一遍。把收取和解析放到一处，外面的人连该先叫谁都不用记了。\n\n学生倒把评论里的加号处理得很体贴，送到应用手里的已经是空格。可要是应用只想知道照片编号呢？给它整张内部参数表，还得叮嘱它别乱改。直接按名字要个整数，表怎么存就归里面管了。\n\n响应也能替调用者省心：协议版本和日期等常用字段可由模块填入合理默认值。可如果某项性能参数对少数使用者确实重要，就仍应留出调整的办法。信息隐藏不是把所有选择都锁起来。"
+    }
+  },
+  "en": {
+    "6": {
+      "aiNarrative": "Someone has left an admiring comment on a baby photo. The request arrives at the server with the photo ID on the first line and the comment in the body. A student team divides the work between two classes. One reads the whole request. The other figures out what it says. A perfectly natural order.\n\nHow does the first class know it’s done? The request header’s Content-Length gives the size of the body. To finish reading this request, the first class has to understand some of the format already. The second will do it all over again. Putting the jobs together even saves the caller having to remember whom to ask first.\n\nThe students do a neat job on the plus signs in the comment. By the time the application sees them they’re spaces. But suppose it wants the photo ID. Hand it the whole internal table and you have to warn it to keep its hands off the contents. Let it ask for an integer by name and the table is your own business again.\n\nThe response can spare callers work too: the module can supply sensible defaults for common fields such as protocol version and date. But if a performance setting genuinely matters to some users, it still needs a way to be changed. Hiding information does not mean locking away every choice."
+    }
+  },
+  "ja": {
+    "6": {
+      "aiNarrative": "赤ちゃんの写真にかわいいとコメントがつく。サーバーに着いたリクエストでは、写真の番号は最初の行に、コメントは本文にある。学生のチームはクラスを二つ作った。一方が全部読み取り、もう一方が意味を読み解く。いかにも自然な順序だ。\n\nでは最初のクラスはどうやって終わりを知るのか。リクエストヘッダーの Content-Length に本文の長さがある。読み切るにはもう書式の一部を解釈しなければならない。次のクラスでまた同じ仕事だ。受信と解析をまとめれば、呼ぶ側も順番を覚えずに済む。\n\n学生たちはコメントの中のプラス記号をうまく扱った。アプリに届く頃には空白に戻っている。では写真の番号はどうか。内部の表を丸ごと渡せば、書き換えないでと頼まなくてはいけない。名前を指定して整数で受け取れれば、表の持ち方は中だけの話になる。\n\n応答でも、プロトコルのバージョンや日付など、よく使う項目はモジュールが妥当な既定値を入れられる。ただし、性能に関わる設定が一部の利用者に本当に必要なら、変更する手段は残したい。情報を隠すことは、あらゆる選択肢を封じることではない。"
+    }
+  },
+  "ko": {
+    "6": {
+      "aiNarrative": "누군가 아기 사진에 귀엽다고 댓글을 달았다. 서버에 도착한 요청을 보니 첫 줄에 사진 번호가 있고 본문에 댓글이 있다. 학생들은 클래스 두 개에 일을 나눴다. 한쪽이 요청을 쭉 읽고 다른 쪽이 그 뜻을 파악한다. 아주 자연스러운 순서다.\n\n그런데 첫 번째 클래스는 다 읽었다는 걸 어떻게 알까? 요청 헤더의 Content-Length에 본문 길이가 적혀 있다. 다 받으려면 벌써 형식을 어느 정도 해석해야 한다. 두 번째 클래스에서 또 할 일이다. 읽기와 해석을 합치니 호출하는 사람도 순서를 외울 필요가 없다.\n\n댓글 속 더하기 기호는 학생들이 잘 처리해 줬다. 앱에 도착할 때는 이미 빈칸으로 바뀌었다. 사진 번호는 어떨까? 내부 표를 통째로 넘기면 함부로 고치지 말라는 당부도 따라붙는다. 이름을 대고 정수 하나를 받으면 표를 어떻게 보관할지는 안에서 알아서 할 일이다.\n\n응답에서도 프로토콜 버전과 날짜 같은 흔한 항목은 모듈이 적절한 기본값을 채울 수 있다. 하지만 성능 설정이 일부 사용자에게 꼭 필요하다면 바꿀 방법은 남겨 둬야 한다. 정보를 숨긴다고 선택지까지 모두 없애는 것은 아니다."
+    }
+  },
+  "hi": {
+    "6": {
+      "aiNarrative": "किसी ने बच्चे की तस्वीर की तारीफ़ में एक टिप्पणी लिखी। सर्वर पर पहुँचे अनुरोध की पहली पंक्ति में तस्वीर का नंबर है और मुख्य हिस्से में टिप्पणी। छात्रों की एक टीम ने दो क्लास बनाई हैं। पहली पूरा अनुरोध पढ़ेगी, दूसरी उसका मतलब समझेगी। क्रम तो बिल्कुल स्वाभाविक है।\n\nमगर पहली को कैसे मालूम होगा कि पढ़ लिया? अनुरोध के हेडर में Content-Length बताता है कि मुख्य हिस्सा कितना लंबा है। पूरा पढ़ने के लिए पहली क्लास को अभी से कुछ बनावट समझनी पड़ेगी। दूसरी फिर वही काम करेगी। पढ़ना और अर्थ निकालना साथ कर दें तो बुलाने वाले को भी क्रम याद रखने से छुट्टी मिलेगी।\n\nटिप्पणी के बीच आए जोड़ के निशान छात्रों ने अच्छी तरह सँभाले। ऐप तक पहुँचने से पहले ही वे खाली जगहों में बदल गए। अब तस्वीर का नंबर चाहिए। अंदर की पूरी तालिका दी तो ताकीद भी करनी होगी कि इसमें कुछ बदल मत देना। नाम बताकर एक पूर्णांक मिल जाए तो तालिका कैसे रखें, यह अंदर की बात रह जाती है।\n\nजवाब में भी मॉड्यूल प्रोटोकॉल संस्करण और तारीख़ जैसे आम फ़ील्ड के लिए उचित डिफ़ॉल्ट मान भर सकता है। लेकिन कोई प्रदर्शन संबंधी सेटिंग कुछ उपयोगकर्ताओं के लिए सचमुच ज़रूरी हो तो उसे बदलने का रास्ता रहना चाहिए। जानकारी छिपाने का मतलब हर विकल्प बंद कर देना नहीं है।"
+    }
+  }
+}

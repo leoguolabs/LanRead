@@ -434,13 +434,13 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 35,
+  "readingUnits": 34,
   "guideHashes": {
-    "zh-Hans": "3d832e5675dde0229005b2c63e942b828be6a7134b9d2775d557a112fec8b8d8",
-    "en": "4f7f8aecf1df87212516ab8a5246bb6fdd1bd1f10fc0960618997180d4df6b9d",
-    "ja": "15ac23d165ea0163ef1599228b7a0efe2db58a799cf85699967d6241f3bdd866",
-    "ko": "eeaaf666f233adf320cddf8102d5f1dfed9388224337034da2fff626100610eb",
-    "hi": "1bb2aafebd8cecef3aa673176728d33b7245b3440081251547980210bd956fa3"
+    "zh-Hans": "3cb871c5c49b4eca8dc03abff6781328c3c3fcf76662667d8111afcebff3fe5d",
+    "en": "ab64e1ae087d56d53ea519aca3dd90f902f5764918eb1bfb87c8b649c9b0a274",
+    "ja": "a2d26e9efc0fba8c606ad17e5fff6c426de706cbc73442513265de964c134626",
+    "ko": "eac893f77891e20305486ffdeff45dcc3b8cd03aaa3fdab0c4ccdcba96fe172a",
+    "hi": "f48d3c0c7ead8d62de157d42f4cce1ae38692118df2daec67766c6a899f3751c"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 175 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
@@ -471,6 +471,23 @@
     "2026-12-15: Rephrased source-page references while preserving the original examples. Local only.",
     "2026-12-15: Rephrased a closing-page cue while preserving the substantive conclusion. Local only.",
     "2026-12-15: Expanded the index reading and replaced ebook edition and ISBN details in the endnotes with a source-grounded reflection, across five languages. Local only.",
-    "2026-12-15: Aligned five-language endnote headings, questions, keywords and key points with substantive content and removed legacy page-based goals. Local only."
-  ]
+    "2026-12-15: Aligned five-language endnote headings, questions, keywords and key points with substantive content and removed legacy page-based goals. Local only.",
+    "2026-12-19: Removed duplicate index unit; reviewed five-language 34 units, verified the 12-item appendix in the matching edition and retained historical medical context. Local only.",
+    "2026-12-21: Reviewed all 34 units in five languages against existing full reading notes, corrected experiment precision and distinguished rare diseases from general insomnia; changes cross-checked against notes and medical sources. Credited existing overview checked. Local API, structure and hashes passed. No new full reread."
+  ],
+  "remediation20261220": {
+    "status": "部分完成",
+    "source": "https://en.wikipedia.org/w/index.php?title=Why_We_Sleep&oldid=1381367854",
+    "license": "CC BY-SA 4.0; translation and adaptation attributed in each language",
+    "coverage": "五语34单元概览、关键词、阅读问题及要点依据既有2017年通读记录复核；简短全书介绍尚不充分。",
+    "limitations": "未重新通读原书，未独立复核全部健康研究或现行共识，源书传播权利及英国条目与美国所读版本逐字对应未核，未独立母语审校。",
+    "deployment": "仅本地，未远程部署",
+    "guideHashes": {
+      "zh-Hans": "9a23c358cfaba0f0a94d7942f7f8172349dbd4d62202fe309e4539efc5ad66d0",
+      "en": "9d3de478c62cc84a5f147c1f376ec02ccf4baceea0955c9713f405d25d1c5bf4",
+      "ja": "e7c6f21f1b9ad8224148de28a97427b0b5f46361fdb8cafbb61c71de00dea34f",
+      "ko": "11c5b9ca13408d20d290f3c8a4e0fa698658d22518c86543a32949508af59251",
+      "hi": "19f2cab30fce61fe2fa2b24ebbb043bc7e2744dfe6d1d7191dcbd4acef83c919"
+    }
+  }
 }

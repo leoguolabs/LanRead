@@ -1,0 +1,48 @@
+{
+  "zh-Hans": {
+    "2": {
+      "aiNarrative": "国家表原用制表符分隔。修改一个字段后，AWK 用 OFS 重建 $0；反过来修改 $0，则重新拆分字段并计算 NF。\n\n范围模式包含起点和终点；同一条记录若同时满足两个条件，范围可以只包含这一条。若一直找不到终点，就会延续到输入结束。\n\n1984 年人口表按大洲名存入关联数组，即使记录相隔也能累加；遍历键时顺序不保证按字母排列。\n\n作者用 banana 展示 (an)+ 的最左最长匹配：相邻的两个 an 一次匹配。数值与字符串转换、函数参数和输入状态也取决于具体上下文。\n\n在书中 1988 年的语境里，getline 成功返回正数、到文件末尾返回 0、出错返回 −1。−1 在简单真假判断中仍为真，因此读取循环应区分成功和错误。"
+    },
+    "4": {
+      "aiNarrative": "报表按大洲和人口密度排序。遇到新大洲时，程序先输出上一组小计，再处理新记录；最后一组由 END 收尾。\n\n另一版报表要为每行计算占总数的百分比，因此先读一遍求总数，再读一遍输出结果。\n\n想在同一行看到人口和首都，两张表得靠国名碰头。书里的自然连接要求两边事先排好序。同名的记录一边攒成一组，再跟另一边同名的每条记录配对。两条碰上三条，纸上就会印出六行结果。\n\nqawk 查表描述，选出第一张包含所需字段的表，再把字段名换成 AWK 的编号。这是历史教学模型，数据和命令均属当时。"
+    }
+  },
+  "en": {
+    "2": {
+      "aiNarrative": "The country table originally uses tabs. Assigning a field rebuilds $0 with OFS; replacing $0 splits the fields again and recalculates NF.\n\nA range pattern includes both endpoints. It can cover a single record when that record matches both conditions; if the ending pattern never appears, the range continues to the end of input.\n\nThe 1984 population example accumulates values in an associative array by continent, even across intervening records. Key iteration is not guaranteed to be alphabetical.\n\nThe authors use banana to illustrate the leftmost-longest match of (an)+: both adjacent occurrences of an match together. Numeric and string conversions, function arguments and input status also depend on context.\n\nIn the book’s 1988 context, getline returns a positive value on success, 0 at end of file and −1 on error. A simple truth test treats −1 as true, so a read loop must distinguish success from error."
+    },
+    "4": {
+      "aiNarrative": "A report is sorted by continent and population density. When a new continent arrives, the program prints the previous subtotal before processing the new record. END handles the final group.\n\nAnother report reads the data twice: once to find the overall total and again to print each row’s percentage of it.\n\nTo put a population next to a capital, two tables have to meet on the country name. The book’s natural join expects both inputs in order. It collects rows with matching keys and prints every possible pairing. Two rows on one side and three on the other make six.\n\nqawk reads table descriptions, selects the first table containing the requested fields and substitutes AWK field numbers. The teaching model and its data reflect the period."
+    },
+    "3": {
+      "aiNarrative": "Summing each column seems easy until one row is a field short. The authors add checks for consistent field counts, then try to decide which columns contain numbers. By the time the program is spelling out amounts on checks, there are some nice problems left for the reader. What about negative amounts? When does a dollar need a plural? One numeric-column version assumes the first row represents later rows; text in a later row can defeat that assumption. The address sorter treats the last word as a surname and requires its temporary separator not to occur in the data.\n\nThe typesetting-mark checker remembers whether the previous mark opened or closed a passage. The generator writes validation code from a list of conditions and error messages, so another list entry can describe another check.\n\nAn address-book entry spans several lines; sorting the lines separately can separate a name from its street. The book combines each entry into one line, sorts those lines and then restores the original layout. A checkbook entry also spans several lines: process each line while tracking state, or read the whole entry and store named fields in an associative array. The array is cleared before the next entry so old fields do not carry over."
+    }
+  },
+  "ja": {
+    "2": {
+      "aiNarrative": "国別表はタブ区切りだ。フィールドに代入すると OFS で $0 が再構成され、逆に $0 を変えるとフィールドと NF が再計算される。\n\n範囲パターンは開始と終了を含む。同じレコードが両方に一致すれば範囲は一件で終わり、終了が現れなければ入力の最後まで続く。\n\n1984年の人口例は大陸名をキーに連想配列へ加算する。記録が離れても累計できるが、キーの取り出し順はアルファベット順とは限らない。\n\n著者たちは banana の (an)+ を例に左端最長の一致を示す。隣り合う二つの an が一度に一致する。数値と文字列の変換、引数、入力状態も文脈に依存する。\n\n本書の1988年の文脈では getline は成功時に正の値、終端で0、エラーで−1を返す。単純な真偽判定では−1も真なので、成功とエラーを区別する必要がある。"
+    },
+    "4": {
+      "aiNarrative": "報告は大陸と人口密度で並ぶ。新しい大陸に移ると、プログラムは先に前の大陸の小計を出す。最後の組は END で処理する。\n\n各行が全体の何パーセントかを示す別の報告書では、一度目に合計を求め、二度目に割合を出力する。\n\n人口の隣に首都も載せたい。国名を頼りに二つの表を突き合わせる。本書の自然結合では両方の表があらかじめソートされているのが前提だ。同じキーの行を集めて、相手側で一致する行と一つずつ組み合わせる。二行と三行なら六行になる。\n\nqawk は表の説明を読み、必要な項目を備えた最初の表を選んで AWK の番号に置き換える。当時のデータを使う教材だ。"
+    }
+  },
+  "ko": {
+    "2": {
+      "aiNarrative": "나라별 표는 탭으로 구분된다. 필드에 대입하면 OFS로 $0을 다시 만들고, $0을 바꾸면 필드와 NF를 다시 계산한다.\n\n범위 패턴은 시작과 끝을 모두 포함한다. 한 레코드가 두 조건에 다 맞으면 그 한 건으로 끝날 수 있고, 끝 조건을 만나지 못하면 입력 끝까지 이어진다.\n\n1984년 인구 예제는 대륙 이름을 키로 연관 배열에 누적한다. 떨어진 기록도 합할 수 있지만 키가 알파벳순으로 나오리란 보장은 없다.\n\n저자들은 banana에서 (an)+의 가장 왼쪽 최장 일치를 보여 준다. 이웃한 두 an이 한 번에 일치한다. 숫자와 문자열 변환, 함수 인수와 입력 상태도 문맥에 달린다.\n\n책의 1988년 문맥에서 getline은 성공 시 양수, 파일 끝에서 0, 오류 시 −1을 반환한다. 단순 참거짓 판단에서는 −1도 참이므로 성공과 오류를 구분해야 한다."
+    },
+    "4": {
+      "aiNarrative": "보고서는 대륙과 인구 밀도로 정렬돼 있다. 새 대륙을 만나면 프로그램은 이전 대륙의 소계를 먼저 출력하고 새 기록을 처리한다. 마지막 묶음은 END에서 마무리한다.\n\n각 행이 전체에서 차지하는 비율을 보여 주는 다른 보고서는 자료를 두 번 읽는다. 첫 번째로 총합을 구하고 두 번째로 비율을 출력한다.\n\n인구 옆에 수도까지 넣으려면 나라 이름으로 두 표의 짝을 맞춰야 한다. 책에 나오는 자연 조인은 양쪽 표가 미리 정렬돼 있어야 한다. 같은 키끼리 모아서 반대편의 키가 같은 줄과 하나하나 짝짓는다. 두 줄과 세 줄이 만나면 여섯 줄이 나온다.\n\nqawk는 표 설명을 읽고 필요한 필드가 있는 첫 표를 골라 AWK 필드 번호로 바꾼다. 당시 자료를 이용한 교육용 모형이다."
+    },
+    "1": {
+      "aiNarrative": "급여표 예제에는 이름, 시급과 근무 시간이 있다. AWK는 기본적으로 공백으로 필드를 나누며 $1은 이름, $2와 $3의 곱은 급여다. 프로그램은 근무 시간이 양수인 사람의 결과의 자릿수를 맞춰 출력한다.\n\n한 기록이 독립된 두 출력 규칙에 맞으면 두 번 출력된다. 조건을 OR로 묶으면 동작은 한 번이다. 저자들은 $0의 원래 기록과 NF의 필드 수로 빠진 항목을 확인한다.\n\n입력이 비어도 BEGIN과 END는 실행되지만 읽은 기록은 없다. 저자들은 평균을 구할 때 0으로 나누지 않도록 조건을 넣는다."
+    }
+  },
+  "hi": {
+    "2": {
+      "aiNarrative": "देशों की तालिका टैब से अलग है। किसी फ़ील्ड को बदलने पर OFS से $0 फिर बनता है; $0 बदलने पर फ़ील्ड और NF दोबारा तय होते हैं।\n\nरेंज पैटर्न में शुरुआत और अंत दोनों रिकॉर्ड शामिल हैं। एक ही रिकॉर्ड दोनों शर्तें पूरी करे तो रेंज उसी पर खत्म हो सकती है; अंत न मिले तो वह इनपुट के आखिर तक चलती है।\n\n1984 की आबादी का उदाहरण महाद्वीप के नाम पर ऐरे में जोड़ रखता है। अलग-अलग रिकॉर्ड से जोड़ जारी रहता है, लेकिन कुंजियों के वर्णक्रम में आने की गारंटी नहीं है।\n\nलेखक banana में (an)+ से सबसे बाएँ लंबे मिलान को दिखाते हैं: साथ के दोनों an एक बार में मिलते हैं। संख्या और स्ट्रिंग के बदलाव, फ़ंक्शन के मान तथा इनपुट की स्थिति भी संदर्भ पर निर्भर हैं।\n\nपुस्तक के 1988 वाले संदर्भ में getline सफलता पर धनात्मक मान, फ़ाइल के अंत में 0 और त्रुटि पर −1 देता है। साधारण सच-झूठ की जाँच में −1 भी सच है, इसलिए सफलता और त्रुटि में फ़र्क ज़रूरी है।"
+    },
+    "4": {
+      "aiNarrative": "रिपोर्ट महाद्वीप और जनसंख्या घनत्व के क्रम में है। नया महाद्वीप आने पर प्रोग्राम पहले पिछले समूह का जोड़ छापता है; अंतिम समूह END में पूरा होता है।\n\nदूसरी रिपोर्ट हर पंक्ति का कुल में प्रतिशत दिखाने के लिए डेटा दो बार पढ़ती है। पहली बार कुल निकालती है और दूसरी बार प्रतिशत छापती है।\n\nआबादी के बग़ल में राजधानी भी चाहिए तो देश के नाम से दो तालिकाओं का मेल बैठाना होगा। किताब के नेचुरल जॉइन के लिए दोनों तालिकाएँ पहले से क्रम में होनी चाहिए। एक ही नाम की सारी पंक्तियाँ इकट्ठी होती हैं। दूसरी ओर की हर मिलती पंक्ति से हर एक की जोड़ी बनती है। दो और तीन से छह पंक्तियाँ।\n\nqawk तालिकाओं का विवरण पढ़कर माँगे गए फ़ील्ड वाली पहली तालिका चुनता है और नामों की जगह AWK के नंबर रखता है। यह उस दौर के डेटा वाला शिक्षण नमूना है।"
+    }
+  }
+}

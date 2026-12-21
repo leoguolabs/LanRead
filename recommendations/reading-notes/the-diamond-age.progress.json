@@ -683,13 +683,13 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 44,
+  "readingUnits": 43,
   "guideHashes": {
-    "zh-Hans": "b38f52518f71ec2d44d364c396682c5c1a31aabad08e48536a660e71df6c49e7",
-    "en": "9a8459637bd82da8a85828ceb163601cdd6e83498abf0d28122092b2a44c9c62",
-    "ja": "10d82d81e574ac3770262fdc5860b9123ade4c045ea4a85eaacd849ab76c3d33",
-    "ko": "4dfc48a56642fbab8c4dc433685df1aab66d8140a04853613a58589ed3ad02e1",
-    "hi": "a519f9c1ae503c7c07a2edd6ebd1d804c9ea70dafc60d5a06cc1a8f8a7e325bc"
+    "zh-Hans": "b5ff7f1c879a039a42ba4e2bdcccaa6808bb0b101fe5a3949ed5eba9ecf0f07e",
+    "en": "d804aa3e3efde677e100b76278b5587e332738945d3fd5b26007275f23cfa198",
+    "ja": "a423e2c6817524d53b5a7b87ff19ca7b5bff0f5cd8013c621bc64347ca5937ab",
+    "ko": "bfacfed55502eaf92dd262211b5ca6b5d383a7da638731126fbf40250ac663d2",
+    "hi": "3c1943f725008b2d25dcfd9f98734a895c39edd09735f3a00fb31c2ef7ff4a76"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 220 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
@@ -697,6 +697,32 @@
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Rephrased key sentences about the title. Local only.",
     "2026-12-15: Rephrased Hindi page-distance reference. Local only.",
-    "2026-12-15: Rewrote the five-language ending around Nell, Miranda and the Primer based on the reading record, replacing edition and blurb details and removing the page-based reading goal. Local only."
-  ]
+    "2026-12-15: Rewrote the five-language ending around Nell, Miranda and the Primer based on the reading record, replacing edition and blurb details and removing the page-based reading goal. Local only.",
+    "2026-12-19: Checked units 1–20 against prior notes and restored a key event; original not reread and distribution rights unverified.",
+    "2026-12-19: Checked units 21–43 against existing notes, completing this pass over all 43; source not reread and third-party distribution rights unverified.",
+    "2026-12-20: Rechecked and edited five-language story units 1–33 and 35–43 against existing reading notes; unit 34 was not reviewed or changed. Added separately attributed Wikipedia CC BY-SA 4.0 plot and Kara Babcock CC BY-NC 4.0 review adaptations; available plot source does not cover final rescue. Guide has 43 units while reading record counts 44; reconcile difference. Local API and hashes verified. Source distribution rights, exact overview edition and native-speaker review remain unverified; no remote deployment.",
+    "2026-12-20: Reconciled old 44/43 count using recorded historical guide: the removed 44th was an artificial thematic epilogue, not an additional novel chapter. Existing unit 43 covers the recorded ending; unit 34 and source-based ending overview remain outstanding.",
+    "2026-12-21: Repaired five-language units 34 and 41 against existing full-text notes: distinguished finding clues from subsequently buying eleven keys, restored two-book plot and removed reading direction. Local API and hashes passed. Remaining units still need editorial review.",
+    "2026-12-21: Corrected five-language unit 15 using existing full-text notes, restoring the reported fifty thousand infants and sentencing conditions. Local API and hashes passed. Other units remain under review.",
+    "2026-12-21: Edited and cross-reviewed five-language units 22–24, 26, 28, 30, 31 and 33 using existing full-text reading notes, clarifying key points and story details. Local API and hashes passed. Other units remain under review.",
+    "2026-12-21: Revised and cross-reviewed five-language units 1–5 against existing full reading notes, including Bud’s arrest and death. Local API and hashes passed. Remaining units under review.",
+    "2026-12-21: Revised selected five-language units against existing full reading notes; local API and hashes passed. Remaining content under review.",
+    "2026-12-21: Revised and cross-reviewed five-language units 6–14 against existing full reading notes, clarifying key story events and outcomes. Local API and hashes passed. Remaining units under review.",
+    "2026-12-21: Reviewed remaining five-language units against existing full reading notes; corrected unit 34 using the original text in memory after a previous incomplete correction. Existing credited review checked. Local publication, API and hashes passed.",
+    "2026-12-21: Independently checked units 35, 37, 38 and 40 against existing notes and selected original text, corrected dress uniform and the observed child detail in five languages. Source only in memory. Local API and hashes passed."
+  ],
+  "completionStatus": "partial-ending-source-and-one-unit-unreviewed",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "summary": "五语依据法语维基固定版补最后救援，新增部分分别署名及CC BY-SA；保留既有来源及各自许可。",
+    "source": "https://fr.wikipedia.org/w/index.php?title=L%27%C3%82ge_de_diamant&oldid=230765688",
+    "limitations": "部分章节未复核，原书传播授权与法维所依据版本对应待核，未独立母语审校或远程部署。",
+    "guideHashes": {
+      "zh-Hans": "3d273af342bf4abbdad08a83ed79ef9409c3a6432461b51d93a9f45b013772b9",
+      "en": "7e3ab9d72c33f0b3c6dc3a3e4b0391d12e22dceea5e48e94b28eb62c660ac473",
+      "ja": "b3af07069009cad1d588ffe76310fed7f00b8ec5e77a24fe16ad9cc3e23925f9",
+      "ko": "b8243d66926b13ff1657f19001874960999aa5c9783f8fe832a77bb255cd82a4",
+      "hi": "6672a1944443b95ddfb1855acb580c3eeb09583ce7d5fc5ec9c8ab0ae47904e1"
+    }
+  }
 }

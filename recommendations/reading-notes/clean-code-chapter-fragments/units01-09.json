@@ -1,0 +1,1002 @@
+{
+  "en": [
+    {
+      "chapterTitle": "Front Matter · A Message Inside a Box of Licorice",
+      "keySentences": [
+        "Coplien sees a place for everyday maintenance in software work.",
+        "The code-review cartoon uses the frequency of exclamations as a humorous measure of readability.",
+        "Martin says applying principles to real code takes practice and judgment."
+      ],
+      "keywords": [
+        "Licorice",
+        "Door handles",
+        "Code review",
+        "Revision",
+        "Sombrero Galaxy"
+      ],
+      "inspectionQuestions": [
+        "What common ground do Coplien and Martin share about design and everyday maintenance?",
+        "What difference does the cartoon show between the two code reviews?"
+      ],
+      "aiNarrative": "Open a box of licorice in Denmark and you might find a little advice about honesty on the flap. James Coplien bought a twin pack. The reminder to be honest even in small matters sets him thinking about the care the architect Mies took over door handles. People use them every day.\n\nCoplien is quite happy to mention his disputes with Martin about test-driven development. Coplien still believes in thinking about design before coding. They have plenty of common ground when it comes to clearing the desk and putting things back where the next person can find them.\n\nA code-review cartoon treats the frequency of startled exclamations as a humorous signal of readability: both groups exclaim, but not equally often. Martin argues that improving code takes practice, such as clarifying a name, simplifying a complicated condition and using tests to check behavior. Knowing a principle helps; applying it to particular code still requires repeated practice and judgment.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 1 · An Hour at the Keyboard, Played Back",
+      "keySentences": [
+        "Every new feature in the old system moves the finish line for its replacement.",
+        "Several contributors judge code by what someone else can do with it.",
+        "Martin recommends leaving a small improvement behind each time you work on a file."
+      ],
+      "keywords": [
+        "Maintenance costs",
+        "Rewrites",
+        "Code review",
+        "Edit history",
+        "Boy Scout Rule"
+      ],
+      "inspectionQuestions": [
+        "How can a replacement take ten years to catch up with a product already in use?",
+        "What places does the programmer inspect during the recorded editing session?"
+      ],
+      "aiNarrative": "Martin once bought a popular piece of software and eventually gave up on it. Releases came further apart and brought fresh bugs. Some twenty years later he met an early employee and heard what the rush to ship had cost. Even a modest change meant finding a way through the mess left by the last one.\n\nWhat if a fresh team starts over? Meanwhile the old team has customers to look after. Every feature they deliver gives the new team something else to catch up with. Martin saw one such chase last ten years.\n\nMartin’s old editor could record an hour of keystrokes and play them back like a movie on fast forward. Up goes the cursor to find a variable’s initial value. Then a detour to check the callers. A change gets undone, some text gets deleted again, and off we go to check a subclass for an override. Martin reckons reading takes over ten times as long as writing. A better name might spare the next reader one of those trips.\n\nMartin calls this the Boy Scout Rule: leave the code a little cleaner than you found it. A clearer name or a simpler condition can be a small start.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 2 · What Does the 4 in a Cell Mean?",
+      "keySentences": [
+        "The loop reveals its purpose without gaining a branch.",
+        "A distinctive name makes a rule easier to find across a project.",
+        "A class can supply enough context to keep its members’ names short."
+      ],
+      "keywords": [
+        "Ottinger",
+        "Minesweeper",
+        "Naming",
+        "Scope",
+        "Search"
+      ],
+      "inspectionQuestions": [
+        "What does a 4 at index zero tell the player?",
+        "How can a common GSD prefix get in the way of autocomplete?"
+      ],
+      "aiNarrative": "Tim Ottinger hands you a few lines of code. Visit each array in a list. If the element at index zero equals 4, put the array into a second list. Every line makes sense. Try telling someone what the program has picked out for whom.\n\nCall the list a game board and each entry a cell. Let the 4 stand for a flag. Suddenly you’re playing Minesweeper. The loop runs just as deep as before and makes the same decision. In the next refinement, each cell can report whether it is flagged.\n\nSuppose the working week changes. How many unrelated hits would a search for 5 turn up? The opposite problem comes with putting GSD on every class. Type G and the menu fills up. Even the first printing supplies a cautionary example. In one example, realTaskDays makes its debut and promptly turns into realdays.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 3 · What Goes Around a Test Page?",
+      "keySentences": [
+        "The main actions should sit one step below the function’s name in detail.",
+        "Looking up inherited pages and building paths deserve names of their own.",
+        "A query that also changes state may only be safe to call at certain times."
+      ],
+      "keywords": [
+        "FitNesse",
+        "Functions",
+        "Levels of abstraction",
+        "Arguments",
+        "Side effects"
+      ],
+      "inspectionQuestions": [
+        "Which setup goes closer to the page itself, the suite’s or the ordinary one?",
+        "Why does a Boolean survive the refactoring despite Martin’s objections to flags?"
+      ],
+      "aiNarrative": "A FitNesse function searches pages, assembles paths and adds line breaks. Its purpose is easy to lose in the details: it adds setup and teardown content to a test page.\n\nAfter refactoring, the function checks whether the page is a test, adds setup and teardown when needed, and returns HTML. Suite setup comes before ordinary setup, while suite teardown comes after ordinary teardown, wrapping the test from the outside.\n\nFour places need to look up an inherited page and build a directive. Now they share a function called include. One Boolean argument survives. Martin has just explained how baffling a stray true or false can look at a call site. Removing this one would mean editing existing callers. He draws the line there for now.\n\nMartin also warns that a method presented as a query can change state. That hidden side effect restricts when it is safe to call.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 4 · How Long Will That Comment Make You Wait?",
+      "keySentences": [
+        "A promise about timing has to hold up against the actual flow of control.",
+        "A default documented far from its definition can change unnoticed.",
+        "The reason for an algorithmic choice may be worth recording."
+      ],
+      "keywords": [
+        "Waiting for closure",
+        "Stale comments",
+        "Defaults",
+        "Prime sieve",
+        "Loop bound"
+      ],
+      "inspectionQuestions": [
+        "When would the comment on waitForClose lead you to expect a return?",
+        "Why keep a few lines about square roots after cutting so much history?"
+      ],
+      "aiNarrative": "A comment says “return when closed,” which can sound like immediate notification as soon as the state changes. The code returns immediately if already closed; otherwise it waits and checks again after waking. The loose wording hides the waiting behavior and can create a false expectation.\n\nSome of the most troublesome comments sound perfectly sensible. Consider a note about a default port beside the function that sets the port. The default lives somewhere else. Why would anyone changing it think to come back here?\n\nMartin deliberately wrote an awkward prime sieve for a class: lengthy historical comments even called an empty array null. In the revision, method names explain initialization, crossing out multiples and collecting results. A retained explanation answers why the sieve need only check through the square root: every composite has a factor greater than 1 and no larger than its square root. For example, 49 is eliminated when 7 is checked.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Squint at the Bold Widget",
+      "keySentences": [
+        "White space can show which statements belong together.",
+        "Keeping callers near the functions they use saves trips through the file.",
+        "Martin’s preferred line limit is a personal choice."
+      ],
+      "keywords": [
+        "Blank lines",
+        "Vertical distance",
+        "Indentation",
+        "Line width",
+        "Team conventions"
+      ],
+      "inspectionQuestions": [
+        "How do blank lines help readers distinguish groups of code that do different jobs?",
+        "When all the equals signs line up, which column might you stop reading?"
+      ],
+      "aiNarrative": "Two versions of a FitNesse bold-text widget show what blank lines can do. Remove them and distinct groups run together; put a comment between related fields and the opposite happens, separating information that belongs together.\n\nSurely lining up the equals signs makes a handsome table? Martin tried it. His gaze slid down the right column, taking in the values and skipping the names on the left. These days a long table of declarations makes him wonder whether the class has too many jobs.\n\nA combined count of line widths from seven Java projects shows that even on a logarithmic scale, the frequency drops sharply after 80 characters. Martin likes a ceiling of 120. When FitNesse began, the team took about ten minutes to settle on formatting and put it into their editors. He had to live with a few choices he wouldn’t have made himself.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6 · Perimeters Tomorrow, or a Triangle?",
+      "keySentences": [
+        "Exposing dimensions can let a reader see a whole operation in one place.",
+        "Giving each shape its own area calculation makes a new shape easier to add.",
+        "Finding out what the caller wants can save a tour of another object’s internals."
+      ],
+      "keywords": [
+        "Data structures",
+        "Polymorphism",
+        "Area",
+        "Law of Demeter",
+        "Scratch file"
+      ],
+      "inspectionQuestions": [
+        "Where would you put the three perimeter formulas in each design?",
+        "How much less does the caller need to know after a chain of calls becomes three lines?"
+      ],
+      "aiNarrative": "Take a square, a rectangle and a circle. In one program they supply their dimensions and Geometry identifies each shape and works out its area. In another they each know how to do the calculation. Both deliver the same table of areas. Ask for perimeters tomorrow and the first design can keep all three formulas together. The second requires three visits.\n\nNow ask for a triangle. In the second program it can bring along its own area formula and leave the other shapes alone. In the first, go back to every operation that identifies shapes. Would it recognize a triangle?\n\nAnother example opens a temporary file by asking a context for options, then a temporary directory and its absolute path, before creating an output stream. Splitting the calls across lines does not remove the caller’s knowledge of that internal chain. Martin suggests giving the context a filename and asking it to create the output stream, keeping directory selection inside the object providing the service.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7 · No Lunch Claim. How Much Goes on the Bill?",
+      "keySentences": [
+        "The caller’s response helps determine which failures deserve separate types.",
+        "A stack trace rarely tells the reader what an operation was trying to accomplish.",
+        "An empty list lets a payroll loop finish naturally when there are no employees."
+      ],
+      "keywords": [
+        "Exceptions",
+        "Meal allowance",
+        "Special case",
+        "Error messages",
+        "Empty list"
+      ],
+      "inspectionQuestions": [
+        "Why would adding zero for an employee with no lunch claim give the wrong total?",
+        "When would the caller want to catch the vendor’s exceptions separately?"
+      ],
+      "aiNarrative": "The bill reaches the line for meals and suddenly we’re in an exception handler. What happened? An employee put in no meal claim that day. At this company that’s a reason to pay a daily allowance. The calculation has to continue and adding zero would give the wrong answer.\n\nMichael Feathers arranges for the query to return a meal expense object either way. An ordinary one reports the amount claimed. A special one reports the allowance. Whoever adds up the bill can keep asking the same question. What’s the total? A company rule once tucked away in an error handler has a name of its own.\n\nWhat if something really did go wrong? In another example a vendor’s port can fail to open in three ways. The caller reports and logs all three. A wrapper can translate them into one exception carrying the cause. Separate types earn their keep when one failure needs handling here and another should travel further.\n\nAn error message should say what the operation was trying to do, because a stack trace alone may not provide that context. When there are no employees, returning an empty list lets the caller's loop finish without a special null check.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8 · Waiting for Hello",
+      "keySentences": [
+        "Small experiments separate learning a library from debugging the application.",
+        "Generics can remove a cast while leaving clear() available on a mutable map.",
+        "A stand-in can exercise the client before another team settles on an interface."
+      ],
+      "keywords": [
+        "Learning tests",
+        "log4j",
+        "Console",
+        "Map",
+        "Adapter"
+      ],
+      "inspectionQuestions": [
+        "What happened in the logging experiment when the explicit stream and then the layout were removed?",
+        "What extra power goes with a mutable map handed to someone who only needs to look up a sensor?"
+      ],
+      "aiNarrative": "All James Grenning wants is a hello on the console. In the version of log4j he’s exploring, the first complaint is about a missing appender. He supplies a console appender. Now there’s no output stream. Give it a layout and specify standard output, and at last there’s a greeting.\n\nGrenning continues with small experiments: removing the explicit stream still produces the message, but removing the layout brings the error back. The book explains that the no-argument constructor initially creates an unconfigured appender. Keeping the experiments provides a repeatable record of the library’s observed behavior; the result still needs checking after an upgrade.\n\nWhen another team’s interface was not yet settled, Grenning’s group already knew the controller needed to send a frequency and a data stream. They defined an interface around their needs and tested the controller with a fake. Once the real interface was available, an adapter translated between the two, allowing their own work to proceed while containing the external dependency at the boundary.\n\nAnother boundary example passes out a mutable sensor Map. The recipient can look up a sensor by number, but can also call clear and empty the map. Generics remove casts, not that permission.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "hi": [
+    {
+      "chapterTitle": "आरंभिक पृष्ठ · मुलेठी की टॉफ़ी के डिब्बे में एक बात",
+      "keySentences": [
+        "कोपलियन कारख़ाने की रोज़ की देखभाल का ज़िक्र सॉफ़्टवेयर के सिलसिले में करते हैं।",
+        "कोड समीक्षा का कार्टून चौंकने की आवाज़ों की आवृत्ति से पठनीयता पर मज़ाक करता है।",
+        "मार्टिन के अनुसार वास्तविक कोड पर सिद्धांत लागू करने के लिए अभ्यास और निर्णय चाहिए।"
+      ],
+      "keywords": [
+        "मुलेठी",
+        "दरवाज़े का हैंडल",
+        "कोड की समीक्षा",
+        "दोबारा लिखना",
+        "सोम्ब्रेरो आकाशगंगा"
+      ],
+      "inspectionQuestions": [
+        "डिज़ाइन पर सोचने और रोज़ रखरखाव करने के बारे में कोपलियन और मार्टिन की क्या साझा राय है?",
+        "कार्टून दोनों कोड समीक्षाओं के बीच कौन सा फ़र्क़ दिखाता है?"
+      ],
+      "aiNarrative": "डेनमार्क में मुलेठी की टॉफ़ी के दो डिब्बे ख़रीदे। ढक्कन का मोड़ खोला तो अंदर छोटी बातों में भी ईमानदारी बरतने की नसीहत छपी थी। कोपलियन को वास्तुकार मीस याद आए। वे एक दरवाज़े का हैंडल भी कितने जतन से चुनते थे। घर में रहने वाला रोज़ उसे थामेगा।\n\nभूमिका लिखने बैठे तो मार्टिन के साथ अपनी बहस भी दर्ज की। पहले डिज़ाइन पर सोचने से कितनी मदद मिलती है और टेस्ट लिखने से कितनी? कोपलियन फिर भी कोड लिखने से पहले डिज़ाइन पर सोचने को ज़रूरी मानते हैं। रोज़ मेज़ साफ़ करने और सामान ऐसी जगह रखने की बात आई जहाँ अगला आदमी उसे ढूँढ़ सके, तो दोनों की ख़ूब बनी।\n\nकोड समीक्षा का एक कार्टून चौंककर निकली आवाज़ों की आवृत्ति को पठनीयता का मज़ाकिया संकेत बनाता है। दोनों कमरों से आवाज़ आती है, मगर बराबर बार नहीं। मार्टिन नाम साफ़ करने, जटिल शर्तें सँवारने और टेस्ट से व्यवहार जाँचने जैसे वास्तविक अभ्यास पर ज़ोर देते हैं। सिद्धांत जानना मदद करता है, पर उसे किसी ख़ास कोड पर लागू करने के लिए बार-बार अभ्यास और निर्णय चाहिए।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 1 · एक घंटे की टाइपिंग तेज़ रफ़्तार से",
+      "keySentences": [
+        "पुराने सॉफ़्टवेयर की हर नई सुविधा के साथ नई टीम का लक्ष्य भी आगे खिसकता है।",
+        "साथियों की एक कसौटी है कि कोई और उस कोड में बदलाव कर सकता है या नहीं।",
+        "मार्टिन हर बार फ़ाइल पर काम करते हुए एक छोटा सुधार छोड़ जाना चाहते हैं।"
+      ],
+      "keywords": [
+        "रखरखाव का ख़र्च",
+        "नए सिरे से लिखना",
+        "कोड की समीक्षा",
+        "संपादन का रिकॉर्ड",
+        "बॉय स्काउट का नियम"
+      ],
+      "inspectionQuestions": [
+        "नई टीम को पुराने संस्करण के पीछे कई साल क्यों लग सकते हैं?",
+        "एडिटर की रिकॉर्डिंग में प्रोग्रामर कोड समझने के लिए किन जगहों को जाँचता है?"
+      ],
+      "aiNarrative": "एक ज़माने में मार्टिन ने बड़ा लोकप्रिय सॉफ़्टवेयर ख़रीदा था। फिर उसे इस्तेमाल करना छोड़ दिया। नए संस्करण देर से आते और गड़बड़ियाँ बढ़ती जातीं। क़रीब बीस साल बाद शुरू के एक कर्मचारी से सुना कि जल्दी माल भेजने की क्या क़ीमत पड़ी। ज़रा सा सुधार करने के लिए भी उलझे कोड में रास्ता ढूँढ़ना पड़ता था।\n\nदूसरी टीम नए सिरे से लिख ले तो? इस बीच पुरानी टीम को ग्राहकों की ज़रूरतें पूरी करनी हैं। आज उधर एक सुविधा जुड़ी तो कल इधर उतना और काम। मार्टिन ने ऐसी दौड़ दस साल चलते देखी।\n\nउनका पुराना एडिटर एक घंटे में दबाई गई हर कुंजी दर्ज करके फ़िल्म की तरह तेज़ चला सकता था। कुछ लिखा। ऊपर जाकर वेरिएबल का शुरुआती मान देखा। फिर देखा कि मेथड को कौन बुलाता है। बदलाव वापस लिया, फिर मिटाया और जाँचने गए कि कहीं सबक्लास ने मेथड बदला तो नहीं। उनके हिसाब से पढ़ने में लिखने से दस गुना भी ज़्यादा वक़्त लगता है। एक नाम ठीक कर देने से अगले पाठक का चक्कर बच सकता है।\n\nमार्टिन इसे बॉय स्काउट नियम कहते हैं: कोड को पहले से थोड़ा साफ़ छोड़ें। नाम स्पष्ट करना या कोई उलझी शर्त सरल करना छोटी शुरुआत हो सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 2 · ख़ाने में लिखे 4 का मतलब",
+      "keySentences": [
+        "खेल के उदाहरण में लूप की बनावट बदले बिना उसका काम साफ़ होता जाता है।",
+        "नियम का सटीक नाम रखने पर बाद में उसे खोजकर बदलना आसान होता है।",
+        "क्लास के नाम से संदर्भ मिल सकता है और हर जगह परियोजना का नाम जोड़ने से फ़र्क़ छिप सकता है।"
+      ],
+      "keywords": [
+        "ओटिंगर",
+        "माइनस्वीपर",
+        "नामकरण",
+        "दायरा",
+        "खोज"
+      ],
+      "inspectionQuestions": [
+        "ऐरे में शून्य नंबर पर 4 होने से खिलाड़ी को क्या पता चलता है?",
+        "हर क्लास के आगे GSD लगाने से नाम पूरा करने वाले मेन्यू में क्या दिक़्क़त आती है?"
+      ],
+      "aiNarrative": "ओटिंगर एक छोटा प्रोग्राम सामने रखते हैं। सूची से एक-एक ऐरे निकालिए। शून्य नंबर पर 4 हो तो ऐरे दूसरी सूची में डाल दीजिए। हर पंक्ति समझ में आती है। अब कोई पूछ ले कि किसके लिए क्या चुना तो लिखने वाले को बुलाना पड़ेगा।\n\nपहली सूची खेल का बोर्ड है। हर ऐरे एक ख़ाना है। 4 यानी झंडा लगा है। अच्छा, माइनस्वीपर! लूप उतना ही गहरा है, शर्तें भी उतनी ही हैं, फिर भी अब आगे का अंदाज़ा लग जाता है। थोड़ी देर बाद ख़ाने की अपनी क्लास बनती है। उसी से पूछ लेते हैं कि झंडा लगा है क्या।\n\nहफ़्ते में काम के दिन बदलने के लिए 5 खोजें तो कितने बेमतलब नतीजे आएँगे? उधर हर क्लास के आगे GSD लगा दिया तो G दबाते ही पूरा मेन्यू भर गया। पहली छपाई में भी एक नमूना रह गया। जिस नाम को realTaskDays लिखा था वह थोड़ा नीचे realdays हो गया।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 3 · पहले तैयारी, आख़िर में समेटना",
+      "keySentences": [
+        "फ़ंक्शन के नाम से एक क़दम नीचे ही उसके मुख्य काम दिखाई देने चाहिए।",
+        "ऊपर के पन्ने ढूँढ़ने और रास्ता जोड़ने जैसी बारीकियों को अलग नाम दिए जा सकते हैं।",
+        "सिर्फ़ पूछने से ही स्थिति बदल जाए तो पूछने के समय पर पाबंदी लग जाती है।"
+      ],
+      "keywords": [
+        "FitNesse",
+        "फ़ंक्शन",
+        "अमूर्तन का स्तर",
+        "आर्ग्युमेंट",
+        "दुष्प्रभाव"
+      ],
+      "inspectionQuestions": [
+        "पूरे समूह और अकेले टेस्ट की तैयारियों में किसकी जगह पन्ने की मूल सामग्री के ज़्यादा क़रीब है?",
+        "सही या ग़लत बताने वाले आर्ग्युमेंट को पढ़ना मुश्किल मानने वाले मार्टिन ने आख़िर तक एक क्यों रखा?"
+      ],
+      "aiNarrative": "FitNesse का एक फ़ंक्शन पन्ने ढूँढ़ता है, रास्ते जोड़ता है और नई पंक्तियाँ डालता है। इतने ब्योरे में उसका असली काम छिप जाता है: टेस्ट पृष्ठ में तैयारी और समापन जोड़ना।\n\nसुधरे रूप में वह पहले देखता है कि पृष्ठ टेस्ट का है या नहीं, ज़रूरत पर तैयारी और समापन जोड़ता है और HTML लौटाता है। पूरे समूह की तैयारी अकेले टेस्ट से पहले और उसका समापन अकेले टेस्ट के बाद आता है; समूह बाहर से टेस्ट को घेरता है।\n\nचार जगह ऊपर के पन्ने खोजकर निर्देश बनाने का काम अब एक ही include में होता है। एक बूलियन आर्ग्युमेंट बचा है। मार्टिन ने अभी बताया था कि अचानक बीच में true पढ़कर क्या उलझन होती है। इसे हटाते तो पुराने बुलाने वालों को भी बदलना पड़ता। इस बार वे यहीं रुक गए।\n\nमार्टिन यह भी बताते हैं कि सवाल पूछने वाला मेथड अगर स्थिति बदल दे, तो छिपा असर उसे बुलाने का सही समय सीमित कर देता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 4 · टिप्पणी ने कब लौटने का वादा किया",
+      "keySentences": [
+        "समय का वादा पूरा होता है या नहीं, इसके लिए काम का असली क्रम देखना होगा।",
+        "किसी और जगह तय होने वाला डिफ़ॉल्ट मान टिप्पणी में लिखें तो बदलाव के समय छूट सकता है।",
+        "गणना की एक विधि चुनने की वजह समझाने में कुछ पंक्तियाँ देना फ़ायदेमंद हो सकता है।"
+      ],
+      "keywords": [
+        "इंतज़ार",
+        "पुरानी टिप्पणी",
+        "डिफ़ॉल्ट मान",
+        "अभाज्य संख्याएँ",
+        "लूप की सीमा"
+      ],
+      "inspectionQuestions": [
+        "waitForClose के ऊपर की टिप्पणी पढ़कर किस पल लौटने की उम्मीद बँधती है?",
+        "लंबी व्याख्या हटाने के बाद भी वर्गमूल के बारे में कुछ पंक्तियाँ क्यों बचीं?"
+      ],
+      "aiNarrative": "टिप्पणी कहती है “बंद होने पर लौटें”, जिससे लग सकता है कि स्थिति बदलते ही तुरंत सूचना मिल जाएगी। असल कोड पहले से बंद हो तो तुरंत लौटता है; खुला हो तो एक बार इंतज़ार करके जागने पर फिर जाँचता है। ढीला वर्णन इंतज़ार का तरीका छिपाकर ग़लत उम्मीद बना सकता है।\n\nमुश्किल पैदा करने वाली टिप्पणियाँ अक्सर बड़ी भरोसेमंद लगती हैं। पोर्ट तय करने वाले फ़ंक्शन के पास डिफ़ॉल्ट मान लिखा है। असल में यह मान कहीं और तय होता है। वहाँ इसे बदलने वाले को यहाँ भी क़लम चलाने की क्यों सूझेगी?\n\nमार्टिन ने कक्षा के लिए जानबूझकर पढ़ने में कठिन अभाज्य छन्नी लिखी थी। लंबी ऐतिहासिक टिप्पणियों के बीच ख़ाली ऐरे को null भी कहा गया था। सुधरे रूप में मेथड के नाम आरंभ करना, गुणज हटाना और नतीजे इकट्ठा करना बताते हैं; उपयोगी स्पष्टीकरण बचता है कि जाँच वर्गमूल तक क्यों काफ़ी है। हर भाज्य संख्या का एक गुणनखंड 1 से बड़ा और उसके वर्गमूल से छोटा या बराबर होता है। जैसे 49, 7 की जाँच पर हट जाता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 5 · खाली जगह से दिखते कोड के हिस्से",
+      "keySentences": [
+        "ख़ाली जगह से पता चल सकता है कि कौन से कथन मिलकर एक काम करते हैं।",
+        "एक दूसरे को बुलाने वाले फ़ंक्शन पास हों तो संबंधित कोड ढूँढ़ना आसान होता है।",
+        "मार्टिन की निजी पसंद और टीम की तय की हुई चौड़ाई में फ़र्क़ हो सकता है।"
+      ],
+      "keywords": [
+        "ख़ाली पंक्ति",
+        "ऊपर-नीचे की दूरी",
+        "हाशिया",
+        "पंक्ति की लंबाई",
+        "टीम के नियम"
+      ],
+      "inspectionQuestions": [
+        "ख़ाली पंक्तियाँ अलग-अलग काम करने वाले कोड के हिस्से पहचानने में कैसे मदद करती हैं?",
+        "बराबर के निशान एक सीध में रखने पर किस तरफ़ की जानकारी छूट सकती है?"
+      ],
+      "aiNarrative": "FitNesse में मोटे अक्षरों का काम करने वाले कोड के दो रूप ख़ाली पंक्तियों की अहमियत दिखाते हैं। उन्हें हटाने पर अलग हिस्से एक ढेर लगते हैं। दूसरी ओर, जुड़े हुए दो फ़ील्ड के बीच टिप्पणी आ जाए तो साथ पढ़ी जाने वाली बातें बँट जाती हैं।\n\nबराबर के निशान तो एक सीध में अच्छे लगेंगे? मार्टिन ने आज़माया। नज़र दाईं तरफ़ के मानों पर नीचे तक फिसल गई। किसे कौन सा मान मिला, छूट गया। अब ढेर सारे वेरिएबल एक साथ देखकर वे ये भी सोचते हैं कि क्लास ने ज़्यादा काम तो नहीं उठा लिया।\n\nसात जावा परियोजनाओं की पंक्तियों की लंबाई एक साथ गिनी गई है। 80 अक्षरों के बाद गिनती तेज़ी से गिरती है। खड़ा पैमाना लघुगणकीय है। मार्टिन अपनी हद 120 रखते हैं। FitNesse की टीम ने शुरुआत में कोई दस मिनट में नियम तय करके एडिटर में दर्ज किए। कुछ बातों पर उन्हें भी झुकना पड़ा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 6 · कल परिमाप चाहिए या एक त्रिभुज",
+      "keySentences": [
+        "आकृतियाँ अपने माप दें तो एक गणना के सारे सूत्र साथ पढ़ सकते हैं।",
+        "हर आकृति अपना क्षेत्रफल निकाल ले तो नई आकृति अलग से जोड़ना आसान है।",
+        "अस्थायी फ़ाइल वाले उदाहरण में मक़सद पूछने से याद रखने वाला रास्ता छोटा होता है।"
+      ],
+      "keywords": [
+        "डेटा संरचना",
+        "बहुरूपता",
+        "क्षेत्रफल",
+        "डेमेटर का नियम",
+        "अस्थायी फ़ाइल"
+      ],
+      "inspectionQuestions": [
+        "कल परिमाप माँगें तो दोनों प्रोग्रामों में कौन सी क्लास खोलनी पड़ेंगी?",
+        "अस्थायी डायरेक्टरी पाने की एक पंक्ति को तीन में बाँटने से बुलाने वाला किस जानकारी से बच गया?"
+      ],
+      "aiNarrative": "एक वर्ग, एक आयत और एक वृत्त हैं। पहले प्रोग्राम में तीनों अपने माप बताते हैं। Geometry आकार पहचानकर क्षेत्रफल निकालता है। दूसरे में हर आकृति ख़ुद हिसाब लगाती है। आज की क्षेत्रफल की तालिका दोनों दे देंगे। कल परिमाप चाहिए तो पहले में तीनों सूत्र साथ लिख सकते हैं। दूसरे में तीन घरों के चक्कर लगाने हैं।\n\nअब फ़रमाइश बदलें। एक त्रिभुज और चाहिए। दूसरे प्रोग्राम में त्रिभुज को अपना क्षेत्रफल निकालना सिखा दिया तो पुराने पड़ोसियों को छेड़ना नहीं पड़ेगा। पहले में हर उस जगह जाना होगा जहाँ आकार पहचाने जाते हैं। क्या तुम त्रिभुज को जानते हो?\n\nएक उदाहरण में अस्थायी फ़ाइल खोलने वाला कोड कॉन्टेक्स्ट से विकल्प, फिर अस्थायी डायरेक्टरी और उसका पूरा पथ लेकर आउटपुट स्ट्रीम बनाता है। कॉल तीन पंक्तियों में बाँटने पर भी इस्तेमाल करने वाले को अंदर की पूरी कड़ी जाननी पड़ती है। लेखक सुझाव देते हैं कि फ़ाइल नाम कॉन्टेक्स्ट को देकर उसी से आउटपुट स्ट्रीम बनवाएँ, ताकि डायरेक्टरी चुनने की ज़िम्मेदारी सेवा देने वाले ऑब्जेक्ट में रहे।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 7 · दोपहर के खाने का बिल नहीं आया तो कितना जोड़ें",
+      "keySentences": [
+        "अपवाद किस तरह बाँटें, यह कुछ हद तक बुलाने वाले की प्रतिक्रिया पर निर्भर है।",
+        "स्टैक ट्रेस से चूक की जगह पता चलती है, काम का मक़सद अलग से बताना पड़ता है।",
+        "कोई कर्मचारी न हो तो ख़ाली सूची के साथ जोड़ने का काम सहज ही पूरा हो जाता है।"
+      ],
+      "keywords": [
+        "अपवाद",
+        "भोजन भत्ता",
+        "विशेष स्थिति",
+        "गड़बड़ी का ब्योरा",
+        "ख़ाली सूची"
+      ],
+      "inspectionQuestions": [
+        "कर्मचारी ने खाने का ख़र्च नहीं माँगा तो शून्य जोड़ना भी ग़लत क्यों होगा?",
+        "बाहरी कंपनी के पोर्ट से आए तीन अपवाद अलग-अलग कब पकड़ने चाहिए?"
+      ],
+      "aiNarrative": "दोपहर के खाने तक पहुँचे तो हिसाब लगाता प्रोग्राम अचानक अपवाद सँभालने चला गया। हुआ क्या? उस दिन कर्मचारी ने खाने का ख़र्च नहीं माँगा। किताब की कंपनी में उस दिन भी एक तय भत्ता मिलता है। हिसाब अभी करना है और खाने के नाम पर शून्य जोड़ने से भी रक़म ग़लत निकलेगी।\n\nफ़ेदर्स इंतज़ाम करते हैं कि पूछने पर खाने के ख़र्च का ऑब्जेक्ट हमेशा मिले। बिल भेजे हैं तो वह पूरा ख़र्च बताएगा। बिल नहीं आया तो उस स्थिति के लिए बना ऑब्जेक्ट दिन भर का भत्ता बताएगा। जोड़ने वाले का वही पुराना सवाल है। कुल कितना? अपवाद में छिपे कंपनी के नियम को एक नाम मिल गया।\n\nसचमुच काम न बन पाए तो? दूसरे उदाहरण में एक बाहरी पोर्ट नहीं खुलता। तीन अलग अपवादों में हर बार रिपोर्ट करनी है और बात दर्ज करनी है। बीच की क्लास वजह समेत एक ख़बर दे सकती है। जब एक मामला यहीं निपटाना हो और दूसरा ऊपर भेजना हो तब अलग नाम काम आएँगे।\n\nत्रुटि के संदेश में यह भी बताना चाहिए कि काम क्या किया जा रहा था; स्टैक ट्रेस अकेले यह संदर्भ नहीं दे सकता। कर्मचारी न होने पर खाली सूची लौटे तो कॉल करने वाला बिना अलग null जाँच के लूप पूरा कर सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 8 · कंसोल पर hello का इंतज़ार",
+      "keySentences": [
+        "छोटे प्रयोगों में लाइब्रेरी सीखते समय अपने काम की गड़बड़ियाँ नहीं छाननी पड़तीं।",
+        "जेनेरिक प्रकार लगाने से कास्ट बचता है, तालिका ख़ाली करने वाला मेथड फिर भी रहता है।",
+        "साथी टीम के फ़ैसले से पहले भी एक डमी के सहारे अपना इंटरफ़ेस आज़मा सकते हैं।"
+      ],
+      "keywords": [
+        "सीखने के लिए टेस्ट",
+        "log4j",
+        "कंसोल",
+        "Map",
+        "अडैप्टर"
+      ],
+      "inspectionQuestions": [
+        "लॉगिंग प्रयोग में पहले आउटपुट स्ट्रीम का स्पष्ट उल्लेख और फिर फ़ॉर्मैट हटाने पर क्या हुआ?",
+        "सेंसर का नंबर देकर उसे खोजना था, पूरी बदलने योग्य तालिका देने से क्या और करने दिया?"
+      ],
+      "aiNarrative": "ग्रेनिंग बस कंसोल पर एक बार hello देखना चाहते थे। किताब में आए log4j के संस्करण ने पहले कहा कि अपेंडर नहीं है। कंसोल पर लिखने वाला लगा दिया। अब बोला कि आउटपुट स्ट्रीम नहीं है। लिखने का ढंग तय किया, मानक आउटपुट दिया और आख़िर सलाम मिला।\n\nग्रेनिंग छोटे प्रयोग जारी रखते हैं। आउटपुट स्ट्रीम को साफ़-साफ़ बताना हटाने पर भी संदेश आता है, लेकिन फ़ॉर्मैट हटाते ही त्रुटि लौटती है। किताब के अनुसार बिना आर्ग्युमेंट वाला कंस्ट्रक्टर शुरू में बिना कॉन्फ़िगरेशन का अपेंडर बनाता है। इन प्रयोगों को रखने से बाहरी लाइब्रेरी का देखा हुआ व्यवहार दोबारा जाँचा जा सकता है; संस्करण बदलने पर परिणाम फिर देखना होगा।\n\nदूसरी टीम का इंटरफ़ेस अभी तय नहीं था, फिर भी ग्रेनिंग की टीम जानती थी कि कंट्रोलर को फ़्रीक्वेंसी और डेटा स्ट्रीम भेजनी हैं। उसने अपनी ज़रूरत का इंटरफ़ेस बनाया और नक़ली विकल्प से कंट्रोलर जाँचा। असली इंटरफ़ेस आने पर अडैप्टर ने दोनों के नियमों के बीच अनुवाद किया। इससे अपना काम आगे बढ़ सका और बाहरी निर्भरता सीमा पर रखी गई।\n\nसीमा का एक और उदाहरण सेंसर का बदलने योग्य Map है। उसे पूरा देने पर दूसरा व्यक्ति नंबर से खोजने के साथ clear चलाकर तालिका खाली भी कर सकता है। जेनेरिक प्रकार कास्ट घटाते हैं, यह अनुमति नहीं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ja": [
+    {
+      "chapterTitle": "巻頭 · 甘草飴の箱の内側に",
+      "keySentences": [
+        "コプリエンは工場の日々の手入れをソフトウェアの現場に引き寄せて考える。",
+        "コードレビューの漫画は、驚きの声の頻度を読みやすさの冗談めいた目安にする。",
+        "原則を具体的なコードに適用するには練習と判断がいる。"
+      ],
+      "keywords": [
+        "甘草飴",
+        "ドアノブ",
+        "コードレビュー",
+        "書き直し",
+        "ソンブレロ銀河"
+      ],
+      "inspectionQuestions": [
+        "コプリエンとマーティンは、設計を考えることや日々の手入れについて何を共有しているか。",
+        "漫画は二つのコードレビューで何の違いを示しているか。"
+      ],
+      "aiNarrative": "デンマークで甘草飴を二箱買って、ふたを開けると折り返しに一言。小さなことにも正直であれ、とある。コプリエンが思い出したのは、ドアノブを一つずつ吟味した建築家ミースのことだ。そこに住む人は毎日そのノブを握る。\n\n序文を頼まれても、マーティンとの論争は引っ込めない。先に設計を練ること、テストを書くこと、それぞれどこまで役に立つか。毎日机を片づけ、次に探す人にわかる場所に物を戻す話になると、二人はよく気が合う。\n\nコードレビューの漫画では、驚きの声が上がる頻度を読みやすさのユーモラスな目安にする。どちらの部屋でも声は上がるが、回数が違う。マーティンは、名前をわかりやすくし、複雑な条件を整理し、テストで振る舞いを確かめるといった実践を重視する。原則を知ることは役立つが、具体的なコードへの適用には練習と判断が要る。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · 一時間のキー操作を早送りで",
+      "keySentences": [
+        "旧版に機能が加わるたびに、新チームの目標も遠のく。",
+        "仲間たちの挙げる基準の一つに、ほかの人が手を入れられるかどうかがある。",
+        "マーティンは作業のついでに一つでも改善しておくことを日課に勧める。"
+      ],
+      "keywords": [
+        "保守コスト",
+        "全面書き直し",
+        "コードレビュー",
+        "編集の再生",
+        "ボーイスカウトの規則"
+      ],
+      "inspectionQuestions": [
+        "書き直すチームが旧版を何年も追いかけることになるのはなぜか。",
+        "キー操作の記録で、プログラマーはコードを理解するためにどこを調べるか。"
+      ],
+      "aiNarrative": "かつてマーティンが買い、やがて見限った人気ソフトがある。新版の出る間隔が延び、不具合は増える。二十年ほどたって初期の社員に会い、出荷を急いだつけを聞いた。ちょっと直すにも、もつれたコードをかき分けて進むしかなかった。\n\n別のチームで一から書き直したらどうか。その間も旧チームには顧客がいる。今日あちらで機能が一つ増えれば、明日こちらが追う距離も延びる。十年かかった例をマーティンは知っている。\n\n昔使っていたエディタは、一時間分のキー操作を記録して映画のように早送りできた。少し打ち、上へ戻って変数の初期値を探す。呼び出し元を調べ、変更を元に戻し、また消し、サブクラスでオーバーライドしていないか見に行く。読む時間は書く時間の十倍を超えると彼は見積もる。変数名を一つ直しておけば、次の人は一往復せずに済むかもしれない。\n\nマーティンは、触れたコードを元より少しきれいに残すことをボーイスカウトの規則と呼ぶ。名前を明確にし、複雑な条件を整理するのも小さな一歩だ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · マスの中の4は何の印か",
+      "keySentences": [
+        "盤面の例では、ループの構造を保ったまま目的が見えてくる。",
+        "規則を正確に言い表す名前があれば、後で検索して変更箇所を探せる。",
+        "クラスの名前が文脈を補うこともあれば、共通の接頭辞が違いを隠すこともある。"
+      ],
+      "keywords": [
+        "オッティンガー",
+        "マインスイーパー",
+        "命名",
+        "スコープ",
+        "検索"
+      ],
+      "inspectionQuestions": [
+        "配列の0番目が4だと、プレイヤーには何がわかるか。",
+        "どのクラスにも GSD をつけると入力補完が使いにくくなるのはなぜか。"
+      ],
+      "aiNarrative": "オッティンガーが短いプログラムを持ってきた。リストから配列を一つずつ取り出し、0番目の要素が4ならその配列を別のリストに入れる。一行ずつなら読める。ところで、誰のために何を選び出したのか。書いた人を呼んで来たくなる。\n\n元のリストは盤面、中身はマス、4は旗が立った印。ああ、マインスイーパーか。ループの深さも判定の数も変わっていないのに、先が読めてくる。やがてマスに専用のクラスができ、旗の有無はマス自身に尋ねられるようになる。\n\n週の労働日数を変えるために5で検索したら、何件引っかかるだろう。逆に全クラスの先頭に GSD をつけると、G 一文字で補完候補が画面を埋める。この初刷にも格好の例が残った。ある例では、定義した realTaskDays が少し先で realdays に化けている。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 準備が先で後始末が最後",
+      "keySentences": [
+        "関数名から一段下りたところに、主な作業が見えるようにする。",
+        "継承元のページ探しやパスの組み立てにも名前をつけられる。",
+        "問い合わせが状態を変えると、いつ呼んでよいかに制約が生じる。"
+      ],
+      "keywords": [
+        "FitNesse",
+        "関数",
+        "抽象度",
+        "引数",
+        "副作用"
+      ],
+      "inspectionQuestions": [
+        "テストスイート全体の準備と個々のテストの準備では、どちらが本文に近いか。",
+        "真偽値の引数が読みにくいというマーティンが最後にも一つ残したのはなぜか。"
+      ],
+      "aiNarrative": "FitNesseのある関数はページを探し、パスを組み立て、改行を足す。細部に埋もれがちな目的は、テストページに準備と後始末を加えることだ。\n\n整理後はテストページか確かめ、必要な準備と後始末を加えてHTMLを返す。スイート全体の準備は個々の準備より前、全体の後始末は個々の後に置き、外側から包む。\n\n四か所で継承元のページを探して命令を組み立てていた仕事は、一つの include にまとまった。真偽値の引数が一つ残る。呼ぶ側にぽつんと真か偽かが出てきたら困ると説いたばかりだが、これを取るには以前からの呼び出し元も直す必要がある。今回の手直しはここまでだ。\n\nマーティンは、問い合わせの形をしたメソッドが状態まで変える例にも注意を促す。隠れた副作用があると、安全に呼べる時が限られる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · コメントはいつまで待つと言ったか",
+      "keySentences": [
+        "コメントが約束したタイミングを実際の処理順と比べてみる。",
+        "既定値をよその関数のコメントに書くと、変更時に忘れられやすい。",
+        "計算方法を選んだ根拠なら、数行を割いて説明する甲斐がある。"
+      ],
+      "keywords": [
+        "終了待ち",
+        "古いコメント",
+        "既定値",
+        "素数のふるい",
+        "ループの上限"
+      ],
+      "inspectionQuestions": [
+        "waitForClose の頭のコメントだけ読むと、いつ戻ってくるように思えるか。",
+        "素数の長い解説を削ったあと、平方根の話が数行残ったのはなぜか。"
+      ],
+      "aiNarrative": "コメントの「閉じたら戻る」は、状態が変わった瞬間に通知されるようにも読める。実際のコードは、すでに閉じていればすぐ戻り、まだなら一度待ってから再確認する。曖昧な説明は待ち方を隠し、誤った期待を生みうる。\n\n厄介なコメントほどもっともらしい。ポートを設定する関数の脇に既定値が書いてある。ところが値を決めた場所はよそにある。そちらを直した人が、ここも書き換えなければと気づくだろうか。\n\nマーティンは授業用に、わざと読みにくい素数のふるいを書いた。長い歴史の注釈を付けながら、空配列を null と呼んでしまう。改訂版では初期化、倍数の除外、結果の収集をメソッド名で示し、平方根まで調べればよい理由を説明として残す。合成数には1より大きく平方根以下の因数が必ずある。例えば49は7を調べるときに除ける。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 目を細めてコードを見比べる",
+      "keySentences": [
+        "空白の入れ方で、ひとまとまりの仕事が見えてくる。",
+        "呼び出す側と呼ばれる側が近くにあると、画面を行き来せずに済む。",
+        "マーティン個人の好みとチームが合意した書式には違いがある。"
+      ],
+      "keywords": [
+        "空行",
+        "縦の距離",
+        "インデント",
+        "行の長さ",
+        "チームの取り決め"
+      ],
+      "inspectionQuestions": [
+        "空行は、別々の仕事をするコードのまとまりをどう見分けやすくするか。",
+        "宣言を表のようにそろえると、どの列を読み飛ばしそうか。"
+      ],
+      "aiNarrative": "FitNesseの太字処理には、空行の役割を示す二つの書き方がある。空行を抜くと別々のまとまりが一塊に見える。逆に関連する二つのフィールドの間にコメントを挟むと、一緒に読みたい情報が離れてしまう。\n\n等号を縦一列にそろえたら、さぞ見やすいのでは。マーティンが試したところ、目が右の列をすべり落ち、どこに値を代入したか読み飛ばした。今では宣言がずらりと並ぶと、そのクラスが仕事を抱えすぎていないかも気になる。\n\n七つのJavaプロジェクトの行長を集計すると、80文字を超えたところで頻度が急に落ちる。頻度の目盛りは対数だ。本人は120文字を上限にしているが、普遍的な規則ではない。FitNesse のチームでは最初の10分ほどで書式を決め、少しは彼のほうが折れてエディタに設定した。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 明日は周の長さか、それとも三角形か",
+      "keySentences": [
+        "図形が寸法を公開すれば、一つの演算に必要な式をまとめて読める。",
+        "各図形が面積の求め方を知っていれば、新しい図形を独立に加えやすい。",
+        "一時ファイルの例では、目的を先に聞くと呼ぶ側の道のりが短くなる。"
+      ],
+      "keywords": [
+        "データ構造",
+        "ポリモーフィズム",
+        "面積",
+        "デメテルの法則",
+        "一時ファイル"
+      ],
+      "inspectionQuestions": [
+        "次に周の長さを求めるとしたら、それぞれどのクラスを開くか。",
+        "一時ディレクトリを得る式を三行に分けると、呼ぶ側が知らずに済むことは増えるか。"
+      ],
+      "aiNarrative": "正方形、長方形、円がある。一つ目のプログラムでは図形が寸法を見せ、Geometry が形を見分けて面積を計算する。二つ目では各図形が自分で計算する。今日の面積表はどちらでも作れる。明日、周の長さを頼まれたら、前者なら三つの式を一か所に書ける。後者では三軒とも訪ねて回ることになる。\n\n注文を三角形の追加に替えてみよう。今度は後者なら三角形に面積の求め方を教えれば、古株に用はない。前者では形を判定する場所を全部探し、三角形を知っているか聞いて回る。\n\n別の例では、一時ファイルを開くためにコンテキストからオプション、一時ディレクトリ、絶対パスを順に取得し、出力ストリームを作る。呼び出しを三行に分けても、利用側は内部構造を知る必要がある。著者はファイル名をコンテキストに渡し、出力ストリームの作成を任せることで、ディレクトリの選択をサービス提供側に隠す方法を提案する。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 昼食代の申請がない日にいくら足すか",
+      "keySentences": [
+        "呼ぶ側の対処の仕方によって、例外の分け方も変わる。",
+        "スタックトレースから失敗した場所は読めても、何をしようとしたかは補足が要る。",
+        "社員がいないときも、空のリストなら集計はそのまま終わる。"
+      ],
+      "keywords": [
+        "例外",
+        "食事手当",
+        "特殊ケース",
+        "エラー情報",
+        "空のリスト"
+      ],
+      "inspectionQuestions": [
+        "食事代の申請がなければゼロとすると、なぜ精算を誤るのか。",
+        "外部のポートが投げる三種類の例外を、別々に受ける意味が出てくるのはいつか。"
+      ],
+      "aiNarrative": "昼食代の精算にさしかかったところで、プログラムが例外処理に飛んだ。何が起きたのか。その日、社員から食事代の申請がなかった。この本の会社では、そんな日にも手当がつく。精算は続くし、ゼロを足したのでは額が合わない。\n\nフェザーズは問い合わせれば必ず食事代のオブジェクトが返るようにする。申請があれば実費の合計を答える。なければ専用のオブジェクトが一日分の手当を答える。集計係はいつもどおり「全部でいくら？」と聞けばよい。例外処理に隠れていた社内規定に、ようやく名前がついた。\n\n本当に仕事ができなかったときはどうか。別の例では外部のポートが開けず、三種類の例外のどれが来ても呼ぶ側は報告して記録を残す。間に立つクラスから原因を添えて一種類で知らせてもらおう。ここで対処するものと上に任せるものに分かれたら、呼び名も分ける甲斐が出てくる。\n\nエラーには、何をしようとしていたかも添えたい。スタックトレースだけではその文脈が分からないことがある。社員がいなければ空のリストを返し、呼び出し側は特別な null の確認なしにループを終えられる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · コンソールに hello が出るまで",
+      "keySentences": [
+        "小さな実験なら、ライブラリを覚える時間と自分の処理を調べる時間を分けられる。",
+        "ジェネリクスでキャストは省けても、表を空にする操作は残る。",
+        "相手の仕様が固まる前に自分たちのインターフェースを代役で試せる。"
+      ],
+      "keywords": [
+        "学習テスト",
+        "log4j",
+        "コンソール",
+        "Map",
+        "アダプター"
+      ],
+      "inspectionQuestions": [
+        "ログの実験では、出力ストリームの明示指定と書式を順に外すと何が起きたか。",
+        "番号でセンサーを探してほしいだけの相手に、変更可能な表を丸ごと渡すと何まで許すことになるか。"
+      ],
+      "aiNarrative": "グレニングが見たいのはコンソールに hello の一言。この版の log4j はまずアペンダーがないと言う。コンソール用のものを加えると、今度は出力ストリームがない。書式を決めて標準出力を指定し、ようやく挨拶が返ってきた。\n\nグレニングは小さな実験を続ける。出力ストリームの明示指定を外してもメッセージは出るが、書式を外すと再びエラーになる。本書によれば、引数なしのコンストラクターは最初、未設定のアペンダーを作る。実験を残せば外部ライブラリで観察した振る舞いを繰り返し確かめられるが、更新後の結果は改めて確認する必要がある。\n\n別チームのインターフェースがまだ決まっていない段階でも、こちらは周波数とデータストリームを送る必要を知っていた。チームは必要に合わせてインターフェースを定義し、代役で制御側をテストする。実際の仕様が決まった後はアダプターで両者の約束を変換した。自分たちの作業を進めつつ、外部への依存を境界に集められる。\n\n境界の別の例では、変更可能なセンサーのMapを丸ごと渡すと、番号で検索するだけでなくclearで空にすることもできる。ジェネリクスはキャストを減らしても、その操作権限は狭めない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ko": [
+    {
+      "chapterTitle": "책머리 · 감초 사탕 상자 안쪽에 적힌 한마디",
+      "keySentences": [
+        "코플리언은 공장에서 날마다 설비를 돌보는 일을 소프트웨어 현장에 비춰 본다.",
+        "코드 리뷰 만화는 놀란 소리의 빈도를 가독성의 익살스러운 지표로 삼는다.",
+        "원칙을 실제 코드에 적용하려면 연습과 판단이 필요하다."
+      ],
+      "keywords": [
+        "감초 사탕",
+        "문손잡이",
+        "코드 리뷰",
+        "고쳐 쓰기",
+        "솜브레로은하"
+      ],
+      "inspectionQuestions": [
+        "코플리언과 마틴은 설계를 생각하는 일과 일상적인 관리에서 어떤 공통점을 보일까?",
+        "만화는 두 코드 리뷰 사이의 어떤 차이를 보여 줄까?"
+      ],
+      "aiNarrative": "덴마크에서 감초 사탕 두 상자를 사서 열었더니 뚜껑이 접히는 자리에 한마디가 적혀 있다. 작은 일에도 정직하라는 얘기다. 코플리언은 문손잡이 하나까지 공들여 고르던 건축가 미스를 떠올린다. 그 집에 사는 사람은 날마다 그 손잡이를 쥔다.\n\n서문을 맡고도 마틴과 다툰 이야기는 빼놓지 않는다. 설계를 미리 궁리하는 일과 테스트를 쓰는 일은 저마다 얼마나 도움이 될까? 코플리언은 코드를 쓰기 전에 설계를 생각해야 한다고 여긴다. 날마다 책상을 치우고 다음 사람이 찾을 만한 곳에 물건을 돌려놓는 얘기가 나오면 둘은 제법 죽이 맞는다.\n\n코드 리뷰 만화는 놀란 탄성이 나오는 빈도를 읽기 쉬움의 유머러스한 신호로 삼는다. 두 방 모두 소리가 나지만 횟수는 다르다. 마틴은 이름을 명확히 고치고 복잡한 조건을 정리하며 테스트로 동작을 확인하는 식의 실제 연습을 강조한다. 원칙을 아는 것은 도움이 되지만 구체적인 코드에 적용하려면 반복 연습과 판단이 필요하다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "1장 · 한 시간 동안 누른 키를 빨리 감기로 보면",
+      "keySentences": [
+        "기존 제품에 기능이 하나씩 늘 때마다 새 팀의 목표도 멀어진다.",
+        "동료들이 꼽은 기준 가운데 하나는 다른 사람도 그 코드를 고칠 수 있느냐다.",
+        "마틴은 파일을 만진 김에 한 군데라도 더 낫게 해 두자고 권한다."
+      ],
+      "keywords": [
+        "유지 보수 비용",
+        "전면 재작성",
+        "코드 리뷰",
+        "편집 기록 재생",
+        "보이스카우트 규칙"
+      ],
+      "inspectionQuestions": [
+        "새로 쓰는 팀이 옛 버전을 여러 해 동안 쫓을 수 있는 이유는 뭘까?",
+        "편집 기록에서 프로그래머는 코드를 이해하려고 어떤 곳을 살펴보나?"
+      ],
+      "aiNarrative": "한때 마틴도 사서 쓰다가 결국 손을 뗀 인기 소프트웨어가 있다. 새 버전은 갈수록 늦게 나오는데 결함은 늘었다. 이십 년쯤 지나 초창기 직원한테서 납기를 서두른 대가를 들었다. 조금만 고치려 해도 얽히고설킨 코드 사이로 길을 내야 했다.\n\n다른 팀이 처음부터 다시 쓰면 어떨까? 그사이에도 원래 팀은 고객을 돌본다. 오늘 저쪽에 기능이 하나 늘면 내일 이쪽에서 따라갈 길도 그만큼 늘어난다. 마틴은 그렇게 십 년을 쫓아가는 팀도 봤다.\n\n예전에 그가 쓰던 편집기는 한 시간 동안 누른 키를 전부 기록해 영화를 빨리 감듯 보여 줬다. 몇 자 치다가 위로 올라가 변수의 초깃값을 찾는다. 이 메서드를 누가 부르는지 보고 돌아와 고친 걸 되돌리고 또 지운다. 이번엔 하위 클래스에서 재정의했는지 보러 간다. 마틴이 보기에 읽는 시간은 쓰는 시간의 열 배가 넘는다. 변수 이름 하나 잘 지어 놓으면 다음 사람은 한 번 덜 오갈지도 모른다.\n\n마틴은 코드를 발견했을 때보다 조금 더 깨끗하게 남기는 일을 보이스카우트 규칙이라 부른다. 이름을 분명히 하거나 복잡한 조건을 정리하는 것부터 시작할 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2장 · 칸에 든 4는 무슨 뜻일까",
+      "keySentences": [
+        "게임판 예제에서는 반복문 구조를 그대로 두고도 용도가 드러난다.",
+        "규칙을 정확히 나타내는 이름이 있으면 나중에 검색으로 고칠 자리를 찾기 쉽다.",
+        "클래스 이름으로 문맥을 짐작할 수도 있지만 프로젝트 이름을 되풀이하면 차이가 묻힌다."
+      ],
+      "keywords": [
+        "오팅거",
+        "지뢰 찾기",
+        "이름 짓기",
+        "유효 범위",
+        "검색"
+      ],
+      "inspectionQuestions": [
+        "배열의 0번째 값이 4라면 게임을 하는 사람에게 뭘 알려 주는 셈일까?",
+        "모든 클래스에 GSD를 붙이면 왜 자동 완성이 불편해질까?"
+      ],
+      "aiNarrative": "오팅거가 짧은 프로그램을 내민다. 목록에서 배열을 하나씩 꺼내 0번째 값이 4면 그 배열을 다른 목록에 넣는다. 한 줄씩은 다 읽힌다. 그런데 누구를 위해 뭘 골라냈느냐고 물으면 작성자를 도로 불러오고 싶어진다.\n\n원래 목록은 게임판, 안에 든 항목은 칸, 4는 깃발을 꽂았다는 표시다. 아하, 지뢰 찾기였구나. 반복문이 깊어진 것도 조건이 늘어난 것도 없는데 다음에 할 일이 벌써 짐작된다. 나중엔 칸에 클래스가 생겨 깃발이 꽂혔는지 그 칸에 바로 묻는다.\n\n일주일에 일하는 날 수를 바꾸려고 5를 검색하면 엉뚱한 결과가 얼마나 뜰까? 거꾸로 모든 클래스 앞에 GSD를 붙이면 G 하나에 자동 완성 목록이 꽉 찬다. 마침 이 책 첫 인쇄본에도 좋은 예가 남았다. 한 예에서 realTaskDays라고 정의해 놓은 이름이 조금 아래서는 realdays로 바뀐다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3장 · 준비가 먼저, 뒷정리가 나중",
+      "keySentences": [
+        "함수 이름에서 한 단계 내려가면 주된 동작이 보이도록 한다.",
+        "물려받을 페이지를 찾거나 경로를 잇는 일에도 따로 이름을 붙일 수 있다.",
+        "질문을 던졌을 뿐인데 상태가 바뀌면 물어도 되는 시점에 제약이 생긴다."
+      ],
+      "keywords": [
+        "FitNesse",
+        "함수",
+        "추상화 수준",
+        "인수",
+        "부수 효과"
+      ],
+      "inspectionQuestions": [
+        "테스트 모음 전체를 위한 준비와 개별 테스트 준비 중 본문에 더 가까운 건 어느 쪽일까?",
+        "참과 거짓을 넘기는 인수를 읽기 어렵다던 마틴은 왜 마지막에도 하나 남겼을까?"
+      ],
+      "aiNarrative": "FitNesse의 한 함수는 페이지를 찾고 경로를 이어 붙이며 줄을 바꾼다. 그 세부에 가려진 목적은 테스트 페이지에 준비와 뒷정리 내용을 넣는 것이다.\n\n정리한 함수는 테스트 페이지인지 확인하고 필요할 때 준비와 뒷정리를 넣은 뒤 HTML을 돌려준다. 모음 전체의 준비는 개별 준비보다 앞에, 전체 뒷정리는 개별 뒷정리 뒤에 와서 테스트를 바깥에서 감싼다.\n\n네 군데서 물려받을 페이지를 찾아 지시문을 만들던 일은 이제 include 하나가 맡는다. 참과 거짓을 받는 인수 하나는 남았다. 호출할 때 덩그러니 참이 하나 나오면 얼마나 난감한지 방금 말한 참이다. 이걸 빼려면 예전부터 이 함수를 부르던 쪽도 고쳐야 한다. 마틴은 이번엔 여기까지만 손을 대기로 한다.\n\n마틴은 조회처럼 보이는 메서드가 상태까지 바꾸는 경우도 지적한다. 숨은 부작용 때문에 안전하게 호출할 수 있는 시점이 제한된다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4장 · 주석은 언제 돌아온다고 했을까",
+      "keySentences": [
+        "주석이 약속한 시점에 실제로 돌아오는지는 제어 흐름을 봐야 한다.",
+        "다른 곳에서 정하는 기본값을 주석에 적어 두면 값이 바뀔 때 빠뜨리기 쉽다.",
+        "계산 방식을 고른 이유라면 몇 줄을 내어 설명할 만하다."
+      ],
+      "keywords": [
+        "종료 대기",
+        "낡은 주석",
+        "기본값",
+        "소수의 체",
+        "반복문의 상한"
+      ],
+      "inspectionQuestions": [
+        "waitForClose 위의 주석만 읽으면 언제 제어가 돌아온다고 생각할까?",
+        "소수를 다룬 긴 설명을 지우고도 제곱근 얘기를 몇 줄 남긴 까닭은 뭘까?"
+      ],
+      "aiNarrative": "주석의 ‘닫히면 돌아온다’는 상태가 바뀌는 순간 곧바로 알림을 받는다는 뜻처럼 읽힐 수 있다. 실제 코드는 이미 닫혔다면 바로 돌아오지만, 아직 열려 있다면 한 번 기다린 뒤 깨어나 다시 확인한다. 모호한 설명이 기다리는 방식을 감춰 잘못된 기대를 만들 수 있다.\n\n골치 아픈 주석일수록 제법 그럴듯하다. 포트를 설정하는 함수 옆에 기본값이 적혀 있다. 정작 그 값을 정하는 곳은 따로 있다. 거기서 값을 바꾼 사람이 여기까지 와서 한 자 고쳐야겠다고 생각할까?\n\n마틴은 수업용으로 일부러 읽기 어려운 소수의 체를 작성했다. 긴 역사 설명을 붙이면서 빈 배열을 null이라고 부르기까지 했다. 고친 버전은 초기화, 배수 제거, 결과 수집을 메서드 이름으로 드러내고 제곱근까지만 검사해도 되는 이유를 설명으로 남긴다. 합성수에는 1보다 크고 제곱근 이하인 약수가 반드시 있다. 예를 들어 49는 7을 검사할 때 걸러진다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5장 · 눈을 가늘게 뜨고 두 코드를 읽으면",
+      "keySentences": [
+        "여백을 열고 좁히는 것만으로도 어떤 문장들이 한 가지 일을 하는지 드러난다.",
+        "서로 부르는 함수를 가까이 두면 관련 코드를 찾기 쉽다.",
+        "마틴 개인이 정한 줄 길이와 팀이 합의한 규칙은 구별해서 읽을 필요가 있다."
+      ],
+      "keywords": [
+        "빈 줄",
+        "세로 거리",
+        "들여쓰기",
+        "줄 길이",
+        "팀 규칙"
+      ],
+      "inspectionQuestions": [
+        "빈 줄은 서로 다른 일을 하는 코드 묶음을 구별하는 데 어떻게 도움이 될까?",
+        "선언문을 표처럼 가지런히 늘어놓으면 어느 열을 놓치기 쉬울까?"
+      ],
+      "aiNarrative": "FitNesse의 굵은 글씨 처리 코드 두 형태는 빈 줄의 역할을 보여 준다. 빈 줄을 빼면 따로 나뉜 묶음이 한 덩어리가 된다. 반대로 관련 필드 사이에 주석을 끼우면 함께 읽어야 할 정보가 떨어진다.\n\n등호를 세로로 맞추면 적어도 보기는 좋지 않을까? 마틴이 해 보니 시선이 오른쪽 열만 죽 타고 내려가 어느 변수에 값을 넣었는지 놓쳤다. 요즘은 선언이 길게 늘어서면 클래스가 일을 너무 많이 떠안은 건 아닌지도 살핀다.\n\n자바 프로젝트 일곱 개의 줄 길이를 합쳐 살폈다. 80자를 넘기면 빈도가 뚝 떨어진다. 세로축은 로그 눈금이다. 마틴은 개인적으로 120자에 선을 긋는다. FitNesse 팀은 처음에 10분 남짓 들여 형식을 정하고 편집기에 등록했다. 그도 몇 군데는 양보했다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6장 · 내일은 둘레를 잴까, 삼각형을 더할까",
+      "keySentences": [
+        "도형이 치수를 공개하면 같은 연산에 쓰는 식을 한곳에서 볼 수 있다.",
+        "각 도형이 제 넓이를 구하면 새 도형 하나를 따로 보태기 쉽다.",
+        "임시 파일 예제에서는 목적을 물어보자 부르는 쪽이 알아야 할 길이 짧아진다."
+      ],
+      "keywords": [
+        "자료 구조",
+        "다형성",
+        "넓이",
+        "디미터 법칙",
+        "임시 파일"
+      ],
+      "inspectionQuestions": [
+        "내일 둘레가 필요하다면 두 구현에서 각각 어떤 클래스를 열어야 할까?",
+        "임시 디렉터리를 구하는 식을 세 줄로 풀어 쓰면 부르는 쪽에서 몰라도 되는 게 생길까?"
+      ],
+      "aiNarrative": "정사각형과 직사각형과 원이 있다. 첫 프로그램에서는 도형이 치수를 내놓고 Geometry가 모양을 알아보고 넓이를 구한다. 둘째 프로그램에서는 도형이 각자 구한다. 오늘 주문한 넓이 표는 둘 다 내놓는다. 내일 둘레를 재려면 첫째는 식 셋을 한곳에 쓰면 되고 둘째는 세 집을 다 찾아가야 한다.\n\n주문을 바꿔 삼각형을 추가해 보자. 이제 둘째는 삼각형에 넓이 구하는 법만 알려 주면 옆집을 건드릴 일이 없다. 첫째는 모양을 알아보던 곳을 모조리 찾아다니며 삼각형도 아느냐고 물어야 한다.\n\n다른 예제는 임시 파일을 열기 위해 컨텍스트에서 옵션, 임시 디렉터리, 절대 경로를 차례로 얻은 뒤 출력 스트림을 만든다. 호출을 세 줄로 나눠도 호출자는 내부 구조를 알아야 한다. 저자는 컨텍스트에 파일 이름을 주고 출력 스트림 생성을 맡겨 디렉터리 선택을 서비스를 제공하는 객체 안에 감추자고 제안한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7장 · 점심값을 청구하지 않은 날 얼마를 더할까",
+      "keySentences": [
+        "호출하는 쪽에서 어떤 조치를 할지가 예외를 나누는 기준이 된다.",
+        "스택 추적으로 실패한 위치를 찾아도 무슨 일을 하려 했는지는 알려 줄 사람이 필요하다.",
+        "직원이 없을 때 빈 목록을 돌려주면 합산 절차가 자연스럽게 끝난다."
+      ],
+      "keywords": [
+        "예외",
+        "식비 수당",
+        "특수 사례 객체",
+        "오류 정보",
+        "빈 목록"
+      ],
+      "inspectionQuestions": [
+        "직원이 식비를 청구하지 않은 날 0원을 더해도 계산이 틀리는 까닭은 뭘까?",
+        "외부 업체의 포트가 던지는 예외 세 가지를 언제 따로 받는 게 좋을까?"
+      ],
+      "aiNarrative": "점심값을 계산할 차례에 프로그램이 느닷없이 예외 처리로 건너뛴다. 무슨 일일까? 그날은 직원이 식비를 청구하지 않았다. 책에 나온 회사에선 그런 날에도 하루치 수당을 준다. 정산은 계속해야 하고 점심값에 0원을 적어 넣어도 틀린다.\n\n페더스는 조회하면 언제나 식비 객체를 돌려주게 한다. 청구한 날은 실비 합계를 알려 준다. 청구가 없으면 그 경우를 맡은 객체가 하루치 수당을 알려 준다. 더하는 사람은 늘 하던 대로 한마디만 물으면 된다. 다 합쳐 얼마죠? 예외 처리 속에 숨어 있던 사규에 드디어 이름이 생겼다.\n\n정말 일이 안 됐을 땐 뭐라고 알릴까? 다른 예에서 외부 업체의 포트가 열리지 않으면 예외 세 가지 중 무엇이 와도 보고하고 기록한다. 포트를 감싼 클래스가 원인을 붙여 한 가지로 전해도 된다. 하나는 여기서 처리하고 다른 하나는 위로 넘길 일이 생길 때 둘을 구별해 부를 보람이 있다.\n\n오류에는 무엇을 하려 했는지도 담아야 한다. 스택 추적만으로는 그 맥락을 알 수 없는 경우가 있다. 직원이 없으면 빈 목록을 반환해 호출자가 별도 null 확인 없이 반복을 마칠 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8장 · 콘솔에 hello가 찍힐 때까지",
+      "keySentences": [
+        "실험을 작게 떼어 내면 라이브러리를 익힐 때 우리 쪽 업무 처리까지 뒤질 필요가 없다.",
+        "제네릭으로 형 변환을 덜어 내도 표를 비우는 메서드는 남는다.",
+        "상대 팀의 규격이 미정이어도 대역으로 우리 인터페이스를 먼저 시험할 수 있다."
+      ],
+      "keywords": [
+        "학습 테스트",
+        "log4j",
+        "콘솔",
+        "Map",
+        "어댑터"
+      ],
+      "inspectionQuestions": [
+        "로그 실험에서 출력 스트림의 명시적 지정과 형식을 차례로 빼자 각각 무슨 일이 일어났을까?",
+        "번호로 센서를 찾으라는 뜻으로 변경 가능한 표를 통째로 건네면 뭘 더 할 수 있게 될까?"
+      ],
+      "aiNarrative": "그레닝이 보고 싶은 건 콘솔에 찍힌 hello 한마디다. 책에 나오는 버전의 log4j는 우선 어펜더가 없다고 한다. 콘솔에 쓰는 걸 하나 붙였다. 이번엔 출력 스트림이 없단다. 형식을 정해 주고 표준 출력을 지정하자 드디어 인사가 온다.\n\n그레닝은 작은 실험을 이어 간다. 출력 스트림의 명시적 지정을 빼도 메시지가 나오지만 형식 설정까지 빼면 오류가 다시 생긴다. 책에 따르면 인수 없는 생성자는 처음에 설정되지 않은 어펜더를 만든다. 이런 실험을 남기면 외부 라이브러리에서 관찰한 동작을 반복 확인할 수 있지만, 버전이 바뀐 뒤 결과는 다시 확인해야 한다.\n\n다른 팀의 인터페이스가 아직 정해지지 않았을 때도 그레닝 팀은 제어기가 주파수와 데이터 스트림을 보내야 한다는 사실을 알고 있었다. 필요한 인터페이스를 먼저 정의하고 대역으로 제어기를 시험한 뒤, 실제 인터페이스가 나오자 어댑터로 양쪽 약속을 변환했다. 자기 팀의 일을 먼저 진행하면서 외부 의존성을 경계에 모으는 방법이다.\n\n다른 경계 예제에서는 변경 가능한 센서 Map을 통째로 넘긴다. 받은 사람은 번호로 센서를 찾을 뿐 아니라 clear를 호출해 표를 비울 수도 있다. 제네릭은 형 변환을 줄여도 그 권한까지 없애지는 않는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "zh-Hans": [
+    {
+      "chapterTitle": "卷首 · 甘草糖盒里的一行字",
+      "keySentences": [
+        "科普利恩把工厂里的日常保养带进了软件讨论。",
+        "代码审查漫画用惊呼的频率幽默地表现可读性。",
+        "把原则用到具体代码里，需要反复练习和判断。"
+      ],
+      "keywords": [
+        "甘草糖",
+        "门把手",
+        "代码审查",
+        "改稿",
+        "草帽星系"
+      ],
+      "inspectionQuestions": [
+        "科普利恩和马丁对设计思考与日常维护有哪些共识？",
+        "漫画用两扇门后惊呼频率的差异说明了什么？"
+      ],
+      "aiNarrative": "在丹麦买两盒甘草糖，掀开盒舌，里面竟印着一句谈诚实的话。连小事也要诚实。科普利恩想起建筑师密斯给房子挑门把手的认真劲儿。住进屋里的人天天都要握它。\n\n替这本书写序，他照样提起自己和马丁争过的事。写测试和事先琢磨设计，各能帮多少忙？到了日常收拾桌面、把东西放回找得着的地方，两人倒很谈得来。\n\n书中的代码审查漫画把困惑的频率当作可读性的一种幽默信号：两组人都会惊呼，区别在于发生得多不多。马丁主张通过实际练习改善代码，例如在改动时顺手澄清名称、整理复杂条件，并用测试检查行为。理解原则有帮助，把它们用在具体代码里仍需要反复练习和判断。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第1章 · 把一小时的键盘动作放一遍",
+      "keySentences": [
+        "老系统继续接新需求，重写的终点也会跟着移。",
+        "几位同行对整洁的判断各有侧重，交给别人改是一道考验。",
+        "马丁把顺手改善眼前一处当成日常职责。"
+      ],
+      "keywords": [
+        "维护成本",
+        "重写",
+        "代码审查",
+        "编辑回放",
+        "童子军规则"
+      ],
+      "inspectionQuestions": [
+        "为什么重写团队可能需要多年追赶旧版？",
+        "编辑回放中，程序员为了弄清代码查阅了哪些地方？"
+      ],
+      "aiNarrative": "有一款软件，马丁买过，也亲手弃用过。新版本来得越来越慢，毛病却越来越多。约二十年后他遇到一位早期员工，才听到赶着交货的另一面。小改动也得从纠缠在一起的旧代码里找路。\n\n那就另起一班人重写呢？原班人马还得照顾客户。旧版今天多一个功能，新版明天就多一段路要追。马丁见过一场跑了十年的追赶。\n\n他当年用的编辑器能把一小时里按过的键全记下来，像电影一样快放一遍。敲几个字，再查变量最初的值，再去看谁调用了这个方法。改回去，又删掉，再去看子类有没有改写它。他估计读代码耗掉的时间是写代码的十倍以上。这样看，临走前把一个变量名改清楚，也许就省了下个人一次来回。\n\n马丁把这叫作童子军规则：离开时让代码比接手时整洁一点。改清一个名字、理顺一条复杂条件，都是可以从眼前做起的小事。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第2章 · 格子里的4是什么意思",
+      "keySentences": [
+        "棋盘的例子在不改循环结构的情况下逐步交代了用途。",
+        "名字要够精确，才方便后来的人用搜索找到同一条规则。",
+        "上下文可以由所属的类来给，重复项目名会淹没有用的区别。"
+      ],
+      "keywords": [
+        "奥廷格",
+        "扫雷",
+        "命名",
+        "作用域",
+        "搜索"
+      ],
+      "inspectionQuestions": [
+        "第零项等于4，究竟告诉了玩家什么？",
+        "统一的 GSD 前缀为什么反倒让自动补全难用？"
+      ],
+      "aiNarrative": "奥廷格拿来一小段程序。依次取出列表里的数组，若数组第零项等于4，就把这个数组收进另一个列表。每行都能读懂。要是有人问这段代码替谁挑出了什么，得请写它的人回来。\n\n把原来的列表叫作棋盘，把列表里的每一项叫作格子，再说清4是插了旗。原来是扫雷。循环没变深，判断也没增加，读者已经能接着猜出下一步。后来格子有了自己的类，索性让它回答有没有插旗。\n\n名字要给今天没在场的人留条路。比方说要改每周工作天数，搜一个5，屏幕上能冒出多少不相干的结果？反过来，给全项目的类都冠上 GSD，刚打个 G，补全菜单就挤满了。初印本恰好还留了个例子。定义了 realTaskDays，后面却写成 realdays。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第3章 · 准备在前，收尾在后",
+      "keySentences": [
+        "读者要能从函数名往下走一步就看到它的主要动作。",
+        "查找继承页和拼接路径这类细节可以单独取名。",
+        "若一次查询还会改变状态，调用时机就有了额外限制。"
+      ],
+      "keywords": [
+        "FitNesse",
+        "函数",
+        "抽象层次",
+        "参数",
+        "副作用"
+      ],
+      "inspectionQuestions": [
+        "套件准备和普通准备中，哪一项更靠近测试页正文？",
+        "马丁嫌布尔参数难读，重构后的函数为什么还留着一个？"
+      ],
+      "aiNarrative": "FitNesse 的一段函数忙着查找页面、拼接路径和换行，真正的目的却很难一眼看出来：它要给测试页加准备与收尾内容。\n\n整理后，函数先确认页面是否为测试，再在需要时插入准备和收尾，最后返回 HTML。套件准备放在普通准备之前，套件收尾则放在普通收尾之后，像从外面把测试包起来。\n\n四处都要往上找继承页、拼出指令，后来共用了一个 include。还有个布尔值没消失。马丁刚讲过，调用处突然冒出一个真假值有多费解。可要拿掉它，就得连旧调用者一起改。他这回给自己划的范围，到这里就收手。\n\n马丁还指出，有些看似只负责查询的方法会改变状态。这样的隐藏副作用会限制调用它的时机。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第4章 · 一条注释许了多久",
+      "keySentences": [
+        "注释里的一句时间承诺需要实际控制流程来兑现。",
+        "把默认值写进别处的注释，很容易漏掉后来的改动。",
+        "讲清算法选择的缘由，有时值得占几行地方。"
+      ],
+      "keywords": [
+        "等待关闭",
+        "过时注释",
+        "默认值",
+        "素数筛",
+        "循环上界"
+      ],
+      "inspectionQuestions": [
+        "只看 waitForClose 头上的注释，读者会以为它在什么时候返回？",
+        "筛素数的长篇说明删去后，马丁为什么留下平方根那几行？"
+      ],
+      "aiNarrative": "注释写着“关闭后返回”，听起来像状态一变就会立刻得到通知。实际代码在已经关闭时立即返回；尚未关闭时则先等待，再醒来检查。笼统的说明遮住了等待方式，读者容易对程序行为产生错误预期。\n\n注释最麻烦的时候，往往还写得挺像回事。端口设置函数旁写着默认值，真正定下这个数的地方却在别处。哪天有人改了默认值，怎么会想到来这里也改一笔？\n\n马丁故意写过一段难读的素数筛供课堂讨论：冗长注释交代历史，却把空数组称为 null。改写后，方法名分别说明初始化、筛除倍数和收集结果，留下的解释则回答为什么只需筛到平方根：合数必有一个大于 1 且不超过其平方根的因子。例如 49 在检查到 7 时就会被筛出。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 眯起眼睛看两段代码",
+      "keySentences": [
+        "有分有合的空白能帮人辨认哪些语句在讲同一件事。",
+        "彼此调用的函数挨近些，更容易找到相关代码。",
+        "马丁个人的行宽上限和团队最后采用的约定是两回事。"
+      ],
+      "keywords": [
+        "空行",
+        "纵向距离",
+        "缩进",
+        "行宽",
+        "团队约定"
+      ],
+      "inspectionQuestions": [
+        "空行怎样帮助读者区分代码里各自完成一件事的部分？",
+        "把声明排得像张表，目光可能漏看哪一列？"
+      ],
+      "aiNarrative": "FitNesse 中两段处理粗体的代码展示了空行的作用：抽掉空行，原本各自成段的内容便挤成一团。反过来，把注释放在两个密切相关的字段之间，也可能拆散读者应该一起理解的信息。\n\n那么，把每个等号都上下对齐总好看吧？马丁试过，自己的目光会沿着右边一列滑下去，忘了看这些值分别给了谁。遇到一长排声明，他现在还会想想，这个类是不是管得太多。\n\n七个 Java 项目的行宽统计显示，超过 80 个字符后频数陡降，统计使用了对数刻度。马丁个人偏好的上限是 120 个字符，并非通用规定。回想 FitNesse 开工那年，大家花了十来分钟讲好排法，写进编辑器设置，有些细节他自己也得迁就。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 明天要加周长，还是加个三角形",
+      "keySentences": [
+        "图形公开数据时，同一项运算可以在一处看全。",
+        "图形各自会算面积时，新增一种图形更容易独立完成。",
+        "临时文件的例子里，问清用途能缩短调用者要认的路。"
+      ],
+      "keywords": [
+        "数据结构",
+        "多态",
+        "面积",
+        "迪米特法则",
+        "临时文件"
+      ],
+      "inspectionQuestions": [
+        "若明天新增的是周长计算，两种写法分别要打开哪些类？",
+        "把临时目录的取值链拆成三行，调用者少知道了哪件事？"
+      ],
+      "aiNarrative": "手边有正方形、长方形和圆。第一份程序让它们摆出尺寸，由 Geometry 逐个认出形状，算面积。第二份把算法分给图形自己。眼下都能交出一张面积表。明天要算周长，第一份能把三个公式写在一起，第二份得逐家登门。\n\n换张需求单，加个三角形试试。第二份给新图形写好自己的面积算法，老邻居不用动。第一份得找全所有认形状的地方，问一句，你见过三角形吗？\n\n另一个例子要打开临时文件：调用者先从上下文取选项，再取临时目录及其绝对路径，最后自行创建输出流。即使把调用拆成三行，调用者仍需了解这一串内部结构。作者建议让上下文接收文件名并创建输出流，把目录选择藏在提供服务的对象内部。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 午饭没报账，账单上该加多少",
+      "keySentences": [
+        "调用者准备如何应对，会影响异常该分成几类。",
+        "栈轨迹能找到出错的位置，操作目的还得有人交代。",
+        "没有雇员时，空列表能让求和自然结束。"
+      ],
+      "keywords": [
+        "异常",
+        "餐费补贴",
+        "特例对象",
+        "错误信息",
+        "空列表"
+      ],
+      "inspectionQuestions": [
+        "员工没报餐费，为什么把这一项当零也会算错？",
+        "第三方端口抛出三种异常，什么情况下值得分开接住？"
+      ],
+      "aiNarrative": "算到午饭这一项，程序忽然跳进了异常处理。出了什么事？员工当天没有报餐费。按书里这家公司的规矩，这天照样该领一笔补贴。账还得接着算，把餐费直接算成零也不对。\n\n费瑟斯让查询总能交出一份餐费对象。报过账的回答实报总额，没报的由一个专门的对象回答当天补贴。负责加总的人照旧问一句，总共多少？原来藏在出错分支里的公司规矩，终于有了个名字。\n\n真正没办成的事又该怎么说？看另一个例子，供应商的端口开不了，三种异常到了调用者手里，都得上报、记日志。让包在外头的类统一转达，带上原来的缘由。等有一种需要当场处理，另一种得往上交时，分开称呼才真能帮上忙。\n\n报错时还要交代原本想做什么，栈轨迹未必能提供这层上下文。没有员工时，返回空列表能让调用者正常结束循环，无须另写一次 null 判断。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · 控制台上迟迟不见 hello",
+      "keySentences": [
+        "小实验把学习库的时间和排查自家业务的时间分开了。",
+        "泛型能省去强制转换，却不会从可变表里抹去清空操作。",
+        "合作方的接口尚未定下来时，可以先用替身试自己的接口。"
+      ],
+      "keywords": [
+        "学习性测试",
+        "log4j",
+        "控制台",
+        "Map",
+        "适配器"
+      ],
+      "inspectionQuestions": [
+        "日志实验中，去掉输出流和格式设置后分别观察到什么？",
+        "只想让人按编号查传感器，把整张可变表传出去又多送了什么？"
+      ],
+      "aiNarrative": "第一回，格伦宁只想让控制台打出一声 hello。书里那版 log4j 先说缺个输出器。好，添一个往控制台写的。这回又说没有输出流。给它配上格式，指定标准输出，终于等到了那声招呼。\n\n格伦宁继续做了小实验：撤掉显式指定的流，消息仍能输出；再拿掉格式配置，错误又出现。书中解释，无参构造的输出器最初并未配置。这些实验把第三方库的实际行为留成可重复检查的记录，升级版本后仍需核对结果。\n\n另一个团队的接口尚未定稿时，格伦宁一方已知道控制器需要传递频率和数据流。团队先按自己的需求定义接口，用替身测试控制器；真实接口确定后，再通过适配器转换两边的约定。这样可以先推进本方工作，同时把对外部接口的依赖集中在边界。\n\n还有一处边界问题：如果把可变的传感器 Map 整张交出去，对方除了按编号查找，还能调用 clear 清空它。泛型能省去类型转换，却不会收回这个权限。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

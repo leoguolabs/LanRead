@@ -1,0 +1,1002 @@
+{
+  "zh-Hans": [
+    {
+      "chapterTitle": "第5章 · 两地改标题，两边都保存成功了",
+      "keySentences": [
+        "让各地就近写入能少等一次远程往返。",
+        "同样两次改动，送到不同主库的顺序可能恰好相反。",
+        "自动合并能让副本一致，却未必能替人选出合适的标题。"
+      ],
+      "keywords": [
+        "多主复制",
+        "离线编辑",
+        "写冲突",
+        "副本收敛",
+        "复制拓扑"
+      ],
+      "inspectionQuestions": [
+        "手机上的日历离线也能改，跟两个机房各有主库有什么相似之处？",
+        "两个标题都传到对面了，为什么各自留下的反倒不同？"
+      ],
+      "aiNarrative": "一篇维基页面，原来的标题叫 A。在一个机房，有人把它改成 B。在另一个机房，另一位读者改成 C。两处都能接收写入，谁也没等对方，屏幕上很快就都显示保存成功了。\n\n两边观察到的先后顺序正好相反。第一处先写 B，后来收到 C。第二处先写 C，后来收到 B。假如照最后收到的算，两条消息全送到了，一条也没丢，两个机房却各留着别人改的标题。\n\n约好按字母顺序把两个标题拼起来，倒是能让两边都写成 B/C。可正式的标题要这么起吗？也可以把两个版本留给编辑。换成两笔各有编号的会议室预订，连怎么认出两个人在争同一件东西，都得懂一点订房的规矩。\n\n离线日历也会在各设备本地接受修改，等重新联网后再交换变化。它和两地多主一样，都要处理彼此尚未见过的写入；提早显示保存成功并不能消除冲突。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 牛奶和鸡蛋谁该留下",
+      "keySentences": [
+        "在同一组副本里保证读写相遇，仍可能碰到彼此并发的值。",
+        "判断后一次写入能取代什么，要看它已经见过哪些版本。",
+        "允许删东西时，合并购物车还得有办法辨认删除。"
+      ],
+      "keywords": [
+        "无主复制",
+        "法定人数",
+        "读修复",
+        "并发写入",
+        "版本向量"
+      ],
+      "inspectionQuestions": [
+        "五份固定副本，读写各等三份成功，至少有几份两边都在？",
+        "拿着牛奶那一版加面粉，能顺便覆盖另一人加的鸡蛋吗？"
+      ],
+      "aiNarrative": "在一张空购物单上，你添牛奶，我添鸡蛋。你下一次想起还要面粉，送回去的单子上写着牛奶和面粉。鸡蛋不见了，是你不想买，还是压根儿没看见我加过？\n\n先假设只有一台服务器。你带回的版本号说明你见过那张只有牛奶的单子。所以新单可以接替它。鸡蛋那张你没读过，服务器先把它留着。即使我和你按下保存的时间有先后，两次改动也可以算并发。\n\n等读到两份单子都有牛奶和鸡蛋，一边还添了火腿，一边添了培根，把两份凑齐去重似乎就行。要是我刚删掉一样呢？旧单很可能又把它带回来。多台副本各自接单时，版本向量能帮助认清来历，怎么处理删除还得另想办法。\n\n若读写针对同一组固定的五份副本，各等待三份成功，两组至少交叠一份。但交叠本身并不能解决并发值，也不能单独保证线性一致性；宽松法定人数把写入暂存到集合外时，交叠也未必成立。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 第三辆红车在哪儿",
+      "keySentences": [
+        "范围分区便于查相邻记录，写入集中时也容易出现热点。",
+        "按词项分区的索引能缩小某些查询的搜索范围，维护时可能跨区。",
+        "先把键分到稳定的分区，机器增减时就可以搬整区。"
+      ],
+      "keywords": [
+        "分区键",
+        "热点",
+        "局部索引",
+        "全局索引",
+        "再平衡"
+      ],
+      "inspectionQuestions": [
+        "为什么 0 号分区能列出本田和福特，却漏了沃尔沃？",
+        "原有四台机器各管理五个固定分区；加入第五台后，为什么可以只迁移 4、9、14、19 号分区，而不必重新划分所有键？"
+      ],
+      "aiNarrative": "到二手车网站挑辆红车。0 号分区报出两辆，191 号本田和 306 号福特。车是按编号分的，1 号分区还有一辆 768 号沃尔沃也是红的。手头每份颜色索引都只管自己那批车。\n\n如果把二级索引按颜色等索引词分区，而车辆记录仍按编号分区，“红色”这一索引项就能集中列出 191、306、768 三个编号，查询该词项只需访问对应的索引分区。代价是修改一辆车时可能需要更新另一分区的索引；异步更新期间，索引也可能暂时落后。\n\n机器数量变化时，分区本身不必重新划分。书中例子先由四台机器各管五个分区，加入第五台后，将 4、9、14、19 号分区各从一台旧机器迁过去。车辆所属分区可以不变，但路由查询的组件必须知道分区的新位置。\n\n按键范围存放时，相邻记录容易一起查询；但如果新数据都按时间落进最新范围，写入也会挤在同一分区。选择分区键时，这两种效果要一起考虑。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 新信就在眼前，未读怎么是零",
+      "keySentences": [
+        "隔离性管的是同时做几件事会怎样相互影响。",
+        "原子性让一组写入在中止时能够整个撤回。",
+        "数据库以外已经产生的效果不一定跟着事务一起撤销。"
+      ],
+      "keywords": [
+        "事务",
+        "原子性",
+        "隔离性",
+        "持久性",
+        "事务中止"
+      ],
+      "inspectionQuestions": [
+        "第二次写入还在进行，收件人看见了什么？",
+        "第二次写入彻底失败，第一笔已经插进去的记录怎么办？"
+      ],
+      "aiNarrative": "给 2 号用户送去一封写着 Hello 的信。先在邮件表里添一行，再把这个人的未读数加一。偏巧收件人在这两步中间进来，信已经在眼前了，未读数还是零。\n\n类似的两种情形，开头几乎一样。第一种里，送信的人还可以继续做完，问题在于收件人已经看到了做了一半的工作。第二种里，第二步出了错，整个事务要中止。先前插进去的那封信也得撤回，否则等上多久，数目都对不上。\n\n这才看得出把两笔写入放进同一个事务能省掉多少操心。再把边界往外推一步。如果应用早就托外面的邮件服务把信发走了，现在数据库愿意把自己的记录全部恢复原样，那封已经飞出去的信听谁的？",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 两人都查过，值班表还是空了",
+      "keySentences": [
+        "读已提交挡住脏读和脏写，两次查询仍可能看到不同时点。",
+        "读出同一个计数再各自加一写回，后一次写可能盖掉前一次。",
+        "写偏差可以出现在各自修改不同行的事务之间。"
+      ],
+      "keywords": [
+        "读已提交",
+        "快照隔离",
+        "丢失更新",
+        "写偏差",
+        "幻读"
+      ],
+      "inspectionQuestions": [
+        "两笔购车事务交错写入车辆所有权和发票，若允许脏写，为什么可能出现车归鲍勃、发票寄给爱丽丝？",
+        "各有一份前后一致的快照，为什么保不住班上至少有一个人？"
+      ],
+      "aiNarrative": "爱丽丝和鲍勃同时尝试购买同一辆车。如果一笔事务还未提交，另一笔就覆盖它写入的数据，两个事务对车辆归属和发票的更新可能交错，最后车主是鲍勃，发票却开给爱丽丝。这种覆盖未提交写入的情况叫脏写。让后来的写入等待前一事务提交或中止，可以防止这种异常。\n\n换一个例子，爱丽丝和鲍勃这次倒客气，谁也没碰对方的记录。他们都想请假。规矩是班上至少留一个人。两人各自查了 1234 号班，看见值班人数是二，这才放心地把自己撤下来。\n\n各人从头到尾读到的都可以是一份完整快照。把两份改动放在一起，班上却一个人都没了。这里没有哪一笔直接覆盖另一笔。两个人动的是自己那一行，作决定时却都用到了对方还在值班这个条件。这就叫写偏差。\n\n读已提交可以防止脏读和脏写，却不保证两次查询看到同一时刻。另一个例子中，两人都读到计数 42，各自加一再写 43，最终就可能少记一次更新。快照一致也不自动防止上面的写偏差。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 一条预订都没有，锁什么",
+      "keySentences": [
+        "并发执行只要效果等同于某种逐笔执行的次序，也能满足可串行化。",
+        "按索引范围加锁有时会连不相干的预订也一起拦住。",
+        "可串行化快照隔离会追踪读写冲突，有些事务得中止重试。"
+      ],
+      "keywords": [
+        "可串行化",
+        "串行执行",
+        "两阶段锁",
+        "谓词锁",
+        "可串行化快照隔离"
+      ],
+      "inspectionQuestions": [
+        "123 号会议室中午还空着，只锁住查询找到的行有什么用？",
+        "两个事务都从快照读到两名医生值班，随后各撤掉一人；可串行化快照隔离为何可能让后提交的事务中止重试？"
+      ],
+      "aiNarrative": "中午十二点到一点，123 号会议室有人订吗？没有。好，锁住刚查到的所有记录。等等，一行也没查到，第二个人照样可以来问，同样满意地订下这间屋子。\n\n谓词锁把刚才那个问题本身用上了。只要新预约会改变答案，就得等。嫌逐条判断太费事，还能借索引把范围放宽，例如干脆先锁住 123 号房的预约，代价是下午才来开会的人也可能要等。\n\n可串行化快照隔离采用另一种办法：事务先在快照上读取，系统追踪读写冲突，再决定能否提交。值班表示例中，事务 42 和 43 都先查询 1234 号班，再各自撤下一个人；索引可记录读取范围，以发现后来的写入影响了另一事务读过的内容。书中 42 先提交，43 中止并重试，重新读取时人数已经改变。\n\n可串行化看的是结果：即便事务实际交错，只要效果相当于某一种逐笔执行的顺序，就满足这一性质。两阶段锁是一种办法；这里的快照隔离方案则通过冲突检测决定是否需要重试。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · 等了这么久，邮件究竟发出去没有",
+      "keySentences": [
+        "一部分机器还在干活，另一部分却可能已经停了。",
+        "超时表示在期限内没收到回复，原因仍待判断。",
+        "超时定得太短，接手重试的机器可能很快也会过载。"
+      ],
+      "keywords": [
+        "部分失效",
+        "请求超时",
+        "排队延迟",
+        "网络分隔",
+        "连锁故障"
+      ],
+      "inspectionQuestions": [
+        "发信的机器没回话，哪种情形下立刻换人接手会多发一封？",
+        "多个入口的网络包同时争用同一个出口时，等待会发生在哪里？"
+      ],
+      "aiNarrative": "发邮件的任务交出去，等了好久也没人回话。换台机器再发一次吧？等待的人眼里，几种原因看上去没什么两样。\n\n可能是头一回请求半路丢了，第二回对面没能回应，第三回事情已经办完，丢的是回信。收件人手里说不定已经有一封了。从等回话的人这头看，连请求还在半路上这种可能都排除不了。\n\n网络拥塞也会让请求在半路等待。1、2、4 号入口来的包都要走 3 号出口，暂时走不了的只好排队。越忙时越容易等过了头。假如一超时就认定机器坏了，把它的任务全转给邻居，邻居的队也越排越长。原本只有一台忙不过来，最后谁都回不了话。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · 睡了一觉，手上的租约还算数吗",
+      "keySentences": [
+        "量一段时间可以在同一台机器上取两次单调时钟的差。",
+        "时钟即使显示到毫秒，也可能排错不同机器上事件的先后。",
+        "进程能在检查资格之后、实际写入之前停下来。"
+      ],
+      "keywords": [
+        "单调时钟",
+        "时钟偏差",
+        "进程停顿",
+        "租约",
+        "栅栏令牌"
+      ],
+      "inspectionQuestions": [
+        "一个节点先读到值 1，写入值 2 时本机时钟却比原写入者慢；按物理时间戳选较新值可能发生什么？",
+        "新令牌已经发出去，存储端得先见过什么才会拒绝旧令牌？"
+      ],
+      "aiNarrative": "一台机器写下 1，钟上是这一分钟的 42.004 秒。另一台读到了 1，给它加一，记下的时间是 42.003 秒。要是只留下时间较晚的那笔，明明顺着 1 算出来的 2 就给抹掉了。\n\n即便钟都对得上，程序也会突然停住。它先看租约，离过期还有十秒，正准备动手，停了十五秒。等它醒来，从没做完的那一步接着往下走。它还当自己是主，别人早就接班了。\n\n一种防护是在每次授予锁或租约时发放递增的栅栏令牌。书中旧客户端拿到 33 后暂停，租约过期；新客户端拿到 34 并先写入。存储端必须记录已接受的较新令牌，并在处理写入时拒绝较旧的 33。仅靠旧客户端自己检查租约，挡不住它暂停后迟到的写入。\n\n测量同一台机器上经过了多久，可以取两次单调时钟读数之差；它不能直接用来比较不同机器的绝对时间。物理钟显示得精细，也不代表它与另一台钟足够准确地同步。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第9章 · 为什么新照片旁边挂着旧缩略图",
+      "keySentences": [
+        "线性一致性要求每次操作看起来都在发起和返回之间某一刻生效。",
+        "可串行化讨论一组事务的结果能否用逐笔执行解释。",
+        "机房之间失联时，坚持线性一致性可能要让一侧请求等待或报错。"
+      ],
+      "keywords": [
+        "线性一致性",
+        "单副本语义",
+        "复制延迟",
+        "法定人数",
+        "CAP 定理"
+      ],
+      "inspectionQuestions": [
+        "缩图任务怎么会比照片先到？",
+        "写入尚未完成时，一个人读到新值，随后开始读取的人还能读到旧值吗？"
+      ],
+      "aiNarrative": "大图已经换了，小图还是昨天那张。等等吧，过一会儿副本总能赶上来。可第二天再看，明明各处都能调出新照片，缩略图怎么还没换？\n\n照片和任务沿两条路径传播。应用先存好新照片，再往消息队列里交一份缩图任务。指令走得快，干活的程序去附近的副本取图时，新照片还没到。它拿旧图认真做了一张小图，交差走了。后来大图到了，谁再去叫它做一遍？\n\n要是各地读起来都像在用同一份数据，写入完成以后才动身的读取就不能再拿到被替换的值。连写入还没做完的时候也有规矩。一个人既已读到新值，接下来才来读的人，在没有别的写入时就不能又读回旧值。\n\n线性一致性要求操作表现得像在调用与返回之间某一刻生效。可串行化则讨论事务整体是否等同某种逐笔执行顺序，两者关注点不同。若两地网络分隔，想保持线性一致性，某一侧可能只能等待或报错；这不是说所有故障都可用同一个 CAP 结论概括。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "en": [
+    {
+      "chapterTitle": "Chapter 5 · Two titles, two successful saves",
+      "keySentences": [
+        "Local writes can save a round trip to another region.",
+        "Two leaders can receive the same changes in opposite orders.",
+        "Automatic merging can produce agreement without producing a useful title."
+      ],
+      "keywords": [
+        "multi-leader replication",
+        "offline editing",
+        "write conflicts",
+        "convergence",
+        "replication topology"
+      ],
+      "inspectionQuestions": [
+        "What does an offline calendar on your phone have in common with two datacenters accepting writes?",
+        "How can both edits get through and still leave two different titles?"
+      ],
+      "aiNarrative": "A wiki page starts with the title A. A reader near one datacenter changes it to B. Another reader near a different datacenter changes it to C. Both sites take writes locally, so neither reader waits for news from the other. Both see a successful save.\n\nThe two sites observe the changes in opposite orders. One site writes B and later receives C. The other writes C and later receives B. Keep whatever arrived last and each site ends up with the other editor's title. Every message made it through.\n\nAgree to put both titles together in alphabetical order and the sites can settle on B/C. Would you publish that heading? You could keep both versions for an editor to judge. Now consider two meeting room bookings with different IDs. Even recognizing a conflict now takes some knowledge of the business.\n\nAn offline calendar also accepts edits locally and exchanges changes when devices reconnect. Like the two leaders, it must handle writes made without seeing one another. An early success message does not remove the conflict.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 5 · Who took the eggs out of the cart?",
+      "keySentences": [
+        "Overlapping quorums can still turn up concurrent values.",
+        "What an update can replace depends on the history it has seen.",
+        "A cart that allows removals needs a way to remember deletions during a merge."
+      ],
+      "keywords": [
+        "leaderless replication",
+        "quorum",
+        "read repair",
+        "concurrent writes",
+        "version vectors"
+      ],
+      "inspectionQuestions": [
+        "With five fixed replicas and three successes required for each read and write, what's the smallest possible overlap?",
+        "Can adding flour to the milk version safely replace someone else's eggs?"
+      ],
+      "aiNarrative": "You add milk to an empty shopping cart. I add eggs. Next time you remember the flour, you send back a list containing milk and flour. No eggs. Did you decide against them, or had you simply never seen me put them in?\n\nStart with a single server. The version number you brought back tells the server you've seen the list with just the milk. Yours can replace that one. You hadn't seen the eggs, so the server keeps that version too. Our writes can count as concurrent even if we pressed the buttons at different times.\n\nEventually both lists have milk and eggs, one has ham and one has bacon. Combining them and dropping duplicates looks easy enough. Now let me remove an item. An old list might put it right back. With several replicas taking writes, version vectors help sort out the history. The cart still needs a policy for removals.\n\nFor the same fixed set of five replicas, a read and a write that each wait for three successes must overlap in at least one replica. That overlap alone does not resolve concurrent values or guarantee linearizability. With a sloppy quorum, a temporary write outside the designated set may not overlap the read.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 6 · Where's the third red car?",
+      "keySentences": [
+        "Key ranges make nearby records easy to find but can concentrate writes.",
+        "Partitioning an index by term can narrow a search at the cost of cross-partition updates.",
+        "Stable partitions let a cluster move whole groups of keys when machines come and go."
+      ],
+      "keywords": [
+        "partition key",
+        "hot spots",
+        "local index",
+        "global index",
+        "rebalancing"
+      ],
+      "inspectionQuestions": [
+        "Why can partition 0 list the Honda and Ford but miss the Volvo?",
+        "Four machines each hold five fixed partitions. When a fifth joins, why can partitions 4, 9, 14 and 19 move without assigning every key to a new partition?"
+      ],
+      "aiNarrative": "You're shopping for a red used car. Partition 0 has two for you, Honda 191 and Ford 306. The cars are filed by number, and there's a red Volvo, number 768, in partition 1. Each color index knows only the cars in its own partition.\n\nIf the secondary index is partitioned by term such as color while the car records remain partitioned by ID, the “red” entry can list 191, 306 and 768 together. A lookup of that term reaches the corresponding index partition. The tradeoff is that changing a car may require an update to an index in another partition; asynchronous updates can leave the index temporarily behind.\n\nA change in machine count need not change which partition owns each key. In the book’s example, four machines initially hold five partitions each; when a fifth joins, partitions 4, 9, 14 and 19 move from the old machines to the newcomer. Cars can stay assigned to their existing partitions, but the query-routing component must learn the partitions’ new locations.\n\nA key range makes neighboring records convenient to retrieve together. But when new records all fall into the newest time range, their writes can crowd one partition. The partition key affects both patterns.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7 · One new message, zero unread",
+      "keySentences": [
+        "Isolation governs how concurrent operations interfere with one another.",
+        "Atomicity makes it possible to discard a group of writes together on abort.",
+        "Effects outside a database may survive the rollback of a transaction inside it."
+      ],
+      "keywords": [
+        "transaction",
+        "atomicity",
+        "isolation",
+        "durability",
+        "abort"
+      ],
+      "inspectionQuestions": [
+        "What does the recipient see while the second write is still pending?",
+        "What should happen to the first row if the second write fails and the transaction aborts?"
+      ],
+      "aiNarrative": "Deliver a message saying Hello to user 2. First add a row to the mail table, then increment the recipient's unread count. The recipient happens to look between the two steps. There's the new message in plain sight. The count says zero.\n\nTwo situations begin almost identically. In the first, delivery can still finish. The problem is that somebody has already seen the work half done. In the second, step two goes wrong and the transaction has to abort. Unless that new row goes too, no amount of waiting will make the count come out right.\n\nYou can see how much trouble a transaction covering both writes saves. Now move the boundary a little. Suppose the application has already handed the message over to an outside mail service. The database can put its records back the way they were. Who gets the message back?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7 · Both checked. Nobody's on duty.",
+      "keySentences": [
+        "Read committed rules out dirty reads and dirty writes, but two queries can still see different moments.",
+        "Two people incrementing a counter from the same initial reading can lose an update.",
+        "Transactions changing different rows can produce write skew."
+      ],
+      "keywords": [
+        "read committed",
+        "snapshot isolation",
+        "lost updates",
+        "write skew",
+        "phantoms"
+      ],
+      "inspectionQuestions": [
+        "Two car purchases interleave writes to ownership and invoice records. If dirty writes are allowed, how could Bob get the car while Alice receives the invoice?",
+        "How can two perfectly consistent snapshots leave a shift without a single person on duty?"
+      ],
+      "aiNarrative": "Alice and Bob simultaneously try to buy the same car. If one transaction overwrites data written by another before it commits, their updates to the vehicle owner and invoice can interleave: Bob ends up as owner while Alice receives the invoice. This overwrite of an uncommitted write is a dirty write. Making the later writer wait for the first transaction to commit or abort can prevent it.\n\nIn another example Alice and Bob are models of courtesy. Neither touches the other's record. They both need time off. Someone has to stay on call, so each checks shift 1234, sees two people on duty and feels free to take themselves off.\n\nEach could have read a perfectly consistent snapshot throughout. Put their changes together and nobody's left. Neither update directly overwrote the other. Each person changed only their own row, but each made the decision on the strength of the other person still being on duty. That's write skew.\n\nRead committed prevents dirty reads and dirty writes, but two queries can still observe different moments. In another example, two people read a counter at 42 and each write back 43; one increment can be lost. A consistent snapshot does not by itself prevent the write skew above.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 7 · No bookings yet. What do you lock?",
+      "keySentences": [
+        "Concurrent transactions can be serializable if their effect matches some one-at-a-time order.",
+        "An index-range lock may also delay unrelated reservations.",
+        "Serializable snapshot isolation tracks conflicts and may require a retry."
+      ],
+      "keywords": [
+        "serializability",
+        "serial execution",
+        "two-phase locking",
+        "predicate locks",
+        "serializable snapshot isolation"
+      ],
+      "inspectionQuestions": [
+        "What good is locking the rows returned by a search if room 123 is free at noon?",
+        "Two transactions each read a snapshot with two doctors on duty and remove one. Why can serializable snapshot isolation abort the later commit?"
+      ],
+      "aiNarrative": "Has anyone booked room 123 from noon to one? No. Good, lock all the rows that query returned. Hang on. There weren't any. A second person can come along, ask the same question and happily reserve the same room.\n\nA predicate lock puts the question itself to work. A new booking that would change the answer has to wait. If checking the exact condition is too expensive, an index can give you a broader range to lock. You might cover every booking for room 123, at the expense of someone planning a late afternoon meeting.\n\nSerializable snapshot isolation takes another approach: transactions read from snapshots while the system tracks read–write conflicts and checks whether they can commit. In the duty-roster example, transactions 42 and 43 both read shift 1234 before each removes one person. The index can record the read range so a later write is recognized as affecting another transaction’s read. In the book’s example 42 commits first; 43 aborts and retries, seeing a changed head count.\n\nSerializability concerns the result: transactions may interleave as long as their effect matches some serial order. Two-phase locking is one approach; serializable snapshot isolation instead checks conflicts and may require a retry.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8 · Did the email go out?",
+      "keySentences": [
+        "Part of a distributed system can stop while the rest keeps working.",
+        "A timeout establishes that a reply missed a deadline and leaves the cause open.",
+        "A short timeout can swamp the machines taking on retries."
+      ],
+      "keywords": [
+        "partial failure",
+        "request timeout",
+        "queueing delay",
+        "network partition",
+        "cascading failure"
+      ],
+      "inspectionQuestions": [
+        "When would handing the job straight to another machine send the email twice?",
+        "What happens when packets from several inputs need the same output at once?"
+      ],
+      "aiNarrative": "The job of sending an email went out ages ago. Nobody's heard back. Shall we give another machine a go? From the waiting client, several possible causes look much the same.\n\nConsider three possible outcomes. The first request got lost. The second got no response from the other end. The third went through and the work got done. It was the reply that went missing. Your recipient may already have a copy. From where you're waiting, you can't even rule out the request still being on its way.\n\nNetwork congestion gives packets somewhere to wait. Packets from inputs 1, 2 and 4 all want output 3. A queue forms. Call a machine dead every time it takes too long and its neighbors inherit the backlog. Now their queues grow and their replies start coming in late too.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 8 · A nap longer than the lease",
+      "keySentences": [
+        "Two readings of a monotonic clock on one machine can measure elapsed time.",
+        "Millisecond precision can still put events on different machines in the wrong order.",
+        "A process can pause between checking permission to write and doing the write."
+      ],
+      "keywords": [
+        "monotonic clock",
+        "clock skew",
+        "process pause",
+        "lease",
+        "fencing token"
+      ],
+      "inspectionQuestions": [
+        "A node reads 1 and writes 2, but its physical clock is behind the original writer’s. What can happen if the larger timestamp wins?",
+        "What must the storage service have seen before it can reject the old token?"
+      ],
+      "aiNarrative": "One machine writes 1 at 42.004 seconds past the minute. Another reads that value and adds one. Its clock says 42.003. Keep only the write with the later timestamp and you've just thrown away the 2 that couldn't have existed without the 1.\n\nEven perfectly synchronized clocks leave room for trouble. A process checks its lease and finds ten seconds to spare. Just as it's about to write, it stops for fifteen seconds. On waking it picks up where it left off. It still thinks it's the leader. Someone else has taken over.\n\nOne safeguard is a monotonically increasing fencing token issued with each lock or lease grant. In the book’s example, the old client receives 33 and pauses until its lease expires; the new client receives 34 and writes first. The storage service must retain the newer accepted token and reject the late write carrying 33. A client-side lease check alone cannot prevent a delayed write after a pause.\n\nTo measure elapsed time on one machine, subtract two readings from its monotonic clock. Those readings do not directly compare absolute times across machines. A physical clock can display fine-grained time without being accurately synchronized to another.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9 · A fresh photo with yesterday's thumbnail",
+      "keySentences": [
+        "Linearizability places each operation at some instant between its invocation and its response.",
+        "Serializability asks whether transactions as a group could have run one by one.",
+        "A break between datacenters can mean making one side wait or return errors to preserve linearizability."
+      ],
+      "keywords": [
+        "linearizability",
+        "single-copy behavior",
+        "replication lag",
+        "quorum",
+        "CAP theorem"
+      ],
+      "inspectionQuestions": [
+        "How could the instruction to make a thumbnail beat the photo to its destination?",
+        "If one reader sees a new value during a write, may a later read return the old value when no other writes occur?"
+      ],
+      "aiNarrative": "The full-size photo has changed. The thumbnail still shows yesterday's picture. Give it time, you think. The replicas will catch up. By tomorrow every copy of the big picture is current and the thumbnail is still wrong.\n\nThe picture and the task travel by two routes. The application saves the new picture, then puts a request for a thumbnail on a message queue. That instruction travels fast. When the worker checks a nearby replica, the new picture hasn't arrived. The worker dutifully makes a small copy of the old one and goes home. When the picture arrives, who calls the worker back?\n\nIf everyone saw one logical copy, a read starting after the write completed couldn't return the old picture. There is another condition. Even while a write is in progress, once someone has read the new value, a read starting afterward can't go back to the old one, assuming no other writes.\n\nLinearizability requires operations to behave as if each took effect at an instant between invocation and response. Serializability instead asks whether whole transactions have an equivalent serial order. If datacenters are partitioned, preserving linearizability can require one side to wait or return errors; that tradeoff does not describe every kind of failure.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ja": [
+    {
+      "chapterTitle": "第5章 · 二か所で見出しを直して両方とも保存成功",
+      "keySentences": [
+        "手近な拠点で書き込めれば遠距離の通信を一往復省ける。",
+        "同じ二つの変更がリーダーごとに逆順で届くこともある。",
+        "自動マージで全員が同じ見出しを得ても使える見出しとは限らない。"
+      ],
+      "keywords": [
+        "マルチリーダー",
+        "オフライン編集",
+        "書き込みの競合",
+        "レプリカの収束",
+        "レプリケーションのトポロジー"
+      ],
+      "inspectionQuestions": [
+        "オフラインで書き込めるスマホの予定表と、二つの拠点が各自で書き込める構成はどこが似ているか。",
+        "編集結果が両方に届いても最後の見出しが違うのはなぜか。"
+      ],
+      "aiNarrative": "あるウィキのページの見出しは A。片方のデータセンターで B に変えた人がいる。もう一方では別の人が C に直した。両方の拠点が書き込みを受け付けるので、二人とも相手の知らせを待たずに保存成功の表示を見た。\n\n二つの拠点では変更を受け取る順序が逆になる。片方は B と書いてから C を受け取った。もう片方は C と書いてから B を受け取った。最後に届いた方を残すと、それぞれ相手の付けた見出しになる。伝言は一つも落ちていない。\n\nアルファベット順につなごうと決めれば、両方とも B/C になる。さて、こんな見出しで載せてよいものか。二案を残して編集者に任せる手もある。話をそれぞれに番号が付いた二件の会議室予約に移すと、そもそも何が競合するかを知るにも予約の仕組みに通じている必要がある。\n\nオフラインの予定表も各端末で変更を受け付け、再接続後に変更を交換する。二拠点のマルチリーダーと同様、互いを見ていない書き込みの衝突を扱わなければならない。早い保存完了は衝突の解消を意味しない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第5章 · 買い物かごの卵を消したのは誰？",
+      "keySentences": [
+        "読み書きの集合が交わっても並行して書かれた値が残りうる。",
+        "どの版を置き換えられるかは、その前に何を読んだかで変わる。",
+        "削除を認めるかごには、マージするときに削除を見分ける手が要る。"
+      ],
+      "keywords": [
+        "リーダーレスレプリケーション",
+        "クォーラム",
+        "読み取り修復",
+        "並行書き込み",
+        "バージョンベクトル"
+      ],
+      "inspectionQuestions": [
+        "五台の固定メンバーで読み書きそれぞれ三台の成功を待つ。重複は最低何台か。",
+        "牛乳の入った版に小麦粉を足したら、誰かが買うつもりの卵まで上書きしてよいか。"
+      ],
+      "aiNarrative": "空の買い物かごにあなたが牛乳を入れる。私は卵を入れる。小麦粉も要ると思い出したあなたが送り返したリストには、牛乳と小麦粉。卵がない。買うのをやめたのか、私が入れたのを一度も見ていないのか。\n\nまずサーバーが一台の場合を考える。あなたが持ち帰った版番号によると、牛乳だけのリストは見ている。だからそれは新しいリストで置き換えてよい。卵の方はまだ見ていないから取っておく。ボタンを押した時刻に差があっても並行した書き込みにはなりうる。\n\nやがて両方に牛乳と卵があり、片方にはハム、片方にはベーコンが入る。重複を除いて合わせればよさそうだ。ここで私が一品取り消したら？　古いリストから復活しかねない。何台も書き込みを受けるとき、来歴を見分ける助けになるのがバージョンベクトルだ。削除の扱いはまだ決めなければならない。\n\n同じ固定された五つのレプリカに対し、読み書きがそれぞれ三つの成功を待つなら、両者は少なくとも一つで重なる。ただし重なりだけでは並行する値の衝突は解決せず、線形化可能性も保証しない。指定外に一時保存するスロッピークォーラムでは重ならないこともある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第6章 · 三台目の赤い車はどこに",
+      "keySentences": [
+        "キーの範囲で分けると隣り合う値を探しやすいが書き込みが偏ることもある。",
+        "語ごとに索引を分けると検索先を絞れる一方で更新が複数の区画にまたがりうる。",
+        "キーの所属を決めておけば増設時にパーティションごと動かせる。"
+      ],
+      "keywords": [
+        "パーティションキー",
+        "ホットスポット",
+        "ローカルインデックス",
+        "グローバルインデックス",
+        "リバランシング"
+      ],
+      "inspectionQuestions": [
+        "パーティション 0 にホンダとフォードは載っているのに、なぜボルボがないのか。",
+        "四台のマシンが固定された五つのパーティションずつを持つ。五台目の追加時、なぜ4、9、14、19番だけを移し、すべてのキーを再分割せずに済む？"
+      ],
+      "aiNarrative": "中古車のサイトで赤い車を探す。パーティション 0 が二台教えてくれた。191 番のホンダと 306 番のフォードだ。車は番号で分けてある。パーティション 1 にも 768 番の赤いボルボがある。色の索引はそれぞれ自分の持ち分しか知らない。\n\n車のレコードは番号で分割したまま、二次索引を色などの索引語で分割する方法がある。「赤」の項目に191、306、768をまとめれば、その語に対応する索引パーティションへの問い合わせで一覧を得られる。代わりに車の変更は別パーティションの索引更新を要する場合があり、非同期更新なら一時的な遅れも生じうる。\n\nマシンの台数が変わっても、各キーが属するパーティションまで変える必要はない。本書の例では四台が五区画ずつ持ち、五台目の追加時に既存の各マシンから4、9、14、19番を一つずつ移す。車の所属区画はそのままでも、問い合わせのルーティング側は新しい配置を知る必要がある。\n\nキーの範囲で分ければ近い記録をまとめて探しやすい。一方、新しいデータが時刻順に最新の範囲へ集中すると、一つのパーティションに書き込みが集まる。キーの選択には両面がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 新着メールがあるのに未読はゼロ",
+      "keySentences": [
+        "分離性は並行する処理が互いに及ぼす影響にかかわる。",
+        "原子性のおかげで中止した一連の書き込みをまとめて取り消せる。",
+        "データベースの外で起きたことまで一緒に取り消せるとは限らない。"
+      ],
+      "keywords": [
+        "トランザクション",
+        "原子性",
+        "分離性",
+        "永続性",
+        "アボート"
+      ],
+      "inspectionQuestions": [
+        "二つ目の書き込みがまだ済まないうちに受信者には何が見えたか。",
+        "二つ目が失敗してトランザクションを中止したら、最初に挿入した行はどうするか。"
+      ],
+      "aiNarrative": "ユーザー 2 に Hello と書いたメールを届けよう。まずメールの表に一行足し、次にこの人の未読数を一つ増やす。ちょうどその合間に受信者が見に来た。新着メールは目の前にある。未読はゼロと出ている。\n\n似た二つの状況は始まりこそそっくりだ。一方ではまだ仕事を最後までやれる。途中経過が人に見えてしまったのがまずかった。もう一方では二つ目の処理でつまずき、トランザクションごと中止する。先に入れたメールも取り消さなければ、いつまで待っても数が合わない。\n\n二つの書き込みを同じトランザクションに入れると、ずいぶん心配事が減る。では少し外へ出てみよう。もし外部のメールサービスにもう送信を頼んでいたら。データベースが自分の記録を元に戻せても、飛び立った一通は誰が連れ戻せるだろう。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · 二人とも確かめたのに当番がいない",
+      "keySentences": [
+        "コミット済み読み取りでダーティリードとダーティライトを防いでも、二度の検索で時点は変わりうる。",
+        "同じ値を読んで各自が一を足して書き戻すと一回分の更新が消えうる。",
+        "書き込みスキューは別々の行を変更するときにも起こる。"
+      ],
+      "keywords": [
+        "コミット済み読み取り",
+        "スナップショット分離",
+        "更新の消失",
+        "書き込みスキュー",
+        "ファントム"
+      ],
+      "inspectionQuestions": [
+        "二つの購入取引が車の所有者と請求書を交互に書く。ダーティーライトを許すと、車がボブのものなのに請求書がアリスに届くのはなぜか？",
+        "各自のスナップショットに矛盾がなくても当番が一人も残らないのはなぜか。"
+      ],
+      "aiNarrative": "アリスとボブが同じ車を同時に買おうとする。片方のトランザクションがコミットする前にもう片方が書き込みを上書きすると、車の所有者と請求書の更新が交錯し、所有者はボブなのに請求書はアリス宛てになることがある。この未コミットの書き込みの上書きがダーティライトだ。後の書き込みを先のトランザクションのコミットまたは中止まで待たせれば防げる。\n\n少し先ではアリスもボブも実に行儀がいい。相手の記録には指一本触れない。二人とも休みを取りたいが、当番は最低一人残す決まりだ。各自が 1234 番のシフトを調べ、二人いるのを確かめ、安心して自分を外した。\n\nどちらも最初から最後まで一貫したスナップショットを読んでいても、結果を合わせると誰も残らない。上書きされた変更を探しても見つからないはずだ。直したのは自分の行だけ。判断の根拠には相手が当番に残っていることも使った。これが書き込みスキューだ。\n\nコミット済み読み取りは未コミットの読み書きを防ぐが、二つのクエリが同じ時点を見るとは限らない。別の例では二人が数値42を読み、それぞれ43を書き戻すと、一回の加算が失われうる。整合したスナップショットだけでは上の書き込みスキューも防げない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第7章 · まだ一件も予約がない。何をロックする？",
+      "keySentences": [
+        "並行しても、ある順序で一件ずつ実行したのと同じ効果なら直列化できる。",
+        "インデックスの範囲をロックすると無関係の予約まで待たせる場合がある。",
+        "直列化可能なスナップショット分離では読み書きの衝突を記録し、必要なら再試行する。"
+      ],
+      "keywords": [
+        "直列化可能性",
+        "直列実行",
+        "ツーフェーズロック",
+        "述語ロック",
+        "直列化可能なスナップショット分離"
+      ],
+      "inspectionQuestions": [
+        "正午の 123 号室が空いているなら、検索で見つかった行をロックして何か防げるか。",
+        "二つのトランザクションが当番医二人のスナップショットを読み、それぞれ一人を外す。直列化可能なスナップショット分離では、なぜ後からコミットする方が中止されうるか？"
+      ],
+      "aiNarrative": "正午から一時まで、会議室 123 の予約はありますか。ありません。では検索で見つかった行を全部ロックしよう。ちょっと待った。一行もなかったのだ。次の人も同じ質問をして、喜んで同じ部屋を予約できてしまう。\n\n述語ロックはさっきの質問そのものを使う。答えを変えるような予約には待ってもらう。条件をいちいち調べるのが高くつくなら、索引を使って少し広めに押さえる手がある。123 号室を丸ごと押さえれば、夕方の会議を予約する人も待つことにはなる。\n\n直列化可能なスナップショット分離は別の方法を取る。トランザクションはスナップショットを読み、システムが読み書きの衝突を追跡してコミットできるか判断する。当番表では42と43がともにシフト1234を読んでから各自一人を外す。索引に読んだ範囲を記録すれば、後の書き込みが相手の読み取りに影響したと分かる。本書の例では42が先に確定し、43は中止して再試行するため、人数の変化を読み直す。\n\n直列化可能性は結果の性質だ。実際には処理が交錯しても、何らかの逐次実行と同じ結果ならよい。二相ロックは一つの方法で、直列化可能なスナップショット分離では衝突を検出して再試行の要否を決める。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · メールはもう届いたのか",
+      "keySentences": [
+        "分散システムでは一部が止まっても残りは動き続けることがある。",
+        "タイムアウトでわかるのは期限内に返事が届かなかったことまでだ。",
+        "期限を短くしすぎると、やり直しを引き受ける側にしわ寄せがいく。"
+      ],
+      "keywords": [
+        "部分障害",
+        "タイムアウト",
+        "キューイング遅延",
+        "ネットワーク分断",
+        "障害の連鎖"
+      ],
+      "inspectionQuestions": [
+        "応答がなくてすぐに別のマシンに送信を任せたら、どの場合に二通届くか。",
+        "複数の入口からのパケットが同じ出口を同時に使いたいと、何が起こるか。"
+      ],
+      "aiNarrative": "メールの送信を頼んでからずいぶんたつ。返事がない。別のマシンにもう一度頼んでみようか。待つ側からは、いくつもの原因がほとんど同じに見える。\n\n考えられる経緯を三つ挙げる。一度目は頼みが途中で消えた。二度目は相手が応じなかった。三度目は仕事が済んで、消えたのは返事の方だった。受信者にはすでに一通届いているかもしれない。こちらには頼みがまだ道半ばという可能性さえ残っている。\n\nネットワークの途中でも待ち行列はできる。入口 1、2、4 から来たパケットがみな出口 3 に行きたがり、列ができる。待ちきれなくなるたびに故障と決めつけて隣に仕事を回すと、隣の列も伸び、そちらからも返事が来なくなる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第8章 · ひと眠りしたらリースが切れていた",
+      "keySentences": [
+        "経過時間は同じマシンの単調増加クロックを二度読んで差を取れる。",
+        "ミリ秒まで表示されてもマシンをまたぐと出来事の順序を取り違えうる。",
+        "書く資格を確かめてから実際に書くまでの間にもプロセスは止まりうる。"
+      ],
+      "keywords": [
+        "単調増加クロック",
+        "クロックスキュー",
+        "プロセスの一時停止",
+        "リース",
+        "フェンシングトークン"
+      ],
+      "inspectionQuestions": [
+        "あるノードが1を読んで2を書くとき、その物理時計が元の書き手より遅れている。時刻の大きい値を採用すると何が起きうるか？",
+        "新しいトークンが発行された後、ストレージ側は何を見れば古い方を拒めるか。"
+      ],
+      "aiNarrative": "あるマシンが 1 と書いた。時計の秒の欄は 42.004 秒。別のマシンがその値を読んで一を足した。こちらの時計は 42.003 秒。時刻の遅い方だけ残すと、1 を読まなければ生まれなかった 2 の方が消えてしまう。\n\n時計がぴったり合っていても油断はできない。リースの残りは十秒あると確かめ、さあ書こうというときにプロセスが十五秒止まった。目を覚ますとやりかけた所から続ける。まだ自分がリーダーのつもりだが、もう代わりが来ている。\n\n対策の一つは、ロックやリースの付与ごとに単調増加するフェンシングトークンを発行することだ。本書の例では、古いクライアントが33を受け取って停止し、リースが切れた後、新しいクライアントが34で先に書き込む。ストレージ側が受理した新しいトークンを記録し、遅れて届いた33の書き込みを拒否しなければならない。クライアント自身のリース確認だけでは停止後の遅い書き込みを防げない。\n\n一台のマシンで経過時間を測るなら、単調時計の二つの読みの差を使える。別々のマシンの絶対時刻を直接比較するものではない。物理時計の表示が細かくても、他の時計と正確に同期しているとは限らない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第9章 · 元の写真は新しいのにサムネイルは昨日のまま",
+      "keySentences": [
+        "線形化可能なら、各操作は呼び出しから応答までのある一瞬に効いたように見える。",
+        "直列化可能性で問うのは複数のトランザクションを一つずつ実行した結果として説明できるかだ。",
+        "拠点間が分断されても線形化可能性を保つには、片側を待たせたりエラーを返したりする必要が生じる。"
+      ],
+      "keywords": [
+        "線形化可能性",
+        "単一のコピー",
+        "複製の遅れ",
+        "クォーラム",
+        "CAP 定理"
+      ],
+      "inspectionQuestions": [
+        "サムネイル作成の指示が写真を追い越せるのはなぜか。",
+        "書き込み中に一人が新しい値を読んだあと、別の書き込みがなければ、後から始まる読み取りは古い値に戻れるか。"
+      ],
+      "aiNarrative": "大きな写真は替わった。サムネイルは昨日の写真だ。少し待とう、そのうち複製も追いつくだろう。ところが翌日、どこからでも新しい写真を取り出せるようになったのに、小さい方だけまだ古い。\n\n写真と依頼は別々の経路を進む。アプリは写真を保存してからサムネイル作成の依頼をメッセージキューに置く。指示の方が足が速い。担当のプログラムが近くのレプリカをのぞいたときにはまだ古い写真だ。それで律儀に縮小版を作って仕事を終えた。後から写真が届いたとき、誰がもう一度呼んでくれるのか。\n\n全員から一つのコピーに見えるなら、書き込み完了後に始めた読み取りで古い写真は出せない。さらに条件がある。書き込みの途中でも、誰かが新しい値を読んだ後に始まる読み取りは、別の書き込みがない限り古い値に戻れない。\n\n線形化可能性は、各操作が呼び出しと応答の間のある瞬間に成立したように振る舞うことを求める。直列化可能性はトランザクション全体が何らかの逐次順序に等しいかを問う。拠点間が分断された場合、前者を保つため片側の要求を待たせたり失敗させたりすることがある。あらゆる障害を同じ図式で説明できるわけではない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ko": [
+    {
+      "chapterTitle": "5장 · 두 곳에서 제목을 고치고 둘 다 저장에 성공했다",
+      "keySentences": [
+        "가까운 곳에 쓰면 멀리까지 한 번 왕복할 시간을 아낄 수 있다.",
+        "똑같은 두 변경이 리더에 따라 정반대 순서로 도착할 수 있다.",
+        "자동 병합으로 복제본을 일치시켜도 쓸 만한 제목이 나오리라는 보장은 없다."
+      ],
+      "keywords": [
+        "다중 리더 복제",
+        "오프라인 편집",
+        "쓰기 충돌",
+        "복제본 수렴",
+        "복제 토폴로지"
+      ],
+      "inspectionQuestions": [
+        "오프라인으로도 일정을 적을 수 있는 휴대폰과 두 지역에 각각 리더가 있는 구성은 어디가 닮았을까?",
+        "두 제목이 상대편에 다 전해졌는데 왜 남은 값은 서로 다를까?"
+      ],
+      "aiNarrative": "위키 문서 하나에 A라는 제목이 달려 있다. 한 데이터센터에서 누군가 B로 바꿨다. 다른 곳에서는 다른 사람이 C로 고쳤다. 두 곳 다 직접 쓰기를 받으니 서로 소식을 기다릴 필요가 없다. 양쪽 화면에 곧장 저장에 성공했다는 표시가 뜬다.\n\n두 곳이 변경을 받아들이는 순서는 서로 반대다. 한쪽은 B를 쓰고 나서 C를 받았다. 다른 쪽은 C를 쓴 뒤 B를 받았다. 마지막에 온 것만 남기면 저마다 상대가 붙인 제목을 갖는다. 메시지는 한 건도 빠짐없이 도착했다.\n\n알파벳순으로 두 제목을 이어 붙이자고 약속하면 양쪽에 똑같이 B/C가 남는다. 그런데 정말 이런 제목을 달고 글을 내보낼까? 두 안을 남겨 편집자가 고르는 방법도 있다. 번호가 다른 두 건의 회의실 예약에서도 충돌이 생길 수 있다. 무엇이 충돌인지 알아보는 데도 예약 규칙을 알아야 한다.\n\n오프라인 달력도 각 기기에서 수정한 뒤 다시 연결되면 변경 내용을 주고받는다. 두 지역의 다중 리더처럼 서로 보지 못한 쓰기가 충돌할 수 있다. 저장 성공을 빨리 보여 줘도 충돌이 사라지는 것은 아니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5장 · 장바구니에서 달걀을 뺀 사람은 누구일까",
+      "keySentences": [
+        "읽기와 쓰기의 정족수가 겹쳐도 서로 모르는 사이에 쓰인 값이 남을 수 있다.",
+        "어느 버전을 대체할 수 있는지는 그전에 무엇을 보았는지에 달려 있다.",
+        "물건을 뺄 수 있다면 합칠 때 삭제를 알아보는 방법도 필요하다."
+      ],
+      "keywords": [
+        "리더 없는 복제",
+        "정족수",
+        "읽기 복구",
+        "동시 쓰기",
+        "버전 벡터"
+      ],
+      "inspectionQuestions": [
+        "고정된 다섯 대 중 읽기와 쓰기가 각각 세 대의 성공을 기다리면 최소 몇 대가 겹칠까?",
+        "우유만 본 사람이 밀가루를 넣으면서 남이 넣은 달걀까지 덮어써도 될까?"
+      ],
+      "aiNarrative": "빈 장바구니에 당신이 우유를 담았다. 나는 달걀을 담았다. 밀가루도 필요하다는 생각이 들어 당신이 돌려보낸 목록에는 우유와 밀가루가 들어 있다. 달걀이 없다. 사지 않기로 했나? 내가 넣어 둔 걸 처음부터 못 봤나?\n\n먼저 서버가 한 대라고 생각해 보자. 당신이 가져온 버전 번호를 보면 우유만 있던 목록은 읽었다는 걸 알 수 있다. 그건 새 목록으로 바꿔도 된다. 달걀 쪽은 못 봤으니 남겨 둔다. 나와 당신이 저장을 누른 시각에 차이가 있어도 두 쓰기는 동시 쓰기일 수 있다.\n\n나중에는 두 목록 모두 우유와 달걀이 있고 한쪽에는 햄, 한쪽에는 베이컨이 있다. 합쳐서 중복을 빼면 될 듯하다. 그런데 방금 내가 하나를 뺐다면? 옛 목록이 도로 살려 놓을 수 있다. 여러 복제본이 쓰기를 받을 때 버전 벡터가 내력을 가리는 데 도움을 준다. 삭제를 어떻게 할지는 따로 정해야 한다.\n\n같은 고정 복제본 다섯 개에서 읽기와 쓰기가 각각 세 개의 성공을 기다리면 적어도 하나가 겹친다. 하지만 겹친다는 사실만으로 동시 값을 해결하거나 선형화 가능성을 보장하지는 못한다. 지정 집합 밖에 임시 저장하는 느슨한 쿼럼에서는 겹치지 않을 수도 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6장 · 세 번째 빨간 차는 어디 있을까",
+      "keySentences": [
+        "키 범위로 나누면 이웃한 값을 찾기 쉽지만 쓰기가 한곳에 몰릴 수 있다.",
+        "용어별로 색인을 나누면 검색할 곳은 줄어도 업데이트가 여러 파티션에 걸칠 수 있다.",
+        "키가 속할 파티션을 고정하면 증설할 때 파티션 단위로 옮길 수 있다."
+      ],
+      "keywords": [
+        "파티션 키",
+        "핫스폿",
+        "지역 색인",
+        "전역 색인",
+        "재균형화"
+      ],
+      "inspectionQuestions": [
+        "파티션 0은 혼다와 포드를 보여 주면서 왜 볼보는 빠뜨릴까?",
+        "기존 네 대가 고정된 파티션 다섯 개씩을 맡는다. 다섯 번째 기계가 들어올 때 왜 4, 9, 14, 19번만 옮기고 모든 키를 다시 분할하지 않아도 될까?"
+      ],
+      "aiNarrative": "중고차 사이트에서 빨간 차를 고른다. 파티션 0이 두 대를 알려 준다. 191번 혼다와 306번 포드다. 차는 번호로 나눠 놓았다. 파티션 1에도 768번 빨간 볼보가 있다. 색깔 색인은 저마다 자기 몫의 차만 알고 있다.\n\n차량 레코드는 번호로 나눈 채 보조 색인을 색깔 같은 검색어 기준으로 분할할 수 있다. “빨강” 항목에 191, 306, 768을 모으면 해당 색인 파티션에 질의해 목록을 얻는다. 대신 차량을 수정할 때 다른 파티션의 색인도 갱신해야 할 수 있으며, 비동기 갱신이면 색인이 잠시 뒤처질 수 있다.\n\n기계 수가 바뀌어도 키가 속한 파티션을 바꿀 필요는 없다. 책의 예에서는 네 대가 다섯 파티션씩 맡다가 다섯 번째가 들어오면 기존 기계에서 4, 9, 14, 19번 파티션을 하나씩 옮긴다. 차량의 파티션 소속은 그대로여도 질의를 전달하는 쪽은 새 위치를 알아야 한다.\n\n키 범위로 나누면 이웃한 기록을 함께 찾기 쉽다. 반면 새 기록이 시간순으로 가장 최신 범위에 몰리면 한 파티션에 쓰기가 집중된다. 파티션 키를 고를 때 두 효과를 함께 살펴야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7장 · 새 메일이 눈앞에 있는데 안 읽은 메일은 0통",
+      "keySentences": [
+        "격리성은 동시에 진행하는 일들이 서로 얼마나 간섭할 수 있는지를 다룬다.",
+        "원자성 덕에 중단된 일련의 쓰기를 한꺼번에 되돌릴 수 있다.",
+        "데이터베이스 밖에서 벌어진 일은 트랜잭션을 취소해도 남을 수 있다."
+      ],
+      "keywords": [
+        "트랜잭션",
+        "원자성",
+        "격리성",
+        "지속성",
+        "트랜잭션 중단"
+      ],
+      "inspectionQuestions": [
+        "두 번째 쓰기가 아직 진행 중일 때 수신자는 무엇을 봤을까?",
+        "두 번째 쓰기가 실패해서 트랜잭션을 중단하면 먼저 넣은 행은 어떻게 처리해야 할까?"
+      ],
+      "aiNarrative": "2번 사용자에게 Hello라고 쓴 메일을 보내자. 메일 표에 한 줄을 넣고 수신자가 아직 안 읽은 메일 수를 하나 늘린다. 공교롭게도 그 두 단계 사이에 수신자가 들어와 본다. 새 메일이 눈앞에 있는데 옆에 적힌 숫자는 0이다.\n\n비슷한 두 상황은 시작이 거의 같다. 한쪽에서는 계속해서 일을 끝낼 수 있다. 반쯤 하던 일이 남에게 보였다는 게 문제다. 다른 쪽에서는 두 번째 단계가 잘못되어 트랜잭션을 중단해야 한다. 먼저 넣어 둔 메일까지 거두지 않으면 아무리 기다려도 숫자가 맞을 리 없다.\n\n두 쓰기를 한 트랜잭션으로 묶으면 꽤 많은 걱정을 덜 수 있겠다. 그럼 경계를 조금만 넓혀 보자. 애플리케이션이 벌써 외부 메일 서비스에 발송을 맡겼다고 하자. 데이터베이스가 자기 기록은 감쪽같이 되돌려 놓아도 이미 날아간 메일 한 통은 누가 찾아오나?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7장 · 둘 다 확인했는데 당번이 없다",
+      "keySentences": [
+        "커밋 후 읽기로 더티 읽기와 더티 쓰기를 막아도 두 질의가 서로 다른 시점을 볼 수 있다.",
+        "같은 수를 읽고 저마다 1을 더해 돌려쓰면 갱신 한 번이 사라질 수 있다.",
+        "서로 다른 행을 수정하는 트랜잭션 사이에도 쓰기 스큐가 생길 수 있다."
+      ],
+      "keywords": [
+        "커밋 후 읽기",
+        "스냅숏 격리",
+        "갱신 손실",
+        "쓰기 스큐",
+        "팬텀"
+      ],
+      "inspectionQuestions": [
+        "두 구매 트랜잭션이 차량 소유자와 청구서를 번갈아 기록한다. 더티 쓰기를 허용하면 차는 밥에게 가고 청구서는 앨리스에게 가는 일이 왜 생길까?",
+        "두 사람의 스냅숏이 각자 앞뒤가 맞는데도 당번을 한 명도 못 남기는 이유는 뭘까?"
+      ],
+      "aiNarrative": "앨리스와 밥이 같은 차를 동시에 사려고 한다. 한 트랜잭션이 커밋하기 전에 다른 트랜잭션이 그 쓰기를 덮어쓰면 차량 소유자와 청구서의 갱신이 엇갈려 차 주인은 밥인데 청구서는 앨리스 앞으로 갈 수 있다. 이렇게 미커밋 쓰기를 덮어쓰는 현상이 더티 쓰기다. 나중 쓰기가 앞선 트랜잭션의 커밋이나 중단을 기다리게 하면 막을 수 있다.\n\n다른 예에서는 앨리스와 밥 둘 다 남의 기록에는 손끝 하나 대지 않는다. 둘 다 휴가를 내고 싶은데 당번은 최소한 한 명 남겨야 한다. 저마다 1234번 근무조를 조회해 두 명이 있는 걸 보고 안심하고 자기 이름을 뺀다.\n\n두 사람 다 처음부터 끝까지 일관된 스냅숏을 봤더라도 두 변경을 합치니 아무도 남지 않았다. 어느 쪽도 상대의 기록을 직접 덮어쓰지 않았다. 고친 건 자기 줄 하나지만 결정을 내릴 때는 상대가 당번으로 남아 있다는 조건까지 끌어다 썼다. 이런 경우를 쓰기 스큐라고 한다.\n\n읽기 커밋은 미커밋 읽기와 쓰기를 막지만 두 쿼리가 같은 시점을 본다고 보장하지는 않는다. 다른 예에서 두 사람이 카운터 42를 읽고 각자 43을 쓰면 증가 한 번이 사라질 수 있다. 일관된 스냅샷만으로 위의 쓰기 스큐도 막을 수 없다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7장 · 예약이 한 건도 없는데 어디에 잠금을 걸까",
+      "keySentences": [
+        "동시에 처리해도 어떤 순서로든 한 건씩 실행한 것과 효과가 같으면 직렬성을 만족한다.",
+        "색인의 일정 범위를 잠그면 무관한 예약까지 기다릴 수 있다.",
+        "직렬성 스냅숏 격리는 읽기와 쓰기의 충돌을 추적해 필요할 때 다시 시도하게 한다."
+      ],
+      "keywords": [
+        "직렬성",
+        "직렬 실행",
+        "2단계 잠금",
+        "서술 잠금",
+        "직렬성 스냅숏 격리"
+      ],
+      "inspectionQuestions": [
+        "정오에 123호가 비어 있다면 조회해서 나온 행만 잠그는 게 무슨 소용일까?",
+        "두 트랜잭션이 당직 의사 두 명인 스냅숏을 읽고 각자 한 명을 뺀다. 직렬화 가능한 스냅숏 격리는 왜 나중에 커밋하는 쪽을 중단하고 재시도하게 할 수 있을까?"
+      ],
+      "aiNarrative": "낮 열두 시부터 한 시까지 123호 회의실에 예약 있나요? 없습니다. 좋아, 방금 찾은 행을 몽땅 잠그자. 잠깐, 한 줄도 없었다. 두 번째 사람도 똑같이 물어보고 좋아라 하면서 같은 방을 예약할 수 있다.\n\n서술 잠금은 방금 한 질문 자체를 써먹는다. 답을 바꿀 만한 예약이라면 기다리게 한다. 일일이 조건을 따지는 일이 너무 비싸면 색인을 써서 조금 넓게 잡는 수도 있다. 아예 123호 예약을 다 잠그면 오후에 회의할 사람까지 기다려야 한다.\n\n직렬화 가능한 스냅숏 격리는 다른 방법을 쓴다. 트랜잭션이 스냅숏을 읽는 동안 시스템은 읽기·쓰기 충돌을 추적해 커밋 가능 여부를 판단한다. 당번표 예에서 트랜잭션 42와 43은 모두 1234번 근무조를 읽은 뒤 각자 한 사람을 뺀다. 색인에 읽은 범위를 기록하면 나중 쓰기가 상대의 읽기에 영향을 준 것을 감지할 수 있다. 책의 예에서는 42가 먼저 커밋하고 43은 중단 후 재시도해 바뀐 인원을 다시 읽는다.\n\n직렬 가능성은 결과에 관한 성질이다. 실제 실행이 뒤섞여도 어떤 순서로 하나씩 실행한 것과 결과가 같으면 된다. 2단계 잠금은 한 방법이고, 직렬화 가능 스냅샷 격리는 충돌을 추적해 재시도 여부를 결정한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8장 · 한참을 기다렸는데 메일은 갔을까",
+      "keySentences": [
+        "분산 시스템은 일부가 멈춰도 나머지는 돌아갈 수 있다.",
+        "시간 초과로 알 수 있는 건 기한 안에 답이 안 왔다는 사실까지다.",
+        "기한이 너무 짧으면 재시도를 떠맡는 컴퓨터가 금세 과부하에 걸릴 수 있다."
+      ],
+      "keywords": [
+        "부분 장애",
+        "요청 시간 초과",
+        "대기열 지연",
+        "네트워크 분단",
+        "연쇄 장애"
+      ],
+      "inspectionQuestions": [
+        "답이 없어서 다른 컴퓨터에 얼른 맡겼더니 메일이 두 통 갔다면 어느 경우일까?",
+        "여러 입구의 패킷이 같은 출구를 동시에 쓰려 하면 무엇이 생길까?"
+      ],
+      "aiNarrative": "메일을 보내 달라고 부탁한 지 한참 됐다. 감감무소식이다. 다른 컴퓨터에 한 번 더 부탁해 볼까? 기다리는 쪽에서 보면 여러 원인이 거의 똑같아 보인다.\n\n가능한 상황은 여럿이다. 첫 번째는 요청이 가다가 사라졌다. 두 번째는 건너편에서 응답이 없었다. 세 번째는 일까지 다 마쳤는데 돌아오는 답이 사라졌다. 받는 사람한테는 벌써 메일이 한 통 와 있을지 모른다. 기다리는 쪽에서는 아직 요청이 가는 중일 가능성조차 지울 수 없다.\n\n네트워크 중간에서도 기다림이 생긴다.  1, 2, 4번으로 들어온 패킷이 다들 3번으로 나가려니 줄이 선다. 기다리다 지칠 때마다 고장이라 여기고 이웃에 일을 몽땅 넘기면 그쪽 줄도 길어진다. 이제는 이웃에서도 제때 답이 안 온다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8장 · 한숨 자고 났더니 임대 시간이 지났다",
+      "keySentences": [
+        "같은 기계의 단조 시계를 두 번 읽어 차이를 내면 경과 시간을 잴 수 있다.",
+        "밀리초까지 표시해도 서로 다른 기계의 사건 순서를 틀릴 수 있다.",
+        "쓸 자격을 확인한 순간과 실제로 쓰는 순간 사이에도 프로세스는 멈출 수 있다."
+      ],
+      "keywords": [
+        "단조 시계",
+        "시계 차이",
+        "프로세스 일시 정지",
+        "임대",
+        "펜싱 토큰"
+      ],
+      "inspectionQuestions": [
+        "한 노드가 1을 읽고 2를 쓰는데 그 노드의 물리 시계가 원래 작성자보다 느리다. 더 큰 시간표시를 고르면 어떤 일이 생길까?",
+        "새 토큰이 발급된 뒤 저장소는 무엇을 봐야 옛 토큰을 거절할 수 있을까?"
+      ],
+      "aiNarrative": "한 컴퓨터가 1을 썼다. 시계의 초 자리에는 42.004초가 찍혔다. 다른 컴퓨터가 1을 읽고 하나를 더했다. 이쪽 시계로는 42.003초다. 더 늦은 시각이 찍힌 기록만 남기면 1이 없이는 나올 수도 없었던 2가 지워진다.\n\n시계를 정확히 맞춰도 안심할 수 없다. 프로세스가 임대 만료까지 10초 남은 걸 확인하고 막 쓰려는데 15초 동안 멈췄다. 깨어나서는 하던 일부터 이어 간다. 자기가 아직도 리더인 줄 알지만 벌써 다른 사람이 그 자리에 왔다.\n\n한 가지 방어책은 잠금이나 임대를 부여할 때마다 단조 증가하는 펜싱 토큰을 발급하는 것이다. 책의 예에서 오래된 클라이언트는 33을 받고 멈춘 사이 임대가 만료되고, 새 클라이언트는 34를 받아 먼저 쓴다. 저장소는 수락한 더 새로운 토큰을 기록하고 뒤늦게 33을 들고 온 쓰기를 거부해야 한다. 클라이언트 자신의 임대 확인만으로는 멈춤 뒤 늦게 도착하는 쓰기를 막을 수 없다.\n\n한 기기에서 경과 시간을 잴 때는 단조 시계의 두 읽기 값 차이를 쓸 수 있다. 이 값으로 서로 다른 기기의 절대 시각을 직접 비교하지는 못한다. 물리 시계가 세밀하게 표시돼도 다른 시계와 정확히 동기화됐다는 뜻은 아니다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "9장 · 큰 사진은 바뀌었는데 미리 보기는 어제 그대로",
+      "keySentences": [
+        "선형성을 만족하면 각 연산이 호출과 응답 사이의 한순간에 적용된 것처럼 보인다.",
+        "직렬성은 여러 트랜잭션을 한 건씩 실행한 결과로 설명할 수 있는지를 묻는다.",
+        "데이터센터가 서로 끊어져도 선형성을 지키려면 한쪽 요청을 기다리게 하거나 오류를 돌려줘야 할 수 있다."
+      ],
+      "keywords": [
+        "선형성",
+        "단일 복사본",
+        "복제 지연",
+        "정족수",
+        "CAP 정리"
+      ],
+      "inspectionQuestions": [
+        "작은 사진을 만들라는 지시가 어떻게 사진보다 빨리 갈까?",
+        "쓰기 중 누군가 새 값을 읽은 뒤 다른 쓰기가 없다면, 나중에 시작한 읽기가 옛 값을 돌려줄 수 있을까?"
+      ],
+      "aiNarrative": "큰 사진을 바꿨다. 미리 보기에 나오는 작은 사진은 어제 그대로다. 조금 기다리자. 복제본도 곧 따라오겠지. 그런데 이튿날 어디서든 새 사진을 꺼낼 수 있게 됐는데도 작은 사진은 아직 옛날 것이다.\n\n사진과 작업 요청은 서로 다른 경로로 간다. 앱은 사진을 저장한 뒤 메시지 큐에 축소판을 만들어 달라고 남긴다. 지시가 발이 더 빠르다. 담당 프로그램이 가까운 복제본을 열어 봤을 때 새 사진은 아직 도착하지 않았다. 옛 사진으로 정성껏 축소판을 만들고 퇴근했다. 나중에 큰 사진이 왔을 때 누가 한 번 더 불러 줄까?\n\n다들 한 부를 같이 보는 것처럼 동작한다면 쓰기를 마친 뒤에 시작한 읽기에는 옛 사진이 나올 수 없다. 여기에 조건이 하나 더 있다. 아직 쓰는 중이라도 누군가 새 값을 읽은 뒤에 시작한 읽기는 다른 쓰기가 없는 한 옛 값으로 돌아갈 수 없다.\n\n선형화 가능성은 각 연산이 호출과 응답 사이 한 순간에 일어난 것처럼 동작하도록 요구한다. 직렬 가능성은 트랜잭션 전체가 어떤 순서의 직렬 실행과 같은 결과인지 묻는다. 데이터센터 간 네트워크가 분리되면 선형화 가능성을 지키기 위해 한쪽 요청을 기다리게 하거나 실패시킬 수 있다. 모든 장애가 이 한 가지 구도로 설명되지는 않는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "hi": [
+    {
+      "chapterTitle": "अध्याय 5 · दो जगह शीर्षक बदला, दोनों ने सहेज लिया",
+      "keySentences": [
+        "पास ही लिखने की सुविधा हो तो दूर तक एक चक्कर बच सकता है।",
+        "एक ही जोड़ी बदलाव दोनों लीडरों तक उलटे क्रम में पहुँच सकती है।",
+        "अपने आप मिलाने से सबको एक ही शीर्षक मिल सकता है, भले वह छापने लायक न हो।"
+      ],
+      "keywords": [
+        "कई लीडर",
+        "ऑफ़लाइन संपादन",
+        "समवर्ती बदलावों का टकराव",
+        "प्रतियों का मेल",
+        "प्रतिलिपि के रास्ते"
+      ],
+      "inspectionQuestions": [
+        "फ़ोन पर बिना इंटरनेट के भी कैलेंडर बदलना और दो केंद्रों में अपने लीडर होना कैसे मिलते हैं?",
+        "दोनों संपादकों की बात दूसरी तरफ़ पहुँच गई तो फिर अलग शीर्षक क्यों बचे?"
+      ],
+      "aiNarrative": "विकी के एक पन्ने का शीर्षक A है। एक डेटा केंद्र पर किसी ने उसे B कर दिया। दूसरे केंद्र पर किसी और ने C कर दिया। दोनों जगह लिख सकते हैं इसलिए दूसरे की ख़बर आने तक कोई नहीं रुकता। दोनों की स्क्रीन पर दिखता है कि बदलाव सहेज लिया गया।\n\nदोनों केंद्रों को बदलाव उलटे क्रम में मिलते हैं। एक तरफ़ पहले B लिखा, फिर C मिला। दूसरी तरफ़ पहले C लिखा, फिर B मिला। आख़िर में जो आया उसे रखें तो दोनों जगह दूसरे संपादक का शीर्षक रह जाता है। एक भी संदेश नहीं खोया।\n\nवर्णक्रम में दोनों को जोड़ने की बात तय कर लें तो हर जगह B/C हो जाएगा। क्या इस नाम से पन्ना छापेंगे? दोनों रूप किसी संपादक के फ़ैसले के लिए रख सकते हैं। अब अलग नंबर वाली दो बुकिंग लें। वे एक ही कमरे को लेकर टकराती हैं या नहीं, यह जानने के लिए भी बुकिंग के नियम समझने पड़ेंगे।\n\nऑफ़लाइन कैलेंडर भी हर उपकरण पर बदलाव स्वीकार करता है और फिर जुड़ने पर उन्हें साझा करता है। दो जगहों के मल्टी-लीडर की तरह उसे उन बदलावों का टकराव सँभालना होता है जो एक-दूसरे को देखे बिना किए गए। जल्दी मिली सफलता की सूचना टकराव नहीं मिटाती।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 5 · ख़रीदारी की टोकरी से अंडे किसने निकाले?",
+      "keySentences": [
+        "कोरम में कुछ मशीनें साझा हों तो भी समवर्ती मान मिल सकते हैं।",
+        "नया बदलाव किस पुराने रूप की जगह ले सकता है यह इस पर निर्भर है कि पहले क्या देखा था।",
+        "सामान हटाने की छूट हो तो सूचियाँ मिलाते समय हटाया हुआ सामान पहचानना भी होगा।"
+      ],
+      "keywords": [
+        "बिना लीडर की प्रतियाँ",
+        "कोरम",
+        "पढ़ते समय मरम्मत",
+        "समवर्ती लेखन",
+        "वर्ज़न वेक्टर"
+      ],
+      "inspectionQuestions": [
+        "पाँच तय मशीनों में पढ़ने और लिखने के लिए तीन-तीन की मंज़ूरी चाहिए तो कम से कम कितनी दोनों में होंगी?",
+        "दूध वाले रूप में आटा जोड़कर किसी और के रखे अंडे मिटा देना ठीक है क्या?"
+      ],
+      "aiNarrative": "ख़ाली टोकरी में आपने दूध डाला। मैंने अंडे डाले। आटा याद आया तो आपने सूची फिर भेजी। उसमें दूध और आटा है, अंडे नहीं। क्या आपने उन्हें लेने का इरादा बदल दिया या मुझे अंडे डालते देखा ही नहीं?\n\nपहले मान लें कि एक ही सर्वर है। आपके साथ लौटा वर्ज़न नंबर बताता है कि आपने सिर्फ़ दूध वाली सूची देखी थी। आपकी नई सूची उसकी जगह ले सकती है। अंडों वाली आपने नहीं देखी थी इसलिए सर्वर उसे भी रखता है। हमने अलग वक़्त पर बटन दबाए हों तब भी दोनों बदलाव समवर्ती हो सकते हैं।\n\nआगे दोनों सूचियों में दूध और अंडे हैं। एक में हैम है, दूसरी में बेकन। मिलाकर दोहराव हटा दें तो काम बनता लगता है। अब मैंने एक चीज़ हटा दी तो? पुरानी सूची उसे वापस ला सकती है। कई मशीनों पर लिखने की छूट हो तो वर्ज़न वेक्टर से पिछला हाल पता चलता है। हटाने का नियम फिर भी अलग तय करना है।\n\nउन्हीं पाँच निश्चित प्रतियों में पढ़ने और लिखने पर तीन-तीन सफलताओं का इंतज़ार हो तो दोनों समूह कम से कम एक प्रति साझा करेंगे। केवल इस मेल से समवर्ती मानों का समाधान या लीनियराइज़ेबिलिटी सुनिश्चित नहीं होती। स्लॉपी क्वोरम में तय समूह के बाहर अस्थायी लिखाई हो तो मेल भी न मिले।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 6 · तीसरी लाल कार कहाँ है?",
+      "keySentences": [
+        "कुंजियों के दायरे से बाँटें तो पास की चीज़ें ढूँढ़ना आसान है पर लिखने का बोझ एक जगह पड़ सकता है।",
+        "शब्द के हिसाब से सूचकांक बाँटें तो खोज सिमट सकती है, बदलाव कई जगह पहुँचाने पड़ सकते हैं।",
+        "कुंजियों का हिस्सा तय रहे तो मशीनें बदलने पर पूरे हिस्से उठाकर रख सकते हैं।"
+      ],
+      "keywords": [
+        "विभाजन कुंजी",
+        "हॉटस्पॉट",
+        "स्थानीय सूचकांक",
+        "वैश्विक सूचकांक",
+        "फिर से संतुलन"
+      ],
+      "inspectionQuestions": [
+        "हिस्सा 0 होंडा और फ़ोर्ड बता देता है तो वॉल्वो क्यों छूट जाती है?",
+        "चार मशीनें पाँच-पाँच निश्चित विभाजन सँभालती हैं। पाँचवीं जुड़ने पर केवल 4, 9, 14 और 19 विभाजन खिसकाकर हर कुंजी को फिर से विभाजित करने से कैसे बच सकते हैं?"
+      ],
+      "aiNarrative": "पुरानी कारों की वेबसाइट पर आपको लाल कार चाहिए। हिस्सा 0 दो नाम बताता है, 191 नंबर की होंडा और 306 नंबर की फ़ोर्ड। कारें नंबर से बँटी हैं। हिस्सा 1 देखें तो वहाँ 768 नंबर की लाल वॉल्वो भी है। हर रंगों की सूची अपनी कारों को ही जानती है।\n\nकार रिकॉर्ड नंबर से विभाजित रहें और द्वितीयक सूचकांक रंग जैसे शब्द से विभाजित हो, तो “लाल” प्रविष्टि में 191, 306 और 768 तीनों नंबर आ सकते हैं। उस शब्द की सूची के लिए संबंधित इंडेक्स विभाजन पूछना होगा। बदले में कार बदलने पर दूसरे विभाजन का इंडेक्स भी अपडेट करना पड़ सकता है; असमकालिक अपडेट में वह कुछ समय पीछे रह सकता है।\n\nमशीनों की संख्या बदले तो हर कुंजी का विभाजन बदलना ज़रूरी नहीं। पुस्तक के उदाहरण में चार मशीनों पर पाँच-पाँच विभाजन हैं। पाँचवीं आने पर पुरानी मशीनों से क्रमशः 4, 9, 14 और 19 नंबर के विभाजन नए स्थान पर जाते हैं। कार का विभाजन वही रह सकता है, पर अनुरोध सही जगह भेजने वाले को नई स्थिति जाननी होगी।\n\nकुंजी की सीमा के आधार पर बाँटने से पास-पास के रिकॉर्ड साथ ढूँढ़ना आसान है। मगर समय के क्रम में नया डेटा हमेशा सबसे नई सीमा पर जाए तो लिखाई एक ही पार्टीशन पर जमा हो सकती है। कुंजी चुनते समय दोनों असर देखने होंगे।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 7 · नई चिट्ठी सामने है, बिना पढ़ी चिट्ठियाँ शून्य",
+      "keySentences": [
+        "अलगाव तय करता है कि साथ चलते काम एक-दूसरे में कितना दख़ल दे सकते हैं।",
+        "अविभाज्यता से रद्द हुए लेनदेन में लिखी बातें एक साथ वापस ले सकते हैं।",
+        "डेटाबेस के बाहर हो चुके काम का असर लेनदेन वापस लेने पर भी रह सकता है।"
+      ],
+      "keywords": [
+        "लेनदेन",
+        "अविभाज्यता",
+        "अलगाव",
+        "टिकाऊपन",
+        "लेनदेन रद्द होना"
+      ],
+      "inspectionQuestions": [
+        "दूसरी बार लिखना अभी बाक़ी था तभी प्राप्तकर्ता ने क्या देखा?",
+        "दूसरा काम बिगड़ने से लेनदेन रद्द हुआ तो पहले डाली पंक्ति का क्या करें?"
+      ],
+      "aiNarrative": "उपयोगकर्ता नंबर 2 को Hello लिखकर चिट्ठी भेजें। पहले डाक की तालिका में एक पंक्ति जोड़ें, फिर बिना पढ़ी चिट्ठियों की गिनती एक बढ़ाएँ। संयोग से दोनों कामों के बीच पाने वाले ने झाँक लिया। नई चिट्ठी सामने है। बिना पढ़ी चिट्ठियों की गिनती शून्य है।\n\nदो स्थितियाँ लगभग एक जैसी शुरू होती हैं। पहली में अब भी काम पूरा कर सकते हैं। दिक़्क़त यह है कि आधा हुआ काम किसी ने देख लिया। दूसरी में अगला क़दम बिगड़ गया और पूरा लेनदेन रद्द करना है। पहले डाली चिट्ठी भी वापस नहीं ली तो कितना भी इंतज़ार करें, संख्या नहीं मिलेगी।\n\nदोनों काम एक लेनदेन में रखने से कितनी चिंता बचती है। अब ज़रा बाहर चलें। मान लें कि ऐप किसी बाहरी ईमेल सेवा से चिट्ठी पहले ही भेज चुका है। डेटाबेस अपने रिकॉर्ड पहले जैसे कर भी दे, रवाना हो चुकी चिट्ठी वापस कौन लाएगा?",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 7 · दोनों ने देखा, ड्यूटी पर कोई नहीं बचा",
+      "keySentences": [
+        "सिर्फ़ पक्के बदलाव पढ़ने पर भी दो सवालों के जवाब अलग वक़्त के हो सकते हैं।",
+        "एक ही गिनती पढ़कर दोनों एक जोड़कर वापस लिखें तो एक बदलाव मिट सकता है।",
+        "अलग-अलग पंक्तियों में लिखने पर भी राइट स्क्यू हो सकता है।"
+      ],
+      "keywords": [
+        "कमिट हो चुका डेटा पढ़ना",
+        "स्नैपशॉट से अलगाव",
+        "खोया अपडेट",
+        "राइट स्क्यू",
+        "फैंटम"
+      ],
+      "inspectionQuestions": [
+        "कार ख़रीदने के दो लेनदेन मालिक और बिल पर बारी-बारी लिखते हैं। डर्टी राइट की छूट हो तो कार बॉब की और बिल एलिस का कैसे हो सकता है?",
+        "दोनों के स्नैपशॉट अपने आप में सही हों तो भी ड्यूटी पर एक आदमी तक क्यों नहीं बचता?"
+      ],
+      "aiNarrative": "ऐलिस और बॉब एक ही कार एक साथ ख़रीदने की कोशिश करते हैं। एक लेनदेन के commit होने से पहले दूसरा उसके लिखे डेटा को ढक दे तो कार के मालिक और बिल के अपडेट उलझ सकते हैं: मालिक बॉब बने और बिल ऐलिस के नाम जाए। बिना commit हुए लेखन को ढकना dirty write कहलाता है। बाद वाले लेखन को पहले लेनदेन के commit या abort होने तक रोककर इसे टाला जा सकता है।\n\nदूसरी मिसाल में ऐलिस और बॉब एक-दूसरे के रिकॉर्ड को हाथ तक नहीं लगाते। दोनों को छुट्टी चाहिए। नियम है कि ड्यूटी पर कम से कम एक आदमी रहे। दोनों ने अपनी तरफ़ से पाली 1234 की सूची देखी, दो लोगों को पाया और निश्चिंत होकर अपना नाम हटा दिया।\n\nशुरू से आख़िर तक हरेक को एक ही पल की सही तस्वीर दिख सकती है। दोनों के बदलाव मिलाए तो कोई नहीं बचा। यहाँ किसी ने दूसरे की लिखाई सीधे नहीं मिटाई। बदली अपनी पंक्ति थी, मगर फ़ैसले के लिए दूसरे के ड्यूटी पर होने का भी सहारा लिया था। यही राइट स्क्यू है।\n\nरीड कमिटेड अपुष्ट पढ़ाई और लिखाई रोकता है, लेकिन दो क्वेरी एक ही समय की तस्वीर देखें यह तय नहीं करता। दूसरे उदाहरण में दो लोग काउंटर 42 पढ़कर अपने-अपने हिसाब से 43 लिखते हैं, तो एक बढ़ोतरी खो सकती है। एकसमान स्नैपशॉट भी ऊपर वाला राइट स्क्यू अपने आप नहीं रोकता।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 7 · एक भी बुकिंग नहीं, ताला कहाँ लगाएँ?",
+      "keySentences": [
+        "साथ चले लेनदेन का असर किसी एक क्रम में बारी-बारी से चलाने जैसा हो तो क्रमिकता बनी रहती है।",
+        "सूचकांक का पूरा दायरा लॉक करने से ग़ैरज़रूरी बुकिंग भी रुक सकती हैं।",
+        "स्नैपशॉट पर पढ़ने और लिखने के टकराव दर्ज कर कुछ काम दोबारा कराए जा सकते हैं।"
+      ],
+      "keywords": [
+        "क्रमिकता",
+        "एक-एक करके काम",
+        "दो चरणों में लॉक",
+        "शर्त पर लॉक",
+        "क्रमिकता वाला स्नैपशॉट अलगाव"
+      ],
+      "inspectionQuestions": [
+        "कमरा 123 दोपहर में ख़ाली है तो खोज से मिली पंक्तियाँ लॉक करने से क्या होगा?",
+        "दो लेनदेन दो डॉक्टरों की ड्यूटी वाला स्नैपशॉट पढ़कर अलग-अलग एक डॉक्टर को हटा देते हैं। सीरियलाइज़ेबल स्नैपशॉट आइसोलेशन बाद में कमिट करने वाले को रोककर दोबारा क्यों चला सकता है?"
+      ],
+      "aiNarrative": "दोपहर बारह से एक तक बैठक के लिए कमरा 123 किसी ने लिया है? नहीं। अच्छा, अभी जितनी पंक्तियाँ मिलीं सब लॉक कर दो। ज़रा ठहरिए। मिली तो एक भी नहीं थी। दूसरा भी वही सवाल करके ख़ुशी-ख़ुशी वही कमरा ले सकता है।\n\nशर्त पर लॉक लगाने में अभी पूछा सवाल ही काम आता है। जिस बुकिंग से जवाब बदलेगा उसे इंतज़ार करना होगा। ठीक वही शर्त जाँचना महँगा पड़े तो सूचकांक से दायरा थोड़ा बढ़ा लें। कमरा 123 पूरा रोक लें तो शाम की बैठक तय करने वाला भी रुकेगा।\n\nसीरियलाइज़ेबल स्नैपशॉट आइसोलेशन में लेनदेन पहले स्नैपशॉट पढ़ते हैं और सिस्टम पढ़ने–लिखने के टकराव दर्ज करके commit की जाँच करता है। ड्यूटी सूची के उदाहरण में लेनदेन 42 और 43 दोनों पहले पाली 1234 पढ़ते हैं और फिर एक-एक व्यक्ति हटाते हैं। इंडेक्स पढ़ा गया दायरा दर्ज कर सकता है, जिससे बाद के लेखन का दूसरे की पढ़ाई पर असर पहचाना जाए। पुस्तक में 42 पहले commit होता है; 43 abort होकर दोबारा चलता है और बदली संख्या पढ़ता है।\n\nसीरियलाइज़ेबिलिटी नतीजे की शर्त है। लेनदेन वास्तव में साथ चलें तो भी उनका असर किसी एक क्रम में अलग-अलग चलने जैसा हो सकता है। टू-फेज़ लॉकिंग एक तरीका है; सीरियलाइज़ेबल स्नैपशॉट आइसोलेशन टकराव जाँचकर दोबारा कोशिश तय करता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 8 · इतनी देर हो गई, ईमेल गया भी या नहीं?",
+      "keySentences": [
+        "वितरित सिस्टम का एक हिस्सा बंद हो जाए तो बाक़ी काम करते रह सकते हैं।",
+        "टाइमआउट का मतलब है कि तय वक़्त में जवाब नहीं मिला, वजह अभी मालूम नहीं।",
+        "बहुत कम मोहलत देने से दोबारा कोशिश का बोझ पड़ोसी मशीनों को भी दबा सकता है।"
+      ],
+      "keywords": [
+        "आंशिक विफलता",
+        "टाइमआउट",
+        "कतार में देरी",
+        "नेटवर्क का बँटना",
+        "एक के बाद एक विफलता"
+      ],
+      "inspectionQuestions": [
+        "जवाब नहीं आया तो फ़ौरन दूसरी मशीन को सौंपने से किस स्थिति में दो ईमेल चले जाएँगे?",
+        "कई प्रवेशों से आए पैकेट एक ही निकास चाहें तो क्या होता है?"
+      ],
+      "aiNarrative": "ईमेल भेजने का काम सौंपे काफ़ी देर हो गई। कोई ख़बर नहीं है। दूसरी मशीन से एक बार और कहें? इंतज़ार करने वाले को कई अलग वजहें एक जैसी दिखती हैं।\n\nतीन संभावनाएँ हैं। पहली बार अनुरोध रास्ते में गुम हो गया। दूसरी बार वहाँ से जवाब नहीं निकला। तीसरी बार तो काम भी पूरा हो गया था। ग़ायब हुआ लौटता जवाब। पाने वाले को शायद एक ईमेल मिल चुका है। इधर इंतज़ार करते हुए यह भी मुमकिन लगता है कि अनुरोध अभी पहुँचा ही नहीं।\n\nनेटवर्क के रास्ते में भी इंतज़ार हो सकता है। प्रवेश 1, 2 और 4 से आए पैकेटों को निकास 3 चाहिए। कतार लगती है। इंतज़ार लंबा होते ही मशीन को ख़राब मानकर उसके काम पड़ोसियों को सौंप दें तो उनकी कतार भी बढ़ती है। अब उधर से भी जवाब देर से आते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 8 · आँख खुली तो लीज़ की मियाद ख़त्म",
+      "keySentences": [
+        "एक मशीन पर बीता समय मापने के लिए उसकी एकदिश घड़ी की दो रीडिंग का अंतर ले सकते हैं।",
+        "मिलीसेकंड तक दिखने पर भी अलग मशीनों के काम उलटे क्रम में लग सकते हैं।",
+        "अनुमति जाँचने और लिखने के बीच भी प्रक्रिया रुक सकती है।"
+      ],
+      "keywords": [
+        "एक दिशा में चलती घड़ी",
+        "घड़ियों का अंतर",
+        "प्रक्रिया का ठहरना",
+        "लीज़",
+        "फ़ेंसिंग टोकन"
+      ],
+      "inspectionQuestions": [
+        "एक नोड 1 पढ़कर 2 लिखता है, मगर उसकी भौतिक घड़ी पहले लिखने वाले से पीछे है। बड़े टाइमस्टैम्प वाले मान को चुनने पर क्या हो सकता है?",
+        "नया टोकन जारी होने के बाद भंडार ने क्या देखा हो तभी वह पुराना टोकन ठुकरा सकता है?"
+      ],
+      "aiNarrative": "एक मशीन ने 1 लिखा। घड़ी के सेकंड वाले खाने में 42.004 था। दूसरी ने 1 पढ़ा और एक जोड़ा। उसकी घड़ी में 42.003 था। बाद के समय वाली बात ही रखें तो उस 2 को मिटा देंगे जो 1 पढ़े बग़ैर आ ही नहीं सकता था।\n\nघड़ियाँ बिल्कुल मिली हों तब भी काम ठहर सकता है। प्रक्रिया ने देखा कि लिखने की लीज़ में दस सेकंड बाक़ी हैं। लिखने ही वाली थी कि पंद्रह सेकंड ठहर गई। जागी तो वहीं से शुरू किया। उसे अब भी लगता है कि वही लीडर है। कोई और काम सँभाल चुका है।\n\nएक बचाव है कि हर लॉक या लीज़ देते समय बढ़ता हुआ fencing token दिया जाए। पुस्तक के उदाहरण में पुराने क्लाइंट को 33 मिलता है और उसके रुकने के दौरान लीज़ समाप्त हो जाती है; नए क्लाइंट को 34 मिलता है और वह पहले लिखता है। स्टोरेज को स्वीकार किए गए नए टोकन को याद रखकर देर से आए 33 वाले लेखन को अस्वीकार करना होगा। केवल क्लाइंट की अपनी लीज़ जाँच, ठहराव के बाद देर से पहुँचने वाले लेखन को नहीं रोकती।\n\nएक मशीन पर बीता समय नापने के लिए उसकी मोनोटॉनिक घड़ी के दो पाठों का अंतर लिया जा सकता है। इससे अलग मशीनों के निरपेक्ष समय की सीधी तुलना नहीं होती। भौतिक घड़ी बारीक समय दिखाए तो भी दूसरी घड़ी से उसका सही मेल होना तय नहीं है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 9 · बड़ी तस्वीर नई है, छोटी अब भी कल वाली",
+      "keySentences": [
+        "लीनियराइज़ेबिलिटी में हर काम शुरुआत और जवाब के बीच किसी एक पल में हुआ लगता है।",
+        "क्रमिकता में सवाल है कि क्या कई लेनदेन का नतीजा उन्हें बारी-बारी से चलाकर समझा सकते हैं।",
+        "दो केंद्रों का संपर्क टूटे तो लीनियराइज़ेबिलिटी के लिए एक तरफ़ इंतज़ार कराना या ग़लती का संदेश लौटाना पड़ सकता है।"
+      ],
+      "keywords": [
+        "लीनियराइज़ेबिलिटी",
+        "एक प्रति जैसा व्यवहार",
+        "प्रतिलिपि में देरी",
+        "कोरम",
+        "CAP प्रमेय"
+      ],
+      "inspectionQuestions": [
+        "छोटी तस्वीर बनाने का आदेश तस्वीर से आगे कैसे निकल गया?",
+        "लिखते समय एक पाठक नया मान देख ले तो कोई दूसरी लिखाई न होने पर बाद में शुरू हुई पढ़ाई पुराना मान दे सकती है?"
+      ],
+      "aiNarrative": "बड़ी तस्वीर बदल गई। बग़ल में छोटी तस्वीर कल की है। बाक़ी प्रतियाँ कुछ देर बाद नई हो सकती हैं। अगले दिन हर जगह से बड़ी तस्वीर नई मिल रही है। छोटी अब भी पुरानी कैसे?\n\nतस्वीर और काम का संदेश अलग-अलग रास्तों से चलते हैं। ऐप ने तस्वीर सहेजी और संदेशों की कतार में छोटी प्रति बनाने का काम रख दिया। आदेश तेज़ निकला। छोटी तस्वीर बनाने वाले प्रोग्राम ने पास की प्रति देखी तो नई तस्वीर वहाँ पहुँची नहीं थी। उसने बड़े जतन से पुरानी की छोटी नक़ल बनाई और छुट्टी कर ली। बड़ी तस्वीर बाद में आई तो उसे दूसरी बार कौन बुलाएगा?\n\nसबको एक ही प्रति दिखती तो लिखना पूरा होने के बाद पढ़ने वाले को पुरानी तस्वीर नहीं मिलती। एक शर्त और है। अभी लिखना जारी हो तब भी किसी ने नया मान पढ़ लिया तो उसके बाद पढ़ना शुरू करने वाला पुराने पर नहीं लौट सकता, बशर्ते बीच में कोई और बदलाव न हुआ हो।\n\nलीनियराइज़ेबिलिटी में हर ऑपरेशन ऐसे दिखना चाहिए मानो कॉल और जवाब के बीच किसी क्षण लागू हुआ हो। सीरियलाइज़ेबिलिटी पूछती है कि पूरे लेनदेन का नतीजा किसी क्रम में एक-एक करके चलाने जैसा है या नहीं। डेटा केंद्रों का नेटवर्क बँटे तो लीनियराइज़ेबिलिटी बनाए रखने के लिए एक तरफ़ अनुरोध रोकने या त्रुटि लौटाने की ज़रूरत हो सकती है। यह हर तरह की विफलता का एक ही सूत्र नहीं है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

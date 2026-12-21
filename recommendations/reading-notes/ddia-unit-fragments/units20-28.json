@@ -1,0 +1,1002 @@
+{
+  "en": [
+    {
+      "chapterTitle": "Chapter 9 · Lowest number wins the username. Who's missing?",
+      "keySentences": [
+        "Events that don't depend on one another can be concurrent.",
+        "Lamport timestamps respect causality, but the numbers alone can't establish a causal link.",
+        "Total order broadcast gives recipients a common delivery order without requiring simultaneous delivery."
+      ],
+      "keywords": [
+        "causal order",
+        "partial order",
+        "Lamport timestamps",
+        "total order broadcast",
+        "uniqueness constraint"
+      ],
+      "inspectionQuestions": [
+        "How does node 1 jump from a count of 1 to issuing 6?",
+        "If yours is the smallest number in sight, when can I safely promise you the name?"
+      ],
+      "aiNarrative": "Two people in different places ask for the same username. Give each request a number, lowest wins. Surely all we need is to avoid duplicates. Let one office issue odd numbers and the other evens. How does the office issuing 3 know the other one won't issue 2 a little later?\n\nLamport clocks carry a known counter with messages. In the book’s example, client A receives counter 5 from node 2 and visits node 1, whose local counter is 1. Node 1 first advances its counter to at least 5, then increments and assigns the new event timestamp (6,1). If both nodes issue counter 6, node IDs break the tie. The resulting order preserves causality, but an earlier timestamp alone does not prove a causal relationship.\n\nNow we can compare any two tickets. But there's only one at the counter. What if a smaller number is still in the mail? Have everyone work from the same append-only list. Wait for your request to appear, then look back for earlier claims to that name. Now the clerk can give you an answer.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 9 · You said yes and fainted. Are you married?",
+      "keySentences": [
+        "The coordinator needs every participant prepared before it can decide to commit.",
+        "A prepared participant can be left holding locks for a long time.",
+        "A consensus algorithm must keep decisions in agreement within its fault model."
+      ],
+      "keywords": [
+        "atomic commit",
+        "two-phase commit",
+        "coordinator",
+        "distributed consensus",
+        "epoch"
+      ],
+      "inspectionQuestions": [
+        "In two-phase commit, one database is prepared, another has received the commit decision and the coordinator crashes. Why can’t the waiting database abort on its own?",
+        "If only three of five nodes can communicate, how does a majority differ from getting every participant ready?"
+      ],
+      "aiNarrative": "You get as far as saying yes at your wedding and pass out. When you come to, you have questions. What did the other person say? Did the officiant pronounce you married? You can't work it out from your own answer.\n\nIn a two-phase commit example, both databases have promised they are ready. The coordinator records the commit decision, notifies database 2 and crashes before notifying database 1. The prepared database cannot simply abort on timeout without risking disagreement. If recovery takes twenty minutes, the associated locks may remain held that long.\n\nWho can take over if the coordinator never returns? Among five nodes, any two majorities of three must overlap. Consensus protocols make use of that overlap. It doesn't entitle a majority to say yes on behalf of an unwilling participant in a transaction.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10 · The most popular page is a tiny icon",
+      "keySentences": [
+        "A batch has a finite input that you can keep intact while writing the results elsewhere.",
+        "Redistributing records by key brings related entries from different machines to the same worker.",
+        "A single popular key can hold up an entire job."
+      ],
+      "keywords": [
+        "derived data",
+        "batch processing",
+        "external sorting",
+        "MapReduce",
+        "sort-merge join"
+      ],
+      "inspectionQuestions": [
+        "What determines the order in each of the two sorts of the access log?",
+        "When records are grouped by user ID, why put user 104’s birth year before that user’s /x and /z visits?"
+      ],
+      "aiNarrative": "Time to name the five most popular pages on the site. First prize goes to the little site icon with 4,189 requests. Even the typography stylesheet sneaks into fifth with 915. The count comes from the seventh space-separated field in each log line. Any path that got a request got a vote.\n\nThe list takes two sorts. The first puts identical paths together so you can count consecutive matches. The second puts the biggest counts first. Finding popular articles requires filtering out asset paths such as icons and stylesheets.\n\nSpread the log over several machines and related records still need to meet. Another batch job groups records by user. User 104's details arrive first, followed by visits to /x and /z. With the birth year 1989 already in hand, the worker can spare the live user database a call for every click.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10 · Tonight's recommendations are half done",
+      "keySentences": [
+        "Separate generations of results make it easier to switch back.",
+        "Writing intermediate results to a distributed filesystem repeatedly costs time and copies.",
+        "Recomputation depends on being able to reproduce both the inputs and the computation."
+      ],
+      "keywords": [
+        "batch output",
+        "atomic switch",
+        "intermediate results",
+        "dataflow engines",
+        "checkpoints"
+      ],
+      "inspectionQuestions": [
+        "Which list can a shopper see while new files are being copied over?",
+        "Why can reading the current time make a rerun produce a different result?"
+      ],
+      "aiNarrative": "You're recalculating recommendations for every customer. Why not update each row in the live database as soon as it's ready? Halfway through you find a mistake. Customers have already seen some of the new results. To go back to yesterday's list you first have to find out which rows you touched.\n\nThe book describes a neat trick in Voldemort. Build the new lists as files and copy them over to the machines handling queries. The old files keep serving customers until the new ones are ready. Switch over in one go. Keep the old files around and you can switch back.\n\nDoes every step along the way deserve that treatment? A recommendation workflow might involve 50 to 100 jobs. That's a lot of waiting and copying. A tiny result that took ages to produce might be worth keeping. Before rerunning an easy step, check whether it ever glanced at the clock.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11 · Four successful writes and two different answers",
+      "keySentences": [
+        "A consumer failure before acknowledgment can put a redelivered message behind a later one.",
+        "A log can be read again from an earlier offset while the records are retained.",
+        "An index fed exclusively from a database change log can follow the database's order of updates."
+      ],
+      "keywords": [
+        "message broker",
+        "partitioned log",
+        "consumer offset",
+        "dual writes",
+        "change data capture"
+      ],
+      "inspectionQuestions": [
+        "Why can four successful writes leave the database and the search index with different values?",
+        "Both clients update the database first. Which two writes can leave the index with a different value?"
+      ],
+      "aiNarrative": "The application does things in an orderly fashion. Client A updates the database, then the search index. Client B does the same. All four writes come back successful. When both clients have finished, look up the record in the database and you get B's value. Try a search and there's A's.\n\nIn order of events, A finishes with the database but is slow getting to the index. B manages to update both places in the meantime. A's late second write neatly overwrites B's value in the index. Leave everything alone overnight and it'll still be wrong.\n\nChange data capture offers another arrangement: clients write only to the database, while the index service consumes updates in database change-log order, A then B in this example. The index may temporarily lag. If processing stops, the log is retained and the saved position is reliable, it can resume there; catching up still depends on processing restarting and applying later updates correctly.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11 · A traffic spike or a counter catching up?",
+      "keySentences": [
+        "Counting by event time calls for a decision about correcting results when data arrives late.",
+        "Processing a backlog can create a misleading spike in a processing-time graph.",
+        "Whether retries leave a single effect depends in part on where the output goes."
+      ],
+      "keywords": [
+        "event time",
+        "processing time",
+        "sliding window",
+        "stream join",
+        "idempotence"
+      ],
+      "inspectionQuestions": [
+        "Does a frantic burst of work after a restart mean the site had a rush of visitors?",
+        "Which five-minute windows can miss a pair of events just four minutes and thirty-three seconds apart?"
+      ],
+      "aiNarrative": "In a stream-processing example, requests arrive at a steady rate, but the counting process pauses and then restarts to work through its backlog. A graph by processing time falls to zero and later spikes; that does not mean the number of visitors actually surged.\n\nEven with the original event times, what counts as within five minutes? Take two events, one 3 minutes 39 seconds past ten, the other 8 minutes 12 seconds past. They're four minutes and thirty-three seconds apart. Start a five-minute window on every whole minute and the one starting at three minutes past closes too soon. The next starts too late. A sliding window can catch both.\n\nLate events need attention and unfinished work may need another try. Setting a value to the same number again is one thing. Incrementing it again is quite another. And if you sent a notification, restoring your checkpoint won't rewind anybody's inbox.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12 · A third rail for a database",
+      "keySentences": [
+        "Kleppmann imagines updates across tools becoming as easy to arrange as index maintenance inside a database.",
+        "Keeping an old view running lets a few users try the new one first.",
+        "A new index must catch up with changes made while it was being built."
+      ],
+      "keywords": [
+        "unbundling databases",
+        "derived views",
+        "dataflow",
+        "write path",
+        "read path"
+      ],
+      "inspectionQuestions": [
+        "A change of gauge called for an extra rail. What extra work would you take on during a data migration?",
+        "What reason is there to split things up if one database already meets all your needs?"
+      ],
+      "aiNarrative": "Once England settled on a standard railway gauge, what happened to the trains with the wrong distance between their wheels? One solution was to lay a third rail. Old and new trains could each use two of the three. Only after the last train had been converted could the surplus rail come up.\n\nThe same data can support two views. Keep the old search index serving queries. Build a new one from a consistent snapshot, then catch up with changes made during construction. Send a little traffic its way. If it disappoints, there's still a working index to go back to.\n\nKleppmann envisions a derived-data relationship across a database and a search tool, much like a spreadsheet: a written document is analyzed into a search index, which queries then use to find matches. As when a changed cell updates a total, the challenge is to propagate source changes to the index continuously. Real systems still have to handle lag, failures and catching up.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12 · How did $11 turn into $22?",
+      "keySentences": [
+        "An atomic commit covers one transaction, and a retry may start another.",
+        "Example 12-2 records a unique request ID in the transaction that changes the balances.",
+        "A lagging view and a permanently incorrect balance call for different remedies."
+      ],
+      "keywords": [
+        "end-to-end correctness",
+        "operation identifier",
+        "uniqueness constraint",
+        "timeliness",
+        "integrity"
+      ],
+      "inspectionQuestions": [
+        "How can every debit match a credit and still leave one transfer too many?",
+        "How can you tell two genuine $11 payments from two submissions of the same payment?"
+      ],
+      "aiNarrative": "Move $11 from account 4321 to account 1234. Subtract eleven here, add eleven there. The database commits both changes together. The reply never arrives. Reconnect and try again. Every debit has a matching credit and the recipient is eleven dollars richer than intended.\n\nA browser resubmitting a form can get you into the same trouble. In Example 12-2 a transfer gets a number before leaving the client. Submit the form again and that number goes with it. The database first registers the number, then changes the balances. If the number's already taken, a uniqueness constraint stops the whole transaction. A genuinely new payment gets a fresh number.\n\nNow check a credit card statement. Yesterday's purchase might appear if you look again later. But if the opening balance and the listed transactions don't add up to the closing balance, waiting won't fix the arithmetic. The chapter finally separates two quite different demands we make under the heading of consistency.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12 · How a late bill can become a vicious circle",
+      "keySentences": [
+        "Patterns learned from the past can preserve old prejudices.",
+        "A valuable service can also be socially costly to leave.",
+        "The need to discard personal data complicates the design of an immutable log."
+      ],
+      "keywords": [
+        "predictive analytics",
+        "feedback loops",
+        "informed consent",
+        "privacy",
+        "data retention"
+      ],
+      "inspectionQuestions": [
+        "How might one late bill make it harder to find work and pay the next bill?",
+        "If you set a post to friends only, who else might still analyze it?"
+      ],
+      "aiNarrative": "One late bill after an unexpected setback lowers a person’s credit score. If employers use that score to screen applicants, finding work may become harder, making the next bill harder to pay. A prediction can help create the future it predicts. Kleppmann asks who is accountable for such effects and how people can challenge them.\n\nYour click on a search result can help the next person get a better answer. Save years of clicks and combine them with records from elsewhere and an advertiser can pick out a particular audience. You might happily tell a friend something. How much say do you have over what others infer from it?\n\nAn event log keeps a history of changes, so a team can fix faulty code and replay the events to build a fresh result. But when a personal record should be erased, removing it from the visible result is not enough: if it remains in the log, a replay may bring it back. The people building the system have to decide how retaining history and deleting data can work together.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "hi": [
+    {
+      "chapterTitle": "अध्याय 9 · नंबर सबसे छोटा है, नाम दे दें?",
+      "keySentences": [
+        "एक-दूसरे पर निर्भर न होने वाली घटनाएँ समवर्ती हो सकती हैं।",
+        "लैमपोर्ट टाइमस्टैम्प कारण का क्रम बचाते हैं पर अंकों से कारण का रिश्ता नहीं निकाल सकते।",
+        "पूर्ण क्रम का प्रसारण सभी को एक ही क्रम में संदेश देता है, समय अलग हो सकता है।"
+      ],
+      "keywords": [
+        "कारण का क्रम",
+        "आंशिक क्रम",
+        "लैमपोर्ट टाइमस्टैम्प",
+        "पूर्ण क्रम में प्रसारण",
+        "अद्वितीयता की शर्त"
+      ],
+      "inspectionQuestions": [
+        "नोड 1 ने तो बस 1 तक गिना था, अचानक 6 कैसे दे दिया?",
+        "सामने के नंबरों में सबसे छोटा नंबर रखने वाले से नाम का वादा कब कर सकते हैं?"
+      ],
+      "aiNarrative": "दो अलग जगहों पर दो लोग एक ही उपयोगकर्ता नाम माँग रहे हैं। नंबर बाँट दो, छोटे को नाम मिलेगा। क्या एक नंबर दो बार देने से बचना काफ़ी है? एक खिड़की विषम और दूसरी सम नंबर बाँटे। 3 देने वाली खिड़की क्या जाने कि दूसरी थोड़ी देर बाद 2 तो नहीं देगी?\n\nलैम्पोर्ट घड़ियों में संदेश ज्ञात काउंटर साथ ले जाते हैं। पुस्तक के उदाहरण में क्लाइंट A नोड 2 से काउंटर 5 लेकर नोड 1 तक आता है, जिसका स्थानीय काउंटर 1 है। नोड 1 पहले काउंटर को कम से कम 5 तक बढ़ाता है, फिर एक जोड़कर नई घटना को समय-चिह्न (6,1) देता है। दोनों नोड 6 दें तो नोड नंबर बराबरी तोड़ता है। यह क्रम कारणात्मक पूर्वता बनाए रखता है, लेकिन केवल पहले समय-चिह्न से कारण संबंध उल्टा सिद्ध नहीं होता।\n\nअब दो पर्चियाँ सामने हों तो तुलना हो जाएगी। मुश्किल है जब एक ही आई हो। छोटी पर्ची अभी रास्ते में हुई तो? सब एक ही सूची के आख़िर में आवेदन जोड़ें। सूची में अपना आवेदन दिखने तक रुकें और फिर पीछे देखें कि पहले किसी ने यही नाम माँगा था क्या। अब खिड़की से जवाब मिल सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 9 · शादी में हाँ कहकर बेहोश हो गए",
+      "keySentences": [
+        "दो चरणों में कमिट करते समय सब तैयार हों तभी समन्वयक आगे बढ़ने का फ़ैसला ले सकता है।",
+        "तैयार बैठा भागीदार देर तक लॉक रख सकता है।",
+        "सहमति के एल्गोरिदम को मानी गई ख़राबियों के बीच परस्पर विरोधी फ़ैसले रोकने होते हैं।"
+      ],
+      "keywords": [
+        "एटॉमिक कमिट",
+        "दो चरणों में कमिट",
+        "समन्वयक",
+        "वितरित सहमति",
+        "कार्यकाल"
+      ],
+      "inspectionQuestions": [
+        "टू-फ़ेज़ कमिट में एक डेटाबेस तैयार है, दूसरे को कमिट का फ़ैसला मिल चुका है और समन्वयक रुक जाता है। इंतज़ार करता डेटाबेस अपने आप पीछे क्यों नहीं हट सकता?",
+        "पाँच में बस तीन आपस में बात कर सकते हों तो बहुमत और सारे भागीदारों की तैयारी में क्या फ़र्क़ पड़ेगा?"
+      ],
+      "aiNarrative": "शादी में हाँ कहते ही आप बेहोश हो गए। होश आया तो सवाल ही सवाल हैं। दूसरे ने क्या कहा था? शादी कराने वाले ने हमें शादीशुदा घोषित किया या नहीं? अपनी हाँ तो याद है, उससे जवाब कैसे निकालेंगे?\n\nटू-फ़ेज़ कमिट के उदाहरण में दोनों डेटाबेस तैयार होने का वादा कर चुके हैं। समन्वयक कमिट का निर्णय दर्ज करके दूसरे को बताता है और पहले को बताने से पहले ठप हो जाता है। तैयार पहला डेटाबेस सिर्फ़ टाइमआउट पर ख़ुद रद्द करे तो दोनों के नतीजे अलग हो सकते हैं। समन्वयक की वापसी में बीस मिनट लगें तो संबंधित लॉक भी उतनी देर बने रह सकते हैं।\n\nवह कभी न लौटे तो कौन सँभालेगा? पाँच नोडों में तीन-तीन के किसी भी दो बहुमतों में कम से कम एक नोड साझा होगा। सहमति के तरीक़ों में यह मेल काम आता है। इससे बहुमत को लेनदेन में किसी और की जगह हाँ कहने का हक़ नहीं मिलता।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 10 · वेबसाइट का सबसे लोकप्रिय पन्ना एक नन्हा चिह्न निकला",
+      "keySentences": [
+        "बैच के इनपुट का अंत होता है और मूल सामग्री बचाकर नतीजे अलग लिख सकते हैं।",
+        "कुंजी से दोबारा बाँटने पर अलग मशीनों पर रखे आपस में जुड़े रिकॉर्ड एक ही जगह आते हैं।",
+        "बहुत लोकप्रिय एक कुंजी भी पूरे काम को देर करा सकती है।"
+      ],
+      "keywords": [
+        "मूल डेटा से निकला डेटा",
+        "बैच प्रोसेसिंग",
+        "बाहरी छँटाई",
+        "MapReduce",
+        "क्रम से मिलाकर जोड़ना"
+      ],
+      "inspectionQuestions": [
+        "एक ही लॉग को दो बार किस-किस आधार पर क्रम में लगाते हैं?",
+        "उपयोगकर्ता संख्या से रिकॉर्ड जोड़ते समय 104 की /x और /z यात्राओं से पहले उसका जन्म वर्ष क्यों भेजते हैं?"
+      ],
+      "aiNarrative": "वेबसाइट के पाँच सबसे लोकप्रिय पन्ने चुनते हैं। पहला इनाम साइट के छोटे से चिह्न को, 4,189 अनुरोध। अक्षरों की सजावट वाली स्टाइलशीट भी 915 के साथ पाँचवें पर आ गई। डिज़ाइनर को बधाई देने से पहले लॉग की हर पंक्ति को खाली जगहों से बाँटने पर सातवें खाने में अनुरोध का पता मिलता है। जिस पते पर अनुरोध आया उसे एक वोट मिला।\n\nदो बार क्रम लगाना है। पहले पते के हिसाब से ताकि एक जैसे पते पास आएँ और लगातार गिने जा सकें। फिर बड़ी गिनती से छोटी की ओर, तब विजेता मिलेगा। लोकप्रिय लेख ढूँढ़ रहे हों तो चयन में उन पतों को हटाना होगा जो लेख नहीं हैं।\n\nकई मशीनों में बाँटें तब भी साथियों को मिलाना है। एक दूसरे बैच काम में रिकॉर्ड उपयोगकर्ता के हिसाब से मिलते हैं। पहले 104 का परिचय, पीछे /x और /z पर जाने के रिकॉर्ड। जन्म का साल 1989 हाथ में है तो हर क्लिक पर ग्राहकों को जवाब दे रहे डेटाबेस से पूछना नहीं पड़ता।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 10 · आज रात सुझाने वाला सामान अभी आधा ही चुना है",
+      "keySentences": [
+        "नई और पुरानी सूचियाँ अलग रहें तो लौटने का रास्ता रहता है।",
+        "वितरित फ़ाइल सिस्टम में हर बार बीच का नतीजा लिखने में इंतज़ार और प्रतियों का ख़र्च है।",
+        "दोबारा हिसाब के लिए इनपुट और प्रक्रिया फिर से जुटाने लायक होने चाहिए।"
+      ],
+      "keywords": [
+        "बैच का नतीजा",
+        "एक साथ बदलाव",
+        "बीच के नतीजे",
+        "डेटाफ़्लो इंजन",
+        "चेकपॉइंट"
+      ],
+      "inspectionQuestions": [
+        "नई फ़ाइलें अभी पहुँच रही हैं तो दुकान पर आए ग्राहक को कौन सी सूची दिखेगी?",
+        "आधा इनपुट मिलने पर कुछ काम शुरू हो सकते हैं मगर क्रम लगाते समय पहला नाम भी देना कब मुश्किल होगा?"
+      ],
+      "aiNarrative": "हर ग्राहक के लिए सुझाए सामान की सूची फिर बन रही है। एक की तैयार होते ही दुकान के डेटाबेस में उसकी पंक्ति बदल दें तो कैसा रहे? आधे रास्ते पर मालूम हुआ कि हिसाब ग़लत है। कुछ ग्राहक नया नतीजा देख चुके हैं। कल की सूची पर लौटने से पहले पता लगाना होगा कि बदला कहाँ था।\n\nकिताब में Voldemort का दिलचस्प उपाय है। नई सूचियों की फ़ाइलें बनाकर सवालों के जवाब देने वाली मशीनों पर पहुँचाएँ। इस बीच पुरानी फ़ाइलें ग्राहकों को सँभालती रहें। सारी नई फ़ाइलें आ जाएँ तो एक बार में बदलें। पुरानी बची रहें तो लौट भी सकते हैं।\n\nबीच में हर क़दम पर इतना करना ठीक होगा? सिफ़ारिश बनाने में पचास से सौ काम जुड़े हों तो सौंपने में ही वक़्त निकल जाएगा। छोटा मगर मुश्किल से निकला जवाब बचाना ठीक है। आसान काम फिर से करने से पहले देखें कि कहीं कोड ने उस वक़्त घड़ी तो नहीं देखी थी। इस बार समय अलग होगा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 11 · चार बार सफलता मिली, जवाब दो अलग निकले",
+      "keySentences": [
+        "सफल लिखाइयों का अलग-अलग क्रम डेटाबेस और सूचकांक को असहमत छोड़ सकता है।",
+        "लॉग में रिकॉर्ड बचे हों तो पुराने पते से फिर पढ़ सकते हैं।",
+        "सिर्फ़ डेटाबेस के बदलावों के लॉग से सूचकांक बदलें तो डेटाबेस का तय क्रम अपना सकते हैं।"
+      ],
+      "keywords": [
+        "संदेश ब्रोकर",
+        "विभाजित लॉग",
+        "उपभोक्ता का ऑफ़सेट",
+        "दो जगह लिखना",
+        "बदलाव दर्ज करना"
+      ],
+      "inspectionQuestions": [
+        "चारों लिखाइयाँ सफल होने पर डेटाबेस और खोज सूचकांक में अलग मान कैसे रह गए?",
+        "दोनों क्लाइंट ने डेटाबेस पहले बदला तो किस क्रम के पलटने से सूचकांक में दूसरा मान रह सकता है?"
+      ],
+      "aiNarrative": "A पहले डेटाबेस में लिखता है और फिर खोज सूचकांक में। B भी बाक़ायदा ऐसा ही करता है। चारों बार जवाब मिलता है कि काम हो गया। दोनों के निपटने के बाद सीधे डेटाबेस में रिकॉर्ड देखा तो B का मान मिला। खोज कर देखी तो वहाँ A का मान था।\n\nघटनाओं के क्रम में देखें तो, A ने डेटाबेस बदल दिया मगर सूचकांक तक पहुँचने में देर लगी। इस बीच B ने दोनों जगह काम पूरा कर लिया। A की दूसरी बारी देर से आई और सूचकांक में B के लिखे पर लिख गई। रात भर छोड़ दें तो भी जवाब यही रहेगा।\n\nचेंज डेटा कैप्चर में ग्राहक केवल डेटाबेस में लिखते हैं और इंडेक्स सेवा डेटाबेस के बदलाव लॉग के क्रम में अपडेट लेती है: इस उदाहरण में पहले A, फिर B। इंडेक्स कुछ समय पीछे रह सकता है। प्रक्रिया रुकने पर लॉग बचा हो और दर्ज स्थिति सही हो तो वहीं से फिर पढ़ सकती है; आगे के अपडेट सही लगने और प्रक्रिया के लौटने पर ही वह पकड़ पाएगी।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 11 · भीड़ बढ़ी या गिनने वाला वापस आया?",
+      "keySentences": [
+        "घटना के समय से गिनें तो तय करना होगा कि देर से आई ख़बर पर पुराना नतीजा सुधारें या नहीं।",
+        "प्रोसेसर के रुकने और लौटने से काम के समय पर बनी गिनती भ्रामक हो सकती है।",
+        "कई कोशिशों का एक ही असर बचेगा या नहीं, यह नतीजे की मंज़िल पर भी निर्भर है।"
+      ],
+      "keywords": [
+        "घटना का समय",
+        "प्रोसेसिंग का समय",
+        "खिसकती समय खिड़की",
+        "स्ट्रीम जॉइन",
+        "दोहराने पर एक ही असर"
+      ],
+      "inspectionQuestions": [
+        "गिनने वाला प्रोग्राम फिर चलते ही व्यस्त हो गया तो क्या अचानक बहुत से लोग आ गए थे?",
+        "महज़ चार मिनट तैंतीस सेकंड के फ़ासले पर हुई दो घटनाएँ पाँच मिनट की किस खिड़की में साथ नहीं समातीं?"
+      ],
+      "aiNarrative": "स्ट्रीम प्रोसेसिंग के एक उदाहरण में साइट पर अनुरोध स्थिर दर से आते रहते हैं, लेकिन गिनती करने वाला प्रोग्राम रुकता है और लौटकर बचा काम निपटाता है। प्रोसेसिंग समय से गिनने पर आँकड़ा पहले शून्य और फिर बहुत ऊँचा दिखता है; इसका मतलब आगंतुकों की संख्या सचमुच बढ़ना नहीं है।\n\nघटना का समय लें तो भी पाँच मिनट के भीतर का मतलब तय करना होगा। दस बजकर तीन मिनट उनतालीस सेकंड से आठ मिनट बारह सेकंड तक चार मिनट तैंतीस सेकंड हैं। हर मिनट की शुरुआत में पाँच मिनट की खिड़की खोलें तो तीन वाली जल्दी बंद हो गई, चार वाली से पहली घटना छूट गई। खिड़की खिसकाएँ तो दोनों समा सकते हैं।\n\nअधूरा काम फिर करना पड़ता है। वही मान फिर लिखना और गिनती फिर एक बढ़ाना अलग बातें हैं। सूचना भेज दी हो तो गणना को चेकपॉइंट तक लौटा लेने से किसी का इनबॉक्स वापस नहीं लौटेगा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 12 · डेटाबेस के लिए तीसरी पटरी",
+      "keySentences": [
+        "लेखक अलग औज़ारों में बदलाव पहुँचाना भी एक डेटाबेस के भीतर सूचकांक बनाए रखने जितना आसान देखना चाहते हैं।",
+        "पुराना व्यू चालू रहे तो नया पहले कुछ लोगों को दिखा सकते हैं।",
+        "लोकप्रिय सवालों के जवाब सहेजने से पढ़ने का कुछ काम लिखते समय करना पड़ता है।"
+      ],
+      "keywords": [
+        "डेटाबेस के काम अलग करना",
+        "मूल डेटा से बने व्यू",
+        "डेटाफ़्लो",
+        "लिखने का रास्ता",
+        "पढ़ने का रास्ता"
+      ],
+      "inspectionQuestions": [
+        "रेल का गेज बदलने के लिए पटरी बढ़ाई। डेटा बदलने के दौरान क्या अतिरिक्त सँभालना होगा?",
+        "एक डेटाबेस से काम चलता हो तो अलग-अलग औज़ार लगाने की क्या वजह होगी?"
+      ],
+      "aiNarrative": "इंग्लैंड में रेल की पटरियों की मानक दूरी तय हुई तो जिन गाड़ियों के पहियों का फ़ासला अलग था उनका क्या हुआ? एक उपाय था तीसरी पटरी बिछा देना। पुरानी और नई गाड़ियाँ तीन में से अपनी दो पटरियों पर चलती रहीं। आख़िरी गाड़ी में भी फेरबदल हो गया तभी फ़ालतू पटरी हटाई जा सकी।\n\nएक ही सामग्री को दो तरह से रख सकते हैं। खोज पुराने सूचकांक से जारी रहती है। एक पल की पूरी तस्वीर से नया सूचकांक बनाकर इस दौरान के सारे बदलाव उसमें उतारिए। कुछ प्रश्न नए सूचकांक की ओर भेजकर उसकी जाँच की जा सकती है। बात न बने तो लौटने को पुराना मौजूद है।\n\nक्लेपमैन डेटाबेस और खोज उपकरण के बीच भी स्प्रेडशीट जैसा derived-data संबंध चाहते हैं। दस्तावेज़ लिखने पर पाठ विश्लेषण से खोज इंडेक्स बनता है और प्रश्न उसी इंडेक्स से मेल खोजता है। जैसे एक सेल बदलने पर कुल बदलता है, वैसे स्रोत के बदलाव इंडेक्स तक लगातार पहुँचाने होते हैं; वास्तविक सिस्टम में देरी, विफलता और पीछे छूटे बदलाव पकड़ने का प्रबंध भी ज़रूरी है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 12 · भेजे 11 डॉलर, पहुँचे 22",
+      "keySentences": [
+        "एक लेनदेन पूरा पक्का होने पर भी अगली कोशिश अलग लेनदेन बन सकती है।",
+        "उदाहरण 12-2 में अनुरोध का अनोखा नंबर दर्ज करना और रक़म बदलना एक ही लेनदेन में आते हैं।",
+        "ब्योरा देर से दिखने और हिसाब हमेशा के लिए बिगड़ने के उपाय अलग हैं।"
+      ],
+      "keywords": [
+        "सिरे से सिरे तक शुद्धता",
+        "काम की पहचान",
+        "अद्वितीयता की शर्त",
+        "समय पर जानकारी",
+        "अखंडता"
+      ],
+      "inspectionQuestions": [
+        "हर बार जमा और निकासी का हिसाब मिले तो भी एक भुगतान ज़्यादा कैसे हो सकता है?",
+        "वाक़ई दो बार 11 डॉलर भेजना और एक ही भुगतान दोबारा भेजना कैसे पहचानेंगे?"
+      ],
+      "aiNarrative": "खाता 4321 से 1234 को 11 डॉलर भेजें। इधर ग्यारह घटाए, उधर ग्यारह जोड़े, डेटाबेस ने दोनों काम एक साथ पक्के कर दिए। जवाब नहीं पहुँचा। फिर जुड़े और एक बार और किया। हर बार जमा और निकासी बराबर हैं। पाने वाले को ग्यारह डॉलर ज़्यादा मिल गए।\n\nब्राउज़र से फ़ॉर्म फिर भेजने पर भी यही हो सकता है। उदाहरण 12-2 में भुगतान को चलने से पहले ही नंबर मिलता है। दोबारा भेजने पर वही नंबर साथ जाता है। डेटाबेस पहले नंबर दर्ज करता है, फिर रक़म बदलता है। नंबर पहले से दर्ज हो तो दोहराव की मनाही पूरे लेनदेन को रोक देती है। सचमुच फिर भुगतान करना हो तो नया नंबर मिलेगा।\n\nक्रेडिट कार्ड के ब्योरे में एक अलग समस्या दिखती है। कल की ख़रीद शायद थोड़ी देर बाद दिखे। मगर पिछले शेष में सारे सौदों का हिसाब जोड़कर भी नया शेष न बने तो इंतज़ार करने से जोड़ नहीं सुधरेगा। संगति कहकर हमने दो अलग माँगों को एक साथ रखा था।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 12 · एक देर से भरा बिल कैसे चक्र बन जाता है",
+      "keySentences": [
+        "अतीत से सीखे रिश्तों में पुराने भेदभाव भी बच सकते हैं।",
+        "सेवा काम की हो तो उसे छोड़ने की सामाजिक क़ीमत भी हो सकती है।",
+        "जिस लॉग में पुरानी प्रविष्टियाँ नहीं बदल सकते, उसकी बनावट तय करते वक़्त निजी डेटा मिटाने की ज़रूरत भी सोचनी होगी।"
+      ],
+      "keywords": [
+        "पूर्वानुमान",
+        "फ़ीडबैक चक्र",
+        "जानकारी के साथ सहमति",
+        "निजता",
+        "डेटा रखने की अवधि"
+      ],
+      "inspectionQuestions": [
+        "एक अनचाही देरी नौकरी ढूँढ़ना और अगला बिल भरना कैसे कठिन बना सकती है?",
+        "पोस्ट सिर्फ़ दोस्तों को दिखेगी तो भी और कौन उसका विश्लेषण कर सकता है?"
+      ],
+      "aiNarrative": "किसी अचानक आई मुश्किल से बिल देर से भरा और क्रेडिट स्कोर गिर गया। अगर नियोक्ता उसी स्कोर से आवेदकों को छाँटें, तो नौकरी मिलना कठिन हो सकता है और अगला बिल भरना भी। भविष्यवाणी सिर्फ़ मुश्किल का वर्णन नहीं करती, उसे बढ़ाने में भी हिस्सा ले सकती है। क्लेपमैन पूछते हैं कि ऐसे नतीजों की जवाबदेही किसकी होगी और व्यक्ति आपत्ति कैसे कर पाएगा।\n\nआपने खोज के एक नतीजे पर क्लिक किया। उससे अगले आदमी को बेहतर जवाब मिल सकता है। कई साल के क्लिक दूसरी जगहों की जानकारी से मिलाएँ तो विज्ञापन देने वाला भी अपनी पसंद के लोग चुन सकता है। कोई बात आप दोस्त को ख़ुशी से बताएँगे मगर उससे कौन क्या अंदाज़ा लगाए, इसमें आपकी कितनी चलती है?\n\nइवेंट लॉग में बदलावों का इतिहास रहता है। कोड में गलती मिले तो उसे सुधारकर घटनाएँ फिर पढ़ी जा सकती हैं और नतीजा नए सिरे से बनाया जा सकता है। लेकिन किसी व्यक्ति का रिकॉर्ड मिटाने का समय आए तो सिर्फ़ दिखाई देने वाले नतीजे से उसे हटाना काफ़ी नहीं। वह लॉग में बचा रहा तो दोबारा गणना में फिर आ सकता है। इतिहास सँभालने और डेटा मिटाने के बीच तालमेल कैसे बने, यह सिस्टम बनाने वालों को भी तय करना होगा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ja": [
+    {
+      "chapterTitle": "第9章 · 番号が一番小さければ名前をもらえるか",
+      "keySentences": [
+        "互いに依存しない出来事は並行しうる。",
+        "ランポートタイムスタンプは因果の順を守るが、番号から因果関係を逆算できない。",
+        "全順序ブロードキャストは受け手の間で順番をそろえるが、同時に届く保証はない。"
+      ],
+      "keywords": [
+        "因果順序",
+        "半順序",
+        "ランポートタイムスタンプ",
+        "全順序ブロードキャスト",
+        "一意性制約"
+      ],
+      "inspectionQuestions": [
+        "ノード 1 はなぜ 1 までしか数えていないのにいきなり 6 を出すのか。",
+        "見えているうちで一番小さい番号の人に、いつ名前を約束できるか。"
+      ],
+      "aiNarrative": "離れた二か所から同じユーザー名に申し込みが来た。番号札を渡し、小さい方に決めよう。札が重複しなければいいだろうか。片方で奇数、もう片方で偶数を配るとする。3 を渡した窓口に、先方がこれから 2 を出すかどうか、わかるだろうか。\n\nランポート時計ではメッセージが既知のカウンター値を運ぶ。本書の例では、クライアント A がノード2から値5を受け取り、ローカル値1のノード1を訪ねる。ノード1はまずカウンターを少なくとも5まで進め、次に増やして新しい出来事に (6,1) を割り当てる。両ノードが6を出してもノード番号で順序を決められる。この順序は因果関係を保つが、時刻が先というだけでは因果関係は証明できない。\n\nこれで札を二枚並べれば比べられる。困るのは一枚しか届いていないときだ。もっと小さい札がまだ途中かもしれない。全員が同じ名簿の末尾に書き足すなら、自分の申し込みが載るのを待って、前に同じ名前があるか調べれば、窓口も返事ができる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第9章 · 誓いの言葉の直後に気を失ったら",
+      "keySentences": [
+        "ツーフェーズコミットでは全参加者が準備を終えて初めてコミットを決められる。",
+        "準備済みの参加者が長くロックを抱えることがある。",
+        "合意アルゴリズムは想定した故障の範囲内で異なる決定が出ないようにする。"
+      ],
+      "keywords": [
+        "アトミックコミット",
+        "ツーフェーズコミット",
+        "コーディネーター",
+        "分散合意",
+        "任期"
+      ],
+      "inspectionQuestions": [
+        "二相コミットで一方のDBが準備済み、別のDBがコミット決定を受信した後に調整役が停止した。待っているDBはなぜ独断で取り消せないか？",
+        "五台中三台だけが互いに通信できるとき、過半数と参加者全員の準備にはどう差が出るか。"
+      ],
+      "aiNarrative": "結婚式で誓いますと答えた途端に気を失った。目を覚ますと聞きたいことがある。相手は何と答えましたか。司式者は結婚の成立を宣言しましたか。自分が何と答えたかは覚えていても、それだけではわからない。\n\n二相コミットの例では、二つのデータベースが準備完了を約束する。コーディネーターはコミットを記録して2に通知し、1に伝える前に停止する。準備済みの1がタイムアウトだけで勝手に中止すれば、結果が食い違うおそれがある。復帰に二十分かかれば、その間ロックが保持される場合もある。\n\n永遠に戻らなければ誰が引き継げるのか。五台のうち三台ずつを選んだ二つの過半数には、必ず共通のメンバーがいる。合意にはこの重なりが役に立つ。だからといって取引の参加者に代わって多数決で承諾はできない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · いちばん人気のページは小さなアイコン",
+      "keySentences": [
+        "バッチの入力には終わりがあり、原本を残して別に結果を書ける。",
+        "キーで送り先を分け直すと別々のマシンの関連レコードを一人の担当に集められる。",
+        "飛び抜けて人気のキーが一つあるとジョブ全体が待たされうる。"
+      ],
+      "keywords": [
+        "派生データ",
+        "バッチ処理",
+        "外部ソート",
+        "MapReduce",
+        "ソートマージ結合"
+      ],
+      "inspectionQuestions": [
+        "アクセス記録を二度並べ替える。何を基準にどんな順に並べるか。",
+        "ユーザー番号で記録をまとめるとき、104の /x と /z の訪問記録より先に生年を渡すのはなぜか？"
+      ],
+      "aiNarrative": "サイトで人気のページを五つ選ぼう。堂々の一位はサイトの小さなアイコンで 4,189 回。文字組み用のスタイルシートまで 915 回で五位に滑り込んだ。集計したのは、ログの各行を空白で区切った七番目の項目だ。どんなパスでもリクエストがあれば一票入る。\n\nこの順位を出すのに二度並べ替える。初めはパス順。同じものが隣り合うので続けて数えられる。次は回数の多い順。これで優勝が決まる。人気記事を知るには、アイコンやスタイルシートなどのパスを先に除外する必要がある。\n\n何台ものマシンにログを分けても、仲間同士を集める必要はある。別のバッチ処理ではユーザーごとに集める。ユーザー 104 の資料が先で、続いて /x と /z への訪問が来る。1989 年生まれと手元でわかれば、クリックのたびに稼働中の顧客データベースに問い合わせずに済む。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · 今夜のおすすめは半分だけできている",
+      "keySentences": [
+        "新旧の結果を分けて保存すると旧版に戻りやすい。",
+        "分散ファイルシステムに中間結果を何度も書くと待ち時間や複製の費用がかかる。",
+        "再計算が頼りになるかどうかは、入力と処理を再現できるかにかかっている。"
+      ],
+      "keywords": [
+        "バッチ出力",
+        "アトミックな切り替え",
+        "中間結果",
+        "データフローエンジン",
+        "チェックポイント"
+      ],
+      "inspectionQuestions": [
+        "新しいファイルをコピーしている最中、お客さんにはどの一覧が見えるか。",
+        "処理中に現在時刻を読むと、再計算の結果が変わりうるのはなぜか。"
+      ],
+      "aiNarrative": "一人ずつおすすめを計算し直して、済んだ人から店のデータベースを更新しよう。ところが半分のところで計算違いに気がついた。お客さんにはもう一部が見えてしまった。昨日の一覧に戻すにも、どこを書き換えたかから調べなくてはならない。\n\n本に出てくる Voldemort のやり方が面白い。新しい一覧をファイルにして、問い合わせを受けるマシンへコピーする。その間は古いファイルで接客を続け、そろったところで一気に切り替える。前の分を残しておけば引き返すこともできる。\n\n途中の仕事も一つ残らずこうする値打ちがあるだろうか。おすすめの計算に五十から百ものジョブが連なると、受け渡しだけでも一仕事だ。小さくても計算に手間のかかった結果は取っておきたい。気軽にやり直せそうな手順でも、途中で現在時刻を読んでいなかったかは要注意だ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · 四回とも成功、答えは二通り",
+      "keySentences": [
+        "確認を返す前に担当が倒れると、再配達で順番が変わりうる。",
+        "ログの保持期間内なら前の位置から読み直せる。",
+        "索引の更新元をデータベースの変更ログに絞ると、データベースの決めた順序を使える。"
+      ],
+      "keywords": [
+        "メッセージブローカー",
+        "分割されたログ",
+        "コンシューマーのオフセット",
+        "二重書き込み",
+        "変更データキャプチャ"
+      ],
+      "inspectionQuestions": [
+        "四回の書き込みが成功しても、なぜデータベースと検索索引の値が食い違うのか。",
+        "二人とも先にデータベースに書いたのに、どの順番が入れ替わると索引に別の値が残るか。"
+      ],
+      "aiNarrative": "A はデータベースを直してから検索インデックスを直す。B も同じ手順を守った。四回の書き込みはどれも成功と返ってきた。二人の作業が済んだところで、直接レコードを調べると B の値が残っている。検索してみると、なんと A の値だ。\n\n起きた順にたどると、A はデータベースに書いた後、索引に向かうのに手間取った。そのすきに B が両方を済ませた。遅れて来た A の二度目の書き込みが索引の B の値をきれいに上書きした。一晩置いても直らない。\n\n変更データキャプチャという別の構成では、クライアントはデータベースだけに書き、索引サービスはデータベースの変更ログ順に更新を処理する。この例なら A の次に B だ。索引は一時的に遅れうるが、処理が停止してもログが残り保存位置が正しければ続きから再開できる。追いつくには処理が復旧し、後続の更新を正しく適用することも必要だ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · アクセス急増、それとも集計の再開？",
+      "keySentences": [
+        "発生時刻で数えるなら、遅れて届いた分で発表済みの結果を直すか決める必要がある。",
+        "滞留した記録をまとめて処理すると、処理時刻のグラフに見かけ上の急増が生じる。",
+        "やり直しても効果が一回分で済むかは結果の書き出し先にもよる。"
+      ],
+      "keywords": [
+        "イベント時刻",
+        "処理時刻",
+        "スライディングウィンドウ",
+        "ストリーム結合",
+        "冪等性"
+      ],
+      "inspectionQuestions": [
+        "再起動した集計プログラムが大忙しなら、サイトに人が殺到したといえるか。",
+        "四分三十三秒しか離れていない二つの出来事を一緒に入れられない五分間の窓とはどんなものか。"
+      ],
+      "aiNarrative": "ストリーム処理の例では、サイトへの要求は一定の速さで届き続ける一方、集計処理が一時停止し、再開後に未処理分を急いで処理する。処理時刻で集計するとアクセス数がゼロに落ちた後に急増するが、実際の訪問者が急増したわけではない。\n\n発生時刻に戻しても「五分以内」の数え方がある。十時三分三十九秒と八分十二秒は四分三十三秒しか違わない。毎分ちょうどに五分間の窓を開くと、三分からの窓は先に閉じ、四分からの窓は最初の一件を逃す。窓を滑らせれば両方が入る。\n\n遅れた記録も途中で止まった仕事も取り戻したい。同じ値をもう一度書くのと、もう一度一を足すのでは結果が違う。まして通知を送った後では、計算をチェックポイントまで戻せても、相手の受信箱は巻き戻せない。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · データベースに三本目のレールを敷く",
+      "keySentences": [
+        "別々の道具の間でもデータベース内の索引のように更新を任せられないかと著者は考える。",
+        "元のビューを維持しながら少人数で新版を試せる。",
+        "新しい索引は構築中に生じた変更にも追いつく必要がある。"
+      ],
+      "keywords": [
+        "データベースの分解",
+        "派生ビュー",
+        "データフロー",
+        "書き込み経路",
+        "読み取り経路"
+      ],
+      "inspectionQuestions": [
+        "軌間の変更にはレールを一本足した。データの移行中に余分に維持するものは何か。",
+        "一つのデータベースで間に合うなら、いくつもの道具に分ける理由はあるか。"
+      ],
+      "aiNarrative": "英国の鉄道で標準の軌間が決まったとき、車輪の間隔が合わない列車はどうしたか。レールをもう一本足すという手があった。古い列車も新しい列車も三本のうち二本ずつを使って走れる。最後の一両まで改造を終えて初めて、余分なレールを外せる。\n\n同じデータから新旧二つのビューを作れる。今の索引で検索を引き受けながら、一貫したスナップショットから新しい索引を作り、その間の変更に追いつく。少しだけ問い合わせを回してみて、具合が悪ければ戻る先がある。\n\nクレップマンは、データベースと検索ツールをまたいで、表計算のような派生データの関係を作りたいと考える。書き込まれた文書をテキスト解析して検索索引を作り、問い合わせはその索引から一致する内容を探す。セルの変更で合計が更新されるように元データの変化を索引へ伝えることが要点だが、実際には遅延、障害、追いつき処理も扱う必要がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · 11 ドルのつもりが 22 ドル",
+      "keySentences": [
+        "一件のトランザクションがアトミックでも再試行は別の一件として始まりうる。",
+        "例 12-2 は要求の番号を登録する処理と残高の変更を一つの取引にまとめる。",
+        "表示の遅れと帳尻の合わない記録では対処が違う。"
+      ],
+      "keywords": [
+        "エンドツーエンドの正しさ",
+        "操作識別子",
+        "一意性制約",
+        "適時性",
+        "完全性"
+      ],
+      "inspectionQuestions": [
+        "引き落としと入金が毎回つり合っていても、なぜ一回払いすぎるのか。",
+        "本当に 11 ドルずつ二度送るのと、一件を二度送信するのをどう区別するか。"
+      ],
+      "aiNarrative": "口座 4321 から 1234 に 11 ドルを移す。片方で 11 引き、片方で 11 足し、両方まとめてデータベースが確定した。ところが返事が来ない。つなぎ直してもう一度試す。毎回きちんと差し引きゼロで、相手には 11 ドル余計に渡った。\n\nブラウザでフォームを再送信しても同じことが起こりうる。例 12-2 は一件の送金に出発前から番号を付け、再送にも同じ番号を持たせる。データベースは番号を登録してから残高を動かす。登録済みなら一意性制約に引っかかり取引ごと中止だ。本当にもう一回払うなら新しい番号をもらう。\n\nカードの明細を見てみよう。昨日の買い物なら後で載るかもしれない。けれど前回残高と明細を何度足しても今回残高にならなければ、待っても直らない。一貫性と呼んできたものをここで二つに分けて考える。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · 一度の支払い遅れが悪循環になるまで",
+      "keySentences": [
+        "過去から学んだ相関には過去の偏見も残りうる。",
+        "便利なサービスを使わずにいると社会参加の機会を失うこともある。",
+        "使い終えた個人データを消す必要は変更不能なログの設計に響く。"
+      ],
+      "keywords": [
+        "予測分析",
+        "フィードバックループ",
+        "十分な説明に基づく同意",
+        "プライバシー",
+        "データの保存期間"
+      ],
+      "inspectionQuestions": [
+        "思いがけない支払い遅れが、求職や次の支払いをどう難しくするか。",
+        "投稿を友達限定にしても、ほかに誰が分析できるか。"
+      ],
+      "aiNarrative": "思いがけない事情で請求書の支払いが遅れ、信用スコアが下がる。雇用主がそのスコアで応募者を選べば、仕事が見つかりにくくなり、次の支払いもさらに苦しくなる。予測は困難を映すだけでなく、困難を生み出す一因にもなる。クレップマンは、その結果に誰が責任を持ち、本人がどう異議を申し立てられるのかと問う。\n\n検索結果を一つ開いたおかげで、次の人にもっといい答えを出せるかもしれない。何年分ものクリックを残し、よそで得た情報と合わせれば、広告主が相手を絞れるようにもなる。友達には喜んで話すことでも、そこから誰が何を推測していいか、自分でどれだけ決められるだろう。\n\nイベントログには変更の履歴が残る。コードの誤りを直したあと、その履歴をもう一度読み込めば結果を作り直せる。一方、個人の記録を消すべきとき、画面に見える結果から取り除くだけでは足りない。ログに残っていれば、再計算で現れるかもしれないからだ。履歴を残すことと削除をどう両立するか、作り手自身が考える必要がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ko": [
+    {
+      "chapterTitle": "9장 · 번호가 가장 작으면 그 사용자 이름을 줘도 될까",
+      "keySentences": [
+        "서로 의존하지 않는 두 사건은 동시에 일어날 수 있다.",
+        "램포트 타임스탬프는 인과 순서를 지키지만 숫자만으로 인과 관계를 추론할 수 없다.",
+        "전체 순서 브로드캐스트는 같은 순서로 전달하되 도착 시각까지 맞추지는 않는다."
+      ],
+      "keywords": [
+        "인과 순서",
+        "부분 순서",
+        "램포트 타임스탬프",
+        "전체 순서 브로드캐스트",
+        "유일성 제약"
+      ],
+      "inspectionQuestions": [
+        "노드 1이 겨우 1까지 세고 갑자기 6을 내주는 까닭은 뭘까?",
+        "지금 보이는 번호 중 제일 작은 사람에게 언제 이름을 약속할 수 있을까?"
+      ],
+      "aiNarrative": "서로 먼 두 곳에서 같은 사용자 이름을 달라고 한다. 번호표를 뽑아 작은 쪽에 주자. 같은 번호만 안 내주면 될까? 한쪽에서 홀수, 다른 쪽에서 짝수를 준다고 하자. 3을 내준 창구에서 건너편이 잠시 뒤 2를 내줄지 어떻게 알까?\n\n램포트 시계에서는 메시지가 알려진 카운터 값을 전달한다. 책의 예에서 클라이언트 A는 노드 2에서 값 5를 받고 로컬 카운터가 1인 노드 1을 방문한다. 노드 1은 카운터를 먼저 최소 5로 올린 뒤 증가시켜 새 사건에 (6,1)을 부여한다. 두 노드가 모두 6을 발급하면 노드 번호로 동률을 푼다. 이 순서는 인과관계를 보존하지만 타임스탬프가 빠르다는 사실만으로 인과관계를 역으로 증명할 수는 없다.\n\n이제 번호표 두 장을 놓고 보면 언제나 어느 쪽이 앞인지 안다. 창구에 한 장밖에 안 왔을 때가 문제다. 더 작은 번호가 오는 중이면 어쩌나? 다들 같은 명단 맨 뒤에 이름을 붙여 간다면 내 신청이 명단에 나타날 때까지 기다렸다가 앞에 같은 이름을 신청한 사람이 있는지 살피면 된다. 이제 창구에서도 답을 줄 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "9장 · 결혼하겠다고 답하고 기절했다면",
+      "keySentences": [
+        "2단계 커밋에서는 모든 참여자가 준비를 마쳐야 코디네이터가 커밋을 결정할 수 있다.",
+        "준비 상태에 들어간 참여자가 잠금을 오래 쥐고 있을 수 있다.",
+        "합의 알고리즘은 가정한 장애 범위에서 서로 다른 결론을 내리지 않도록 해야 한다."
+      ],
+      "keywords": [
+        "원자적 커밋",
+        "2단계 커밋",
+        "코디네이터",
+        "분산 합의",
+        "임기"
+      ],
+      "inspectionQuestions": [
+        "2단계 커밋에서 한 데이터베이스는 준비를 마쳤고 다른 쪽은 커밋 결정을 받은 뒤 조정자가 멈췄다. 기다리는 데이터베이스는 왜 혼자 취소할 수 없을까?",
+        "다섯 대 중 세 대만 서로 통신할 수 있을 때 과반수와 참여자 전원의 준비는 어떻게 다를까?"
+      ],
+      "aiNarrative": "결혼식에서 결혼하겠다고 대답하자마자 기절했다. 정신이 드니 물어볼 게 많다. 상대는 뭐라고 답했나요? 주례가 부부가 됐다고 선언했나요? 내가 한 대답은 기억해도 그것만으로는 알 수 없다.\n\n2단계 커밋의 예에서 두 데이터베이스는 모두 준비됐다고 약속한다. 코디네이터가 커밋 결정을 기록하고 2번에 알린 뒤 1번에 알리기 전에 중단된다. 준비된 1번이 시간 초과만으로 임의 취소하면 양쪽 결과가 달라질 수 있다. 복구에 20분이 걸리면 관련 잠금도 그동안 유지될 수 있다.\n\n영영 돌아오지 않는다면 누가 이어받을 수 있을까? 다섯 대 중 세 대씩 고른 두 과반수에는 반드시 겹치는 구성원이 있다. 합의 절차는 이 겹침을 활용한다. 그렇다고 거래에 동의하지 않은 사람 몫까지 다수결로 대신 답할 수는 없다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10장 · 가장 인기 있는 페이지가 작은 아이콘이라니",
+      "keySentences": [
+        "일괄 처리의 입력은 끝이 있어 원본을 남겨 두고 결과를 따로 쓸 수 있다.",
+        "키에 따라 다시 나누어 보내면 여러 컴퓨터에 있는 관련 기록이 같은 곳으로 간다.",
+        "유난히 인기 있는 키 하나가 작업 전체를 기다리게 할 수 있다."
+      ],
+      "keywords": [
+        "파생 데이터",
+        "일괄 처리",
+        "외부 정렬",
+        "맵리듀스",
+        "정렬 병합 조인"
+      ],
+      "inspectionQuestions": [
+        "같은 접속 기록을 두 번 정렬하는데 각각 무엇을 기준으로 삼을까?",
+        "사용자 번호로 기록을 모을 때 104번의 /x와 /z 방문보다 출생 연도를 먼저 넘기는 이유는 뭘까?"
+      ],
+      "aiNarrative": "사이트에서 가장 인기 있는 페이지 다섯 개를 뽑자. 1등은 요청 4,189건을 받은 작은 사이트 아이콘이다. 글자 모양을 정하는 스타일시트까지 915건으로 5위에 끼었다. 이 집계는 로그 한 줄을 공백으로 나눈 일곱째 항목을 기준으로 한다. 어떤 경로든 요청 한 건이면 한 표다.\n\n순위를 매기려면 두 번 정렬해야 한다. 처음엔 경로순이다. 같은 주소끼리 붙어야 연달아 몇 번 나오는지 셀 수 있다. 다음에는 횟수가 많은 순으로 줄을 세워야 1등이 나온다. 인기 기사를 비교하려면 아이콘이나 스타일시트 같은 경로를 먼저 걸러야 한다.\n\n로그를 여러 컴퓨터에 나눠도 관련 기록은 다시 모여야 한다. 다른 배치 작업은 사용자별로 기록을 모은다. 104번의 자료가 먼저 오고 /x와 /z를 들른 기록이 뒤따른다. 1989년생이라는 걸 이미 알고 있으니 매번 서비스 중인 사용자 데이터베이스에 묻지 않아도 된다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10장 · 오늘 밤 추천 목록은 절반만 완성됐다",
+      "keySentences": [
+        "새 결과와 옛 결과를 따로 두면 되돌아갈 길이 남는다.",
+        "분산 파일 시스템에 중간 결과를 매번 쓰려면 기다리고 복제하는 비용이 든다.",
+        "다시 계산할 때는 입력과 계산 과정을 재현할 수 있어야 한다."
+      ],
+      "keywords": [
+        "일괄 처리 결과",
+        "원자적 전환",
+        "중간 결과",
+        "데이터플로 엔진",
+        "체크포인트"
+      ],
+      "inspectionQuestions": [
+        "새 파일을 복사하는 동안 손님이 들어오면 어느 목록을 보여 줄까?",
+        "처리 중 현재 시각을 읽으면 재계산 결과가 달라질 수 있는 이유는 뭘까?"
+      ],
+      "aiNarrative": "손님마다 추천 목록을 새로 계산한다. 한 명씩 끝나는 대로 영업 중인 가게의 데이터베이스를 고치면 간단하지 않을까? 중간쯤 와서 계산이 틀린 걸 알아챘다. 손님들은 벌써 새 목록을 일부 봤다. 어제 걸로 돌아가려면 어디를 건드렸는지부터 찾아야 한다.\n\n책에 나온 데이터베이스 Voldemort의 방법이 재미있다. 새 목록을 파일로 만들어 문의를 받는 컴퓨터에 복사한다. 그동안에는 옛 파일로 손님을 맞다가 새것이 다 모이면 한 번에 갈아탄다. 옛 파일을 남겨 두면 돌아갈 수도 있다.\n\n중간에 하는 일도 일일이 이렇게 남길 가치가 있을까? 추천 한 번에 작업이 50개에서 100개씩 이어지면 매번 기다렸다가 여러 벌씩 쓰는 것만도 큰일이다. 작아도 계산에 한참 걸린 결과는 아껴 둘 만하다. 쉽게 다시 할 수 있는 일도 도중에 현재 시각을 슬쩍 읽은 적이 있는지 보자. 그새 답이 달라질 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11장 · 네 번 다 성공했는데 답은 두 가지",
+      "keySentences": [
+        "수신 확인을 하기 전에 담당자가 멈추면 다시 보내는 메시지가 제 순서를 놓칠 수 있다.",
+        "분할 로그는 기록이 남아 있는 동안 앞서 지나간 위치로 돌아가 읽을 수 있다.",
+        "색인이 데이터베이스 변경 로그에서만 갱신을 받으면 데이터베이스가 정한 순서를 따를 수 있다."
+      ],
+      "keywords": [
+        "메시지 브로커",
+        "분할 로그",
+        "소비자 오프셋",
+        "이중 쓰기",
+        "변경 데이터 캡처"
+      ],
+      "inspectionQuestions": [
+        "네 번의 쓰기가 모두 성공했는데도 데이터베이스와 검색 색인의 값이 다른 이유는 뭘까?",
+        "두 클라이언트가 다 데이터베이스부터 고쳤는데 어느 순서가 바뀌면 색인에 다른 값이 남을까?"
+      ],
+      "aiNarrative": "A가 먼저 데이터베이스를 고치고 그다음 검색 색인을 바꾼다. B도 순서를 잘 지켰다. 네 번의 쓰기에 성공했다는 답이 꼬박꼬박 왔다. 두 사람이 일을 마친 다음 레코드를 직접 찾아보니 B가 고친 값이 남았다. 검색을 해 봤더니 웬걸, A가 쓴 값이 나온다.\n\n일어난 순서대로 살펴보면, A가 데이터베이스는 고쳤는데 색인으로 가는 길이 더뎠다. 그사이 B가 두 곳에 다 쓰고 나갔다. 뒤늦게 도착한 A의 두 번째 쓰기가 색인에 있던 B의 값을 고스란히 덮어썼다. 이대로 하룻밤을 둬도 나아질 리 없다.\n\n변경 데이터 캡처를 사용하면 클라이언트는 데이터베이스에만 쓰고 색인 서비스가 데이터베이스 변경 로그 순서로 갱신을 소비한다. 이 예에서는 A 다음 B다. 색인은 잠시 뒤처질 수 있지만 처리가 중단돼도 로그가 보존되고 저장한 위치가 정확하면 그 지점부터 재개할 수 있다. 따라잡으려면 처리가 복구되고 이후 갱신이 올바르게 적용되어야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11장 · 방문자가 몰렸을까, 집계가 재개됐을까",
+      "keySentences": [
+        "발생 시각으로 집계한다면 늦게 도착한 자료로 이미 발표한 결과를 고칠지 정해야 한다.",
+        "밀린 기록을 한꺼번에 처리하면 처리 시각 그래프에 실제와 다른 급증이 나타날 수 있다.",
+        "다시 시도해도 효과가 한 번만 남을지는 결과를 쓰는 곳에도 달려 있다."
+      ],
+      "keywords": [
+        "이벤트 시간",
+        "처리 시간",
+        "슬라이딩 윈도",
+        "스트림 조인",
+        "멱등성"
+      ],
+      "inspectionQuestions": [
+        "집계 프로그램이 재시작하자마자 바빠졌다면 사이트에 손님이 한꺼번에 몰린 걸까?",
+        "4분 33초밖에 안 떨어진 두 사건을 함께 담지 못하는 5분짜리 창은 어떤 것일까?"
+      ],
+      "aiNarrative": "스트림 처리 예에서 사이트 요청은 일정한 속도로 도착하지만 집계 프로그램이 잠시 멈췄다가 재시작 후 밀린 작업을 처리한다. 처리 시각으로 집계하면 접속량이 0으로 떨어졌다가 급증하지만, 실제 방문자가 폭증했다는 뜻은 아니다.\n\n사건이 벌어진 시각을 기준으로 삼아도 ‘5분 안에’라는 말을 따져야 한다. 10시 3분 39초와 10시 8분 12초의 차이는 4분 33초다. 매분 0초에 5분짜리 창을 열면 3분에 연 건 너무 빨리 닫히고 4분에 연 건 앞의 사건을 놓친다. 창을 밀어 움직이면 둘이 함께 들어간다.\n\n늦게 온 기록도 챙기고 하다 만 일도 다시 해야 한다. 같은 숫자를 한 번 더 적는 일과 계수기를 다시 한 칸 올리는 일의 결과는 다르다. 이미 알림을 보냈다면 계산을 체크포인트로 돌려도 받는 사람의 수신함까지 되감기지는 않는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12장 · 데이터베이스에 세 번째 레일을 놓다",
+      "keySentences": [
+        "저자는 한 데이터베이스 안에서 색인을 관리하듯 서로 다른 도구 사이에서도 갱신을 맡길 수 있기를 바란다.",
+        "기존 뷰를 유지하면서 소수 이용자에게 새 뷰를 먼저 열 수 있다.",
+        "새 색인을 만든 뒤에는 구축 중 발생한 변경도 따라잡아야 한다."
+      ],
+      "keywords": [
+        "데이터베이스 분해",
+        "파생 뷰",
+        "데이터플로",
+        "쓰기 경로",
+        "읽기 경로"
+      ],
+      "inspectionQuestions": [
+        "궤간을 바꾸려면 레일을 하나 더 깔았다. 데이터 이전 기간에는 무엇을 더 유지해야 할까?",
+        "데이터베이스 하나로 충분한데 굳이 여러 도구로 나눌 이유가 있을까?"
+      ],
+      "aiNarrative": "영국 철도에서 표준 궤간을 정했을 때 바퀴 사이 간격이 안 맞는 열차는 어떻게 했을까? 두 줄의 레일 옆에 한 줄을 더 까는 방법이 있었다. 옛 열차와 새 열차가 세 줄 중 두 줄씩 골라 달렸다. 마지막 열차까지 개조하고 나서야 남는 레일 한 줄을 걷어 낼 수 있었다.\n\n같은 자료를 두 가지 모양으로 볼 수도 있다. 기존 색인으로 손님을 맞으며 일관된 스냅숏으로 새 검색 색인을 만들고 그사이 일어난 변화를 따라잡는다. 질의를 조금만 보내 보자. 영 신통찮아도 돌아갈 곳이 있다.\n\n클레프만은 데이터베이스와 검색 도구 사이에도 스프레드시트처럼 파생 데이터 관계를 만들고자 한다. 문서를 쓰면 텍스트 분석을 거쳐 검색 색인을 만들고, 질의는 그 색인으로 일치하는 내용을 찾는다. 셀을 바꾸면 합계가 갱신되듯 원본의 변화를 색인에 계속 전달하는 것이 핵심이지만, 실제 시스템은 지연과 장애, 따라잡기 처리도 다뤄야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12장 · 11달러를 보냈는데 22달러가 갔다",
+      "keySentences": [
+        "원자적 커밋으로 거래 한 건을 묶어도 재시도는 새 거래로 시작될 수 있다.",
+        "예제 12-2는 고유한 요청 번호 등록과 잔액 변경을 한 트랜잭션에 넣는다.",
+        "표시가 잠시 늦어지는 일과 장부가 끝내 맞지 않는 일에는 다른 대처가 필요하다."
+      ],
+      "keywords": [
+        "종단 간 정확성",
+        "작업 식별자",
+        "유일성 제약",
+        "적시성",
+        "무결성"
+      ],
+      "inspectionQuestions": [
+        "매번 출금액과 입금액이 딱 맞는데도 한 번 더 보낼 수 있는 이유는 뭘까?",
+        "실제로 11달러씩 두 번 보내는 일과 한 건을 두 번 제출하는 일을 어떻게 구별할까?"
+      ],
+      "aiNarrative": "4321번 계좌에서 1234번으로 11달러를 옮기자. 한쪽에서 11을 빼고 다른 쪽에 11을 더한 뒤 데이터베이스가 두 건을 함께 확정했다. 하필 답이 안 왔다. 다시 연결해 한 번 더 한다. 매번 양쪽 금액은 딱 맞고 받는 사람 손에는 11달러가 더 들어왔다.\n\n브라우저에서 양식을 다시 제출해도 같은 일이 생길 수 있다. 예제 12-2에서는 송금 한 건이 출발하기도 전에 번호를 받고 다시 보낼 때도 그 번호를 단다. 데이터베이스는 번호부터 등록하고 잔액을 바꾼다. 이미 등록한 번호면 유일성 제약에 걸려 거래 전체를 멈춘다. 정말 한 번 더 보낼 때는 새 번호를 받는다.\n\n카드 명세서를 보자. 어제 산 물건은 조금 있다가 뜰 수도 있다. 하지만 지난 잔액에 내역을 아무리 더해도 이번 잔액이 안 나오면 기다려도 소용없다. 일관성이라 부르던 두 가지 요구가 여기서 갈라진다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12장 · 한 번 늦은 청구서가 악순환이 되기까지",
+      "keySentences": [
+        "과거에 나타난 상관관계를 학습하다 보면 오랜 편견도 함께 남을 수 있다.",
+        "도움이 되는 서비스는 쓰지 않기로 할 때 사회적으로 잃는 것도 클 수 있다.",
+        "용도가 끝난 개인 정보를 지워야 한다면 바꿀 수 없는 로그를 설계할 때부터 고민해야 한다."
+      ],
+      "keywords": [
+        "예측 분석",
+        "피드백 순환",
+        "충분한 설명에 따른 동의",
+        "프라이버시",
+        "데이터 보존 기간"
+      ],
+      "inspectionQuestions": [
+        "뜻밖에 청구서 납부가 늦어진 일이 구직과 다음 납부를 어떻게 더 어렵게 만들까?",
+        "친구에게만 글을 공개해도 또 누가 분석할 수 있을까?"
+      ],
+      "aiNarrative": "뜻밖의 일로 청구서 납부가 늦어져 신용 점수가 떨어진다. 고용주가 그 점수로 지원자를 걸러 내면 일자리를 구하기가 어려워지고, 다음 청구서도 제때 내기 힘들어진다. 예측이 어려움을 비추는 데 그치지 않고 그 어려움을 키울 수 있다. 클레프만은 그 결과에 누가 책임지고 당사자가 어떻게 이의를 제기할 수 있는지 묻는다.\n\n내가 검색 결과를 클릭하면 다음 사람에게 더 나은 답을 줄 수 있다. 몇 년 치 클릭을 모아 다른 곳에서 가져온 자료와 합치면 광고주가 원하는 집단을 고를 수도 있다. 친구에게는 얼마든지 털어놓을 일이더라도 누가 거기서 뭘 짐작해도 될지 나는 얼마나 결정할 수 있을까?\n\n이벤트 로그에는 변경 내역이 남는다. 코드에 오류가 있었다면 고친 뒤 그 기록을 다시 읽어 결과를 새로 만들 수 있다. 하지만 개인 기록을 지워야 할 때 화면에 보이는 결과에서만 없애서는 충분하지 않다. 로그에 남아 있다면 다시 계산할 때 나타날 수 있기 때문이다. 이력을 남기는 일과 삭제를 어떻게 함께 다룰지, 시스템을 만드는 사람도 결정해야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "zh-Hans": [
+    {
+      "chapterTitle": "第9章 · 号码能排先后，用户名就能给你吗",
+      "keySentences": [
+        "两件互不依赖的事可以并发发生。",
+        "兰波特时间戳能保留因果先后，单看号码却推不出因果。",
+        "全序广播让接收者按相同顺序交付消息，速度可以不同。"
+      ],
+      "keywords": [
+        "因果顺序",
+        "偏序",
+        "兰波特时间戳",
+        "全序广播",
+        "唯一性约束"
+      ],
+      "inspectionQuestions": [
+        "节点 1 原本只数到 1，怎么一下发出了 6？",
+        "现在收到的号码最小，要等到什么时候才敢把名字判给它？"
+      ],
+      "aiNarrative": "两个地方同时有人申请同一个用户名。给申请发号，号小的先得。看来只要不发重号，事情就解决了。要是一边发奇数，一边发偶数，发 3 的地方又怎么知道，另一边会不会过一会儿才发 2？\n\n兰伯特时钟让消息携带已知计数。书中客户端 A 从节点 2 获得计数 5，再访问本地计数为 1 的节点 1；节点 1 先把计数提高到至少 5，再递增并为新事件分配时间戳 (6,1)。若两个节点都产生计数 6，可用节点编号打破平局。这样的排序保留因果先后，但不能仅凭数字先后反推出两个事件有因果关系。\n\n现在任意两张号票都能比大小。柜台前偏偏只有一张，号码更小的申请还在路上怎么办？换成大家照同一份只往末尾追加的名单办，等自己的申请在名单上出现，再往前查有没有人先要了这个名字，这时才能放心回话。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第9章 · 婚礼上答应了一声，醒来算结婚了吗",
+      "keySentences": [
+        "参加两阶段提交的各方都已准备好，协调者才可以决定提交。",
+        "处于准备状态的参与者可能长时间占着锁。",
+        "共识算法要在容许的故障范围内让作出的决定一致。"
+      ],
+      "keywords": [
+        "原子提交",
+        "两阶段提交",
+        "协调者",
+        "分布式共识",
+        "任期"
+      ],
+      "inspectionQuestions": [
+        "两阶段提交中，一个数据库已准备好，另一个已收到提交决定，协调者随后崩溃；等待通知的数据库为什么不能自行撤销？",
+        "五个节点里只剩三个能彼此通信，多数派协议和要求全员准备好的事务有什么不同？"
+      ],
+      "aiNarrative": "婚礼上，刚答完愿意就昏过去了。醒来时，另一位答了什么，主持人到底宣布了没有？光凭自己那声愿意，怎么知道婚事成没成？\n\n在两阶段提交的例子中，两个数据库都已答应准备好。协调者记录提交决定并通知了 2 号库，却在通知 1 号库之前崩溃。已准备的 1 号库不能仅因超时自行撤销，否则结果可能与另一方相反。如果协调者二十分钟后才恢复，相关锁也可能等待这么久。\n\n要是协调者永远不回来，谁能接班做决定？在五个节点中，任意两个三节点多数派都至少有一个共同成员。两次总有重合的成员。共识协议用得上这点重合，可不能因此就替一笔事务里没答应的参与者说愿意。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · 网站上最受欢迎的竟是一枚小图标",
+      "keySentences": [
+        "批处理面对一批有尽头的输入，适合把输出另存后重新计算。",
+        "按键重新分发可以让不同机器上的相关记录找到同一个处理者。",
+        "特别热门的键可能让一个任务拖住同批其他任务。"
+      ],
+      "keywords": [
+        "派生数据",
+        "批处理",
+        "外部排序",
+        "MapReduce",
+        "排序合并连接"
+      ],
+      "inspectionQuestions": [
+        "对同一批访问记录做两次排序，各按什么排？",
+        "按用户编号归并日志时，为什么把用户 104 的出生年放在其 /x 和 /z 点击记录前？"
+      ],
+      "aiNarrative": "给网站最受欢迎的五个页面排个榜。第一名是站点小图标，4189 次。连管排版的样式表都以 915 次挤进第五。这份榜单统计的是资源请求，并不等于文章受欢迎程度。书里抽出来的是每行日志空白分隔的第七项，哪条路径收到了请求，就给谁算一次。\n\n这份名单要排两回。头一回按路径排，同一地址全挨着，挨个数下去才不会漏。第二回按次数从多到少排，才有冠军。要比较文章的人气，还需要先筛掉图标和样式表等资源路径。\n\n把日志摊到几台机器上，照旧得想法让同类相聚。另一种批处理按用户归拢记录。104 号用户的资料先到，接着是去过的 /x 和 /z。有了 1989 这个出生年，处理点击时就不用每次都去打扰正在接待用户的线上数据库了。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · 今晚的新推荐单只算好一半",
+      "keySentences": [
+        "分开保存新旧两批结果，可以保留退回旧版的机会。",
+        "反复把中间结果写到分布式文件系统需要等待和复制。",
+        "重算依赖输入和计算过程能否重现。"
+      ],
+      "keywords": [
+        "批处理输出",
+        "原子切换",
+        "中间结果",
+        "数据流引擎",
+        "检查点"
+      ],
+      "inspectionQuestions": [
+        "新名单还在往机器上搬，顾客打开页面会收到哪一份？",
+        "代码读取当前时间时，为什么重算可能得到不同结果？"
+      ],
+      "aiNarrative": "给每位顾客重算一份推荐单。算好一个人，马上把线上那一行改了，省事吗？做到一半发现算错了，顾客已经看见一部分新结果，想退回昨天那份还得知道哪些地方动过。\n\n书里介绍的 Voldemort 有个好办法。新名单做成一批文件，慢慢搬到供查询的机器上。搬的时候旧文件照旧接客，等新文件齐了，再一下切换。旧的还留着，发现不妥也切得回去。\n\n一路上每一步都值得这么存吗？推荐流程可能串起五十到一百个作业，回回等全班到齐再把文件写出几份，工夫全花在交接上了。小小一份结果要花好大力气才算得出来，留一份就值。容易再算的那几步，也得看看代码里有没有用到当前时间。一读钟，重算的答案就可能变了。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · 四次都写成功了，怎么还对不上",
+      "keySentences": [
+        "接收方未确认就出了故障，重发的消息可能落在后面的消息之后。",
+        "分区日志允许读者在记录保留期间从旧位置重读。",
+        "索引只从数据库变更日志取更新，可以沿用数据库排定的次序。"
+      ],
+      "keywords": [
+        "消息代理",
+        "分区日志",
+        "消费者偏移量",
+        "双写",
+        "变更数据捕获"
+      ],
+      "inspectionQuestions": [
+        "四次写入都成功，数据库和搜索索引为什么还会留下不同的值？",
+        "两个客户端都先写库再写索引，哪两步能让索引留下不同的值？"
+      ],
+      "aiNarrative": "程序做得挺规矩。甲先改数据库，再改搜索索引。乙也一样。四次写入都收到了成功的回信。等两人收工，从数据库查这条记录，留下的是乙改的值。用搜索一找，竟是甲的。\n\n按发生次序看，甲写完数据库，往索引送的那一步慢了。乙趁这会儿把两处都写完了。甲迟到的第二笔正好盖住乙在索引里写的值。现在什么也不做，再等一夜也不会变好。\n\n变更数据捕获提供另一种安排：客户端只写数据库，索引服务按数据库变更日志的顺序消费更新，因此本例中先处理甲、再处理乙。索引可能暂时落后；若处理程序中断，日志仍保留且进度位置可靠，它就能从记录的位置继续。最终追上还依赖处理恢复并正确应用后续更新。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · 访问量猛增，还是计数的人刚回来",
+      "keySentences": [
+        "按发生时刻统计，得决定迟到的记录能否更正已报出的结果。",
+        "重启后集中处理积压，会在按处理时间绘制的图上造成虚假的流量高峰。",
+        "一次处理可以尝试多回，最终效果能否只留一份要看写往哪里。"
+      ],
+      "keywords": [
+        "事件时间",
+        "处理时间",
+        "滑动窗口",
+        "流连接",
+        "幂等性"
+      ],
+      "inspectionQuestions": [
+        "统计程序重启后忙得不可开交，能据此断定网站突然来了很多人吗？",
+        "两个事件只隔四分三十三秒，哪种五分钟窗口却一次也装不下它们？"
+      ],
+      "aiNarrative": "在一个流处理示例中，网站的请求始终以稳定速率到达，统计程序却曾暂停，重启后赶着处理积压。按处理时间统计，访问量便先降为零、随后突然飙升；这并不意味着访客真的暴增。\n\n改用事情发生的时间，还得说清“五分钟内”怎么算。十点零三分三十九秒和十点零八分十二秒，相隔四分三十三秒。每逢整分开一个五分钟窗口，三分开的先关了，四分开的又错过头一次。让窗口跟着事件滑动，才放得下这一对。\n\n迟到的记录要补，中途没做完的工作也要重来。把结果再写成同一个数，和把计数再加一，后果大不一样。要是发出去的是通知，就算统计程序能从检查点重新算，收件箱可没跟着退回去。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · 给数据库添第三条铁轨",
+      "keySentences": [
+        "作者设想让不同工具之间的更新像库内维护索引那样方便。",
+        "保留旧视图，可以先请少数用户试用新视图。",
+        "新索引建成后，还需要追上构建期间发生的变化。"
+      ],
+      "keywords": [
+        "数据库拆分",
+        "派生视图",
+        "数据流",
+        "写入路径",
+        "读取路径"
+      ],
+      "inspectionQuestions": [
+        "火车换轨距得先加一条钢轨，迁移数据时又得多维护哪份资料？",
+        "可以只用一个数据库办到的事，何必拆成好几套系统？"
+      ],
+      "aiNarrative": "英国铁路选定了标准轨距，原来那些轮距不同的车怎么办？书里讲到一种改法，先在两条铁轨旁添第三条。旧车和新车各挑其中两条跑。等车都改妥了，多出来的那条轨才拆得掉。\n\n同一批资料也可以铺出两种走法。旧搜索索引照常接待用户，新索引从一份完整快照算起，接着补上这段时间里发生的变化。先分一点查询过去试试。新办法不灵，还可以把人请回老路。\n\n克莱普曼希望跨数据库和搜索工具建立类似电子表格的派生数据关系：文档写入后，经文本分析形成搜索索引，查询再利用索引找到匹配内容。与表格中改动单元格后合计更新一样，关键是让源数据的变化持续传递到索引；实际系统仍需处理延迟、失败和追赶。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · 转 11 美元，怎么转出了 22",
+      "keySentences": [
+        "原子提交能管住一次事务的成败，重试却可能另开一笔事务。",
+        "例 12-2 把唯一请求号的登记与余额变动放进同一个事务。",
+        "数据暂时落后和账目永久出错需要不同的处理办法。"
+      ],
+      "keywords": [
+        "端到端正确性",
+        "操作标识符",
+        "唯一性约束",
+        "时效性",
+        "完整性"
+      ],
+      "inspectionQuestions": [
+        "借方和贷方每次都对得上，哪儿还有可能多算一笔？",
+        "两次真的各要转 11 美元，和同一笔按了两次提交，靠什么区分？"
+      ],
+      "aiNarrative": "从 4321 号账户给 1234 号账户转 11 美元。一个扣 11，一个加 11，数据库把两件事一起办成了。偏偏回信没到。重新连上再办一次，两笔各自都对得上，收款人却多拿了 11 美元。\n\n让浏览器来重试也有同样的麻烦。例 12-2 让一笔转账在出发前就有个号码，重交表单还带着它。到了数据库，先登记号码，再动余额。这个号码要是已经登过，唯一性约束就让整笔事务停下来。真要再付一回，自然该另领一个号。\n\n再看信用卡账单。昨天的消费还没列出来，过阵子再看，也许就有了。可要是期初余额和明细无论如何都加不出期末余额，干等解决不了。书里到这里才把大家常挂在嘴边的“一致”拆成两件事来查。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · 一次迟缴账单如何变成恶性循环",
+      "keySentences": [
+        "从过去学到的相关性可能连同过去的偏见一起留下。",
+        "使用服务有实际好处，放弃服务也可能有实在的社会代价。",
+        "哪些数据用完应当清除，会影响不可变日志的设计。"
+      ],
+      "keywords": [
+        "预测分析",
+        "反馈循环",
+        "知情同意",
+        "隐私",
+        "数据保留"
+      ],
+      "inspectionQuestions": [
+        "一次意外迟缴账单，可能怎样让求职和下次付款越来越困难？",
+        "把一条动态设成仅好友可见，谁还可以分析它？"
+      ],
+      "aiNarrative": "一次意外让账单迟缴，信用分数随之下降。如果雇主用这个分数筛选求职者，当事人可能更难找到工作，下一次账单也就更难按时付清。预测不只是描述困境，还可能参与制造它。克莱普曼借此追问：系统造成的后果，谁来负责，又如何让人申诉？\n\n你点开一条搜索结果，这次点击能帮下一位找得更准。要是许多年的点击都存下来，跟别处得来的资料拼在一起，广告商就可以挑中某一类人。你也许很乐意把一件事告诉朋友，至于谁还能拿这件事推断什么，你有多少发言权？\n\n事件日志把每次变化留存下来：代码出了错，修好后可以重新读取历史，算出一份新的结果。可一旦某条个人记录到了该清除的时候，仅仅从眼前的查询结果里删掉它还不够；日志里若还留着，重算时它又可能出现。系统怎样处理保存与删除的冲突，需要写程序的人认真做决定。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

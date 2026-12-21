@@ -389,14 +389,34 @@
   ],
   "readingUnits": 7,
   "guideHashes": {
-    "zh-Hans": "4c0e29e37ab02dd4bb7e00c63ea56eae10aa0894264a001ccd4253a59697e720",
-    "en": "89d3a65cc3af36269af5825bc7062228508e9e9131284ceefbd24c81617064fe",
-    "ja": "df63c7799eed4d9445a2c81d65493fb929dba8eab9c8f03cc7cca849c6988f97",
-    "ko": "6a96dcfaa9eada9bbe94d393e4d5154c8eb07b4437010bfc63ca1de9cd81c2ba",
-    "hi": "e5823ba826da20873a8544c7fed0d79e214187cbde060c940ecaa754391ec059"
+    "zh-Hans": "16819ee6c225d7ea941b031be4b894e9472a6972a85f8bc7615ec7db026c5e77",
+    "en": "5c1ad1ba06d06b91bb85e43a4f4ecc2c7ab4d305eacfc5414bd451b216dde41f",
+    "ja": "2e42a2e6373d68ab5de705219e0ba77ed9b75648753e44f8da5bbfe3daf7a598",
+    "ko": "4adad85945454053628c0b8bf2c5638a3d75e7faf999a759b7725685a679f356",
+    "hi": "3a79c9503567ded4eb69e26b2334dba24d5c10b640f42c038c650587e5bccc55"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 35 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
-    "2026-12-15: Rephrased overview page navigation in context. Local only."
-  ]
+    "2026-12-15: Rephrased overview page navigation in context. Local only.",
+    "2026-12-19: Checked seven narratives against existing Spanish translation notes and clarified the opening; source not reread, English original and distribution rights not verified.",
+    "2026-12-19: Checked keywords, questions and points in all seven units against prior Spanish translation notes, restoring details; source not reread or compared with English.",
+    "2026-12-20: Rechecked seven five-language units against existing Spanish-translation notes and repaired omitted story details and questions; added Wikipedia CC BY-SA 4.0 plot adaptation including ending with uncertain identities retained. Local API/hashes verified. Spanish web text lacked cover/dedication, was not independently checked against English, and its distribution authority and native-speaker review remain unverified; no remote deployment.",
+    "2026-12-21: Confirmed previous five-language field review against existing complete Spanish-text reading record; spot-checked story and ending, corrected sequence and Hindi wording, and verified attributed source overview. Validated seven units and hashes through the local API."
+  ],
+  "completionStatus": "partial-source-edition-and-front-matter-unverified",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "review": "五语7章依据既有西译通读记录复核，修正第2、3章情节及第7章结尾。",
+    "source": "https://en.wikipedia.org/w/index.php?oldid=1387493670&title=Lord_of_Light",
+    "license": "CC BY-SA 4.0 for Wikipedia original text; excludes third party images or quotations",
+    "limitations": "未重读原著，西译文本传播权及原印本封面、题献未核，英文原著对应和独立母语审校待核。",
+    "deployment": "仅本地，未远程部署",
+    "guideHashes": {
+      "zh-Hans": "3188a1c8c45349dd3b95293bc98ecf16d03c85987a461d49e72a00b0b88830bd",
+      "en": "927385d2d1092e1d186009a6812e0f322eb2e9e5001237c9b3688ee12413196b",
+      "ja": "7847fa51a24007a216378aec750ad92d24c8c90e9f4ab3a10a42059cfbfb2740",
+      "ko": "34163b3da30af1efb20482c382545de2b08b09243dc9c32c05a7e51ec7b74535",
+      "hi": "3d5029a8628f9aeb356a2c6cc161d44e81ef2fa415cddabad90a9bfed5094663"
+    }
+  }
 }

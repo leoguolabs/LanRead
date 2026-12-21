@@ -27,17 +27,28 @@
   ],
   "readingUnits": 26,
   "guideHashes": {
-    "zh-Hans": "55a99875a746591e67a5d351f41d8da382d426033213e9bb447eff52a9b8f095",
-    "en": "d9fb91544871d4566f031144e02d727143d7ce0134eec850288e8a53d2b91e48",
-    "ja": "26dcaff2d8f394142317e290ef26f010d0d7fb4ec120c4fdb7c649694a04f223",
-    "ko": "4437d0c06eb19f1fcc21b70074a95dd3d8ec5d5218675e3d90d4e9402098d89b",
-    "hi": "2df5c7486432b3cb748f785cdbfb3ea69636f85e74840cc0fef899e0f4ba4333"
+    "zh-Hans": "13123a10c2abf029d3c9e7da2d65be2e3fd071972f4d9c28d6adf64348dca1e1",
+    "en": "c36d4706bfe93e1f04a878514846a240d86113eed8099cfbcc5fcf5568b18c25",
+    "ja": "8a01b9b54d5484d54454a699f441e21fcd1ef07dcec7c67c0057965cc988b7ee",
+    "ko": "a42cb5027e369f3a270430adffc03c5aa2a8e034672ac121f49377ca8d684bc4",
+    "hi": "afaa810426df3bf84b14697af168a63d4469585d0da59b2409d933729c26e02f"
   },
-  "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 130 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialReview": "2026-12-18: Edited with ste80-humanizer. Verified 5 local guide pages, 130 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Rephrased reader-facing page turns while preserving the examples. Local only.",
     "2026-12-15: Reframed overview navigation as comparison of cases and figures. Local only.",
-    "2026-12-15: Rephrased end-page navigation while preserving the channel testing example. Local only."
-  ]
+    "2026-12-15: Rephrased end-page navigation while preserving the channel testing example. Local only.",
+    "2026-12-19: Reviewed all 26 units in five languages against existing notes; source numbers and causation not independently rechecked, so review remains partial. Local only.",
+    "2026-12-20: Replaced overview with attributed Michael Lynch CC BY 4.0 review, checked all 26 units across five languages against prior notes, revised identified questions and count-versus-person error, and verified local API. Case details and upload rights remain unverified."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports reading the 2015 edition and checking contact sheets and the Mint table; source file removed.",
+    "overview": "Five-language overview adapted from Michael Lynch review under CC BY 4.0, including disclosure of the reviewer’s stated competition relationship.",
+    "chapters": "26 units per language; narratives, questions, keywords and key points were reviewed against prior notes, and identified errors and gaps were corrected.",
+    "sourceLink": "Original reading link is recorded in book-source-links.csv; upload distribution authorization remains unverified.",
+    "verification": "Local guide API returned five valid documents with matching SHA-256; no public deployment.",
+    "limitations": "Examples, figures and historical claims were not independently validated; notes remain too general to prove every example or attribution. No independent native-language proofreading."
+  }
 }

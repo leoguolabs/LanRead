@@ -12,6 +12,26 @@
   ],
   "chapters": [
     {
+      "chapterTitle": "Prefaces: Learning from data",
+      "keywords": [
+        "supervised learning",
+        "unsupervised learning",
+        "error assessment"
+      ],
+      "inspectionQuestions": [
+        "How does the question change when outcomes are unavailable?",
+        "Why distinguish error conditional on a training set from unconditional error?"
+      ],
+      "keySentences": [
+        "The authors connect methods from several fields through a statistical perspective.",
+        "Supervised learning predicts an outcome; unsupervised learning studies structure among inputs.",
+        "The second edition adds four chapters and clarifies two notions of error rate."
+      ],
+      "aiNarrative": "More data does not make an answer appear by itself. In the first preface, the authors describe learning from data: when an outcome is available, inputs can be used to predict it; without an outcome, the question turns to relationships and patterns among inputs.\n\nThe book brings methods from statistics, computer science and engineering into a shared statistical framework. It emphasizes the ideas behind methods while acknowledging that some mathematical detail is needed.\n\nThe second preface describes four added chapters on random forests, ensemble learning, undirected graphical models and high-dimensional problems. The authors also acknowledge that the first edition did not clearly distinguish error conditional on a training set from unconditional error, and say they corrected it.",
+      "structure": [],
+      "estimatedMinutes": 5
+    },
+    {
       "chapterTitle": "Questions we can ask of data",
       "keywords": [
         "supervised learning",
@@ -47,7 +67,7 @@
         "More neighbors can reduce variability while increasing local bias.",
         "In high dimensions a neighborhood containing enough data can cover a surprisingly wide region."
       ],
-      "aiNarrative": "Given labeled points, a linear classifier draws a boundary across the whole space. Nearest neighbors look around a new point and let nearby examples vote. The first relies on a stronger global assumption; the second is flexible but can be sensitive to local noise.\n\nWith one neighbor, a training point can recognize itself. Memorizing old cases is not the same as predicting new ones, though. More neighbors make the vote steadier, but may blur meaningful differences. The simulations show why no single level of complexity wins everywhere.\n\nIn many dimensions, even a neighborhood containing enough observations can stretch surprisingly far. Local approximations become harder to trust. Bias, variance and irreducible noise provide a recurring way to think about these choices.",
+      "aiNarrative": "Given labeled points, a linear classifier draws a boundary across the whole space. Nearest neighbors look around a new point and let nearby examples vote. The first relies on a stronger global assumption; the second is flexible but can be sensitive to local noise.\n\nWith one neighbor, a training point can recognize itself. Memorizing old cases is not the same as predicting new ones, though. More neighbors make the vote steadier, but may blur meaningful differences. The simulations show why no single level of complexity wins everywhere.\n\nIn many dimensions, even a neighborhood containing enough observations can stretch surprisingly far. Local approximations become harder to trust. Bias, variance and irreducible noise provide a recurring way to think about these choices. In the unit-cube example, a ten-dimensional neighborhood containing 10% of the volume spans about 79% of the range along every coordinate.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -88,7 +108,7 @@
         "Unregularized logistic estimates can diverge when training classes separate perfectly.",
         "A maximum training margin does not guarantee test accuracy."
       ],
-      "aiNarrative": "Classification offers several routes. Linear discriminant analysis starts with class distributions, logistic regression models class probabilities, and a separating hyperplane focuses on the space between classes. Similar-looking boundaries can rest on different assumptions.\n\nShared class covariance yields a linear discriminant boundary; separate covariances allow a curved one but require more estimates. Class prior probabilities matter too, so the boundary need not lie halfway between class centers.\n\nLogistic regression avoids specifying the full distribution of the inputs, but perfectly separated training data can send unregularized maximum-likelihood coefficients toward infinity. A maximum-margin separator provides geometric intuition, not an automatic guarantee on new cases.",
+      "aiNarrative": "Classification offers several routes. Linear discriminant analysis starts with class distributions, logistic regression models class probabilities, and a separating hyperplane focuses on the space between classes. Similar-looking boundaries can rest on different assumptions. In one three-class example, linear regression on class indicators masks the middle class even though linear boundaries can separate the classes.\n\nShared class covariance yields a linear discriminant boundary; separate covariances allow a curved one but require more estimates. Class prior probabilities matter too, so the boundary need not lie halfway between class centers.\n\nLogistic regression avoids specifying the full distribution of the inputs, but perfectly separated training data can send unregularized maximum-likelihood coefficients toward infinity. A maximum-margin separator provides geometric intuition, not an automatic guarantee on new cases.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -108,7 +128,7 @@
         "Splines join piecewise polynomials with smoothness constraints.",
         "A smoothing penalty balances fit against curvature."
       ],
-      "aiNarrative": "A straight line can be too rigid. Transform the input into basis functions and combine those functions linearly, however, and the resulting relationship can bend. A global polynomial does this, but a local change can affect the curve far away.\n\nSplines join separate polynomial pieces under smoothness constraints. Natural cubic splines also constrain behavior beyond the boundary knots; smoothing splines balance fit against a penalty on curvature. More smoothing can quiet noise while concealing a real turn.\n\nSpeech and health-study examples show why structure among neighboring frequencies or measurements can stabilize an estimate. The useful question is not whether to smooth as much as possible, but how much detail validation suggests retaining.",
+      "aiNarrative": "A straight line can be too rigid. Transform the input into basis functions and combine those functions linearly, however, and the resulting relationship can bend. A global polynomial does this, but a local change can affect the curve far away.\n\nSplines join separate polynomial pieces under smoothness constraints. Natural cubic splines also constrain behavior beyond the boundary knots; smoothing splines balance fit against a penalty on curvature. More smoothing can quiet noise while concealing a real turn.\n\nSpeech and health-study examples show why structure among neighboring frequencies or measurements can stabilize an estimate. The useful question is not whether to smooth as much as possible, but how much detail validation suggests retaining. In the phoneme example, coefficients vary smoothly across 256 frequencies. On that particular split the fit to training data worsens while test error falls; the result is not a guarantee for every dataset.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -166,10 +186,10 @@
       ],
       "keySentences": [
         "The bootstrap studies variation by resampling observations with replacement.",
-        "EM alternates conditional expectations of latent quantities and parameter updates.",
+        "EM computes a conditional expectation of the complete-data log likelihood, then updates parameters.",
         "Bagging averages fitted models to reduce instability, not necessarily bias."
       ],
-      "aiNarrative": "One fitted answer does not reveal how much it might change with the sample. The bootstrap repeatedly samples with replacement from the observations and recalculates the estimate. Its usefulness still depends on whether the original sample and resampling scheme suit the problem.\n\nBayesian methods combine prior information and data in a posterior distribution. EM handles latent variables or incomplete data by alternating an expectation calculation and a parameter update. Both deal with quantities we do not observe, but they solve different problems.\n\nA tree can change sharply when its training sample changes. Bagging grows models on bootstrap samples and averages their predictions or votes. Averaging can reduce instability; it cannot automatically remove systematic bias. Stacking instead learns how to combine fitted models.",
+      "aiNarrative": "One fitted answer does not reveal how much it might change with the sample. The bootstrap repeatedly samples with replacement from the observations and recalculates the estimate. Its usefulness still depends on whether the original sample and resampling scheme suit the problem.\n\nBayesian methods combine prior information and data in a posterior distribution. EM handles latent variables or incomplete data: it computes the conditional expectation of the complete-data log likelihood under current parameters, then updates the parameters. Both deal with quantities we do not observe, but they solve different problems.\n\nA tree can change sharply when its training sample changes. Bagging grows models on bootstrap samples and averages their predictions or votes. Averaging can reduce instability; it cannot automatically remove systematic bias. Stacking instead learns how to combine fitted models.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -245,11 +265,11 @@
         "What must be chosen when kernels create a nonlinear boundary?"
       ],
       "keySentences": [
-        "Support-vector classification uses points near the boundary to determine a separating surface.",
+        "Support vectors can lie on or inside the margin, including misclassified points.",
         "A soft margin penalizes violations; kernels provide flexible representations.",
         "Smoothness penalties and mixture models extend discriminant analysis in different ways."
       ],
-      "aiNarrative": "A support-vector classifier seeks a boundary between classes and pays particular attention to training points close to it. When perfect separation is impossible, a soft margin tolerates some violations while penalizing them.\n\nKernel methods replace an inner product with a suitable kernel, allowing a nonlinear boundary in a richer feature space. The kernel and regularization strength still need careful selection: a more elaborate space does not solve overfitting for us.\n\nThe authors also extend discriminant analysis. A smoothness penalty can exploit structure in neighboring pixels, while a mixture model allows several prototypes within a class. The right choice depends on the data and its assumptions.",
+      "aiNarrative": "A support-vector classifier seeks a boundary between classes. Support vectors are not restricted to points just beside that boundary: they can lie on or inside the margin, including misclassified points. When perfect separation is impossible, a soft margin tolerates some violations while penalizing them.\n\nKernel methods replace an inner product with a suitable kernel, allowing a nonlinear boundary in a richer feature space. The kernel and regularization strength still need careful selection: a more elaborate space does not solve overfitting for us.\n\nThe authors also extend discriminant analysis. A smoothness penalty can exploit structure in neighboring pixels, while a mixture model allows several prototypes within a class. The right choice depends on the data and its assumptions.",
       "structure": [],
       "estimatedMinutes": 8
     },
@@ -349,7 +369,7 @@
         "In a Gaussian graphical model, the inverse covariance is linked to conditional dependence.",
         "Restricted Boltzmann machines remove within-layer connections to simplify conditional sampling."
       ],
-      "aiNarrative": "Nodes in a graph represent random variables; edges encode conditional dependence. An absent edge indicates conditional independence given the remaining variables. That is a statistical statement, not a causal arrow.\n\nFor Gaussian graphical models, the inverse covariance matrix helps reveal conditional independence. The graphical lasso encourages some relationships to become zero. A flow-cytometry example shows how the penalty changes the density of a protein network.\n\nDiscrete variables create another difficulty: the number of possible states grows rapidly. A restricted Boltzmann machine separates visible and hidden units into layers without within-layer connections, simplifying some conditional calculations. A handwritten-digit example illustrates its use and the need for approximate training.",
+      "aiNarrative": "Nodes represent random variables; edges allow possible conditional relationships but do not by themselves guarantee dependence. An absent edge indicates conditional independence given the remaining variables. That is a statistical statement, not a causal arrow.\n\nFor Gaussian graphical models, the inverse covariance matrix helps reveal conditional independence. The graphical lasso encourages some relationships to become zero. A flow-cytometry example shows how the penalty changes the density of a protein network.\n\nDiscrete variables create another difficulty: the number of possible states grows rapidly. A restricted Boltzmann machine separates visible and hidden units into layers without within-layer connections, simplifying some conditional calculations. A handwritten-digit example illustrates its use and the need for approximate training.",
       "structure": [],
       "estimatedMinutes": 8
     },

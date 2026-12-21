@@ -1,0 +1,57 @@
+{
+  "zh-Hans": {
+    "19": {
+      "aiNarrative": "谁是最好的棒球打者？看打击率、看全垒打、看上垒率，数字摊了一桌，球迷照样争个不停。麦康奈尔说，连这个问题都很难用一个数答清楚，换成一整套软件的大小，怎么倒指望一个数就够？\n\n程序还没写，倒有份需求说明。看看用户能添改哪些资料，哪些地方输入一个编号就能调出记录，哪些地方还要合并数据、排成报表。把这些操作连同两类文件分别数过，按复杂程度给分，例子里合计二百八十四个功能点。\n\n要用 Java 来写呢？书中当时的换算表每个功能点约四十到八十行，算下来约一万一千到两万三千行。好不容易把功能点数清，这一步把功能点换成行数，得出的上限已经是下限的两倍。\n\n需求还不够细时，书里介绍的荷兰简法只数两类文件：内部逻辑文件数乘以 35，外部接口文件数乘以 15，再把两项相加。这个粗略指标仍要结合项目的数据校准。"
+    },
+    "24": {
+      "inspectionQuestions": [
+        "卖车买船的例子里，双方怎样找到车价之外的解决办法？",
+        "主管说功能已经没法再砍，技术负责人接着问了什么？"
+      ]
+    }
+  },
+  "en": {
+    "19": {
+      "aiNarrative": "Who’s the best hitter in baseball? Spread batting averages, home runs, and on-base percentages across the table and the fans will keep arguing. McConnell wonders why anyone expects a single number to settle a question as complicated as the size of a piece of software.\n\nBefore anyone writes code, there may already be a specification. Where can users change information? Where does entering an identifier simply bring back a record? Which reports combine and format information from many records? Count those operations and two kinds of files, giving weight to complexity. The example comes to 284 function points.\n\nSuppose the team will use Java. The book’s conversion table allows roughly forty to eighty lines per point, suggesting about eleven thousand to twenty-three thousand lines. Even if everyone agrees on the function points, the conversion alone leaves an upper figure twice the lower one before rounding.\n\nWhen requirements are too sketchy for a full count, the Dutch approximation starts with two file types: multiply internal logical files by 35 and external interface files by 15, then add the results. The rough indicator still needs calibration against project data."
+    },
+    "24": {
+      "inspectionQuestions": [
+        "How do the car seller and buyer find a solution beyond the price of the car?",
+        "What does the technical lead ask when the last expendable feature is gone?"
+      ]
+    }
+  },
+  "ja": {
+    "19": {
+      "aiNarrative": "いちばんいい打者は誰か。打率、本塁打、出塁率と数字をいくら並べても、野球好きの議論は終わらない。そんな調子で、ソフトウェアの規模という込み入った問題を数字一つで言い表せると思うほうが不思議だ。\n\nまだコードはなくても要求仕様書はある。どこで利用者がデータを書き換えられるか。番号を入れたら記録が一つ出てくるだけの画面はどれか。どの帳票でデータを組み合わせて体裁を整えるか。こうした処理と二種類のファイルを数え、複雑さに応じて重みをつける。例では計 284 ポイントになった。\n\nJava で書くならどうか。当時の換算表では一点あたりおよそ四十行から八十行。ざっと一万一千行から二万三千行だ。ポイント数で意見がそろっても、換算するだけで上と下に倍の開きが出る。\n\n要求がまだ粗く、すべてを数えられないときは、オランダの簡易法がある。内部論理ファイル数に35、外部インターフェースファイル数に15を掛け、足し合わせる。ただし概算なので、実績による較正が要る。"
+    },
+    "24": {
+      "inspectionQuestions": [
+        "車の売り手と買い手は、車の値段以外にどんな解決策を見つけたか？",
+        "これ以上削れる機能はないと言われて、技術責任者は何と尋ねたか？"
+      ]
+    }
+  },
+  "ko": {
+    "19": {
+      "aiNarrative": "야구에서 제일 잘 치는 타자는 누굴까? 타율에 홈런 수에 출루율까지 다 펼쳐 놔도 팬들 사이에선 밤새 말이 많겠다. 맥코넬은 한 가지를 이상하게 여긴다. 소프트웨어가 얼마나 큰지 묻는 사람들은 어째 숫자 딱 하나로 결판이 나길 바라는 걸까?\n\n코드는 한 줄도 안 썼지만 명세서는 손에 있다. 사용자가 어디서 정보를 고치나? 번호를 넣으면 해당 기록을 그대로 보여 주는 데가 어디 있나? 이 기록 저 기록 뒤져 보기 좋게 꾸며서 내보내는 보고서는 몇 가지나 되나? 여기에 두 종류의 파일도 세어 넣고 복잡한 것엔 점수를 더 준다. 책에서 든 예는 모두 284점이다.\n\n자바로 만들기로 했다. 책에 실린 당시 환산표에서 한 점에 대략 40줄에서 80줄. 반올림해서 만 천 줄에서 이만 삼천 줄쯤 된다. 기능점수에 모두 동의하더라도 줄 수로 바꾸는 과정에서만 두 배 차이가 날 수 있다.\n\n요구사항이 아직 거칠어 전부 세기 어렵다면 책은 네덜란드식 간이 추정법을 소개한다. 내부 논리 파일 수에 35를 곱하고 외부 인터페이스 파일 수에 15를 곱해 더한다. 대략적인 지표이므로 프로젝트 실적으로 보정해야 한다."
+    },
+    "24": {
+      "inspectionQuestions": [
+        "차를 파는 사람과 사는 사람은 차값 말고 어디에서 해결책을 찾았을까?",
+        "더는 뺄 기능도 없을 때 기술 책임자가 마침내 던진 질문은?"
+      ]
+    }
+  },
+  "hi": {
+    "19": {
+      "aiNarrative": "बेसबॉल में सबसे अच्छा बल्लेबाज़ कौन है? बल्लेबाज़ी का औसत, होम रन की गिनती और बेस तक पहुँचने का प्रतिशत सामने हैं। खेल के शौक़ीन फिर भी बहस करते रहेंगे। मैककॉनेल को हैरत होती है कि लोग सॉफ़्टवेयर के आकार जैसा पेचीदा सवाल एक आँकड़े से कैसे तय करना चाहते हैं।\n\nएक भी पंक्ति लिखने से पहले शायद काम का ब्योरा हाथ में हो। उपयोगकर्ता जानकारी कहाँ बदल सकता है? कहाँ नंबर डालते ही एक रिकॉर्ड ज्यों का त्यों आ जाता है? कौन सी रिपोर्ट कई जगहों की जानकारी बटोरकर सजाती है? इन कामों और दो तरह की फ़ाइलों को गिनें। ज़्यादा पेचीदा काम को ज़्यादा अंक दें। किताब का जोड़ 284 फ़ंक्शन पॉइंट है।\n\nमान लें कि टीम जावा में लिखेगी। उस दौर की तालिका में हरेक अंक पर क़रीब चालीस से अस्सी पंक्तियाँ हैं। मोटे तौर पर ग्यारह हज़ार से तेईस हज़ार पंक्तियाँ। अंकों पर सब सहमत हों, तब भी इकाई बदलने पर छोटी और बड़ी सीमा में दुगुने का फ़र्क़ आ सकता है।\n\nजब आवश्यकताएँ इतनी साफ़ न हों कि सब कुछ गिना जा सके, किताब डच की सरल विधि बताती है। आंतरिक लॉजिकल फ़ाइलों की संख्या को 35 से और बाहरी इंटरफ़ेस फ़ाइलों की संख्या को 15 से गुणा करके जोड़ें। यह मोटा संकेत है; इसे परियोजना के वास्तविक आँकड़ों से जाँचना होगा।"
+    },
+    "24": {
+      "inspectionQuestions": [
+        "कार बेचने और खरीदने वाले ने कार की कीमत के अलावा समाधान कहाँ पाया?",
+        "जब हटाने लायक आख़िरी सुविधा भी हट गई तो तकनीकी प्रमुख ने क्या पूछा?"
+      ]
+    }
+  }
+}

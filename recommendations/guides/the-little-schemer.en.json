@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL2938928W",
   "title": "The Little Schemer",
-  "edition": "Daniel P. Friedman and Matthias Felleisen. Drawings by Duane Bibby, foreword by Gerald Jay Sussman. Fourth edition, MIT Press, copyright 1996, ISBN 0-262-56099-2. Page numbers here refer to the 211-page scan. Add 15 to a printed page number in the main text.",
+  "edition": "Daniel P. Friedman and Matthias Felleisen. Drawings by Duane Bibby, foreword by Gerald Jay Sussman. Fourth edition, MIT Press, copyright 1996, ISBN 0-262-56099-2.",
   "language": "en",
   "summary": "The caviar is in the fourth spot. I counted twice. A little program called looking found it there a minute ago and now insists it can't find it. Put the two lists side by side and you can even see where somebody's been fiddling with the groceries. In the third spot, in place of a 4, there's a serving of grits.\n\nThat puzzle comes later. First try a smaller question: is a name an atom? Sure. What if you wrap the same name in parentheses? Make a guess before checking. The book keeps up this conversation, and sometimes its answers have mistakes of their own. Running the program can reveal them.\n\nBy the time you get to the caviar, you're quite good at working your way down a list one word at a time. This time the first item is a 6. Go straight to the sixth spot. There's a 7 there. The seventh sends you to the third. Whoever took away that 4 never had to lay a finger on the caviar.\n\nMy favorite list comes next. The caviar is still in fourth place. You follow the numbers for a bit and find yourself back at the very first item. Pause there. Would you answer “false,” or is the search still running? Quite a bit of the chapter turns on that hesitation.",
   "keyPoints": [
@@ -30,7 +30,7 @@
         "Whose photographs did Sussman admire, and what did his first lab teach him?",
         "Which opening parenthesis belongs to the last closing one in the contents?"
       ],
-      "aiNarrative": "In 1967 Gerald Jay Sussman went to study photography with pictures by Edward Weston in mind. What stuck with him from his first trip to the darkroom? The slippery feel of developer and the smell of fixer. You can see why these authors asked him for a foreword.\n\nLook at the contents. Each entry has parentheses around it. There's a spare closing parenthesis after the index. A slip? Trace upward and you'll find its matching opening parenthesis at the very first line.\n\nThe authors suggest at least three sittings. It's easy to rush through both sides of the dialogue. You could get through a book of piano exercises that way, too. Cover the answers, pick a question beneath your dignity and try writing the little function it asks for. A four-line answer can take a surprisingly busy afternoon.",
+      "aiNarrative": "In 1967 Gerald Jay Sussman went to study photography with Edward Weston’s pictures in mind. His first darkroom lesson left him remembering the slippery developer and the smell of fixer. Learning a craft often begins with such concrete details.\n\nThe contents are arranged in parentheses: each entry forms a group, while one outer pair encloses the whole list. Matching the last closing parenthesis reveals a list nested inside another list.\n\nThe authors teach through questions and answers and suggest several sittings. Think through a question and try writing the small function yourself. Like a piano exercise, an answer can look easy until your own hands have to play it.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -52,7 +52,7 @@
         "Which has a first item, a name or a one-name guest list?",
         "What's left of a list of one hamburger after you take the tail?"
       ],
-      "aiNarrative": "Six words in a friendly inquiry about how you're doing. Put them between parentheses and you have six items. The authors slip in a few more parentheses, rub out nothing and get three. Reach for the first item now and you get both how and are. Even the little pair of parentheses around how comes along.\n\nUse car for the first item and cdr for the list left over. A lone hamburger on the list leaves you an empty list. And the first item of that? Under the rules of this chapter you can't ask. Resist the urge to put “false” in the space.\n\nWith cons you start putting things back together. Peanut goes in front of butter and jelly. A group of words can go in front, too, without losing its shape. Getting hungry? The authors send you off to make a sandwich and draw a little box for the spot of jelly you might leave on the page.",
+      "aiNarrative": "Six words in a friendly inquiry about how you're doing. Put them between parentheses and you have six items. The authors slip in a few more parentheses, rub out nothing and get three. Reach for the first item now and you get both how and are. Even the little pair of parentheses around how comes along.\n\nUse car for the first item and cdr for the list left over. A lone hamburger on the list leaves you an empty list. And the first item of that? Under the rules of this chapter you can't ask. Resist the urge to put “false” in the space.\n\nWith cons you start putting things back together. Peanut goes in front of butter and jelly. A group of words can go in front, too, without losing its shape. Getting hungry? The authors send you off to make a sandwich and joke about a spot of jelly landing in a little box.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -74,7 +74,7 @@
         "How can the empty list pass a test for a list of atoms when it isn't an atom itself?",
         "On the second pass, what saves you the trouble of inspecting the eggs?"
       ],
-      "aiNarrative": "Three words on the breakfast order. Bacon, and, eggs. The bacon passes for an atom. Take the rest of the list and the first word is now and. That's an atom, too. Eggs? Certainly. At this point you're ready to sign off. The right column asks one more question, this time with nothing left in its hands.\n\nThe job of lat? is to check whether every item is an atom. Once the list runs out, there's no item left to spoil its record. That's why the empty list gets a yes, even though it got a no when asked if it was an atom.\n\nSame breakfast again. Only this time the cook puts parentheses around and and eggs together. The first round goes beautifully. On the second you reach for the next item and come up with a whole bowl. The answer is false. The program never even gets a look at the word eggs.",
+      "aiNarrative": "Three words on the breakfast order. Bacon, and, eggs. The bacon passes for an atom. Take the rest of the list and the first word is now and. That's an atom, too. Eggs? Certainly. At this point you're ready to sign off. The right column asks one more question, this time with nothing left in its hands.\n\nThe job of lat? is to check whether every item is an atom. Once the list runs out, there's no item left to spoil its record. The empty list itself is not an atom, but `lat?` asks about its items. With no item that fails the test, the answer is true.\n\nSame breakfast again. Only this time the cook puts parentheses around and and eggs together. The first round goes beautifully. On the second you reach for the next item and come up with a whole bowl. The answer is false. The program never even gets a look at the word eggs.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -118,7 +118,7 @@
         "Why doesn't taking the bacon out expose the mistake?",
         "When you take out and, which goes back first, the lettuce or the bacon?"
       ],
-      "aiNarrative": "Start with bacon, lettuce and tomato. Please take out the bacon. Back come lettuce and tomato, with the and right where it belongs. If your first attempt at a program worked that well, would you run a second test?\n\nThe authors do. This time they'd like to lose the word and. The program works its way along, finds the word and hands over everything after it. Tomato. Period. Look back at the first two comparisons. Both were right. The program spared the bacon and the lettuce but made no arrangements to bring them home.\n\nThe repair leaves a job waiting at the bacon. When an answer comes back, put the bacon in front. The lettuce leaves a similar request. That solitary tomato comes back to the lettuce first, then the bacon. A footnote wonders if this might be lunch. One more test before you go. Try taking sauce out of soy sauce and tomato sauce. Which sauce survives?",
+      "aiNarrative": "Start with bacon, lettuce and tomato. Please take out the bacon. Back come lettuce and tomato, with the and right where it belongs. If your first attempt at a program worked that well, would you run a second test?\n\nThe authors do. This time they'd like to lose the word and. The program works its way along, finds the word and hands over everything after it. Tomato. Period. The first two comparisons were right. The program spared the bacon and the lettuce but made no arrangements to bring them home.\n\nThe repair leaves a job waiting at the bacon. When an answer comes back, put the bacon in front. The lettuce leaves a similar request. That solitary tomato comes back to the lettuce first, then the bacon. A footnote wonders if this might be lunch. One more test before you go. Try taking sauce out of soy sauce and tomato sauce. Which sauce survives?",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -162,7 +162,7 @@
         "When topping turns up and fudge disappears, which job has the faulty program done beautifully?",
         "Why can't the second fish get a turn?"
       ],
-      "aiNarrative": "There's fudge on the ice cream. You'd like the word topping just after fudge. Draft one takes the fudge away. Draft two supplies the topping but the fudge is still missing. Save that piece of paper. Next you are asked to write a function called subst to replace one word with another. You've already done it.\n\nNow put fried before every fish. There's a plausible answer in a box on the left. The program finds the first fish, makes arrangements for fried and fish to appear together and goes on to the next one. Or does it?\n\nTake a good look at the list it hands on. The first word is the very fish it just dealt with. You could spend all evening reading that one word aloud. Start the next call just beyond the fish. Then look at the new rule near the end of the chapter. How could the length of what you've written so far tell you whether you're getting any closer to home?",
+      "aiNarrative": "There is fudge on the ice cream, and topping should go immediately after it. The first attempt removes fudge; the second adds topping but still replaces fudge. That mistake happens to be useful for subst, whose job is to replace one word with another.\n\nNext comes a function that puts fried before every fish. A plausible recursive answer finds the first fish and prepares to put fried and fish together. The trouble lies in the task it gives itself next.\n\nIf the next call receives a list beginning with that same fish, it processes the same spot forever. The recursive call must move on to the rest of the list after fish, so the unprocessed input gets shorter. Adding two words to the output does not by itself mean the remaining work has shrunk.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -272,7 +272,7 @@
         "What can differ if both orders say banana and then split?",
         "What have you ruled out by the time you compare the first items?"
       ],
-      "aiNarrative": "Reverse the last two words of strawberry ice cream and you can hear the difference. Try the banana splits. Banana first, split second, both times. Read them aloud and they sound identical. Put a pencil just inside the first opening parenthesis. Does the point touch banana or another parenthesis?\n\nEach list could be empty, start with an atom or start with a list. Nine combinations, and the authors really do put nine lines in the box. Circle the cases where both lists are empty or just one is. Once you've dealt with those, it's safe to look at the first items.\n\nNow hand the first items to equal?. If they're both lists it hands the work straight back to eqlist?. Have we come full circle? Check the size of the lists that came back. And somewhere on the page the original call to eqlist? still has two tails to compare.",
+      "aiNarrative": "Reverse the last two words of strawberry ice cream and you can hear the difference. Try the banana splits. Banana first, split second, both times. Read them aloud and they sound identical. Put a pencil just inside the first opening parenthesis. Does the point touch banana or another parenthesis?\n\nEach list could be empty, start with an atom or start with a list. Nine combinations, and the authors really do put nine lines in the box. Circle the cases where both lists are empty or just one is. Once you've dealt with those, it's safe to look at the first items.\n\nThe first items go to equal?. If both are lists, it asks eqlist? to compare those sublists. Once that comparison returns, the original eqlist? still compares the remaining tails. Both nesting and word order therefore matter.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -316,7 +316,7 @@
         "How does a pear beat the first apple to the head of the list?",
         "Besides macaroni, which word do the two dishes have in common?"
       ],
-      "aiNarrative": "Six large chickens with wings. Six chickens with large wings. If you were taking delivery you might make a quick phone call. The program that compares sets is perfectly happy. Both orders contain the word large. What gets to be large is somebody else's problem.\n\nElsewhere, something odd happened to the fruit. An apple was first in line. After the duplicates came out, a pear was in front. Every time the program found an apple it looked ahead. Another one coming? Let this one go. The pear outlasted all but the final apple.\n\nThe second method keeps the first apple and sends somebody down the line to take out the others. Different order, same selection. To check, work through each list looking for anything missing from the other. Now try finding what the tomatoes with macaroni have in common with the macaroni and cheese. Read both orders in the book carefully. The word and goes into the answer too.",
+      "aiNarrative": "Six large chickens with wings. Six chickens with large wings. If you were taking delivery you might make a quick phone call. The program that compares sets is perfectly happy. Both orders contain the word large. What gets to be large is somebody else's problem.\n\nA fruit list behaves oddly when duplicates are removed. An apple was first in line. After the duplicates came out, a pear was in front. Every time the program found an apple it looked ahead. Another one coming? Let this one go. The pear outlasted all but the final apple.\n\nThe second method keeps the first apple and sends somebody down the line to take out the others. Different order, same selection. To check, work through each list looking for anything missing from the other. Now try finding what the tomatoes with macaroni have in common with the macaroni and cheese. Both dish names also contain the word and, so it belongs in their intersection.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -382,7 +382,7 @@
         "How does an insertion function manage to remove the sausage from a pizza?",
         "Why can one friend say false and another say three about the same two plates?"
       ],
-      "aiNarrative": "Insert on the left, insert on the right. Put the programs side by side and two words trade places on a single line. Hand that bit of arranging to a separate function and you can even use the insertion program to remove sausage. When you find some, leave both the old and new words out and pass along the rest.\n\nWhat becomes of the things you take out? Here come strawberries, tuna and swordfish. Pick out the tuna, but put it on a second plate for once. A friend comes to collect the plates. Without so much as glancing at the first, the friend asks if the second is empty. There's the tuna. False.\n\nInvite a different friend. Same two plates. This one counts what's on the first and announces three. Strawberries, and, swordfish. Even that easily overlooked word and gets a place at the table. Look back through the examples for these friends. The authors call them collectors.",
+      "aiNarrative": "Insert on the left, insert on the right. Put the programs side by side and two words trade places on a single line. Hand that bit of arranging to a separate function and you can even use the insertion program to remove sausage. When you find some, leave both the old and new words out and pass along the rest.\n\nWhat becomes of the things you take out? Here come strawberries, tuna and swordfish. Pick out the tuna, but put it on a second plate for once. A friend comes to collect the plates. Without so much as glancing at the first, the friend asks if the second is empty. There's the tuna. False.\n\nAnother friend receives the same two plates and counts only what remains: strawberries, and, swordfish, three elements in all. Even “and” counts. These friends are collectors: the recursive process passes them the kept and removed lists, and the collector decides what to return, which need not be the two lists themselves.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -426,7 +426,7 @@
         "What's the difference between running into grits and turning up back at the start?",
         "How can three letters weigh seven one moment and five the next?"
       ],
-      "aiNarrative": "Put three letters on the scales. Seven. Slip a pair of parentheses from the left over to the right and try again. Five. Who on earth would want a scale like that? Well, you might have liked one on your third trip through the groceries.\n\nOn the first list, a 4 in the third spot sent you to the caviar. On the next, the grits were a disappointment but at least you were done. Try the third list. From the first spot to the seventh, to the third, to the second and back to the first. At which step did you get any closer to finishing?\n\nBack to the scales. Count the weight on the left twice at each level. Move those parentheses and you really do lose some weight. Try swapping the two halves instead. If each half is itself a pair, two swaps and you're back where you started, still hunting for caviar.",
+      "aiNarrative": "Put three letters on the scales. Seven. Slip a pair of parentheses from the left over to the right and try again. Five. Who on earth would want a scale like that? Well, you might have liked one on your third trip through the groceries.\n\nIn the caviar search, each number names the next position. One list follows 6→7→3→4 to the target; another ends at grits and returns false. A third follows 1→7→3→2→1 and repeats the same route forever under the same rule.\n\nThe scale offers a way to reason about termination: it counts the left side twice at each level, and moving parentheses can reduce a structure’s weight from seven to five. That decrease can show progress for a particular rearrangement. Simply swapping the two halves need not: when both are pairs, two swaps restore the starting structure and the process can run forever.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -515,28 +515,6 @@
         "How can two argument values produce a list of four items?"
       ],
       "aiNarrative": "Almost at the end of the book, two little lists arrive. One holds a, b and c. The other holds d, e and f. Give them to a function and a 6 appears at the front of the answer. Turn the lists inside out. There's not a number in either of them.\n\nLook in the ledger the function brought along. An old entry has 4, 5 and 6 against x, y and z. Today's entry pairs x with the first little list and y with the second. The body of the function wants z and x. No z in the fresh entry, so off you go to look it up farther back. For x your finger barely moves before you find the first little list.\n\nLine up the two values. A 6, then an entire list. Now cons puts the 6 at the head of that list. Count again. Four items. After a book's worth of work, the last move is one you knew in Chapter 1.",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Epilogue · How a Function Remembers Its Environment",
-      "keySentences": [
-        "A closure retains the environment in which it was created and adds parameter bindings when called.",
-        "A recursive function needs a stopping case and a way to move toward a smaller problem.",
-        "The book’s interpreter distinguishes expressions, environments and function application."
-      ],
-      "keywords": [
-        "recursion",
-        "closures",
-        "environment",
-        "evaluation",
-        "interpreter"
-      ],
-      "inspectionQuestions": [
-        "When a closure is called, where do new parameters and saved variables come from?",
-        "Why does evaluation order matter when a function is passed to itself?"
-      ],
-      "aiNarrative": "From the earliest lists of atoms, the book repeatedly asks a function to take a list apart: look at the first item, then decide what to do with the rest. The empty list is not an overlooked corner; it is often where recursion stops.\n\nA closure adds another layer. A function retains the environment in which it was created; when it is called, new parameter bindings go in front, and a name not found there can be sought in the saved environment. The example uses both a new argument and an older variable, showing that a function is more than a string of code on paper.\n\nFinally the authors bring these threads into a small interpreter: distinguish the shape of an expression, look up names and handle function application. The puzzling self-application returns too; when evaluation occurs determines whether recursion can unfold when it is needed. The little questions have made “how does a program run?” something we can follow step by step.",
       "estimatedMinutes": 7,
       "structure": []
     }

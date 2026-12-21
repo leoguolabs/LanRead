@@ -1,0 +1,36 @@
+{
+  "zh-Hans": {
+    "4": {
+      "aiNarrative": "一只列表怪兽不断吃掉表头，吃到空表时停下。要是刚巧吞下的那一口是 nil 呢？只要还有下一格，它就会接着吃。等整个列表成了 nil，递归才会停。巴斯基给程序安排了好几种岔路，if、when、unless、cond 和 case 各有各的用处。\n\n书中用 (member nil '(1 nil 3)) 演示查找。结果 (NIL 3) 里头一个元素是假值，列表本身却非空，足以说明找到了。换成 find-if 去找 nil，单看返回值就分不清找到了还是没找到。书里还有一处要留神，标准的 case 按 eql 匹配，数字和字符也能当键。\n\n再换一种吃法。把“还有东西吃吗”放在 and 前头，后面跟着打印动作。怪兽把表吃空，头一个条件就为假，打印那一步也跟着跳过。若你指望每次检查都留下记录，最后一次偏偏没了。"
+    },
+    "6": {
+      "aiNarrative": "上一章的游戏能玩，但玩家还得对着 Lisp 的括号和引号发命令。新界面让玩家直接说出要去的方向。程序读入命令，检查游戏是否认识，再把一串符号整理成句子。作者先比较 print、read、princ 和 read-line，说明面向机器的数据表示与面向人的文字有什么区别。\n\n在 REPL 里用 print 打印一小段文字，怎么屏幕上出现了两份？第一份是 print 自己写上去的。它又把刚打印的对象作为结果交了回来，REPL 照例再显示一次。游戏把接话、判断和回话分给 game-read、game-eval 和 game-print，连句首的大写也由最后一位照料。\n\n游戏的命令循环也提供了一个安全教训。即使程序只允许执行名单上的命令，Lisp 读取器仍可能在检查之前处理特殊输入。书中明确提醒 read 和 eval 的风险。这套代码适合学习机制，不适合原样接收不可信网络输入。"
+    }
+  },
+  "en": {
+    "6": {
+      "aiNarrative": "The adventure works, but players still have to type Lisp parentheses and quotes. Barski wants them to be able to say which way to go in plain words. Printing a string in the REPL shows why that takes a little work.\n\nYou may see it twice. First print writes the string, then it hands the same string back as its return value. The REPL duly displays it again. In the new game loop, game-read takes in the player’s words, game-eval checks the command and game-print even takes care of capital letters at the start of sentences.\n\nThere’s a catch in that order of events. The Lisp reader can already have acted on the input by the time game-eval checks the command. Barski warns about read and eval for good reason. This command loop is not suitable for untrusted network input."
+    }
+  },
+  "ja": {
+    "4": {
+      "aiNarrative": "著者はリストを先頭から食べ、空になったら止まる怪物を描きます。著者はこの絵で再帰と条件判断を説明します。Common Lisp では空リストと nil が同じ偽の値です。その上で if、when、unless、cond、case を比べます。\n\n(member nil '(1 nil 3)) の結果は (NIL 3) です。先頭の要素は偽でもリスト自体は空ではないので、見つかったことが分かります。find-if で nil を探すと、戻り値だけでは区別がつきません。なお標準の case は本書の説明と違い、eql に基づいて照合します。\n\n今度は怪物に、まだ食べるものがあるかどうかを and の最初の式で調べさせ、次の式で一言しゃべらせます。食べ物が尽きた回は、最初の式でおしまい。声を数えて調べた回数を当てようとすると、一回足りなくなります。"
+    },
+    "6": {
+      "aiNarrative": "前章のゲームは動きますが、プレイヤーは Lisp の括弧や引用符を入力しなければなりません。ここでは、命令を読み、許可されているか確認し、結果を文章に整えるループを作ります。まず print、read、princ、read-line の違いを見ていきます。\n\nREPL で print に文字列を一つ渡すと、同じものが二度表示されることがあります。最初の一つは print が書いたもの。もう一つは print が返した値を、REPL が律儀に表示したものです。ゲームでは game-read と game-eval に続いて game-print が返事を引き受け、文頭の文字まで大文字に直します。\n\nところで、受け付ける命令を決めておけば、誰に使わせても大丈夫でしょうか。著者はここで read と eval の危険にも触れています。命令を確かめる時点では、すでに入力を読み取る処理が始まっています。この例は手元で試すためのもの。信頼できない相手から入力を受ける場面には使えません。"
+    }
+  },
+  "ko": {
+    "4": {
+      "aiNarrative": "저자는 리스트의 맨 앞을 한 입씩 먹어 치우는 생물을 그립니다. 남은 꼬리를 다시 내밀고, 또 한 입. 빈 리스트인 nil이 남으면 멈출 때입니다. 프로그램은 if, when, unless, cond, case를 이용해 언제 멈추고 어느 길로 갈지 정합니다.\n\n책의 (member nil '(1 nil 3)) 예제는 nil을 찾습니다. 답은 (NIL 3)입니다. 첫 원소가 거짓이어도 리스트는 비어 있지 않으니 찾았다는 걸 알 수 있죠. find-if로 nil을 찾으면 반환값만으로는 성공과 실패를 구별하기 어렵습니다. 책의 설명과 달리 표준에서 case는 eql로 일치 여부를 따집니다.\n\n다른 예에서는 생물이 먹을 게 남았는지 살핀 뒤 한마디씩 합니다. and 맨 앞에 먹을 게 있는지 확인하는 식을 쓰고 그 뒤에 출력할 말을 둡니다. 마지막에 빈 리스트를 만나면 첫 식에서 끝나죠. 목소리만 듣고 몇 번이나 확인했는지 세다간 한 번 모자라겠네요."
+    }
+  },
+  "hi": {
+    "4": {
+      "aiNarrative": "एक राक्षस लिस्ट का पहला आइटम खाता है, फिर बची हुई लिस्ट से पहला आइटम खाता है। खाली लिस्ट मिली तो रुक गया। रिकर्शन के इस चित्र में Common Lisp का एक नियम काम आता है। खाली लिस्ट और nil एक ही मान हैं और शर्त में दोनों का मतलब असत्य है। इसके बाद if, when, unless, cond और case से अलग-अलग रास्ते दिखते हैं।\n\nपुस्तक का (member nil '(1 nil 3)) उदाहरण nil को खोजता है। जवाब है (NIL 3)। इसका पहला आइटम असत्य है, पर लिस्ट ख़ाली नहीं है, इसलिए खोज सफल रही। find-if से nil तलाशें तो सिर्फ़ लौटे मान से सफलता और असफलता में फ़र्क़ नहीं कर सकते। किताब में case के मिलान का ज़िक्र भी सुधारना होगा। मानक में यह eql के आधार पर होता है।\n\nदूसरे उदाहरण में राक्षस हर बार कुछ कहता भी है। and पहले जाँचता है कि कुछ खाने को बचा है या नहीं, फिर संदेश छापता है। आख़िरी बार लिस्ट ख़ाली मिलेगी तो संदेश भी नहीं छपेगा। आवाज़ों की गिनती जाँच की संख्या से एक कम निकलेगी।"
+    },
+    "6": {
+      "aiNarrative": "पुराने खेल में बैठक से बाहर जाने के लिए लिस्प के कोष्ठक और क्वोट टाइप करने पड़ते हैं। भला खिलाड़ी यह सब क्यों सीखे? बार्स्की print की तुलना princ से और read की तुलना read-line से करते हैं। फिर खेल का अपना कमांड लूप बनाते हैं।\n\nREPL में print को दी गई छोटी-सी स्ट्रिंग दो बार दिख सकती है। पहली बार print ने ख़ुद लिखा। फिर उसने वही स्ट्रिंग जवाब में लौटा दी और REPL ने उसे फिर छाप दिया। खेल में game-read और game-eval के बाद बारी आती है game-print की। वह तो वाक्य के पहले अक्षर को बड़ा करने का भी ख़याल रखता है।\n\nएक पेच बचा है। खेल जब तक देखता है कि कमांड की इजाज़त है या नहीं, लिस्प का रीडर अपना कुछ काम कर चुका होता है। इसी कारण पुस्तक read और eval के बारे में चेतावनी देती है। यह लूप अपने कंप्यूटर पर खेल समझने के काम का है। अनजान लोगों का इनपुट लेने के लिए इसकी जाँच काफ़ी नहीं है।"
+    }
+  }
+}

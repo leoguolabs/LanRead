@@ -74,7 +74,7 @@
         "If you append a position to the empty list supplied to get, who keeps the list?",
         "Can 1 and 1.0 occupy two separate entries in one dictionary?"
       ],
-      "aiNarrative": "Make an index to the Zen of Python. Each time a word comes along, jot down the line and column. Familiar words are easy. Find the list you started earlier and add a pair of numbers. A new word can leave you holding a perfectly good list the dictionary knows nothing about.\n\nRamalho shortens the job with setdefault. The first time through, the list gets a home in the index before you write in it. A defaultdict can even make the list for you. Try switching from brackets to get and watch what happens to a word nobody has seen before.\n\nFurther in, a flowchart lets you follow two keys that land in the same spot. Python still has to ask whether the keys are equal. That explains how an integer and a floating-point number can end up sharing one entry.",
+      "aiNarrative": "Make an index to the Zen of Python. Each time a word comes along, jot down the line and column. Familiar words are easy. Find the list you started earlier and add a pair of numbers. A new word can leave you holding a perfectly good list the dictionary knows nothing about.\n\nRamalho uses setdefault to store an empty list when a word is missing, then adds the position to that list. With defaultdict(list), bracket lookup can create a missing list too, but get does not trigger that behavior.\n\nDifferent keys can land in the same hash-table position. Lookup compares the keys and continues searching after a collision. The integer 1 and floating-point 1.0 compare equal and have the same hash, so they share one dictionary entry.",
       "estimatedMinutes": 9,
       "structure": []
     },
@@ -162,7 +162,7 @@
         "Why does replacing the list with two numbers suddenly cause a scope error?",
         "Will a cache wrapped around a timer let the timer see the same calculation twice?"
       ],
-      "aiNarrative": "Last chapter’s missing discount has a remedy. Put a registration decorator above each promotion. By the time the module finishes loading, the names are on the list, though nobody has asked for a discount yet. Predict the order of the printed messages before you look at the output.\n\nAnother function takes 10, 11 and 12 in turn. Out come 10, 10.5 and 11. The outer function finished long ago, yet the inner one can still reach the list of old numbers. Ramalho trades that growing list for a total and a count. Suddenly Python complains about an uninitialized local variable.\n\nAdding an item left the name of the list alone. Updating a total binds a name to a new number. With nonlocal the author can say which binding to change. Watch those layers again when a cache starts hiding repeated work from a timer.",
+      "aiNarrative": "A forgotten discount has a remedy. Put a registration decorator above each promotion. By the time the module finishes loading, the names are on the list, though nobody has asked for a discount yet. The registration decorator runs during import; the promotion function runs when called.\n\nAnother function takes 10, 11 and 12 in turn. Out come 10, 10.5 and 11. The outer function finished long ago, yet the inner one can still reach the list of old numbers. Ramalho trades that growing list for a total and a count. Suddenly Python complains about an uninitialized local variable.\n\nAdding an item left the name of the list alone. Updating a total binds a name to a new number. With nonlocal the author can say which binding to change. With the cache outside the timer, repeated results return without entering the timer; in the book’s Fibonacci example, arguments 0 through 6 are timed once each.",
       "estimatedMinutes": 10,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "Why does a deck built before the change suddenly take a shuffle?",
         "If TomboList passes the type check, why does it need its own inventory method?"
       ],
-      "aiNarrative": "Ramalho remembers once writing his own shuffle. Now he brings back the deck from Chapter 1 and teaches its class one trick at the prompt. Give it a card and a position and it can put the card there. Even the old deck works with the standard library shuffle.\n\nGuest writer Alex Martelli has a warning about names. A painter and a lottery operator can both draw. You’d hesitate to send one to fill in for the other. How much should a family of lottery devices have to promise?\n\nTombola leaves just loading and picking to its concrete subclasses. Its stocktaking method is wonderfully clumsy. Empty the cage one draw at a time, then put everything back. A list registered as a virtual subclass passes the type check but has to arrange its own inventory. Ramalho gives the devices the same tests, right down to what happens on an empty draw.",
+      "aiNarrative": "Ramalho remembers once writing his own shuffle. At the prompt he teaches the card-deck class one new trick. Give it a card and a position and it can put the card there. Even the old deck works with the standard library shuffle.\n\nGuest writer Alex Martelli has a warning about names. A painter and a lottery operator can both draw. You’d hesitate to send one to fill in for the other. How much should a family of lottery devices have to promise?\n\nTombola leaves just loading and picking to its concrete subclasses. Its stocktaking method is wonderfully clumsy. Empty the cage one draw at a time, then put everything back. A list registered as a virtual subclass passes the type check but has to arrange its own inventory. Ramalho gives the devices the same tests, right down to what happens on an empty draw.",
       "estimatedMinutes": 9,
       "structure": []
     },
@@ -360,7 +360,7 @@
         "When the coroutine yields 14, has b been assigned yet?",
         "If every number arrived, why would leaving out a final None produce an empty report?"
       ],
-      "aiNarrative": "A red line in the diagram cuts through the middle of an assignment. The right side has just yielded 14. The name b on the left is still waiting. Send in 28 and the line finally finishes. By the next pause the coroutine has 42 to offer.\n\nThe running average from Chapter 7 is back. A suspended function can keep the total and count in local variables. Another version delivers just one result per group. Forget the closing None and the inner calculation keeps waiting for numbers. The line that fills in the report never gets past the equals sign.\n\nSend times instead of numbers to average and you can run three taxis. While cab 1 is still on its first fare, cab 2 has already finished two trips. Each car reports an event and gives way. Cab 2’s last passenger rides for just a minute. Ramalho claims that fare in a footnote. He forgot his wallet.",
+      "aiNarrative": "On its first run, the coroutine yields 14 and pauses before the assignment to b completes. A subsequent send supplies 28 as the value of the suspended expression, so b becomes 28. Execution continues and the next yield returns 14 + 28, or 42. Sending 99 assigns it to c, after which the function ends.\n\nA running average can also use a coroutine. A suspended function can keep the total and count in local variables. Another version delivers just one result per group. Forget the closing None and the inner calculation keeps waiting for numbers. The line that fills in the report never gets past the equals sign.\n\nSend times instead of numbers to average and you can run three taxis. While cab 1 is still on its first fare, cab 2 has already finished two trips. Each car reports an event and gives way. Cab 2’s last passenger rides for just a minute. Ramalho claims that fare in a footnote. He forgot his wallet.",
       "estimatedMinutes": 11,
       "structure": []
     },
@@ -379,7 +379,7 @@
         "Progress bar"
       ],
       "inspectionQuestions": [
-        "When three workers take five jobs, how many jobs initially wait?",
+        "If all three workers are busy when two more jobs are submitted, what happens to the remaining jobs?",
         "If job one takes ten seconds and the rest take one, when can a reader of map get result two?"
       ],
       "aiNarrative": "Twenty flags. The first line of country codes runs neatly from BD to VN. Further down, one line starts with DE, another with EG. Ramalho warms the cache and times three runs of each program. Sequential downloads average just over seven seconds. Both concurrent versions take a little over one.\n\nSet the stopwatch aside. With five flags and three threads, China goes in second and comes back first in the sample run. What workers print and what the main program collects are separate stories. Collect through map and one slow early job can hold up all the results behind it.\n\nFor a progress bar that moves every time a job finishes, Ramalho turns to as_completed. One loose end remains. If the request fails, the result can’t tell you which flag is missing. That little dictionary he made when he submitted the jobs finally earns its keep.",
@@ -470,12 +470,12 @@
         "Why does marker 6 appear before anyone has made an instance?",
         "What accounts for two appearances of 500 when only one class names the metaclass?"
       ],
-      "aiNarrative": "Rex has gone from thirty kilos to thirty-two. A pet shop needs a record it can change. Ramalho would also like to stop typing the three field names over and over. He supplies type with a specification and gets back the entire Dog class.\n\nTake a pencil to the exercises on print order. Importing a module already runs a nested class body while the methods wait. A class decorator sees the names the fields have just received. Finally the storage name for weight can say weight where a number used to be. A metaclass can do the job again for each new subclass.\n\nRamalho is quite happy for most readers to leave that job to framework authors. His own obstacle in the afterword was spotting coroutines in the documentation. He suggested adding labels. Less than twelve hours later the whole online set had them.",
+      "aiNarrative": "Rex has gone from thirty kilos to thirty-two. A pet shop needs a record it can change. Ramalho would also like to stop typing the three field names over and over. He supplies type with a specification and gets back the entire Dog class.\n\nThe print-order exercises reveal when classes are created. Importing a module already runs a nested class body while the methods wait. A class decorator sees the names the fields have just received. Finally the storage name for weight can say weight where a number used to be. A metaclass can do the job again for each new subclass.\n\nRamalho is quite happy for most readers to leave that job to framework authors. His own obstacle in the afterword was spotting coroutines in the documentation. He suggested adding labels. Less than twelve hours later the whole online set had them.",
       "estimatedMinutes": 9,
       "structure": []
     },
     {
-      "chapterTitle": "Appendix A · Check the stopwatch and the tests",
+      "chapterTitle": "Appendix A · What the stopwatch and tests reveal",
       "keySentences": [
         "Half the thousand search targets are present and half are absent.",
         "A fixed random seed lets the taxi demonstration repeat a sequence of events.",
@@ -490,9 +490,9 @@
       ],
       "inspectionQuestions": [
         "Why might a few extra lines of output matter in a search benchmark?",
-        "Where does the index send you for a running average, and who remembers earlier inputs each time?"
+        "How do a closure and a suspended coroutine retain data for a running average?"
       ],
-      "aiNarrative": "Finding a thousand needles went remarkably fast in Chapter 3. Here’s how they were chosen. Five hundred came from inside the haystack and five hundred from outside. Ramalho says a handful of extra print calls nearly doubled the times he saw. Look closely at which lines prepare the test and which actually go under the stopwatch.\n\nYou can check two taxi runs as well. With seed 3, all three drivers report events at minute sixty-five. In the conference tests, beyond the two speaker names you might expect to see, there’s a case easy to forget. Event 36848 really should have an empty list of speakers.\n\nThe glossary even coaches you on saying PyPI and PyPy aloud. Compare two running-average examples and you’ll meet a closure and a suspended coroutine doing much the same job.",
+      "aiNarrative": "The lookup benchmark uses a thousand targets: five hundred from the target set and five hundred outside it. The author repeats the measurement five times and takes the shortest; he reports that extra detailed output nearly doubled the observed time. Preparation and timed work do not fully coincide, so the difference cannot simply be attributed to one print statement.\n\nIn the taxi simulation with random seed 3, all three drivers report events at minute sixty-five. The conference tests check two speaker names and also verify that event 36848 has an empty speaker list, covering a case with no speakers.\n\nThe glossary even coaches you on saying PyPI and PyPy aloud. Compare two running-average examples and you’ll meet a closure and a suspended coroutine doing much the same job.",
       "estimatedMinutes": 7,
       "structure": []
     }

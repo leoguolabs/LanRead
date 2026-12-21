@@ -1,0 +1,27 @@
+{
+  "zh-Hans": {
+    "3": {
+      "aiNarrative": "Crockford 组织过这样的代码阅读：作者逐行解释，其他人指出哪里让自己看不懂。要让这种讨论有用，人们得相信提问是为了弄清程序，而不是寻找可以责怪的对象。\n\n他整理陌生代码的缩进和命名，借此观察结构。但他也承认，重写会丢掉旧代码承载的隐含知识。Electric Communities 曾试图同时重建 Habitat 并搭建分布式平台，事后他觉得分阶段可能更稳妥。\n\n谈到 JavaScript 标准，他担心未经充分实践的特性过早进入规范。Seibel 追问：标准更简单，复杂性是否会跑到别处？Crockford 主张从用过的方案中选择，Eich 对语言演进持有不同看法，并明确反驳了 Crockford 对参与者动机的猜测。\n\n他还回忆过 Basic Four 终端偶尔出现空白屏幕的故障：设备通过 DMA 读取链表时，CPU 也可能正在修改它。这个时序问题提醒他，程序看似各自合理的步骤，放在一起运行时仍会发生冲突。这里说的是他的排查回忆。"
+    }
+  },
+  "en": {
+    "3": {
+      "aiNarrative": "In Crockford’s code-reading sessions, the author explains the program line by line while colleagues identify what they cannot follow. The conversation needs trust. The aim is to understand the code, not to catch someone out.\n\nHe changes indentation and names while studying unfamiliar code. He also recognizes that a rewrite can throw away knowledge hidden in the old implementation. Looking back at Electric Communities, he wonders whether rebuilding Habitat and a distributed platform should have happened in stages.\n\nHe worries about putting insufficiently tested ideas into a language standard. Seibel asks whether a smaller standard can simply move complexity elsewhere. Crockford favors selecting approaches already tried in practice. Brendan Eich takes a different view of language evolution and rejects Crockford’s speculation about participants’ motives.\n\nHe also recalls a Basic Four terminal that occasionally went blank. The device could read a linked list through DMA while the CPU was changing it. His account illustrates how individually sensible steps can conflict when they happen concurrently; it is his recollection of the investigation."
+    }
+  },
+  "ja": {
+    "3": {
+      "aiNarrative": "Crockford は偶然選んだ Fortran の授業から、さまざまな利用者とコンピュータに出会います。後の安全な言語の仕事は、JavaScript のクロージャを見抜く助けになったと振り返ります。\n\n彼のコードレビューでは、作者が一行ずつ説明し、ほかの人が分かりにくい箇所を指摘します。率直さには信頼と明確な約束が必要です。古いシステムの全面書き直しでは、記録されていない歴史も消え得ます。\n\n彼は JavaScript の安全性や当時の標準化に強い意見を持ちます。インタビュアーは、標準を単純にすると複雑さが別の場所へ移らないかと問い返します。Crockford の意見は、Eich の異なる説明とともに受け止める必要があります。\n\nBasic Four の端末画面がときどき空白になる不具合も振り返ります。装置が DMA でリストを読み取る間に、CPU がそのリストを書き換えることがありました。それぞれの処理が一見正しくても、同時に動くと思わぬ衝突が起こり得る。彼自身の調査の記憶です。"
+    }
+  },
+  "ko": {
+    "3": {
+      "aiNarrative": "더글러스 크록퍼드는 여러 컴퓨터 환경을 거쳐 JavaScript의 클로저와 객체가 지닌 가능성에 주목했다. 동시에 당시 표준과 보안 모델이 지나치게 복잡해질 수 있다고 걱정했다.\n\n그가 설명하는 코드 검토에서는 작성자가 코드를 읽고 동료들이 이해하기 어려운 이름과 주석을 짚는다. 먼저 신뢰와 규칙이 있어야 가능한 대화다. 낯선 코드를 읽을 때는 들여쓰기와 이름을 정리하며 구조를 파악한다.\n\n그는 전면 재작성에 숨은 위험도 인정한다. 기존 코드에 문서화되지 않은 역사가 사라질 수 있기 때문이다. ES4에 대한 그의 비판에 브렌던 아이크는 동기에 관한 추측을 부인하며 다른 관점을 제시한다.\n\n그는 Basic Four 단말기 화면이 가끔 비던 문제도 떠올린다. 장치가 DMA로 연결 리스트를 읽는 동안 CPU가 그 리스트를 수정할 수 있었다. 각각은 멀쩡해 보이는 작업도 동시에 진행되면 충돌할 수 있다는 그의 조사 경험이다."
+    }
+  },
+  "hi": {
+    "3": {
+      "aiNarrative": "डगलस क्रॉकफोर्ड ने कई कंप्यूटर परिवेशों में काम करने के बाद JavaScript की क्लोजर और ऑब्जेक्ट क्षमताओं पर ध्यान दिया। उन्हें उस समय मानक और सुरक्षा मॉडल के अत्यधिक जटिल होने की चिंता भी थी।\n\nउनकी कोड समीक्षा में लेखक कोड समझाता है और साथी अस्पष्ट नाम या टिप्पणियाँ बताते हैं। यह बातचीत भरोसे और साफ नियमों पर निर्भर है। अपरिचित कोड समझने के लिए वे इंडेंट और नाम व्यवस्थित करते हैं।\n\nवे मानते हैं कि पूरा सिस्टम दोबारा लिखने से उसमें छिपा, दस्तावेज में न आया इतिहास खो सकता है। ES4 पर उनकी आलोचना से आइक का दृष्टिकोण अलग है; आइक प्रस्ताव के पीछे के इरादों पर क्रॉकफोर्ड के अनुमान को नकारते हैं।\n\nवे Basic Four के टर्मिनल की भी याद करते हैं जिसकी स्क्रीन कभी-कभी खाली हो जाती थी। डिवाइस DMA से लिंक्ड सूची पढ़ रहा होता और उसी दौरान CPU उसे बदल सकता था। अलग-अलग ठीक लगने वाले काम साथ चलने पर टकरा सकते हैं; यह उनकी अपनी जाँच का संस्मरण है।"
+    }
+  }
+}

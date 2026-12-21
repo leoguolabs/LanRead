@@ -2,9 +2,9 @@
   "version": 1,
   "workID": "OL2722063W",
   "title": "Code Complete, Second Edition",
-  "edition": "Steve McConnell, Microsoft Press, 2004. Second edition in English, ISBN 0-7356-1967-0. The 951-page PDF skips page xii of the detailed contents. We read that page in the publisher’s sample.",
+  "edition": "Steve McConnell, Microsoft Press, 2004. Second edition in English, ISBN 0-7356-1967-0.",
   "language": "en",
-  "summary": "List the primes from 2 through 4. You can do it in your head. Now work through the second example in the book. You get 2, 3 and, somewhat embarrassingly, 4. Now look at the version with the awful variable names. That one gets it right.\n\nMcConnell put the two programs side by side to show how much work a good name can do. He has a point. Once you see isPrime, you can stop wondering what mysterious test a number has to pass to satisfy meetsCriteria. We picked 4 to try the programs out. Follow those nice, legible names until you reach the step where 2 gets a chance to disqualify 4. How far did you get?\n\nFor a much tougher naming problem, meet HandleStuff in Chapter 7. It takes eleven arguments. Start telling a colleague what it does. It updates a corporate database, estimates revenue, does something with a color, and … well, what does it do with the two screen coordinates? You can spend quite a while looking for those. It never uses them.\n\nIf somebody just asked you to write an annual reporting program, turn to the calculator in Chapter 3. All the customer wants is a single profit figure. The four quarterly totals are right there. Give the secretary a minute and the job is done. Try adding a scene of your own. Next morning the phone rings. Could they have that figure every day, for the twelve months just ended? What would you ask before you let them hang up?",
+  "summary": "Between an idea and working software lies a great deal of practical work. Steve McConnell calls it software construction: detailed design and planning, coding and debugging, unit testing, and integrating and testing the parts together.\n\nMcConnell does not dismiss requirements or documentation. He focuses on construction because, in the book’s view, it occupies a substantial place in software development. Source code defines what software does, a relationship that matters when code and documentation disagree.\n\nThe book begins with foundations, then considers high-quality code, variables and statements. It moves on to code improvements and system considerations. Its final part looks at software craftsmanship, including layout, style, personal character, and code that explains itself.\n\nThis is a brief thematic introduction. Translated and adapted from the article by Wikipedia contributors and shared under the same license: https://en.wikipedia.org/w/index.php?title=Code_Complete&oldid=1335878390 . CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/\n\nIn his reading notes, Muhammad Abdul Rahman says the book moved his attention beyond whether code runs to whether people can understand it. He highlights naming, control structures, abstraction, and testing, and sees code as communication with future maintainers and teammates. He says he has only begun the book, so these are partial impressions, not a review of the whole work.\n\nTranslated and adapted from Muhammad Abdul Rahman’s reading notes, CC BY 4.0: https://marrecluse.net/posts/code-complete-book-for-making-the-code-complete/ https://creativecommons.org/licenses/by/4.0/",
   "keyPoints": [
     "In which version does 2 never get a chance to rule out 4, and why?",
     "How could a reviewer spot a change to a loop bound in a patch billed as a rename?",
@@ -15,9 +15,9 @@
     {
       "chapterTitle": "Front Matter · What Comes After Advanced Java?",
       "keySentences": [
-        "McConnell gives construction a subject of its own across seven parts and 35 chapters.",
-        "Among nearly 500 examples in several languages are some deliberately bad ones.",
-        "The four-digit numbers in the margins belonged to the original companion site."
+        "The book addresses practical construction questions after language basics.",
+        "Its readers include occasional programmers, new graduates and team leads.",
+        "The refactoring checklists distinguish reasons to act, possible changes and safe execution."
       ],
       "keywords": [
         "second edition",
@@ -30,14 +30,14 @@
         "What question could this book answer that an API manual beside the keyboard might leave open?",
         "Why would someone about to refactor a routine want three separate checklists?"
       ],
-      "aiNarrative": "One reader moved an API manual out of its place beside the keyboard to make room for this substantial book. The preface suggests a reason. After introductory Java and advanced Java, what comes next? More advanced Java? At some point you want help with the program you wrote last month and can barely follow today.\n\nMcConnell has accountants and teachers who write a little code in mind, as well as new graduates and team leads. Even people who work in different languages can get stuck on the same question. Is a little defect worth the trouble of fixing? He wants to know what it costs to leave it alone.\n\nTurn to the list of checklists. Refactoring alone gets three entries. You can look for reasons to do it, pick a particular change, then check what it would take to make that change safely. You already have a reading plan for that old routine.",
+      "aiNarrative": "One reader moved an API manual out of its place beside the keyboard to make room for this substantial book. The preface suggests a reason. After introductory Java and advanced Java, what comes next? More advanced Java? At some point you want help with the program you wrote last month and can barely follow today.\n\nMcConnell has accountants and teachers who write a little code in mind, as well as new graduates and team leads. Even people who work in different languages can get stuck on the same question. Is a little defect worth the trouble of fixing? He wants to know what it costs to leave it alone.\n\nThe refactoring checklists separate three questions: when to act, what to change and how to make the change safely. Each can help with an old routine that has become hard to maintain.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 1 · Where Does Construction End?",
       "keySentences": [
-        "Type size reflects the space McConnell intends to give a topic.",
+        "The book emphasizes coding and debugging; its coverage is not a project timesheet.",
         "Design, programming, and testing overlap.",
         "Getting separately written pieces to work together is part of the job."
       ],
@@ -52,7 +52,7 @@
         "Does trying out two newly connected modules count as construction?",
         "When the design document is out of date, where can a maintainer check what the program does?"
       ],
-      "aiNarrative": "If this book were a dog, McConnell suggests, it would stick close to construction and wag its tail at design and testing. Compare the two diagrams and the joke makes sense. Coding and debugging loom large in the second picture. The lettering tells you where the author plans to spend his time. It would make a poor timesheet for a project.\n\nPlanning a test, naming a variable, asking a colleague to review a detailed design and trying two modules together all fit inside the circle. Independent testing of the whole system falls outside it.\n\nConstruction has another claim on your attention. The software may have gone through several rounds of changes while the design document still describes the first release. When someone asks how the program works today, the source may be the only account left. Every name you choose adds a little to that account.",
+      "aiNarrative": "McConnell puts software construction at the center of the book, with particular attention to coding and debugging and some attention to adjoining design and testing. He jokes that if the book were a dog, it would stay close to construction while wagging its tail at the other two. The emphasis describes the book, not how a project should divide its hours.\n\nPlanning a test, naming a variable, asking a colleague to review a detailed design and trying two modules together all fit inside the circle. Independent testing of the whole system falls outside it.\n\nConstruction has another claim on your attention. The software may have gone through several rounds of changes while the design document still describes the first release. When someone asks how the program works today, the source may be the only account left. Every name you choose adds a little to that account.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -74,7 +74,7 @@
         "What work disappears if shipping software feels like mailing a letter?",
         "Why ask what a wall supports before moving it just six inches?"
       ],
-      "aiNarrative": "The doghouse looks quite presentable, right down to Fido’s name over the entrance. Except there’s no entrance. Turn to the house drawing with its careful dimensions and the joke takes on some weight. You can cut a door in a kennel. Before shifting a wall six inches in a house, you’d want to know what rests on it.\n\nEven the phrase “writing software” carries a suggestion. A letter goes through drafts, goes into the mail, and you’re done. A program may still have most of its working life ahead of it when the first copy goes out.\n\nA pearl offers a different idea. Start with a shell of a program that runs, bring in real input, then replace the temporary output. Each addition leaves you something to try. For decisions that can wait, go back to the house. There’s still time to choose the carpet long after you need to know which walls carry weight.",
+      "aiNarrative": "The doghouse looks quite presentable, right down to Fido’s name on the front. Except there’s no entrance. Imagine a house with carefully specified dimensions and the joke takes on some weight. You can cut a door in a kennel. Before shifting a wall six inches in a house, you’d want to know what rests on it.\n\nEven the phrase “writing software” carries a suggestion. A letter goes through drafts, goes into the mail, and you’re done. A program may still have most of its working life ahead of it when the first copy goes out.\n\nA pearl offers a different idea. Start with a shell of a program that runs, bring in real input, then replace the temporary output. Each addition leaves you something to try. For decisions that can wait, go back to the house. There’s still time to choose the carpet long after you need to know which walls carry weight.\n\nAn algorithm resembles directions that specify every turn; a heuristic is closer to asking your way using a return address. It guides the search without guaranteeing an answer.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -96,7 +96,7 @@
         "Who needs an annual reporting program when the four quarterly profits are already on the desk?",
         "How can five rounds of rework cost more than one at the end?"
       ],
-      "aiNarrative": "Four quarterly reports are on the desk. The boss wants the year’s profit. A programmer could build an annual reporting feature. A secretary with a calculator might add four numbers in a minute. Start the job description with “build an annual reporting feature” and the second candidate is out of the running.\n\nThere’s a social cost to waiting. McConnell remembers a general touring an office of a hundred people and finally spotting someone busy at a computer. That engineer was working on a document formatting tool. Colleagues were interviewing people and sketching designs. Who looked busy?\n\nIn the tables, five stages cost $100,000 apiece before rework. Skimp on preparation, add $75,000 per iteration in rework, and the job costs $875,000. In the other table a well-prepared sequential project, with rework at the end, totals $600,000. Missing the right question early can be expensive even in installments.",
+      "aiNarrative": "Four quarterly reports are on the desk. The boss wants the year’s profit. A programmer could build an annual reporting feature. A secretary with a calculator might add four numbers in a minute. Start the job description with “build an annual reporting feature” and the second candidate is out of the running.\n\nPeople can also feel pressure to start coding immediately. McConnell remembers a general touring an office of a hundred people and finally spotting someone busy at a computer. That engineer was working on a document formatting tool. Colleagues were interviewing people and sketching designs. Who looked busy?\n\nIn the tables, five stages cost $100,000 apiece before rework. Skimp on preparation, add $75,000 per iteration in rework, and the job costs $875,000. In the other table a well-prepared sequential project, with rework at the end, totals $600,000. Missing the right question early can be expensive even in installments. These figures are a hypothetical calculation in the book, used to compare preparation and rework.\n\nA signed requirements document does not freeze understanding. Users can discover new needs as work proceeds, so changes still require discussion of their cost and value. A requirements check also asks where inputs come from, how accurate and frequent they must be, and how response time will be measured.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -118,7 +118,7 @@
         "Why did the family recipe call for cutting both ends off the roast?",
         "Who has work to do if customer data may be at most thirty seconds out of date?"
       ],
-      "aiNarrative": "Beth asks Abdul why the family recipe calls for cutting both ends off the roast. They trace the instruction back to Grandma. Her pot was too small. Several generations of cookware later, people are still making those two cuts.\n\nAn architecture document might specify a sequential search through customer numbers. That’s about as helpful as writing down the cuts. Why did the designer pass up a hash table? Someone looking at a customer list several times its old size would appreciate knowing what went into that decision.\n\nNow consider a crisp promise that customer information will never be more than thirty seconds out of date. Who updates it? How do the other copies catch up? When does the clock start? Teams working separately need answers. Some choices can wait. If an input format is likely to change, a version number gives a future reader a way to tell two generations of files apart.",
+      "aiNarrative": "Beth asks Abdul why the family recipe calls for cutting both ends off the roast. They trace the instruction back to Grandma. Her pot was too small. Several generations of cookware later, people are still making those two cuts.\n\nAn architecture document might specify a sequential search through customer numbers. That’s about as helpful as writing down the cuts. Why did the designer pass up a hash table? Someone looking at a customer list several times its old size would appreciate knowing what went into that decision.\n\nNow consider a crisp promise that customer information will never be more than thirty seconds out of date. Who updates it? How do the other copies catch up? When does the clock start? Teams working separately need answers. Some choices can wait. If an input format is likely to change, a version number gives a future reader a way to tell two generations of files apart. The architecture should also address resources under normal and extreme loads, error handling, and how interfaces isolate parts from change.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -159,10 +159,10 @@
         "dependencies"
       ],
       "inspectionQuestions": [
-        "Which drawing of the six subsystems makes it easiest to replace the graphics code?",
+        "How can reducing dependencies among six subsystems make graphics easier to replace?",
         "What do abstraction and encapsulation each do for the person opening a door?"
       ],
-      "aiNarrative": "Six subsystems sit on the page with arrows running in every direction. McConnell invites you to disconnect one of them. Imagine a hose spraying you each time you break a connection. How wet will you get? By the time the user interface is the only customer for graphics, replacing the drawing code looks considerably more attractive.\n\nYou can follow the boxes down through classes, data and routines to the inside of a single routine. Along the way you may spot a bad assumption higher up. A completed timecard, for instance, might still be waiting for an invoice.\n\nThink about opening a door. Abstraction spares you a lesson in the grain of the wood. Encapsulation keeps you from getting attached to a way of opening it that depends on that particular wood. Someone can fit a door of another material and the person outside still knows what to do.",
+      "aiNarrative": "McConnell uses six subsystems to illustrate coupling: if each depends directly on many others, replacing one means dealing with many connections. He likens disconnecting them to pulling apart water-filled hoses. Once only the user interface calls the graphics subsystem, replacing the drawing part involves fewer connections.\n\nA design can be examined at the system, subsystem, class, data and routine levels, down to the inside of a routine. Details may expose a mistaken high-level relationship: a timecard can be complete while its invoice has not yet been created, so the two should not automatically be assumed to coexist.\n\nThink about opening a door. Abstraction spares you a lesson in the grain of the wood. Encapsulation keeps you from getting attached to a way of opening it that depends on that particular wood. Someone can fit a door of another material and the person outside still knows what to do.\n\nMcConnell distinguishes complexity inherent in the problem from complexity introduced by an implementation. A useful component can serve many clients while depending on only a few others. Design need not be settled by argument alone. McConnell also describes a disposable prototype loaded with dummy data to answer a narrow question: can a database framework handle 1,000 transactions per second under the stated conditions? Once it answers, the prototype can be discarded.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -184,7 +184,7 @@
         "Once NewId hands out all the numbers, what work remains if IDs become strings?",
         "Why might a vacation calculator be easier to use with two arguments than with one?"
       ],
-      "aiNarrative": "Need a fresh ID? Add one to the largest number in use. If everyone does that locally, the day someone wants to reserve a block of numbers you’ll be hunting down additions all over the program. Put NewId in charge and you’ve tucked one secret away.\n\nThere’s another. Suppose tomorrow’s IDs can contain letters. All those integers waiting to receive a new number will need attention. Give the ID a type name of its own, IdType, and you have a place to change its representation too. Most callers only wanted an ID in the first place.\n\nA vacation calculator raises a similar question. Pass an entire employee and you’re down to one argument. But another module has only the hire date and job classification, exactly enough to do the calculation. Must it invent an employee and guess which fields can stay empty? Asking for two items saves that caller considerable trouble.",
+      "aiNarrative": "Need a fresh ID? Add one to the largest number in use. If everyone does that locally, the day someone wants to reserve a block of numbers you’ll be hunting down additions all over the program. Put NewId in charge and you’ve tucked one secret away.\n\nThere’s another. Suppose tomorrow’s IDs can contain letters. All those integers waiting to receive a new number will need attention. Give the ID a type name of its own, IdType, and you have a place to change its representation too. Most callers only wanted an ID in the first place. A type alias centralizes the representation, but callers may still rely on integer operations. Changing to strings still requires checking those callers.\n\nA vacation calculator raises a similar question. Pass an entire employee and you’re down to one argument. But another module has only the hire date and job classification, exactly enough to do the calculation. Must it invent an employee and guess which fields can stay empty? Asking for two items saves that caller considerable trouble.\n\nFor an experimental prototype, specify the question first: for example, whether a database framework can support a proposed transaction rate under stated conditions. The experiment may be discarded after it answers that question.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -228,7 +228,7 @@
         "What went wrong if every caller has to reverse the sign of the interest rate for a car loan?",
         "How could McConnell deliver an insurance program to another company in a few days?"
       ],
-      "aiNarrative": "A cat class comes with a scratch operation. Along comes a cat that can’t scratch. Should you derive a class and have the operation do nothing? What about the next cat, missing some other habit? McConnell lets the class names grow gloriously unwieldy. Why did the original design count on every cat having that particular talent?\n\nWith accounts, the trouble earns interest. If every caller has to reverse the sign of the rate on a car loan, the instructions for an ordinary account no longer suffice. The language may allow the inheritance, but every client has acquired an exception to remember.\n\nMcConnell once spent about three months writing an insurance system. Rates and quotation formats varied from one company to another, so he kept those differences separate. A few substitutions could prepare it for another customer in days. Reusing the greater part depended on knowing which small parts wouldn’t travel.",
+      "aiNarrative": "A cat class comes with a scratch operation. Along comes a cat that can’t scratch. Should you derive a class and have the operation do nothing? What about the next cat, missing some other habit? McConnell lets the class names grow gloriously unwieldy. Why did the original design count on every cat having that particular talent?\n\nWith accounts, the trouble earns interest. If every caller has to reverse the sign of the rate on a car loan, the instructions for an ordinary account no longer suffice. The language may allow the inheritance, but every client has acquired an exception to remember.\n\nMcConnell once spent about three months writing an insurance system. Rates and quotation formats varied from one company to another, so he kept those differences separate. A few substitutions could prepare it for another customer in days. Reusing the greater part depended on knowing which small parts wouldn’t travel.\n\nRepeated type checks can also suggest polymorphism, though a small, clear menu can be better served by a simple branch.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "How many lines would a zero reading cost if the formula still appeared in twelve places?",
         "Would cutting HandleStuff into fifteen-line pieces solve its problem?"
       ],
-      "aiNarrative": "HandleStuff accepts eleven parameters, calculates profit, deals with colors and dips into a database. Two screen coordinates go unused. A record marked as input gets changed. McConnell once met a programmer who cut routines every fifteen lines and numbered the pieces. Which piece would you trust with your record?\n\nAt the other extreme there’s a single line that converts device units to points. The formula appeared in about a dozen places. McConnell collected it in a tiny function. Later he discovered that some devices occasionally claimed to have zero units per inch. That made the division a problem.\n\nThree extra lines in the function took care of it. The old arrangement would have taken about thirty-six, assuming someone remembered every occurrence. At first the little function saved readers the trouble of recognizing the formula over and over. Now it saved every caller from having to know about a quirk of the equipment.",
+      "aiNarrative": "HandleStuff accepts eleven parameters, calculates profit, deals with colors and dips into a database. Two screen coordinates go unused. A record marked as input gets changed. McConnell once met a programmer who cut routines every fifteen lines and numbered the pieces. Which piece would you trust with your record?\n\nAt the other extreme there’s a single line that converts device units to points. The formula appeared in about a dozen places. McConnell collected it in a tiny function. Later he discovered that some devices occasionally claimed to have zero units per inch. That made the division a problem.\n\nThree extra lines in the function took care of it. The old arrangement would have taken about thirty-six, assuming someone remembered every occurrence. At first the little function saved readers the trouble of recognizing the formula over and over. Now it saved every caller from having to know about a quirk of the equipment.\n\nA routine also needs to be safe to call. McConnell describes a report printer that quietly resets the data passed into it. A caller who needs that data afterward gets a nasty surprise. Separate printing from resetting so the name gives a fair account of what will happen.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -272,7 +272,7 @@
         "What can a thermometer sampling a hundred times a second get away with that a cash machine can’t?",
         "Why did an operation disappear when someone turned off assertions?"
       ],
-      "aiNarrative": "A sensor supplies a hundred temperatures a second and occasionally sends a bad one. If the temperature changes slowly, perhaps the previous reading will do. Or wait for the next one. Now try that sensible little policy at a cash machine. The last account number it read successfully belonged to the previous customer.\n\nDevelopers use assertions to catch things they feel certain can’t happen. In one example the programmer tucks an operation inside the assertion that checks its success. Switch assertions off for delivery and the operation disappears too. Do the work first, save the result, then check it.\n\nOne customer actually called to read a programmer’s colorful error message back to him. Luckily she could take a joke. Someone looking up an employee’s details probably wants to hear that the information is unavailable. The news that a file ended belongs with someone who can do something about it.",
+      "aiNarrative": "A sensor supplies a hundred temperatures a second and occasionally sends a bad one. If the temperature changes slowly, perhaps the previous reading will do. Or wait for the next one. Now try that sensible little policy at a cash machine. The last account number it read successfully belonged to the previous customer.\n\nDevelopers use assertions to catch things they feel certain can’t happen. In one example the programmer tucks an operation inside the assertion that checks its success. Switch assertions off for delivery and the operation disappears too. Do the work first, save the result, then check it.\n\nOne customer actually called to read a programmer’s colorful error message back to him. Luckily she could take a joke. Someone looking up an employee’s details probably wants to hear that the information is unavailable. The news that a file ended belongs with someone who can do something about it.\n\nBad external input needs an actual response; an assertion is no substitute for handling it. Assertions are better suited to checking internal assumptions. A program can use both, for different jobs.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -316,7 +316,7 @@
         "How can a variable used on every line have an average span of zero?",
         "Why might a flag set to zero at the top cause trouble inside a new loop?"
       ],
-      "aiNarrative": "Thirty-two terms, one point for each data type you recognize. McConnell directs anyone scoring thirty or more to the discussion of honesty in Chapter 33. He slipped in three impostors. The exercise in counting lines repays a little honest arithmetic.\n\nA variable appears on every line from the first through the twenty-fifth. With no intervening lines between references, its average span is zero. Yet a reader has to keep track of it for twenty-five lines. The two numbers answer different questions.\n\nA flag called done gets used near the end. Setting it to zero up front looks conscientious until someone puts a loop around that last stretch. What resets it on the second trip? Moving initial values for an index, a total and a flag closer to their uses cuts their average live time in the example from roughly fifty-four lines to seven.",
+      "aiNarrative": "Thirty-two terms, one point for each data type you recognize. McConnell jokes that anyone scoring thirty or more has not answered honestly. He slipped in three impostors. A later example separates two ways to count a variable’s use across lines.\n\nA variable appears on every line from the first through the twenty-fifth. With no intervening lines between references, its average span is zero. Yet a reader has to keep track of it for twenty-five lines. The two numbers answer different questions.\n\nA flag called done gets used near the end. Setting it to zero up front looks conscientious until someone puts a loop around that last stretch. What resets it on the second trip? Moving initial values for an index, a total and a flag closer to their uses cuts the average distance from first to last use in the example from roughly fifty-four lines to seven.\n\nScope describes where a variable can be referenced. Binding time asks when a value is chosen: a window color read on each redraw can respond differently from one fixed at compilation.\n\nScope and storage lifetime are different too. Scope says where a name can be used; lifetime says how long the variable exists. A smaller scope does not by itself mean the value disappears when execution leaves it.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -338,7 +338,7 @@
         "Is numCustomers the count or is that customerNum?",
         "How can a team working with six-character names spare the next programmer some guesswork?"
       ],
-      "aiNarrative": "Fido is a fine name for a dog. What’s it doing on a bill attracting sales tax? Give the arithmetic a fresh set of names and you can see this month’s purchases and tax separately from the old balance, payments and interest.\n\nTry deciding which of numCustomers and customerNum tells you how many customers there are and which picks out the current one. Word order and a little plural ending are easy to miss. Reserve Count for quantities and Index for positions and your eyes have less work to do in a nested loop.\n\nAs late as 2003 McConnell saw a substantial RPG project with a six-character limit on names. Where abbreviations are unavoidable, sort the agreed list by full words and keep it under version control. For another test, phone a colleague and explain whether the name you want changed is Goal Donor or Gold Owner.",
+      "aiNarrative": "Fido is a fine name for a dog. What’s it doing on a bill attracting sales tax? Give the arithmetic a fresh set of names and you can see this month’s purchases and tax separately from the old balance, payments and interest.\n\nTry deciding which of numCustomers and customerNum tells you how many customers there are and which picks out the current one. Word order and a little plural ending are easy to miss. Reserve Count for quantities and Index for positions and your eyes have less work to do in a nested loop.\n\nAs late as 2003 McConnell saw a substantial RPG project with a six-character limit on names. Where abbreviations are unavoidable, sort the agreed list by full words and keep it under version control. For another test, phone a colleague and explain whether the name you want changed is Goal Donor or Gold Owner.\n\nFor Boolean values, a positive name can make a condition easier to understand than a double negative.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -360,7 +360,7 @@
         "Multiply a million by a million and divide by a million. At what point does the calculation go wrong?",
         "What happens if you count through colors numbered 1, 2, 4 and 8?"
       ],
-      "aiNarrative": "A million times a million divided by a million ought to leave a million. The Java program comes up with minus 727. Inspecting the variable that holds the final answer can take your attention away from the moment things went wrong.\n\nBoth operands are int values. Their product, a trillion, is already out of range. The multiplication yields −727379968, and integer division drops the fractional part. If you want a wider type to help, get it involved before the multiplication. There’s little a roomy destination can do afterward.\n\nTypes can explain things too. In a string of true, false, false, true, which choice means the employee is active and which includes dependents? Names make the payroll request easier to read. Just take care when visiting every option. For colors numbered 1, 2, 4 and 8, there’s no name for the 3 you’ll encounter along the way.",
+      "aiNarrative": "A million times a million divided by a million ought to leave a million. The Java program comes up with minus 727. Inspecting the variable that holds the final answer can take your attention away from the moment things went wrong.\n\nBoth operands are int values. Their product, a trillion, is already out of range. The multiplication yields −727379968, and integer division drops the fractional part. If you want a wider type to help, get it involved before the multiplication. There’s little a roomy destination can do afterward.\n\nTypes can explain things too. In a string of true, false, false, true, which choice means the employee is active and which includes dependents? Names make the payroll request easier to read. Just take care when visiting every option. For colors numbered 1, 2, 4 and 8, there’s no name for the 3 you’ll encounter along the way.\n\nFloating-point arithmetic has a different trap: adding 0.1 ten times can yield slightly less than 1. A useful comparison tolerance depends on the scale and purpose of the values. For money, the book also considers representing amounts in cents.\n\nStrings have boundaries too. In C, content occupying n bytes needs one more byte for the terminating null character. Limiting a copy’s length does not by itself guarantee that the result is terminated.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -382,7 +382,7 @@
         "How many assignments need changing when a withholding field joins the employee record?",
         "How did the parameter you just set to zero become five too?"
       ],
-      "aiNarrative": "Each employee has six fields, including a name, address and phone number. Swapping two sets of values with a temporary takes three assignments per field, eighteen in all. Group them into a structure and the Visual Basic example does the entire swap in three. Add withholding next month and the swap needs no work.\n\nSometimes it pays to write an extra line. To insert a node in a doubly linked list, name the old successor while the arrows still point its way. Drawing the last position makes it particularly clear that there may be no successor at all.\n\nThen come two message boxes. A parameter gets zero. A global gets the value of the parameter plus five. Expecting a zero and a five? Both boxes say five. The caller passed that very global by reference. The two names have referred to the same piece of storage all along.",
+      "aiNarrative": "Each employee has six fields, including a name, address and phone number. Swapping two sets of values with a temporary takes three assignments per field, eighteen in all. Group them into a structure and the Visual Basic example does the entire swap in three. Add withholding next month and the swap needs no work.\n\nSometimes it pays to write an extra line. To insert a node in a doubly linked list, name the old successor while the arrows still point its way. At the end of the list there may be no successor at all.\n\nThen come two message boxes. A parameter gets zero. A global gets the value of the parameter plus five. Expecting a zero and a five? Both boxes say five. The caller passed that very global by reference. The two names have referred to the same piece of storage all along.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -404,16 +404,16 @@
         "What else gets postponed if travel expenses move ahead of marketing?",
         "When expenses are independent, what do overlapping boxes tell a reader?"
       ],
-      "aiNarrative": "Calculate marketing expenses, sales expenses, travel expenses and personnel expenses. Four lines with an inviting symmetry. A maintainer sees no reason to leave marketing first, moves travel ahead of it and gets a surprise. Marketing was quietly preparing the data for everybody else.\n\nGive preparation a line of its own and you can start asking which order matters. If each step needs the running total from the one before it, pass that total along in plain sight. If the four calculations are independent, only the final addition has to wait for all four.\n\nMcConnell takes another expense program and asks you to draw boxes on a printout. Enclose the quarterly calculation, annual figure and printing for marketing. Did a few lines of sales slip in? One box can fit comfortably inside another. When their edges cross, readers have to leave one account half finished to keep track of a second.",
+      "aiNarrative": "Calculate marketing expenses, sales expenses, travel expenses and personnel expenses. Four lines with an inviting symmetry. A maintainer sees no reason to leave marketing first, moves travel ahead of it and gets a surprise. Marketing was quietly preparing the data for everybody else.\n\nGive preparation a line of its own and you can start asking which order matters. If each step needs the running total from the one before it, pass that total along in plain sight. If the four calculations are independent, only the final addition has to wait for all four.\n\nIn another expense program, marketing’s quarterly and annual calculations and printing are interrupted by sales-related statements. A smaller task can sit inside a larger one, but interleaving separate expenses makes readers leave one account half finished to follow another.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 15 · A Clambake Turns Into a Copy",
       "keySentences": [
-        "Keeping the successful path easy to follow helps a reader spot failures.",
-        "A shorter test still needs enough information to distinguish the choices.",
-        "Deliberate fall-through deserves a visible explanation."
+        "Checking only the first letter mistakes clambake for copy before the default branch is reached.",
+        "A single-key shortcut can be checked as one character, with the no-op p made explicit.",
+        "A clear success path helps readers inspect failures and omissions."
       ],
       "keywords": [
         "conditionals",
@@ -426,16 +426,16 @@
         "Why won’t a default branch stop clambake from doing a copy?",
         "How does deliberately doing nothing for the report key p differ from forgetting it?"
       ],
-      "aiNarrative": "Type clambake at the prompt and the program obligingly makes a copy. It examines the first letter. Copy begins with c, and there’s the c at the start of dinner. A default branch for unfamiliar commands at the very end can’t help. An earlier branch has already claimed this one.\n\nComparing the entire word clears things up. Yet in the report example a single letter is plenty. The user pressed just one key. Even p, which requires no action, can have an entry so that the next reader knows the programmer remembered it.\n\nGo back to the checks for opening a file, reading it, computing a summary and saving the result. Any step can fail, but the successful route can read straight down the page. Once your eye knows that route, it gets easier to spot where a choice takes a turn and where no one has made provision for it.",
+      "aiNarrative": "Type clambake at the prompt and the program obligingly makes a copy. It examines the first letter. Copy begins with c, and there’s the c at the start of dinner. A default branch for unfamiliar commands at the very end can’t help. An earlier branch has already claimed this one.\n\nComparing the entire word clears things up. Yet in the report example a single letter is plenty. The user pressed just one key. Even p, which requires no action, can have an entry so that the next reader knows the programmer remembered it.\n\nThe example checks each stage: opening a file, reading it, computing a summary and saving the result. Any step can fail, but the successful route can read straight down the page. Once your eye knows that route, it gets easier to spot where a choice takes a turn and where no one has made provision for it.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 16 · What Moves the File Along?",
       "keySentences": [
-        "The choice of loop depends on what you know about the count and when you can test for completion.",
-        "A search can record success when it finds its target.",
-        "Trace the first, last and exceptional cases by hand."
+        "A record counter cannot replace reading the next file record.",
+        "A mid-loop exit can remove duplication but requires readers to inspect the loop body.",
+        "When a single-person calculation becomes a loop, the roster index must advance too."
       ],
       "keywords": [
         "loops",
@@ -448,16 +448,16 @@
         "How can a counter keep climbing without the program ever reaching the end of a file?",
         "Which lookup is easy to overlook when putting a rate calculation inside a loop?"
       ],
-      "aiNarrative": "While records remain, process a record and add one to the count. The count can keep climbing while the program spends tomorrow poring over the same record. Reading the next one moves the file along. That busy little counter just keeps the books.\n\nAnother loop reads a change in rating, accumulates it, then decides whether to stop. Put the exit in the middle and you can avoid writing the read and addition at both ends. In exchange, a reader has to look a few lines inside to discover when the loop finishes.\n\nMcConnell also builds a loop from the inside out. Start with one person, look up a rate by age and sex and add it to the total. Now take people in turn. Remember to change whose details you fetch from the roster too. Finally, set the total to zero outside the loop, or you’ll have only the last person’s contribution.",
+      "aiNarrative": "While records remain, process a record and add one to the count. The count can keep climbing while the program spends tomorrow poring over the same record. Reading the next one moves the file along. That busy little counter just keeps the books.\n\nAnother loop reads a change in rating, accumulates it, then decides whether to stop. Put the exit in the middle and you can avoid writing the read and addition at both ends. In exchange, a reader has to look a few lines inside to discover when the loop finishes.\n\nMcConnell also builds a loop from the inside out. Start with one person, look up a rate by age and sex and add it to the total. Now take people in turn. The roster lookup must advance to the next person too. Finally, set the total to zero outside the loop, or you’ll have only the last person’s contribution.\n\nWhen a search finds its target, recording success immediately avoids having to infer it later from the final index.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 17 · Did Anyone Process Minus One?",
       "keySentences": [
-        "Dealing with exceptional cases early can save levels of nesting.",
-        "Recursion needs a stopping point and room for the state of pending calls.",
-        "Check the cleanup when comparing control flows."
+        "When rewriting control flow, check whether exceptional inputs are still processed.",
+        "The maze algorithm marks visited squares to avoid cycling.",
+        "Where the language supports it, finally can hold cleanup for a file list."
       ],
       "keywords": [
         "early returns",
@@ -470,7 +470,7 @@
         "What happens to a minus one encountered before the end of the file in each version?",
         "Why retreat from a square in the maze that still has ways out?"
       ],
-      "aiNarrative": "A textbook replaces a piece of code containing a jump and declares the two versions equivalent. Give them a minus one while there’s still more file to read. The original processes the record and then stops. The rewrite sees the signal to stop before the record ever reaches the processing step.\n\nNow try a list of files. Whatever goes wrong, there’s some tidying up to do at the end. Nesting the tests puts thirteen lines between discovering a failed lookup and dealing with it. If each step signals failure with an exception and the language offers finally, the cleanup has another natural home.\n\nIt’s worth walking the maze diagram with a finger too. Leave crumbs in visited squares. On meeting one again, back up and try another direction. Remembering where you’ve been keeps you from going in circles. It makes no promise that the first route out will be the shortest.",
+      "aiNarrative": "A textbook replaces a piece of code containing a jump and declares the two versions equivalent. A minus one before the end of the file exposes a difference. The original processes the record and then stops. The rewrite sees the signal to stop before the record ever reaches the processing step.\n\nAnother example handles a list of files. Whatever goes wrong, there’s some tidying up to do at the end. Nesting the tests puts thirteen lines between discovering a failed lookup and dealing with it. If each step signals failure with an exception and the language offers finally, the cleanup has another natural home. If retaining goto, McConnell advises explaining the reason and keeping the path readable. If speed is the reason, measure it first.\n\nThe maze algorithm marks visited squares. On meeting one again, it backs up and tries another direction. Remembering where you’ve been keeps you from going in circles. It makes no promise that the first route out will be the shortest.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -492,7 +492,7 @@
         "When can a change in message format be handled by editing a description alone?",
         "For a score of exactly ninety, do you stop at the limit of ninety or keep going?"
       ],
-      "aiNarrative": "A file from a buoy typically carries about five hundred messages in roughly twenty formats, in no particular order. Temperature reports include an average, a variation and a sample count. A drift report brings changes in latitude and longitude. Give every format its own routine and the customer will need a programmer for number twenty-one.\n\nInstead, write down the field names, types, counts and order. The program looks up a description by message number and reads the fields according to type. A fresh combination of the six familiar types needs only a description. An unfamiliar field type calls for a new reader.\n\nA grade table looks easy until a student scores exactly ninety. The program seeks the first upper limit greater than the score. At ninety it hasn’t found one. Keep going and the student gets an A. That’s quite a responsibility for one small equality sign.",
+      "aiNarrative": "A file from a buoy typically carries about five hundred messages in roughly twenty formats, in no particular order. Temperature reports include an average, a variation and a sample count. A drift report brings changes in latitude and longitude. Give every format its own routine and the customer will need a programmer for number twenty-one.\n\nInstead, write down the field names, types, counts and order. The program looks up a description by message number and reads the fields according to type. A fresh combination of the six familiar types needs only a description. An unfamiliar field type calls for a new reader.\n\nA grade table looks easy until a student scores exactly ninety. The program seeks the first upper limit greater than the score. At ninety it hasn’t found one. Keep going and the student gets an A. That’s quite a responsibility for one small equality sign.\n\nFor sparse warehouse numbers, a smaller index can point to actual records instead of reserving a complete record for every possible number.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -501,7 +501,7 @@
       "keySentences": [
         "Even a condition used once may deserve a function with a good name.",
         "Before repeating a test, check for changed values and side effects.",
-        "A decision count tells you where to read twice."
+        "A decision count can reveal several choices hidden in a short expression."
       ],
       "keywords": [
         "Boolean expressions",
@@ -514,16 +514,16 @@
         "How can a carefully parenthesized expression still divide by zero?",
         "Why does the book give a single if a score of five?"
       ],
-      "aiNarrative": "The file is complete, the input came through without error, the line count is within bounds and the status looks right. Together those checks establish that a file is valid. Give them a name and the person reading the printing code can concentrate on which report to print.\n\nBalanced parentheses only get you so far. For integer division in Java, join two checks with && and ask first whether the divisor is nonzero. A false answer spares you the second check. Move the division to the front or replace && with a single & and a zero divisor can still cause trouble.\n\nLook at that lonely if in the table. Start at one, count one for the if, two for a pair of ANDs and one for an OR. That’s five. A short line on paper can give a reader quite a few decisions to follow.",
+      "aiNarrative": "The file is complete, the input came through without error, the line count is within bounds and the status looks right. Together those checks establish that a file is valid. Give them a name and the person reading the printing code can concentrate on which report to print.\n\nBalanced parentheses only get you so far. For integer division in Java, join two checks with && and ask first whether the divisor is nonzero. A false answer spares you the second check. Move the division to the front or replace && with a single & and a zero divisor can still cause trouble.\n\nIn one example a single if scores five: the count starts at one, adds one for the if, and adds three for two ANDs and an OR. Even a short line can contain several decisions to understand; a well-named function can make the condition easier to follow.\n\nIf reducing nesting means checking a condition again, first make sure its values have not changed and the check will not repeat side effects.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 20 · Five Teams with Different Priorities",
       "keySentences": [
-        "Users and maintainers share some concerns about quality.",
-        "Priorities shape how developers spend their effort.",
-        "The cost of finding a defect is separate from the cost of fixing it."
+        "The five teams assigned different priorities to the same quality goals.",
+        "The team prioritizing readable output also produced the most readable code.",
+        "Independent defect findings can complement each other; finding and fixing costs are separate."
       ],
       "keywords": [
         "quality objectives",
@@ -536,16 +536,16 @@
         "What prize was the team with the most readable code trying to win?",
         "If no method of finding defects pulled clearly ahead, what did another reader contribute?"
       ],
-      "aiNarrative": "In a 1974 study five teams tackled the same problem with the same list of objectives. Each team had a different item to put first. The group aiming to conserve memory duly used the least. It also used more hours of labor than any other team.\n\nWho wrote the most readable code? The team assigned to do that came second. The group trying to produce readable output took first place for both output and code. Turn back to the arrows in the diagram. Some goals compete for attention. Others can help each other along. All five teams could have agreed that quality mattered.\n\nAnother experiment gave people fifteen known defects to find. They spotted an average of 5.1. Three methods showed no clear individual winner. Putting two independent sets of results together nearly doubled the yield. You and I can each find five and still have quite a lot to show each other.",
+      "aiNarrative": "In a 1974 study five teams tackled the same problem with the same list of objectives. Each team had a different item to put first. The group aiming to conserve memory duly used the least. It also used more hours of labor than any other team.\n\nWho wrote the most readable code? The team assigned to do that came second. The group trying to produce readable output took first place for both output and code. Goals can compete for attention, but they can also help each other along. All five teams could have agreed that quality mattered.\n\nAnother experiment gave people fifteen known defects to find. They spotted an average of 5.1. Three methods showed no clear individual winner. Putting two independent sets of results together nearly doubled the yield. You and I can each find five and still have quite a lot to show each other.\n\nWhen comparing defect-finding methods, count the cost of finding a defect separately from the cost of fixing it.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 21 · Before Your Colleague Says a Word",
       "keySentences": [
-        "Explaining an investigation out loud can expose a missing step.",
-        "An inspection can record a problem and leave discussion of fixes for later.",
-        "Using unfinished work for performance ratings discourages candor."
+        "Explaining an investigation to a colleague can reveal a missed possibility.",
+        "Formal inspection includes preparation, recording issues and checking the rework.",
+        "Hundreds of further issues were found in the first edition despite earlier reviews."
       ],
       "keywords": [
         "collaboration",
@@ -558,16 +558,16 @@
         "What work is there for the programmer without the keyboard?",
         "After more than a decade of scrutiny, how could an inspection still turn up hundreds of problems in the first edition?"
       ],
-      "aiNarrative": "You step into a colleague’s cubicle for help and explain everything you’ve tried. Before the other person can answer, you hear yourself leaving out a possibility. McConnell expects considerably more of a programming partner than a sympathetic ear. The person away from the keyboard can think ahead about design and missing tests. Start with type large enough for both people to read.\n\nA formal inspection adds a twist. Everyone reads beforehand, then someone other than the author explains the branches to the group. A recorder notes the problems. After rework, the moderator decides what needs another look.\n\nThis very book got the treatment. Chapters of the first edition had spent a week or two in a drawer before rereading. Peers and editors had seen them. Readers sent about two hundred corrections over the years. Preparing the second edition, groups of three or four inspected the first and found hundreds more.",
+      "aiNarrative": "You step into a colleague’s cubicle for help and explain everything you’ve tried. Before the other person can answer, you hear yourself leaving out a possibility. McConnell expects considerably more of a programming partner than a sympathetic ear. The person away from the keyboard can think ahead about design and missing tests. Both partners need to be able to read the screen.\n\nA formal inspection adds a twist. Everyone reads beforehand, then someone other than the author explains the branches to the group. A recorder notes the problems. After rework, the moderator decides what needs another look.\n\nThis very book got the treatment. Chapters of the first edition had spent a week or two in a drawer before rereading. Peers and editors had seen them. Readers sent about two hundred corrections over the years. Preparing the second edition, groups of three or four inspected the first and found hundreds more.\n\nAn inspection of unfinished work is meant to find problems. Using its defect count to rate the author can discourage an honest discussion.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 22 · Why Payroll Needs a Tenth Test",
       "keySentences": [
-        "Writing tests first can force a decision about requirements.",
-        "Executing every line can miss a pairing of an assignment and a use.",
-        "Two cases are equivalent only for a particular testing purpose."
+        "The six starting cases follow a count of the loop, decisions and logical AND.",
+        "Executing every line can still miss a pairing of an assignment and a use.",
+        "Testing below and above a limit does not replace testing equality."
       ],
       "keywords": [
         "developer testing",
@@ -580,7 +580,7 @@
         "What journeys can a value still make after six tests have covered the main decisions?",
         "If you’ve tried one below and one above the limit, why test equality?"
       ],
-      "aiNarrative": "Start with six payroll cases. There’s an ordinary run, an empty payroll, a limit already reached and employees who decline a plan or want in but lack eligibility. Starting at one and counting a loop, three decisions and a logical AND gives McConnell six places to begin.\n\nNow follow the money. Does the company contribution keep its initial value or get calculated again? Is the first use of that value in an individual plan calculation or in take-home pay? Pair the sources of values with their first uses and three more tests suggest themselves.\n\nSave the tenth for a particularly well-behaved number. Someone has tried one below the limit and one above, yet nobody has landed right on it. A less-than sign changed to less-than-or-equal might survive all nine earlier tests. By the time the list reaches seventeen, some surprisingly ordinary payrolls have finally had a turn too.",
+      "aiNarrative": "Start with representative payroll cases. There’s an ordinary run, an empty payroll, a limit already reached and employees who decline a plan or want in but lack eligibility. Starting at one and counting a loop, three decisions and a logical AND gives McConnell six places to begin.\n\nNow follow the money. Does the company contribution keep its initial value or get calculated again? Is the first use of that value in an individual plan calculation or in take-home pay? Pair the sources of values with their first uses and three more tests suggest themselves.\n\nSave the tenth for a particularly well-behaved number. Someone has tried one below the limit and one above, yet nobody has landed right on it. A less-than sign changed to less-than-or-equal might survive all nine earlier tests. By the time the list reaches seventeen, some surprisingly ordinary payrolls have finally had a turn too. Testing exposes errors; debugging then investigates their causes.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -602,16 +602,16 @@
         "Is a uniform choice from zero to 500K a good way to get lots of chances to test file endings?",
         "After hours looking for a defect, what if the expected answer is wrong?"
       ],
-      "aiNarrative": "Hours into investigating a failed test, someone finally found the defect. It was in the test data. McConnell counts this frustrating detour as part of developer testing. The programs and data that sit in judgment on other work deserve review and safekeeping themselves.\n\nConsider processing files and reversing the operation to see whether the originals come back intact. Pick lengths uniformly between zero and 500K and the average is 250K. Draw more files around the common size of 30K and you can reach more file endings in the same time, including more files of odd length.\n\nAbout a hundred samples exposed two defects. After repairs, the programmers ran more than a hundred thousand files. Save the cases for another release and a machine can compare the results for you. The successful files speak only for themselves. For another clue about what remains to try, find out which code never ran.",
+      "aiNarrative": "Hours into investigating a failed test, someone finally found the defect. It was in the test data. McConnell counts this frustrating detour as part of developer testing. The programs and data that sit in judgment on other work deserve review and safekeeping themselves.\n\nConsider processing files and reversing the operation to see whether the originals come back intact. Pick lengths uniformly between zero and 500K and the average is 250K. Draw more files around the common size of 30K and you can reach more file endings in the same time, including more files of odd length.\n\nAbout a hundred samples exposed two defects. After repairs, the programmers ran more than a hundred thousand files. Save the cases for another release and a machine can compare the results for you. The successful files speak only for themselves. For another clue about what remains to try, find out which code never ran.\n\nA test driver supplies inputs to the code under test; a substitute receives calls from it. Recording the version and reproduction conditions gives the next investigation a useful starting point.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 23 · The List Sorts Itself on the Second Printing",
       "keySentences": [
-        "A useful guess predicts where a failure won’t occur.",
-        "Telling the story in order can bring a forgotten step to mind.",
-        "Change one thing, then repeat cases that failed and cases that worked."
+        "Fruit-Loop and Hardcase produced different results when added separately.",
+        "A rough sort happens at entry and a finer sort at save; the first print falls between them.",
+        "Another punctuation mark can test the hypothesis, followed by failing and passing regression cases."
       ],
       "keywords": [
         "debugging",
@@ -624,16 +624,16 @@
         "What did adding Fruit-Loop and Hardcase separately reveal?",
         "If the hyphen caused it, why did a second printing come out right?"
       ],
-      "aiNarrative": "Modula appears ahead of Many-Loop on the employee list. Print it again and the order is right. Try the new employees separately. Fruit-Loop alone produces the same wrong-then-right sequence. Hardcase gives no trouble. It’s awfully tempting to blame the hyphen.\n\nBut the hyphen is still there on the second printing. McConnell has the programmer talk Jennifer through the sequence. In the telling, a detail comes back. Entering names triggers a rough sort that ignores punctuation. Saving the data does a finer sort. The first printout slipped between the two.\n\nThat account makes a prediction you can try with another punctuation mark. A special case for one odd name would leave you with very little to go on next time. Working out the sequence has given you examples that reproduce the trouble and examples that ought to sort correctly all along. Run both sets again after the fix.",
+      "aiNarrative": "Modula appears ahead of Many-Loop on the employee list. Print it again and the order is right. Try the new employees separately. Fruit-Loop alone produces the same wrong-then-right sequence. Hardcase gives no trouble. It’s awfully tempting to blame the hyphen.\n\nBut the hyphen is still there on the second printing. McConnell has the programmer talk Jennifer through the sequence. In the telling, a detail comes back. Entering names triggers a rough sort that ignores punctuation. Saving the data does a finer sort. The first printout slipped between the two.\n\nThat account makes a prediction you can try with another punctuation mark. A special case for one odd name would leave you with very little to go on next time. Working out the sequence has given you examples that reproduce the trouble and examples that ought to sort correctly all along. Both sets can be rerun after the fix.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 24 · One Withdrawal or Four Arguments?",
       "keySentences": [
-        "Refactoring preserves the behavior visible from outside.",
-        "Classes that always change together invite a look at the division of responsibility.",
-        "Write down unrelated discoveries for later so the changes stay separate."
+        "Whether to group arguments depends on what the caller already has.",
+        "Creating and unpacking an object for one call may add needless steps.",
+        "Save a baseline and compile and test in small steps; even a one-line change can fail."
       ],
       "keywords": [
         "refactoring",
@@ -646,7 +646,7 @@
         "When do a customer number, balance, amount and date belong together in an object?",
         "Is it worth saving a copy before changing just one line?"
       ],
-      "aiNarrative": "Read down a list of refactorings and you soon meet a contrary pair. Combine several parameters into an object. Break an object apart and pass its fields directly. Which instruction should you follow for a withdrawal?\n\nSee what’s on hand at the counter. A customer number, balance, amount and date are already available separately. If somebody has to build an object for one call and take it apart on return, four arguments look quite reasonable. If the caller always starts with a complete withdrawal record, pulling four fields out for every call puts the inconvenience at the other end.\n\nSave the starting version, list the steps, then compile and test as you go. One graph offers a sobering reminder. In the older data cited here, even edits of one to five lines carried a substantial risk of error. A line in an interface can reach every client it has.",
+      "aiNarrative": "McConnell describes a pair of refactorings that point in opposite directions. Combine several parameters into an object. Break an object apart and pass its fields directly. Which instruction should you follow for a withdrawal? Refactoring changes a program’s internal structure while preserving its observable behavior.\n\nSee what’s on hand at the counter. A customer number, balance, amount and date are already available separately. If somebody has to build an object for one call and take it apart on return, four arguments look quite reasonable. If the caller always starts with a complete withdrawal record, pulling four fields out for every call puts the inconvenience at the other end.\n\nHe recommends saving the starting version, listing the steps, and compiling and testing after each change. One graph offers a sobering reminder. In the older data cited here, even edits of one to five lines carried a substantial risk of error. A line in an interface can reach every client it has.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -668,16 +668,16 @@
         "How could speeding up a loop that occupied half the running time make no practical difference?",
         "When choosing at least fifty photos a week, which step would you like to lose?"
       ],
-      "aiNarrative": "McConnell had at least fifty photographs to process every week. The software showed six at a time, each requiring a separate selection. With a card reader and a file manager he could select everything and drag it across in one move. His fingers got a break even if the transfer time per picture stayed the same.\n\nAnother team found a loop eating half its program’s time. Make it ten times faster and surely someone would notice. Unfortunately, the system was idling. Spinning around a few more times while it waited did nothing to bring the awaited event closer.\n\nA program that took forty-five minutes to draw a picture prompted a proposal to rewrite everything in assembly. McConnell spent a day locating the bottleneck and a few changes brought the time under thirty seconds. A little over a second came months later, by release. Keep the two timings separate to appreciate what that first day bought.",
+      "aiNarrative": "McConnell had at least fifty photographs to process every week. The software showed six at a time, each requiring a separate selection. With a card reader and a file manager he could select everything and drag it across in one move. His fingers got a break even if the transfer time per picture stayed the same.\n\nAnother team found a loop eating half its program’s time. Make it ten times faster and surely someone would notice. Unfortunately, the system was idling. Spinning around a few more times while it waited did nothing to bring the awaited event closer.\n\nA program that took forty-five minutes to draw a picture prompted a proposal to rewrite everything in assembly. McConnell spent a day locating the bottleneck and a few changes brought the time under thirty seconds. A little over a second came months later, by release. Keep the two timings separate to appreciate what that first day bought.\n\nKeep a version that produces correct results before tuning, and account for startup and measurement overhead when timing.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 26 · Put the Letters First",
       "keySentences": [
-        "A search for any negative value can end at the first one.",
-        "Check ordering and indexes before merging two passes.",
-        "Changing the compiler or the form of a branch calls for fresh measurements."
+        "Letters make up 78% of the sample, spaces 17%, and punctuation 5%.",
+        "Different branch forms produce different results across the book’s three environments.",
+        "A loop processing two items per pass needs a way to handle an odd final item."
       ],
       "keywords": [
         "test order",
@@ -690,7 +690,7 @@
         "If letters make up 78% of the sample, does testing them first always save time?",
         "When a loop handles two items per trip, who takes care of number 101?"
       ],
-      "aiNarrative": "A text sample contains 78% letters, 17% spaces and 5% punctuation. More than nine times out of ten you’ll meet one of the first two. Ask about letters first and spaces second and you’d expect to save a fair amount of work.\n\nReordering a chain of if statements cut the time in all three environments tested. For a case selection the old Visual Basic time fell from 0.280 to 0.260 seconds. Java stayed at 2.56 seconds. C# went up from 0.220 to 0.260. Keep a finger on the same row as you read across.\n\nDoing an extra item each trip around a loop seems to halve the number of times you ask whether you’re done. A hundred items go neatly in pairs. What about a hundred and one? A timing table can help you decide whether the change pays. You still need to try that odd case yourself.",
+      "aiNarrative": "A text sample contains 78% letters, 17% spaces and 5% punctuation. More than nine times out of ten you’ll meet one of the first two. Ask about letters first and spaces second and you’d expect to save a fair amount of work.\n\nReordering a chain of if statements cut the time in all three environments tested. For a case selection the old Visual Basic time fell from 0.280 to 0.260 seconds. Java stayed at 2.56 seconds. C# went up from 0.220 to 0.260. \n\nDoing an extra item each trip around a loop seems to halve the number of times you ask whether you’re done. A hundred items go neatly in pairs. What about a hundred and one? Timing can help assess the change; the odd-sized case also needs testing.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -699,7 +699,7 @@
       "keySentences": [
         "A cache holding only the last input depends on immediate repeats.",
         "A quantity unchanged throughout a loop may be worth calculating beforehand.",
-        "Compare the old measurements within each example."
+        "The book’s timing results reflect the environments used at the time."
       ],
       "keywords": [
         "cache",
@@ -709,19 +709,19 @@
         "remeasurement"
       ],
       "inspectionQuestions": [
-        "Swap the two legs of a right triangle. Will this cache still recognize the answer?",
+        "What can the routine do when the same pair of inputs appears again?",
         "Why did a table and a calculation outside a loop produce such different timing results?"
       ],
-      "aiNarrative": "Someone just gave you those two sides of a right triangle. Why work out the hypotenuse again? A small routine keeps the last pair of inputs and the answer. It compares them in order, though. Reverse the sides and it starts over. The timing assumes two hits for every result stored.\n\nAnother example separates out a divisor in the payment formula that doesn’t depend on the principal. There are sixty-one choices each for interest rate and term. Work out the divisors beforehand and put them in a table. In the Python environment used here, 3.86 seconds grew to 4.63.\n\nNow take a batch with a single rate and term. One calculation before the loop suffices. This time 5.00 seconds fell to 1.69. The trials started from different baselines. What matters for your particular batch is how much of the work the items actually share.",
+      "aiNarrative": "Someone just gave you those two sides of a right triangle. Why work out the hypotenuse again? A small routine keeps the last pair of inputs and the answer. When the same pair of inputs appears again, it can reuse the saved result. The timing assumes two hits for every result stored. In this example the two sides are compared in order, so swapping them causes a fresh calculation.\n\nAnother example separates out a divisor in the payment formula that doesn’t depend on the principal. There are sixty-one choices each for interest rate and term. Work out the divisors beforehand and put them in a table. In the Python environment used here, 3.86 seconds grew to 4.63.\n\nNow take a batch with a single rate and term. One calculation before the loop suffices. This time 5.00 seconds fell to 1.69. The trials started from different baselines. What matters for your particular batch is how much of the work the items actually share.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 27 · Five More People, Thirty-Five More Lines",
       "keySentences": [
-        "The lines count possible relationships.",
-        "Shares of the workload can change as the project grows.",
-        "Putting a personal program in other hands adds work such as documentation and maintenance."
+        "Five people have ten possible connections; ten people have forty-five.",
+        "A small share of projects can account for a larger share of programmers.",
+        "Architecture, integration and system testing may grow faster as a project grows."
       ],
       "keywords": [
         "project size",
@@ -734,16 +734,16 @@
         "How does doubling a team of five add thirty-five possible connections?",
         "Do the biggest projects account for a tenth of the total or half?"
       ],
-      "aiNarrative": "Write five names on a page and connect every pair. Ten lines. Add five more people and suddenly you have forty-five lines. Nobody’s prescribing forty-five meetings a day. But imagine how often you might need to repeat a single decision by word of mouth. Writing it down once begins to look attractive.\n\nTwo tables seem to disagree. The biggest category accounts for about a tenth in one and about half in the other. The first counts projects. The second counts developers working on them. A few big jobs employ a lot of people. Both rough estimates can make sense.\n\nTime spent on construction can grow while architecture, integration and system testing grow even faster. One comparison of sizes also counts architecture and requirements together. Multiply the lines in a small project by ten and scale the schedule accordingly, and you might miss where the extra people will be needed.",
+      "aiNarrative": "McConnell’s example has ten possible pairwise connections among five people and forty-five among ten. Nobody’s prescribing forty-five meetings a day. But imagine how often you might need to repeat a single decision by word of mouth. Writing it down once begins to look attractive.\n\nTwo tables seem to disagree. The biggest category accounts for about a tenth in one and about half in the other. The first counts projects. The second counts developers working on them. A few big jobs employ a lot of people. Both rough estimates can make sense.\n\nTime spent on construction can grow while architecture, integration and system testing grow even faster. One comparison of sizes also counts architecture and requirements together. Multiply the lines in a small project by ten and scale the schedule accordingly, and you might miss where the extra people will be needed.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 28 · The Estimate That Grew",
       "keySentences": [
-        "Independent estimates can expose a hopeful first guess.",
+        "Two independent estimates help check an unexpectedly large detailed estimate.",
         "Review, retesting and documentation count toward the cost of a change.",
-        "What you measure can influence where people direct their attention."
+        "Comparing what can be delivered in two hours, two days and two weeks helps a team weigh options."
       ],
       "keywords": [
         "estimation",
@@ -763,9 +763,9 @@
     {
       "chapterTitle": "Chapter 29 · It Worked on the Seventeenth",
       "keySentences": [
-        "Top-down integration can use stand-ins for missing lower levels.",
-        "Bottom-up integration needs a way to call the parts already built.",
-        "A successful build still needs a trip through the main functions."
+        "The stadium collapse prompts a question about stability during construction.",
+        "Adding functions incrementally narrows the search for new faults and makes progress visible.",
+        "A successful build still needs smoke tests through the main functions."
       ],
       "keywords": [
         "incremental integration",
@@ -778,16 +778,16 @@
         "What could go wrong during construction even if the finished stadium would stand?",
         "Where would you look first for the fault in a feature that broke on the eighteenth?"
       ],
-      "aiNarrative": "Part of the University of Washington stadium collapsed during expansion. McConnell uses the photograph to ask what holds a structure up halfway through construction, even if the finished design would stand. Software has its own precarious halfway point. Everyone says the code is 99% complete. Put it together and nobody knows where the trouble lies.\n\nStart with a menu choice, connect the layers one feature needs, then spread out on either side. You can show customers which half works. When adding a part breaks something, you can start with that part and the connections it just made.\n\nIf the version on the seventeenth worked and the eighteenth brought trouble, examine the changes between builds. That clue depends on actually trying each one. After compilation and linking, a smoke test that grows with the product needs to exercise its major functions before it goes on to detailed testing.",
+      "aiNarrative": "Part of the University of Washington stadium collapsed during expansion. McConnell uses the photograph to ask what holds a structure up halfway through construction, even if the finished design would stand. Software has its own precarious halfway point. Everyone says the code is 99% complete. Put it together and nobody knows where the trouble lies.\n\nStart with a menu choice, connect the layers one feature needs, then spread out on either side. You can show customers which half works. When adding a part breaks something, you can start with that part and the connections it just made.\n\nIf the version on the seventeenth worked and the eighteenth brought trouble, examine the changes between builds. That clue depends on actually trying each one. After compilation and linking, a smoke test that grows with the product needs to exercise its major functions before it goes on to detailed testing. Top-down integration exposes the overall flow early but often needs stubs; bottom-up integration exercises lower-level interfaces sooner but may reveal system-level design problems later.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 30 · Two Ways to Spend Five Hours",
       "keySentences": [
-        "A file comparison can reveal a stray edit.",
-        "Selective compilation depends on accurate dependency records.",
-        "An independently calculated result gives you another way to investigate a discrepancy."
+        "Writing and running a tool may cost as much as manual work on its first use.",
+        "Selective compilation depends on accurate dependencies and the cost of maintaining them.",
+        "An independently calculated result offers another way to investigate a discrepancy."
       ],
       "keywords": [
         "tools",
@@ -808,8 +808,8 @@
       "chapterTitle": "Chapter 31 · The Braces Your Eyes Supplied",
       "keySentences": [
         "The shape of a program should agree with the structure it executes.",
-        "Blank lines can mark a change of task.",
-        "A layout has to survive renaming and nesting."
+        "Spacing does not change arithmetic precedence, but it can mislead readers.",
+        "Blank lines can mark a change of task."
       ],
       "keywords": [
         "layout",
@@ -822,7 +822,7 @@
         "Three lines of a swap line up under a loop. How many does it control?",
         "How could moving a few spaces persuade someone to read eighteen as sixty-three?"
       ],
-      "aiNarrative": "Three neatly indented lines under a loop look exactly like the three steps of a swap. You may have finished the exchange in your head before you notice the pair of braces your eyes supplied. The compiler has less imagination. Only the first line belongs to the loop. The other two sit outside it.\n\nTry some mental arithmetic. With 3+4 * 2+7, the spaces invite you to add three and four, add two and seven, then multiply to get sixty-three. The program does the multiplication in the middle first. Add the ends and you get eighteen.\n\nSetting a window’s color and title and choosing how fast the cursor blinks can look like one job when all the equals signs line up. If the statements are independent, group them by purpose and leave a blank line between the groups. A reader skimming the page can see exactly where the subject changes.",
+      "aiNarrative": "Three neatly indented lines under a loop look exactly like the three steps of a swap. You may have finished the exchange in your head before you notice the pair of braces your eyes supplied. The compiler has less imagination. Only the first line belongs to the loop. The other two sit outside it.\n\nAnother example is arithmetic. With 3+4 * 2+7, the spaces invite you to add three and four, add two and seven, then multiply to get sixty-three. The program does the multiplication in the middle first. Add the ends and you get eighteen.\n\nSetting a window’s color and title and choosing how fast the cursor blinks can look like one job when all the equals signs line up. If the statements are independent, group them by purpose and leave a blank line between the groups. A reader skimming the page can see exactly where the subject changes.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -844,7 +844,7 @@
         "Why does adding New to ReadEmployeeData move four other lines?",
         "Where does the familiar-looking copy begin once you spread it out?"
       ],
-      "aiNarrative": "ReadEmployeeData becomes ReadNewEmployeeData, three letters longer. The first argument moves right and the four lined up beneath it must follow. Put the name on its own line and indent the arguments a fixed amount. Now the rename costs a line. McConnell even withdraws his first edition’s recommendation to align assignment signs.\n\nAnother change of layout earns its keep unexpectedly. A compact C string copy looks comfortably familiar. Spread it out and you see both pointers advance before copying begins. There goes the first character. Both versions have the very same defect. The extra lines make it easier to see.\n\nStep back a little. If the maximum and minimum functions each get an elaborate border of stars and the class heading gets one too, how do you find a major heading as you leaf through? Different amounts of space can distinguish a new method from a new class.",
+      "aiNarrative": "ReadEmployeeData becomes ReadNewEmployeeData, three letters longer. The first argument moves right and the four lined up beneath it must follow. Put the name on its own line and indent the arguments a fixed amount. Now the rename costs a line. McConnell even withdraws his first edition’s recommendation to align assignment signs.\n\nAnother change of layout earns its keep unexpectedly. A compact C string copy looks comfortably familiar. Spread it out and you see both pointers advance before copying begins. There goes the first character. Both versions have the very same defect. The extra lines make it easier to see.\n\nIf the maximum and minimum functions each get an elaborate border of stars and the class heading gets one too, how do you find a major heading? Different amounts of space can distinguish a new method from a new class.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -866,7 +866,7 @@
         "What does isPrime tell you immediately that meetsCriteria leaves open?",
         "With four as the upper limit, do both listings cross out four?"
       ],
-      "aiNarrative": "Neither Java listing has comments. The first asks whether something meets the criteria and leaves the reader guessing what they are. The second changes meetsCriteria to isPrime and names the candidates, factors and multiples. Suddenly you recognize a sieve for primes.\n\nNow try four. Compare the rewrite with the earlier listing. That original includes half the limit in the range of factors. It reaches two and crosses out four. The next listing takes only factors strictly less than half. Just as it’s about to start at two, it stops. Four survives as a prime. The names helped us see the intention. The equality still needed checking.\n\nAt McConnell’s imaginary stand-up, Socrates listens to a debate about comments. Ismene, three years into maintaining somebody else’s code, wants to find the two lines to change among hundreds. She allows that a comment and a program in conflict might both be mistaken. That little boundary is worth another look.",
+      "aiNarrative": "Neither Java listing has comments. The first asks whether something meets the criteria and leaves the reader guessing what they are. The second changes meetsCriteria to isPrime and names the candidates, factors and multiples. Suddenly you recognize a sieve for primes.\n\nFor the candidate number four, the two versions give different results. That original includes half the limit in the range of factors. It reaches two and crosses out four. The next listing takes only factors strictly less than half. Just as it’s about to start at two, it stops. Four survives as a prime. The names helped us see the intention. The equality still needed checking.\n\nAt McConnell’s imaginary stand-up, Socrates listens to a debate about comments. Ismene, three years into maintaining somebody else’s code, wants to find the two lines to change among hundreds. She allows that a comment and a program in conflict might both be mistaken. The example also shows why comments and code need to agree.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -888,7 +888,7 @@
         "What has hexadecimal 723 got to do with Beethoven?",
         "If 499 and 501 both work, why does a call with 500 deserve a comment?"
       ],
-      "aiNarrative": "Called out of bed to fix a program, a maintainer finds one comment, a tribute to Beethoven. Months later, at a meeting, the penny drops. Hexadecimal 723 happens to be decimal 1827, the year Beethoven died. As for why the program needs that particular value, the author left no word.\n\nConsider McConnell’s imaginary library. Pass 499 or 501 as the third argument to WriteData and all is well. Precisely 500 causes trouble. If you go out of your way to avoid that one value, leave the reason behind. Otherwise a helpful colleague tidying the code may remove the odd-looking detour.\n\nSome explanations work better in names. Assigning a landing altitude to a distance looks plausible. Let one name say feet and the other meters and the assignment looks distinctly suspicious. A good name can make someone stop and ask who did the conversion.",
+      "aiNarrative": "Called out of bed to fix a program, a maintainer finds one comment, a tribute to Beethoven. Months later, at a meeting, the penny drops. Hexadecimal 723 happens to be decimal 1827, the year Beethoven died. As for why the program needs that particular value, the author left no word.\n\nConsider McConnell’s imaginary library. Pass 499 or 501 as the third argument to WriteData and all is well. Precisely 500 causes trouble. If you go out of your way to avoid that one value, leave the reason behind. Otherwise a helpful colleague tidying the code may remove the odd-looking detour.\n\nSome explanations work better in names. Assigning a landing altitude to a distance looks plausible. Let one name say feet and the other meters and the assignment looks distinctly suspicious. A good name can make someone stop and ask who did the conversion. An interface description should also tell callers about inputs and outputs, precision, preconditions, and effects on global state. That is more useful than a long biography for every small routine.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -896,8 +896,8 @@
       "chapterTitle": "Chapter 33 · The Overtime Bert Didn’t Mention",
       "keySentences": [
         "A manager needs the real cost to decide whether work is worth doing.",
-        "An unfamiliar language feature lends itself to a small experiment with a clear question.",
-        "A specific new habit gives an old one some competition."
+        "Bert’s compressed plan assumes less training and leave, plus overtime.",
+        "The overtime example asks readers to consider the cost of rework."
       ],
       "keywords": [
         "honesty",
@@ -910,15 +910,15 @@
         "What went into turning eight people for six months into six people for four?",
         "How much of a week can three extra hours at the keyboard cost?"
       ],
-      "aiNarrative": "The new database product needs eight people for six months. The manager would like six people to deliver in four. Bert does some quick arithmetic in his head, cutting training, trimming vacations and adding a generous allowance for overtime. He agrees. Delighted, the manager adds a parting detail. The budget won’t cover overtime.\n\nMcConnell puts the exchange under honesty. Had Bert read his calculation aloud, the two could have discussed features to drop or deliveries to separate. As it is, they’ve agreed to two different plans with exactly the same numbers.\n\nWe can do the same arithmetic with our own energy. A programmer in the example does excellent work from eight in the morning until two, pushes on until five and spends the rest of the week repairing those last three hours. Tomorrow might be a good day for one small habit. Before touching the compile key, read back what you just wrote.",
+      "aiNarrative": "The new database product needs eight people for six months. The manager would like six people to deliver in four. Bert does some quick arithmetic in his head, cutting training, trimming vacations and adding a generous allowance for overtime. He agrees. Delighted, the manager adds a parting detail. The budget won’t cover overtime.\n\nMcConnell puts the exchange under honesty. Had Bert read his calculation aloud, the two could have discussed features to drop or deliveries to separate. As it is, they’ve agreed to two different plans with exactly the same numbers.\n\nWe can do the same arithmetic with our own energy. A programmer in the example does excellent work from eight in the morning until two, pushes on until five and spends the rest of the week repairing those last three hours. McConnell recommends reading newly written code carefully before compiling. An estimate is not just a date to accept or reject. A manager can change scope, performance requirements, or delivery stages and ask developers to estimate again.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 34 · Who Came Off the Stack?",
       "keySentences": [
-        "Conventions can fill gaps in a language.",
-        "Repeated changes in several places may point to one scattered decision.",
+        "Domain terms can spare business-level readers from repeatedly translating low-level operations.",
+        "A class that needs many collaborators for an isolated test invites a closer look at coupling and responsibility.",
         "Ruling out an unworkable design is a result worth getting."
       ],
       "keywords": [
@@ -932,16 +932,16 @@
         "Why must someone looking for the latest employee remember the top of a stack?",
         "What question does an awkward isolated class test raise about the design?"
       ],
-      "aiNarrative": "You want the most recent employee. What you read says to pop something off a stack. An experienced programmer can translate that easily enough. On the next line, though, does i index accounts or customers? The more space these little translations occupy, the less you have left for the job itself.\n\nFigure 34-1 numbers its levels zero through four. Down below are the machine, system and language. Then come implementation structures, basic concepts from the business and finally activities a user can recognize. Leave the stack with the level that understands it and the next level can simply ask for an employee.\n\nA nuisance can point the way. If testing one class on its own requires a crowd of companions, perhaps the class knows too much. Sketch three designs and try to lift that class out of each. Even eliminating one design tells you something you didn’t know when the argument began.",
+      "aiNarrative": "You want the most recent employee. What you read says to pop something off a stack. An experienced programmer can translate that easily enough. On the next line, though, does i index accounts or customers? The more space these little translations occupy, the less you have left for the job itself.\n\nMcConnell describes levels of expression ranging from machine, system and language details through implementation data structures and business concepts to activities users recognize. Code responsible for storage can use a stack, while a business layer can express its intent as “get the most recent employee” without repeatedly exposing the pop operation.\n\nA nuisance can point the way. If testing one class on its own requires a crowd of companions, perhaps the class knows too much. As a separate experiment, he suggests sketching three possible architectures. Ruling out an unsuitable design can itself clarify the problem.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 35 · Another Copy on the Manager’s Desk",
       "keySentences": [
-        "A manual may last only as long as the tool it covers.",
-        "Journals can introduce subjects a reader might never go looking for.",
-        "The sequence here was a plan for mentors at one company to adapt."
+        "A tool manual may serve one project, while some books remain useful much longer.",
+        "McConnell says he often uses ideas learned from Programming Pearls.",
+        "The reading sequence was a plan for mentors at one company to adapt."
       ],
       "keywords": [
         "professional reading",
@@ -954,29 +954,29 @@
         "Why advise a manager to replace a book whenever someone takes it?",
         "What brings a title off a training list and into a programmer’s daily work?"
       ],
-      "aiNarrative": "Reviewing Weinberg’s The Psychology of Computer Programming in 1972, Weiss had a suggestion for managers. Read the book, then leave it on your desk. When someone takes it, put out another copy. Keep replenishing the supply until there are enough to go around. It’s hard to imagine a required reading list exerting quite that pull.\n\nA tool manual may see you through a single project. Other books keep turning up in your work. McConnell says he uses something from Programming Pearls almost every day he programs. Recommending journals, he also owns up to having edited one of them.\n\nTurn to the reading plan at Construx at the time. Code Complete itself is among the first five. Later come configuration, testing, requirements, architecture, refactoring and measurement. A mentor can shift the order to fit the reader, training and work in progress. Finish a book and there’s something ready to try.",
+      "aiNarrative": "Reviewing Weinberg’s The Psychology of Computer Programming in 1972, Weiss had a suggestion for managers. Read the book, then leave it on your desk. When someone takes it, put out another copy. Keep replenishing the supply until there are enough to go around. It’s hard to imagine a required reading list exerting quite that pull.\n\nA tool manual may see you through a single project. Other books keep turning up in your work. McConnell says he uses something from Programming Pearls almost every day he programs. Recommending journals, he also owns up to having edited one of them.\n\nThe reading plan at Construx at the time offers another example. Code Complete itself is among the first five. Later come configuration, testing, requirements, architecture, refactoring and measurement. A mentor can shift the order to fit the reader, training and work in progress. Finish a book and there’s something ready to try.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
-      "chapterTitle": "Epilogue · Is the Rewritten Program Still Equivalent?",
+      "chapterTitle": "Bibliography and Index · Following an Idea",
       "keySentences": [
-        "A control-flow rewrite needs behavioral verification, not just a tidier shape.",
-        "Shared cleanup, nesting and state variables have different tradeoffs depending on language and task.",
-        "If performance is the reason to retain a goto, the author recommends measuring first."
+        "A cited study can reach the book through an intermediate source.",
+        "The index connects discussions of loops, comments and refactoring across contexts.",
+        "The author biography describes McConnell’s experience at publication."
       ],
       "keywords": [
-        "goto",
-        "control flow",
-        "equivalence",
-        "cleanup",
-        "readability"
+        "bibliography",
+        "secondary source",
+        "index",
+        "software construction",
+        "author biography"
       ],
       "inspectionQuestions": [
-        "How can a rewrite without a jump be checked for the same behavior at boundary cases?",
-        "What burdens can nesting, state variables and shared cleanup place on a reader?"
+        "How did the Bairdain study reach the book, and why distinguish it from a direct source?",
+        "How does the index connect discussions of the same subject across different contexts?"
       ],
-      "aiNarrative": "A program only seven lines long once prompted more than a dozen rewrites. Debates over goto can quickly become a question of “use it or ban it.” McConnell asks us to look first at something else: does the rewritten program still do the same thing?\n\nThe book gives a counterexample. When the original reads minus one before reaching end-of-file, it processes the value and then stops; an apparently equivalent rewrite stops first. One fewer jump cannot make up for a quiet change in behavior. Boundary inputs and execution order belong in the comparison.\n\nFor shared resource cleanup, nesting, a state variable or, where supported, finally can each be considered; each has a cost. The author does not treat a single formatting rule as the whole answer. If retaining goto, explain why and keep the path readable; if speed is the reason, measure it.",
+      "aiNarrative": "A project schedule table may rest on more than one source. The bibliography lists a Bairdain study as unpublished, with the book citing it through Boehm’s work. That trail shows how the finding reached McConnell and why an original study and a later account deserve to be distinguished.\n\nThe references also include Dijkstra’s writing from several years. One item led into a discussion of jumps, followed by letters from readers who continued the argument. A bibliography can preserve a conversation as well as a list of individual publications.\n\nThe index brings recurring subjects together. Loops involve naming indices, off-by-one boundaries and empty statements as well as deciding when to stop. Comments connect pseudocode with decisions about what an explanation should say. The same construction problem can return in several settings.\n\nThe author biography in this edition describes McConnell’s work at Construx, his role in the software construction knowledge area of SWEBOK and his earlier work on estimation software. These are details from the time of publication, not a claim about his current position.",
       "estimatedMinutes": 7,
       "structure": []
     }

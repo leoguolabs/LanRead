@@ -51,9 +51,9 @@
       ],
       "inspectionQuestions": [
         "Does the function keep the binding it saw at definition time or pick up the latest one?",
-        "After the first argument, how can you tell if an optional argument is still available?"
+        "What does a two-argument function return when it receives only its first argument?"
       ],
-      "aiNarrative": "Bind x to 3. Define a function that adds x to its input. Bind x to 10 and give the function 1. If you were expecting 11, take a moment over the 4 on the screen.\n\nThe new binding has hidden the old name. The function still carries the binding it saw when it was defined. Now give a two-argument function its first argument. What you get back is a function you can put away for later.\n\nPipelines are a pleasant way to string such functions together. Labels tell you what each argument is for. An optional argument introduces a small mystery. At what point will the compiler decide you meant to use the default? Read the inferred type after each step and count the arguments still to come.",
+      "aiNarrative": "The book binds x to 3, defines a function that adds x to its argument, then introduces a new binding of x to 10. Calling the original function with 1 gives 4: the new name hides the old one, but the closure retains its original binding.\n\nGiving a two-argument function only its first argument returns another function awaiting the second. A closure retains the bindings it needs, allowing that partially applied function to be used later.\n\nThe authors also cover recursion, operators, pipelines, labels and optional arguments. Inferred types reflect arguments still accepted; when a default applies depends on how the function is called.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -75,7 +75,7 @@
         "If you put an existing name x in a pattern to pick out matching items, what else gets through?",
         "As you append strings to a growing row, how often does its first letter get copied?"
       ],
-      "aiNarrative": "Draw two beginnings to a list and give them arrows pointing to the same tail. Prepending an item gives you another list and leaves the original intact, without the bother of copying all the cells.\n\nNow pick out the items equal to x. A lowercase x in a pattern is happy to take whatever value comes along. You just gave it a fresh name. If you want a comparison, put the test in the branch or use a guard.\n\nThe authors put map and fold to work laying out a table. Add a few letters at a time by copying the whole row so far and the first letter gets quite a workout. Count those copies separately from the stack frames. Making a function tail-recursive can settle the second bill and leave the first untouched.",
+      "aiNarrative": "Prepending an item creates a new head whose tail points to the original list. Both lists remain usable and share the existing cells, so there is no need to copy the whole chain.\n\nNow pick out the items equal to x. A lowercase x in a pattern is happy to take whatever value comes along. You just gave it a fresh name. If you want a comparison, put the test in the branch or use a guard.\n\nThe authors put map and fold to work laying out a table. Add a few letters at a time by copying the whole row so far and the first letter gets quite a workout. Count those copies separately from the stack frames. Making a function tail-recursive can settle the second bill and leave the first untouched.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -97,7 +97,7 @@
         "Do two lines still count as a match if you add a period to one?",
         "Which caller would have to change if it reached in and took the list apart?"
       ],
-      "aiNarrative": "Enter a line and its count goes up by one. Enter the same line again and that entry now reads two. The little program reads standard input to the end and prints the ten most frequent lines. Give it lots of distinct lines and it spends much of its time looking back through the list.\n\nMove the counter into a module. The signature tells clients how to update it and get the results. The implementation gets to decide whether the entries live in a list of pairs or an ordered map. Switch to the map and you’ll soon find out who’s been peeking into the ledger.\n\nFiles can be compiled separately, to bytecode or native code. When you get to open and include, try predicting where a name will be visible. Can you use it here? Can a client of your module use it too?",
+      "aiNarrative": "The frequency counter reads standard input line by line and prints the ten most common lines. With a list of counts, looking up many distinct lines becomes costly.\n\nThe authors move counting behind a module signature that exposes updates and results while hiding the representation. When the implementation changes from a list of pairs to a map, callers using the public interface do not have to change with it.\n\nThe chapter also compares bytecode and native builds and explains separate compilation, nested modules, open, include and local aliases.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -119,7 +119,7 @@
         "When you add a field, what does an old record update put in it?",
         "Where could a type annotation help if two record types share a field name?"
       ],
-      "aiNarrative": "Read a service name, port and protocol from a line of configuration. Pack them into a tuple and in a few weeks you’ll be back to check what goes in slot two. With a record you can even give the local variable the same name as the field and save a little typing.\n\nNow extend the record. A pattern that meant to name every field can attract a warning for the one you missed. Code that makes a new record by updating a few fields of an old one may compile in perfect silence. The latest addition came along unchanged.\n\nIs that what you meant? Check which fields need to change together. Mutating a field affects everyone holding the record. A generated field accessor gives you something different, a way to pass the operation of reading a particular field to another function.",
+      "aiNarrative": "A service-file entry contains a name, a port and a protocol. Named record fields make those values easier to distinguish; type annotations can resolve ambiguity when record types share field names.\n\nA record pattern intended to list every field can warn about an omitted addition. A functional update, however, keeps fields it does not mention. Adding a field can therefore leave an old update compiling even when its intent needs review.\n\nMutable fields let code change a shared record in place. Generated first-class field accessors offer a different operation: passing the ability to read or update a particular field as a value.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -141,7 +141,7 @@
         "A shade of gray needs one number and RGB needs three. Who can check the count?",
         "Will a final catch-all branch alert you to the new color?"
       ],
-      "aiNarrative": "Someone hands you an integer and says it’s a terminal color. Is it a basic color number or a level of gray? Give those cases separate names in a variant. An RGB constructor can bring along all three numbers it needs.\n\nThe payoff comes on the next change. List the existing colors individually in a match and the compiler can point out the one you just added. A convenient branch that deals with everything else may quietly take the new arrival.\n\nMessages share some fields and need others of their own, a good job for records and variants together. Boolean expressions can contain other expressions. When you reach polymorphic variants, misspell a tag on purpose and see how many spellings the inferred type is willing to entertain.",
+      "aiNarrative": "Variants distinguish basic terminal colors, grayscale and RGB. Each constructor carries the data its case needs; RGB, for example, carries three components.\n\nWhen a match lists the existing colors separately, a new constructor can trigger an exhaustiveness warning. A final catch-all can absorb the new color instead, so the warning may not appear.\n\nThe authors combine records and variants for shared and case-specific message data, and use recursive variants for Boolean expressions. Polymorphic variants let types share tags, though a broad tag range can also admit a misspelling as a new case.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -185,7 +185,7 @@
         "After you remove the middle node, who should the two neighbors point to?",
         "Does a cache around the outer call save any repeated work the first time you compute edit distance?"
       ],
-      "aiNarrative": "Draw three circles with arrows going both ways and rub out the middle one. Its left neighbor needs a new right neighbor, and vice versa. Now try removing the same node again, or one from a different list. Like the fixed-bucket dictionary, the teaching example leaves plenty of room to discover what can go wrong.\n\nIn an edit-distance calculation the same short strings can meet over and over. Put a cache around the outside and the next time you ask the whole question you may get a very quick answer. During the first calculation the recursive calls go right past that cache.\n\nMove it where the recursive calls will see it. Will the table be built afresh each time or kept alive by a closure? Take that same eye for state to the later pages on I/O and evaluation order. What would change if two operations traded places?",
+      "aiNarrative": "The chapter introduces a fixed-bucket teaching dictionary and a doubly linked list. Removing a node requires both neighbors’ links to be updated; removing the same node twice or a node from another list can break the example’s invariants.\n\nEdit-distance calculations repeat subproblems. A cache wrapped only around the outer call does not help recursive calls during the first calculation. Routing those calls through the cache lets them reuse results.\n\nA table created for each call has a different lifetime from one held by a returned closure. The chapter also covers buffered I/O cleanup, evaluation order with mutation and the value restriction. Jason Hickey contributed to it.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -207,7 +207,7 @@
         "The condition must be Boolean. Must the whole expression return a Boolean too?",
         "Could the compiler stop you from asking for the final answer to a pending request?"
       ],
-      "aiNarrative": "If the condition holds, return 1. Otherwise return 2. Keep that example beside the sentence in the book that seems to require the whole If to be Boolean. The definition says that the test has to be Boolean. Both branches here return integers, which is fine.\n\nAn ordinary syntax tree can accommodate a good many expressions you can’t sensibly evaluate. A GADT ties a result type to each constructor. First the evaluator calls itself on a test and then on the chosen branch. The same recursive function has been used at two different types.\n\nA type can also record how far a request has got. Try giving a pending one to a function that accepts only completed requests. When packing values of different types or writing a decoder starts getting complicated, go back and see just which relationships those three labels captured.",
+      "aiNarrative": "The expression “if the condition then 1 else 2” returns an integer. The condition must be Boolean, while the two branches must return the same type. One passage in the book can be read as requiring the whole If to be Boolean, but the definition imposes that requirement on the condition.\n\nAn ordinary syntax tree can represent expressions that cannot be sensibly evaluated. A GADT ties a result type to each constructor, giving the evaluator type information as it examines a branch. The evaluator recursively handles a Boolean condition and then the selected branch, so the same recursive function works at different result types.\n\nTypes can also distinguish pending from completed requests, preventing a function requiring a completed request from accepting the wrong state. Packing values of different types or recovering them from a file makes such relationships harder to retain; existential packaging and decoding have boundaries that need care.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -229,7 +229,7 @@
         "Would an empty interval still be empty with the comparison reversed?",
         "Who checks a pair of endpoints arriving in the wrong order from a file?"
       ],
-      "aiNarrative": "Put 8 at the lower end and 3 at the upper end. In the usual order on integers, nothing falls between those bounds. Let callers assemble a record out of arbitrary endpoints and every operation has to be ready for that surprise. A single constructor can recognize the empty interval at the door.\n\nPass a module containing an endpoint type and a comparison function to a functor. Back comes a module that knows how to work with intervals of this kind. Find the line in its signature that tells clients which endpoint type they can use.\n\nA sharing constraint gives two names to the same type. Destructive substitution can spare you an extra name in the interface. Now send those two endpoints back in through a file. A decoder that builds the private representation directly can undo the care you took at the front door.",
+      "aiNarrative": "The interval library combines lower and upper bounds with a comparison order. Under ordinary integer ordering, a lower bound of 8 and an upper bound of 3 form an empty interval. A constructor handles this case, while an abstract interface hides the representation. With the comparison order reversed, those same bounds may define a nonempty interval.\n\nA functor takes a module containing an endpoint type and comparison operation, then produces an interval module for that type. Sharing constraints connect input and output types; destructive substitution can remove a redundant type name from the signature.\n\nDeserialization needs the same care. A reader that rebuilds the private representation directly can bypass the constructor’s check and break the invariant.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -251,7 +251,7 @@
         "Do handlers in the same table have to keep their private state in the same form?",
         "If the table needs only one callable operation, what would a closure buy you?"
       ],
-      "aiNarrative": "Only when the query arrives do you know which handler to call. One handler has its own running state, another a thoroughly different configuration. You want to put them in a single table whose entries all have the same type.\n\nThe authors pack a module together with the state that belongs to it. Look up the name at dispatch time, open the package and give this handler its own data. As you read about locally abstract types, track how the compiler knows those two things go together.\n\nNow the service can load and unload handlers as it runs. If all the outside world needs is a way to hand over a query and get an answer, a closure can carry the state quite happily. Which extra operations or types would make you keep the whole module?",
+      "aiNarrative": "Query handlers keep their own state, and their state types need not match. First-class modules can be stored and passed as values, allowing different handlers to share a dispatch table.\n\nThe authors package each module with its corresponding state, look up a handler by name and call its operations. Locally abstract types and type equalities express relationships that must remain valid across the module boundary.\n\nThe service can load and unload handlers while running. If clients need only one operation, a closure can carry the associated state; the choice depends on which types and operations the interface must expose.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -273,7 +273,7 @@
         "If a function calls just one method, does it matter that the object offers two more?",
         "If you lend a stack of cats to a function that pushes dogs onto stacks of animals, what might you pop next?"
       ],
-      "aiNarrative": "Two objects can have quite different origins. If both answer to the method a function needs, the function may be able to work with both. Leo White and Jason Hickey start with a handful of methods. You needn’t declare a common class first.\n\nYou can explicitly narrow an object to a type that promises fewer methods. Another approach leaves room in the function’s type for whatever other methods the object brings. If the function returns the object to you, which methods can you still call? That’s where row polymorphism earns its keep.\n\nWhen methods take and return values, counting methods only gets you so far. Think of a stack you can both read and write. If a stack of cats could do duty as a stack of animals, someone could put a dog in it. The original owner is still expecting a cat.",
+      "aiNarrative": "An object type describes methods. Objects need not come from the same class for a function to use a method they both provide.\n\nExplicit coercion views an object through a type with fewer methods. Row polymorphism can leave room for additional methods in the function’s type. When the object is returned, the two approaches may preserve different type information.\n\nMethod inputs and outputs also affect subtyping. A mutable stack that supports both insertion and removal cannot safely be treated as covariant: otherwise a function could put a dog into a stack whose owner expects cats.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -293,9 +293,9 @@
       ],
       "inspectionQuestions": [
         "When the parent goes on via self, can the child’s override get a turn?",
-        "Two parents supply a display method. Which one gets the job?"
+        "Why can inheritance order affect the result when parents provide methods with the same name?"
       ],
-      "aiNarrative": "A traversal has arrived at a node of a document tree. Time to visit its children. If the parent class already knows the route and a subclass wants to change how one kind of node is handled, must the subclass write the whole walk again?\n\nLeo White and Jason Hickey draw your attention to self. The parent’s method is still running, yet its next call can reach the implementation supplied by the child. That’s open recursion. A virtual method leaves a spot to fill. A private method is for use inside the object.\n\nAn animated shape has to move and to display itself. Mix those behaviors in from different places and mark the source of each method that shares a name. Try reversing the order of inheritance and follow the initializers. The drawing may look just the same. Who draws it may change.",
+      "aiNarrative": "A document-tree example shows how a class can reuse traversal: a parent visits child nodes while a subclass changes how selected nodes are handled.\n\nA call through self in the parent can reach an implementation overridden by the child. This is open recursion. Virtual methods leave an implementation for a subclass; private methods remain internal to the object. Leo White and Jason Hickey contributed to the chapter.\n\nThe graphics example combines movement and display through mixins. When multiple parents provide methods with the same name, inheritance order affects which definition is used; initialization is another part of the design.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -317,7 +317,7 @@
         "If you need every earlier snapshot, which structure can share most of its data across versions?",
         "May two keys considered equal have different hash values?"
       ],
-      "aiNarrative": "Change the record under one name every day. If you need just today’s value, an update in place is handy. Now it’s Friday and you want the table as it looked before Wednesday’s change. Save seven references to one hash table and all seven show you Friday.\n\nA persistent map can make fresh nodes on the path it changes and share the untouched branches with the old map. The keys need an ordering. A comparator witness lets the type checker keep track of which ordering the map uses.\n\nA hash table uses the hash to narrow the search and an equality test to identify a key. Crowded buckets can change the cost. Look again at the book’s timings. One workload makes repeated updates, another saves snapshots. Pick the experiment that resembles your week.",
+      "aiNarrative": "A hash table can update a value in place when only the current result is needed. Keeping several references to the same mutable table does not preserve earlier snapshots.\n\nA persistent map creates new nodes along the updated path while sharing unchanged branches with the previous version. Its keys need an ordering, and a comparator witness helps the type system track that ordering.\n\nA hash table uses hashing and equality to find keys. Equal keys must have equal hash values, and collisions affect cost. The book measures repeated updates and workloads that retain snapshots; results depend on the data and test environment.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -339,7 +339,7 @@
         "What does the declaration of -s lead you to expect if you leave it out?",
         "If a script runs unattended at midnight, who will answer an interactive prompt?"
       ],
-      "aiNarrative": "Start with a command that takes a filename. Where the argument goes, what type it should have and what help to offer the user can all live together in the parameter declaration. A parser can point out a bad argument before the real work begins.\n\nWhen you get to -s, cover up the explanation and read the code. It says optional. The prose below calls the flag required. Following the case where the flag is absent will teach you more here than copying a successful invocation.\n\nSubcommands can separate several jobs as the list of flags grows. Prompts and shell completion serve the person at the terminal. A script running overnight needs a useful error. The authors use MD5 to teach command design. The example gives no grounds for choosing it where collision resistance matters.",
+      "aiNarrative": "Start with a command that takes a filename. Where the argument goes, what type it should have and what help to offer the user can all live together in the parameter declaration. A parser can point out a bad argument before the real work begins.\n\nThe code declares the -s flag optional, although the accompanying prose later calls it required. Under the code’s declaration, the flag may be omitted; the two descriptions disagree.\n\nSubcommands can separate several jobs as the list of flags grows. Prompts and shell completion serve the person at the terminal. A script running overnight needs a useful error. The authors use MD5 to teach command design. The example gives no grounds for choosing it where collision resistance matters.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -361,7 +361,7 @@
         "When a client reads replies very slowly, what can make the echo server pause before reading more?",
         "If the timeout arrives first, how can you tell whether the connection closed?"
       ],
-      "aiNarrative": "Send a line to the echo server and wait for the same words to come back. Now send lines much faster than you read the replies. Soon the server has a mountain of your words to store. The writer needs a way to tell the reader to hold off.\n\nA Deferred lets you plan what to do with a result that hasn’t arrived. Use map to transform the value and bind to start another wait. For an exception raised long after the original call, follow the monitor to see who will hear about it.\n\nIn a race between an HTTP request and a timer, the timer can win without the connection getting the news. The authors send an interrupt to wind up the work. Their account of multicore OCaml looks ahead from a time before OCaml 5 shipped.",
+      "aiNarrative": "An echo server writes received data back to its client. If the client sends quickly but reads slowly, pending output can accumulate. The book’s pushback example pauses further reading until writing has made progress.\n\nA Deferred represents a result that may become available later. Map transforms that result, bind connects subsequent asynchronous work, and an Ivar can receive a value once. A monitor provides a boundary for asynchronous exceptions.\n\nWhen an HTTP request races a timer, the timer winning does not automatically stop the request. The example sends a separate interrupt to clean up the connection. The book’s multicore discussion predates OCaml 5 and is version-specific.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -383,7 +383,7 @@
         "Why is there no room for the positive counterpart of the smallest integer?",
         "The server process is running. Why might the first client still fail to connect?"
       ],
-      "aiNarrative": "Your assertions pass. Try a modest conjecture for the next test. Take any nonzero integer and negate it. Surely the answer is a different number? Give a generator the job of finding trouble and it can come back with Int.min_value.\n\nWrite out both ends of the range. There’s an extra slot on the negative side. In the fixed-width arithmetic here, negating the minimum wraps straight back to the original number. Trust the printed bounds over the duplicated name nearby. For changes in multiline output, an expect test can put two versions side by side.\n\nWith a rate limiter and an echo server, time starts setting the puzzles. A process can be running before its port is ready. Retry until you see a real sign of readiness, but put a deadline on the wait. The loop in the book lacks one.",
+      "aiNarrative": "The chapter compares inline tests, expect tests and property tests. Property tests generate many inputs and can find boundary cases that hand-written examples miss.\n\nOne proposed property says negating a nonzero integer always changes it. In the fixed-width arithmetic shown, the negative range contains one extra value: negating Int.min_value wraps back to itself. A nearby comparison in the prose has a typo; the printed bounds show the intended asymmetry.\n\nThe rate-limiter and echo-server examples also expose timing problems. A running process may not yet have a listening port. Waiting for readiness needs a deadline; the retry loop in the book does not include one.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -402,10 +402,10 @@
         "code generation"
       ],
       "inspectionQuestions": [
-        "Where can you tell a missing field from a field of the wrong type?",
+        "How do Yojson and ATD each help process the organization’s JSON data?",
         "Can a reader expecting standard JSON make sense of the extended tuple notation?"
       ],
-      "aiNarrative": "You’ve fetched a GitHub organization’s details and the field you want is several layers down. Have Yojson turn the text into a tree and use combinators to follow a path through objects and lists. Suppose the string you expected halfway down is a number. Which step will object?\n\nBy the fiftieth encounter with the same format you may be ready to retire that hand-written traversal. Describe the shape in ATD and generate the OCaml types and conversions. Now there’s one place to look when somebody asks to add a field.\n\nBefore you send the result off, compare the extended tuple and variant examples with the book’s assurance about standard JSON output. They don’t agree. A round trip through one library can work perfectly while another reader fails. Check which output mode both ends understand.",
+      "aiNarrative": "The authors parse GitHub organization data into a Yojson tree, then use combinators to extract nested fields. A value with an unexpected type can produce a conversion error.\n\nATD describes the expected data shape and generates OCaml types and converters. This keeps the schema in one place instead of repeating the same traversal throughout the program.\n\nYojson also supports extended tuple and variant notation, which is not necessarily standard JSON. The book separately claims all output is standard JSON, in conflict with those examples. Interchange requires checking the version and output settings.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -427,7 +427,7 @@
         "Who recognizes a comma, and who decides if it belongs there?",
         "How do the lexer’s rules for .5 and 3. differ from strict JSON?"
       ],
-      "aiNarrative": "Take a tiny array with two numbers and put two commas between them. OCamllex recognizes each comma perfectly well. Menhir, expecting a value after the first one, has a question about the second. Now we have an error.\n\nThe lexer typically takes the longest sequence of characters that fits a rule. The grammar can let arrays contain other arrays, building up the nesting with recursion. Inside a quoted string, escapes have rules of their own. Both an unfamiliar character and a misplaced token deserve a useful location in the error message.\n\nThere’s work left in this teaching parser. Unicode is unfinished and the number rules let .5 and 3. through. Put those beside the valid forms 0.5 and 3.0 and you have four useful test cases to keep.",
+      "aiNarrative": "OCamllex recognizes characters as tokens, and Menhir checks how those tokens fit the grammar. A second comma in an array can be recognized by the lexer yet rejected by the parser.\n\nThe lexer generally chooses the longest match. Recursive grammar rules can describe nested arrays and sequences. Content inside a quoted string has a different lexical context from structural separators; error positions help locate failures.\n\nThe parser is a teaching example, not a complete JSON implementation. Unicode handling is unfinished, and its number rules accept .5 and 3., while strict JSON requires forms such as 0.5 and 3.0.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -446,10 +446,10 @@
         "invariants"
       ],
       "inspectionQuestions": [
-        "If the endpoints in a file are reversed, will the generated reader consult the constructor?",
-        "What should a reader do with an old file that predates a new optional field?"
+        "What can happen to an interval invariant if a generated reader bypasses its constructor?",
+        "What conversion code can PPX generate, and why must it still respect data constraints?"
       ],
-      "aiNarrative": "Write a value as an S-expression. Look closely and there are just atoms and lists inside lists. A record containing a variant containing another list fits in quite comfortably. PPX can write much of the code that moves between this form and an OCaml value.\n\nRemember the interval clients couldn’t assemble by hand? Write 8 for the lower bound and 3 for the upper one. If a generated converter goes straight to the private representation it may let you bring home a value you could never have constructed through the public interface.\n\nSometimes you’ll want to check again on the way in and point to the offending line. Now add a field. Omitting it, supplying a default or printing an opaque placeholder all have consequences for the next round trip.",
+      "aiNarrative": "S-expressions represent data with atoms and nested lists. Records, variants and lists can be converted to this form. PPX can generate much of the code for conversion to and from OCaml values.\n\nThe interval module checks endpoints through its constructor. If a generated reader rebuilds the internal representation directly, it can bypass that check and create a value that violates the interval invariant. Deserialization needs to respect the same constraint as ordinary construction.\n\nThe authors also discuss position-aware errors, optional fields, defaults and the opaque attribute. These choices affect how older data is read and whether it can make a round trip; the details depend on the converter and attributes used.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -471,7 +471,7 @@
         "Of the package, library and module names, which one does opam need?",
         "With the dependencies locked, what would you still check about the compiler and platform?"
       ],
-      "aiNarrative": "The same source built yesterday. On a different machine today the editor has drawn a red line under the module name. Leave the source alone for a minute. Which opam switch did you pick? What compiler and packages are in it? Is the editor looking in the same place?\n\nDune knows how to put the libraries, executables and tests in those directories together. A language server brings type information into the editor. Distinguishing the names of packages, libraries and modules helps you decide where to look when a tool complains.\n\nFor the next person to install the package, metadata, continuous integration and lock files can preserve some of those decisions. Check the release procedure against your tools. Take special care with git clean -dxf in the example. It deletes untracked files, including ones Git normally ignores.",
+      "aiNarrative": "Opam manages packages, while switches isolate compiler and dependency environments. Dune organizes builds for libraries, executables and tests. Package, library and module names are distinct; opam uses the package name for installation.\n\nA language server supplies type information to an editor. Metadata, continuous integration and lock files help reproduce dependencies, but the compiler version and target platform still matter.\n\nThe release procedure reflects the tools of the book’s period. Its git clean -dxf example deletes untracked files, including ignored files, so it is not a harmless routine step.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -490,10 +490,10 @@
         "lifetime"
       ],
       "inspectionQuestions": [
-        "If C keeps an address after OCaml finishes its work, who keeps the value alive?",
-        "On a different system, how do you check the argument and return types in the binding?"
+        "Why does an OCaml value’s lifetime matter when C retains an address or callback?",
+        "How do dynamic binding and generated C stubs differ in when they do their work?"
       ],
-      "aiNarrative": "A line appears on a terminal. This time OCaml asked the C library ncurses to help. First you describe the function’s arguments and result with Ctypes. From that moment on there are two accounts of how the function works. The other one is in the C header.\n\nOnce pointers, structures and callbacks enter the picture, agreeing on a name gets you only so far. Suppose C saves an address to use a little later, when nobody on the OCaml side appears interested in the value anymore. Who will keep it alive until the last call?\n\nJeremy Yallop contributed to this chapter. Dynamic binding and generated C stubs do their work at different stages. A working display is a nice start. Before trusting the example on your machine, check the signatures, layout and ownership rules for the library you actually have.",
+      "aiNarrative": "Ctypes describes C arguments, return values, pointers and structures so OCaml can call an external library. The terminal example uses ncurses; its declarations must match the actual C headers and ABI.\n\nIf C keeps a pointer or callback for later use, the corresponding OCaml value must remain valid until its last use. Matching types alone does not settle ownership, layout or responsibility for release.\n\nDynamic binding looks up functions at runtime. Generated C stubs move part of that work into the build. Jeremy Yallop contributed to this chapter; compatibility with a particular local library needs separate verification.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -515,7 +515,7 @@
         "When both an integer and a pointer fit in one machine word, how does the runtime tell them apart?",
         "Why might storing floats change the job of scanning an array?"
       ],
-      "aiNarrative": "An integer, a tuple and a variant look quite distinct in the source. Look at the memory diagrams and the first question changes. Does the value fit right here in a machine word, or are we following a pointer to a block on the heap?\n\nAt the block, read the size and tag in the header. Draw a tuple, an ordinary array and a specialized float array side by side. Some slots may hold an address to follow. Others contain the numbers themselves. Even the last few bytes of a string have a job.\n\nBigarray takes the discussion out to external memory. The diagrams can help you reason about allocation costs. Forcing a conversion with Obj can bypass type checking. These are pictures of the 4.x-era implementation in the book, with details that depend on version and platform.",
+      "aiNarrative": "Integers, tuples and variants have distinct source-level types, and their runtime representations differ too. An integer can fit in a machine word as a tagged immediate; a tuple is reached through a pointer to a heap block.\n\nA block header records its size and tag. Fields in tuples and ordinary arrays may contain pointers to other blocks, while specialized float arrays store floating-point values directly. A variant’s representation also depends on whether it carries data; string layout has to account for length and padding.\n\nBigarray brings external memory into the discussion. Understanding these layouts helps reason about allocation costs, while forcing a conversion with Obj can bypass type checking. The book describes an OCaml 4.x-era implementation; details depend on version and platform.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -537,7 +537,7 @@
         "How does a minor collection find a young value that only an old object points to?",
         "Would a different workload also make in-place updates slower in the example?"
       ],
-      "aiNarrative": "A lot of small objects have a very brief career. In the book’s diagram of the minor heap, moving a pointer makes room for a new arrival. At the boundary it’s time for another collection. Survivors are promoted. The major heap has its own work of marking, sweeping and occasionally compacting.\n\nPut a fresh value into a field of an old object. If that’s the only way to reach the value, how will it survive a collection looking only at young objects? The write barrier helps record just such links. A cheap-looking update has a little extra work to do.\n\nCheck the workload when you compare the timings for mutable and immutable records. The algorithm, too, belongs to a particular runtime. As for an open file, there’s no guarantee that a finalizer will run before the program exits. Close it when you’re done.",
+      "aiNarrative": "In the OCaml 4.x runtime described by the book, small new objects are often allocated in the minor heap. Values surviving a minor collection are promoted to the major heap, which is managed by a separate collection process.\n\nWhen a mutable field of an older object points to a young value, the write barrier helps record that cross-generation reference. A minor collection can then find values still reachable through older objects. In-place updates have costs too.\n\nMutable and immutable record timings depend on workload, object lifetime and runtime version, so one benchmark does not guarantee the same ordering elsewhere. Finalizer timing is unpredictable and does not replace timely resource cleanup.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -557,9 +557,9 @@
       ],
       "inspectionQuestions": [
         "Why might an extra spelling of a polymorphic variant go unnoticed until a distant call?",
-        "What keeps separately compiled modules in agreement about the interface they use?"
+        "Why must separately compiled modules agree on their interfaces?"
       ],
-      "aiNarrative": "The typo is here. The error message points halfway down the file. To a compiler inferring a polymorphic variant, a misspelling can look like one more possibility. Only when somebody tries to use it in a narrower setting does the problem come to light.\n\nAdd an annotation near the mistake and you’ve told the compiler much earlier which values you meant to allow. Follow the diagram. The parser builds a tree from the text, PPX gets a chance to transform extension nodes, then the type checker takes over.\n\nFiles can take that journey separately as long as they agree about their interfaces. A typed tree ties the expressions back to positions in the source. Now when you hover over the offending word in your editor, you know where the hint can come from.",
+      "aiNarrative": "A misspelled polymorphic-variant tag can initially look like another possible case to type inference. An error may surface only when the value reaches a narrower requirement. A nearby annotation can help locate the mismatch sooner.\n\nThe compiler parses source into a syntax tree; PPX may transform extension nodes before type checking. Typed syntax trees retain expression positions and types, which editor tools can use.\n\nModules can be compiled separately, but callers and implementations must agree on interfaces for their types to fit together. These implementation details reflect the compiler version described in the book.",
       "estimatedMinutes": 15,
       "structure": []
     },
@@ -579,9 +579,9 @@
       ],
       "inspectionQuestions": [
         "Would changing the set of constructors change how the backend compiles a match?",
-        "The text favors a small ordinary variant. Where does the table put the lowest time?"
+        "How does the prose’s claim about the small ordinary variant conflict with the lowest time in the table?"
       ],
-      "aiNarrative": "Those neatly aligned branches of a match needn’t be tried one at a time. Follow the Lambda representation down toward the machine and you may find conditional tests or a jump to the right place. Before blaming an expensive sequence of comparisons, check that the sequence exists.\n\nOne path leads to bytecode for an interpreter. The native path continues translating for a particular machine. The authors lay out the assembly, follow calls in a debugger, look for hotspots and bring the OCaml runtime into a C program.\n\nThe gap between polymorphic and integer comparison belongs to a particular experiment. Another table rewards a second look. The prose calls a small ordinary variant fastest. The lowest time in the table goes to a large one. To improve your program, start by timing what it actually spends its day doing.",
+      "aiNarrative": "After type checking, the compiler passes through intermediate representations such as Lambda. A pattern match may become conditional tests or a jump, depending on its constructors and compiler; generated code or assembly shows the actual result.\n\nThe runtime interprets bytecode, while the native backend generates code for a target machine. The book also uses debugging and profiling tools to examine calls and costs, and shows the OCaml runtime embedded in a C program.\n\nOne benchmark table conflicts with its accompanying prose: the text calls a small ordinary variant fastest, while the lowest table time belongs to a large ordinary variant. Measurements also depend on workload and environment, so the example does not establish a general ranking.",
       "estimatedMinutes": 15,
       "structure": []
     }

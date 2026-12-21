@@ -1,0 +1,452 @@
+{
+  "zh-Hans": {
+    "23": {
+      "chapterTitle": "第15章 · 处理事件，鼠标离开橙条之后",
+      "keySentences": [
+        "阻止事件继续传播和取消浏览器的默认动作各管一件事。",
+        "要撤掉监听，得认得注册时用的那个函数。",
+        "输入法可以用好几次按键组成一个字，读文字要看输入后的内容。"
+      ],
+      "keywords": [
+        "事件冒泡",
+        "目标元素",
+        "拖动",
+        "防抖",
+        "节流"
+      ],
+      "inspectionQuestions": [
+        "手移出橙条，程序为什么还知道该把它拉多宽？",
+        "同样一串不停的动作，哪种计时办法会一直等下去？"
+      ],
+      "aiNarrative": "橙条宽60像素，高才20。捏住它往右拉，手稍偏一点就出了界。要是只让这根窄条听发生在自己身上的鼠标移动，接下来该怎么拉？\n\n按下鼠标主按钮时，橙条记住横坐标，后面的移动交给窗口听。每次用新旧坐标之差调整宽度，最窄留10像素。再有移动传来，发现鼠标主按钮已松开，就可以撤掉这份差事。哪一键引发这次事件，和现在还按着哪几键，是两个问题。\n\n按钮放在段落里，点击后事件可以先由按钮处理，再向外传给段落。阻止事件继续传播，和取消浏览器原本会做的事，是两个不同操作。\n\n事情来得太勤也麻烦。打字时，每敲一下就撤掉上次的预约，停够500毫秒才办事。要报告鼠标的位置，这么等可能一路都没话说。改成250毫秒里只约一次，到时把最近的位置报上去。手还在动，听的人也不至于等到最后才知道它去了哪儿。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "28": {
+      "chapterTitle": "第18章 · HTTP与表单，留言里有两个问号",
+      "keySentences": [
+        "按书中的表单写法，改用POST后字段可以放进请求正文。",
+        "拿到404响应与压根没收到响应要分开处理。",
+        "选区两端重合，插入新字就不用删掉已有的文字。"
+      ],
+      "keywords": [
+        "查询字符串",
+        "编码",
+        "响应状态",
+        "选区",
+        "本地存储"
+      ],
+      "inspectionQuestions": [
+        "Jean写的Yes?进了网址，怎么只剩一个看得见的问号？",
+        "重新打开笔记，除了每篇的内容还得保存什么？"
+      ],
+      "aiNarrative": "Jean的留言只有Yes?，写进地址却有点麻烦。路径后面已经有个问号，告诉人查询从这里开始。留言末尾的问号若也原样站在那里，读起来难免混淆。表单把后一个写成%3F，等取回内容，Jean的语气还在。\n\n用 fetch 请求资源时，即使服务器回答 404，也可能正常收到一个响应对象；程序仍要检查状态。网络传输失败是另一类情况。读取响应正文或将它解析为 JSON 也需要等待，而且可能失败。\n\n文本框里的小把戏也有意思。法老的名字Khasekhemwy太难拼，示例干脆留了个F2键。选中几个字，按一下，两头原有的字照旧，中间改成法老的名字，光标停在新名字后头。\n\n到了笔记本，麻烦从光标停在哪儿变成了上次读到哪一篇。头一回打开，购物单里有胡萝卜和葡萄干。以后再来，程序要能把人带回先前选中的那篇，存成文字时就得连笔记和篇名的选择一起记下。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "31": {
+      "chapterTitle": "第20章 · Node.js，找不到文件算成功吗",
+      "keySentences": [
+        "本章示例用Node.js 18或以上版本，在浏览器外运行。",
+        "读取文件不指定编码，拿到的是装着字节的Buffer。",
+        "幂等性看重复请求的预期效果，不要求每回给出同样的回答。"
+      ],
+      "keywords": [
+        "Node.js",
+        "命令行参数",
+        "字节",
+        "数据流",
+        "幂等性"
+      ],
+      "inspectionQuestions": [
+        "用户只给了一个单词，为什么要到参数数组的下标2去找？",
+        "同一份文件已经不在了，为什么有时回404，有时却回204？"
+      ],
+      "aiNarrative": "把JavaScript这个词倒着写，终端里出现tpircSavaJ。找这个词还真费了一点周折。用户只给了一个参数，排在数组最前面的两个位置却已经有人占了，一个留给运行程序，一个留给脚本。\n\n读取文件时指定 utf8，可以直接得到文本；不指定编码则可能拿到表示字节的 Buffer。Node.js 提供文件和进程接口，却没有浏览器页面的 document。\n\n换个例子，给服务器送一声问候，回来的全是大写字母。来的文字可以一块一块读，回话也能分着写。轮到送文件，光看这头把东西接了过去还不够，写入的那一头也得顺利做完。\n\n书中那个文件起先不存在，后来有了内容，读得出来，删掉以后再读又是404。若这时再请它删一回呢？这份程序会回204。想读的人空手而归，想让文件不在的人却已经如愿。原来同样一句“找不到”，还得看人家是来做什么的。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "第13章 · 浏览器，同一张主页写两遍",
+      "keySentences": [
+        "网址把所用协议、要联系的服务器和路径写在一起。",
+        "文档的名字和正文的大标题各有位置。",
+        "HTML允许省掉某些标签，外部脚本的结束标签仍得留着。"
+      ],
+      "keywords": [
+        "万维网",
+        "网址",
+        "HTML",
+        "属性",
+        "文档结构"
+      ],
+      "inspectionQuestions": [
+        "第二段末尾只有here带下划线，整条目标地址藏到哪儿了？",
+        "少了几处收尾的标签，浏览器凭什么还认得两个段落？"
+      ],
+      "aiNarrative": "先看主页的样子。大字标题下面两段话，第二段快结束时，here这个词底下有一条线。点它可以去别处。可把页面上所有的字读一遍，也没读到要去的地址。\n\n把写法跟画面摆到一块就找到了。地址写在链接的属性里，夹在起止标签之间的才是要显示的词。页面还有个名字，放在文档头部。就算它和那行大字一模一样，改动一个也不会替你改好另一个。读者在浏览器标签上看见的是前者。\n\n紧接着，这张主页又写了一遍。这次看着缺东少西，连段落到哪里结束都不处处写明了。浏览器按HTML的规矩，见到下一段开头便知道前一段可以收住。浏览器一边解析一边构造文档树，即使源码省略了某些可省略的标签，段落等节点也有自己的位置。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "23": {
+      "chapterTitle": "Chapter 15 · Handling Events Beyond the Orange Bar",
+      "keySentences": [
+        "Stopping propagation and canceling a default action have different effects.",
+        "Removing a listener requires the function originally registered.",
+        "An input method can compose one character from several keystrokes. The input content reflects the resulting text after the event."
+      ],
+      "keywords": [
+        "event bubbling",
+        "event target",
+        "dragging",
+        "debouncing",
+        "throttling"
+      ],
+      "inspectionQuestions": [
+        "Once the pointer leaves the bar, how does the program know how wide to make it?",
+        "With a steady stream of events, which timing strategy might keep waiting forever?"
+      ],
+      "aiNarrative": "The orange bar is 60 pixels wide and only 20 high. Grab it and drag to the right. The tiniest detour can take you outside it. What good is a bar that listens for movement only on its own narrow patch?\n\nWhen the main button goes down, the bar remembers the horizontal coordinate and leaves the window to listen for movement. The difference between positions changes the width, down to a minimum of 10 pixels. On a later move the listener can retire if the button is up. Which button caused an event and which buttons are still down are separate questions.\n\nWhen a button sits inside a paragraph, a click can be handled by the button and then bubble up to the paragraph. Stopping that propagation and cancelling the browser’s default action are different operations.\n\nToo many events can be a nuisance too. For typing, cancel each pending appointment and act after 500 milliseconds of quiet. For reporting pointer positions, that could mean silence the entire trip. Schedule just one report in a 250-millisecond stretch and use the latest position when it’s due. We hear where the pointer is while the hand is still moving.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "28": {
+      "chapterTitle": "Chapter 18 · HTTP and Forms. Two Question Marks in One Message",
+      "keySentences": [
+        "Using POST in the example lets the fields travel in the request body.",
+        "Receiving a 404 response differs from getting no response at all.",
+        "With the ends of a selection together, inserting text leaves every old character in place."
+      ],
+      "keywords": [
+        "query string",
+        "encoding",
+        "response status",
+        "selection",
+        "local storage"
+      ],
+      "inspectionQuestions": [
+        "When Jean writes “Yes?” why is only one question mark visible in the address?",
+        "What must we save besides the contents to reopen the right note?"
+      ],
+      "aiNarrative": "All Jean has to say is “Yes?” Putting it in an address takes a little care. A question mark already follows the path to tell us where the query begins. Seeing another one at the end of the message could be confusing. The form writes the second as %3F. When we read the message back, Jean’s tone is intact.\n\nA fetch request can receive a response even when the server returns 404, so the program still needs to check the status. A network failure is a different case. Reading the body or parsing it as JSON also takes time and can fail.\n\nThere’s a lovely trick in the text field too. The pharaoh Khasekhemwy has such a taxing name that the example gives him the F2 key. Select a few letters and press it. The text on either side stays intact, the pharaoh takes the middle, and the cursor lands just after his name.\n\nWith the notebook the question becomes which page we left open. On a first visit the shopping list has carrots and raisins. To bring us back to the right note on later visits, the program saves both the notes and the choice of title as text.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "31": {
+      "chapterTitle": "Chapter 20 · Node.js and the Success of a Missing File",
+      "keySentences": [
+        "These examples run outside the browser on Node.js 18 or later.",
+        "Reading a file without specifying an encoding gives us a Buffer holding bytes.",
+        "Idempotence concerns the intended effect of repeating a request, which can survive a change of answer."
+      ],
+      "keywords": [
+        "Node.js",
+        "command-line arguments",
+        "bytes",
+        "stream",
+        "idempotence"
+      ],
+      "inspectionQuestions": [
+        "If the user supplied just one word, why look at index 2 for it?",
+        "How can the same missing file earn a 404 and a 204?"
+      ],
+      "aiNarrative": "Spell JavaScript backward and the terminal says tpircSavaJ. Finding the word in the first place takes a little explanation. The user supplied just one argument, but the first two places in the array are already taken. One belongs to the program running the script, the other to the script itself.\n\nReading a file with utf8 specified yields text; without an encoding, the result can be a Buffer of bytes. Node.js provides file and process interfaces, but not a browser page’s document.\n\nSend a greeting to the server in another example and it comes back in capital letters. The message can arrive in pieces and the answer can go out in pieces too. When the destination is a file, accepting data at one end is only part of the job. Writing at the other end must finish successfully.\n\nThe file in the demonstration starts out missing. Then it has contents we can read. After deletion a read gets 404 again. Ask to delete it once more and this program replies 204. The reader went away empty-handed, but the person who wanted the file gone already got their wish.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "Chapter 13 · JavaScript and the Browser. One Home Page Written Twice",
+      "keySentences": [
+        "A URL brings together a protocol, a server to contact, and a path.",
+        "The document title and the heading in the body have separate homes.",
+        "HTML permits some tags to be omitted, though an external script still needs its closing tag."
+      ],
+      "keywords": [
+        "World Wide Web",
+        "URL",
+        "HTML",
+        "attribute",
+        "document structure"
+      ],
+      "inspectionQuestions": [
+        "If only “here” is underlined near the end of the second paragraph, where did the entire address go?",
+        "How does the browser still find two paragraphs with closing tags missing?"
+      ],
+      "aiNarrative": "Look at the home page first. There’s a large heading and two paragraphs. Near the end of the second, the word “here” has a line under it. Click and you can go somewhere else. Read every word on the page and you still haven’t read the address.\n\nPut the markup beside the picture and there it is. The address lives in an attribute of the link. The word on display sits between the tags. The page also has a name tucked away in its head. Even if it matches the big heading exactly, changing one leaves the other alone. The browser tab gets the first one.\n\nThen the same page turns up again, looking remarkably threadbare. Even the ends of paragraphs go unmarked. Under the rules of HTML, starting the next paragraph can close the previous one. As it parses the markup, the browser builds a document tree: nodes such as paragraphs have their places even when some optional tags were omitted from the markup.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "23": {
+      "chapterTitle": "第15章 · イベント処理、オレンジ色の棒をはみ出しても",
+      "keySentences": [
+        "伝播を止めることと既定の動作を取り消すことは別だ。",
+        "登録を外すには、登録時に渡したその関数が要る。",
+        "何度かキーを押して一字を作る入力もあるので、文字は入力後の内容で確かめる。"
+      ],
+      "keywords": [
+        "バブリング",
+        "イベントの発生元",
+        "ドラッグ",
+        "デバウンス",
+        "スロットリング"
+      ],
+      "inspectionQuestions": [
+        "ポインターが棒の外へ出ても、どれだけ幅を広げるかわかるのはなぜか？",
+        "動きが続く限りいつまでも待ちそうなのはどちらの計り方か？"
+      ],
+      "aiNarrative": "オレンジ色の棒は幅60ピクセル、高さはたった20。つかんで右へ引っ張ると、手が少しそれただけでもう外だ。棒の上でしか動きを拾えなかったら、その先はどうやって引っ張るのだろう。\n\n主ボタンを押したときに横の位置を覚えて、後の動きはウィンドウで拾う。前の位置との差で幅を変え、いちばん細くても10ピクセルは残す。次に動いたときボタンが離れていたら、もう追いかけなくていい。今の出来事を起こしたボタンと、まだ押されているボタンとは別の問いだ。\n\n段落の中にボタンがあると、クリックはまずボタンで処理され、その後、段落へ伝わることがある。イベントの伝播を止めることと、ブラウザーの既定の動作を取り消すことは別の操作だ。\n\n頻繁に来すぎても困る。文字を打つときは一回ごとに前の予約を取り消し、500ミリ秒静かになるのを待つ。これではマウスの位置を知らせたいとき、道中ずっと音沙汰がない。250ミリ秒の間に一度だけ予約し、時刻が来たら最新の位置を知らせれば、手が動く間も便りが届く。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "28": {
+      "chapterTitle": "第18章 · HTTPとフォーム、メッセージの二つの疑問符",
+      "keySentences": [
+        "このフォームをPOSTに替えると、各欄の値はリクエストの本文に入る。",
+        "404の返事が届くのと、返事自体が得られないのとは区別したい。",
+        "選択範囲の両端が重なっていれば、もとの字を消さずに挿入できる。"
+      ],
+      "keywords": [
+        "クエリ文字列",
+        "符号化",
+        "応答ステータス",
+        "選択範囲",
+        "ローカルストレージ"
+      ],
+      "inspectionQuestions": [
+        "Jeanの書いたYes?をアドレスに入れると、見える疑問符はなぜ一つだけか？",
+        "同じメモを開き直すには、本文のほかに何を保存する必要があるか？"
+      ],
+      "aiNarrative": "Jeanのひと言はYes?だけ。これをアドレスに書くのがちょっと厄介だ。パスの後ろには、ここからが問い合わせの中身だと知らせる疑問符がもう一つある。ひと言の末尾にもそのまま置くとまぎらわしい。フォームは後者を%3Fと書いてくれる。中身を読み直せば、Jeanの口調もちゃんと戻る。\n\nfetch では、サーバーが404を返した場合も応答オブジェクトを受け取れることがある。そのため状態の確認が要る。通信そのものの失敗は別だ。本文の読み取りや JSON への解析にも待ち時間があり、失敗することがある。\n\n入力欄にも楽しい工夫がある。ファラオの名Khasekhemwyがあんまりつづりにくいので、例ではF2キーを一つ割り当てた。何文字か選んで押すと、前後はそのままで真ん中が王様の名に替わり、カーソルは新しい名前の末尾に落ち着く。\n\nメモ帳に移ると、どこにカーソルを置いたかより、どのページを開いていたかが気になる。初回の買い物リストはニンジンと干しブドウ。次から前に選んだメモへ戻れるよう、文字列にして保存するときには各メモと一緒に選択中の題名も入れておく。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "31": {
+      "chapterTitle": "第20章 · Node.js、ファイルが見つからなくて成功する話",
+      "keySentences": [
+        "この章ではNode.js 18以降でブラウザーの外での実行を試す。",
+        "文字コードを指定せずにファイルを読むと、バイトの入ったBufferが届く。",
+        "冪等性で問うのは繰り返したときの意図した効果で、返事は毎回同じでなくてもよい。"
+      ],
+      "keywords": [
+        "Node.js",
+        "コマンドライン引数",
+        "バイト",
+        "ストリーム",
+        "冪等性"
+      ],
+      "inspectionQuestions": [
+        "利用者が渡したのは一語だけなのに、引数の配列の添字2を探すのはなぜか？",
+        "同じファイルがないのに、どうして返事が404になったり204になったりするのか？"
+      ],
+      "aiNarrative": "JavaScriptという単語を逆から書くと端末にtpircSavaJと出る。そもそも渡した単語を見つけるのに一つ説明が要る。使う人が渡した引数は一個きりなのに、配列の先頭から二席はすでに埋まっている。一席は実行するプログラム、もう一席はスクリプト自身のものだ。\n\nファイルを読むときに utf8 を指定すれば文字列が得られる。文字コードを指定しなければ、バイト列の Buffer を受け取る場合もある。Node.js にはファイルやプロセスを扱う機能があるが、ブラウザーのページの document はない。\n\n別の例でサーバーに挨拶すると、全部大文字になって返ってくる。届く言葉を少しずつ読み、返事も小分けに書ける。ファイルに届けるときには、こちら側が受け取っただけではまだ安心できない。書き込む側の仕事まで無事に済んでほしい。\n\n本のファイルは初めは存在せず、途中は中身が読めて、消した後また読みに行くと404だ。ここでもう一度消してほしいと頼むと、このプログラムは204と返す。読みたかった人は手ぶらで帰ったが、消えてほしかった人の望みはもうかなっている。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "第13章 · ブラウザー、同じホームページを二度書く",
+      "keySentences": [
+        "URLにはプロトコル、接続先のサーバー、パスが収まる。",
+        "文書の名前と本文の大見出しには別々の場所がある。",
+        "HTMLでは省けるタグもあるが、外部スクリプトにも終了タグが要る。"
+      ],
+      "keywords": [
+        "ウェブ",
+        "URL",
+        "HTML",
+        "属性",
+        "文書構造"
+      ],
+      "inspectionQuestions": [
+        "二段落目の終わり近くで下線があるのはhereだけだ。行き先の長い番地はどこにあるか？",
+        "段落を閉じるタグを省いても、どうして二段落だとわかるのか？"
+      ],
+      "aiNarrative": "まずホームページの出来上がりを眺めてみよう。大きな見出しの下に二段落。二つ目の終わり近くで、hereの下に線が引いてある。押すとよそへ行ける。けれど、画面の文字を全部読んでみても、どこに行くのか番地は書いてない。\n\n書き方と並べてみたら見つかった。番地はリンクの属性の中、開始タグと終了タグに挟まれた単語だけが表に出ている。文書の頭にはページの名前もある。大見出しと一字一句同じでも、片方を直してももう一方は変わらない。タブに出るのは文書の名前のほうだ。\n\nすぐ後でもう一度、同じページが登場する。今度はずいぶん省略が多く、段落の終わりもいちいち記していない。次の段落が始まれば、前を閉じてよいとHTMLの決まりからわかる。ブラウザーは解析しながら文書ツリーを構築する。省略可能なタグを記さなくても、段落などのノードはツリーの中に置かれる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "23": {
+      "chapterTitle": "15장 · 이벤트 처리, 주황색 막대를 벗어나도",
+      "keySentences": [
+        "이벤트 전파를 막는 일과 기본 동작을 취소하는 일은 별개다.",
+        "등록을 풀려면 등록할 때 건넨 바로 그 함수가 있어야 한다.",
+        "여러 번 눌러 한 글자를 짓기도 하니 입력된 글은 입력 뒤의 내용을 본다."
+      ],
+      "keywords": [
+        "이벤트 버블링",
+        "이벤트 대상",
+        "드래그",
+        "디바운싱",
+        "스로틀링"
+      ],
+      "inspectionQuestions": [
+        "포인터가 막대 밖에 있어도 얼마나 늘릴지 어떻게 알까?",
+        "쉴 새 없이 움직이면 한없이 기다리게 될지도 모르는 건 어느 쪽일까?"
+      ],
+      "aiNarrative": "주황색 막대는 너비 60픽셀에 높이는 겨우 20이다. 잡고 오른쪽으로 당겨 보자. 손이 조금만 빗나가도 벌써 밖이다. 겨우 그 좁은 막대 위에서만 움직임을 살핀다면 그다음은 어떻게 당길까?\n\n기본 단추를 누르는 순간 가로 위치를 기억하고 이후에는 창 전체에서 움직임을 살핀다. 앞뒤 좌표 차이로 너비를 바꾸되 아무리 좁혀도 10픽셀은 둔다. 다음 움직임이 왔는데 단추가 이미 올라갔으면 더 따라다닐 필요가 없다. 어느 단추가 이번 일을 일으켰나, 지금은 어느 단추가 눌려 있나. 두 질문이 다르다.\n\n문단 안에 버튼이 있으면 클릭을 버튼에서 처리한 뒤 문단으로 전파할 수 있다. 이벤트가 더 퍼지지 않게 막는 것과 브라우저의 기본 동작을 취소하는 것은 서로 다른 일이다.\n\n너무 자주 와도 탈이다. 타자를 칠 때는 한 글자마다 앞선 예약을 지우고 500밀리초 조용해진 뒤에야 일을 본다. 마우스 위치를 알리면서 그렇게 기다리면 가는 내내 소식이 없을지도 모른다. 250밀리초 동안 한 번만 예약하고 때가 되면 가장 최근 위치를 알리자. 아직 손이 움직이는 동안에도 소식이 온다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "28": {
+      "chapterTitle": "18장 · HTTP와 폼, 짧은 쪽지에 든 물음표 둘",
+      "keySentences": [
+        "책의 폼을 POST 방식으로 바꾸면 각 항목을 요청 본문에 실을 수 있다.",
+        "404 응답을 받은 일과 응답이 오지 않은 일은 구분해야 한다.",
+        "선택 영역의 두 끝이 같으면 한 글자도 지우지 않고 끼워 넣는다."
+      ],
+      "keywords": [
+        "쿼리 문자열",
+        "인코딩",
+        "응답 상태",
+        "선택 영역",
+        "로컬 저장소"
+      ],
+      "inspectionQuestions": [
+        "Jean이 쓴 Yes?를 주소에 넣었더니 물음표가 왜 하나만 보일까?",
+        "메모를 다시 펼칠 때 내용 말고 무엇을 더 저장해 둬야 할까?"
+      ],
+      "aiNarrative": "Jean이 쓴 건 Yes? 한마디다. 이걸 주소에 써넣으려니 조금 까다롭다. 경로 뒤에는 여기부터 쿼리 문자열이 시작된다고 알려 주는 물음표가 벌써 있다. 쪽지 끝에도 물음표를 그대로 두면 헷갈릴 만하다. 폼은 두 번째 물음표를 %3F로 적어 준다. 내용을 도로 읽으면 Jean의 말투도 살아난다.\n\nfetch는 서버가 404를 돌려줘도 응답 객체를 받을 수 있으므로 상태를 따로 확인해야 한다. 네트워크 통신 자체의 실패는 다른 경우다. 응답 본문을 읽거나 JSON으로 파싱하는 작업도 기다려야 하며 실패할 수 있다.\n\n글을 쓰는 칸에 재미난 재주도 하나 달았다. 파라오의 이름 Khasekhemwy가 하도 쓰기 어려워 예제에서는 F2 키를 하나 내줬다. 몇 자를 골라 두고 누르면 앞뒤 글자는 그대로, 한가운데만 파라오 이름이 된다. 커서는 새 이름 바로 뒤에 멈춘다.\n\n수첩에선 커서가 어디 있었느냐보다 어느 메모를 펴 뒀느냐가 궁금해진다. 맨 처음 장 볼 목록에는 당근과 건포도가 있다. 다음에는 지난번에 고른 메모로 돌아오게 하려면 글로 바꿔 저장할 때 메모들과 함께 어느 제목을 골랐는지도 적어야 한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "31": {
+      "chapterTitle": "20장 · Node.js, 파일을 못 찾으면 성공일까",
+      "keySentences": [
+        "이 장은 Node.js 18 이상에서 브라우저 밖으로 나가 본다.",
+        "인코딩을 따로 정하지 않고 파일을 읽으면 바이트를 담은 Buffer가 온다.",
+        "멱등성은 요청을 되풀이했을 때 의도한 효과에 관한 성질이라 매번 답까지 같아야 하지는 않는다."
+      ],
+      "keywords": [
+        "Node.js",
+        "명령줄 인수",
+        "바이트",
+        "스트림",
+        "멱등성"
+      ],
+      "inspectionQuestions": [
+        "사용자는 단어 하나를 줬는데 어째서 인수 배열의 인덱스 2에서 찾아야 할까?",
+        "같은 파일이 없는데 언제는 404, 언제는 204로 답하는 이유는 뭘까?"
+      ],
+      "aiNarrative": "JavaScript를 거꾸로 썼더니 터미널에 tpircSavaJ가 찍힌다. 처음부터 이 단어를 찾아내는 데 설명이 조금 든다. 쓰는 사람이 인수라고 준 건 딱 하나인데 배열 앞 두 자리는 벌써 임자가 있다. 하나는 실행하는 프로그램, 다른 하나는 스크립트 자신의 자리다.\n\n파일을 읽을 때 utf8을 지정하면 문자열을 얻는다. 인코딩을 지정하지 않으면 바이트를 담은 Buffer를 받을 수 있다. Node.js에는 파일과 프로세스를 다루는 기능이 있지만 브라우저 페이지의 document는 없다.\n\n다른 예에서 서버에 인사말을 보냈더니 몽땅 대문자로 돌아온다. 오는 말을 조금씩 읽어도 되고 답도 나눠서 쓸 수 있다. 파일에 글을 보낼 때는 이쪽 끝에서 받아들였다고 일이 다 된 게 아니다. 저쪽 끝에서 쓰는 일도 무사히 마쳐야 한다.\n\n책에 나온 파일은 처음에는 없었다. 그러다 내용이 생겨서 읽을 수 있었고 지운 다음 읽으니 다시 404다. 이때 한 번 더 지워 달라고 하면 어떨까? 여기 나온 프로그램은 204라고 답한다. 읽고 싶었던 사람은 빈손으로 돌아갔지만 파일이 없어지길 바란 사람은 이미 소원대로 됐다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "13장 · 브라우저, 같은 홈페이지를 두 번 쓰다",
+      "keySentences": [
+        "URL에는 통신 규약, 찾아갈 서버, 경로가 한데 들어간다.",
+        "문서의 이름과 본문에 나온 큰 제목은 제자리가 따로 있다.",
+        "HTML에 생략할 수 있는 태그가 있어도 외부 스크립트의 닫는 태그는 필요하다."
+      ],
+      "keywords": [
+        "월드 와이드 웹",
+        "주소",
+        "HTML",
+        "속성",
+        "문서 구조"
+      ],
+      "inspectionQuestions": [
+        "둘째 단락 끝에 here만 밑줄이 쳐져 있는데 긴 목적지 주소는 어디 갔을까?",
+        "닫는 태그를 빠뜨린 곳이 있어도 브라우저는 어떻게 두 단락을 알아볼까?"
+      ],
+      "aiNarrative": "먼저 완성된 홈페이지를 보자. 굵직한 제목 아래 두 단락이 있다. 둘째 단락이 끝날 무렵 here라는 단어에 밑줄이 쳐져 있다. 누르면 딴 데로 간다. 그런데 눈앞에 있는 글을 모조리 소리 내 읽어도 어디로 가는지 주소 한 줄 나오지 않는다.\n\n써 둔 글과 화면을 나란히 놓으니 찾았다. 주소는 링크의 속성에 들어 있고 여는 태그와 닫는 태그 사이에 든 단어만 겉으로 보인다. 문서 머리에는 이 페이지에 붙인 이름도 있다. 큰 제목과 토씨 하나 다르지 않아도 하나를 고친다고 다른 쪽이 따라 바뀌지는 않는다. 탭에서 보는 건 문서 이름이다.\n\n바로 뒤에 같은 페이지를 한 번 더 썼다. 이번엔 휑하니 빠진 데가 많다. 단락이 어디서 끝나는지도 일일이 쓰지 않았다. HTML 문법에 따라 다음 단락을 여는 걸 보고 앞 단락을 닫을 수 있다. 브라우저는 해석하면서 문서 트리를 만든다. 생략할 수 있는 태그를 쓰지 않아도 단락 같은 노드는 트리 안에 자리를 잡는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "23": {
+      "chapterTitle": "अध्याय 15 · इवेंट, नारंगी पट्टी से बाहर भी",
+      "keySentences": [
+        "इवेंट को आगे जाने से रोकना और ब्राउज़र की तय क्रिया रोकना दो अलग काम हैं।",
+        "सुनना बंद करने के लिए शुरू में दिया हुआ वही फ़ंक्शन चाहिए।",
+        "इनपुट विधि कई कुंजी दबाने पर एक अक्षर बना सकती है। इवेंट के बाद दर्ज पाठ में बना हुआ अक्षर दिखाई देता है।"
+      ],
+      "keywords": [
+        "इवेंट बबलिंग",
+        "लक्ष्य",
+        "खींचना",
+        "डीबाउंसिंग",
+        "थ्रॉटलिंग"
+      ],
+      "inspectionQuestions": [
+        "पॉइंटर पट्टी से बाहर निकल गया तब भी चौड़ाई कितनी बढ़ानी है कैसे पता चला?",
+        "लगातार हलचल हो तो कौन सा तरीक़ा शायद इंतज़ार ही करता रह जाए?"
+      ],
+      "aiNarrative": "नारंगी पट्टी 60 पिक्सेल चौड़ी है और ऊँचाई बस 20 है। दाईं ओर खींचते हुए हाथ ज़रा सा बहका और पट्टी से बाहर निकल गए। सिर्फ़ उसी छोटी जगह की हलचल सुनी तो आगे कैसे खींचेंगे?\n\nमुख्य बटन दबते ही पट्टी आड़ी दिशा का स्थान याद रखती है। आगे की हलचल पूरी खिड़की सुनती है। नए और पुराने स्थान का अंतर चौड़ाई बदलता है। कम से कम 10 पिक्सेल छोड़ते हैं। अगली हलचल पर दिखा कि बटन उठ गया तो अब सुनना बंद कर सकते हैं। किस बटन से यह घटना हुई और अब कौन से बटन दबे हैं, ये अलग सवाल हैं।\n\nअनुच्छेद के अंदर बटन हो तो क्लिक पहले बटन संभाल सकता है और फिर घटना अनुच्छेद तक पहुँच सकती है। घटना को आगे जाने से रोकना और ब्राउज़र का तयशुदा काम रद्द करना दो अलग काम हैं।\n\nबहुत ख़बरें भी मुश्किल हैं। टाइप करते वक़्त हर बार पिछली बारी रद्द करें और 500 मिलीसेकंड चुप्पी होने पर काम करें। माउस की जगह ऐसे बताएँ तो शायद पूरी राह कोई ख़बर न हो। 250 मिलीसेकंड में बस एक बार समय तय करें और तब सबसे ताज़ा जगह बताएँ। हाथ अभी चल रहा है और ख़बर भी मिल गई।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "28": {
+      "chapterTitle": "अध्याय 18 · HTTP और फ़ॉर्म, एक संदेश में दो सवालिया निशान",
+      "keySentences": [
+        "इस फ़ॉर्म में POST चुनें तो ख़ानों की जानकारी अनुरोध के मुख्य भाग में जा सकती है।",
+        "404 का जवाब मिलने और कोई जवाब न मिलने में अंतर है।",
+        "चयन के सिरे साथ हों तो पुराना अक्षर मिटाए बिना नया पाठ जोड़ सकते हैं।"
+      ],
+      "keywords": [
+        "क्वेरी स्ट्रिंग",
+        "एन्कोडिंग",
+        "जवाब की स्थिति",
+        "चयन",
+        "स्थानीय भंडार"
+      ],
+      "inspectionQuestions": [
+        "Jean के Yes? को पते में लिखने पर एक ही सवालिया निशान क्यों दिखता है?",
+        "पुराना नोट फिर खोलने के लिए उसके पाठ के साथ क्या सहेजना पड़ेगा?"
+      ],
+      "aiNarrative": "Jean ने कुल इतना लिखा, Yes? पते में लिखने में थोड़ी मुश्किल है। रास्ते के बाद पहले से सवालिया निशान मौजूद है जो बताता है कि यहाँ से क्वेरी शुरू हुई। संदेश के अंत में भी वही निशान छोड़ दें तो आँख धोखा खा सकती है। फ़ॉर्म दूसरे निशान को %3F लिख देता है। बात वापस पढ़ें तो Jean का लहजा बरक़रार है।\n\nfetch से सर्वर का 404 जवाब भी एक response ऑब्जेक्ट के रूप में मिल सकता है, इसलिए स्थिति जाँचनी पड़ती है। नेटवर्क का खुद विफल होना अलग बात है। जवाब का मुख्य भाग पढ़ने या उसे JSON में बदलने के लिए भी इंतज़ार करना पड़ता है और वह काम असफल हो सकता है।\n\nलिखने के ख़ाने में भी एक मज़ेदार सुविधा है। मिस्र के राजा Khasekhemwy का नाम लिखना इतना कठिन है कि उदाहरण में उनके लिए F2 कुंजी अलग रखी है। कुछ अक्षर चुनकर दबाएँ, दोनों तरफ़ का पाठ सलामत और बीच में राजा। कर्सर नाम के ठीक बाद रुकेगा।\n\nकॉपी में पहुँचकर सवाल बदलता है। कर्सर की जगह से ज़्यादा दिलचस्प है कि कौन सा पन्ना खुला था। पहली बार ख़रीदारी की पर्ची में गाजर और किशमिश हैं। अगली बार पिछले नोट पर लौटने के लिए सब नोटों को पाठ बनाकर रखते समय चुना हुआ शीर्षक भी साथ लिखना होगा।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "31": {
+      "chapterTitle": "अध्याय 20 · Node.js, फ़ाइल नहीं मिली तो काम बन गया?",
+      "keySentences": [
+        "ये उदाहरण ब्राउज़र से बाहर Node.js 18 या बाद के संस्करण के लिए हैं।",
+        "एन्कोडिंग बताए बिना फ़ाइल पढ़ें तो बाइट वाला Buffer मिलता है।",
+        "इडेम्पोटेंस में अनुरोध दोहराने का अपेक्षित असर देखते हैं, हर बार एक जैसा जवाब आना ज़रूरी नहीं।"
+      ],
+      "keywords": [
+        "Node.js",
+        "कमांड लाइन के आर्ग्युमेंट",
+        "बाइट",
+        "स्ट्रीम",
+        "इडेम्पोटेंस"
+      ],
+      "inspectionQuestions": [
+        "दिया एक ही शब्द था तो आर्ग्युमेंट के ऐरे में इंडेक्स 2 क्यों देखेंगे?",
+        "एक ही फ़ाइल नहीं है तो कभी 404 और कभी 204 क्यों?"
+      ],
+      "aiNarrative": "JavaScript को उलटा लिखें तो टर्मिनल पर tpircSavaJ दिखता है। पहले तो यह समझ लें कि शब्द मिला कहाँ। उपयोग करने वाले ने एक ही आर्ग्युमेंट दिया था मगर ऐरे की पहली दो सीटें पहले से भरी थीं। एक चलाने वाले प्रोग्राम की, दूसरी ख़ुद स्क्रिप्ट की।\n\nफ़ाइल पढ़ते समय utf8 बताएँ तो पाठ मिलता है। एन्कोडिंग न बताएँ तो बाइटों वाला Buffer मिल सकता है। Node.js फ़ाइल और प्रोसेस के लिए सुविधाएँ देता है, मगर उसमें ब्राउज़र के पन्ने वाला document नहीं होता।\n\nअगली मिसाल में सर्वर को अंग्रेज़ी में नमस्ते कहा तो सारे अंग्रेज़ी अक्षर बड़े होकर लौटे। आती हुई बात को टुकड़ों में पढ़ सकते हैं और जवाब भी थोड़ा-थोड़ा लिख सकते हैं। फ़ाइल में लिखना हो तो इस छोर पर सामान मिलना आधा काम है। दूसरे छोर पर लिखने का काम भी ठीक से पूरा होना चाहिए।\n\nकिताब की फ़ाइल पहले थी ही नहीं। फिर उसमें कुछ लिखा गया और हमने पढ़ लिया। उसे मिटाकर दोबारा पढ़ा तो फिर 404। अब दोबारा मिटाने को कहें? यहाँ प्रोग्राम 204 कहेगा। पढ़ने वाला ख़ाली हाथ लौटा, मगर जिसकी मुराद थी कि फ़ाइल न रहे, उसकी तो पूरी हो चुकी थी।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "20": {
+      "chapterTitle": "अध्याय 13 · ब्राउज़र, एक ही मुखपृष्ठ दो बार",
+      "keySentences": [
+        "URL में प्रोटोकॉल, सर्वर और पथ साथ आते हैं।",
+        "दस्तावेज़ का नाम और मुख्य पाठ का बड़ा शीर्षक अलग जगहों पर हैं।",
+        "HTML में कुछ टैग छोड़ सकते हैं, बाहरी स्क्रिप्ट का समापन टैग फिर भी चाहिए।"
+      ],
+      "keywords": [
+        "वर्ल्ड वाइड वेब",
+        "पता",
+        "HTML",
+        "ऐट्रिब्यूट",
+        "दस्तावेज़ की बनावट"
+      ],
+      "inspectionQuestions": [
+        "दूसरे अनुच्छेद के आख़िर में सिर्फ़ here के नीचे लकीर है। पूरा पता कहाँ गया?",
+        "कुछ टैग बंद किए बिना भी ब्राउज़र को दो अनुच्छेद कैसे दिखे?"
+      ],
+      "aiNarrative": "पहले तैयार मुखपृष्ठ देखिए। बड़ा शीर्षक और नीचे दो अनुच्छेद। दूसरे के आख़िर में here शब्द के नीचे एक लकीर है। दबाएँ तो कहीं और पहुँचेंगे। मगर सामने दिखते सारे शब्द ज़ोर से पढ़ डालें, जाना कहाँ है इसका पता कहीं सुनाई नहीं देता।\n\nलिखावट को तस्वीर के बग़ल में रखा तो दिख गया। पता लिंक के एक ऐट्रिब्यूट में है। खुलते और बंद होते टैग के बीच का शब्द ही बाहर दिखता है। दस्तावेज़ के सिरहाने पन्ने का एक नाम भी रखा है। वह बड़े शीर्षक से अक्षरशः मिले तब भी एक को सुधारने पर दूसरा अपने आप नहीं सुधरेगा। टैब में दस्तावेज़ का नाम दिखता है।\n\nइसके तुरंत बाद वही पन्ना फिर लिखा है। इस बार बहुत कुछ ग़ायब है। अनुच्छेद कहाँ ख़त्म हुआ यह तक हर बार नहीं बताया। HTML का नियम है कि अगला शुरू होते देखकर पिछला बंद कर सकते हैं। ब्राउज़र पढ़ते हुए दस्तावेज़ का पेड़ बनाता जाता है। कुछ वैकल्पिक टैग छोड़े गए हों तब भी अनुच्छेद जैसे नोड उस पेड़ में अपनी जगह पाते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

@@ -2,9 +2,9 @@
   "version": 1,
   "workID": "OL17618370W",
   "title": "Clean Code",
-  "edition": "Robert C. Martin and his colleagues at Object Mentor. First English edition, first printing July 2008 according to the copyright page. © 2009 Pearson Education. ISBN 978-0-13-235088-4. References follow the 462-page PDF.",
+  "edition": "Robert C. Martin and his colleagues at Object Mentor. First English edition, first printing July 2008 according to the copyright page. © 2009 Pearson Education. ISBN 978-0-13-235088-4.",
   "language": "en",
-  "summary": "Run an hour of a programmer’s working day at high speed. What do you see? Robert Martin used an editor that could play back every keystroke. In his little movie it takes the leading man ages to write anything. Scroll down. There’s the function. Back to the top to check what a variable starts at. Type a bit. Erase it. Go and see how another function calls this one. Come back and type the very thing you just erased.\n\nIf you’re itching to keep his hand off the scroll key, try a tiny example in Chapter Two. A loop keeps every item with a 4 in slot zero. Easy enough to read. What have you collected? Tim Ottinger changes a few names. Oh, the squares with flags on a Minesweeper board. Same loop, same depth of nesting. One less trip up the screen.\n\nBy Chapter Fourteen Martin himself looks decidedly less tidy. A little command line parser has a table for switches, one for integers and one for strings. The plan is to get down to one. Then the design changes. Why are there four? Watch the new table take over a job at a time while the old ones keep the program working. One old question gets a surprising new answer.\n\nKeep a bookmark for Christmas Day 2004. It fell on a Saturday. Ask the program for the following Saturday and it solemnly hands you Christmas Day again. Think back to the man scrolling up and down the screen. Which test would you like him to linger over this time?",
+  "summary": "Code may work when it is written. Will someone else still be able to understand and change it months later? In his review, Jose Cuéllar describes Robert C. Martin’s Clean Code as a book about readability and long-term maintenance, using code and refactoring examples to make its case.\n\nThe review highlights names that explain the roles of variables, methods, and classes, along with the order in which elements are organized. Testing is another thread: Cuéllar emphasizes test coverage and describes the book’s attention to test-driven development and principles for unit tests.\n\nThe book also considers signs that code needs improvement. Cuéllar recommends these practices; they are tools for design and collaboration, not a formula that guarantees success in every project. This introduction draws on selected topics from both sources rather than covering every chapter.\n\nNima Ghorbani’s independent quick reference brings these ideas into everyday work. Choose names that reveal intent, keep a function focused on one task, and give errors enough context to be understood. Around a third-party interface, a clear boundary and small learning tests can help a team check the behavior it relies on.\n\nThe reference also discusses tests that run quickly, independently and with clear results; classes with focused responsibilities; and separating object construction from use. For concurrency it recommends isolating concurrent code and limiting shared state. For refactoring it suggests small steps supported by tests. These are topic-based practices to weigh against the needs of a particular project.\n\nSources: Translated and adapted from Jose Cuéllar’s 2017 review, CC BY 4.0: https://leadingdepth.com/cleancode-microservices-architecture-craftsmanship-books-recommended/\nSupplement: Translated and adapted from Nima Ghorbani’s Clean Code Principles — Quick Reference, fixed version, CC BY 4.0: https://github.com/nghorbani/clean-code-skill/blob/7c59302a9627e407e4f81b64acc24b839ef872d7/SKILL.md\nLicense: https://creativecommons.org/licenses/by/4.0/. Ghorbani describes his reference as an independent, topic-organized aid that does not reproduce the book’s text, code listings, examples, figures or chapter structure.",
   "keyPoints": [
     "What trip does the reader save once the 4 in slot zero has a name?",
     "Why does merging three tables begin with adding a fourth?",
@@ -16,8 +16,8 @@
       "chapterTitle": "Front Matter · A Message Inside a Box of Licorice",
       "keySentences": [
         "Coplien sees a place for everyday maintenance in software work.",
-        "The bracketed references connect individual edits to the reasons behind them.",
-        "The cover combines two telescopes’ views of one galaxy."
+        "The code-review cartoon uses the frequency of exclamations as a humorous measure of readability.",
+        "Martin says applying principles to real code takes practice and judgment."
       ],
       "keywords": [
         "Licorice",
@@ -27,10 +27,10 @@
         "Sombrero Galaxy"
       ],
       "inspectionQuestions": [
-        "Why would Coplien write a foreword for someone he argues with about testing?",
-        "What can you hear behind both doors in the cartoon?"
+        "What common ground do Coplien and Martin share about design and everyday maintenance?",
+        "What difference does the cartoon show between the two code reviews?"
       ],
-      "aiNarrative": "Open a box of licorice in Denmark and you might find a little advice about honesty on the flap. James Coplien bought a twin pack. The reminder to be honest even in small matters sets him thinking about the care the architect Mies took over door handles. People use them every day.\n\nCoplien is quite happy to mention his disputes with Martin about test-driven development. They have plenty of common ground when it comes to clearing the desk and putting things back where the next person can find them.\n\nTurn to the introduction. Behind two doors, programmers are reviewing code. Both rooms supply some choice language. You need a count per minute to tell them apart. Soon you’ll get a seat at the table. Try stopping before each change in the case studies. Pick your own first edit, then follow the bracketed reference to Chapter 17 and see what moved Martin to make his.",
+      "aiNarrative": "Open a box of licorice in Denmark and you might find a little advice about honesty on the flap. James Coplien bought a twin pack. The reminder to be honest even in small matters sets him thinking about the care the architect Mies took over door handles. People use them every day.\n\nCoplien is quite happy to mention his disputes with Martin about test-driven development. Coplien still believes in thinking about design before coding. They have plenty of common ground when it comes to clearing the desk and putting things back where the next person can find them.\n\nA code-review cartoon treats the frequency of startled exclamations as a humorous signal of readability: both groups exclaim, but not equally often. Martin argues that improving code takes practice, such as clarifying a name, simplifying a complicated condition and using tests to check behavior. Knowing a principle helps; applying it to particular code still requires repeated practice and judgment.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -50,9 +50,9 @@
       ],
       "inspectionQuestions": [
         "How can a replacement take ten years to catch up with a product already in use?",
-        "What might send a programmer back to type the very words just deleted?"
+        "What places does the programmer inspect during the recorded editing session?"
       ],
-      "aiNarrative": "Martin once bought a popular piece of software and eventually gave up on it. Releases came further apart and brought fresh bugs. Some twenty years later he met an early employee and heard what the rush to ship had cost. Even a modest change meant finding a way through the mess left by the last one.\n\nWhat if a fresh team starts over? Meanwhile the old team has customers to look after. Every feature they deliver gives the new team something else to catch up with. Martin saw one such chase last ten years.\n\nMartin’s old editor could record an hour of keystrokes and play them back like a movie on fast forward. Up goes the cursor to find a variable’s initial value. Then a detour to check the callers. A change gets undone, some text gets deleted again, and off we go to check a subclass for an override. Martin reckons reading takes over ten times as long as writing. A better name might spare the next reader one of those trips.",
+      "aiNarrative": "Martin once bought a popular piece of software and eventually gave up on it. Releases came further apart and brought fresh bugs. Some twenty years later he met an early employee and heard what the rush to ship had cost. Even a modest change meant finding a way through the mess left by the last one.\n\nWhat if a fresh team starts over? Meanwhile the old team has customers to look after. Every feature they deliver gives the new team something else to catch up with. Martin saw one such chase last ten years.\n\nMartin’s old editor could record an hour of keystrokes and play them back like a movie on fast forward. Up goes the cursor to find a variable’s initial value. Then a detour to check the callers. A change gets undone, some text gets deleted again, and off we go to check a subclass for an override. Martin reckons reading takes over ten times as long as writing. A better name might spare the next reader one of those trips.\n\nMartin calls this the Boy Scout Rule: leave the code a little cleaner than you found it. A clearer name or a simpler condition can be a small start.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -74,7 +74,7 @@
         "What does a 4 at index zero tell the player?",
         "How can a common GSD prefix get in the way of autocomplete?"
       ],
-      "aiNarrative": "Tim Ottinger hands you a few lines of code. Visit each array in a list. If the element at index zero equals 4, put the array into a second list. Every line makes sense. Try telling someone what the program has picked out for whom.\n\nCall the list a game board and each entry a cell. Let the 4 stand for a flag. Suddenly you’re playing Minesweeper. The loop runs just as deep as before and makes the same decision. You can probably guess the next edit. Give each cell a chance to say whether it’s flagged.\n\nSuppose the working week changes. How many unrelated hits would a search for 5 turn up? The opposite problem comes with putting GSD on every class. Type G and the menu fills up. Even the first printing supplies a cautionary example. In one example, realTaskDays makes its debut and promptly turns into realdays.",
+      "aiNarrative": "Tim Ottinger hands you a few lines of code. Visit each array in a list. If the element at index zero equals 4, put the array into a second list. Every line makes sense. Try telling someone what the program has picked out for whom.\n\nCall the list a game board and each entry a cell. Let the 4 stand for a flag. Suddenly you’re playing Minesweeper. The loop runs just as deep as before and makes the same decision. In the next refinement, each cell can report whether it is flagged.\n\nSuppose the working week changes. How many unrelated hits would a search for 5 turn up? The opposite problem comes with putting GSD on every class. Type G and the menu fills up. Even the first printing supplies a cautionary example. In one example, realTaskDays makes its debut and promptly turns into realdays.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -94,9 +94,9 @@
       ],
       "inspectionQuestions": [
         "Which setup goes closer to the page itself, the suite’s or the ordinary one?",
-        "Why does a Boolean survive in the last listing despite Martin’s objections to flags?"
+        "Why does a Boolean survive the refactoring despite Martin’s objections to flags?"
       ],
-      "aiNarrative": "Start the clock. In three minutes, can you pick your way through the page searches, paths and line breaks in Listing 3-1 and tell what FitNesse is adding to a test page? Martin gives his readers a fair shot at this before he shows his next draft.\n\nBy 3-3 you can see the whole job. Check whether this is a test page, include setup and teardown if needed, then return the HTML. Want the order? Look in 3-7. Suite setup comes before regular setup. Teardown runs the other way round, so the suite wraps around everything else.\n\nFour places need to look up an inherited page and build a directive. Now they share a function called include. One Boolean argument survives. Martin has just explained how baffling a stray true or false can look at a call site. Removing this one would mean editing existing callers. He draws the line there for now.",
+      "aiNarrative": "A FitNesse function searches pages, assembles paths and adds line breaks. Its purpose is easy to lose in the details: it adds setup and teardown content to a test page.\n\nAfter refactoring, the function checks whether the page is a test, adds setup and teardown when needed, and returns HTML. Suite setup comes before ordinary setup, while suite teardown comes after ordinary teardown, wrapping the test from the outside.\n\nFour places need to look up an inherited page and build a directive. Now they share a function called include. One Boolean argument survives. Martin has just explained how baffling a stray true or false can look at a call site. Removing this one would mean editing existing callers. He draws the line there for now.\n\nMartin also warns that a method presented as a query can change state. That hidden side effect restricts when it is safe to call.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -118,7 +118,7 @@
         "When would the comment on waitForClose lead you to expect a return?",
         "Why keep a few lines about square roots after cutting so much history?"
       ],
-      "aiNarrative": "Wait for it to close, then come back. Sounds straightforward. Look inside Listing 4-1. Already closed? The method returns at once. Still open? It waits once, then checks again when it wakes up. The comment could easily leave you expecting the waiting party to hear the instant anything changes.\n\nSome of the most troublesome comments sound perfectly sensible. Consider a note about a default port beside the function that sets the port. The default lives somewhere else. Why would anyone changing it think to come back here?\n\nMartin wrote a particularly bad prime sieve for a class. Kent Beck once refactored it in front of an audience. In 4-7 there’s a historical sketch and even a note mistaking an empty array for a null reference. Look at what survives in 4-8. Why stop around the square root? Every composite has a factor no larger than its square root. That may give the next person editing the loop reason to pause.",
+      "aiNarrative": "A comment says “return when closed,” which can sound like immediate notification as soon as the state changes. The code returns immediately if already closed; otherwise it waits and checks again after waking. The loose wording hides the waiting behavior and can create a false expectation.\n\nSome of the most troublesome comments sound perfectly sensible. Consider a note about a default port beside the function that sets the port. The default lives somewhere else. Why would anyone changing it think to come back here?\n\nMartin deliberately wrote an awkward prime sieve for a class: lengthy historical comments even called an empty array null. In the revision, method names explain initialization, crossing out multiples and collecting results. A retained explanation answers why the sieve need only check through the square root: every composite has a factor greater than 1 and no larger than its square root. For example, 49 is eliminated when 7 is checked.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -137,10 +137,10 @@
         "Team conventions"
       ],
       "inspectionQuestions": [
-        "Which of Listings 5-1 and 5-2 still has visible paragraphs when you squint?",
+        "How do blank lines help readers distinguish groups of code that do different jobs?",
         "When all the equals signs line up, which column might you stop reading?"
       ],
-      "aiNarrative": "Try blurring the words just enough to make them illegible. Listings 5-1 and 5-2 both show the FitNesse widget that handles bold text. Take the blank lines away and several distinct paragraphs run together. Another example has the opposite problem. Comments come between two fields the eye should take in together.\n\nSurely lining up the equals signs makes a handsome table? Martin tried it. His gaze slid down the right column, taking in the values and skipping the names on the left. These days a long table of declarations makes him wonder whether the class has too many jobs.\n\nFigure 5-2 pools line widths from seven Java projects. Even on a logarithmic scale, the frequency drops sharply after 80 characters. Martin likes a ceiling of 120. When FitNesse began, the team took about ten minutes to settle on formatting and put it into their editors. He had to live with a few choices he wouldn’t have made himself.",
+      "aiNarrative": "Two versions of a FitNesse bold-text widget show what blank lines can do. Remove them and distinct groups run together; put a comment between related fields and the opposite happens, separating information that belongs together.\n\nSurely lining up the equals signs makes a handsome table? Martin tried it. His gaze slid down the right column, taking in the values and skipping the names on the left. These days a long table of declarations makes him wonder whether the class has too many jobs.\n\nA combined count of line widths from seven Java projects shows that even on a logarithmic scale, the frequency drops sharply after 80 characters. Martin likes a ceiling of 120. When FitNesse began, the team took about ten minutes to settle on formatting and put it into their editors. He had to live with a few choices he wouldn’t have made himself.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -162,7 +162,7 @@
         "Where would you put the three perimeter formulas in each design?",
         "How much less does the caller need to know after a chain of calls becomes three lines?"
       ],
-      "aiNarrative": "Take a square, a rectangle and a circle. In one program they supply their dimensions and Geometry identifies each shape and works out its area. In another they each know how to do the calculation. Both deliver the same table of areas. Ask for perimeters tomorrow and the first design can keep all three formulas together. The second requires three visits.\n\nNow ask for a triangle. In the second program it can bring along its own area formula and leave the other shapes alone. In the first, go back to every operation that identifies shapes. Would it recognize a triangle?\n\nA string of calls further on deserves a question too. Get options from a context, a scratch directory from the options and an absolute path from the directory. Three lines still make you remember every turn. Much later the caller finally opens a scratch file. Could the context take a file name and hand back an output stream?",
+      "aiNarrative": "Take a square, a rectangle and a circle. In one program they supply their dimensions and Geometry identifies each shape and works out its area. In another they each know how to do the calculation. Both deliver the same table of areas. Ask for perimeters tomorrow and the first design can keep all three formulas together. The second requires three visits.\n\nNow ask for a triangle. In the second program it can bring along its own area formula and leave the other shapes alone. In the first, go back to every operation that identifies shapes. Would it recognize a triangle?\n\nAnother example opens a temporary file by asking a context for options, then a temporary directory and its absolute path, before creating an output stream. Splitting the calls across lines does not remove the caller’s knowledge of that internal chain. Martin suggests giving the context a filename and asking it to create the output stream, keeping directory selection inside the object providing the service.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -184,7 +184,7 @@
         "Why would adding zero for an employee with no lunch claim give the wrong total?",
         "When would the caller want to catch the vendor’s exceptions separately?"
       ],
-      "aiNarrative": "The bill reaches the line for meals and suddenly we’re in an exception handler. What happened? An employee put in no meal claim that day. At this company that’s a reason to pay a daily allowance. The calculation has to continue and adding zero would give the wrong answer.\n\nMichael Feathers arranges for the query to return a meal expense object either way. An ordinary one reports the amount claimed. A special one reports the allowance. Whoever adds up the bill can keep asking the same question. What’s the total? A company rule once tucked away in an error handler has a name of its own.\n\nWhat if something really did go wrong? In another example a vendor’s port can fail to open in three ways. The caller reports and logs all three. A wrapper can translate them into one exception carrying the cause. Separate types earn their keep when one failure needs handling here and another should travel further.",
+      "aiNarrative": "The bill reaches the line for meals and suddenly we’re in an exception handler. What happened? An employee put in no meal claim that day. At this company that’s a reason to pay a daily allowance. The calculation has to continue and adding zero would give the wrong answer.\n\nMichael Feathers arranges for the query to return a meal expense object either way. An ordinary one reports the amount claimed. A special one reports the allowance. Whoever adds up the bill can keep asking the same question. What’s the total? A company rule once tucked away in an error handler has a name of its own.\n\nWhat if something really did go wrong? In another example a vendor’s port can fail to open in three ways. The caller reports and logs all three. A wrapper can translate them into one exception carrying the cause. Separate types earn their keep when one failure needs handling here and another should travel further.\n\nAn error message should say what the operation was trying to do, because a stack trace alone may not provide that context. When there are no employees, returning an empty list lets the caller's loop finish without a special null check.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -203,10 +203,10 @@
         "Adapter"
       ],
       "inspectionQuestions": [
-        "Why did hello survive the removal of the explicit output stream?",
+        "What happened in the logging experiment when the explicit stream and then the layout were removed?",
         "What extra power goes with a mutable map handed to someone who only needs to look up a sensor?"
       ],
-      "aiNarrative": "All James Grenning wants is a hello on the console. In the version of log4j he’s exploring, the first complaint is about a missing appender. He supplies a console appender. Now there’s no output stream. Give it a layout and specify standard output, and at last there’s a greeting.\n\nHere comes the surprise. Take away the explicit stream and hello still appears. Take away the layout and the complaint returns. A closer look at the documentation reveals that the no-argument constructor produces an unconfigured appender. Listing 8-1 keeps the experiments handy for the next upgrade. You still have to look at the output.\n\nSometimes there’s no documentation yet. Another team hadn’t settled on an interface, but Grenning’s group knew they wanted to pass along a frequency and a data stream. They wrote the interface they wanted and tried the controller with a fake. In Figure 8-2 an adapter takes on the translation once the real interface arrives.",
+      "aiNarrative": "All James Grenning wants is a hello on the console. In the version of log4j he’s exploring, the first complaint is about a missing appender. He supplies a console appender. Now there’s no output stream. Give it a layout and specify standard output, and at last there’s a greeting.\n\nGrenning continues with small experiments: removing the explicit stream still produces the message, but removing the layout brings the error back. The book explains that the no-argument constructor initially creates an unconfigured appender. Keeping the experiments provides a repeatable record of the library’s observed behavior; the result still needs checking after an upgrade.\n\nWhen another team’s interface was not yet settled, Grenning’s group already knew the controller needed to send a frequency and a data stream. They defined an interface around their needs and tested the controller with a fake. Once the real interface was available, an adapter translated between the two, allowing their own work to proceed while containing the external dependency at the boundary.\n\nAnother boundary example passes out a mutable sensor Map. The recipient can look up a sensor by number, but can also call clear and empty the map. Generics remove casts, not that permission.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -225,10 +225,10 @@
         "Repeatability"
       ],
       "inspectionQuestions": [
-        "What was missing if a colleague wanted to repeat the timer demonstration the next day?",
+        "After Martin discarded the timer test, how could the team verify the behavior reliably again?",
         "Why can two ways of adding two months to May 31 land a day apart?"
       ],
-      "aiNarrative": "Martin sang a tune while tapping the period key. Five seconds later the dots began to appear on screen in the same rhythm and he sang along. The timer seemed to work. He showed his colleagues, then threw the test program away.\n\nLooking back, he’d give the test control of the clock. Advance time and watch when a flag flips. Anyone taking over could do it again. Even a carefully built test suite can fall into disrepair. One team he coached found its tests so expensive to change that it scrapped the lot. Soon even tidying up the production code felt dangerous.\n\nThe cluster of date assertions in Listing 9-8 gets interesting when you tease the questions apart. Adding two months to May 31, 2004, takes you to July 31. Go by way of June and you have to stop at the 30th. Another month lands you on July 30. Now try February 28. Should adding a month keep you on the 28th?",
+      "aiNarrative": "Martin sang a tune while tapping the period key. Five seconds later the dots began to appear on screen in the same rhythm and he sang along. The timer seemed to work. He showed his colleagues, then threw the test program away.\n\nLooking back, he’d give the test control of the clock. Advance time and watch when a flag flips. Anyone taking over could do it again. Even a carefully built test suite can fall into disrepair. One team he coached found its tests so expensive to change that it scrapped the lot. Soon even tidying up the production code felt dangerous.\n\nThe date tests check year, month and day separately and compare two ways to add months. Adding two months to May 31, 2004, takes you to July 31. Go by way of June and you have to stop at the 30th. Another month lands you on July 30. Now try February 28. Should adding a month keep you on the 28th?\n\nMartin's test-driven cycle begins with just enough test to fail, even at compilation. He then writes just enough production code to pass and repeats.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "Why might a fix elsewhere require opening the dashboard class?",
         "After the prime program is separated into parts, what can a person changing the layout skip?"
       ],
-      "aiNarrative": "SuperDashboard has about seventy public methods. Everyone can see it’s big. Martin and Jeff Langr offer another listing with five left. Two keep track of which component last had focus. Three report the major version, minor version and build number. Small enough?\n\nA fix elsewhere may call for a release even if the window hasn’t changed a bit. Give those three numbers a home in Version and the person preparing the release can leave the window code alone. The revealing count is how many unrelated things might send you back to edit the class.\n\nNow look at the program that prints the first thousand primes. The refactored version is longer. Starting the program, finding primes and laying out fifty rows in four columns per page each have a home. The person working on layout can try it with any list of numbers. The separation lets the layout programmer skip the loop over odd multiples altogether.",
+      "aiNarrative": "SuperDashboard has about seventy public methods. Everyone can see it’s big. Martin and Jeff Langr offer another listing with five left. Two keep track of which component last had focus. Three report the major version, minor version and build number. Small enough?\n\nA fix elsewhere may call for a release even if the window hasn’t changed a bit. Give those three numbers a home in Version and the person preparing the release can leave the window code alone. The revealing count is how many unrelated things might send you back to edit the class.\n\nNow look at the program that prints the first thousand primes. The refactored version is longer. Starting the program, finding primes and laying out fifty rows in four columns per page each have a home. The person working on layout can try it with any list of numbers. The separation lets the layout programmer skip the loop over odd multiples altogether.\n\nFields used only by a small group of methods may point to another class. In a separate portfolio example, a test supplies a fixed share price of 100, making five shares worth 500 without relying on a changing market.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -272,7 +272,7 @@
         "What can the startup code supply before any line items exist?",
         "How can delaying the creation of a service still leave a compiler looking for its implementation?"
       ],
-      "aiNarrative": "Outside Kevin Dean Wampler’s window in Chicago a hotel is going up. A construction elevator clings to the outside of a concrete box and the people on site wear hard hats. Picture guests arriving with their suitcases a year from now. Where will that elevator be?\n\nIn software the two crowds often meet. A method asked for a service finds it doesn’t have one and builds a default implementation on the spot. That saves time if nobody asks. Yet the compiler still needs to know about the implementation and everything its constructor requires. In Figure 11-1 startup takes care of assembly and passes the application a finished object.\n\nAn order’s line items can hardly be ready before the doors open. Figure 11-2 hands over a factory instead. The application knows when to add an item and what information to supply. The details of building one stay on the other side. Trace the arrows across the divide to see how much choice the application retains.",
+      "aiNarrative": "Outside Kevin Dean Wampler’s window in Chicago a hotel is going up. A construction elevator clings to the outside of a concrete box and the people on site wear hard hats. Picture guests arriving with their suitcases a year from now. Where will that elevator be?\n\nA service getter that creates a default implementation when none exists delays construction, but its code still depends on that concrete class at compile time. Moving assembly to startup lets the application receive a configured service.\n\nOrder line items cannot all exist before business begins. Startup can supply an abstract factory: the application decides when to add an item and what information to pass, while the factory handles the concrete construction.\n\nWampler also favors an architecture that can develop through feedback. Early direction and scope still matter, even when detailed decisions are deferred.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -294,7 +294,7 @@
         "If a collection already tracks its size, what extra work comes with an empty flag?",
         "Which part of the vacation calculation goes to the two subclasses?"
       ],
-      "aiNarrative": "One vacation policy covers a US division and another a European one. Jeff Langr lays the two calculations side by side. Both start with hours worked and finish by entering vacation time on the payroll record. Only in the middle does each have to allow for a different local minimum.\n\nGive the divisions a common sequence and leave a place in the middle for each to supply its own calculation. Now the program has a few extra names. If keeping the class and method count low came first, the change might cost points. On Kent Beck’s list of four rules that one comes last.\n\nTry the same exercise on something tiny. A collection keeps a count and also a flag to say whether it’s empty. Even if the two pieces of code look nothing alike, every insertion and removal has to keep the answers in agreement. If size is cheap to ask for, comparing it with zero leaves one less thing to forget.",
+      "aiNarrative": "One vacation policy covers a US division and another a European one. Jeff Langr lays the two calculations side by side. Both start with hours worked and finish by entering vacation time on the payroll record. Only in the middle does each have to allow for a different local minimum.\n\nGive the divisions a common sequence and leave a place in the middle for each to supply its own calculation. Now the program has a few extra names. If keeping the class and method count low came first, the change might cost points. On Kent Beck’s list of four rules that one comes last.\n\nTry the same exercise on something tiny. A collection keeps a count and also a flag to say whether it’s empty. Even if the two pieces of code look nothing alike, every insertion and removal has to keep the answers in agreement. If size is cheap to ask for, comparing it with zero leaves one less thing to forget.\n\nBeck's ordering starts with passing all tests. Removing duplication and expressing intent come before reducing the number of classes and methods.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -316,7 +316,7 @@
         "If the daily digest takes over twenty-four hours, which part of the work could overlap?",
         "How can the first thread to obey a shutdown request keep the system running?"
       ],
-      "aiNarrative": "Today’s digest will be ready tomorrow. Each new site means another wait for a reply, until a day no longer suffices. Brett Schuchert asks where the hours go. If much of the time goes into waiting, there’s a chance to get on with one request while another is still outstanding.\n\nThe real surprise comes at closing time. A parent thread asks its children to stop and waits for them all to finish before cleaning up. The producer leaves promptly. The consumer is stuck at an empty queue waiting for the producer’s next message. In that state it can’t even receive the order to go home. Now the parent is stuck too.\n\nIn 2007 Schuchert’s group took code they knew was broken into a classroom. They’d prepared the course on OS X. On Windows XP in a virtual machine, the fault showed up far less often. A successful rerun gives you all the more reason to write down the circumstances of that first failure.",
+      "aiNarrative": "Today’s digest will be ready tomorrow. Each new site means another wait for a reply, until a day no longer suffices. Brett Schuchert asks where the hours go. If much of the time goes into waiting, there’s a chance to get on with one request while another is still outstanding.\n\nThe real surprise comes at closing time. A parent thread asks its children to stop and waits for them all to finish before cleaning up. The producer leaves promptly. The consumer is stuck at an empty queue waiting for the producer’s next message. In that state it can’t even receive the order to go home. Now the parent is stuck too.\n\nIn 2007 Schuchert’s group took code they knew was broken into a classroom. They’d prepared the course on OS X. On Windows XP in a virtual machine, the fault showed up far less often. A successful rerun gives you all the more reason to write down the circumstances of that first failure.\n\nTwo threads can both read 42 and then each write 43, losing one increment. That result depends on how their operations interleave.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -325,7 +325,7 @@
       "keySentences": [
         "A schema links each option letter to a kind of value.",
         "A missing integer calls for a different explanation from a word that won’t parse.",
-        "Repeated work in recognizing, storing and retrieving arguments suggests a new class."
+        "In the draft, the three recurring changes are schema parsing, storing values and retrieving them. In the finished design, adding a date type may still require a handler class, a retrieval method, a schema branch and handling for possible errors."
       ],
       "keywords": [
         "Args",
@@ -338,7 +338,7 @@
         "Why do a flag and a directory option treat the next word differently?",
         "Which parts of the draft would need attention to support dates as well as integers?"
       ],
-      "aiNarrative": "Martin puts the ending on the table first. In Listing 14-1 the little string l,p#,d* tells Args that l switches logging on, p expects an integer and d takes a directory name. Keep reading the example. The classes that take charge of the values have yet to appear. Can you predict which one won’t need to read another word?\n\nThe story runs backwards at Listing 14-8. A working draft houses three types in three maps, surrounded by fields for an offending letter, its value and a validity flag. The earlier 14-9, with just Boolean flags, looks quite manageable.\n\nAdding strings meant tracking how far the parser had read and coping with the possibility that nothing followed an option. Integers raised one more question. There’s a word here, but will it turn into a number? With at least two more types waiting, Martin stops to mark the three places he keeps going back to change.",
+      "aiNarrative": "Martin puts the ending on the table first. In the finished example the little string l,p#,d* tells Args that l switches logging on, p expects an integer and d takes a directory name. The Boolean flag needs no following word; the integer and directory options do.\n\nMartin then returns to the earlier draft. A working draft houses three types in three maps, surrounded by fields for an offending letter, its value and a validity flag. An earlier version, with just Boolean flags, looks quite manageable.\n\nAdding strings meant tracking how far the parser had read and coping with the possibility that nothing followed an option. Integers raised one more question. There’s a word here, but will it turn into a number? With at least two more types waiting, Martin stops to mark the three places he keeps going back to change.\n\nEach new draft type changes schema parsing, storage and retrieval. The finished design gives handlers more responsibility, but a date type may still need a handler class, retrieval method, schema branch and error handling.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -360,7 +360,7 @@
         "Why can’t the old null check help when y is missing?",
         "How can a letter that’s definitely in the new map trip up a Boolean lookup?"
       ],
-      "aiNarrative": "The Boolean map has barely begun storing handlers when a test goes red. Someone asks about y, which the schema never defined. The old falseIfNull function is still there. Surely it should return false? Look at the order of evaluation. Before that function even gets its argument the program asks a null reference for a Boolean.\n\nMartin gives the lookup result a local name, am, and checks for a handler first. Strings and integers follow. Once each kind of handler can read and write its own value, he starts merging the three maps by adding a fourth. Each handler gets an entry in both its old map and the shared one.\n\nAnother stumble. This time the letter exists but belongs to a different type. The old bargain was still to return false. Unit tests let the change through. A FitNesse page catches it. A footnote records the sequel. Martin added a unit test that ran the whole acceptance suite.",
+      "aiNarrative": "The Boolean map has barely begun storing handlers when a test goes red. Someone asks about y, which the schema never defined. The old falseIfNull function is still there. Surely it should return false? Look at the order of evaluation. Before that function even gets its argument the program asks a null reference for a Boolean.\n\nMartin gives the lookup result a local name, am, and checks for a handler first. Strings and integers follow. Once each kind of handler can read and write its own value, he starts merging the three maps by adding a fourth. Each handler gets an entry in both its old map and the shared one.\n\nAnother stumble. This time the letter exists but belongs to a different type. The old bargain was still to return false. Unit tests let the change through. A FitNesse page catches it. Martin later added a unit test that ran the whole acceptance suite.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -382,7 +382,7 @@
         "Why hand a Boolean handler an iterator it won’t advance?",
         "What evidence should survive when x## gets Forty two and when it gets no value?"
       ],
-      "aiNarrative": "At this point three branches do exactly the same thing. Whether the handler deals with a flag, a string or an integer, it gets the call m.set(currentArgument). After a long series of changes the lines look alike enough to keep just one.\n\nMoving the integer logic used to mean taking an array and a position along with it. Now one iterator travels. Handlers that need a value take the next item. A flag simply records true. Try x##. It accepts 42.3. Give it Forty two and it needs to remember the offending words. Leave the value out and that’s a different error.\n\nBy Listings 14-13 and 14-14 even the questions have separate homes. One suite checks the error code and option letter. The other checks the wording. Martin sees a price in giving the exception class ready-made messages. Anyone who wants a different voice has to supply it. The chapter stops a few edits short of the opening version.",
+      "aiNarrative": "At this point three branches do exactly the same thing. Whether the handler deals with a flag, a string or an integer, it gets the call m.set(currentArgument). After a long series of changes the lines look alike enough to keep just one.\n\nMoving the integer logic used to mean taking an array and a position along with it. Now one iterator travels. Handlers that need a value take the next item. A flag simply records true. The double schema x## accepts 42.3. Give it Forty two and it needs to remember the offending words. Leave the value out and that’s a different error.\n\nThe error-handling tests also divide the questions. One suite checks the error code and option letter. The other checks the wording. Martin sees a price in giving the exception class ready-made messages. Anyone who wants a different voice has to supply it. The chapter stops a few edits short of the opening version.\n\nBefore the common call, the parser handles an unknown option outside the type-specific branches. The schema still selects the appropriate handler.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -404,7 +404,7 @@
         "Why can’t the b that matches from either end count twice?",
         "Why did the old test for a positive suffix never keep anything out?"
       ],
-      "aiNarrative": "Where’s the extra letter? Give JUnit’s comparison tool room for two characters of context on either side. The strings abc and abbc come out as ab[]c and ab[b]c. The position of those empty brackets matters. It tells you exactly where the second b fits in the original.\n\nFrom the left, ab matches. From the right, bc looks like a match too. Let both searches run independently and the shorter string’s b works two shifts. Martin tries passing the prefix position to the suffix search. Then he changes his mind and puts the prefix search first inside a function responsible for both ends.\n\nThere’s another surprise. The old suffix count started at one. Was it positive? Always. Counting from zero reveals that an absent suffix can contribute an empty string. Out go two conditionals. The tests still pass. Martin had already reported full coverage for the original module. These lines were worth another look anyway.",
+      "aiNarrative": "Where’s the extra letter? Give JUnit’s comparison tool room for two characters of context on either side. The strings abc and abbc come out as ab[]c and ab[b]c. The position of those empty brackets matters. It tells you exactly where the second b fits in the original.\n\nFrom the left, ab matches. From the right, bc looks like a match too. Let both searches run independently and the shorter string’s b works two shifts. Martin tries passing the prefix position to the suffix search. Then he changes his mind and puts the prefix search first inside a function responsible for both ends.\n\nThere’s another surprise. The old suffix count started at one. Was it positive? Always. Counting from zero reveals that an absent suffix can contribute an empty string. Out go two conditionals. The tests still pass. Martin had already reported full coverage for the original module. Coverage alone did not make those lines easy to understand.\n\nWhen the inputs are equal or either reference is null, the comparison goes directly to message formatting rather than compacting the difference.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -426,14 +426,14 @@
         "What happens if you move the starting date back one day from December 26?",
         "Which question about lowercase names and the abbreviation tues is still open?"
       ],
-      "aiNarrative": "Ask for the first Saturday after December 26, 2004. The answer is January 1, 2005. Move back a day to Christmas and ask again. The answer should hold. Instead the program hands Christmas Day straight back to you.\n\nDavid Gilbert’s published SerialDate came with a suite of passing tests. Martin wrote an independent set and even printed the lines he’d commented out. Follow the failure back to line 685 in the old listing. The calculation steps into the next week only if the starting weekday number exceeds the target. Two Saturdays slip straight through the gap.\n\nSome failed expectations are harder to judge. Martin wants monday to work in lowercase. Whether tues should count as an abbreviation for Tuesday he leaves open. His tests already reach 170 of the 185 executable statements. A count can suggest where to look next. It can’t decide which spellings users of this library want to accept.",
+      "aiNarrative": "Ask for the first Saturday after December 26, 2004. The answer is January 1, 2005. Move back a day to Christmas and ask again. The answer should hold. Instead the program hands Christmas Day straight back to you.\n\nDavid Gilbert’s published SerialDate came with a suite of passing tests. Martin wrote an independent set and even printed the lines he’d commented out. The old calculation steps into the next week only if the starting weekday number exceeds the target. Two Saturdays slip straight through the gap.\n\nSome failed expectations are harder to judge. Martin wants monday to work in lowercase. Whether tues should count as an abbreviation for Tuesday he leaves open. His tests already reach 170 of the 185 executable statements. A count can suggest where to look next. It can’t decide which spellings users of this library want to accept.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 16 · What Day of the Week Was Day Zero?",
       "keySentences": [
-        "Adding months and adding years can both call for trimming a date to the target month’s last day.",
+        "The name plusDays draws attention to the new date returned; the original does not change.",
         "The weekday of the origin used to hide inside an addition.",
         "After responsibilities move, coverage measures 45 statements out of a much smaller 53."
       ],
@@ -448,7 +448,7 @@
         "Where are you on the calendar if you add seven days and discard the result?",
         "Why does the general weekday calculation need an answer from a subclass?"
       ],
-      "aiNarrative": "It’s December 5. Add seven days. Read date.addDays(7) and you might imagine the calendar already showing the 12th. The method hands back a new date. Ignore it and the one you’re holding still says the 5th. Martin tries changing add to plus in the hope that a reader will look for the result.\n\nAnother assumption hides in the weekday formula. Add six to the day number, take the remainder after dividing by seven and add one. It looks fit for any date class. But that six has quietly chosen a weekday for day zero. Would it survive a change of origin?\n\nDayDate eventually leaves that question to the implementation. SpreadsheetDate answers Saturday, giving the common calculation a starting point. Meanwhile coverage has slipped from about 92 percent to 84.9 percent. The class being measured now has just 53 executable statements. Compare the percentages alone and you’ll miss all the work that moved out.",
+      "aiNarrative": "It’s December 5. Add seven days. Read date.addDays(7) and you might imagine the calendar already showing the 12th. The method hands back a new date. Ignore it and the one you’re holding still says the 5th. Martin tries changing add to plus in the hope that a reader will look for the result.\n\nAnother assumption hides in the weekday formula. Add six to the day number, take the remainder after dividing by seven and add one. It looks fit for any date class. But that six has quietly chosen a weekday for day zero. Would it survive a change of origin?\n\nAfter refactoring, DayDate asks the concrete implementation for the starting weekday; SpreadsheetDate supplies Saturday for day zero. Coverage changes from 170/185 statements (about 92%) to 45/53 (about 84.9%). Responsibilities have moved and the measured class has shrunk from 185 executable statements to 53, so the two percentages alone cannot establish whether testing improved or worsened.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -470,16 +470,16 @@
         "What could a caller infer if every stack of unknown capacity reported zero percent full?",
         "Why would Martin treat a weekly pay calculation differently from a time sheet report if both ask employees for data?"
       ],
-      "aiNarrative": "Ask a stack what percentage of its capacity it’s using. Easy enough if the capacity is fixed. For a stack with no preset limit, how about returning zero? In G6 Martin imagines the caller reasoning from that answer. If the stack is less than half full, surely we can’t run out of memory?\n\nIn G14 a payroll calculator keeps asking an hourly employee for hours and rates. The calculation sounds like something the employee could do. Then a report comes along asking for names and hours. Follow the same impulse and we’ll have to edit the employee class next time someone changes the layout.\n\nThere’s a quieter problem in Listing 17-1. Every 55 lines, the collector sends a batch of time sheet entries to the formatter. Can the next formatter fit that many? In G22 Martin has the collector ask how many lines will fit. Giving 55 a handsome name still leaves the wrong party in charge.",
+      "aiNarrative": "Ask a stack what percentage of its capacity it’s using. Easy enough if the capacity is fixed. For a stack with no preset limit, how about returning zero? In G6 Martin imagines the caller reasoning from that answer. If the stack is less than half full, surely we can’t run out of memory?\n\nA payroll calculator repeatedly asks an hourly employee for hours and rate, suggesting that wage calculation may belong with employee-related behavior. A report also reads names and hours, but that does not mean its layout belongs in the employee class: a layout change would then force an employee-class change. Frequent data access is a clue for thinking about responsibility, not an automatic rule for moving code.\n\nA subtler dependency occurs when a time-sheet collector hard-codes batches of 55 lines for a formatter. A different formatter may have a different capacity. Martin suggests that the collector ask the formatter how many lines fit; giving 55 a clearer name alone does not let the capacity change with the formatter.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Chapter 17 · How Many Tens Before You Spot the Bowling Alley?",
       "keySentences": [
-        "A number can do several jobs and an ordinary name can conceal a convention about test data.",
-        "Calculating the next level once helps keep the bounds check and the lookup in step.",
-        "Sorting failed tests by input can make a cluster of errors stand out."
+        "The tens in bowling scoring can mean frames or pins, and names help distinguish them.",
+        "An ordinary name and number can conceal a convention in test data.",
+        "A temporarily inactive test may preserve a question awaiting a decision."
       ],
       "keywords": [
         "bowling",
@@ -490,9 +490,9 @@
       ],
       "inspectionQuestions": [
         "What does 10 mean beside a strike, and what does it mean in the loop?",
-        "Why would C5 throw out commented code when T4 makes room for a test that doesn’t run?"
+        "Why remove commented-out code but examine an inactive test before deleting it?"
       ],
-      "aiNarrative": "The first program computes q. There are quite a few tens in it. Several little functions in the second program have no bodies on the page, yet we can tell we’re scoring a game of bowling. Ten frames, two extra rolls to look at for a strike, one for a spare. Go back to the tens. One counts frames. Others count pins.\n\nA name can be just as obscure. A test looks up John Doe and expects employee number 7777. Everybody on the team knows he’s the only hourly employee in the test database. What chance has a newcomer of guessing that?\n\nTry reading T4 alongside C5. The repository can keep the old code nobody dares to delete. An assertion someone has silenced, though, may be waiting for an answer. Remember tues in Chapter 16? Before reaching for the delete key, see whom the test was asking.",
+      "aiNarrative": "The first program computes q. There are quite a few tens in it. Several little functions in the second program have no bodies on the page, yet we can tell we’re scoring a game of bowling. Ten frames, two extra rolls to look at for a strike, one for a spare. One ten counts frames; others count pins. Naming those different meanings makes the scoring logic easier to recognize.\n\nA name can be just as obscure. A test looks up John Doe and expects employee number 7777. Everybody on the team knows he’s the only hourly employee in the test database. What chance has a newcomer of guessing that?\n\nA version-control repository can preserve old code whose purpose nobody remembers. An inactive assertion may instead represent an open question: should the date library accept tues as an abbreviation for Tuesday? Find out what answer it awaits before deciding what to do.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -521,9 +521,9 @@
     {
       "chapterTitle": "Appendix A · A Terminal Both Empty and Full",
       "keySentences": [
-        "Two synchronized calls can still leave room for someone else in between.",
-        "Acquiring resources in a consistent order breaks the cycle of waiting in the deadlock example.",
-        "In this printing, Listing A-4 bears the heading ClientTest.java but repeats the Server code."
+        "Separately synchronized iterator calls can still let another thread intervene between checking and taking.",
+        "A missed synchronization left a circular buffer’s pointers and counter in conflict.",
+        "Listing A-2 looks for the rare interleaving in which the counter fails to rise as expected."
       ],
       "keywords": [
         "iterator",
@@ -543,9 +543,9 @@
     {
       "chapterTitle": "Appendix B · Why New Year’s Day Gets Number Two",
       "keySentences": [
-        "B-2 preserves the tests from Chapter 9 for adding months at the end of May.",
-        "Lines 318 and 319 of B-4 straddle a boundary in the old calculation a single day apart.",
-        "In B-13 the leap year count ends up in DateUtil, a different home from the one proposed along the way in Chapter 16."
+        "The two date systems differ by one during the first two months of 1900.",
+        "Excel’s 1900 date system counts an imaginary February 29.",
+        "Serial zero corresponds to Saturday, while the earliest constructible date has serial 2."
       ],
       "keywords": [
         "spreadsheet dates",
@@ -555,53 +555,53 @@
         "DateUtil"
       ],
       "inspectionQuestions": [
-        "How do two systems one day apart in January and February 1900 catch up in March?",
-        "What question from B-7 does line 139 of B-16 answer?"
+        "Why do the two date systems align again on March 1, 1900?",
+        "Which weekday serves as the reference for serial number zero?"
       ],
-      "aiNarrative": "It helps to take a number along for the trip through the code listings. A test in B-4 builds January 1, 1900, and expects a serial number of 2. At line 71 of B-5 we come across a comment it would be a shame to lose.\n\nIn the Excel numbering system the comment describes, the year starts at 1 and February acquires an imaginary twenty-ninth day. Gilbert starts at 2 and lets February run its actual twenty-eight days. The two systems spend two months a day apart and agree on March 1. The revised B-16 keeps that little piece of history.\n\nPut a finger on line 139 of B-16. There’s a short answer there. Saturday. For the question, turn to B-7. To find the day of the week, we need to know which weekday carried number zero. We can count back two days to establish an origin. The earliest date this implementation can make still carries number 2.",
+      "aiNarrative": "A date test expects January 1, 1900 to have serial number 2. Why not 1? The answer lies in compatibility with another date-numbering system.\n\nExcel’s 1900 date system labels New Year’s Day 1 but includes an imaginary February 29, 1900. Gilbert’s implementation starts at 2 and gives February its actual 28 days. The serial numbers differ by one for two months, then align on March 1.\n\nWeekday calculations need another reference: serial zero corresponds to Saturday. That calculated origin is distinct from the earliest date this implementation can construct, which has serial number 2.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Appendix C · Following G33 Back to the Extra One",
       "keySentences": [
-        "The appendix groups 66 entries into seven categories.",
-        "The first printing leaves question marks and some inconsistent directions in the cross-reference table.",
-        "The same rule about boundaries takes different forms in strings and in levels of tags."
+        "A boundary condition can be scattered across calculations.",
+        "nextLevel gives repeated level-plus-one calculations one name.",
+        "A consistent starting point reduces compensating suffix calculations."
       ],
       "keywords": [
-        "cross references",
-        "G33",
         "boundary conditions",
+        "tag levels",
+        "nextLevel",
         "JUnit",
-        "index"
+        "counting origin"
       ],
       "inspectionQuestions": [
-        "Where does the extra one turn up in Chapters 15 and 17 under G33?",
-        "When the cross-reference is inconsistent, which index entry helps locate the boundary example?"
+        "Where do the tag-level and JUnit suffix examples encounter a boundary?",
+        "Why can naming the repeated level-plus-one calculation nextLevel make it easier to follow?"
       ],
-      "aiNarrative": "The little row for G33 points to Chapters 15 and 17. Try following the cross-reference directly and you find that some directions in this printing do not line up. The index entry for boundary conditions offers another way in.\n\nOne example encapsulates a boundary condition. A level plus one is calculated twice. Martin calls the result nextLevel, checks whether the next level exists and uses that same number to go down. The name brings the two calculations together.\n\nAnother example comes from JUnit. The old suffix count started a position off and needed adjustments in several places. Strings and nested tags look unrelated, yet an extra one at the boundary links them. The G23 row still has two question marks. The cross-reference table deserves a second look.",
+      "aiNarrative": "A boundary condition can turn on a single number. The book pairs examples involving tag levels and JUnit string suffixes to show how easily that number gets scattered.\n\nThe tag code once calculated the current level plus one twice. Martin names the result nextLevel, using it both to check for another level and to continue downward.\n\nIn the JUnit example, the old common-suffix offset started at one, forcing corrections in several places. Recording the actual length from zero also represents an empty suffix directly. Naming a boundary or making the counting convention consistent makes the related calculations easier to check.",
       "estimatedMinutes": 7,
       "structure": []
     },
     {
       "chapterTitle": "Epilogue · A Promise on the Wrist",
       "keySentences": [
-        "The wristband reminds the author of a working commitment he has made publicly.",
-        "A timer test can use a controllable substitute for time instead of actually waiting each run.",
-        "Repeatable tests let later maintainers check behavior again."
+        "In 2005 Martin received a green wristband at an Agile conference in Denver.",
+        "It brought back learning test-driven development from Kent Beck in 1999.",
+        "As he wrote, Test Obsessed on his wrist reminded him of a promise to himself."
       ],
       "keywords": [
         "test-driven development",
-        "wristband",
-        "timer",
-        "repeatable tests"
+        "Kent Beck",
+        "Denver Agile conference",
+        "green wristband"
       ],
       "inspectionQuestions": [
-        "Why did Martin find it hard to take the wristband off?",
-        "What does a controllable substitute for time leave for the next maintainer?"
+        "What commitment did Martin connect with the wristband?",
+        "How did the wristband remain present while he wrote the epilogue?"
       ],
-      "aiNarrative": "At an Agile conference in Denver, someone handed Martin a green wristband marked Test Obsessed. He happily put it on. Since learning test-driven development from Beck, he had been willing to admit that he really was absorbed by testing.\n\nLater he found it hard to take off, not because it was tight, but because wearing it had publicly declared how he intended to work. As he typed the epilogue, he could still see the green band from the corner of his eye. A small object had become a promise to himself.\n\nHe also recalls testing a timer years earlier: he sang along with dots appearing on a screen, demonstrated it to a colleague, then threw the test away. Later he realized a controllable stand-in for time could advance to a chosen moment and check the result. The next person changing the code could run that test again without singing and waiting.",
+      "aiNarrative": "At an Agile conference in Denver in 2005, Martin received a green wristband marked Test Obsessed and put it on. The words brought him back to 1999, when he learned test-driven development from Kent Beck.\n\nThe band was a small object, but taking it off came to feel like letting himself down. He saw the words as a commitment to the way he wanted to work, not just a conference souvenir.\n\nAs he typed the epilogue, he could still glimpse the green band at the edge of his vision. A practice learned years earlier had found a reminder that stayed with him at the keyboard.",
       "estimatedMinutes": 7,
       "structure": []
     }

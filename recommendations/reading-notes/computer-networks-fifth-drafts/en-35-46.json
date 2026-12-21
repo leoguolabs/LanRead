@@ -1,0 +1,218 @@
+[
+  {
+    "chapterTitle": "35 DNS: finding addresses by name",
+    "keywords": [
+      "Domain names",
+      "Authoritative servers",
+      "Caching"
+    ],
+    "inspectionQuestions": [
+      "How does a resolver find the server responsible for a name?",
+      "What happens when a cached answer expires?"
+    ],
+    "keySentences": [
+      "DNS uses hierarchical names and distributed administration.",
+      "An authoritative server supplies data for its zone.",
+      "Caching reduces repeated queries for a limited time."
+    ],
+    "aiNarrative": "People remember names, while packet forwarding uses addresses. DNS organizes names into a hierarchy. Each part can delegate responsibility for a subdomain, avoiding a single central file for every name.\n\nFor an unfamiliar name, a resolver can obtain referrals from root, top-level, and lower-level servers until it reaches an authoritative server. A and AAAA records provide different IP address types; MX records help locate mail servers.\n\nAnswers can be cached for the lifetime attached to a record. An authoritative answer comes from a server responsible for the zone, but it still depends on its administrator’s configuration. When a cache entry expires, the resolver must query or validate again."
+  },
+  {
+    "chapterTitle": "36 The journey of an email",
+    "keywords": [
+      "User agents",
+      "SMTP",
+      "MIME"
+    ],
+    "inspectionQuestions": [
+      "What roles do a message envelope and its contents play?",
+      "Why might sending and reading mail use different protocols?"
+    ],
+    "keySentences": [
+      "A user agent helps people compose and read mail.",
+      "SMTP handles submission and server-to-server delivery.",
+      "MIME describes different kinds of content and encodings."
+    ],
+    "aiNarrative": "After you press send, a message passes through several services. Envelope information helps servers route it to recipients. The headers and body are the content that recipients and their software process. The two sets of information are related but distinct.\n\nSMTP carries mail between servers. A sending server can use DNS MX records to find a receiving server, then issue commands for the sender, recipients, and message data. MIME describes attachments and can encode them for transport.\n\nReading a mailbox is another part of the journey. IMAP supports server-side folders and selective retrieval; POP3 commonly retrieves messages, with retention depending on configuration. Webmail connects a browser interface to mail services."
+  },
+  {
+    "chapterTitle": "37 Web pages and protocols",
+    "keywords": [
+      "URLs",
+      "HTTP",
+      "Dynamic content"
+    ],
+    "inspectionQuestions": [
+      "Why can one web page require requests to several servers?",
+      "How can a browser check whether cached content is still usable?"
+    ],
+    "keySentences": [
+      "A URL helps a client locate a resource.",
+      "Requests and responses carry a page and its components.",
+      "Caches and conditional requests can avoid repeated transfers."
+    ],
+    "aiNarrative": "A URL gives a browser an access scheme, a host, and a path. After finding the server, the browser requests a resource. Images, scripts, and other elements can cause further requests, sometimes to different servers.\n\nA server may return an existing file or generate a page from request parameters and a database. The browser interprets the result and handles interaction. Cookies can retain a shopping cart or preferences, and can also be used for tracking across pages.\n\nA cache lets a browser or proxy reuse content. After an entry expires, a conditional request can ask whether the representation has changed instead of always downloading it again. The book focuses on HTTP/1.x and browsers of its period."
+  },
+  {
+    "chapterTitle": "38 Search, audio, and video",
+    "keywords": [
+      "Crawling and indexing",
+      "Compression",
+      "Playback buffers"
+    ],
+    "inspectionQuestions": [
+      "How does a search engine discover pages through links?",
+      "Why do live calls and on-demand video choose different buffers?"
+    ],
+    "keySentences": [
+      "Search systems discover, index, and rank content.",
+      "Media compression trades quality and data size against processing.",
+      "Buffering smooths jitter but adds delay."
+    ],
+    "aiNarrative": "A search engine follows links to discover pages and builds an index for queries. That does not guarantee it can see everything: some content depends on interaction or dynamic generation. Ranking and advertising also influence what a user sees.\n\nAudio is sampled and quantized, while video consists of images changing over time. Encoders reduce data by exploiting properties of perception and similarities between frames. Smaller files can require more processing and may sacrifice quality.\n\nAn on-demand player can collect data before playback to absorb variations in arrival. People on a live call cannot wait indefinitely; a long buffer makes conversation awkward. The right response to late or missing data depends on the application."
+  },
+  {
+    "chapterTitle": "39 Delivering content to more people",
+    "keywords": [
+      "Server clusters",
+      "CDNs",
+      "Peer-to-peer"
+    ],
+    "inspectionQuestions": [
+      "What happens when many people request a popular item at once?",
+      "How can downloaders also help distribute content?"
+    ],
+    "keySentences": [
+      "Clusters spread requests across servers.",
+      "CDNs place content at different network locations.",
+      "Peer-to-peer systems use participants’ resources but must handle churn."
+    ],
+    "aiNarrative": "A popular event can send a wave of requests to one service. A server cluster distributes work among backends, while a cache can avoid repeating some work. The distribution system must also consider failures and connection continuity.\n\nA CDN places copies in multiple locations and selects a server using network conditions and load. The closest point on a map is not necessarily reached by the fastest network path.\n\nPeer-to-peer systems ask participants to upload as well as download. BitTorrent divides a file into pieces and favors rare pieces to improve their availability. Departing peers, asymmetric bandwidth, and incentives still affect the result."
+  },
+  {
+    "chapterTitle": "40 Foundations of cryptography",
+    "keywords": [
+      "Plaintext and ciphertext",
+      "Keys",
+      "One-time pad"
+    ],
+    "inspectionQuestions": [
+      "If an algorithm is public, what can still protect a message?",
+      "Why does a one-time pad impose strict key requirements?"
+    ],
+    "keySentences": [
+      "Encryption transforms plaintext using a key.",
+      "Security should not depend only on keeping the algorithm secret.",
+      "A one-time pad’s secrecy result depends on strict conditions."
+    ],
+    "aiNarrative": "Two people may want to communicate over a channel that others can observe. An encryption algorithm transforms plaintext using a key; the receiver uses the appropriate key to recover it. An attacker may also modify or replay messages.\n\nCaesar substitution and other simple substitutions change the appearance of text but leave patterns such as letter frequency. The authors use these examples to introduce the principle that a system should not rely on a secret algorithm alone.\n\nA one-time pad’s theoretical secrecy requires a truly random key that is as long as the message, kept secret, and used once. Distributing that key is a major practical burden. Encryption alone does not guarantee integrity."
+  },
+  {
+    "chapterTitle": "41 Symmetric-key algorithms",
+    "keywords": [
+      "Block ciphers",
+      "Modes",
+      "Cryptanalysis"
+    ],
+    "inspectionQuestions": [
+      "What can repeated plaintext blocks reveal under some modes?",
+      "What else is needed to detect malicious modification?"
+    ],
+    "keySentences": [
+      "Symmetric encryption uses a shared secret key.",
+      "Modes affect relationships among blocks and error propagation.",
+      "Analysis can include timing and power side channels."
+    ],
+    "aiNarrative": "DES transforms blocks through multiple rounds, while AES uses a different round structure and key sizes. The book uses them to explain the combination of substitution and permutation. DES is a historical example here.\n\nA cipher also needs an operating mode. ECB produces identical ciphertext blocks for identical plaintext blocks, exposing patterns. Other modes change those relationships but impose their own conditions; counter mode must not reuse counter blocks under the same key.\n\nEncrypting content does not by itself authenticate its sender or prevent tampering. A system also needs an appropriate authentication mechanism. Implementations can leak information through timing or power consumption."
+  },
+  {
+    "chapterTitle": "42 Public keys, signatures, and certificates",
+    "keywords": [
+      "Public and private keys",
+      "Digital signatures",
+      "Certificates"
+    ],
+    "inspectionQuestions": [
+      "Why verify who owns a public key if it is meant to be public?",
+      "How do signatures and encryption serve different purposes?"
+    ],
+    "keySentences": [
+      "Public-key systems use related public and private keys.",
+      "Signatures verify a key holder’s signature and message integrity.",
+      "Certificates bind identity information to a key through a trust chain."
+    ],
+    "aiNarrative": "A public key can be shared widely, while its private counterpart must be protected. The book uses small RSA numbers to illustrate the mathematical relationship. Real systems need validated schemes rather than the raw teaching calculation.\n\nEncryption primarily protects confidentiality. A digital signature lets a recipient verify that a signature matches a message and public key. That demonstrates use of the corresponding key; it does not by itself prove every aspect of a person’s intent.\n\nIf an attacker substitutes a key for someone else’s, encryption and signature verification can both be directed to the wrong party. Certificates and issuing authorities try to bind identity to keys. Validation also checks the name, validity period, and trust chain."
+  },
+  {
+    "chapterTitle": "43 Protecting communication channels",
+    "keywords": [
+      "IPsec",
+      "Firewalls",
+      "VPNs"
+    ],
+    "inspectionQuestions": [
+      "What do tunneling and encryption each provide?",
+      "Does a firewall at the boundary eliminate internal risk?"
+    ],
+    "keySentences": [
+      "Security mechanisms operate at different layers.",
+      "A VPN can connect networks through a tunnel.",
+      "A firewall filters according to policy, with limits."
+    ],
+    "aiNarrative": "An organization may want two offices to communicate over a public network. A VPN can encapsulate internal traffic between endpoints. Whether it encrypts and authenticates that traffic depends on the protocol and configuration; isolation alone does not ensure secrecy.\n\nIPsec organizes security associations and protection at the network layer. Transport and tunnel modes protect different portions of traffic. Key negotiation and the chosen algorithms matter, and the edition describes historical protocol details.\n\nA firewall can inspect traffic and apply rules. Public-facing services may be placed in a separate zone. Threats can also originate inside, and a permitted connection can carry malicious content, so perimeter filtering has boundaries."
+  },
+  {
+    "chapterTitle": "44 Who is on the other end?",
+    "keywords": [
+      "Challenge-response",
+      "Key exchange",
+      "Kerberos"
+    ],
+    "inspectionQuestions": [
+      "Why does a shared secret alone not identify the other party?",
+      "How can a service ticket help a user access a network service?"
+    ],
+    "keySentences": [
+      "Authentication verifies a communicating party’s identity.",
+      "Unauthenticated Diffie-Hellman can be intercepted.",
+      "Ticket systems use trusted services and time constraints."
+    ],
+    "aiNarrative": "Sending a password directly can expose it to an observer. Challenge-response instead asks one party to answer a fresh challenge using a key. The protocol also needs safeguards against replaying an old answer.\n\nDiffie-Hellman lets parties derive a shared secret from exchanged information. If an attacker can substitute that information, however, the attacker may establish separate secrets with both sides. The exchange therefore needs reliable authentication.\n\nThe book uses key distribution centers and Kerberos tickets to show another approach. A user obtains a ticket from a trusted service and presents it to a target service. Identity binding, time windows, and verification work together; a ticket alone is not the whole protocol."
+  },
+  {
+    "chapterTitle": "45 Security for email and the Web",
+    "keywords": [
+      "Email protection",
+      "Name validation",
+      "Secure channels"
+    ],
+    "inspectionQuestions": [
+      "What separately protects an email’s contents and authenticates its sender?",
+      "How does a browser decide whether a public key belongs to a site?"
+    ],
+    "keySentences": [
+      "Email protection can combine encryption, signatures, and key management.",
+      "Name resolution and certificate validation affect whom a client reaches.",
+      "Old SSL and obsolete algorithms are historical examples."
+    ],
+    "aiNarrative": "An email can pass through several servers. PGP and S/MIME illustrate combinations of signatures, symmetric encryption, and public-key mechanisms. A session key can protect content while the recipient’s private key helps recover that session key.\n\nA web client must find a server and establish a protected channel. If name data is poisoned or a key is substituted, it can contact the wrong party. Checking the certificate chain and target name is part of validating the connection.\n\nThe edition’s DNS security, SSL, and browser code examples describe the technologies of its time. SSL 3 and several older algorithms in the book are unsuitable as modern security configurations. Follow the threat each mechanism addresses rather than copying its old parameters."
+  },
+  {
+    "chapterTitle": "46 Networks and society",
+    "keywords": [
+      "Privacy",
+      "Freedom of expression",
+      "Copyright"
+    ],
+    "inspectionQuestions": [
+      "How can easier communication create new risks?",
+      "Why can protecting works conflict with sharing information?"
+    ],
+    "keySentences": [
+      "Privacy involves technical design and social choices.",
+      "Anonymity tools have uses and limits.",
+      "Copyright and speech debates depend on historical and regional context."
+    ],
+    "aiNarrative": "A message can cross borders quickly, and records of communication can be collected just as readily. The authors discuss a tension between privacy and monitoring: a record can help diagnose a problem while revealing personal activity.\n\nAnonymous relays and onion routing aim to expose less information about participants. They do not guarantee that every activity is untraceable. Endpoints, traffic patterns, and the way a system is used all affect protection.\n\nThe book also examines expression, censorship, and copyright. Technology makes copying and distribution easier, while different groups ask for different levels of control and access. The authors’ legal and social context does not cover every place or later change."
+  }
+]

@@ -27,10 +27,10 @@
         "mathematical model"
       ],
       "inspectionQuestions": [
-        "If you know the job but have no algorithm in mind, which list at the back would you try first?",
+        "What problem does Top M solve when a stream contains many records?",
         "Besides the table itself, what input would you save to compare two search methods?"
       ],
-      "aiNarrative": "How much work would it take to get those bars on the cover in order? Sorting alone takes up a whole chapter. Yet there are two handy little lists at the back, one of algorithms and one of programs that use them. Want to pick the largest few records out of a great many? Try looking under Top M in the second list.\n\nAfter years of teaching at Princeton, Sedgewick and Wayne decided to go back to basics for this edition. Hundreds of students tried early drafts. The book gives complete Java examples, and the preface points to the companion site for animations, test data and variations.\n\nTry timing two ways of searching a table. Save the queries, too. Hitting the first item and going right to the end without a match can be very different jobs. Give both programs the same luck, then see how well your arithmetic predicts the gap.",
+      "aiNarrative": "How much work would it take to get those bars on the cover in order? Sorting alone takes up a whole chapter. The book connects algorithms to concrete tasks: Top M picks the largest few records from a much longer stream.\n\nAfter years of teaching at Princeton, Sedgewick and Wayne decided to go back to basics for this edition. Hundreds of students tried early drafts. The book gives complete Java examples, and the preface points to the companion site for animations, test data and variations.\n\nTry timing two ways of searching a table. Save the queries, too. Hitting the first item and going right to the end without a match can be very different jobs. Give both programs the same luck, then see how well your arithmetic predicts the gap.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -52,7 +52,7 @@
         "Once you see 33, what entitles you to cross off every number to its left?",
         "After checking 48, where are the two ends of the search interval?"
       ],
-      "aiNarrative": "Find 23 among fifteen numbers. Your finger lands on 33 in the middle, goes left to 16, then right to 23. You can point to your answer. Now look for 50. How do you convince anyone that you haven't simply overlooked it?\n\nFollow the diagram on the left. The 33 is too small, so it goes gray along with everything to its left. The 68 is too big, and a stretch on the right goes gray. Next comes 54, then 48. To get past 48 you need to nudge the lower limit up one more place. That takes it past the upper limit. If 50 were anywhere, it would have to be somewhere in between.\n\nThe little program around this search prints just the numbers it fails to find. Imagine a table of a million entries and ten million numbers coming in. That's ten million chances to earn back the cost of putting the table in order.",
+      "aiNarrative": "Find 23 among fifteen numbers. Your finger lands on 33 in the middle, goes left to 16, then right to 23. You can point to your answer. Now look for 50. How do you convince anyone that you haven't simply overlooked it?\n\nFor 50, the 33 is too small, so it goes gray along with everything to its left. The 68 is too big, and a stretch on the right goes gray. Next comes 54, then 48. To get past 48 you need to nudge the lower limit up one more place. That takes it past the upper limit. If 50 were anywhere, it would have to be somewhere in between. An empty interval is the recursive search’s base case: it returns “not found”, and each recursive step narrows the interval. The book also has a joke: to understand recursion, first understand recursion.\n\nThe little program around this search prints just the numbers it fails to find. Imagine a table of a million entries and ten million numbers coming in. That's ten million chances to earn back the cost of putting the table in order.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -71,10 +71,10 @@
         "random sampling"
       ],
       "inspectionQuestions": [
-        "How many dots actually landed in the white rectangle?",
+        "Of 10,000 random points in a unit square, how many landed in the rectangle from x = 0.2 to 0.5 and y = 0.5 to 0.6?",
         "With one counter and two names for it, what total will you see after one increment under each name?"
       ],
-      "aiNarrative": "Ten thousand random dots in a unit square, and a perfectly clean white rectangle in the middle of the scatter. It's 0.3 wide and 0.1 high. If all ten thousand missed a patch that big, would you trust the experiment?\n\nThere's a trick to the drawing. For every point, ask the rectangle whether the point falls inside. If so, give the counter a tick. Only draw the ones that fall outside. By the time the drawing is finished, the blank patch has quietly collected 297 hits. Divide by ten thousand and you're close to the area of 0.03 you get by multiplication.\n\nTo use a counter you only need to know how to increment it and read it. Do keep track of how many counters you have. In another picture, one variable refers to a counter already at one. Copy that reference and increment through the second variable. Ask the first one for a reading. Two.",
+      "aiNarrative": "The authors sample 10,000 points uniformly in a unit square and test a rectangle from x = 0.2 to 0.5 and y = 0.5 to 0.6. A point inside increments a counter; only outside points are drawn, so the blank rectangle does not mean no points landed there.\n\nThe sample produces 297 hits: 297 divided by 10,000 is 0.0297, close to the area 0.3 × 0.1 = 0.03. The same sampling idea can estimate a more complicated area if we can test whether each point is inside it.\n\nA counter exposes operations to increment and read it, but references matter. One variable points to a counter already at one; copying the reference to a second variable and incrementing through it makes the first variable read two as well. Both names refer to the same counter.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -206,7 +206,7 @@
         "With ECAIE still a mess on the left, why can K retire from the sort?",
         "After swapping a W to the far right, why examine the letter that came back?"
       ],
-      "aiNarrative": "Sixteen letters shuffled, K at the front. Come in from both ends looking for letters on the wrong side. First there's a hefty R on the left and a little C on the right. Exchange them. Then swap T with I and L with E. Once the two searches cross, K moves into sixth place. On its left sits the jumble ECAIE.\n\nLook again. Nothing among those five is bigger than K, and nothing to its right is smaller. Sort either side at leisure. K won't have to budge. The trouble comes if every pivot happens to be the smallest item. Almost the entire array is left to sort each time.\n\nAnother picture uses twelve letters standing for three colors. With R as pivot, three B's go left, four W's right and five R's stay in the middle. Pause when you send a W to the right end. You haven't inspected its replacement yet. Finish this pass and you can skip five positions altogether.",
+      "aiNarrative": "Sixteen letters shuffled, K at the front. Come in from both ends looking for letters on the wrong side. First there's a hefty R on the left and a little C on the right. Exchange them. Then swap T with I and L with E. Once the two searches cross, K moves into sixth place. On its left sits the jumble ECAIE.\n\nNothing among those five is bigger than K, and nothing to its right is smaller. Sort either side at leisure. K won't have to budge. The trouble comes if every pivot happens to be the smallest item. Almost the entire array is left to sort each time.\n\nThree-way partitioning uses B, R and W for three colors. With R as pivot, three B’s finish on the left, five R’s in the middle and four W’s on the right. After swapping a W to the right, its replacement still needs inspection; the middle group needs no further sorting.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -602,7 +602,7 @@
         "With a star and K at the root, which link do you follow for E?",
         "When A goes in, why is C the new letter reported to the parent page?"
       ],
-      "aiNarrative": "In a thick index, the expensive part of looking something up can be finding the next page. Once your finger is on a page, two or three more letters cost very little. That's how a B-tree counts the work, especially when pages have to come from disk.\n\nLook up E in the top diagram. The root has a star, smaller than every letter, and K. E comes before K, so follow the star. The next page narrows the range to D up to but excluding H. One more page and there's D, E, F. With hundreds of ways out per page, even a huge tree can stay shallow.\n\nThe lower diagram starts afresh. Insert A on a page holding the star, B, C, E and F. Six entries force a split. The new page starts at C. Send a copy of C and a link upstairs. Upstairs is full too. The root splits, a new page goes on top, and even untouched leaves are a level deeper.",
+      "aiNarrative": "In a thick index, the expensive part of looking something up can be finding the next page. Once your finger is on a page, two or three more letters cost very little. That's how a B-tree counts the work, especially when pages have to come from disk.\n\nSearch for E in one B-tree. The root has a star, smaller than every letter, and K. E comes before K, so follow the star. The next page narrows the range to D up to but excluding H. One more page and there's D, E, F. With hundreds of ways out per page, even a huge tree can stay shallow.\n\nA separate B-tree illustrates insertion. Insert A on a page holding the star, B, C, E and F. Six entries force a split. The new page starts at C. Send a copy of C and a link upstairs. Upstairs is full too. The root splits, a new page goes on top, and even untouched leaves are a level deeper.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -691,28 +691,6 @@
         "To prove a new problem in NP is NP-complete, which way should you reduce a known NP-complete problem?"
       ],
       "aiNarrative": "The two little graphs are identical. Getting from 0 to 3 takes one step. Require a visit to every vertex exactly once and somebody hands you a longer route, 0, 2, 1, 3. Check for an edge between each successive pair and make sure each vertex appears once. Done in a glance.\n\nEnlarge the graph and there's still a straightforward way to check a route sheet. Take away the sheet. Faced with an arbitrary graph, can you always decide in polynomial time whether such a route exists? That's a way into the question of P versus NP.\n\nCook and Levin proved Boolean satisfiability NP-complete. Turn that problem into a new one in polynomial time and, provided the new problem belongs to NP, it carries the same weight. That's a long way from proving it requires exponential time. A closing exercise asks a subtler question. What does a fast average under some distribution of inputs promise about the worst case?",
-      "estimatedMinutes": 7,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Epilogue · When Recursion Stops and a Queue Goes First",
-      "keySentences": [
-        "Recursion needs a base case to stop further calls.",
-        "Breadth-first search uses a queue to expand nearer vertices layer by layer.",
-        "Actor relationships can be modeled as a graph whose path lengths describe degrees of separation."
-      ],
-      "keywords": [
-        "recursion",
-        "base case",
-        "breadth-first search",
-        "queue",
-        "relationship graph"
-      ],
-      "inspectionQuestions": [
-        "Why does recursion need a base case after repeatedly reducing a problem?",
-        "When finding degrees of separation between actors, how does a queue help search by distance?"
-      ],
-      "aiNarrative": "There is an old recursion joke: to understand recursion, first understand recursion. A program that really keeps calling forever is less funny. A base case tells it when to stop breaking the problem down; the recursive step should move toward a case where it can stop.\n\nNow imagine an actor graph: connect two people when they appear in the same film. To find how many links separate two actors, explore outward in layers rather than following an arbitrary long chain.\n\nBreadth-first search keeps a queue of positions waiting to be visited. Earlier discoveries are processed first, so positions one link from the start expand before more distant ones; marking visited vertices avoids repeatedly circling through the network. The movie-game idea of degrees of separation now has a method whose steps can be checked.",
       "estimatedMinutes": 7,
       "structure": []
     }

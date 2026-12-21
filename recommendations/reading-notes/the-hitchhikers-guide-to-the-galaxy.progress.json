@@ -365,11 +365,37 @@
   ],
   "readingUnits": 35,
   "guideHashes": {
-    "zh-Hans": "56745ceee3108e9c9ca2a8a1a9d4dde099b771e660d5a76dba43a7b2ed26dc0d",
-    "en": "51c782ae0c6015b591567bb48f69f1a68d52ad08fdb1b3f1cb4d09ea73bf3875",
-    "ja": "667c7d380eec5d2aca2ce81ff0adfee40a6df0d5b4a63e96f314a02c8c8cf334",
-    "ko": "8b0903a9745df8bee1e61c631eebd7437bc6e88f1bfc0ffd11fea98e519b5c07",
-    "hi": "78f4c60f040bc0c3577d7aaeb655337f42719614f16c576fb030380fa02a8b51"
+    "zh-Hans": "0a67a53181b53590fce35dac2f250ce878bb696d168afebcc4fcb282905dead1",
+    "en": "23f8045072a2253c82d99933e52fbab78d632e9d7ddd0c152803d6b2944be372",
+    "ja": "fbbea7da485509cb25eba327803fe604029e87a448ecf40d1d67e50b18b7baad",
+    "ko": "68b3fe651fe7f749c0bc34a353c3ae54e3900020794ff1c2ca1d8dec190d56d1",
+    "hi": "1a601b9b74fdcbdcceb2422e74edd4eec7119e568df72f68bd3b7dab6ce49eb7"
   },
-  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 175 chapter pages, web and app API content and SHA-256. No remote deployment."
+  "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 175 chapter pages, web and app API content and SHA-256. No remote deployment.",
+  "editorialUpdates": [
+    "2026-12-19: Checked chapters 1–5 against existing notes and clarified Ford’s cover occupation; source not reread, edition and native-language review unverified.",
+    "2026-12-19: Checked chapters 6–20 against existing notes, clarified events and removed navigation; source not reread and edition inconsistencies remain.",
+    "2026-12-19: Checked chapters 21–35 against existing notes, completing this pass over all 35; source not reread and edition inconsistencies remain.",
+    "2026-12-20: Rechecked 35 units in five languages against prior notes and repaired missing narrative context, including missile transformation checked against https://www.litcharts.com/lit/the-hitchhiker-s-guide-to-the-galaxy/chapters-17-18 (edition unspecified). Whole-book guide adapted from Wikipedia contributors, CC BY-SA 4.0, fixed version https://en.wikipedia.org/w/index.php?title=The_Hitchhiker%27s_Guide_to_the_Galaxy_(novel)&oldid=1384228366. Local API/hashes verified. Two endnotes remain outside 35 guide units; reading notes too sparse to summarize accurately. English compilation edition and upload authority unverified; first novel only; no native-speaker review or remote deployment.",
+    "2026-12-20: Removed reader navigation wording from unit 3 in five languages and unit 2 in Chinese. Common navigation patterns checked; no full field-by-field review in this pass. Local five-language API and hashes verified; no public deployment.",
+    "2026-12-20: Reviewed the main events of all 36 units in five languages against previous reading notes, added the opening, the 42 clue and fleet ending, revised navigation and checked en/ja/ko questions, keywords and key points. Some zh/hi fields remain to be verified individually. Not reread; edition, source distribution authorization and independent native-language review remain unverified. Local API and hashes checked; not deployed.",
+    "2026-12-21: Reviewed and revised Chinese and Hindi 36 units against existing full-text notes; independently cross-checked changed units and corrected plot attribution. Five-language local API and hashes passed. No new full book reread."
+  ],
+  "completionStatus": "partial-tailnotes-awaiting-source-verification",
+  "remediation20261220Further": {
+    "status": "部分完成",
+    "review": "五语新增尾注单元，覆盖总统与福特姓名两条尾注；依据既有记录并对照在线文本及维基人物条目。",
+    "sources": [
+      "https://fliphtml5.com/hipcr/egdm/Adams%2C_Douglas_-_The_Hitchhiker%26%2339%3Bs_Guide_to_the_Galaxy/",
+      "https://en.wikipedia.org/wiki/Ford_Prefect_(character)"
+    ],
+    "limitations": "在线文本传播权及所读合订本版次、独立母语审校待核；未远程部署。",
+    "guideHashes": {
+      "zh-Hans": "e263fe5d075bd751fd9d0f008e6bfcb4bd238005702df1537d20a5ef0ffc1cd1",
+      "en": "ccb6e82b36935b15111d6e2a5a5e0aa2df432102de7282abb9ecd43c25bbda72",
+      "ja": "ed676d7006327c14d0ac75f65b92712ec5ea34bf86bb0a9a10ce3aa5b61a9be6",
+      "ko": "074d7ab590837188074a1cf21b6b1c9feb6a9e4245fdea8a1c0f1b28767ddd2e",
+      "hi": "221126be1d89445fa7fbb250ae919897d98142978533dadb3d88848f6d100b02"
+    }
+  }
 }

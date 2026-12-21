@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL3269918W",
   "title": "Lisp in Small Pieces",
-  "edition": "Christian Queinnec. Page references follow ilammy’s Russian translation, v.1.2 (7 December 2013). https://github.com/ilammy/lisp",
+  "edition": "Christian Queinnec. Russian translation by ilammy, v.1.2, 7 December 2013.",
   "language": "en",
   "summary": "Look up recursion in the index and you’ll find a little joke. Follow the cross-reference and the index kindly suggests that you look up recursion.\n\nLeave the index and consider how a function calls itself. For a function to call itself by name, that name has to mean something. But here you are, halfway through writing the definition, and you already need the name. Put two functions on the page, each calling the other, and you can spend a happy afternoon deciding which to write first.\n\nIf you know a little Scheme, you’ve probably written both functions before breakfast. Now you get to write the interpreter. When it first encounters a name, what can it know about it? How long can it put off finding an actual function?\n\nChristian Queinnec takes you through twelve interpreters and two compilers. I’d linger over the little table near the beginning. Watch the parentheses shift. By Chapter 10 a program whose sole achievement is a list containing 2 and 3 has grown into 80 lines of C, then 140. Who used to keep track of the work those extra lines do?",
   "keyPoints": [
@@ -96,7 +96,7 @@
         "Where does this Lisp2 look up a plus sign in operator position, and where does it look in argument position?",
         "Would checking for a name that denotes itself catch two names pointing at each other?"
       ],
-      "aiNarrative": "You have two numbers, 3 and 4. Whether to add or multiply them depends on a test. Queinnec writes the numbers just once and puts the choice of operation at the head of the list. The first interpreter takes this in stride. The new one insists on a name or a lambda there.\n\nWhy not evaluate anything unfamiliar and try again? Queinnec wraps 1789 in thirteen layers of quotation. Once the last one comes off, evaluating the number yields 1789. And again. Giving the programmer an explicit way to fetch and call a function suddenly seems quite reasonable.\n\nA separate set of names can also spare the programmer some trouble. Imagine passing a preferred number base through every function that might eventually print something. A dynamic binding lets the printing routine find that preference when it needs it. Once the binding expires, the old setting takes over.",
+      "aiNarrative": "You have two numbers, 3 and 4. Whether to add or multiply them depends on a test. Queinnec writes the numbers just once and puts the choice of operation at the head of the list. The Lisp1 interpreter evaluates the expression in that position. The book’s Lisp2 interpreter instead insists on a function name or a lambda there.\n\nWhy not evaluate anything unfamiliar and try again? Queinnec wraps 1789 in thirteen layers of quotation. Once the last one comes off, evaluating the number yields 1789. And again. Giving the programmer an explicit way to fetch and call a function suddenly seems quite reasonable.\n\nA separate set of names can also spare the programmer some trouble. Imagine passing a preferred number base through every function that might eventually print something. A dynamic binding lets the printing routine find that preference when it needs it. Once the binding expires, the old setting takes over.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -162,7 +162,7 @@
         "If 33 is evaluated first, why does the interpreter put −77 into the empty argument list first?",
         "What extra step gets captured when two interactions at the prompt are combined in a single begin?"
       ],
-      "aiNarrative": "Cover the left side of the trace where the interpreter builds a pair. On the right you can already see a request for an argument, a place to keep its value while the next one arrives, and a pending call to cons. Read down that column to watch the work pile up and drain away.\n\nSometimes a whole stretch vanishes at once. At the interactive prompt Queinnec saves a continuation that adds one to a number and sends the result back to the top level. Give it 3 and you get 4. It looks just like an increment function.\n\nNow nest two calls around 4. Resuming the inner continuation discards the waiting outer call. The screen shows 5. Draw a boundary just after the addition, though, and the captured piece can return to its caller. Only then does the outer call get its hands on the 5 and make 6.",
+      "aiNarrative": "When the interpreter evaluates a cons call, it first evaluates the function and then obtains 33 and -77 from left to right. Its continuations hold the remaining work: receiving and collecting the arguments, then passing them to cons. The argument list prepares the call; it is distinct from the pair cons ultimately constructs.\n\nSometimes a whole stretch vanishes at once. At the interactive prompt Queinnec saves a continuation that adds one to a number and sends the result back to the top level. Give it 3 and you get 4. It looks just like an increment function.\n\nNow nest two calls around 4. Resuming the inner continuation discards the waiting outer call. The screen shows 5. Draw a boundary just after the addition, though, and the captured piece can return to its caller. Only then does the outer call get its hands on the 5 and make 6.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -206,7 +206,7 @@
         "How can someone who only asked whether a precedes e get hold of i, o and u?",
         "Which store does the forgetful conditional send to the branch it picks?"
       ],
-      "aiNarrative": "Does a come before e? A yes would do. Instead, the caller gets the whole stretch of the vowel list starting at e. That counts as true in Scheme, and it gives the caller access to rather more of the alphabet than the question warranted.\n\nSuppose someone cuts the link just after e. If the routine consults the very same list on its next outing, it has only two vowels left. An interpreter that builds a fresh list on every visit might conceal the bug for years. Changing a quoted constant is an error in the first place.\n\nNow go back to the author's wonderfully forgetful conditional. It picks the right branch every time and still manages to lose whatever changes the test made. The trick lies in passing along the store from just before the test. Getting the answer right is only part of an interpreter's job.",
+      "aiNarrative": "Does a come before e? A yes would do. Instead, the caller gets the whole stretch of the vowel list starting at e. That counts as true in Scheme, and it gives the caller access to rather more of the alphabet than the question warranted.\n\nSuppose someone cuts the link just after e. If the routine consults the very same list on its next outing, it has only two vowels left. An interpreter that builds a fresh list on every visit might conceal the bug for years. Changing a quoted constant is an error in the first place.\n\nConsider a conditional whose test changes the store. It picks the right branch every time and still manages to lose whatever changes the test made. The trick lies in passing along the store from just before the test. Getting the answer right is only part of an interpreter's job.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -228,7 +228,7 @@
         "When can a function that simply selects its second argument fail to deliver z?",
         "Which part of an earlier computation does a sequence keep even when it drops the value?"
       ],
-      "aiNarrative": "Ask a function to pick the second of two arguments. There sits z, ready for collection. The first argument has an unfortunate property. Take one step toward simplifying it and you get the very expression you started with. You could spend the afternoon on it. Reduce the outer application first and you're done.\n\nKeep an eye on κ when the Greek letters start to crowd the page. In a sequence, the continuation of the first expression has no use for its value. Yet it carefully passes the latest store to the second expression. Imagine the trouble you'd cause by skipping the first expression altogether.\n\nTable 5.1 gathers an impressive set of Scheme rules, call/cc included. Try finding the rule for gathering extra arguments into a list. That innocent request turns out to entail quite a bit of work.",
+      "aiNarrative": "Ask a function to pick the second of two arguments. There sits z, ready for collection. The first argument has an unfortunate property. Take one step toward simplifying it and you get the very expression you started with. You could spend the afternoon on it. Reduce the outer application first and you're done.\n\nWhen two expressions run in sequence, the continuation κ describes what happens after the first finishes. It can discard that expression’s value while passing the updated store to the second. Discarding a result is therefore different from skipping the first computation.\n\nThe core semantics includes call/cc but initially omits quotation and variable arguments. apply expands its final argument list; collecting extra arguments into a new list in the other direction requires additional binding rules. The new list can have the same contents without being the same object.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -250,7 +250,7 @@
         "If you start on the right, how does 4 get into the first slot?",
         "What rules out a pair of threes when the language leaves the order open?"
       ],
-      "aiNarrative": "Start with x at 1 and y at 2. You have two slots to fill. For the left one, add the numbers, put the sum back in x and report it. For the right, do the same with y. Going left to right, you get 3 and then 5.\n\nStart on the right and the first 3 belongs in the right slot. Now 1 plus 3 puts 4 on the left. To get two threes, both calculations would have to see the original numbers. The rule discussed here allows either order, provided the effect matches some sequential evaluation.\n\nThere's a lovely admission about the formidable tables that spell all this out. The author first wrote the formulas in Scheme and had a program typeset them in mathematical notation. Watch what happens to κ in another example. In the factorial example you can pass the pending multiplication to a function as an argument.",
+      "aiNarrative": "Start with x at 1 and y at 2. You have two slots to fill. For the left one, add the numbers, put the sum back in x and report it. For the right, do the same with y. Going left to right, you get 3 and then 5.\n\nStart on the right and the first 3 belongs in the right slot. Now 1 plus 3 puts 4 on the left. To get two threes, both calculations would have to see the original numbers. The rule discussed here allows either order, provided the effect matches some sequential evaluation.\n\nThere's a lovely admission about the formidable tables that spell all this out. The author first wrote the formulas in Scheme and had a program typeset them in mathematical notation. In the factorial example, the continuation κ can be passed as an argument to carry the remaining computation.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -269,10 +269,10 @@
         "primitive inlining"
       ],
       "inspectionQuestions": [
-        "How many links do you follow to reach slot 1.1 in Figure 6.2?",
+        "A lexical address records outward depth and a zero-based slot. How do you find the value at 1.1?",
         "What would make two closures return 2 when the same continuation received 1 and then 2?"
       ],
-      "aiNarrative": "Compare Figures 6.1 and 6.2. Two pairs have disappeared. Each frame now carries its own link to the next one. To reach 1.1, follow one link out and take the second slot, counting from zero. You can work out those directions before the program runs.\n\nIf even the size of a frame is known in advance, why not set one out and fill the slots as the arguments come in? The author slips a call/cc into the evaluation of an argument. The saved continuation gets a 1, then gets another go with a 2. Each trip leaves behind a closure that can read the parameter.\n\nAsk the newer closure first and you should hear 2, then 1 from the older one. Give both trips the same frame and the second arrival overwrites the first. Keeping the size and slot numbers is fine. The interpreter needs a fresh frame each time it finishes evaluating the arguments.",
+      "aiNarrative": "The interpreter can store the link to the outer environment at the start of each frame instead of chaining frames with separate pairs. A lexical address records a depth and a slot: 1.1 means follow one link outward, then take slot 1, counting from zero. These lookup directions can be determined before execution.\n\nIf even the size of a frame is known in advance, why not set one out and fill the slots as the arguments come in? The author slips a call/cc into the evaluation of an argument. The saved continuation gets a 1, then gets another go with a 2. Each trip leaves behind a closure that can read the parameter.\n\nAsk the newer closure first and you should hear 2, then 1 from the older one. Give both trips the same frame and the second arrival overwrites the first. Keeping the size and slot numbers is fine. The interpreter needs a fresh frame each time it finishes evaluating the arguments.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -294,7 +294,7 @@
         "What remains to do when the recursive call in factorial returns?",
         "How could an error message recover a function name from global slot 10?"
       ],
-      "aiNarrative": "Cover up the little comment in Exercise 6.3. How would you know that global slot 10 holds the factorial function? Names that were so easy to discard during preprocessing suddenly look precious when a program goes wrong. Try borrowing the symbol table from Exercise 6.1 to put the name back.\n\nLook at the call to factorial itself. It's an ordinary call. Once the smaller factorial comes back, someone still has to multiply it by the original number. A caller content to pass the result straight on could hand over its own continuation unchanged.\n\nQueinnec puts the current environment in a register and lets the caller decide whether to save it. Losing an argument buys this interpreter no extra speed. The payoff shows up on paper. Give the uppercase combinators a different job and you can print the calling decisions the interpreter would otherwise carry out in silence.",
+      "aiNarrative": "In the preprocessed factorial example, global slot 10 holds fact. The number lets the machine locate the value but does not tell a person its name. A symbol table can recover that name when something goes wrong; the slot number is specific to this example.\n\nThe recursive factorial call is an ordinary call. Once the smaller factorial comes back, someone still has to multiply it by the original number. A caller content to pass the result straight on could hand over its own continuation unchanged.\n\nQueinnec puts the current environment in a register and lets the caller decide whether to save it. Losing an argument buys this interpreter no extra speed. The payoff shows up on paper. Give the uppercase combinators a different job and you can print the calling decisions the interpreter would otherwise carry out in silence.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -316,7 +316,7 @@
         "When the third argument is ready, in what order should the machine retrieve the first two?",
         "Why push zero on the stack before starting at address one?"
       ],
-      "aiNarrative": "One register for the result sounds generous until you try to evaluate three arguments. The first answer is in the register. The second argument contains another call, which wants the very same register. Try inventing names for all the answers you might need to keep. Queinnec gives up and invents the stack all over again.\n\nNow follow the lines in the drawing of a closure. One points to the entrance to the function. The machine makes a note of that address for later. Its immediate business is to follow the other line and skip the whole body.\n\nThere’s a lovely joke at the head of the first version of the machine’s code. Address zero says to stop. The machine tucks zero away on the stack and starts at one. When the outermost function finally returns, the first instruction gets its turn.",
+      "aiNarrative": "One register for the result sounds generous until you try to evaluate three arguments. The first answer is in the register. The second argument contains another call, which wants the very same register. Try inventing names for all the answers you might need to keep. Queinnec gives up and invents the stack all over again.\n\nA closure needs two distinct paths. One points to the entrance to the function. The machine makes a note of that address for later. Its immediate business is to follow the other line and skip the whole body.\n\nThere’s a lovely joke at the head of the first version of the machine’s code. Address zero says to stop. The machine tucks zero away on the stack and starts at one. When the outermost function finally returns, the first instruction gets its turn.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -382,7 +382,7 @@
         "If the function body mentions only x, why does this implementation keep y too?",
         "The diagram puts y in global slot 23. What do we know about its value?"
       ],
-      "aiNarrative": "A closure will tell you the value of x whenever you ask. Right now it’s three. Queinnec pairs the closure with an environment, takes that environment elsewhere and adds one to x. Ask the closure again. Four. How could it possibly know if all he’d taken away was a slip of paper with a three on it?\n\nTry the diagram with two variables called z. In the environment we’ve brought along, the first z you come to holds 33. But the import list names only x and y. For z we stay put and get 22.\n\nBy the time the prompt turns into two question marks, we can reach into the interpreter’s own working environment. Make room for a new name, when. Give it a procedure that receives the unevaluated expressions and decides when to evaluate them. The interpreter can now take orders in a slightly bigger language.",
+      "aiNarrative": "A closure will tell you the value of x whenever you ask. Right now it’s three. Queinnec pairs the closure with an environment, takes that environment elsewhere and adds one to x. Ask the closure again. Four. How could it possibly know if all he’d taken away was a slip of paper with a three on it?\n\nSuppose two variables are both called z. In the environment we’ve brought along, the first z you come to holds 33. But the import list names only x and y. For z we stay put and get 22.\n\nBy the time the prompt turns into two question marks, we can reach into the interpreter’s own working environment. Make room for a new name, when. Give it a procedure that receives the unevaluated expressions and decides when to evaluate them. The interpreter can now take orders in a slightly bigger language.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -404,7 +404,7 @@
         "Why does writing five as three plus two leave an extra job for the runtime library?",
         "How can the expander get stuck in a loop before anyone has tested the loop condition?"
       ],
-      "aiNarrative": "Two questions side by side. What’s the factorial of five? What’s the factorial of three plus two? Both answers are 120. Sneak a look just after the macros have expanded, before the program runs, and only one of those answers has arrived.\n\nThe rule in this example recognizes a positive integer written out as a literal. Faced with five, the expander uses its own factorial routine on the spot. Faced with an addition, it leaves the sum alone and wraps a call to a second factorial routine around it. That one gets to work at runtime.\n\nNow try taking a pentagon out of Queinnec’s assembly diagram. You can ship a finished application without the library that helped expand its macros. But suppose you’re shipping an interpreter and the recipient wants to type in another question using that macro. Better put the pentagon back.",
+      "aiNarrative": "Two questions side by side. What’s the factorial of five? What’s the factorial of three plus two? Both answers are 120. Sneak a look just after the macros have expanded, before the program runs, and only one of those answers has arrived.\n\nThe rule in this example recognizes a positive integer written out as a literal. Faced with five, the expander uses its own factorial routine on the spot. Faced with an addition, it leaves the sum alone and wraps a call to a second factorial routine around it. That one gets to work at runtime.\n\nA program whose macros have already been expanded need not ship with the expander and tools used only during expansion. An interactive interpreter faces a different situation: its user may enter a new expression containing that macro, so the system must retain the expander and whatever tools are needed to expand it. The choice depends on whether new macro calls will be introduced after delivery.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -445,10 +445,10 @@
         "code generation"
       ],
       "inspectionQuestions": [
-        "Why does tmp get a box in Figure 10.2 while other locals go without?",
+        "Why does the compiler put mutable local tmp in a shared box instead of boxing every local variable?",
         "Once the inner function moves out on its own, where can it get i?"
       ],
-      "aiNarrative": "Write 1 on a scrap of paper. The first call to the counter changes it to 2. A function takes that 2 and promptly hands back another function. A little extravagant, perhaps, until you call the counter again and rub out the 2.\n\nNow the paper says 3. The function waiting in tmp finally gets its turn. It puts the 2 it remembers in front of the 3 it just received. There’s your list. One more glance at the paper in place of that memory would have ruined the answer.\n\nLay Figures 10.2 and 10.3 side by side. One gives the mutable local tmp a box. The other packs up i for the inner function. In C that function has to move out of the nest. Trace the lines in the drawing. Could you pack its bags before it leaves?",
+      "aiNarrative": "Write 1 on a scrap of paper. The first call to the counter changes it to 2. A function takes that 2 and promptly hands back another function. A little extravagant, perhaps, until you call the counter again and rub out the 2.\n\nNow the paper says 3. The function waiting in tmp finally gets its turn. It puts the 2 it remembers in front of the 3 it just received. There’s your list. One more glance at the paper in place of that memory would have ruined the answer.\n\nDuring compilation, the mutable local tmp needs a shared box, while the inner function must retain the outer variable i it uses. Moving to C lets the function definition leave its nested position, but the closure still has to carry its free variables. A variable needed by an inner function may even have to pass through an intermediate function to reach it.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -470,7 +470,7 @@
         "Write 75 in binary and cross out the rightmost digit. What’s left?",
         "Both listings print the same two numbers. What are the extra functions doing in the second one?"
       ],
-      "aiNarrative": "In Figure 10.5, 37 goes in and 75 comes out. Double 37 to make room on the right, then put a 1 in that space. Next time the program sees this value, one glance at the last bit will tell it how to read it. Try 38. How far apart do the neighbors end up?\n\nOne bit will identify an integer. What would it take to pick up an old calculation? It’s one thing to jump out while a C function is still active. Imagine trying to go back after it’s returned.\n\nFind the two C listings. The first runs to about 80 lines, the second to 140. Jobs that once waited quietly for a function to return now have functions of their own, passed in as arguments. The numbers on the screen haven’t changed. All that extra paper shows how much we meant by the word “return.”",
+      "aiNarrative": "A low-bit tag can encode 37 as 75: double the value, then set the lowest bit to 1. The program can recognize the result as a small integer under that convention; its neighbor 38 becomes 77.\n\nOne bit will identify an integer. What would it take to pick up an old calculation? It’s one thing to jump out while a C function is still active. Imagine trying to go back after it’s returned.\n\nBoth C programs print 2 and 3, but arrange the remaining work differently. In the continuation-passing version, work that would follow a return becomes a function passed as an argument. The author cautions that this transformation alone does not guarantee tail-call optimization on the C stack.",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -514,7 +514,7 @@
         "What has to stay around if we can both call a generic function and add methods to it?",
         "A grandchild uses its parent’s special drawing method. Should a change at the grandparent level reach it?"
       ],
-      "aiNarrative": "Try a drawing experiment with those polygons. Suppose a drawing function traces the outline of a polygon. For a while that suits the colored polygons too. Then you give them a method of their own that draws an outline and fills it in.\n\nNow you want ordinary polygons drawn with dashed lines. Replace every entry down the family tree and you’ve just wiped the color off the page. The book’s update procedure stops when it meets a branch that already has its own method. The descendants on that branch can keep theirs too.\n\nWhen it’s time to draw, the job is pleasantly short. Take the designated argument, get its class number and look up the method. How many slots did you set aside for that table? Who has to tend them whenever a class arrives or a method changes?",
+      "aiNarrative": "Try a drawing experiment with polygons. Suppose a drawing function traces the outline of a polygon. For a while that suits the colored polygons too. Then you give them a method of their own that draws an outline and fills it in.\n\nNow you want ordinary polygons drawn with dashed lines. Replace every entry down the family tree and you’ve just wiped the color off the page. The book’s update procedure stops when it meets a branch that already has its own method. The descendants on that branch can keep theirs too.\n\nWhen it’s time to draw, the job is pleasantly short. Take the designated argument, get its class number and look up the method. How many slots did you set aside for that table? Who has to tend them whenever a class arrives or a method changes?",
       "estimatedMinutes": 12,
       "structure": []
     },
@@ -536,30 +536,8 @@
         "If the factorial of 4 came out right, why didn’t the multiplication by two get its turn?",
         "What does the fast lookup in Exercise 7.4 miss when an earlier computation resumes?"
       ],
-      "aiNarrative": "Take the factorial of 4 and double it. Your pencil has already put 48 on the page. The answer at the back gives 24. Before you do the arithmetic again, see who gets the 24 the instant it’s ready.\n\nThe program hands the result to a continuation it saved earlier. At that point there was no doubling on the agenda. Going back leaves the multiplication waiting right where it was. Here I’d allow myself an extra line beside every intermediate result to jot down who’s expecting it.\n\nSometimes the answer deserves a question mark of its own. In Exercise 7.4 Queinnec gives us a quick way to look up a dynamic variable and then spots the flaw himself. Finding one value today works beautifully. Bring out yesterday’s continuation. How will we recover all the bindings that were in force yesterday?",
+      "aiNarrative": "One exercise computes the factorial of 4 inside an apparent multiplication by two. Ordinary arithmetic suggests 48, but this program returns 24. The difference is not multiplication: it is which continuation receives the result.\n\nThe program passes 24 to a continuation captured earlier, before the doubling belonged to its pending computation. Invoking that continuation abandons the current pending multiplication, so the doubling does not run.\n\nSometimes the answer deserves a question mark of its own. In Exercise 7.4 Queinnec gives us a quick way to look up a dynamic variable and then spots the flaw himself. Finding one value today works beautifully. Bring out yesterday’s continuation. How will we recover all the bindings that were in force yesterday?",
       "estimatedMinutes": 9,
-      "structure": []
-    },
-    {
-      "chapterTitle": "Epilogue · Where Does Factorial Go Next?",
-      "keySentences": [
-        "Recursive factorial leaves multiplications pending while it waits for smaller results.",
-        "A continuation represents what a computation will do next; invoking a captured one changes the control destination.",
-        "Implementing continuations also requires care around their relationship to environments and state."
-      ],
-      "keywords": [
-        "factorial",
-        "recursion",
-        "continuations",
-        "call/cc",
-        "control flow"
-      ],
-      "inspectionQuestions": [
-        "When factorial recurses, how does an unfinished multiplication wait for the smaller result?",
-        "Why can invoking a previously captured continuation skip some work in the current expression?"
-      ],
-      "aiNarrative": "In factorial, each level waits for a smaller result before multiplying it by the number it holds. The book returns to this familiar example as interpreters and compilers change, letting readers see where the unfinished work is kept.\n\nA continuation gives a name to “what happens next.” In one example an expression appears to multiply the result by two, but sends four factorial to a previously captured continuation. Control skips that multiplication, producing twenty-four rather than forty-eight. Following the return destination makes the example clearer than looking at the expression alone.\n\nWhen a program retains a continuation and invokes it later, an implementation must also handle the relationship between the control point and its environment. That does not automatically mean all mutable state is rewound. The book puts such boundaries in view, inviting readers to ask not only how to use a language, but how it works.",
-      "estimatedMinutes": 6,
       "structure": []
     }
   ]

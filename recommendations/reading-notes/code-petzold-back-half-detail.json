@@ -1,0 +1,276 @@
+{
+  "zh-Hans": {
+    "21": {
+      "chapterTitle": "第二十一章 连接总线",
+      "keywords": [
+        "总线",
+        "内存",
+        "显示器",
+        "键盘",
+        "磁盘"
+      ],
+      "inspectionQuestions": [
+        "多个设备怎样共享与处理器相连的数据线？",
+        "键盘扫描和中断各自负责什么？"
+      ],
+      "keySentences": [
+        "总线连接处理器和外围设备。",
+        "地址与控制信号选定操作对象。",
+        "三态输出让未选中的设备暂时让出共享总线。"
+      ],
+      "aiNarrative": "处理器已经有了，还要给它接上内存、屏幕、键盘和磁盘。作者把它们放到总线上：地址指向对象，数据线传递内容，控制信号说明当前要做什么。\n\n多个设备共用线路时，不能让它们同时给出互相冲突的输出。书中介绍三态输出：未被选中的设备暂时让出线路，让被选中的设备回答。文本显示可以用字符码查找字形，再把字形送上屏幕；图形模式则可以直接为各个像素保存数值。键盘扫描用来识别按下的键，中断则通知处理器有事件需要处理。\n\n磁盘则让资料在断电后仍能保存。一次普通的输入或输出，背后要靠处理器、总线和设备共同完成。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "25": {
+      "chapterTitle": "第二十五章 图形革命",
+      "keywords": [
+        "图形界面",
+        "像素",
+        "压缩",
+        "数字声音",
+        "网络"
+      ],
+      "inspectionQuestions": [
+        "屏幕怎样从逐行显示文字变成可以操作窗口和图像？",
+        "图片、声音和网页又怎样回到数字编码？"
+      ],
+      "keySentences": [
+        "图形界面让屏幕成为可交互的二维空间。",
+        "图像和声音可以数字化表示，也可以按需要压缩。",
+        "网络协议让不同机器交换信息。"
+      ],
+      "aiNarrative": "从电传打字机一行行吐出的文字，到 Alto 和 Macintosh 屏幕上的窗口、按钮与鼠标，人与机器打交道的方式发生了变化。作者把这些界面的发展放进硬件逐渐变快、存储逐渐变大的背景里。\n\n一张图可以用线条和曲线描述，也可以拆成像素。声音则可以在一系列时刻取样，把测得的值存成数字；播放时再根据这些样本重建声音，取样方式会影响保留的细节。压缩能节省空间，有损压缩会舍弃一部分信息。\n\n最后，网页用链接把分散的信息接起来，网络协议把数据送往远处。书以光纤中的光信号收尾，回到开篇那两个隔街用手电筒聊天的孩子：方式变了，约定如何传递信息的问题仍在。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "21": {
+      "chapterTitle": "Chapter 21: Get on the Bus",
+      "keywords": [
+        "bus",
+        "memory",
+        "display",
+        "keyboard",
+        "disk"
+      ],
+      "inspectionQuestions": [
+        "How can several devices share data lines with a processor?",
+        "What roles do keyboard scanning and interrupts play?"
+      ],
+      "keySentences": [
+        "A bus connects the processor and peripherals.",
+        "Address and control signals select operations.",
+        "Tri-state outputs let unselected devices release the shared bus."
+      ],
+      "aiNarrative": "A processor needs memory, a display, a keyboard and a disk. Petzold connects them through a bus: addresses select destinations, data lines carry values and control signals say what should happen.\n\nWhen several devices share a line, they cannot all drive conflicting values at once. A tri-state output lets an unselected device effectively step aside while the selected device responds. A text display can use character codes to look up glyphs, while a graphics display can store pixel values directly. Keyboard scanning identifies the pressed key. An interrupt alerts the processor that an event needs attention.\n\nThe disk can retain information after power is removed. Even familiar input and output depend on the processor, bus and devices working together.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "14": {
+      "chapterTitle": "Chapter 14: Feedback and Flip-Flops",
+      "keywords": [
+        "feedback",
+        "oscillator",
+        "latch",
+        "clock",
+        "counter"
+      ],
+      "inspectionQuestions": [
+        "Why can a lamp retain its state after both switches return to their original positions?",
+        "How can feeding an output back help make a counter?"
+      ],
+      "keySentences": [
+        "Feedback can create oscillation or stable states.",
+        "A latch can retain one bit.",
+        "Clocked flip-flops can be combined into a counter."
+      ],
+      "aiNarrative": "A relay turns itself off, its contact springs back, and the circuit turns on again. Repeat the motion quickly and you have a buzzer; electrically, it is an oscillator.\n\nWire feedback differently and the lamp can remember. Press and release one switch and it stays on; press the other and it stays off. The switch positions are the same afterward, but the outcome depends on what happened before. Feed an inverted output back to a flip-flop and it can toggle on each clock edge. Connect several stages and their outputs form a count, with some delay between stages.\n\nPetzold compares level-sensitive latches with edge-triggered flip-flops, then combines stored bits into multi-bit storage.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "17": {
+      "chapterTitle": "Chapter 17: Automation",
+      "keywords": [
+        "operation code",
+        "instruction",
+        "shared memory",
+        "conditional jump",
+        "loop"
+      ],
+      "inspectionQuestions": [
+        "How does the machine know when to load, add or stop?",
+        "How can a sequential machine repeat a calculation and end at the right time?"
+      ],
+      "keySentences": [
+        "Operation codes select actions in the same hardware.",
+        "Addresses allow data to be revisited.",
+        "Conditional jumps control repetition."
+      ],
+      "aiNarrative": "An adder that automatically reads a list of numbers sounds convenient, until it keeps going and eventually adds the list a second time. Petzold gives it a way to stop, then adds operations to load, add, subtract and store.\n\nOperation codes tell the hardware what to do. Addresses let later instructions return to data or reuse a result. Code and data eventually share the same memory, so what a byte means depends on how it is being used.\n\nA jump sends execution elsewhere; a conditional jump first checks a flag. The author uses repeated addition to multiply, then reveals a bug on the second run: the first run changed data the program needed again. Designing the instructions has become as important as wiring the machine.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "25": {
+      "chapterTitle": "Chapter 25: The Graphical Revolution",
+      "keywords": [
+        "graphical interface",
+        "pixels",
+        "compression",
+        "digital audio",
+        "networks"
+      ],
+      "inspectionQuestions": [
+        "How did a screen move from showing lines of text to interactive windows and images?",
+        "How do pictures, sound and web pages return to numerical codes?"
+      ],
+      "keySentences": [
+        "Graphical interfaces make the screen an interactive two-dimensional space.",
+        "Images and sound need representations and sometimes compression.",
+        "Network protocols allow machines to exchange information."
+      ],
+      "aiNarrative": "The screen changes from lines arriving on a teletype to windows, buttons and a mouse on machines such as the Alto and Macintosh. Petzold places that change alongside faster hardware and more affordable memory.\n\nAn image can be described with lines and curves or broken into pixels. To store sound, a system samples its value at a series of times and records the numbers. Playback reconstructs sound from those samples, whose choice affects the detail retained. Compression saves space; a lossy method discards some information.\n\nThe web connects information through links, while network protocols carry data between machines. The book ends with light traveling through optical fiber and returns us to those two friends signaling across the street. The medium has changed; the need for an agreed code remains.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "21": {
+      "chapterTitle": "第21章 バスにつなぐ",
+      "keywords": [
+        "バス",
+        "メモリ",
+        "ディスプレイ",
+        "キーボード",
+        "ディスク"
+      ],
+      "inspectionQuestions": [
+        "複数の装置はプロセッサとのデータ線をどう共有するか。",
+        "キーボードの走査と割り込みはそれぞれ何をするか。"
+      ],
+      "keySentences": [
+        "バスはプロセッサと周辺装置をつなぐ。",
+        "アドレスと制御信号が操作対象を選ぶ。",
+        "三状態出力により、選ばれていない装置は共有バスから離れる。"
+      ],
+      "aiNarrative": "プロセッサにメモリ、画面、キーボード、ディスクをつなぐ。バスではアドレスが対象を指定し、データ線が値を運び、制御信号が何をするかを知らせる。\n\n複数の装置が一本の線を共有するとき、互いに違う値を同時に出してはいけない。三状態出力なら、選ばれていない装置は線から身を引き、選ばれた装置が応答できる。文字表示では文字コードから字形を引いて画面に描ける。グラフィック表示では、画素ごとの値を直接記憶できる。キーボードの走査は押されたキーを調べ、割り込みは処理が必要な出来事をプロセッサに知らせる。\n\nディスクは電源を切った後も情報を保つ。いつもの入出力は、プロセッサ、バス、各装置の協力で成り立っている。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "25": {
+      "chapterTitle": "第25章 グラフィック革命",
+      "keywords": [
+        "グラフィカル画面",
+        "画素",
+        "圧縮",
+        "デジタル音声",
+        "ネットワーク"
+      ],
+      "inspectionQuestions": [
+        "一行ずつ文字を表示していた画面は、どう窓や画像を操作する場所になったか。",
+        "画像や音はどう数字に戻るか。"
+      ],
+      "keySentences": [
+        "グラフィカル画面は操作できる二次元空間を作る。",
+        "画像や音は数値で表せ、必要に応じて圧縮できる。",
+        "ネットワークの規約が機械同士の情報交換を支える。"
+      ],
+      "aiNarrative": "テレタイプから届く文字の列は、Alto や Macintosh の窓、ボタン、マウスへと変わっていく。著者はこれを、機械が速くなりメモリが使いやすくなった歴史とともに描く。\n\n画像は線や曲線で表すことも、画素に分けることもできる。音は複数の時点で値を取り、数字として保存する。再生時にはその標本から音を再構成し、標本の取り方が残る細部に影響する。圧縮は容量を減らすが、非可逆圧縮では一部の情報を捨てる。\n\nウェブはリンクで離れた情報を結び、ネットワークの規約がデータを運ぶ。最後に光ファイバーの話から、向かい合う窓の友だちが懐中電灯で送った光へ戻る。方法が変わっても、符号を共有する必要は続いている。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "21": {
+      "chapterTitle": "21장 버스에 연결하기",
+      "keywords": [
+        "버스",
+        "메모리",
+        "화면",
+        "키보드",
+        "디스크"
+      ],
+      "inspectionQuestions": [
+        "여러 장치가 프로세서와의 데이터 선을 어떻게 공유할까?",
+        "키보드 스캔과 인터럽트는 각각 어떤 역할을 할까?"
+      ],
+      "keySentences": [
+        "버스는 프로세서와 주변 장치를 연결한다.",
+        "주소와 제어 신호가 작업 대상을 선택한다.",
+        "3상태 출력은 선택되지 않은 장치가 공유 버스에서 물러나게 한다."
+      ],
+      "aiNarrative": "프로세서에 메모리와 화면, 키보드와 디스크를 연결한다. 버스에서 주소는 대상을 고르고 데이터 선은 값을 옮기며 제어 신호는 할 일을 알린다.\n\n여러 장치가 선을 공유할 때 서로 다른 값을 동시에 밀어 넣으면 곤란하다. 3상태 출력에서는 선택되지 않은 장치가 물러나고 선택된 장치가 응답할 수 있다. 문자 화면은 문자 코드로 글자 모양을 찾아 표시할 수 있다. 그래픽 화면은 각 픽셀의 값을 직접 저장할 수도 있다. 키보드 스캔은 눌린 키를 찾고, 인터럽트는 처리할 일이 생겼음을 프로세서에 알린다.\n\n디스크는 전원을 꺼도 정보를 보관한다. 익숙한 입출력은 프로세서와 버스, 장치가 함께 움직여야 가능하다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "25": {
+      "chapterTitle": "25장 그래픽 혁명",
+      "keywords": [
+        "그래픽 화면",
+        "픽셀",
+        "압축",
+        "디지털 소리",
+        "네트워크"
+      ],
+      "inspectionQuestions": [
+        "한 줄씩 글자를 보여 주던 화면은 어떻게 창과 그림을 조작하는 공간이 되었을까?",
+        "그림과 소리는 어떻게 숫자로 돌아갈까?"
+      ],
+      "keySentences": [
+        "그래픽 화면은 조작 가능한 2차원 공간을 만든다.",
+        "이미지와 소리는 숫자로 표현하고 필요에 따라 압축할 수 있다.",
+        "네트워크 규약은 기계 간 정보 교환을 돕는다."
+      ],
+      "aiNarrative": "텔레타이프로 도착하던 글자 줄은 Alto와 매킨토시의 창과 버튼, 마우스로 바뀐다. 저자는 이 변화를 더 빠른 하드웨어와 저렴해진 메모리의 역사와 함께 그린다.\n\n그림은 선과 곡선으로 나타낼 수도 있고 픽셀로 나눌 수도 있다. 소리는 여러 시점의 값을 표본으로 뽑아 숫자로 저장한다. 재생할 때는 그 표본으로 소리를 재구성하며, 표본을 얻는 방식이 남는 세부 정보에 영향을 준다. 압축은 공간을 줄이지만 손실 압축은 정보 일부를 버린다.\n\n웹은 링크로 떨어진 정보를 잇고 네트워크 규약은 데이터를 옮긴다. 책은 광섬유의 빛에서 시작 부분의 손전등을 든 두 친구에게 돌아온다. 방식이 달라져도 부호를 함께 정해야 한다는 점은 이어진다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "21": {
+      "chapterTitle": "अध्याय 21: बस पर सवार",
+      "keywords": [
+        "बस",
+        "मेमोरी",
+        "डिस्प्ले",
+        "कीबोर्ड",
+        "डिस्क"
+      ],
+      "inspectionQuestions": [
+        "कई उपकरण प्रोसेसर के साथ डेटा लाइनें कैसे साझा करते हैं?",
+        "कीबोर्ड स्कैन और इंटरप्ट अलग-अलग क्या काम करते हैं?"
+      ],
+      "keySentences": [
+        "बस प्रोसेसर और बाहरी उपकरणों को जोड़ती है।",
+        "पता और नियंत्रण संकेत काम चुनते हैं।",
+        "त्रि-अवस्था आउटपुट से न चुना गया उपकरण साझा बस छोड़ देता है।"
+      ],
+      "aiNarrative": "प्रोसेसर अकेला कुछ खास नहीं कर पाएगा। उसे मेमोरी, स्क्रीन, कीबोर्ड और डिस्क से बात करनी है। पेट्ज़ोल्ड इन्हें बस से जोड़ते हैं: पता मंज़िल चुनता है, डेटा लाइनें मान ले जाती हैं और नियंत्रण संकेत बताते हैं कि करना क्या है।\n\nकई उपकरण एक ही लाइन साझा करें तो वे एक साथ अलग-अलग मान नहीं चला सकते। त्रि-अवस्था आउटपुट से जो उपकरण इस समय चुना नहीं गया, वह लाइन से प्रभावी रूप से अलग हो सकता है। तब चुने हुए उपकरण के जवाब के लिए रास्ता साफ़ रहता है। पाठ दिखाते समय वर्ण कोड से अक्षर की आकृति खोजी जा सकती है। ग्राफ़िक्स में अलग-अलग पिक्सेल के मान सीधे रखे जा सकते हैं। कीबोर्ड स्कैन दबाई गई कुंजी पहचानता है। इंटरप्ट प्रोसेसर को बताता है कि किसी घटना पर ध्यान देना है।\n\nडिस्क बिजली जाने के बाद भी सूचना रखती है। साधारण इनपुट और आउटपुट के लिए प्रोसेसर, बस और उपकरणों को मिलकर काम करना पड़ता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    "25": {
+      "chapterTitle": "अध्याय 25: चित्रमय क्रांति",
+      "keywords": [
+        "ग्राफ़िकल इंटरफ़ेस",
+        "पिक्सेल",
+        "संपीड़न",
+        "डिजिटल ध्वनि",
+        "नेटवर्क"
+      ],
+      "inspectionQuestions": [
+        "पाठ की पंक्तियों वाली स्क्रीन से खिड़कियों और चित्रों तक यात्रा कैसे हुई?",
+        "तस्वीर, आवाज़ और वेब पेज फिर से संख्यात्मक कोड में कैसे बदलते हैं?"
+      ],
+      "keySentences": [
+        "ग्राफ़िकल इंटरफ़ेस स्क्रीन को संवाद की द्विआयामी जगह बनाता है।",
+        "चित्र और ध्वनि को निरूपण और कभी संपीड़न चाहिए।",
+        "नेटवर्क प्रोटोकॉल मशीनों के बीच सूचना भेजते हैं।"
+      ],
+      "aiNarrative": "टेलीटाइप से आती पाठ की पंक्तियों की जगह अब Alto और Macintosh जैसी मशीनों पर खिड़कियाँ, बटन और माउस दिखाई देते हैं। पेट्ज़ोल्ड इस बदलाव को तेज़ होते हार्डवेयर और सस्ती होती मेमोरी के साथ जोड़कर देखते हैं।\n\nतस्वीर को रेखाओं और वक्रों से बताया जा सकता है या पिक्सेल में बाँटा जा सकता है। ध्वनि के लिए अलग-अलग समय पर मान लेकर संख्याओं के रूप में दर्ज किए जाते हैं। बजाते समय इन्हीं नमूनों से आवाज़ दोबारा बनती है; नमूना लेने का तरीका बचे हुए विवरण को प्रभावित करता है। संपीड़न जगह बचाता है, और हानि वाला तरीका कुछ सूचना हटाता है।\n\nवेब लिंक से जानकारी जोड़ता है और नेटवर्क प्रोटोकॉल मशीनों के बीच डेटा पहुँचाते हैं। किताब प्रकाश-तंतु से गुजरती रोशनी तक आती है और सड़क के पार संकेत भेजते उन दो दोस्तों की याद दिलाती है। माध्यम बदल गया है; दोनों सिरों को कोड पर सहमत होना अब भी ज़रूरी है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

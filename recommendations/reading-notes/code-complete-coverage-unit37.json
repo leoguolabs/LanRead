@@ -1,0 +1,122 @@
+{
+  "zh-Hans": {
+    "37": {
+      "chapterTitle": "第31章 · 眼睛多看见了一对括号",
+      "keySentences": [
+        "程序的外观应当跟执行时的结构相符。",
+        "空格不会改变运算优先级，却可能误导读者。",
+        "按任务分组并留出空行，能显示内容何时换了话题。"
+      ],
+      "keywords": [
+        "布局",
+        "缩进",
+        "运算顺序",
+        "空行",
+        "大括号"
+      ],
+      "inspectionQuestions": [
+        "三行交换语句缩进一样，循环到底管了几行？",
+        "怎样挪几个空格，就能让人把十八看成六十三？"
+      ],
+      "aiNarrative": "循环下面齐齐整整缩进去三行，正好是交换两个值的三步。你大概已经在心里把交换做完了，眼睛还替程序补全了一对大括号。可编译器只认写在纸上的东西，循环里其实只有第一行，后两行都在外面。\n\n另一个例子是算式。3+4 * 2+7，眼睛顺着空格分组，先算三加四和二加七，再相乘，得六十三。照程序的规矩，先做中间的乘法，加完两头，答案是十八。空格不改变运算优先级，却可能让读者误判表达式的结构。\n\n给窗口设颜色和标题，给光标定闪烁频率，把等号全排齐，还容易让人以为这是一件事。若各句之间没有先后约束，就各归各位，中间空一行。读者扫过去，什么时候换了话题，纸面上就看得出来。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "en": {
+    "37": {
+      "chapterTitle": "Chapter 31 · The Braces Your Eyes Supplied",
+      "keySentences": [
+        "The shape of a program should agree with the structure it executes.",
+        "Spacing does not change arithmetic precedence, but it can mislead readers.",
+        "Blank lines can mark a change of task."
+      ],
+      "keywords": [
+        "layout",
+        "indentation",
+        "precedence",
+        "blank lines",
+        "braces"
+      ],
+      "inspectionQuestions": [
+        "Three lines of a swap line up under a loop. How many does it control?",
+        "How could moving a few spaces persuade someone to read eighteen as sixty-three?"
+      ],
+      "aiNarrative": "Three neatly indented lines under a loop look exactly like the three steps of a swap. You may have finished the exchange in your head before you notice the pair of braces your eyes supplied. The compiler has less imagination. Only the first line belongs to the loop. The other two sit outside it.\n\nAnother example is arithmetic. With 3+4 * 2+7, the spaces invite you to add three and four, add two and seven, then multiply to get sixty-three. The program does the multiplication in the middle first. Add the ends and you get eighteen.\n\nSetting a window’s color and title and choosing how fast the cursor blinks can look like one job when all the equals signs line up. If the statements are independent, group them by purpose and leave a blank line between the groups. A reader skimming the page can see exactly where the subject changes.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ja": {
+    "37": {
+      "chapterTitle": "第31章 · 目が補った波括弧",
+      "keySentences": [
+        "コードの見た目が実際の構造と合うと読みやすい。",
+        "空白は演算の優先順位を変えないが読み手を誤らせうる。",
+        "仕事のまとまりの間の空行は話題の切れ目を示す。"
+      ],
+      "keywords": [
+        "レイアウト",
+        "字下げ",
+        "優先順位",
+        "空行",
+        "波括弧"
+      ],
+      "inspectionQuestions": [
+        "そろって字下げされた交換の三行のうち、ループの中にあるのは何行か？",
+        "空白の位置だけで18が63に見えるのはどうしてか？"
+      ],
+      "aiNarrative": "ループの下にきちんと字下げされた三行。二つの値を交換するおなじみの三手だ。頭の中でもう交換を済ませたころに、目が勝手に一組の波括弧を補っていたことに気づく。コンパイラにその想像力はない。ループの中は一行目だけで、残りの二行は外にいる。\n\nもう一つの例は計算式だ。3+4 * 2+7 と書かれると、空白に誘われて3と4、2と7を先に足し、掛けて63と答えたくなる。実行時には真ん中の掛け算が先だ。両端を足して18になる。\n\n窓の色やタイトルを決める文とカーソルの点滅する速さを決める文も、等号をきれいにそろえると一つの仕事に見える。前後の制約がなければ、何を設定するかで集め、間を一行空ける。ざっと目を通すだけでどこから話が変わったかわかる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "ko": {
+    "37": {
+      "chapterTitle": "31장 · 눈이 보태 준 중괄호",
+      "keySentences": [
+        "코드의 모양은 실제 실행 구조와 맞아야 한다.",
+        "공백은 연산 우선순위를 바꾸지 않지만 독자를 오도할 수 있다.",
+        "일의 덩어리 사이 빈 줄은 주제가 바뀌는 지점을 보여 준다."
+      ],
+      "keywords": [
+        "배치",
+        "들여쓰기",
+        "우선순위",
+        "빈 줄",
+        "중괄호"
+      ],
+      "inspectionQuestions": [
+        "나란히 들여쓴 세 줄 가운데 실제로 반복문에 들어간 줄은 몇 줄일까?",
+        "어디에 공백을 두면 18을 63으로 읽게 될까?"
+      ],
+      "aiNarrative": "반복문 아래 세 줄이 얌전히 같은 폭으로 들여 쓰여 있다. 두 값을 바꾸는 낯익은 세 단계다. 머릿속에서 교환을 끝내고 나서야 눈이 중괄호 한 쌍을 보태 읽었다는 걸 깨닫는다. 컴파일러는 그만큼 상상력이 좋지 않다. 첫 줄만 반복문 안에 있고 나머지 두 줄은 밖에 있다.\n\n다른 예는 계산식이다. 3+4 * 2+7이라고 쓰면 공백을 따라 3과 4, 2와 7을 먼저 더한 뒤 둘을 곱해서 63이라고 답하고 싶어진다. 실제로는 가운데 곱셈이 먼저다. 양쪽 끝을 더하면 18이다.\n\n창의 색과 제목을 정하는 일과 커서가 깜빡이는 속도를 정하는 일도 등호가 반듯이 맞으면 한 가지 일 같다. 앞뒤 순서에 제약이 없다면 설정할 대상끼리 모아 중간을 한 줄 비워 보자. 코드를 훑어보기만 해도 어디서 이야기 주제가 바뀌는지 눈에 들어온다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  },
+  "hi": {
+    "37": {
+      "chapterTitle": "अध्याय 31 · आँखों ने अपनी तरफ़ से कोष्ठक लगा दिए",
+      "keySentences": [
+        "प्रोग्राम की दिखावट उसके वास्तविक चलने के ढाँचे से मेल खानी चाहिए।",
+        "खाली जगह गणना की प्राथमिकता नहीं बदलती, पर पाठक को भ्रमित कर सकती है।",
+        "काम के समूहों के बीच खाली पंक्ति विषय बदलने का संकेत देती है।"
+      ],
+      "keywords": [
+        "बनावट",
+        "हाशिया",
+        "क्रियाओं का क्रम",
+        "ख़ाली पंक्ति",
+        "घुमावदार कोष्ठक"
+      ],
+      "inspectionQuestions": [
+        "तीन पंक्तियाँ बराबर अंदर लिखी हैं, लूप में कितनी आती हैं?",
+        "ख़ाली जगहें खिसकाने से अठारह कहाँ तिरसठ जैसा दिखता है?"
+      ],
+      "aiNarrative": "लूप के नीचे तीन पंक्तियाँ एक बराबर अंदर से शुरू होती हैं। दो मान आपस में बदलने के वही तीन जाने-पहचाने क़दम। मन में अदला-बदली पूरी कर चुके होंगे, फिर दिखेगा कि आँख ने एक जोड़ी कोष्ठक अपनी तरफ़ से लगा दिए। कंपाइलर की कल्पना इतनी तेज़ नहीं। पहली ही पंक्ति लूप के अंदर है, बाक़ी दोनों बाहर।\n\nएक और उदाहरण गणना का है। 3+4 * 2+7 में ख़ाली जगहें कहती हैं पहले तीन और चार, दो और सात जोड़ लो, फिर गुणा। जवाब तिरसठ। असली क्रम में बीच का गुणा पहले हुआ और दोनों छोर जोड़कर अठारह मिले।\n\nखिड़की का रंग और शीर्षक तय करना, कर्सर के झपकने की रफ़्तार चुनना, सब एक ही काम लगते हैं जब बराबरी के निशान एक सीध में हों। क्रम की पाबंदी न हो तो काम के हिसाब से समूह बनाकर बीच में एक पंक्ति छोड़ दें। नज़र फिराते ही बात बदलने की जगह दिख जाएगी।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  }
+}

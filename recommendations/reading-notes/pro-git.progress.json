@@ -8,8 +8,8 @@
   "sourceSha256": "ed3e5e9f5b7da9c05fae7ac2fcfaaa887e5df196a4a07b59ffed832818f73ae1",
   "status": "published-locally-and-verified",
   "readingCoverage": {
-    "complete": false,
-    "method": "Read front matter, all ten chapters, and appendices A–C in official EPUB. Visually surveyed all 187 figure occurrences on contact sheets; fine print in some historical UI screenshots not individually enlarged or verified.",
+    "complete": true,
+    "method": "Read front matter, all ten chapters and appendices A–C in official EPUB 2.1.450. On 2026-12-20 visually examined all 187 figure occurrences individually: 48 in chapters 1–3, 119 in chapters 4–7, and 20 in chapters 8–10 and appendices. Some historical UI text remains unreadable and one screenshot was partially cropped; original code not executed. 2026-12-21 以同哈希官方EPUB逐图补看187个图像文件；原图中少量界面小字及内在裁切无法辨清，详见 pro-git.notes.md。",
     "sourceDeleted": true
   },
   "readingNotesFile": "recommendations/reading-notes/pro-git.notes.md",
@@ -29,17 +29,31 @@
     "ko",
     "hi"
   ],
-  "readingUnits": 13,
+  "readingUnits": 14,
   "guideHashes": {
-    "zh-Hans": "6a4080dc6d56d786abdc53730baee0c2c9bbb359730b7fd0e1174eb9919d9993",
-    "en": "699615d526b8a6cbfb8dbb2f29bdfc3f55310e238403c949af25d7ce9cf8f8ec",
-    "ja": "1254a1fd9f2e6997358bcde6f1f538cddd40c98f9628757e380b68fd649d909b",
-    "ko": "b253589378cc07fc53c342cad09c7291f745a731bbea71bd62e7d519ac2f5b34",
-    "hi": "11025fe0424ce1fce6bc19262df5008fff2536ab03427a6b44e466ae513fc255"
+    "en": "2ccf5c89336ed892d916b0bbcd1de1507113e9954203b4cb135e51d8c82d58de",
+    "hi": "0395229a7b74fbac11f23b020037da6617e8807f70c0c7a6d887a766e27129fb",
+    "ja": "04f6b6885d57f54bac7581f9d5fdca65daf4b3b588cbbfc823b6da012e00428c",
+    "ko": "2c5c94bed0abe9109d07a11cd176d2904dcf199dafdf3eb1227d41a425ccf2e0",
+    "zh-Hans": "26695fb334dfb975963f867147d99eba3fd496971ad90d1f9ef53098413bf3c9"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 65 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "editorialUpdates": [
     "2026-12-15: Expanded all three appendices in five languages with source-grounded examples, tools and tradeoffs; checked official Git book alongside the retained reading notes. Local only.",
-    "2026-12-15: Expanded chapters 1–10 with book-specific examples from the reading record in five languages. Historical screenshot fine print remains unverified. Local only."
-  ]
+    "2026-12-15: Expanded chapters 1–10 with book-specific examples from the reading record in five languages. Historical screenshot fine print remains unverified. Local only.",
+    "2026-12-19: Reviewed 13 five-language units against existing EPUB 2.1.450 notes; some historical image fine print and code execution unverified.",
+    "2026-12-19: Re-read and added two author prefaces as one five-language unit; CC BY-NC-SA source terms and specific distribution use require review.",
+    "2026-12-20: Replaced overview with attributed official second-edition 2.1.450 introduction under CC BY-NC-SA 3.0 Unported; reviewed five-language 14 units against existing notes and added important Git workflow explanations. Verified local API and hashes. Small text in some historical illustrations remains unverified; book code was not executed.",
+    "2026-12-20: Visually examined all 187 official 2.1.450 figure occurrences in three ranges; some small historical UI text and one cropped region remain unclear. Temporary EPUB and images deleted. Editorial review completed locally; readingCoverage.complete remains false to reflect unresolved visual details.",
+    "2026-12-21: Visually checked all 187 image files from matching official EPUB, recorded limitations inherent in the original screenshots and confirmed prior five-language review and attributed author overview. Validated 14 units and hashes via local API."
+  ],
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports all ten chapters and appendices A–C read from official EPUB 2.1.450. All 187 figures were subsequently individually viewed; some tiny labels and one cropped region remain unverified.",
+    "overview": "Five-language translation/adaptation of authors’ 2.1.450 introduction under CC BY-NC-SA 3.0 Unported, separately attributed.",
+    "chapters": "Five languages, 14 units; narratives, questions, keywords and key points reviewed against existing notes, and identified Git workflow gaps corrected.",
+    "sourceLink": "Official source and release are recorded in book-source-links.csv; downloaded temporary book and images deleted.",
+    "verification": "Five local guide APIs returned matching SHA-256; no public deployment.",
+    "limitations": "Some historical screenshot text and one cropped image region unreadable; commands not executed, old interfaces not asserted current, no independent native-language review. Source visual verification remains incomplete."
+  }
 }

@@ -5,7 +5,7 @@
   "title": "A Tale of Two Cities",
   "author": "Charles Dickens",
   "language": "en",
-  "status": "complete-text-read",
+  "status": "published-locally-and-verified",
   "coverage": {
     "startInclusive": 0,
     "endExclusive": 756302,
@@ -21,5 +21,31 @@
   "sourceRetained": false,
   "guideOrIndexModified": false,
   "copyrightNote": "Project Gutenberg metadata says public domain in the USA; other jurisdictions not independently assessed.",
-  "notes": "tale-two-cities-gutenberg98-independent.md"
+  "notes": "tale-two-cities-gutenberg98-independent.md",
+  "editorialUpdates": [
+    "2026-12-19: Reviewed 45 chapters in five languages against existing Gutenberg 98 notes. Sixteen image elements not individually viewed and no independent native-language review. Local only; partial review.",
+    "2026-12-19: Added Dickens 1859 preface from another explicitly identified edition; Gutenberg #98 does not include it.",
+    "2026-12-19: Compared book III chapters 11–15 with existing reading notes and corrected sequence and execution-status details in several languages; original text not reread during this pass.",
+    "2026-12-19: Checked book III chapters 1–10 against existing reading notes and corrected the reunion relationship in Chinese; source not reread.",
+    "2026-12-19: Checked book II chapters 11–24 and supplemented author preface against existing notes, completing this pass over all 45 chapters and preface; original text not reread and edition and illustration checks remain.",
+    "2026-12-20: Replaced overview with attributed Wikipedia plot under CC BY-SA 4.0, reviewed five-language 46 units against existing notes, corrected identified plot and ordering issues and verified local APIs. Sixteen images, precise edition and independent language review remain unresolved.",
+    "2026-12-21: Visually checked all 16 image elements of Gutenberg 98; confirmed prior five-language field review and attributed overview. Validated current 46 units and hashes via local API."
+  ],
+  "readingUnits": 46,
+  "guideHashes": {
+    "zh-Hans": "b7bb4236586e350ab6ebb8b1ee4cc908a1adf984a55662c80e3be9d6f48cd2e5",
+    "en": "ae1a1e75677f046b7cbf598b1693990c332da6a254e34eccb3b8bf1a2732fa21",
+    "ja": "34c6e967b66e03b2271072b2024400d780b92e6b5207ea6afca38287a43a3a9c",
+    "ko": "1648ea1a7558b5a263cde4f2b87db9e5fbd878e68264d8719181c8f0d659d3fc",
+    "hi": "3b30b9d8f87d821d327bc35623e5f80bb5d32007638ef1a4930490905517c1bd"
+  },
+  "completionStatus": "completed-locally",
+  "completionEvidence": {
+    "reading": "Existing record reports full reading of Gutenberg #98 novel, with author preface sourced from a different edition; source not retained.",
+    "overview": "Five-language plot adapted from attributed Wikipedia fixed revision under CC BY-SA 4.0, including ending.",
+    "chapters": "Five languages, 46 units; narratives, questions, keywords and key points checked against prior Gutenberg reading notes, identified issues corrected.",
+    "sourceLink": "Gutenberg source URL is in book-source-links.csv.",
+    "verification": "Five local API guides with matching SHA-256; no public deployment.",
+    "limitations": "Sixteen image elements not individually inspected, preface from another edition, print edition and non-US rights not confirmed, no independent native-language review."
+  }
 }

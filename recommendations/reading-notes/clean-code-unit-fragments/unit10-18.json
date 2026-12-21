@@ -1,0 +1,1002 @@
+{
+  "en": [
+    {
+      "chapterTitle": "Chapter 9 · Sing It Again in Five Seconds",
+      "keySentences": [
+        "A clock the test controls lets it check the moment an action occurs.",
+        "Martin alternates just enough test to fail with just enough implementation to pass.",
+        "Checking a year, month and day separately can still answer one question."
+      ],
+      "keywords": [
+        "Timer",
+        "Test-driven development",
+        "Assertions",
+        "Month end",
+        "Repeatability"
+      ],
+      "inspectionQuestions": [
+        "After Martin discarded the timer test, how could the team verify the behavior reliably again?",
+        "Why can two ways of adding two months to May 31 land a day apart?"
+      ],
+      "aiNarrative": "Martin sang a tune while tapping the period key. Five seconds later the dots began to appear on screen in the same rhythm and he sang along. The timer seemed to work. He showed his colleagues, then threw the test program away.\n\nLooking back, he’d give the test control of the clock. Advance time and watch when a flag flips. Anyone taking over could do it again. Even a carefully built test suite can fall into disrepair. One team he coached found its tests so expensive to change that it scrapped the lot. Soon even tidying up the production code felt dangerous.\n\nThe date tests check year, month and day separately and compare two ways to add months. Adding two months to May 31, 2004, takes you to July 31. Go by way of June and you have to stop at the 30th. Another month lands you on July 30. Now try February 28. Should adding a month keep you on the 28th?\n\nMartin's test-driven cycle begins with just enough test to fail, even at compilation. He then writes just enough production code to pass and repeats.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 10 · Five Methods and Still Too Big",
+      "keySentences": [
+        "Version information changes on a schedule of its own.",
+        "Fields shared by a small group of methods can suggest the outline of another class.",
+        "A fixed quote in a test keeps market fluctuations out of the calculation under review."
+      ],
+      "keywords": [
+        "Single responsibility",
+        "Version numbers",
+        "Cohesion",
+        "Prime numbers",
+        "Dependency inversion"
+      ],
+      "inspectionQuestions": [
+        "Why might a fix elsewhere require opening the dashboard class?",
+        "After the prime program is separated into parts, what can a person changing the layout skip?"
+      ],
+      "aiNarrative": "SuperDashboard has about seventy public methods. Everyone can see it’s big. Martin and Jeff Langr offer another listing with five left. Two keep track of which component last had focus. Three report the major version, minor version and build number. Small enough?\n\nA fix elsewhere may call for a release even if the window hasn’t changed a bit. Give those three numbers a home in Version and the person preparing the release can leave the window code alone. The revealing count is how many unrelated things might send you back to edit the class.\n\nNow look at the program that prints the first thousand primes. The refactored version is longer. Starting the program, finding primes and laying out fifty rows in four columns per page each have a home. The person working on layout can try it with any list of numbers. The separation lets the layout programmer skip the loop over odd multiples altogether.\n\nFields used only by a small group of methods may point to another class. In a separate portfolio example, a test supplies a fixed share price of 100, making five shares worth 500 without relying on a changing market.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 11 · Where Does the Construction Elevator Go?",
+      "keySentences": [
+        "When to build an object and who picks its implementation are separate decisions.",
+        "A factory can leave the timing in the hands of the application.",
+        "Wampler favors an architecture that can grow within an initial sense of direction and scope."
+      ],
+      "keywords": [
+        "Startup",
+        "Abstract factory",
+        "Dependency injection",
+        "Persistence",
+        "System design"
+      ],
+      "inspectionQuestions": [
+        "What can the startup code supply before any line items exist?",
+        "How can delaying the creation of a service still leave a compiler looking for its implementation?"
+      ],
+      "aiNarrative": "Outside Kevin Dean Wampler’s window in Chicago a hotel is going up. A construction elevator clings to the outside of a concrete box and the people on site wear hard hats. Picture guests arriving with their suitcases a year from now. Where will that elevator be?\n\nA service getter that creates a default implementation when none exists delays construction, but its code still depends on that concrete class at compile time. Moving assembly to startup lets the application receive a configured service.\n\nOrder line items cannot all exist before business begins. Startup can supply an abstract factory: the application decides when to add an item and what information to pass, while the factory handles the concrete construction.\n\nWampler also favors an architecture that can develop through feedback. Early direction and scope still matter, even when detailed decisions are deferred.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 12 · Where Do the Vacation Policies Differ?",
+      "keySentences": [
+        "Passing all the tests comes first in Beck’s ordering.",
+        "Different-looking code can maintain two versions of the same fact.",
+        "Keeping the method and class count down ranks below making the design intelligible."
+      ],
+      "keywords": [
+        "Simple design",
+        "Duplication",
+        "Image replacement",
+        "Template method",
+        "Intent"
+      ],
+      "inspectionQuestions": [
+        "If a collection already tracks its size, what extra work comes with an empty flag?",
+        "Which part of the vacation calculation goes to the two subclasses?"
+      ],
+      "aiNarrative": "One vacation policy covers a US division and another a European one. Jeff Langr lays the two calculations side by side. Both start with hours worked and finish by entering vacation time on the payroll record. Only in the middle does each have to allow for a different local minimum.\n\nGive the divisions a common sequence and leave a place in the middle for each to supply its own calculation. Now the program has a few extra names. If keeping the class and method count low came first, the change might cost points. On Kent Beck’s list of four rules that one comes last.\n\nTry the same exercise on something tiny. A collection keeps a count and also a flag to say whether it’s empty. Even if the two pieces of code look nothing alike, every insertion and removal has to keep the answers in agreement. If size is cheap to ask for, comparing it with zero leaves one less thing to forget.\n\nBeck's ordering starts with passing all tests. Removing duplication and expressing intent come before reducing the number of classes and methods.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 13 · The Producer Has Gone Home",
+      "keySentences": [
+        "Separating work from its scheduling carries overhead of its own.",
+        "Two threads each adding one to a shared 42 can leave just 43.",
+        "A change of platform can make a known fault much harder to reproduce."
+      ],
+      "keywords": [
+        "Concurrency",
+        "Shared state",
+        "Bounded queue",
+        "Shutdown",
+        "Intermittent failures"
+      ],
+      "inspectionQuestions": [
+        "If the daily digest takes over twenty-four hours, which part of the work could overlap?",
+        "How can the first thread to obey a shutdown request keep the system running?"
+      ],
+      "aiNarrative": "Today’s digest will be ready tomorrow. Each new site means another wait for a reply, until a day no longer suffices. Brett Schuchert asks where the hours go. If much of the time goes into waiting, there’s a chance to get on with one request while another is still outstanding.\n\nThe real surprise comes at closing time. A parent thread asks its children to stop and waits for them all to finish before cleaning up. The producer leaves promptly. The consumer is stuck at an empty queue waiting for the producer’s next message. In that state it can’t even receive the order to go home. Now the parent is stuck too.\n\nIn 2007 Schuchert’s group took code they knew was broken into a classroom. They’d prepared the course on OS X. On Windows XP in a virtual machine, the fault showed up far less often. A successful rerun gives you all the more reason to write down the circumstances of that first failure.\n\nTwo threads can both read 42 and then each write 43, losing one increment. That result depends on how their operations interleave.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 14 · Stopping at the Third Argument Type",
+      "keySentences": [
+        "A schema links each option letter to a kind of value.",
+        "A missing integer calls for a different explanation from a word that won’t parse.",
+        "In the draft, the three recurring changes are schema parsing, storing values and retrieving them. In the finished design, adding a date type may still require a handler class, a retrieval method, a schema branch and handling for possible errors."
+      ],
+      "keywords": [
+        "Args",
+        "Command line",
+        "Schema",
+        "Flags",
+        "Rough draft"
+      ],
+      "inspectionQuestions": [
+        "Why do a flag and a directory option treat the next word differently?",
+        "Which parts of the draft would need attention to support dates as well as integers?"
+      ],
+      "aiNarrative": "Martin puts the ending on the table first. In the finished example the little string l,p#,d* tells Args that l switches logging on, p expects an integer and d takes a directory name. The Boolean flag needs no following word; the integer and directory options do.\n\nMartin then returns to the earlier draft. A working draft houses three types in three maps, surrounded by fields for an offending letter, its value and a validity flag. An earlier version, with just Boolean flags, looks quite manageable.\n\nAdding strings meant tracking how far the parser had read and coping with the possibility that nothing followed an option. Integers raised one more question. There’s a word here, but will it turn into a number? With at least two more types waiting, Martin stops to mark the three places he keeps going back to change.\n\nEach new draft type changes schema parsing, storage and retrieval. The finished design gives handlers more responsibility, but a date type may still need a handler class, retrieval method, schema branch and error handling.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 14 · Turning Three Maps into One Takes a Fourth",
+      "keySentences": [
+        "Old and new maps can point to the same handler during a move.",
+        "A missing entry and an entry of the wrong type pose different problems.",
+        "A FitNesse page preserves an expectation that the unit tests missed."
+      ],
+      "keywords": [
+        "ArgumentMarshaler",
+        "Lookup",
+        "Null reference",
+        "JUnit",
+        "Acceptance tests"
+      ],
+      "inspectionQuestions": [
+        "Why can’t the old null check help when y is missing?",
+        "How can a letter that’s definitely in the new map trip up a Boolean lookup?"
+      ],
+      "aiNarrative": "The Boolean map has barely begun storing handlers when a test goes red. Someone asks about y, which the schema never defined. The old falseIfNull function is still there. Surely it should return false? Look at the order of evaluation. Before that function even gets its argument the program asks a null reference for a Boolean.\n\nMartin gives the lookup result a local name, am, and checks for a handler first. Strings and integers follow. Once each kind of handler can read and write its own value, he starts merging the three maps by adding a fourth. Each handler gets an entry in both its old map and the shared one.\n\nAnother stumble. This time the letter exists but belongs to a different type. The old bargain was still to return false. Unit tests let the change through. A FitNesse page catches it. Martin later added a unit test that ran the whole acceptance suite.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 14 · Three Branches Finally Say the Same Thing",
+      "keySentences": [
+        "An unknown option now gets handled before the choice among types.",
+        "The schema still selects a handler, but reading a value takes one common call.",
+        "Separate tests check the details of an error and the wording a person sees."
+      ],
+      "keywords": [
+        "Iterator",
+        "Polymorphism",
+        "Double",
+        "ArgsException",
+        "Error messages"
+      ],
+      "inspectionQuestions": [
+        "Why hand a Boolean handler an iterator it won’t advance?",
+        "What evidence should survive when x## gets Forty two and when it gets no value?"
+      ],
+      "aiNarrative": "At this point three branches do exactly the same thing. Whether the handler deals with a flag, a string or an integer, it gets the call m.set(currentArgument). After a long series of changes the lines look alike enough to keep just one.\n\nMoving the integer logic used to mean taking an array and a position along with it. Now one iterator travels. Handlers that need a value take the next item. A flag simply records true. The double schema x## accepts 42.3. Give it Forty two and it needs to remember the offending words. Leave the value out and that’s a different error.\n\nThe error-handling tests also divide the questions. One suite checks the error code and option letter. The other checks the wording. Martin sees a price in giving the exception class ready-made messages. Anyone who wants a different voice has to supply it. The chapter stops a few edits short of the opening version.\n\nBefore the common call, the parser handles an unknown option outside the type-specific branches. The schema still selects the appropriate handler.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Chapter 15 · Empty Brackets Pinpoint the Extra b",
+      "keySentences": [
+        "Equal strings and null references go straight to message formatting.",
+        "The length of the prefix tells a backwards search how far it can go.",
+        "Storing the true length removes several adjustments by one."
+      ],
+      "keywords": [
+        "JUnit",
+        "Common prefix",
+        "Common suffix",
+        "Temporal coupling",
+        "Empty brackets"
+      ],
+      "inspectionQuestions": [
+        "Why can’t the b that matches from either end count twice?",
+        "Why did the old test for a positive suffix never keep anything out?"
+      ],
+      "aiNarrative": "Where’s the extra letter? Give JUnit’s comparison tool room for two characters of context on either side. The strings abc and abbc come out as ab[]c and ab[b]c. The position of those empty brackets matters. It tells you exactly where the second b fits in the original.\n\nFrom the left, ab matches. From the right, bc looks like a match too. Let both searches run independently and the shorter string’s b works two shifts. Martin tries passing the prefix position to the suffix search. Then he changes his mind and puts the prefix search first inside a function responsible for both ends.\n\nThere’s another surprise. The old suffix count started at one. Was it positive? Always. Counting from zero reveals that an absent suffix can contribute an empty string. Out go two conditionals. The tests still pass. Martin had already reported full coverage for the original module. Coverage alone did not make those lines easy to understand.\n\nWhen the inputs are equal or either reference is null, the comparison goes directly to message formatting rather than compacting the difference.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "hi": [
+    {
+      "chapterTitle": "अध्याय 9 · पाँच सेकंड बाद वही गाना एक बार और",
+      "keySentences": [
+        "वक़्त पर क़ाबू हो तो टेस्ट ख़ुद बता सकता है कि काम कब हुआ।",
+        "मार्टिन पहले उतना टेस्ट लिखते हैं जो बस नाकाम हो और फिर उतना कोड कि वह पास हो जाए।",
+        "साल, महीना और दिन अलग जाँचने पर भी सवाल एक हो सकता है।"
+      ],
+      "keywords": [
+        "टाइमर",
+        "टेस्ट से शुरुआत",
+        "असर्शन",
+        "महीने का अंत",
+        "दोहराव"
+      ],
+      "inspectionQuestions": [
+        "टाइमर टेस्ट फेंकने के बाद टीम उसके व्यवहार को फिर भरोसेमंद ढंग से कैसे जाँच सकती है?",
+        "31 मई में दो महीने एक साथ या एक-एक करके जोड़ने से एक दिन का अंतर क्यों आता है?"
+      ],
+      "aiNarrative": "मार्टिन कीबोर्ड पर बिंदु वाली कुंजी दबाते हुए गा रहे हैं। पाँच सेकंड बाद स्क्रीन पर उसी ताल में बिंदु उभरने लगे। वे उनके साथ फिर गा उठे। लगता है टाइमर ठीक चलता है। साथियों को दिखाकर उन्होंने टेस्ट वाला प्रोग्राम फेंक दिया।\n\nबरसों बाद सोचते हैं कि आज घड़ी की कमान टेस्ट को दे देते। तय पल के इधर-उधर समय खिसकाकर कोई भी देख ले कि फ़्लैग कब बदला। मेहनत से लिखे टेस्ट भी उलझते हैं। उनकी एक टीम में उन्हें सुधारना इतना महँगा पड़ने लगा कि सब फेंक दिए। फिर असली कोड सँवारने में भी डर लगने लगा कि कहीं और कुछ बिगड़ न जाए।\n\nतारीख़ के टेस्ट साल, महीना और दिन अलग जाँचते हैं और महीने जोड़ने के दो तरीकों की तुलना करते हैं। 31 मई 2004 में सीधे दो महीने जोड़ें तो 31 जुलाई। बीच में जून में रुके तो वहाँ 30 दिन ही हैं। एक महीना और जोड़कर 30 जुलाई तक पहुँचते हैं। अब एक और सवाल है। 28 फ़रवरी से एक महीने बाद भी 28 ही होगी?\n\nमार्टिन के टेस्ट-ड्रिवन चक्र में पहले इतना टेस्ट लिखा जाता है कि वह असफल हो; कंपाइल न होना भी असफलता है। फिर उसे पास कराने भर का प्रोडक्शन कोड लिखकर चक्र दोहराते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 10 · पाँच मेथड बचे, फिर भी क्लास बड़ी है",
+      "keySentences": [
+        "संस्करण का ब्योरा बदलने का अपना समय है, उसे अलग रख सकते हैं।",
+        "कुछ ही मेथड जिन फ़ील्ड का साझा इस्तेमाल करते हैं उनमें एक दूसरी क्लास का ख़ाका दिख सकता है।",
+        "टेस्ट में भाव तय रखकर बाज़ार के उतार-चढ़ाव से अलग मूल्य की गणना जाँच सकते हैं।"
+      ],
+      "keywords": [
+        "एक ज़िम्मेदारी",
+        "संस्करण संख्या",
+        "आपसी जुड़ाव",
+        "अभाज्य संख्याएँ",
+        "निर्भरता की दिशा"
+      ],
+      "inspectionQuestions": [
+        "सुधार कहीं और हुआ तो डैशबोर्ड की क्लास क्यों खोलनी पड़ी?",
+        "प्रोग्राम अलग हिस्सों में बँटने पर छपाई बदलने वाले को क्या पढ़ने से छुट्टी मिली?"
+      ],
+      "aiNarrative": "SuperDashboard में लगभग सत्तर सार्वजनिक मेथड हैं। सबको ज़्यादा लगेंगे। मार्टिन और लैंगर अगली सूची दिखाते हैं। बस पाँच बचे। दो को याद रहता है कि आख़िरी बार फ़ोकस स्क्रीन के किस हिस्से पर था। तीन के पास मुख्य संस्करण, उपसंस्करण और बिल्ड के नंबर हैं। अब तो काफ़ी छोटी है?\n\nविंडो जस की तस है। कहीं और एक ख़ामी सुधरी तो नया संस्करण निकलेगा। तीनों नंबर Version को सौंप दें तो पैकेज तैयार करने वाले को उनके लिए विंडो के कोड में नहीं जाना होगा। गिनना यह है कि कितने अलग-अलग काम आपको यहाँ बदलाव करने बुलाते हैं।\n\nपहली हज़ार अभाज्य संख्याएँ छापने वाला प्रोग्राम बाँटने के बाद लंबा हो गया। शुरुआत, अभाज्य संख्याएँ निकालना और हर पन्ने पर पचास पंक्तियों और चार कॉलम में छापना अलग हुए। छपाई वाला अपनी कुछ संख्याओं पर जाँच कर सकता है। वह बेफ़िक्र होकर विषम गुणजों वाला पूरा लूप छोड़ सकता है।\n\nकुछ ही मेथड जिन फ़ील्ड का उपयोग करते हैं, वे अलग क्लास का संकेत दे सकते हैं। पोर्टफोलियो के एक अन्य टेस्ट में नकली बाज़ार मूल्य प्रति शेयर 100 तय है, इसलिए पाँच शेयरों का मूल्य 500 जाँचा जा सकता है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 11 · होटल खुला तो मज़दूरों की लिफ़्ट कहाँ गई",
+      "keySentences": [
+        "ज़रूरत पड़ने तक रुकना और बनाने का तरीक़ा चुनना दो अलग फ़ैसले हैं।",
+        "फ़ैक्टरी मिलने पर कारोबार का हिसाब रखने वाला कोड अपने हिसाब से वक़्त चुन सकता है।",
+        "वैम्पलर शुरू में दिशा और दायरा तय करके सिस्टम को धीरे-धीरे बढ़ने देना चाहते हैं।"
+      ],
+      "keywords": [
+        "शुरुआत",
+        "ऐब्स्ट्रैक्ट फ़ैक्टरी",
+        "डिपेंडेंसी इंजेक्शन",
+        "डेटा सहेजना",
+        "सिस्टम की बनावट"
+      ],
+      "inspectionQuestions": [
+        "ऑर्डर में अभी कोई सामान नहीं जुड़ा तो शुरुआत में ऐप्लिकेशन को क्या दिया जा सकता है?",
+        "सर्विस बाद में बनाने पर भी कंपाइल करते समय उसका ठोस रूप क्यों चाहिए?"
+      ],
+      "aiNarrative": "वैम्पलर यह अध्याय लिख रहे थे तो शिकागो में उनकी खिड़की के बाहर होटल बन रहा था। कंक्रीट के डिब्बे के बाहर निर्माण के लिए एक लिफ़्ट लटक रही थी। कामगार हेलमेट पहने थे। साल भर बाद पहियों वाले सूटकेस खींचकर आने वालों में से कौन उस लिफ़्ट को देखेगा?\n\nसर्विस माँगने पर ऑब्जेक्ट न मिले तो डिफ़ॉल्ट रूप बनाने से निर्माण टलता है, लेकिन कंपाइल करते वक़्त कोड उस ठोस क्लास पर निर्भर रहता है। जोड़ने का काम शुरुआत में ले जाएँ तो ऐप्लिकेशन को तैयार सर्विस मिल सकती है।\n\nदुकान खुलने से पहले ऑर्डर की सारी मदें नहीं बन सकतीं। शुरुआत में ऐब्स्ट्रैक्ट फ़ैक्टरी दी जा सकती है: कब कौन सी जानकारी देकर मद जोड़नी है यह ऐप्लिकेशन तय करता है और ठोस ऑब्जेक्ट बनाने का काम फ़ैक्टरी संभालती है।\n\nवैम्पलर फ़ीडबैक के साथ आर्किटेक्चर विकसित करने की वकालत करते हैं। शुरुआती दिशा और दायरा फिर भी तय रहते हैं; बारीक निर्णय अधिक जानकारी मिलने तक टाले जा सकते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 12 · छुट्टी के दो नियम कहाँ अलग होते हैं",
+      "keySentences": [
+        "बेक की सूची में सभी टेस्ट पास करना पहले आता है।",
+        "दिखने में अलग कोड एक ही तथ्य का हिसाब दो जगह रख सकते हैं।",
+        "क्लास और मेथड कम करना आख़िरी नियम है, उसके लिए मंशा धुँधली नहीं होनी चाहिए।"
+      ],
+      "keywords": [
+        "सरल डिज़ाइन",
+        "दोहराव",
+        "तस्वीर बदलना",
+        "टेम्पलेट मेथड",
+        "मंशा"
+      ],
+      "inspectionQuestions": [
+        "संग्रह में कितनी चीज़ें हैं यह दर्ज है, फिर उसके ख़ाली होने का फ़्लैग रखने से क्या काम बढ़ा?",
+        "अमेरिका और यूरोप की छुट्टी की गणना में कौन सा क़दम अलग-अलग सबक्लास के लिए छोड़ा गया?"
+      ],
+      "aiNarrative": "एक प्रोग्राम अमेरिकी शाखा के लिए है और एक यूरोपीय शाखा के लिए। लैंगर छुट्टी गिनने के दोनों तरीक़े साथ रखते हैं। पहले काम के घंटों से मूल छुट्टी निकली। आख़िर में तनख़्वाह के खाते में दर्ज हुई। बस बीच में स्थानीय न्यूनतम से मिलाकर संख्या ठीक करनी है।\n\nदोनों को एक ही क्रम दिया और बीच का क़दम ख़ाली छोड़ा कि अपने-अपने हिसाब से भर लें। प्रोग्राम में कुछ नाम बढ़ गए। अगर सबसे पहले क्लास और मेथड की तादाद घटाने पर अंक मिलते तो यहाँ शायद कट जाते। बेक के चार नियमों में उसकी बारी सबसे अंत में आती है।\n\nएक और भी छोटा मामला देखिए। संग्रह में चीज़ों की संख्या लिख रखी है। साथ ही एक स्विच है जो बताता है कि संग्रह ख़ाली है या नहीं। कोड का एक अक्षर न दोहराएँ, फिर भी हर बार कुछ डालने या निकालने पर दोनों जवाब मिलाने हैं। गिनती आसानी से मिलती हो तो पूछने पर देख लें कि वह शून्य है क्या। एक चूक की गुंजाइश घट गई।\n\nबेक की सूची में सारे टेस्ट पास होना पहले है। दोहराव हटाना और मंशा स्पष्ट करना, क्लास और मेथड की संख्या घटाने से पहले आते हैं।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 13 · बनाने वाला घर चला गया",
+      "keySentences": [
+        "काम और उसका समय अलग करने पर बारी तय करने का ख़र्च भी आता है।",
+        "42 से शुरुआत करके दो थ्रेड एक-एक जोड़ें तो भी अंत में 43 मिल सकता है।",
+        "एक ही गड़बड़ी अलग माहौल में कम या ज़्यादा बार सिर उठा सकती है।"
+      ],
+      "keywords": [
+        "समवर्ती काम",
+        "साझा स्थिति",
+        "सीमित क़तार",
+        "काम बंद करना",
+        "कभी-कभार की चूक"
+      ],
+      "inspectionQuestions": [
+        "चौबीस घंटे में भी अधूरी रिपोर्ट का कौन सा वक़्त किसी और काम के साथ बाँटा जा सकता है?",
+        "बंद होने का आदेश सबसे पहले निर्माता मान ले तो पूरा प्रोग्राम कैसे अटक सकता है?"
+      ],
+      "aiNarrative": "आज की रिपोर्ट कल मिलेगी। हर नई साइट जुड़ने पर प्रोग्राम एक और जवाब का इंतज़ार करता है। अब पूरा दिन भी कम है। शूखर्ट पहले पूछते हैं कि वक़्त गया कहाँ। ज़्यादातर इंतज़ार में गया हो तो एक जगह से जवाब आने तक दूसरी जगह का काम करने का मौक़ा है।\n\nमुश्किल है काम समेटना। मुख्य थ्रेड ने अपने बच्चों से काम बंद करने को कहा। सब लौट आएँ तो वह बाक़ी समेटेगा। संदेश बनाने वाला सुनते ही निकल गया। लेने वाला ख़ाली क़तार पर अटका है। वह अगले संदेश की राह देख रहा है और घर जाने का आदेश भी नहीं सुन सकता। अब मुख्य थ्रेड भी बैठा इंतज़ार करेगा।\n\n2007 में शूखर्ट और उनके साथी जानबूझकर एक ख़राब प्रोग्राम कक्षा में ले गए। तैयारी OS X पर की थी। कक्षा में वर्चुअल मशीन पर Windows XP चलाया तो गड़बड़ी कम दिखने लगी। दोबारा चलाते ही सब ठीक हुआ तो पहली चूक लिख लेना और ज़रूरी हुआ। बोझ और थ्रेडों की संख्या बदलने पर बारी भी बदल सकती है।\n\nदो थ्रेड पहले 42 पढ़ें और फिर दोनों 43 लिख दें तो एक बढ़ोतरी खो जाती है। ऐसा तब हो सकता है जब उनके काम इस क्रम में उलझें।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 14 · तीसरी तरह के आर्ग्युमेंट पर विराम",
+      "keySentences": [
+        "फ़ॉर्मैट स्ट्रिंग में हर अक्षर के मान का प्रकार तय है।",
+        "पूर्णांक की जगह कभी शब्द ही नहीं मिलता और कभी मिले शब्द से संख्या नहीं बनती।",
+        "मसौदे में हर बार फ़ॉर्मैट पहचानने, मान रखने और मान निकालने की तीन जगहें बदलती थीं। तैयार डिज़ाइन में भी तारीख़ का प्रकार जोड़ने पर हैंडलर क्लास, मान पाने का मेथड और फ़ॉर्मैट की शाखा जोड़नी पड़ सकती है, साथ ही संभावित त्रुटियाँ सँभालनी होंगी।"
+      ],
+      "keywords": [
+        "Args",
+        "कमांड लाइन",
+        "फ़ॉर्मैट स्ट्रिंग",
+        "स्विच",
+        "पहला मसौदा"
+      ],
+      "inspectionQuestions": [
+        "बूलियन स्विच और डायरेक्टरी के नाम में अगले शब्द के इस्तेमाल का क्या फ़र्क़ है?",
+        "पूर्णांक के बाद तारीख़ का आर्ग्युमेंट जोड़ने से किन जगहों पर फेरबदल होगा?"
+      ],
+      "aiNarrative": "मार्टिन शुरू में ही अंत दिखा देते हैं। तैयार उदाहरण में छोटी सी स्ट्रिंग l,p#,d* से Args को पता है कि l लॉग का स्विच है, p के बाद पूर्णांक आएगा और d के बाद डायरेक्टरी का नाम। बूलियन स्विच को अगला शब्द नहीं पढ़ना पड़ता, मगर पूर्णांक और डायरेक्टरी नाम को आगे का मान चाहिए।\n\nइसके बाद मार्टिन पुराने मसौदे पर लौटते हैं। एक चल रहे संस्करण में तीन तरह के आर्ग्युमेंट तीन तालिकाओं में रहते थे। बगल में ग़लती वाला अक्षर, पुराना मान और वैध होने का फ़्लैग भरे थे। और उससे पुराने संस्करण में सिर्फ़ स्विच था। बड़ी साफ़ जगह थी।\n\nस्ट्रिंग जोड़ते ही याद रखना पड़ा कि कहाँ तक पढ़ा और पीछे कुछ न हो तो क्या करना है। पूर्णांक आया तो अगला शब्द मिल भी जाए, क्या उसे संख्या बना सकते हैं? कम से कम दो नए प्रकार और इंतज़ार में थे। मार्टिन ने रुककर उन तीन जगहों पर निशान लगाए जो हर बार बदलनी पड़ती थीं।\n\nमसौदे में हर नया प्रकार जोड़ने पर फ़ॉर्मैट पहचानने, मान रखने और मान निकालने की जगहें बदलती थीं। तैयार डिज़ाइन काम हैंडलर में बाँटता है, फिर भी तारीख़ के लिए नया हैंडलर, मान पाने का मेथड, फ़ॉर्मैट शाखा और त्रुटियों की संभाल ज़रूरी हो सकती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 14 · तीन तालिकाओं की एक बनाने के लिए पहले चौथी",
+      "keySentences": [
+        "बदलाव के बीच एक ही ऑब्जेक्ट का पता पुरानी और नई दोनों तालिकाओं में हो सकता है।",
+        "अक्षर न मिले और मिले मगर दूसरे प्रकार का हो तो दोनों स्थितियाँ अलग जाँचनी हैं।",
+        "जो बात उस समय यूनिट टेस्ट ने नहीं पूछी थी वह FitNesse के स्वीकृति परीक्षण को याद थी।"
+      ],
+      "keywords": [
+        "ArgumentMarshaler",
+        "तालिका में खोज",
+        "null",
+        "JUnit",
+        "स्वीकृति परीक्षण"
+      ],
+      "inspectionQuestions": [
+        "y न मिलने पर null पहचानने वाला पुराना फ़ंक्शन मदद क्यों नहीं कर पाया?",
+        "साझा तालिका में अक्षर मौजूद होने पर भी बूलियन मान पूछना मुश्किल कैसे हुआ?"
+      ],
+      "aiNarrative": "बूलियन तालिका में सीधे मानों की जगह उन्हें सँभालने वाले ऑब्जेक्ट रखे तो टेस्ट लाल हो गया। किसी ने y पूछा था। फ़ॉर्मैट में y की परिभाषा नहीं थी। falseIfNull अभी मौजूद है, जवाब false आना चाहिए। गणना का क्रम देखा तो उसे आर्ग्युमेंट मिलने से पहले ही प्रोग्राम null से बूलियन मान माँग चुका था।\n\nमार्टिन ने खोज का नतीजा एक स्थानीय वेरिएबल am में रखा और पहले देखा कि पूछने के लिए कोई है भी। उसके बाद स्ट्रिंग और पूर्णांक की बारी आई। तीनों के पास अपना मान पढ़ने और लिखने के मेथड हुए। तीन तालिकाओं को मिलाने के लिए उन्होंने चौथी जोड़ी। एक ही ऑब्जेक्ट पुरानी और साझा तालिका में दर्ज हुआ।\n\nसाझा तालिका में खोजने पर फिर ठोकर लगी। अक्षर मिला मगर दूसरे प्रकार का था। बूलियन पूछने पर यहाँ भी पुराना जवाब false था। यूनिट टेस्ट से छूटा बदलाव FitNesse ने पकड़ा। बाद में मार्टिन ने एक यूनिट टेस्ट से सारे स्वीकृति परीक्षण भी चलवाए।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 14 · तीन शाखाओं में आख़िर एक ही पंक्ति",
+      "keySentences": [
+        "अक्षर न मिलने का मामला पहले ही प्रकार वाली शाखाओं से बाहर आ गया।",
+        "फ़ॉर्मैट पढ़ते समय प्रकार चुनना बाक़ी है, मान लेने के लिए एक ही कॉल काफ़ी है।",
+        "एक टेस्ट गड़बड़ी की क़िस्म और पुराना मान देखता है, पाठक को दिखने वाली बात अलग जाँची जाती है।"
+      ],
+      "keywords": [
+        "इटरेटर",
+        "बहुरूपता",
+        "डबल",
+        "ArgsException",
+        "त्रुटि संदेश"
+      ],
+      "inspectionQuestions": [
+        "स्विच को अगला मान नहीं लेना, फिर भी उसे इटरेटर क्यों दें?",
+        "x## के बाद Forty two आए और कुछ भी न आए तो दोनों बार कौन सा सबूत बचना चाहिए?"
+      ],
+      "aiNarrative": "अब देखिए। तीनों शाखाएँ एक ही काम कर रही हैं। सामने स्विच सँभालने वाला हो या पूर्णांक, उसे एक बार m.set(currentArgument) के ज़रिए बुलाते हैं। कई बदलावों के बाद इसी पल का इंतज़ार था। तीन पंक्तियाँ आख़िर एक जैसी दिखीं तो बस एक रखी जा सकती है।\n\nपहले पूर्णांक पढ़ने का काम दूसरी जगह भेजते तो ऐरे और इंडेक्स साथ भेजने पड़ते। अब इटरेटर दिया। जिसे मान चाहिए वह अगला शब्द ले, स्विच बस true दर्ज करे। डबल फ़ॉर्मैट x## में 42.3 पढ़ा जा सकता है। Forty two आया तो असली शब्द याद रखने होंगे। शब्द ही न मिले तो गड़बड़ी दूसरी है।\n\nत्रुटि जाँचने वाले टेस्ट भी दो हिस्सों में बँट गए। एक तरफ़ गड़बड़ी की पहचान और अक्षर जाँचते हैं, दूसरी तरफ़ दिखने वाला संदेश। मार्टिन मानते हैं कि अपवाद की क्लास में तैयार इबारत रखने की भी क़ीमत है। कोई और ढंग चाहे तो ख़ुद लिखे। शुरू में दिखाए गए कोड तक पहुँचने में कुछ क़दम बाक़ी हैं और अध्याय यहीं रुकता है।\n\nसाझा set कॉल से पहले अज्ञात विकल्प को प्रकार वाली शाखाओं के बाहर सँभाला जाता है। फ़ॉर्मैट स्ट्रिंग अब भी सही हैंडलर चुनती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "अध्याय 15 · ख़ाली कोष्ठक ने बताया कि b कहाँ बढ़ा",
+      "keySentences": [
+        "एक जैसी स्ट्रिंग या null मिले तो सीधे संदेश बनाने की बारी आती है।",
+        "साझी शुरुआत तय होने पर पता चलता है कि पीछे से कितना लौट सकते हैं।",
+        "असली लंबाई गिनने पर कई जगह एक जोड़ने की ज़रूरत ख़त्म हो जाती है।"
+      ],
+      "keywords": [
+        "JUnit",
+        "साझी शुरुआत",
+        "साझा अंत",
+        "क्रम पर निर्भरता",
+        "ख़ाली कोष्ठक"
+      ],
+      "inspectionQuestions": [
+        "दोनों तरफ़ से मिलने वाले b को दो बार क्यों नहीं गिन सकते?",
+        "पुरानी जाँच में अंत की गिनती शून्य से ज़्यादा है या नहीं पूछने पर कभी कोई मामला रुका क्यों नहीं?"
+      ],
+      "aiNarrative": "दोनों में एक अक्षर कहाँ बढ़ा? JUnit के तुलना वाले औज़ार से कहिए कि फ़र्क़ के इधर-उधर ज़्यादा से ज़्यादा दो अक्षर बचाए। abc और abbc दिखते हैं ab[]c और ab[b]c की तरह। बाईं ओर के ख़ाली कोष्ठक बिल्कुल सही जगह बैठे हैं। वे बताते हैं कि दाईं ओर का अतिरिक्त b पुरानी स्ट्रिंग की किस दरार में बैठा।\n\nबाएँ से चलें तो ab एक जैसा है। दाएँ से देखें तो bc भी मिलता है। दोनों तरफ़ अलग गिनें तो छोटी स्ट्रिंग के b को दो ड्यूटियाँ करनी पड़ेंगी। मार्टिन ने पहले आख़िर का मिलान करने वाले मेथड को शुरुआत की लंबाई दी। फिर सोचा कि दोनों सिरों को जाँचने वाला ख़ुद पहले शुरुआत देख ले।\n\nपुरानी गिनती तो एक से शुरू होती थी। शून्य से बड़ी है? हमेशा। शून्य से गिना तो समझ आया कि अंत में कुछ न मिले तो ख़ाली स्ट्रिंग जोड़ना काफ़ी है। आगे-पीछे की जाँचें हटाकर भी टेस्ट पास हुए। पुराने टेस्ट पूरे कोड से गुज़रे थे। फिर भी पूरे कोड से टेस्ट गुजरने का मतलब यह नहीं कि कोड समझना आसान है।\n\nदोनों स्ट्रिंग समान हों या कोई संदर्भ null हो, तो तुलना अंतर को छोटा करने के बजाय सीधे संदेश फ़ॉर्मैट करती है।",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ja": [
+    {
+      "chapterTitle": "第9章 · 五秒後にもう一度歌う",
+      "keySentences": [
+        "テストが時計を動かせれば、動作のタイミングを自分で判定できる。",
+        "マーティンは失敗する最小限のテストと、それを通すだけの実装を交互に書く。",
+        "年月日を別々に確認しても、確かめたいことは一つで済む場合がある。"
+      ],
+      "keywords": [
+        "タイマー",
+        "テスト駆動開発",
+        "アサーション",
+        "月末",
+        "再現性"
+      ],
+      "inspectionQuestions": [
+        "タイマーのテストを捨てた後、チームは動作をどう確実に検証し直せるか。",
+        "5月31日に二か月を一度に足した場合と、ひと月ずつ二度足した場合で、一日違うのはなぜか。"
+      ],
+      "aiNarrative": "マーティンがピリオドのキーをたたきながら歌っている。五秒後、さっきの拍子で画面に点が一つずつ現れた。合わせてもう一度歌う。タイマーは動いていそうだ。同僚に披露したあと、彼はテスト用のプログラムを捨てた。\n\n後年振り返ると、今なら時計をテストに任せたい。約束の時刻の前後に針を進めて、いつフラグが切り替わるか、誰でも試し直せる。もっともテストも荒れる。彼が指導したあるチームでは修正にお金がかかりすぎて全部捨てた。以来、ほかを壊すのが怖くて本体も整理できなくなった。\n\n日付テストでは年月日を別々に確かめ、月の足し方による違いも調べる。2004年5月31日に二か月を足せば7月31日。途中で六月を経由すると30日までしかなく、次は7月30日になる。もう一つ試したくなる。2月28日にひと月足せば、やはり28日だろうか。\n\nマーティンのテスト駆動開発では、まず失敗する最小限のテストを書く。コンパイル失敗も含む。次に通過に必要な最小限の実装を書き、この循環を繰り返す。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · メソッド五つでも大きすぎる",
+      "keySentences": [
+        "バージョン情報には画面とは別の変更時期がある。",
+        "一部のメソッドだけで共有するフィールドが、別のクラスの輪郭を描くことがある。",
+        "テスト用に価格を固定すると、評価額の計算を相場の変動から切り離せる。"
+      ],
+      "keywords": [
+        "単一責任",
+        "バージョン番号",
+        "凝集度",
+        "素数表",
+        "依存性逆転"
+      ],
+      "inspectionQuestions": [
+        "ほかの場所を直しただけで、なぜダッシュボードのクラスを開く羽目になるか。",
+        "分割した素数のプログラムで、印刷の体裁を変えるときには何を読み飛ばせるか。"
+      ],
+      "aiNarrative": "SuperDashboard の公開メソッドはおよそ七十個。さすがに多い。マーティンとラングが次に見せるリストでは、たった五つだ。二つは最後にフォーカスがあった部品を扱い、三つはメジャーとマイナーのバージョン番号、それにビルド番号を扱う。もう十分小さいだろうか。\n\nウィンドウはそのままでも、別の場所で不具合が直れば新版を出す。三つの番号を Version に任せれば、出荷担当がわざわざ画面のコードを開かずに済む。数えたいのは、無関係な用事で何度ここへ呼び出されるかだ。\n\n最初の千個の素数を印刷するプログラムも見てみよう。分割後のプログラムは長くなった。起動、素数の生成、一ページ五十行四列の印刷にそれぞれ居場所ができた。印刷係は手元の数列で体裁を試せる。奇数倍を追うループは安心して丸ごと読み飛ばせる。\n\n少数のメソッドだけで共有するフィールドは、別のクラスを考える手掛かりになる。別の資産評価のテストでは、株価を一株100に固定した代役を使い、五株を500と確かめる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · 開業したホテルに工事用のエレベーターはあるか",
+      "keySentences": [
+        "使うまで生成を待つかどうかと、実装を誰が選ぶかは別々に考えられる。",
+        "ファクトリを受け取った側に生成の時機を任せられる。",
+        "ワンプラーは初めに範囲と方向を見定めたうえで、システムを徐々に育てたいと考える。"
+      ],
+      "keywords": [
+        "起動",
+        "抽象ファクトリ",
+        "依存性注入",
+        "永続化",
+        "システム設計"
+      ],
+      "inspectionQuestions": [
+        "まだ注文明細がない時点で、起動側からアプリケーションに何を渡せるか。",
+        "サービスの生成を遅らせても、コンパイルには具体的な実装が必要なのはなぜか。"
+      ],
+      "aiNarrative": "ワンプラーがこの章を書いているころ、シカゴの窓の外ではホテルを建てていた。コンクリートの箱の外に工事用のエレベーターがぶら下がり、作業員はヘルメット姿だ。一年後、旅行かばんを引いて入ってくる宿泊客があのエレベーターを見るだろうか。\n\nサービス取得時に未生成なら既定の実装を作る方法は、生成を遅らせても、コンパイル時には具体的なクラスに依存する。組み立てを起動側に移せば、アプリケーションは設定済みのサービスを受け取れる。\n\n注文明細は営業開始前に全部作れない。起動側から抽象ファクトリを渡せば、いつ何を追加するかはアプリケーションが決め、具体的な生成方法はファクトリに任せられる。\n\nウォンプラーは、早期に方向と範囲を考えたうえで、フィードバックを受けながらアーキテクチャを育てることも勧める。細部の決定は情報が増えるまで待てる。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · 二つの休暇規定が違うのはどの一歩か",
+      "keySentences": [
+        "ベックの優先順位では、まずすべてのテストが通ることが先に来る。",
+        "見かけの違うコードが同じ事実を二重に管理していることがある。",
+        "クラスやメソッドの数を減らすのは最後で、意図の伝わりやすさが優先する。"
+      ],
+      "keywords": [
+        "シンプルな設計",
+        "重複",
+        "画像の差し替え",
+        "テンプレートメソッド",
+        "意図の表現"
+      ],
+      "inspectionQuestions": [
+        "要素数のほかに空かどうかも記録すると、どんな手間が増えるか。",
+        "米欧の休暇計算で、それぞれのサブクラスに任せたのはどの手順か。"
+      ],
+      "aiNarrative": "片方は米国の支社向け、もう一方はヨーロッパ向け。ラングが二通りの休暇計算を並べてみせる。最初に勤務時間から基本の休暇日数を計算し、最後に給与の記録に書き込む。違うのはその間で、現地の最低基準に合わせて日数を調整するところだ。\n\n両方で一つの手順を使い、中の一段だけ空けておいて各自の計算法を入れる。プログラムに名前がいくつか増えた。クラスやメソッドが少ないほどよいという採点を真っ先にしたら、減点されそうだ。ベックの四つの規則ではこれがしんがりに来る。\n\nもっと小さな例もある。コレクションに要素数を記録しておきながら、空かどうかを示すスイッチも持つ。一字も同じところがなくても、追加や削除のたびに二つの答えを一致させる手間がかかる。要素数がすぐにわかるなら、空かと聞かれたときにゼロかどうか調べれば、うっかり忘れそうな仕事が一つ減る。\n\nベックの順序では、まずすべてのテストを通す。その後に重複の除去と意図の表現が続き、クラスとメソッドの数を減らすのは最後だ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第13章 · 生産者はもう帰った",
+      "keySentences": [
+        "仕事と実行時機を分けると、スケジュールを組む費用も生じる。",
+        "42から二つのスレッドが一度ずつ加算して、結果が43にとどまる場合がある。",
+        "同じ不具合でも環境によって姿を見せる頻度が大きく変わる。"
+      ],
+      "keywords": [
+        "並行処理",
+        "共有状態",
+        "有界キュー",
+        "終了処理",
+        "まれな失敗"
+      ],
+      "inspectionQuestions": [
+        "二十四時間で仕上がらない日報で、どの時間なら別の作業と重ねられるか。",
+        "生産者がいちばん早く終了の指示に従うと、なぜ全体が終了できなくなるのか。"
+      ],
+      "aiNarrative": "今日の日報が明日まで出せない。対象のサイトが一つ増えるたびに返事を待つ時間が増え、とうとう一日では足りなくなった。シュカートがまず尋ねるのは、どこで時間を使ったかだ。大半が返事待ちなら、一軒の返事が来るまでに別の一軒の仕事を進められそうだ。\n\n読みにくいのは店じまいのほうだ。親スレッドは子たちに終了を告げ、全員が帰ってから片づけようとする。生産者はさっさと帰る。ところが消費者は空のキューの前で生産者の次の知らせを待っていて、帰れという指示も受け取れない。親もずっと待つ羽目になる。\n\n2007年、シュカートたちは不具合があるとわかっているプログラムを授業に持ち込んだ。準備に使った OS X から仮想マシン上の Windows XP に替えたら、めったに失敗しなくなった。やり直したら通ったときこそ、最初の失敗を記録しておきたい。負荷やスレッドの数でも待つ順番は変わる。\n\n二つのスレッドがともに42を読み、それぞれ43を書き戻すと、一回分の加算が失われる。これは操作の交錯によって起こりうる結果だ。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第14章 · 三種類目の引数で手を止める",
+      "keySentences": [
+        "書式文字列は各文字がどの型の値を表すか取り決める。",
+        "整数を待つ場所では、値が欠けた場合と数にできない語が来た場合がある。",
+        "草稿で繰り返し直した三か所は、書式の解析、値の保存、値の取り出しだ。 完成版でも日付型を加えるには、処理クラス、取得用メソッド、書式の分岐を追加し、起こりうるエラーに対応する必要がある。"
+      ],
+      "keywords": [
+        "Args",
+        "コマンドライン",
+        "書式文字列",
+        "スイッチ",
+        "草稿"
+      ],
+      "inspectionQuestions": [
+        "スイッチとディレクトリ名とでは、次の語の扱いがどう違うか。",
+        "整数の次に日付の引数を加えるとしたら、どこに手がかかるか。"
+      ],
+      "aiNarrative": "マーティンはいきなり結末を見せる。完成例の l,p#,d* という短い文字列で、Args は l がログのスイッチ、p のあとには整数、d のあとにはディレクトリ名が来ると知る。真偽値のスイッチは次の語を読まず、整数とディレクトリ名には後続の値が必要だ。\n\n続いて重構成前の草稿に戻る。すでに動いていた版では三種類の引数に表が一つずつ。脇には誤りのあった文字や元の値、有効かどうかのフラグがひしめく。もっと前の版はスイッチだけで、ずいぶんすっきりしている。\n\n文字列を加えた途端に、どこまで読んだかを覚え、続きがない場合にも備える必要が出た。整数を加えると、続きがあっても数にできるかが問題だ。あと少なくとも二種類が待っている。マーティンはいったん手を止め、毎回直す三か所に目をつける。\n\n草稿では型を増やすたびに書式の解析、値の保存と取り出しを直した。完成版は処理を各クラスに分けるが、日付型を加える際も処理クラス、取得メソッド、書式分岐やエラー処理が必要になる場合がある。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第14章 · 三つの表を一つにするために四つ目を作る",
+      "keySentences": [
+        "移行中は新旧の表から同じ処理オブジェクトを参照できる。",
+        "文字がない場合と、文字はあっても型が違う場合を区別して調べる。",
+        "当時の単体テストが尋ねなかった約束を FitNesse の受け入れテストが覚えていた。"
+      ],
+      "keywords": [
+        "ArgumentMarshaler",
+        "表の検索",
+        "null 参照",
+        "JUnit",
+        "受け入れテスト"
+      ],
+      "inspectionQuestions": [
+        "表に y がなかったとき、従来の null 判定が間に合わなかったのはなぜか。",
+        "総合表に替えたら、ちゃんと載っている文字でも真偽値を取り出せなくなったのはなぜか。"
+      ],
+      "aiNarrative": "真偽値の表の中身を処理用のオブジェクトに替えたら、早くもテストが赤くなった。誰かが y を尋ねたが、書式に y の定義はない。falseIfNull は残っているから偽が返るはず。評価の順番を見ると、そこに引数が届く前に null に向かって真偽値を尋ねていた。\n\nマーティンは検索結果をローカル変数 am に受け、相手がいるか先に確かめる。次は文字列と整数の番だ。三種類とも自前で読み書きできるようになり、いよいよ表を一つにまとめる。まず四つ目を設け、古い表と総合表に同じオブジェクトを登録する。\n\n総合表を引くとまたつまずいた。今度は文字がある。型が違うのだ。真偽値を尋ねたら従来はこれも偽だった。単体テストが見逃した変化を FitNesse の受け入れテストが拾った。後に単体テストの一つから受け入れテスト一式も走らせることにした。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第14章 · 三つの分岐に同じ一行が並ぶ",
+      "keySentences": [
+        "引数の文字が見つからない場合の処理が先に型別の分岐から出た。",
+        "書式を読むときは型を選ぶが、値を読むときは一つの呼び出しで済む。",
+        "解析のテストでは誤りの種類や元の値を調べ、表示する文面は別に確かめる。"
+      ],
+      "keywords": [
+        "イテレーター",
+        "ポリモーフィズム",
+        "倍精度",
+        "ArgsException",
+        "エラーメッセージ"
+      ],
+      "inspectionQuestions": [
+        "次を読まないスイッチにもイテレーターを渡すのはなぜか。",
+        "x## に Forty two を渡した場合と何も渡さない場合で、どんな手掛かりを残すか。"
+      ],
+      "aiNarrative": "この時点で、三つの枝で同じことをしている。目の前の相手がスイッチの担当でも整数の担当でも、呼び出しは m.set(currentArgument) の一回。何度も手を入れて、ようやく三行が同じ顔になり、一行だけ残せる。\n\n以前なら整数の読み方を移すにも、配列と添字が一緒についてきた。今度はイテレーターを渡す。値が要る者は自分で次を取り、スイッチは真と記すだけだ。倍精度の書式 x## は 42.3 を読み取れる。Forty two ならその語を覚えておき、語がなければ別の誤りを知らせる。\n\nエラー処理のテストでも問いを分ける。一方は誤りの種類や文字を調べ、もう一方は読む人に見せる文面を確かめる。例外クラスが文面を用意するのも一長一短だとマーティンは認める。違う言い方をしたい人は自分で書く。冒頭の完成版まであと数歩というところで章が終わる。\n\n共通の set 呼び出しより前に、未定義のオプションを型ごとの分岐の外で扱う。書式から担当を選ぶ処理は残る。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第15章 · 空の角括弧が教える余分な b の位置",
+      "keySentences": [
+        "同じ文字列や null が来たときは、そのままメッセージの整形に進む。",
+        "先頭の一致がどこまでか決まれば、後ろから戻れる限界がわかる。",
+        "実際の長さを使うと各所で一を足す手間が消える。"
+      ],
+      "keywords": [
+        "JUnit",
+        "共通の接頭辞",
+        "共通の接尾辞",
+        "順序への依存",
+        "空の角括弧"
+      ],
+      "inspectionQuestions": [
+        "両側から一致する b を二度数えてはいけないのはなぜか。",
+        "以前のコードで接尾辞の数がゼロより大きいか調べても、一度も引っかからなかったのはなぜか。"
+      ],
+      "aiNarrative": "二つの文字列のどこに一文字増えたのか。違いの前後に二文字ずつまで残すよう JUnit の比較ツールに頼むと、abc と abbc は ab[]c と ab[b]c になる。左の空の括弧がいい場所にある。右で増えた b が元の文字列のどの隙間に入ったか教えてくれる。\n\n左からなら ab が同じ。右からなら bc も同じに見える。別々に数えたら短いほうの b が一人二役だ。マーティンは初め、後ろを調べるメソッドに先頭の一致の長さを渡す。やがて考え直し、両端を調べる側でまず先頭を探すことにした。\n\nもう一つ妙なところがある。もとの接尾辞の数え方は一から始まり、ゼロより大きいかと聞けばいつも真だ。ゼロから数えると、一致がなければ空の文字列をつなげば済むとわかる。前後の判定を取ってもテストは通った。元のテストが全体を通っていても、コードが分かりやすいとは限らない。\n\n文字列が等しい場合や参照が null の場合は差分を圧縮せず、そのままメッセージを整形する。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "ko": [
+    {
+      "chapterTitle": "9장 · 5초 뒤에 한 번 더 부른 노래",
+      "keySentences": [
+        "테스트가 시간을 조절하면 동작 시점도 스스로 판정할 수 있다.",
+        "마틴은 막 실패할 만큼의 테스트와 그걸 통과할 만큼의 구현을 번갈아 쓴다.",
+        "연월일을 따로 확인해도 따지려는 건 한 가지일 수 있다."
+      ],
+      "keywords": [
+        "타이머",
+        "테스트 주도 개발",
+        "단언문",
+        "월말",
+        "반복 가능성"
+      ],
+      "inspectionQuestions": [
+        "타이머 테스트를 버린 뒤 팀은 동작을 어떻게 다시 안정적으로 검증할 수 있을까?",
+        "5월 31일에서 두 달을 한꺼번에 더할 때와 한 달씩 두 번 더할 때 왜 하루 차이가 날까?"
+      ],
+      "aiNarrative": "마틴이 마침표 키를 두드리며 노래한다. 5초 뒤 화면에 아까 그 박자대로 점이 하나씩 나타난다. 거기 맞춰 한 번 더 불렀다. 타이머가 잘 돌아가는 모양이다. 동료에게 보여 주고는 테스트 프로그램을 버렸다.\n\n세월이 흘러 돌아보니 이제는 시계를 테스트에 맡기고 싶다. 약속한 시각 앞뒤로 시간을 움직여 언제 플래그가 바뀌는지 누구든 다시 확인할 수 있다. 공들인 테스트도 엉킬 수 있다. 그가 지도한 한 팀에서는 고치는 비용이 너무 커져 전부 내다 버렸다. 그 뒤로는 엉뚱한 데가 고장 날까 봐 본 프로그램도 손보기 무서워졌다.\n\n날짜 테스트는 연월일을 따로 확인하고 달을 더하는 두 방식을 비교한다. 2004년 5월 31일에 두 달을 더하면 7월 31일이다. 6월을 들렀다 가면 30일까지만 있어서 한 달 더 가도 7월 30일이다. 하나 더 궁금해진다. 2월 28일에서 한 달 뒤도 28일일까?\n\n마틴의 테스트 주도 개발은 먼저 실패할 만큼만 테스트를 쓰는 데서 시작한다. 컴파일 실패도 여기에 포함된다. 이어 통과할 만큼만 실제 코드를 쓰고 이 과정을 반복한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10장 · 메서드 다섯 개도 많다니",
+      "keySentences": [
+        "버전 정보는 화면과 다른 시기에 바뀌므로 따로 관리할 이유가 있다.",
+        "몇몇 메서드끼리만 공유하는 필드를 보면 또 다른 클래스의 윤곽이 드러나기도 한다.",
+        "테스트에 고정 가격을 쓰면 평가액 계산을 시세 변동과 따로 살펴볼 수 있다."
+      ],
+      "keywords": [
+        "단일 책임",
+        "버전 번호",
+        "응집도",
+        "소수표",
+        "의존 관계 역전"
+      ],
+      "inspectionQuestions": [
+        "다른 코드만 고쳤는데 왜 대시보드 클래스도 열어야 할까?",
+        "소수를 찍는 프로그램을 나눈 뒤 인쇄 형식을 바꿀 때 뭘 안 읽어도 될까?"
+      ],
+      "aiNarrative": "SuperDashboard의 공개 메서드가 일흔 개쯤 된다. 누구라도 많다고 할 만하다. 마틴과 랭어가 이번에 내민 목록엔 다섯 개뿐이다. 둘은 마지막으로 포커스가 놓였던 화면 요소를 다룬다. 셋은 주 버전과 부 버전, 빌드 번호를 맡았다. 이제 충분히 작을까?\n\n창은 그대로여도 다른 데서 버그 하나를 고치면 새 버전이 나온다. 숫자 셋을 Version에 맡기면 배포를 준비하는 사람이 버전 정보 때문에 창을 그리는 코드를 뒤질 일이 없다. 여길 고치러 오게 만드는 별개의 사정이 몇 가지인지 세어 볼 일이다.\n\n처음 천 개의 소수를 찍는 프로그램도 보자. 나누고 나니 프로그램은 더 길어졌다. 시작하기, 소수 구하기, 한 쪽에 50행 4열로 늘어놓기가 제자리를 찾았다. 인쇄 담당자는 숫자 한 묶음만 가져와 시험할 수 있다. 인쇄 형식을 고칠 때는 홀수 배를 좇는 반복문을 통째로 건너뛰어도 된다.\n\n소수의 메서드만 공유하는 필드는 별도 클래스를 살펴볼 단서가 된다. 다른 포트폴리오 예제에서는 대역이 주가를 100으로 고정해 다섯 주의 가치가 500인지 확인한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11장 · 호텔이 문을 열면 공사용 승강기는 어디로 갈까",
+      "keySentences": [
+        "쓸 때까지 생성을 미루는 것과 구현을 누가 고르는가는 따로 생각할 문제다.",
+        "팩토리를 건네면 업무 쪽에서 생성할 때를 고를 수 있다.",
+        "왐플러는 일찍 방향과 범위를 가늠해 두고 시스템을 차차 키워 가려 한다."
+      ],
+      "keywords": [
+        "시작 단계",
+        "추상 팩토리",
+        "의존성 주입",
+        "영속성",
+        "시스템 설계"
+      ],
+      "inspectionQuestions": [
+        "아직 주문 내역이 없는데 시작 단계에서 애플리케이션에 미리 건넬 수 있는 건 뭘까?",
+        "서비스 생성을 미뤄도 컴파일할 때 구체적인 구현이 필요한 이유는 뭘까?"
+      ],
+      "aiNarrative": "왐플러가 이 장을 쓸 때 시카고의 창밖에선 호텔을 짓고 있었다. 콘크리트 상자 바깥에 공사용 승강기가 달려 있고 인부들은 안전모를 썼다. 일 년 뒤 여행 가방을 끌고 들어오는 손님 중 그 승강기를 볼 사람이 있을까?\n\n서비스를 요청받았을 때 객체가 없으면 기본 구현을 만드는 방식은 생성을 미루지만, 컴파일할 때는 여전히 그 구체 클래스에 의존한다. 조립을 시작 단계로 옮기면 애플리케이션은 설정된 서비스를 받을 수 있다.\n\n주문 내역은 영업 전에 모두 만들 수 없다. 시작 단계에서 추상 팩토리를 넘기면 항목을 언제 추가하고 어떤 정보를 줄지는 애플리케이션이 정하고, 구체적인 생성 방법은 팩토리가 맡는다.\n\n왐플러는 초기에 방향과 범위를 생각하면서도 피드백에 따라 아키텍처를 발전시키자고 한다. 세부 결정은 정보가 더 생길 때까지 미룰 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12장 · 두 휴가 규정이 달라지는 한 단계",
+      "keySentences": [
+        "벡은 모든 테스트를 통과하는 일을 첫손에 꼽는다.",
+        "글자 하나 안 겹치는 두 코드가 같은 사실을 거듭 관리할 수 있다.",
+        "클래스와 메서드를 줄이는 일은 맨 나중이라 의도를 드러내는 일이 앞선다."
+      ],
+      "keywords": [
+        "단순한 설계",
+        "중복",
+        "이미지 교체",
+        "템플릿 메서드",
+        "의도 표현"
+      ],
+      "inspectionQuestions": [
+        "원소 수와 별도로 비었는지도 기록하면 무슨 일이 더 생길까?",
+        "미국과 유럽의 휴가 계산에서 각 하위 클래스가 맡은 건 어느 단계일까?"
+      ],
+      "aiNarrative": "하나는 미국 지사, 다른 하나는 유럽 지사 몫이다. 랭어가 휴가 일수를 셈하는 두 프로그램을 나란히 놓는다. 먼저 일한 시간을 바탕으로 기본 휴가를 구하고 마지막에 급여 기록에 적는다. 중간에 딱 한 번 현지의 최저 기준에 맞춰 일수를 조정하는 대목에서 갈린다.\n\n양쪽이 한 절차를 함께 쓰되 가운데 한 단계를 비워 두고 각자 제 계산법을 채워 넣는다. 그러고 나니 프로그램에 이름이 몇 개 늘었다. 클래스와 메서드가 적을수록 좋다는 기준부터 들이대면 점수가 깎일 법하다. 벡의 네 가지 규칙에서 이 항목은 맨 끝에 온다.\n\n더 작은 예도 있다. 컬렉션에 원소가 몇 개 들었는지 적어 놓고 비었는지 알려 줄 스위치도 둔다. 코드가 한 자도 안 겹쳐도 뭘 넣거나 뺄 때마다 두 답을 맞춰야 한다. 개수를 금방 알 수 있다면 비었냐고 물을 때 0개인지 보면 그만이다. 깜빡 잊을 만한 일이 하나 줄었다.\n\n벡의 순서에서는 모든 테스트 통과가 첫째다. 중복 제거와 의도 표현이 뒤따르고 클래스와 메서드 수 줄이기는 마지막이다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "13장 · 생산자는 벌써 퇴근했다",
+      "keySentences": [
+        "일과 실행 시점을 떼어 놓으면 순서를 배정하는 비용도 든다.",
+        "42에서 시작해 두 스레드가 한 번씩 더해도 43으로 끝날 수 있다.",
+        "같은 결함도 실행 환경에 따라 모습을 드러내는 빈도가 크게 다르다."
+      ],
+      "keywords": [
+        "동시성",
+        "공유 상태",
+        "크기가 정해진 큐",
+        "종료",
+        "간헐적 실패"
+      ],
+      "inspectionQuestions": [
+        "24시간에 다 못 쓰는 일일 보고서에서 어떤 시간에 다른 일을 겹쳐 할 수 있을까?",
+        "종료하라는 말을 생산자가 제일 먼저 들으면 왜 프로그램 전체가 못 멈출 수 있을까?"
+      ],
+      "aiNarrative": "오늘 치 보고서가 내일에야 나온다. 사이트가 하나 늘 때마다 한 번씩 답을 더 기다리다 보니 하루로도 모자란다. 슈허트가 먼저 묻는 건 시간을 어디다 썼느냐다. 대부분 기다리는 데 썼다면 한 곳에서 답이 오기 전에 다른 곳 일을 볼 틈이 있다.\n\n짐작하기 어려운 건 퇴근길이다. 부모 스레드가 자식들에게 그만하라고 이르고 다 돌아오면 뒷정리를 하려고 한다. 생산자는 그길로 퇴근했다. 하필 소비자는 텅 빈 큐 앞에 붙들려 생산자가 보낼 다음 소식을 기다린다. 이제 그만 가라는 말도 못 듣는다. 부모 역시 하염없이 기다린다.\n\n2007년 슈허트 일행은 결함이 있는 줄 아는 프로그램을 수업에 가져갔다. 준비할 땐 OS X를 쓰다가 강의실에서 가상 머신의 윈도우 XP로 옮기자 오히려 문제가 뜸해졌다. 다시 돌렸는데 말짱할수록 처음 실패한 일을 적어 둘 만하다. 부하와 스레드 수만 달라져도 누가 누구를 기다릴지 달라진다.\n\n두 스레드가 모두 42를 읽고 각각 43을 쓰면 한 번의 증가가 사라질 수 있다. 연산이 그런 순서로 엇갈릴 때 생기는 결과다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "14장 · 세 번째 인수 유형에서 멈추다",
+      "keySentences": [
+        "형식 문자열은 글자마다 어떤 유형의 값을 나타낼지 정한다.",
+        "정수 자리에는 값이 아예 없거나 숫자로 바꿀 수 없는 말이 올 수 있다.",
+        "초안에서 반복해서 고친 세 곳은 형식 분석, 값 저장, 값 꺼내기다. 완성된 설계에서도 날짜 유형을 더하려면 처리 클래스와 값을 꺼내는 메서드, 형식 분기를 추가하고 발생할 수 있는 오류도 다뤄야 한다."
+      ],
+      "keywords": [
+        "Args",
+        "명령행",
+        "형식 문자열",
+        "스위치",
+        "초안"
+      ],
+      "inspectionQuestions": [
+        "스위치와 디렉터리 이름은 바로 뒤에 오는 낱말을 어떻게 달리 다룰까?",
+        "정수 다음에 날짜 인수를 더하려면 어디어디를 고쳐야 할까?"
+      ],
+      "aiNarrative": "마틴은 결말부터 펼쳐 놓는다. 완성된 예의 짧은 문자열 l,p#,d*로 Args는 l이 로그 스위치이고 p 뒤에는 정수, d 뒤에는 디렉터리 이름이 온다는 걸 안다. 불리언 스위치는 다음 낱말을 읽지 않지만 정수와 디렉터리 이름은 뒤따르는 값이 필요하다.\n\n이어서 마틴은 리팩터링 전 초안으로 돌아간다. 이미 돌아가던 버전엔 세 가지 인수에 표가 하나씩 있다. 옆에 오류가 난 글자와 원래 값, 유효 여부를 알리는 표시가 빽빽하다. 그보다 앞선 버전은 스위치만 알아서 꽤 단출하다.\n\n처음 문자열을 더하자 어디까지 읽었는지 기억해야 하고 뒤에 아무것도 없는 경우도 챙겨야 했다. 정수를 더하니 말이 하나 따라와도 숫자로 바꿀 수 있는지가 문제다. 아직 두 가지 이상이 차례를 기다린다. 마틴은 잠깐 손을 놓고 매번 고쳐야 하는 세 군데에 동그라미를 친다.\n\n초안은 유형을 추가할 때마다 형식 분석, 값 저장과 값 꺼내기를 고쳐야 했다. 완성된 설계는 처리를 클래스에 나누지만 날짜 유형을 더할 때도 처리 클래스와 조회 메서드, 형식 분기와 오류 처리가 필요할 수 있다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "14장 · 표 셋을 하나로 합치려다 넷째를 만들다",
+      "keySentences": [
+        "교체하는 동안엔 옛 표와 새 표가 같은 처리 객체를 가리킬 수 있다.",
+        "글자가 없을 때와 글자는 있지만 유형이 다를 때를 나누어 봐야 한다.",
+        "그때 단위 테스트가 묻지 않은 약속을 FitNesse 인수 테스트가 기억했다."
+      ],
+      "keywords": [
+        "ArgumentMarshaler",
+        "표 검색",
+        "null 참조",
+        "JUnit",
+        "인수 테스트"
+      ],
+      "inspectionQuestions": [
+        "표에 y가 없을 때 예전부터 null을 가려내던 함수는 왜 소용이 없었을까?",
+        "통합된 표에 분명히 있는 글자를 놓고도 참과 거짓을 묻다 실패한 이유는 뭘까?"
+      ],
+      "aiNarrative": "불리언 표의 값을 처리 객체로 바꾸자마자 테스트에 빨간불이 켜졌다. 누가 y를 물었는데 형식에 y가 없다. falseIfNull이 그대로 있으니 거짓이라 답할 텐데. 계산 순서를 보니 그 함수에 인수가 채 도착하기도 전에 null을 상대로 불리언 값을 묻고 있었다.\n\n마틴은 표에서 찾은 결과를 지역 변수 am에 담아 처리할 상대가 있는지 먼저 봤다. 그걸 넘기자 문자열과 정수 차례다. 세 유형이 저마다 읽고 쓰는 법을 갖췄다. 표 셋을 합치려니 넷째가 먼저 생긴다. 한 객체를 옛 표와 통합 표에 한 번씩 올린다.\n\n통합 표를 쓰자 또 넘어졌다. 이번에는 글자가 있는데 유형이 다르다. 불리언 값을 물으면 전에는 이때도 거짓을 돌려줬다. 단위 테스트가 놓친 변화를 FitNesse 인수 테스트가 붙잡았다. 마틴은 나중에 단위 테스트 하나에서 인수 테스트 전체를 함께 돌리게 했다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "14장 · 세 갈래에 드디어 같은 한 줄이",
+      "keySentences": [
+        "인수 글자가 없는 경우를 먼저 유형별 분기 밖으로 옮겼다.",
+        "형식을 읽을 때는 담당을 고르지만 값을 읽는 쪽은 호출 하나로 족해졌다.",
+        "해석 테스트가 오류 종류와 원래 값을 보고 사용자에게 보일 문구는 따로 시험한다."
+      ],
+      "keywords": [
+        "반복자",
+        "다형성",
+        "배정밀도",
+        "ArgsException",
+        "오류 메시지"
+      ],
+      "inspectionQuestions": [
+        "스위치는 다음 항목을 꺼내지 않는데도 왜 반복자를 건넬까?",
+        "x##에 Forty two를 줄 때와 아무것도 안 줄 때 각각 어떤 단서를 남겨야 할까?"
+      ],
+      "aiNarrative": "이 대목에서 세 갈래가 하는 일이 똑같다. 눈앞의 상대가 스위치 담당이든 정수 담당이든 m.set(currentArgument)를 한 번 부른다. 여러 차례 고쳐 기다려 온 게 바로 이 순간이다. 세 줄이 똑같이 생겨서 한 줄만 남겨도 된다.\n\n예전엔 정수를 읽는 법을 옮기려면 배열과 첨자가 함께 따라가야 했다. 이제 반복자를 건넨다. 값이 필요한 쪽이 다음 항목을 꺼내고 스위치는 참이라고만 적는다. 배정밀도 형식 x##는 42.3을 읽는다. Forty two가 오면 그 말을 기억해야 하고 낱말이 없으면 다른 오류를 알려야 한다.\n\n오류 처리 테스트에서도 확인할 내용을 둘로 나눈다. 한쪽은 오류 종류와 글자를 보고 다른 쪽은 읽는 이에게 보일 말을 확인한다. 예외 클래스에 문구를 맡긴 대가도 있다. 다른 말투를 원하는 사람은 직접 써야 한다고 마틴도 인정한다. 첫머리의 완성본까지 몇 걸음 남겨 놓고 장이 끝난다.\n\n공통 set 호출 전에 정의되지 않은 옵션을 유형별 분기 밖에서 처리한다. 형식 문자열이 처리기를 고르는 과정은 남는다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "15장 · 빈 대괄호가 알려 준 여분의 b 자리",
+      "keySentences": [
+        "문자열이 같거나 null이 들어오면 곧장 메시지 형식을 잡으러 간다.",
+        "앞에서 어디까지 맞는지 정해야 뒤에서 어디까지 거슬러 가도 되는지 안다.",
+        "실제 길이를 쓰니 여러 곳에서 1을 보태던 식을 덜 수 있다."
+      ],
+      "keywords": [
+        "JUnit",
+        "공통 접두사",
+        "공통 접미사",
+        "시간적 결합",
+        "빈 대괄호"
+      ],
+      "inspectionQuestions": [
+        "양쪽에서 다 맞아떨어지는 b를 두 번 세면 왜 안 될까?",
+        "예전 코드에서 접미사 수가 0보다 큰지 따져도 한 번도 걸러 내지 못한 이유는 뭘까?"
+      ],
+      "aiNarrative": "두 문자열 중 한쪽에 어디 한 글자가 더 들었을까? JUnit의 비교 도구에 다른 곳 앞뒤로 두 글자씩만 남겨 달라고 하면 abc와 abbc가 ab[]c와 ab[b]c가 된다. 왼쪽 빈 괄호가 자리를 참 잘 잡았다. 오른쪽에 하나 더 있는 b가 원래 문자열의 어느 틈에 끼어들었는지 짚어 준다.\n\n왼쪽부터 보면 ab가 같다. 오른쪽부터 보면 bc도 같아 보인다. 양쪽에서 따로 세면 짧은 쪽의 b가 두 몫을 해야 한다. 마틴은 처음엔 접미사를 찾는 메서드에 접두사의 길이를 넘겼다. 생각을 고쳐 양 끝을 찾는 함수가 직접 앞부터 살피게 했다.\n\n더 재미있는 대목도 있다. 전에는 접미사를 1부터 세니 0보다 크냐고 물으면 언제나 그렇다고 했다. 0부터 세 보니 겹치는 꼬리가 없을 땐 빈 문자열을 이으면 그만이었다. 앞뒤의 조건문을 빼도 테스트는 통과했다. 테스트가 코드를 모두 지나갔다고 해서 이해하기 쉬운 것은 아니다.\n\n두 문자열이 같거나 한쪽 참조가 null이면 차이를 압축하지 않고 곧바로 메시지를 형식화한다.",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ],
+  "zh-Hans": [
+    {
+      "chapterTitle": "第9章 · 五秒钟后再唱一遍",
+      "keySentences": [
+        "可控的时间让测试能自己判断动作何时发生。",
+        "马丁主张把刚好失败的测试和刚好让它通过的实现交替写出来。",
+        "同一个日期的年月日可以分开核对，断言数并不等于问题数。"
+      ],
+      "keywords": [
+        "计时器",
+        "测试驱动开发",
+        "断言",
+        "月末",
+        "可重复性"
+      ],
+      "inspectionQuestions": [
+        "马丁丢掉计时器测试程序后，团队要如何可靠地重新验证它？",
+        "5月31日一次加两个月与连加两次一个月，为什么会差一天？"
+      ],
+      "aiNarrative": "马丁在键盘上按着句点键唱歌。五秒以后，屏幕上的点按原来的节拍一个个冒出来，他跟着又唱了一遍。计时器看来能用。给同事演示过，他把测试程序扔了。\n\n多年后再想这件事，他想把时钟交给测试管。在约定时刻前后推进时间，看标志何时翻转，谁接手都能再试。费心写出来的测试也会变乱。他带过一个团队，后来改测试贵得惊人，干脆全扔了。从此连整理正稿也怕碰坏别处。\n\n日期测试把年月日分别核对，也区分一次加两个月和连续加一个月。2004年5月31日直接加两个月，落到7月31日。若先到6月，只有30日，再加一个月就停在7月30日。读到这里还想试一笔。2月28日加一个月，该留在28日吗？\n\n马丁描述的测试驱动循环是：先写刚好失败的测试，编译不通过也算失败；再写刚好足以通过的生产代码，然后重复。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第10章 · 只剩五个方法，类还嫌大",
+      "keySentences": [
+        "版本信息有自己的变动时间，值得单独放。",
+        "只有一小组方法共用的字段，可能勾画出另一个类的轮廓。",
+        "测试中的固定报价把估值算法和行情变化分开了。"
+      ],
+      "keywords": [
+        "单一职责",
+        "版本号",
+        "内聚",
+        "素数表",
+        "依赖倒置"
+      ],
+      "inspectionQuestions": [
+        "只改了别处的代码，为什么也得打开仪表板这个类？",
+        "素数程序拆开后，换一种打印版式时能少读什么？"
+      ],
+      "aiNarrative": "SuperDashboard 有约七十个公有方法，谁都觉得大。马丁和朗格换了一张清单给你看，只剩五个。两个管上次焦点落在哪个组件上，三个管主版本号、次版本号和构建号。够小了吗？\n\n窗口纹丝没动，别处修了个错也得发新版。三个数字另归 Version 管，负责打包的人就不必再为版本信息去翻窗口代码。这个问题得数一数有几件互不相干的事会叫你来改它。\n\n再看打印前一千个素数的程序。拆分后的程序更长了。启动、生成素数、把数字排成每页五十行四列，各有了去处。排版的人可以单独拿一串数来试。改排版时，能放心把那段算奇数倍的循环整个跳过去。\n\n如果一小组方法只共用某几个字段，也许可以把它们归进另一个类。另一个组合估值例子用替身固定每股价格为100，五股便是500，不必依赖不断变化的市场行情。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第11章 · 旅馆开业时，施工电梯去哪儿了",
+      "keySentences": [
+        "要到使用时才建对象，和由谁选定实现是两道题。",
+        "工厂可以留给业务代码决定时机的自由。",
+        "沃姆普勒希望系统能逐步长大，同时保留早期对范围和方向的判断。"
+      ],
+      "keywords": [
+        "启动",
+        "抽象工厂",
+        "依赖注入",
+        "持久化",
+        "系统设计"
+      ],
+      "inspectionQuestions": [
+        "订单里的明细还没出现，启动程序能预先交给应用什么？",
+        "为什么推迟创建服务，仍然没能让编译摆脱具体实现？"
+      ],
+      "aiNarrative": "沃姆普勒写这一章时，芝加哥窗外正在盖旅馆。水泥盒子外头挂着施工电梯，工人戴着安全帽。想象一年后住客拉着箱子进门的光景，谁还会见到那部电梯？\n\n服务获取函数若在对象不存在时直接创建默认实现，虽然推迟了创建，但编译时仍依赖那个具体类。把对象装配交给启动代码，应用就可以接收配置好的服务。\n\n订单明细却无法在营业前全部造好。启动代码可以提供抽象工厂：应用决定何时添加明细、传入什么信息，具体如何创建则由工厂负责。\n\n沃姆普勒还主张让架构随着反馈逐步发展，同时保留早期对方向和范围的判断；具体决定可以等信息更充分时再作。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第12章 · 两份休假办法差在哪一步",
+      "keySentences": [
+        "在贝克的排序里，先得让全部测试通过。",
+        "两段文字长得不同，也可能是在维护同一个事实。",
+        "少写几个类和方法排在最后，不能拿它抵消表达上的损失。"
+      ],
+      "keywords": [
+        "简单设计",
+        "重复",
+        "图像替换",
+        "模板方法",
+        "表达意图"
+      ],
+      "inspectionQuestions": [
+        "集合已经记了大小，再存一个是否为空的标志，多了哪份差事？",
+        "美欧两份假期算法把哪一步留给各自的子类？"
+      ],
+      "aiNarrative": "一份给美国分部，一份给欧洲分部。朗格把两套计算假期的程序摆在一起。先按干过的工时算出基本假期，最后记进薪资记录。只有中间那一步，得按所在地的最低标准调整。\n\n让两边共用一份流程，把中间一步留出来，各自填上自己的算法。程序里于是多了几个名字。要是把类和方法越少越好放在头一条，这次改动看起来恐怕要扣分。可在贝克的四条规则里，这一条恰好排在末尾。\n\n再看小得多的一处。集合记着有几个元素，还另外养着一个表示空不空的开关。即使两处代码一字不重，每次增删都得让两份答案对得上。若问大小很便宜，问空不空时直接看大小是否为零，往后便少了一件可能忘掉的事。\n\n贝克的规则把所有测试通过放在第一位，接着是消除重复、表达意图，最后才是减少类和方法的数量。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第13章 · 生产者已经下班了",
+      "keySentences": [
+        "并发把要做的事和安排它的时机分开，也带来调度开销。",
+        "两个线程从42起各加一次，最后的值可能只有43。",
+        "同一处错误在不同环境中重现的频率可以相差很大。"
+      ],
+      "keywords": [
+        "并发",
+        "共享状态",
+        "有界队列",
+        "停机",
+        "偶发失败"
+      ],
+      "inspectionQuestions": [
+        "日报做了二十四小时还没做完，什么样的耗时有机会重叠？",
+        "为什么生产者最先服从停机通知，反倒可能让整个程序停不下来？"
+      ],
+      "aiNarrative": "日报要等到明天才能交。每添一个网站，程序就得多等一次回复，最后一天都不够用了。舒赫特先问时间花在哪儿。若大半在等，就有机会趁一家还没回话时先办另一家的事。\n\n真正难猜的是散场。父线程叫孩子们停下，想等他们都回来再收拾。生产者一听就走了。消费者偏偏还堵在空队列前，等生产者捎来下一条消息，连叫它走的通知都接不到。父线程也只好一直等下去。\n\n2007年，舒赫特他们拿明知有错的程序去讲课。备课在 OS X 上，课堂换成虚拟机里的 Windows XP，毛病反倒不常露面了。再跑一次一切顺利，最初那场失败就更值得记下。换了平台、负载和线程数，谁先等到谁，都可能变。\n\n两个线程都从计数器读到 42，再各自写回 43，就会丢掉一次加法。问题出在操作交错，不是每次都会发生。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第14章 · 在第三种参数处停手",
+      "keySentences": [
+        "格式串约定了每个字母代表哪种值。",
+        "整数既可能缺值，也可能拿到无法解析的词。",
+        "草稿中反复修改的三处分别是解析格式、存储值和取出值。 成稿若增加日期类型，仍可能需要增加处理类、取值入口和格式分支，并处理可能出现的错误。"
+      ],
+      "keywords": [
+        "Args",
+        "命令行",
+        "格式串",
+        "开关",
+        "草稿"
+      ],
+      "inspectionQuestions": [
+        "为什么布尔开关和目录名遇到下一个词时，动作不同？",
+        "整数加入后，接着添一种日期参数会牵动哪几处？"
+      ],
+      "aiNarrative": "马丁一开始就把结局摊在桌上。在最终示例中，l,p#,d* 这一小串告诉 Args，l 管日志开关，p 后面等一个整数，d 后面等一个目录名。布尔开关不需要再读一个词，整数和目录名则需要读取后续的值。\n\n随后作者回到重构前。一个已经能用的版本里，三种参数分住三张表，旁边挤着出错的字母、原来的值和有效标志。更早的版本只认开关，看着还挺清爽。\n\n头一回添字符串，就得记住读到哪里，还得对付后面什么也没有的情形。再添整数，后面倒是有个词，可它能转成数吗？马丁手里至少还排着两种新类型。他决定先歇一歇，把每回都得去改的三处圈出来。\n\n草稿每多一种类型，都要改格式解析、值的存储和取值方式。成稿把处理细节分给不同类，但增加日期类型仍可能需要新的处理类、取值入口和格式分支，还要处理可能出现的错误。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第14章 · 三张表合成一张，先添第四张",
+      "keySentences": [
+        "过渡期间，新旧两张表可以指向同一个处理器。",
+        "找不到字母和找到了不同类型的值，需要分开检查。",
+        "FitNesse 验收页记住了一条当时单元测试没问过的约定。"
+      ],
+      "keywords": [
+        "ArgumentMarshaler",
+        "查表",
+        "空引用",
+        "JUnit",
+        "验收测试"
+      ],
+      "inspectionQuestions": [
+        "查不到 y 时，原来负责判空的函数为何根本救不了场？",
+        "改查总表后，为什么一个确实存在的字母也能让布尔查询失败？"
+      ],
+      "aiNarrative": "刚把布尔表里的值换成处理器，测试就红了。有人来问 y，可格式里没定义 y。原先的 falseIfNull 还在，照理说该回答假。细看求值次序才发现，没等它接到参数，程序已经对着空引用要布尔值了。\n\n马丁把查表结果单独放在局部变量 am 里，先看看有没有这个处理器。过了这一关，才轮到字符串和整数。三种处理器都有了自己的读写方法，想合并三张表，他又先添了第四张，让同一个处理器在老表、总表各登一次记。\n\n改查总表，又摔一跤。这回有这个字母，偏偏它是另一种类型。拿它问布尔值，老规矩也该答假。单测一路放行，FitNesse 验收页才逮到这处变化。后来他让一条单测带着整组验收一起跑。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第14章 · 三条分支终于写成了同一句",
+      "keySentences": [
+        "查不到参数字母的情形先移到了类型分支外面。",
+        "格式串仍需选择处理器，读值的地方已经可以共用一次调用。",
+        "解析测试关心错误类别与原值，提示语还有自己的测试。"
+      ],
+      "keywords": [
+        "迭代器",
+        "多态",
+        "双精度数",
+        "ArgsException",
+        "错误消息"
+      ],
+      "inspectionQuestions": [
+        "布尔处理器不用取下一项，为什么也要把迭代器递给它？",
+        "给 x## 传入 Forty two 和什么也不传，各要留下什么证据？"
+      ],
+      "aiNarrative": "这时，三条分支竟然做着同一件事。眼前这个处理器管开关也好，管整数也好，都收到一次 m.set(currentArgument)。经过一连串修改，这三行终于长得一样，可以只留一行。\n\n先前想把整数的读法搬出去，还得连数组带下标一起搬。如今递过去一个迭代器，需要值的自己取下一项，开关只管记真。双精度格式 x## 可以读入 42.3，Forty two 得记住原词，缺了这个词又该报另一种错。\n\n错误处理的测试也分成两组。一组查有没有报对错、记对字母，一组专查给人看的话。马丁承认，把现成文案交给异常类也有代价。若别家想换个说法，还得自己写。离开篇的成稿仍差几步，书就在这里停了。\n\n调用统一的 set 之前，程序先在类型分支外处理找不到的参数字母。格式串仍负责选择合适的处理器。",
+      "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "第15章 · 空方括号正好圈出多的那个 b",
+      "keySentences": [
+        "相同的字符串或空引用会直接进入消息排版。",
+        "先定公共前缀，反向比较才知道哪儿不能再退。",
+        "改用实际长度以后，多处补一的算式都能省掉。"
+      ],
+      "keywords": [
+        "JUnit",
+        "公共前缀",
+        "公共后缀",
+        "时序依赖",
+        "空方括号"
+      ],
+      "inspectionQuestions": [
+        "两头都能对上的 b，为什么不能算上两遍？",
+        "旧代码里，后缀大于零的判断为什么一次也没挡住过？"
+      ],
+      "aiNarrative": "两串字母，哪儿多了一笔？让 JUnit 的比较工具在两侧各保留至多两个字符，abc 和 abbc 就变成 ab[]c 和 ab[b]c。左边那对空括号位置很要紧。它告诉你，右边多的 b 放在原串的哪道缝里。\n\n从左往右，ab 相同。从右往左，bc 看起来也相同。若两头各算各的，短串里那个 b 就要干两份活。马丁先让找后缀的方法接收前缀的位置，后来又改主意，让求两头的函数自己先去找前缀。\n\n还有一处更好玩。原来的后缀计数从1起，问它大不大于零，答案总是肯定的。改从零起，才看出没后缀时拼个空串就行。两处判断都拿掉，测试照过。马丁说原来那组测试已跑遍代码，这说明覆盖过代码，并不意味着代码已经容易理解。\n\n两个输入相同，或者其中一个引用为空时，比较器不压缩差异，而是直接交给消息格式化处理。",
+      "estimatedMinutes": 7,
+      "structure": []
+    }
+  ]
+}

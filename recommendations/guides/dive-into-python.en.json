@@ -2,7 +2,7 @@
   "version": 1,
   "workID": "OL5857527W",
   "title": "Dive Into Python",
-  "edition": "Dive Into Python, Mark Pilgrim, draft 5.4, 20 May 2004 (Python 2); San Diego State University PDF mirror",
+  "edition": "Mark Pilgrim. Draft 5.4, 20 May 2004; covers Python 2.",
   "language": "en",
   "summary": "Many programming books teach a long list of syntax before showing a complete program. Mark Pilgrim takes the opposite route. He puts a database connection-string function on the table, then takes it apart: how does the dictionary work, why does a function have attributes, and what is that compact expression actually doing?\n\nLater you will parse files, inspect network requests, test a Roman-numeral converter and time a surname-encoding program. The examples use Python 2. Much of its syntax, libraries and services are historical; use current Python documentation when putting an idea into practice.",
   "keyPoints": [
@@ -52,7 +52,7 @@
         "He then unpacks the function definition, docstring, indentation and import until the compact line becomes legible.",
         "A function is an object whose documentation can be inspected."
       ],
-      "aiNarrative": "Rather than catalog every rule first, Pilgrim opens with `odbchelper.py`, which turns server and database parameters into a string. He then unpacks the function definition, docstring, indentation and import until the compact line becomes legible.\n\nRunning the file directly is not quite the same as importing it into another program. The example uses `__name__ == \"__main__\"` to distinguish them: a direct run can demonstrate the function, while an import can make it available without automatically executing that entry-point code.\n\nA function is an object whose documentation can be inspected. The password in the example is demonstration data; real credentials should not be hard-coded this way.",
+      "aiNarrative": "Rather than catalog every rule first, Pilgrim opens with `odbchelper.py`, which turns server and database parameters into a string. He then unpacks the function definition, docstring, indentation and import until the compact line becomes legible. The example formats each key and value as text, then uses `join` with semicolons to make the connection string.\n\nRunning the file directly is not quite the same as importing it into another program. The example uses `__name__ == \"__main__\"` to distinguish them: a direct run can demonstrate the function, while an import can make it available without automatically executing that entry-point code.\n\nA function is an object whose documentation can be inspected. The password in the example is demonstration data; real credentials should not be hard-coded this way.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -96,7 +96,7 @@
         "It uses `dir` to find names, `getattr` to retrieve attributes and a filter to discard what it does not need.",
         "Functions are objects: they can be stored, passed and called."
       ],
-      "aiNarrative": "`apihelper.py` takes an object and lists callable methods with their documentation. It uses `dir` to find names, `getattr` to retrieve attributes and a filter to discard what it does not need. Functions are objects: they can be stored, passed and called.\n\nThe helper does not have to know the object’s class in advance. It examines what the object provides and decides which methods to list. Notice the distinction between a name, the attribute obtained from it, and whether that value can be called.\n\nThe old `and/or` selection trick can choose the wrong branch when the desired value is false. It is useful for understanding operand semantics; a modern conditional expression is usually clearer. One passage also incorrectly describes what two-argument `getattr` does when an attribute is missing.",
+      "aiNarrative": "`apihelper.py` takes an object and lists callable methods with their documentation. It uses `dir` to find names, `getattr` to retrieve attributes and a filter to discard what it does not need. Functions are objects: they can be stored, passed and called.\n\nThe helper does not have to know the object’s class in advance. It examines what the object provides and decides which methods to list. Notice the distinction between a name, the attribute obtained from it, and whether that value can be called.\n\nThe old `and/or` selection trick can choose the wrong branch when the desired value is false. It is useful for understanding operand semantics; a modern conditional expression is usually clearer. The book incorrectly says two-argument `getattr` returns None for a missing attribute; it raises `AttributeError` instead. In this Python 2 example, `and` and `or` return an operand, not necessarily a Boolean.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -111,14 +111,14 @@
       ],
       "inspectionQuestions": [
         "Why can assigning a filename cause a file to be read?",
-        "How does a class attribute differ from an instance attribute?"
+        "How can the example’s class attribute be accessed before and after instances are created?"
       ],
       "keySentences": [
         "Pilgrim builds `FileInfo` and `MP3FileInfo` to behave like dictionaries.",
         "Setting a filename triggers a special method that reads ID3v1 tags and fills fields such as title and artist.",
         "An ordinary-looking assignment is connected to a longer chain of work."
       ],
-      "aiNarrative": "Pilgrim builds `FileInfo` and `MP3FileInfo` to behave like dictionaries. Setting a filename triggers a special method that reads ID3v1 tags and fills fields such as title and artist. An ordinary-looking assignment is connected to a longer chain of work.\n\nAn ID3v1 tag sits at the end of the file and stores information in fixed fields. The example puts those fields into a dictionary-like object, so later code can access file information consistently without repeatedly unpacking raw bytes.\n\nThe example opens a discussion of initialization, inheritance, `__getitem__`, `__setitem__` and class attributes. Double-underscore names are mangled, not protected by strict access control; garbage-collection details also vary across Python implementations.",
+      "aiNarrative": "Pilgrim builds `FileInfo` and `MP3FileInfo` to behave like dictionaries. Setting a filename triggers a special method that reads ID3v1 tags and fills fields such as title and artist. An ordinary-looking assignment is connected to a longer chain of work.\n\nAn ID3v1 tag sits at the end of the file and stores information in fixed fields. The example puts those fields into a dictionary-like object, so later code can access file information consistently without repeatedly unpacking raw bytes. In this historical Python 2 example, `MP3FileInfo.tagDataMap` is a class attribute: it can be read from the class before any instance exists, and instances can access it too. A separate `counter` example explicitly increments the class attribute, so two instances read the same class counter.\n\nThe example opens a discussion of initialization, inheritance, `__getitem__`, `__setitem__` and class attributes. Double-underscore names are mangled, not protected by strict access control; garbage-collection details also vary across Python implementations.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -177,14 +177,14 @@
       ],
       "inspectionQuestions": [
         "How might you turn a page's prose into a silly dialect while preserving its tags?",
-        "How does a parser find the handler for a tag?"
+        "How does the old parser handle known tags, unknown tags and ordinary text?"
       ],
       "keySentences": [
         "The parser breaks HTML into start tags, end tags and text, then reconstructs it.",
         "A “dialectizer” transforms ordinary text while leaving `pre` code blocks alone.",
         "The example is whimsical, but it makes the flow through layers of handlers visible."
       ],
-      "aiNarrative": "The parser breaks HTML into start tags, end tags and text, then reconstructs it. A “dialectizer” transforms ordinary text while leaving `pre` code blocks alone. The example is whimsical, but it makes the flow through layers of handlers visible.\n\nThe parser calls different handlers when it encounters tags and text; the converter chooses what to do in those callbacks. Separating parsing, selection and reconstruction makes it easier to see what changes and what should remain intact.\n\nAlong the way, Pilgrim introduces local and global namespaces, formatting and dynamic dispatch. The SGML parser and script-handling advice are historical and should not be used as a modern HTML security approach.",
+      "aiNarrative": "The parser breaks HTML into start tags, end tags and text, then reconstructs it. A “dialectizer” transforms ordinary text while leaving `pre` code blocks alone. The example is whimsical, but it makes the flow through layers of handlers visible.\n\nThe parser calls different handlers when it encounters tags and text; the converter chooses what to do in those callbacks. Separating parsing, selection and reconstruction makes it easier to see what changes and what should remain intact. The old `SGMLParser` looks for `start_tagname` or `do_tagname` for a start tag and `end_tagname` for an end tag. Unknown tags use a fallback, while ordinary text goes to `handle_data`. This Python 2 example is not a modern secure parser.\n\nAlong the way, Pilgrim introduces local and global namespaces, formatting and dynamic dispatch. The SGML parser and script-handling advice are historical and should not be used as a modern HTML security approach.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -199,14 +199,14 @@
       ],
       "inspectionQuestions": [
         "Why can whitespace appear as a node in an XML tree?",
-        "How can a program combine rules into randomly generated prose?"
+        "How can tags be searched for in the XML grammar tree?"
       ],
       "keySentences": [
         "An example reads an XML grammar and generates paragraphs that sound philosophical without necessarily making sense.",
         "Following it, the author introduces packages, the DOM tree, elements, attributes and text nodes; even a newline can appear as a node.",
         "The chapter also discusses characters and encodings."
       ],
-      "aiNarrative": "An example reads an XML grammar and generates paragraphs that sound philosophical without necessarily making sense. Following it, the author introduces packages, the DOM tree, elements, attributes and text nodes; even a newline can appear as a node.\n\nA DOM tree contains more than element nodes. Spaces and line breaks used to format XML may become text nodes too. Checking a child node’s type helps keep apparently blank content from being mistaken for a grammar rule.\n\nThe chapter also discusses characters and encodings. Its description of Unicode as fixed at two bytes, and its claims about support for larger code points, are outdated. Use current documentation when working with modern text.",
+      "aiNarrative": "An example reads an XML grammar and generates paragraphs that sound philosophical without necessarily making sense. Following it, the author introduces packages, the DOM tree, elements, attributes and text nodes; even a newline can appear as a node.\n\nThe XML grammar forms a tree, and the author also uses recursion to search for tags. When visiting children, the program distinguishes element nodes from text nodes.\n\nThe chapter also discusses characters and encodings. Its description of Unicode as fixed at two bytes, and its claims about support for larger code points, are outdated. Use current documentation when working with modern text.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -228,7 +228,7 @@
         "Standard input and pipes then let one program's output become another program's input.",
         "The Kant generator also caches nodes, dispatches handlers by node type and accepts command-line options."
       ],
-      "aiNarrative": "The author wraps files, network responses and strings in readable objects, so a parser need not be rewritten for each source. Standard input and pipes then let one program's output become another program's input.\n\nA shared interface does not make the sources identical: local files, networks and in-memory strings have different lifetimes and failure modes. The parser can care less about the source while callers still manage those boundaries.\n\nThe Kant generator also caches nodes, dispatches handlers by node type and accepts command-line options. It illustrates a shared interface; its automatic guessing of input sources is not a ready-made design for untrusted input.",
+      "aiNarrative": "The author wraps files, network responses and strings in readable objects, so a parser need not be rewritten for each source. Standard input and pipes then let one program's output become another program's input.\n\nA shared interface does not make the sources identical: local files, networks and in-memory strings have different lifetimes and failure modes. The parser can care less about the source while callers still manage those boundaries.\n\nThe Kant generator also caches nodes, dispatches handlers by node type and accepts command-line options. Direct children are one level below a node; descendants include deeper levels too. It illustrates a shared interface; its automatic guessing of input sources is not a ready-made design for untrusted input.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -243,14 +243,14 @@
       ],
       "inspectionQuestions": [
         "If you fetch a feed every hour, how can you avoid downloading an unchanged copy?",
-        "How do temporary and permanent redirects differ?"
+        "How do the book’s 302 and 301 examples affect the address used next time?"
       ],
       "keySentences": [
         "Suppose you poll a news feed.",
         "The server may provide a modification time or ETag; send it back later and a 304 response lets your client reuse its saved copy instead of downloading identical content again.",
         "Pilgrim also follows redirects, handles gzip and reads request and response headers."
       ],
-      "aiNarrative": "Suppose you poll a news feed. The server may provide a modification time or ETag; send it back later and a 304 response lets your client reuse its saved copy instead of downloading identical content again.\n\nA 304 response is not a new full body. The client needs a usable copy already saved before it can reuse content when the server reports no change. Keeping and invalidating that cache is therefore part of the design.\n\nPilgrim also follows redirects, handles gzip and reads request and response headers. The examples use Python 2 networking modules and historical HTTP addresses. The protocol ideas are useful, but real implementations need current interfaces and security practices.",
+      "aiNarrative": "Suppose you poll a news feed. The server may provide a modification time or ETag; send it back later and a 304 response lets your client reuse its saved copy instead of downloading identical content again.\n\nA 304 response is not a new full body. The client needs a usable copy already saved before it can reuse content when the server reports no change. Keeping and invalidating that cache is therefore part of the design. In the book’s redirect example, a 302 is temporary, so the next request still tries the old address. A 301 is permanent, so later requests use the new address.\n\nPilgrim also follows redirects, handles gzip and reads request and response headers. The examples use Python 2 networking modules and historical HTTP addresses. The protocol ideas are useful, but real implementations need current interfaces and security practices.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -264,8 +264,8 @@
         "faults"
       ],
       "inspectionQuestions": [
-        "What happens behind a call that looks like a local function?",
-        "Why is a service description useful without explaining every parameter's meaning?"
+        "What does WSDL describe about a service’s parameters and result?",
+        "Which network and server failures still need attention when a call looks local?"
       ],
       "keySentences": [
         "A temperature lookup looks like an ordinary function call.",
@@ -316,7 +316,7 @@
         "The author then adds integer-to-numeral conversion, range checks, the reverse conversion and format validation in stages.",
         "After each change he runs the tests and watches which failures remain."
       ],
-      "aiNarrative": "Start with empty functions and the tests fail. The author then adds integer-to-numeral conversion, range checks, the reverse conversion and format validation in stages. After each change he runs the tests and watches which failures remain.\n\nRead one failure and ask what is missing: a return value, or rejection of invalid input? Add the smallest implementation that addresses it, then look at the next failure. The remaining red entries become clues for the next investigation.\n\nThe work becomes a sequence of observable steps. A green report shows the existing tests passed; it does not prove nothing was missed. The next chapter finds an empty string that escaped them.",
+      "aiNarrative": "Start with empty functions and the tests fail. The author then adds integer-to-numeral conversion, range checks, the reverse conversion and format validation in stages. After each change he runs the tests and watches which failures remain.\n\nRead one failure and ask what is missing: a return value, or rejection of invalid input? Add the smallest implementation that addresses it, then look at the next failure. The remaining red entries become clues for the next investigation.\n\nThe work becomes a sequence of observable steps. A green report shows the existing tests passed; it does not prove nothing was missed. Known values, boundaries and invalid inputs together define the behavior the converter should satisfy.",
       "estimatedMinutes": 7,
       "structure": []
     },
@@ -402,10 +402,50 @@
       "keySentences": [
         "The author times variants of a Soundex surname encoder, comparing regular expressions, loops, character mappings and string operations.",
         "Clever-looking code is not always faster, and a change can help some inputs more than others.",
-        "Speed is not the only measure: is a tiny gain worth compressing code into an unreadable line?"
+        "Speed is not the only measure: is a tiny gain worth compressing code into an unreadable line? The timings depend on the old environment, and an input-validation example has a logic error; neither should be treated as a current result."
       ],
       "aiNarrative": "The author times variants of a Soundex surname encoder, comparing regular expressions, loops, character mappings and string operations. Clever-looking code is not always faster, and a change can help some inputs more than others.\n\nThe book changes input length as well as comparing implementations. An optimization that wins for one input need not win for another. Define a representative workload before comparing measurements.\n\nSpeed is not the only measure: is a tiny gain worth compressing code into an unreadable line? One input-validation condition in the book contains a logic error, and its timings depend on an old environment. Keep the habit of measuring and checking behavior rather than copying its rankings.",
       "estimatedMinutes": 7,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendices E–F: How the book grew and was made",
+      "keywords": [
+        "Revision history",
+        "DocBook",
+        "Publishing formats"
+      ],
+      "inspectionQuestions": [
+        "How did the draft change as chapters and feedback arrived?",
+        "How did one manuscript become several formats?"
+      ],
+      "keySentences": [
+        "The revision log traces changes from the first publication in 2000 to draft 5.4 in 2004.",
+        "Version 5.4 added SOAP material, while 5.2 added the optimization chapter.",
+        "The author wrote in DocBook XML and converted the manuscript into HTML, PDF, and plain text."
+      ],
+      "aiNarrative": "The revision log reads like a working diary. From the first publication in 2000 through draft 5.4 in 2004, the author added material, fixed mistakes, and responded to readers and reviewers. It documents this draft, not necessarily the later published edition.\n\nVersion 5.2 brought in the optimization chapter. Version 5.4 added SOAP material. Smaller changes, including corrections to links and examples, show the tutorial taking shape over time.\n\nThe author edited DocBook XML in Emacs and used SAXON with customized stylesheets to produce HTML, then converted it to PDF and plain text. He also describes coloring code listings and links to the source and build scripts. These tools and links belong to the 2004 workflow.",
+      "estimatedMinutes": 5,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix H: Python’s early history",
+      "keywords": [
+        "Early Python",
+        "Version history",
+        "Python Software Foundation"
+      ],
+      "inspectionQuestions": [
+        "Which organizations hosted Python’s early development?",
+        "Which organizations discussed GPL compatibility wording, and what changed in version 1.6.1?"
+      ],
+      "keySentences": [
+        "Guido van Rossum developed Python at CWI in the Netherlands, drawing on its predecessor ABC.",
+        "Development moved through CNRI and BeOpen, which released Python 2.0.",
+        "Python 1.6.1 changed licensing language; the Python Software Foundation later took a role in new work."
+      ],
+      "aiNarrative": "The account begins at CWI in the Netherlands, where Guido van Rossum developed Python as a successor to ABC. CWI’s last release was 1.2. In 1995 he continued the work at CNRI in the United States, whose last release was 1.6.\n\nIn 2000 the development team moved to BeOpen and released Python 2.0. The appendix says 2.0 was BeOpen’s first and only Python release. Van Rossum and the other developers then joined Digital Creations.\n\nThe license changed along with the releases. CNRI and the Free Software Foundation discussed wording to enable compatibility with the GPL; 1.6.1 made a few fixes and changed the license. The appendix also describes the Python Software Foundation’s role in work added from 2.1 onward, as understood at the time.",
+      "estimatedMinutes": 5,
       "structure": []
     }
   ]
