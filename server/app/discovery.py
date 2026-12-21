@@ -194,14 +194,14 @@ def _site_origin() -> str:
     return OFFICIAL_ORIGIN
 
 
-def _analytics_tags() -> str:
+def _analytics_tags(host: str) -> str:
     settings = _safe_settings()
     if not settings:
         return ""
     try:
         from .seo_meta import build_analytics_head_tags
 
-        return build_analytics_head_tags(settings)
+        return build_analytics_head_tags(settings, host)
     except Exception:
         return ""
 
@@ -848,6 +848,7 @@ def shell(
     robots_content: str,
     json_ld: Optional[List[dict]] = None,
     alternatives_html: str = "",
+    host: str = "",
 ):
     page = localize_markup((ROOT / "index.html").read_text(encoding="utf-8"), copy, official_base)
     page = page.replace('<html lang="zh-Hans">', f'<html lang="{language}">')
@@ -903,7 +904,7 @@ def shell(
     if json_ld:
         serialized = json.dumps(json_ld, ensure_ascii=False).replace("</", "<\\/")
         seo_head_parts.append(f'<script type="application/ld+json">{serialized}</script>')
-    analytics = _analytics_tags()
+    analytics = _analytics_tags(host)
     if analytics:
         seo_head_parts.append(analytics)
 
@@ -1061,6 +1062,7 @@ def index(request: Request):
         page_meta["intro"],
         "" if on_official_site else OFFICIAL_ORIGIN,
         remaining,
+        host=request.headers.get("host", ""),
         canonical_url=page_meta["canonical"],
         og_type=page_meta["og_type"],
         og_image=page_meta["og_image"],

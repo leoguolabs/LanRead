@@ -1,5 +1,38 @@
 (() => {
+  function inferSection(pathname) {
+    if (pathname.includes("/tools")) return "tools";
+    if (pathname.includes("/features/")) return "features";
+    if (pathname.includes("/compare/")) return "compare";
+    if (pathname.startsWith("/discover")) return "discover";
+    if (pathname === "/" || /^\/(zh|ja|ko|hi)\/?$/.test(pathname)) return "home";
+    return "docs";
+  }
+
+  function sendA7sEvent(target, label) {
+    if (typeof window.a7s !== "function" || !target) return;
+    const lang = (document.documentElement.lang || "en").slice(0, 16);
+    const section = inferSection(location.pathname);
+    const safeLabel = (label || "").slice(0, 128);
+    try {
+      if (target === "appstore") {
+        window.a7s("appstore_click", {
+          label: safeLabel,
+          lang,
+          section,
+        });
+      } else {
+        window.a7s("cta_click", {
+          target: String(target).slice(0, 64),
+          label: safeLabel,
+          lang,
+          section,
+        });
+      }
+    } catch {}
+  }
+
   function sendEvent(target, label) {
+    sendA7sEvent(target, label);
     const payload = JSON.stringify({
       event_type: "cta_click",
       path: location.pathname,

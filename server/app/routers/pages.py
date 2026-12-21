@@ -203,7 +203,7 @@ def _render_home(request: Request, lang: str) -> Response:
         hreflangs=hreflang_links(base_url, "home"),
         og_image=f"{base_url}/assets/og-card.png",
         json_ld=build_home_json_ld(base_url, code, app_href),
-        analytics_tags=build_analytics_head_tags(settings),
+        analytics_tags=build_analytics_head_tags(settings, request.headers.get("host", "")),
         home_href=localized_path("home", code),
         tools_hub_href=localized_path("/tools/", code),
         feature_links=[
@@ -282,6 +282,60 @@ async def robots_txt(request: Request) -> Response:
         f"Sitemap: {base_url}/sitemap-index.xml\n"
         f"Sitemap: {base_url}/sitemap.xml\n"
         f"Sitemap: {base_url}/discover/sitemap.xml\n"
+    )
+    headers = {"Cache-Control": "public, max-age=3600"}
+    if request.method == "HEAD":
+        return Response(status_code=200, headers={**headers, "Content-Type": "text/plain; charset=utf-8"})
+    return PlainTextResponse(body, headers=headers)
+
+
+@router.api_route("/llms.txt", methods=["GET", "HEAD"], include_in_schema=False)
+async def llms_txt(request: Request) -> Response:
+    base_url = get_settings().site_base_url.rstrip("/")
+    feature_lines = "\n".join(
+        f"- [{FEATURE_PAGES[slug]['en']['title']}]({base_url}/features/{slug}): {FEATURE_PAGES[slug]['en']['description']}"
+        for slug in FEATURE_SLUGS
+    )
+    compare_lines = "\n".join(
+        f"- [{COMPARE_PAGES[slug]['en']['title']}]({base_url}/compare/{slug}): {COMPARE_PAGES[slug]['en']['description']}"
+        for slug in COMPARE_SLUGS
+    )
+    tool_lines = "\n".join(
+        f"- [{TOOL_PAGES[slug]['en']['short_name']}]({base_url}/tools/{slug}): {TOOL_PAGES[slug]['en']['short_desc']}"
+        for slug in TOOL_SLUGS
+    )
+    body = (
+        "# LanRead\n\n"
+        "> Local-first AI-powered EPUB reader for iPhone and iPad (iOS/iPadOS 16.0+) with AI book summaries, "
+        "chapter skimming, inline translation/explanations, automatic Notion highlight sync, free browser-local EPUB tools, "
+        "and a multilingual Hacker News book discovery & reading-guide catalog.\n\n"
+        "## Languages\n\n"
+        f"- [English Home]({base_url}/)\n"
+        f"- [简体中文首页]({base_url}/zh/)\n"
+        f"- [日本語ホーム]({base_url}/ja/)\n"
+        f"- [한국어 홈]({base_url}/ko/)\n"
+        f"- [हिन्दी होम]({base_url}/hi/)\n\n"
+        "## Book Discovery & Multilingual Reading Guides\n\n"
+        f"- [LanRead Discover (English)]({base_url}/discover/?ui=en): 15,700+ books recommended in Hacker News discussions with 5-language full book and chapter reading guides.\n"
+        f"- [澜阅书单 (简体中文)]({base_url}/discover/?ui=zh-Hans): 按推荐人数、口碑、话题与年份挑书，支持全书导读与逐章略读。\n"
+        f"- [Guide Sitemap]({base_url}/discover/sitemap-guides.xml): Index of published multilingual reading guides and chapters.\n"
+        f"- [RSS Feed (English)]({base_url}/discover/feed.en.xml)\n"
+        f"- [RSS Feed (简体中文)]({base_url}/discover/feed.xml)\n\n"
+        "## Core Features\n\n"
+        f"{feature_lines}\n\n"
+        "## Comparisons\n\n"
+        f"{compare_lines}\n\n"
+        "## Free Browser-Local EPUB Tools\n\n"
+        f"- [Tools Hub]({base_url}/tools/): Client-side EPUB utilities with zero server upload.\n"
+        f"{tool_lines}\n\n"
+        "## Reference & Policies\n\n"
+        f"- [Sitemap Index]({base_url}/sitemap-index.xml)\n"
+        f"- [Support]({base_url}/support.html)\n"
+        f"- [Privacy Policy]({base_url}/privacy)\n"
+        f"- [Terms of Use]({base_url}/terms)\n"
+        "- [App Store](https://apps.apple.com/us/app/lanread/id6759909721)\n"
+        "- [GitHub (iOS)](https://github.com/leoguolabs/LanRead)\n"
+        "- [GitHub (Android)](https://github.com/leoguolabs/LanRead-Android)\n"
     )
     headers = {"Cache-Control": "public, max-age=3600"}
     if request.method == "HEAD":
@@ -495,7 +549,7 @@ def _document_response(request: Request, page: str, lang: str) -> Response:
         hreflangs=hreflang_links(base_url, page),
         og_image=f"{base_url}/assets/og-card.png",
         json_ld=build_document_json_ld(base_url, page, code, doc["title"], doc["description"]),
-        analytics_tags=build_analytics_head_tags(settings),
+        analytics_tags=build_analytics_head_tags(settings, request.headers.get("host", "")),
         home_href=localized_path("home", code),
         localized_paths=_localized_doc_paths(code),
         language_switcher=_language_switcher_items(page, code),
@@ -624,7 +678,7 @@ def _render_seo_page(request: Request, section: str, slug: str, lang: str) -> Re
             faqs=page_data.get("faqs"),
             is_web_tool=False,
         ),
-        analytics_tags=build_analytics_head_tags(settings),
+        analytics_tags=build_analytics_head_tags(settings, request.headers.get("host", "")),
         home_href=localized_path("home", code),
         feature_hub_href=localized_path(f"/features/{FEATURE_SLUGS[0]}", code),
         compare_hub_href=localized_path(f"/compare/{COMPARE_SLUGS[0]}", code),
@@ -685,7 +739,7 @@ def _render_tools_hub(request: Request, lang: str) -> Response:
             hub["description"],
             is_web_tool=True,
         ),
-        analytics_tags=build_analytics_head_tags(settings),
+        analytics_tags=build_analytics_head_tags(settings, request.headers.get("host", "")),
         home_href=localized_path("home", code),
         feature_hub_href=localized_path(f"/features/{FEATURE_SLUGS[0]}", code),
         compare_hub_href=localized_path(f"/compare/{COMPARE_SLUGS[0]}", code),
@@ -744,7 +798,7 @@ def _render_tool_page(request: Request, slug: str, lang: str) -> Response:
             faqs=page_data.get("faqs"),
             is_web_tool=True,
         ),
-        analytics_tags=build_analytics_head_tags(settings),
+        analytics_tags=build_analytics_head_tags(settings, request.headers.get("host", "")),
         home_href=localized_path("home", code),
         feature_hub_href=localized_path(f"/features/{FEATURE_SLUGS[0]}", code),
         compare_hub_href=localized_path(f"/compare/{COMPARE_SLUGS[0]}", code),

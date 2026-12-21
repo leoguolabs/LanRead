@@ -258,6 +258,13 @@ const LanReadEpub = (() => {
 
   function trackComplete(toolSlug) {
     try {
+      if (typeof window.a7s === "function") {
+        window.a7s("tool_complete", {
+          tool: String(toolSlug || "").slice(0, 64),
+          lang: (document.documentElement.lang || "en").slice(0, 16),
+          section: "tools",
+        });
+      }
       const payload = JSON.stringify({
         event_type: "tool_complete",
         path: location.pathname,

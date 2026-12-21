@@ -77,6 +77,27 @@ class Settings(BaseSettings):
     umami_website_id: Optional[str] = None
     umami_script_url: Optional[str] = None
     ga4_measurement_id: Optional[str] = None
+    # A7s Analytics (client script + server-side AI crawler telemetry)
+    a7s_site_domain: Optional[str] = None
+    a7s_site_key: Optional[str] = Field(
+        default=None,
+        validation_alias=AliasChoices("ISLA_A7S_SITE_KEY", "A7S_SITE_KEY"),
+    )
+    a7s_script_url: str = "https://a7s.ai/js/a7s-privacy.js"
+    a7s_url_privacy: str = "standard"
+    a7s_cookieless: bool = False
+    a7s_outbound_links: bool = True
+    a7s_scroll_depth: bool = True
+    a7s_data_api: Optional[str] = None
+    a7s_secret_key: Optional[str] = Field(
+        default=None,
+        validation_alias=AliasChoices("ISLA_A7S_SECRET_KEY", "A7S_SECRET_KEY"),
+    )
+    a7s_collect_url: str = "https://a7s.ai/api/collect"
+    a7s_trusted_ip_header: Optional[str] = Field(
+        default=None,
+        validation_alias=AliasChoices("ISLA_A7S_TRUSTED_IP_HEADER", "A7S_TRUSTED_IP_HEADER"),
+    )
     app_store_provider_token: Optional[str] = None
     seo_analytics_file: str = "data/seo_events.jsonl"
     seo_analytics_max_events: int = 20_000
@@ -102,6 +123,15 @@ class Settings(BaseSettings):
         if value is None:
             return "INFO"
         return str(value).upper()
+
+    def a7s_origin(self, host: str) -> Optional[str]:
+        domain = (self.a7s_site_domain or "").strip().lower()
+        if not domain:
+            return self.site_base_url.rstrip("/")
+        hostname = host.partition(":")[0].lower()
+        if hostname in (domain, f"www.{domain}"):
+            return f"https://{hostname}"
+        return None
 
     def get_allowed_origins(self) -> List[str]:
         """Get parsed allowed origins list."""

@@ -12,7 +12,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 
 from .config import Settings, get_settings
 from .logging_utils import configure_logging, get_logger
-from . import discovery, seo_analytics
+from . import a7s_collector, discovery, seo_analytics
 from .routers import key, metrics, notion_oauth, pages, update_policy
 
 
@@ -21,13 +21,16 @@ async def lifespan(app):
     settings = get_settings()
     configure_logging(settings)
     logger.info(
-        "Startup complete (require_https=%s, metrics_file=%s, log_file=%s)",
+        "Startup complete (require_https=%s, metrics_file=%s, log_file=%s, a7s_client=%s, a7s_server=%s)",
         settings.require_https,
         settings.metrics_data_file,
         settings.log_file,
+        bool((settings.a7s_site_key or "").strip()),
+        bool((settings.a7s_secret_key or "").strip()),
     )
-    async with discovery.weekly_lifespan(app):
-        yield
+    async with a7s_collector.collector_lifespan():
+        async with discovery.weekly_lifespan(app):
+            yield
 
 
 app = FastAPI(
@@ -122,6 +125,7 @@ class DiscoverRequestLimit:
 
 
 app.add_middleware(DiscoverRequestLimit)
+app.add_middleware(a7s_collector.A7sCrawlerMiddleware)
 app.add_middleware(_configured_cors)
 
 

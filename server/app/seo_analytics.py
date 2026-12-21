@@ -22,18 +22,46 @@ logger = get_logger("seo_analytics")
 
 _BOT_SIGNATURES = (
     ("googlebot", "Googlebot"),
+    ("google-extended", "Google-Extended"),
+    ("googleother", "GoogleOther"),
     ("bingbot", "Bingbot"),
     ("applebot", "Applebot"),
     ("duckduckbot", "DuckDuckBot"),
+    ("duckassistbot", "DuckAssistBot"),
     ("baiduspider", "Baiduspider"),
     ("yandexbot", "YandexBot"),
-    ("gptbot", "GPTBot"),
     ("oai-searchbot", "OAI-SearchBot"),
+    ("chatgpt-user", "ChatGPT-User"),
+    ("gptbot", "GPTBot"),
+    ("claude-searchbot", "Claude-SearchBot"),
+    ("claude-user", "Claude-User"),
     ("claudebot", "ClaudeBot"),
+    ("anthropic-ai", "Anthropic-AI"),
+    ("perplexity-user", "Perplexity-User"),
     ("perplexitybot", "PerplexityBot"),
+    ("bytespider", "Bytespider"),
+    ("meta-externalagent", "Meta-ExternalAgent"),
+    ("mistralai-user", "MistralAI-User"),
+    ("deepseek", "DeepSeekBot"),
+    ("kimi", "KimiBot"),
     ("ahrefsbot", "AhrefsBot"),
     ("semrushbot", "SemrushBot"),
     ("slurp", "YahooSlurp"),
+)
+
+_AI_REFERRER_HOSTS = (
+    "chatgpt.com",
+    "chat.openai.com",
+    "perplexity.ai",
+    "claude.ai",
+    "gemini.google.com",
+    "copilot.microsoft.com",
+    "kimi.moonshot.cn",
+    "kimi.com",
+    "you.com",
+    "phind.com",
+    "grok.com",
+    "deepseek.com",
 )
 
 
@@ -53,6 +81,8 @@ def classify_source_channel(referrer: str, utm_source: Optional[str] = None) -> 
     """Classify traffic source without storing PII."""
     if utm_source:
         src = utm_source.strip().lower()
+        if any(ai in src for ai in ("chatgpt", "openai", "perplexity", "claude", "gemini", "kimi", "deepseek")):
+            return "ai_search", src
         if "google" in src:
             return "google_campaign", src
         if "reddit" in src or "twitter" in src or "x.com" in src or "zhihu" in src or "xiaohongshu" in src:
@@ -67,6 +97,8 @@ def classify_source_channel(referrer: str, utm_source: Optional[str] = None) -> 
     host = (urlparse(referrer).hostname or "").lower()
     if not host:
         return "direct", ""
+    if any(host == ai_host or host.endswith(f".{ai_host}") for ai_host in _AI_REFERRER_HOSTS):
+        return "ai_search", host
     if "google." in host:
         return "google_organic", host
     if "bing.com" in host:
@@ -181,6 +213,7 @@ class SEOAnalyticsStore:
         appstore_clicks = 0
         google_organic_visits = 0
         search_organic_visits = 0
+        ai_search_visits = 0
 
         by_channel: Counter[str] = Counter()
         by_lang: Counter[str] = Counter()
@@ -232,6 +265,8 @@ class SEOAnalyticsStore:
                     day_bucket["google_organic"] += 1
                 if channel.endswith("_organic"):
                     search_organic_visits += 1
+                if channel == "ai_search":
+                    ai_search_visits += 1
 
         appstore_ctr = round((appstore_clicks / pageviews) * 100, 2) if pageviews > 0 else 0.0
         return {
@@ -241,6 +276,7 @@ class SEOAnalyticsStore:
                 "pageviews": pageviews,
                 "google_organic_visits": google_organic_visits,
                 "search_organic_visits": search_organic_visits,
+                "ai_search_visits": ai_search_visits,
                 "bot_crawls": bot_crawls,
                 "cta_clicks": cta_clicks,
                 "appstore_clicks": appstore_clicks,
@@ -350,6 +386,8 @@ async def get_seo_summary(
     summary["configuration"] = {
         "site_base_url": settings.site_base_url.rstrip("/"),
         "google_site_verification_configured": bool(settings.google_site_verification),
+        "a7s_configured": bool((settings.a7s_site_key or "").strip()),
+        "a7s_server_side_configured": bool((settings.a7s_secret_key or "").strip()),
         "plausible_configured": bool(settings.plausible_domain),
         "umami_configured": bool(settings.umami_website_id and settings.umami_script_url),
         "ga4_configured": bool(settings.ga4_measurement_id),
@@ -402,6 +440,7 @@ async def seo_dashboard(
   <div class="grid">
     <div class="card"><small>Pageviews</small><strong>{totals["pageviews"]}</strong></div>
     <div class="card"><small>Google Organic</small><strong>{totals["google_organic_visits"]}</strong></div>
+    <div class="card"><small>AI Search</small><strong>{totals["ai_search_visits"]}</strong></div>
     <div class="card"><small>Bot Crawls</small><strong>{totals["bot_crawls"]}</strong></div>
     <div class="card"><small>App Store Clicks</small><strong>{totals["appstore_clicks"]}</strong></div>
     <div class="card"><small>App Store CTR</small><strong>{totals["appstore_ctr_percent"]}%</strong></div>

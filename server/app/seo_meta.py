@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from html import escape
 import json
 from typing import Dict, List, Optional, Tuple
 from urllib.parse import urlencode
@@ -410,12 +411,35 @@ def build_seo_article_json_ld(
     return json.dumps(items, ensure_ascii=False)
 
 
-def build_analytics_head_tags(settings: Settings) -> str:
+def build_analytics_head_tags(settings: Settings, host: str = "") -> str:
     tags: List[str] = []
     if settings.google_site_verification:
         tags.append(
-            f'<meta name="google-site-verification" content="{settings.google_site_verification}" />'
+            f'<meta name="google-site-verification" content="{escape(settings.google_site_verification, quote=True)}" />'
         )
+    a7s_site_key = (settings.a7s_site_key or "").strip()
+    if a7s_site_key and settings.a7s_origin(host):
+        tags.append(
+            "<script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>"
+        )
+        attrs: List[str] = ["defer"]
+        if settings.a7s_cookieless:
+            attrs.append("data-cookieless")
+        attrs.append(f'data-site="{escape(a7s_site_key, quote=True)}"')
+        privacy_mode = (settings.a7s_url_privacy or "").strip().lower()
+        if privacy_mode in {"standard", "strict"}:
+            attrs.append(f'data-url-privacy="{privacy_mode}"')
+        if settings.a7s_outbound_links:
+            attrs.append("data-outbound-links")
+        if settings.a7s_scroll_depth:
+            attrs.append("data-scroll-depth")
+        data_api = (settings.a7s_data_api or "").strip()
+        if data_api:
+            attrs.append(f'data-api="{escape(data_api, quote=True)}"')
+        attrs.append('referrerpolicy="no-referrer"')
+        script_url = (settings.a7s_script_url or "https://a7s.ai/js/a7s-privacy.js").strip()
+        attrs.append(f'src="{escape(script_url, quote=True)}"')
+        tags.append(f"<script {' '.join(attrs)}></script>")
     if settings.plausible_domain:
         tags.append(
             f'<script defer data-domain="{settings.plausible_domain}" src="{settings.plausible_script_url}"></script>'

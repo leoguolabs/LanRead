@@ -1364,6 +1364,24 @@ function recordBookAction(event) {
   const source = document.referrer ? new URL(document.referrer) : null;
   const fromGoogle = source && /^(www\.)?google\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(source.hostname);
   const channel = fromGoogle ? "google" : source ? "other" : "direct";
+  if (typeof window.a7s === "function") {
+    const props = {
+      lang: locale,
+      section: "discover",
+      channel,
+    };
+    if (knownWork) props.work = work;
+    try {
+      if (target === "appstore") {
+        window.a7s("appstore_click", {
+          ...props,
+          label: (link.dataset.ctaLabel || "discover_appstore").slice(0, 128),
+        });
+      } else {
+        window.a7s(target, props);
+      }
+    } catch {}
+  }
   fetch("/v1/seo/event", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

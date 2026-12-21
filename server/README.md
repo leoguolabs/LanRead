@@ -299,6 +299,8 @@ sudochmod 755 /etc/caddy
 
 ```
 
+共用 FastAPI 的域名可用 `ISLA_A7S_SITE_DOMAIN=lanread.top` 限定 A7s 前端和爬虫采集范围，包含 www 子域名。未设置时沿用全站采集和 `ISLA_SITE_BASE_URL`。详见 [A7s 配置](docs/a7s-growth-loop.md)。
+
 ### 4) 配置 `/etc/caddy/Caddyfile`
 
 ```
