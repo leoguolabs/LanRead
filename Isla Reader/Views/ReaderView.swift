@@ -2126,7 +2126,7 @@ struct ReaderView: View {
                             .tint(.red)
                         }
 
-                        if appSettings.areAdsEnabled {
+                        if appSettings.adsEnabled(for: book) {
                             adBannerSection
                         }
                     }
@@ -2477,7 +2477,7 @@ struct ReaderView: View {
 
     private var adBannerSection: some View {
         Group {
-            if appSettings.areAdsEnabled {
+            if appSettings.adsEnabled(for: book) {
                 if let adUnit = AdMobAdUnitIDs.fixedBanner {
                     BannerAdView(adUnitID: adUnit)
                         .frame(maxWidth: .infinity)
@@ -2497,7 +2497,7 @@ struct ReaderView: View {
 
     @ViewBuilder
     private var adBannerFooter: some View {
-        if appSettings.areAdsEnabled {
+        if appSettings.adsEnabled(for: book) {
             Spacer(minLength: 0)
             adBannerSection
         }

@@ -73,6 +73,7 @@ struct AISummaryView: View {
             }
         }
         .onDisappear {
+            guard !FreeGuidePolicy.isPermanentlyFree(book) else { return }
             BannerAdPreloadManager.shared.preloadSummaryBannerIfNeeded(trigger: "summary_view_on_disappear")
         }
     }
@@ -119,7 +120,7 @@ struct AISummaryView: View {
             // 摘要头部
             summaryHeader
             
-            if appSettings.areAdsEnabled, let bannerUnitID = AdMobAdUnitIDs.fixedBanner {
+            if appSettings.adsEnabled(for: book), let bannerUnitID = AdMobAdUnitIDs.fixedBanner {
                 BannerAdView(adUnitID: bannerUnitID, placement: .summary)
                     .frame(width: 320, height: 50)
                     .padding(.horizontal)
@@ -143,7 +144,7 @@ struct AISummaryView: View {
                         GuideRightsNotice(rights: GuideRights(
                             copy: BooklistCopy(language: appSettings.language),
                             title: publication?.title ?? book.displayTitle, author: book.author,
-                            workID: publication?.workID, language: publication?.language ?? book.language,
+                            workID: publication?.workID ?? FreeGuidePolicy.workID(for: book), language: publication?.language ?? book.language,
                             read: "overview"
                         ))
                     }
@@ -161,7 +162,9 @@ struct AISummaryView: View {
     @ViewBuilder
     private var contentBodyView: some View {
         if let savedGuide {
-            summaryTextView(text: savedGuide.summary, keyPoints: savedGuide.keyPoints)
+            let workID = publication?.workID ?? FreeGuidePolicy.workID(for: book)
+            summaryTextView(text: FreeGuidePolicy.overview(savedGuide.summary, workID: workID),
+                            keyPoints: savedGuide.keyPoints)
         } else if summaryService.isGenerating {
             generatingView
                 .onAppear {

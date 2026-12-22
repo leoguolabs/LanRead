@@ -104,7 +104,7 @@ struct SkimmingModeView: View {
             .onChange(of: scenePhase) { newPhase in
                 handleScenePhaseChange(newPhase)
             }
-            .onChange(of: appSettings.areAdsEnabled) { enabled in
+            .onChange(of: appSettings.adsEnabled(for: book)) { enabled in
                 if enabled {
                     updateInterstitialReadinessIfNeeded(for: currentChapterIndex)
                     return
@@ -200,6 +200,7 @@ struct SkimmingModeView: View {
             ForEach(chapters.indices, id: \.self) { index in
                 SkimmingChapterPage(
                     chapter: chapters[index],
+                    copy: BooklistCopy(language: appSettings.language),
                     rights: guideRights(at: index),
                     summary: chapterSummaries[index],
                     isLoading: loadingChapterIndices.contains(index),
@@ -278,7 +279,7 @@ struct SkimmingModeView: View {
         guard book.fileFormat == PublishedReadingGuide.fileFormat else { return nil }
         return GuideRights(copy: BooklistCopy(language: appSettings.language),
                            title: book.displayTitle, author: book.author,
-                           workID: guideWorkID, language: book.language,
+                           workID: guideWorkID ?? FreeGuidePolicy.workID(for: book), language: book.language,
                            read: String(index + 1), chapterTitle: chapters[index].title)
     }
 
@@ -523,6 +524,7 @@ struct SkimmingModeView: View {
     
     @MainActor
     private func incrementSkimmingUsageAndPrepareAdIfNeeded(for chapterIndex: Int) {
+        guard !FreeGuidePolicy.isPermanentlyFree(book) else { return }
         skimmingAIRequestCount += 1
         DebugLogger.info("SkimmingModeView: 略读AI调用计数 = \(skimmingAIRequestCount)")
         persistAdProgressState()
@@ -531,6 +533,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func incrementForwardChapterSwipeCountAndPrepareAdIfNeeded(for chapterIndex: Int) {
+        guard !FreeGuidePolicy.isPermanentlyFree(book) else { return }
         forwardChapterSwipeCount += 1
         DebugLogger.info("SkimmingModeView: 前进滑动章节计数 = \(forwardChapterSwipeCount)")
         persistAdProgressState()
@@ -539,7 +542,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func updateInterstitialReadinessIfNeeded(for chapterIndex: Int) {
-        guard appSettings.areAdsEnabled else {
+        guard appSettings.adsEnabled(for: book) else {
             pendingInterstitialBeforeNextChapter = false
             return
         }
@@ -555,7 +558,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func attemptPendingInterstitialAfterChapterSettled(reason: String) {
-        guard appSettings.areAdsEnabled else {
+        guard appSettings.adsEnabled(for: book) else {
             pendingInterstitialBeforeNextChapter = false
             pendingInterstitialTargetChapterIndex = nil
             return
@@ -565,6 +568,8 @@ struct SkimmingModeView: View {
         guard !isCurrentChapterLoading else { return }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: 260_000_000)
+            guard isActivelyReading, isActive, navigationPath.isEmpty,
+                  appSettings.adsEnabled(for: book) else { return }
             guard pendingInterstitialBeforeNextChapter else { return }
             guard pendingInterstitialTargetChapterIndex == currentChapterIndex else { return }
             guard !isCurrentChapterLoading else { return }
@@ -605,7 +610,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func showAdvanceNoticeIfEnabled(_ key: String) {
-        guard appSettings.shouldShowAIAdvanceAdNotice else { return }
+        guard appSettings.adsEnabled(for: book), appSettings.shouldShowAIAdvanceAdNotice else { return }
         showAdvanceNotice(NSLocalizedString(key, comment: ""))
     }
 
@@ -675,6 +680,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func restoreAdProgressState() {
+        guard !FreeGuidePolicy.isPermanentlyFree(book) else { return }
         let adProgress = service.adProgress(for: book)
         skimmingAIRequestCount = adProgress.skimmingAIRequestCount
         forwardChapterSwipeCount = adProgress.forwardChapterSwipeCount
@@ -843,7 +849,7 @@ struct SkimmingModeView: View {
         startReadingHeartbeat()
         activateCurrentChapterIfReady()
         syncLiveActivityReadingProgressIfNeeded(reason: "skimming.activate")
-        if appSettings.areAdsEnabled {
+        if appSettings.adsEnabled(for: book) {
             RewardedInterstitialAdManager.shared.loadAd()
         }
     }
@@ -937,6 +943,7 @@ private struct SkimmingPagerSwipeLockConfigurator: UIViewRepresentable {
 
 private struct SkimmingChapterPage: View {
     let chapter: SkimmingChapterMetadata
+    let copy: BooklistCopy
     let rights: GuideRights?
     let summary: SkimmingChapterSummary?
     let isLoading: Bool
@@ -1012,16 +1019,41 @@ private struct SkimmingChapterPage: View {
     
     private func summarySections(_ summary: SkimmingChapterSummary) -> some View {
         VStack(alignment: .leading, spacing: 18) {
-            SkimmingTimeBadge(minutes: summary.estimatedMinutes)
+            SkimmingTimeBadge(text: copy["minutes"].replacingOccurrences(
+                of: "{count}", with: summary.estimatedMinutes.formatted()
+            ))
+            section(copy["chapterOverview"], icon: "sparkles") {
+                if rights != nil {
+                    Text(verbatim: summary.aiNarrative)
+                        .lineSpacing(6)
+                } else {
+                    MarkdownText(summary.aiNarrative, lineSpacing: 6, textColor: LanReadColors.ink)
+                }
+            }
+            if !summary.structure.isEmpty {
+                section(copy["chapterStructure"], icon: "list.bullet.indent") {
+                    ForEach(Array(summary.structure.enumerated()), id: \.offset) { _, point in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(point.label).bold()
+                            Text(point.insight).lineSpacing(4)
+                        }
+                    }
+                }
+            }
+            if !summary.keySentences.isEmpty {
+                section(copy["keyPoints"], icon: "quote.bubble") {
+                    bullets(summary.keySentences)
+                }
+            }
             if !summary.keywords.isEmpty {
-                SkimmingKeywordsSection(keywords: summary.keywords)
+                section(copy["readerKeywords"], icon: "highlighter") {
+                    Text(summary.keywords.joined(separator: " · "))
+                }
             }
             if !summary.inspectionQuestions.isEmpty {
-                SkimmingQuestionsSection(questions: summary.inspectionQuestions)
-            }
-            SkimmingNarrativeSection(text: summary.aiNarrative)
-            if !summary.keySentences.isEmpty {
-                SkimmingKeySentencesSection(sentences: summary.keySentences)
+                section(copy["questions"], icon: "questionmark.circle") {
+                    bullets(summary.inspectionQuestions)
+                }
             }
             Button(action: onStartFullReading) {
                 HStack {
@@ -1049,6 +1081,25 @@ private struct SkimmingChapterPage: View {
         }
     }
     
+    private func section<Content: View>(_ title: String, icon: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label(title, systemImage: icon)
+                .font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            content()
+        }
+        .foregroundColor(LanReadColors.ink)
+    }
+
+    private func bullets(_ items: [String]) -> some View {
+        ForEach(Array(items.enumerated()), id: \.offset) { _, item in
+            HStack(alignment: .top, spacing: 8) {
+                Text("•").accessibilityHidden(true)
+                Text(item).lineSpacing(4)
+            }
+        }
+    }
+
     private var placeholderView: some View {
         VStack(spacing: 8) {
             Text(NSLocalizedString("skimming.placeholder", comment: ""))
@@ -1064,13 +1115,13 @@ private struct SkimmingChapterPage: View {
 }
 
 private struct SkimmingTimeBadge: View {
-    let minutes: Int
+    let text: String
     
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "hourglass")
                 .foregroundColor(LanReadColors.accent)
-            Text(String(format: NSLocalizedString("skimming.time_estimate", comment: ""), minutes))
+            Text(text)
                 .font(.subheadline.weight(.medium))
         }
         .padding(.horizontal, 12)
@@ -1078,114 +1129,6 @@ private struct SkimmingTimeBadge: View {
         .background(LanReadColors.selection)
         .cornerRadius(12)
         .foregroundColor(LanReadColors.ink)
-    }
-}
-
-private struct SkimmingKeySentencesSection: View {
-    let sentences: [String]
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(NSLocalizedString("skimming.key_sentences", comment: ""), systemImage: "quote.bubble")
-                .foregroundColor(LanReadColors.ink)
-                .font(.headline)
-            ForEach(Array(sentences.enumerated()), id: \.offset) { index, sentence in
-                HStack(alignment: .top, spacing: 8) {
-                    Text("\(index + 1).")
-                        .foregroundColor(LanReadColors.secondary)
-                    Text(sentence)
-                        .foregroundColor(LanReadColors.ink)
-                        .lineSpacing(4)
-                }
-            }
-        }
-    }
-}
-
-private struct SkimmingKeywordsSection: View {
-    let keywords: [String]
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(NSLocalizedString("skimming.keywords", comment: ""), systemImage: "highlighter")
-                .foregroundColor(LanReadColors.ink)
-                .font(.headline)
-            FlexibleKeywordGrid(keywords: keywords)
-        }
-    }
-}
-
-private struct FlexibleKeywordGrid: View {
-    let keywords: [String]
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ForEach(groupedKeywords(), id: \.self) { row in
-                HStack {
-                    ForEach(row, id: \.self) { word in
-                        Text(word)
-                            .font(.caption)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(LanReadColors.selection)
-                            .cornerRadius(20)
-                            .foregroundColor(LanReadColors.ink)
-                    }
-                    Spacer()
-                }
-            }
-        }
-    }
-    
-    private func groupedKeywords() -> [[String]] {
-        guard !keywords.isEmpty else { return [] }
-        var rows: [[String]] = []
-        var currentRow: [String] = []
-        var currentCount = 0
-        for word in keywords {
-            let length = word.count + 4
-            if currentCount + length > 20 && !currentRow.isEmpty {
-                rows.append(currentRow)
-                currentRow = [word]
-                currentCount = length
-            } else {
-                currentRow.append(word)
-                currentCount += length
-            }
-        }
-        if !currentRow.isEmpty {
-            rows.append(currentRow)
-        }
-        return rows
-    }
-}
-
-private struct SkimmingQuestionsSection: View {
-    let questions: [String]
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(NSLocalizedString("skimming.questions", comment: ""), systemImage: "questionmark.circle")
-                .foregroundColor(LanReadColors.ink)
-                .font(.headline)
-            ForEach(questions, id: \.self) { question in
-                Text("• \(question)")
-                    .foregroundColor(LanReadColors.ink)
-            }
-        }
-    }
-}
-
-private struct SkimmingNarrativeSection: View {
-    let text: String
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Label(NSLocalizedString("skimming.narrative", comment: ""), systemImage: "sparkles")
-                .foregroundColor(LanReadColors.ink)
-                .font(.headline)
-            MarkdownText(text, lineSpacing: 6, textColor: LanReadColors.ink)
-        }
     }
 }
 

@@ -106,6 +106,32 @@ def test_public_catalog_and_native_api_use_the_same_work_and_guides():
         assert client.get("/?book=missing").status_code == 404
 
 
+def test_free_guides_keep_their_terms_in_downloads_and_on_direct_chapter_links():
+    policy = guide.free_guide_policy()
+    assert len(policy["works"]) == 29
+    assert set(policy["messages"]) == {"zh-Hans", "en", "ja", "ko", "hi"}
+    with TestClient(site) as client:
+        manifest = client.get("/data/guides.json").json()
+        for work, source in policy["works"].items():
+            assert set(manifest[work]) == set(policy["messages"])
+            for language, copy in policy["messages"].items():
+                digest = manifest[work][language]
+                download = client.get(f"/api/v1/guides/{digest}").json()
+                guide.validate_for_publication(download)
+                summary = download["summary"]
+                for field in ("credit", "title", "sourceURL", "license", "licenseURL"):
+                    assert source[field] in summary
+                assert copy["access"] in summary and copy["changes"] in summary
+                assert (copy["shareAlike"] in summary) == ("-SA " in source["license"])
+                page = client.get("/", params={"book": work, "lang": language, "read": 1})
+                assert page.status_code == 200
+                assert escape(copy["access"]) in page.text
+                assert f'href="{source["sourceURL"]}"' in page.text
+                assert f'rel="license" href="{source["licenseURL"]}"' in page.text
+                with pytest.raises(ValueError, match="attribution"):
+                    guide.validate_for_publication(dict(download, summary=summary.rsplit("\n\n", 1)[0]))
+
+
 def test_native_browsing_pages_searches_and_returns_metadata_without_guide_text():
     with TestClient(site) as client:
         books = client.get("/data/books.json").json()
@@ -195,7 +221,7 @@ def test_interface_language_reaches_html_feeds_and_reading_without_changing_an_e
         assert brand in guide_page.text
         assert f'href="?ui={language}&amp;book=OL3267304W&amp;read=3" aria-current="true" data-site-language' in guide_page.text
         official_prefix = {"zh-Hans": "/zh", "en": ""}.get(language, f"/{language}")
-        assert f'href="https://isla-reader.top{official_prefix}/" data-lanread-path="/"' in guide_page.text
+        assert f'href="https://lanread.top{official_prefix}/" data-lanread-path="/"' in guide_page.text
         assert f'href="./manifest{suffix}.webmanifest"' in guide_page.text
         release = client.get("/data/guides.json").json()["OL3267304W"]
         guide = client.get(f"/data/guides/{release[language]}.json").json()
@@ -212,11 +238,11 @@ def test_interface_language_reaches_html_feeds_and_reading_without_changing_an_e
         # to the matching edition, including reciprocal links to the other texts.
         chapter_query = "?ui={0}&amp;book=OL3267304W&amp;lang={0}&amp;read=3"
         for edition in release:
-            alternate = f'hreflang="{edition}" href="https://isla-reader.top/discover/{chapter_query.format(edition)}"'
+            alternate = f'hreflang="{edition}" href="https://lanread.top/discover/{chapter_query.format(edition)}"'
             assert alternate in guide_page.text
             assert alternate in same_chapter.text
-        assert f'rel="canonical" href="https://isla-reader.top/discover/{chapter_query.format("en")}"' in same_chapter.text
-        assert f'rel="canonical" href="https://isla-reader.top/discover/{chapter_query.format(language)}"' in guide_page.text
+        assert f'rel="canonical" href="https://lanread.top/discover/{chapter_query.format("en")}"' in same_chapter.text
+        assert f'rel="canonical" href="https://lanread.top/discover/{chapter_query.format(language)}"' in guide_page.text
         manifest = client.get(f"/manifest{suffix}.webmanifest").json()
         assert (manifest["lang"], manifest["name"], manifest["start_url"]) == (language, brand, f"./?ui={language}")
         channel = ElementTree.fromstring(client.get(f"/feed{suffix}.xml").content).find("channel")

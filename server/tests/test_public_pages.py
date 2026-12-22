@@ -20,7 +20,7 @@ def _configure_test_env(monkeypatch: pytest.MonkeyPatch, tmp_path):
         "ISLA_CLIENT_ID": "ios-test-client",
         "ISLA_CLIENT_SECRET": "ios-test-secret",
         "ISLA_REQUIRE_HTTPS": "false",
-        "ISLA_SITE_BASE_URL": "https://isla-reader.top",
+        "ISLA_SITE_BASE_URL": "https://lanread.top",
         "ISLA_SEO_ANALYTICS_FILE": str(tmp_path / "seo_events.jsonl"),
         "ISLA_DASHBOARD_USERNAME": "admin",
         "ISLA_DASHBOARD_PASSWORD": "secret",
@@ -49,7 +49,7 @@ def test_robots_txt_and_head_support():
 
     assert get_resp.status_code == 200
     assert head_resp.status_code == 200
-    assert "Sitemap: https://isla-reader.top/sitemap.xml" in get_resp.text
+    assert "Sitemap: https://lanread.top/sitemap.xml" in get_resp.text
     assert "Disallow: /v1/" in get_resp.text
     assert "Disallow: /metrics" in get_resp.text
 
@@ -66,19 +66,19 @@ def test_sitemap_xml_contains_all_localized_canonical_urls():
     root = ET.fromstring(resp.text)
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = {elem.text for elem in root.findall("sm:url/sm:loc", ns)}
-    assert "https://isla-reader.top/" in locs
-    assert "https://isla-reader.top/zh/" in locs
-    assert "https://isla-reader.top/ja/" in locs
-    assert "https://isla-reader.top/ko/" in locs
-    assert "https://isla-reader.top/hi/" in locs
-    assert "https://isla-reader.top/zh/privacy" in locs
-    assert "https://isla-reader.top/features/ai-epub-summary" in locs
-    assert "https://isla-reader.top/zh/compare/lanread-vs-readwise-reader" in locs
-    assert "https://isla-reader.top/tools/" in locs
-    assert "https://isla-reader.top/ja/tools/epub-word-count" in locs
-    assert "https://isla-reader.top/hi/tools/epub-word-count" in locs
+    assert "https://lanread.top/" in locs
+    assert "https://lanread.top/zh/" in locs
+    assert "https://lanread.top/ja/" in locs
+    assert "https://lanread.top/ko/" in locs
+    assert "https://lanread.top/hi/" in locs
+    assert "https://lanread.top/zh/privacy" in locs
+    assert "https://lanread.top/features/ai-epub-summary" in locs
+    assert "https://lanread.top/zh/compare/lanread-vs-readwise-reader" in locs
+    assert "https://lanread.top/tools/" in locs
+    assert "https://lanread.top/ja/tools/epub-word-count" in locs
+    assert "https://lanread.top/hi/tools/epub-word-count" in locs
     assert len(locs) == 90
-    assert sum(url.startswith("https://isla-reader.top/hi/") for url in locs) == 18
+    assert sum(url.startswith("https://lanread.top/hi/") for url in locs) == 18
     assert 'hreflang="hi"' in resp.text
     assert 'hreflang="x-default"' in resp.text
 
@@ -86,12 +86,12 @@ def test_sitemap_xml_contains_all_localized_canonical_urls():
 @pytest.mark.parametrize(
     ("path", "expected_lang", "expected_snippet", "expected_canonical"),
     [
-        ("/", "en", "AI EPUB Reader for iPhone &amp; iPad", "https://isla-reader.top/"),
-        ("/zh/", "zh-Hans", "读得更深", "https://isla-reader.top/zh/"),
-        ("/ja/", "ja", "深く読む", "https://isla-reader.top/ja/"),
-        ("/ko/", "ko", "더 깊이 읽고", "https://isla-reader.top/ko/"),
-        ("/hi/", "hi", "गहराई से पढ़ें", "https://isla-reader.top/hi/"),
-        ("/?lang=hi-IN", "hi", "गहराई से पढ़ें", "https://isla-reader.top/hi/"),
+        ("/", "en", "AI EPUB Reader for iPhone &amp; iPad", "https://lanread.top/"),
+        ("/zh/", "zh-Hans", "读得更深", "https://lanread.top/zh/"),
+        ("/ja/", "ja", "深く読む", "https://lanread.top/ja/"),
+        ("/ko/", "ko", "더 깊이 읽고", "https://lanread.top/ko/"),
+        ("/hi/", "hi", "गहराई से पढ़ें", "https://lanread.top/hi/"),
+        ("/?lang=hi-IN", "hi", "गहराई से पढ़ें", "https://lanread.top/hi/"),
     ],
 )
 def test_ssr_multilingual_homepages_include_seo_tags_and_schema(
@@ -107,7 +107,7 @@ def test_ssr_multilingual_homepages_include_seo_tags_and_schema(
     assert response.headers["Cache-Control"].startswith("public,")
     assert f'<link rel="canonical" href="{expected_canonical}" />' in response.text
     assert 'hreflang="x-default"' in response.text
-    assert 'property="og:image" content="https://isla-reader.top/assets/og-card.png"' in response.text
+    assert 'property="og:image" content="https://lanread.top/assets/og-card.png"' in response.text
     assert '"@type": "SoftwareApplication"' in response.text
     assert '"@type": "FAQPage"' in response.text
     assert "ct=seo_home_" in response.text
@@ -158,8 +158,8 @@ def test_information_pages_render_localized_sections_and_seo_meta(path, lang, ex
     assert legacy.status_code == 200
     assert response.headers["Content-Language"] == expected_header
     assert f'href="{localized_url}" aria-current="page"' in response.text
-    assert f'<link rel="canonical" href="https://isla-reader.top{localized_url}" />' in response.text
-    assert f'<link rel="canonical" href="https://isla-reader.top{localized_url}" />' in legacy.text
+    assert f'<link rel="canonical" href="https://lanread.top{localized_url}" />' in response.text
+    assert f'<link rel="canonical" href="https://lanread.top{localized_url}" />' in legacy.text
     assert "location.replace" not in response.text
     assert '"@type": "BreadcrumbList"' in response.text
     assert "<li>" in response.text
@@ -249,7 +249,7 @@ def test_phase1_feature_pages_render_multilingual_ssr_and_schema(lang, slug):
 
     assert resp.status_code == 200
     assert head.status_code == 200
-    assert f'<link rel="canonical" href="https://isla-reader.top{path}" />' in resp.text
+    assert f'<link rel="canonical" href="https://lanread.top{path}" />' in resp.text
     assert 'hreflang="x-default"' in resp.text
     assert '"@type": "FAQPage"' in resp.text
     assert '"@type": "BreadcrumbList"' in resp.text
@@ -273,7 +273,7 @@ def test_phase1_compare_pages_render_comparison_table_and_schema(lang, slug):
 
     assert resp.status_code == 200
     assert '<table class="compare-table">' in resp.text
-    assert f'<link rel="canonical" href="https://isla-reader.top{path}" />' in resp.text
+    assert f'<link rel="canonical" href="https://lanread.top{path}" />' in resp.text
     assert '"@type": "FAQPage"' in resp.text
 
 
@@ -297,7 +297,7 @@ def test_phase2_tools_hub_and_individual_tools_render_locally(lang):
             head = client.head(tool_path)
         assert resp.status_code == 200
         assert head.status_code == 200
-        assert f'<link rel="canonical" href="https://isla-reader.top{tool_path}" />' in resp.text
+        assert f'<link rel="canonical" href="https://lanread.top{tool_path}" />' in resp.text
         assert "/assets/epub-local.js" in resp.text
         assert '"@type": "WebApplication"' in resp.text
         assert '"@type": "FAQPage"' in resp.text
@@ -326,8 +326,8 @@ def test_admin_pages_offer_hindi_without_changing_authentication(path, heading):
 def test_unified_sitemap_index_and_discover_tiered_sitemaps():
     with TestClient(app) as client:
         robots = client.get("/robots.txt")
-        assert "Sitemap: https://isla-reader.top/sitemap-index.xml" in robots.text
-        assert "Sitemap: https://isla-reader.top/discover/sitemap.xml" in robots.text
+        assert "Sitemap: https://lanread.top/sitemap-index.xml" in robots.text
+        assert "Sitemap: https://lanread.top/discover/sitemap.xml" in robots.text
         assert "Disallow: /discover/api/" in robots.text
 
         sm_index = client.get("/sitemap-index.xml")
@@ -337,10 +337,10 @@ def test_unified_sitemap_index_and_discover_tiered_sitemaps():
         root = ET.fromstring(sm_index.text)
         children = {el.text for el in root.findall("sm:sitemap/sm:loc", ns)}
         assert children == {
-            "https://isla-reader.top/sitemap.xml",
-            "https://isla-reader.top/discover/sitemap-guides.xml",
-            "https://isla-reader.top/discover/sitemap-hubs.xml",
-            "https://isla-reader.top/discover/sitemap-books.xml",
+            "https://lanread.top/sitemap.xml",
+            "https://lanread.top/discover/sitemap-guides.xml",
+            "https://lanread.top/discover/sitemap-hubs.xml",
+            "https://lanread.top/discover/sitemap-books.xml",
         }
 
         guides_sm = client.get("/discover/sitemap-guides.xml")
@@ -365,9 +365,9 @@ def test_discover_book_and_listing_pages_render_full_ssr_seo_signals_and_tiered_
         book_resp = client.get("/discover/?ui=en&book=OL3267304W")
         assert book_resp.status_code == 200
         assert book_resp.headers["Cache-Control"].startswith("public, max-age=3600")
-        assert '<link rel="canonical" href="https://isla-reader.top/discover/?ui=en&amp;book=OL3267304W">' in book_resp.text
-        assert '<link rel="alternate" hreflang="x-default" href="https://isla-reader.top/discover/?ui=en&amp;book=OL3267304W">' in book_resp.text
-        assert '<link rel="alternate" hreflang="zh-Hans" href="https://isla-reader.top/discover/?ui=zh-Hans&amp;book=OL3267304W">' in book_resp.text
+        assert '<link rel="canonical" href="https://lanread.top/discover/?ui=en&amp;book=OL3267304W">' in book_resp.text
+        assert '<link rel="alternate" hreflang="x-default" href="https://lanread.top/discover/?ui=en&amp;book=OL3267304W">' in book_resp.text
+        assert '<link rel="alternate" hreflang="zh-Hans" href="https://lanread.top/discover/?ui=zh-Hans&amp;book=OL3267304W">' in book_resp.text
         assert '<meta name="robots" content="index, follow, max-image-preview:large">' in book_resp.text
         assert "Summary, Chapter Guide" in book_resp.text
         assert "Find books recommended by Hacker News readers." not in book_resp.text
@@ -391,7 +391,7 @@ def test_discover_book_and_listing_pages_render_full_ssr_seo_signals_and_tiered_
 
         topic_resp = client.get("/discover/?ui=en&topic=programming")
         assert topic_resp.status_code == 200
-        assert '<link rel="canonical" href="https://isla-reader.top/discover/?ui=en&amp;topic=programming">' in topic_resp.text
+        assert '<link rel="canonical" href="https://lanread.top/discover/?ui=en&amp;topic=programming">' in topic_resp.text
         assert 'class="ssr-book-list"' in topic_resp.text
 
         # Search and personal shelf pages must be noindex, follow

@@ -1,0 +1,16 @@
+(lanread_chapters) {
+    @chapter {
+        method GET HEAD
+        path /discover/
+        query read=*
+    }
+    handle @chapter {
+        reverse_proxy 127.0.0.1:18081 127.0.0.1:8000 {
+            lb_policy first
+            fail_duration 3s
+            lb_try_duration 500ms
+            lb_try_interval 50ms
+            header_up X-Trusted-Client-IP {remote_host}
+        }
+    }
+}

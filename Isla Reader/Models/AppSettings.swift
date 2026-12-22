@@ -356,6 +356,10 @@ class AppSettings: ObservableObject {
         AdDisplayPolicy.isAdsEnabled(adRemovalUnlocked: isAdRemovalUnlocked)
     }
 
+    func adsEnabled(for book: Book) -> Bool {
+        areAdsEnabled && !FreeGuidePolicy.isPermanentlyFree(book)
+    }
+
     var shouldShowAIAdvanceAdNotice: Bool {
         areAdsEnabled && isAIAdvanceAdNoticeEnabled
     }

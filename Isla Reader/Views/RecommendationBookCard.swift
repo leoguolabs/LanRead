@@ -91,6 +91,7 @@ struct RecommendationBookCard: View {
     let book: RecommendedBook
     let title: String
     let style: Style
+    let periodLabel: String?
     let hasGuide: Bool
     let opening: Bool
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -113,7 +114,7 @@ struct RecommendationBookCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: [title, authors, Self.counts(for: book),
+        .accessibilityLabel(Text(verbatim: [title, authors, periodLabel ?? Self.counts(for: book),
             hasGuide ? NSLocalizedString("recommendations.has_guide", comment: "") : ""]
             .filter { !$0.isEmpty }.joined(separator: ", ")))
     }
@@ -143,8 +144,12 @@ struct RecommendationBookCard: View {
                     .lineLimit(typeSize.isAccessibilitySize ? nil : 2).padding(.top, 3)
             }
             HStack(spacing: 12) {
-                Label { Text(book.recommendations, format: .number) } icon: { Image(systemName: "hand.thumbsup") }
-                Label { Text(book.readers, format: .number) } icon: { Image(systemName: "text.bubble") }
+                if let periodLabel {
+                    Text(verbatim: periodLabel)
+                } else {
+                    Label { Text(book.recommendations, format: .number) } icon: { Image(systemName: "hand.thumbsup") }
+                    Label { Text(book.readers, format: .number) } icon: { Image(systemName: "text.bubble") }
+                }
                 if hasGuide { Image(systemName: "book.fill").foregroundStyle(LanReadColors.accent) }
             }
             .font(.caption).monospacedDigit().foregroundStyle(LanReadColors.secondary)
@@ -161,7 +166,7 @@ struct RecommendationBookCard: View {
                 if !authors.isEmpty {
                     Text(verbatim: authors).font(.subheadline).foregroundStyle(LanReadColors.secondary)
                 }
-                Text(verbatim: Self.counts(for: book)).font(.footnote).foregroundStyle(LanReadColors.secondary)
+                Text(verbatim: periodLabel ?? Self.counts(for: book)).font(.footnote).foregroundStyle(LanReadColors.secondary)
                 if hasGuide { guideLabel }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

@@ -41,6 +41,27 @@ private final class DiscoverFixture: URLProtocol {
 
 struct RecommendationReadingTests {
     @Test @MainActor
+    func permanentlyFreeGuidesSkipAdsBeforeLoadingSavedFiles() throws {
+        let policy = try #require(FreeGuidePolicy.shared)
+        #expect(policy.works.count == 29)
+        #expect(Set(policy.messages.keys) == ["zh-Hans", "en", "ja", "ko", "hi"])
+        let store = PersistenceController(inMemory: true)
+        let book = Book(context: store.container.viewContext)
+        book.fileFormat = PublishedReadingGuide.fileFormat
+        for workID in policy.works.keys {
+            for language in policy.messages.keys {
+                book.id = RecommendationCatalog.libraryID(workID: workID, language: language)
+                #expect(FreeGuidePolicy.workID(for: book) == workID)
+                #expect(FreeGuidePolicy.isPermanentlyFree(book))
+                #expect(!AppSettings.shared.adsEnabled(for: book))
+            }
+        }
+        book.id = RecommendationCatalog.libraryID(workID: "OL1W", language: "en")
+        #expect(!FreeGuidePolicy.isPermanentlyFree(book))
+        #expect(AppSettings.shared.adsEnabled(for: book) == AppSettings.shared.areAdsEnabled)
+    }
+
+    @Test @MainActor
     func browsingUsesNetworkAndOnlyReadingCreatesAnOfflineLibraryEntry() async throws {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [DiscoverFixture.self]

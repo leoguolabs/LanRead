@@ -197,7 +197,7 @@ cp .env.example .env
 uvicorn app.main:app --host 0.0.0.0 --port 8443 --no-access-log --ssl-keyfile certs/server.key --ssl-certfile certs/server.crt
 ```
 
-The server refreshes the [seven-day Hacker News book ranking](recommendations/README.md#近-7-天推荐榜) automatically. Set `ISLA_WEEKLY_DIR` to a writable directory for runtime snapshots when the site files are read-only. Set the process environment variable `ISLA_WEEKLY_UPDATES=false` to disable the updater for offline or read-only installations.
+The server refreshes the [90-day and 365-day Hacker News rankings](recommendations/README.md#季度推荐与年度推荐) for the app and website automatically. Set `ISLA_WEEKLY_DIR` to a writable directory for runtime snapshots when the site files are read-only. Set the process environment variable `ISLA_WEEKLY_UPDATES=false` to disable the updater for offline or read-only installations.
 
 See full server deployment/security details in [server/README.md](server/README.md).
 
@@ -216,7 +216,7 @@ Report bugs or request features in [GitHub Issues](https://github.com/leoguolabs
 
 ## Related Docs
 
-- [Book discovery, local model generation, and guide publication](recommendations/README.md). The iOS and iPadOS recommendation tab shares its catalog with the independently hostable discovery site. Set `LANREAD_DISCOVERY_SITE_URL` only when hosting it away from the default `/discover/` path. The optional `LANREAD_LOCAL_MODEL_KEY` authenticates the local guide generator.
+- [Book discovery, local model generation, and guide publication](recommendations/README.md). The iOS and iPadOS recommendation tab uses the same quarterly and annual rankings, book map, and catalog as the discovery site. Set `LANREAD_DISCOVERY_SITE_URL` only when hosting it away from the default `/discover/` path. The optional `LANREAD_LOCAL_MODEL_KEY` authenticates the local guide generator.
 - iOS docs: [Isla Reader/docs/requirements.md](Isla%20Reader/docs/requirements.md)
 - Reading interaction design: [Isla Reader/docs/reading_interaction_design.md](Isla%20Reader/docs/reading_interaction_design.md)
 - Prompt strategy: [Isla Reader/docs/prompt_strategy.md](Isla%20Reader/docs/prompt_strategy.md)

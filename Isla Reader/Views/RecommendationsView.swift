@@ -26,7 +26,10 @@ struct RecommendationsView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @FocusState private var searchFocused: Bool
     @AppStorage(AppSettings.recommendationLayoutKey) private var layout: CatalogLayout = .shelf
-    @State private var books: [RecommendedBook] = []
+    @State private var period: RecommendationPeriod? = .quarterly
+    @State private var rankings: DiscoveryRankings?
+    @State private var catalogBooks: [RecommendedBook] = []
+    @State private var map: BookMap?
     @State private var featured: [RecommendedBook] = []
     @State private var total = 0
     @State private var nextOffset: Int?
@@ -34,13 +37,11 @@ struct RecommendationsView: View {
     @State private var search = ""
     @State private var readyOnly = false
     @State private var offline = false
-    private var loading: Bool { requestID != nil }
     @State private var openRequest: OpenRequest?
     @State private var guideTask: Task<Void, Never>?
-    @State private var map: BookMap?
 
     private enum Destination: Hashable {
-        case detail(RecommendedBook)
+        case detail(RecommendedBook, RecommendationPeriod?)
         case map(RecommendedBook?)
     }
 
@@ -55,15 +56,25 @@ struct RecommendationsView: View {
         let token = UUID()
     }
 
+    private var loading: Bool { requestID != nil }
+    private var copy: BooklistCopy { BooklistCopy(language: settings.language) }
+    private var activePeriod: RecommendationPeriod? { filtersForRequest.search.isEmpty ? period : nil }
+    private var books: [RecommendedBook] {
+        if let activePeriod { return rankings?[activePeriod].books ?? [] }
+        return catalogBooks
+    }
+
     private var preferredLanguage: String { settings.language.resolved().rawValue }
 
     private struct Filters: Equatable {
         let search: String
         let readyOnly: Bool
+        let ranked: Bool
     }
 
     private var filtersForRequest: Filters {
-        Filters(search: search.trimmingCharacters(in: .whitespacesAndNewlines), readyOnly: readyOnly)
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Filters(search: query, readyOnly: readyOnly, ranked: period != nil && query.isEmpty)
     }
 
     var body: some View {
@@ -74,7 +85,7 @@ struct RecommendationsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
                         header(width: width)
-                        if !readyOnly && search.isEmpty {
+                        if !readyOnly && period == nil && filtersForRequest.search.isEmpty {
                             featuredGuides(width: width)
                         }
                         catalog(width: width)
@@ -95,8 +106,9 @@ struct RecommendationsView: View {
             .toolbar(sizeClass == .compact ? .hidden : .automatic, for: .navigationBar)
             .navigationDestination(for: Destination.self) { destination in
                 switch destination {
-                case let .detail(item):
-                    RecommendationDetailView(item: item, language: settings.language,
+                case let .detail(item, source):
+                    RecommendationDetailView(item: item, language: settings.language, period: source,
+                        periodPosts: source.flatMap { rankings?[$0].commentsByBook[item.id] } ?? [],
                         openingOverview: openRequest?.book.id == item.id ? openRequest?.showOverview : nil,
                         openGuide: { book, language, overview in
                             readGuide(book, language: language, chapterIndex: overview ? nil : 0, showOverview: overview)
@@ -111,7 +123,7 @@ struct RecommendationsView: View {
         }
         .task(id: filtersForRequest) {
             RecommendationCatalog.discardLegacyBrowseCache()
-            books = []
+            catalogBooks = []
             featured = []
             nextOffset = nil
             total = 0
@@ -147,18 +159,14 @@ struct RecommendationsView: View {
                 }
             }
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 12) {
-                    filters.fixedSize(horizontal: true, vertical: false)
-                    Spacer(minLength: 0)
-                    networkStatus.fixedSize(horizontal: true, vertical: false)
-                }
-                VStack(alignment: .leading, spacing: 0) { filters; networkStatus }
+                filters.fixedSize(horizontal: true, vertical: false)
+                ScrollView(.horizontal, showsIndicators: false) { filters }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .overlay(alignment: .bottom) { Rectangle().fill(LanReadColors.rule).frame(height: 0.7) }
+            networkStatus
         }
     }
-
-    private var copy: BooklistCopy { BooklistCopy(language: settings.language) }
 
     private var masthead: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -234,25 +242,34 @@ struct RecommendationsView: View {
     }
 
     private var filters: some View {
-        HStack(spacing: 20) {
-            filterButton(false, title: "recommendations.all")
-            filterButton(true, title: "recommendations.ready")
+        HStack(spacing: 16) {
+            ForEach(RecommendationPeriod.allCases, id: \.self) { option in
+                filterButton(Text(verbatim: copy["view." + option.rawValue]), period: option)
+            }
+            filterButton(Text("recommendations.all"))
+            filterButton(Text("recommendations.ready"), ready: true)
         }
     }
 
-    private func filterButton(_ ready: Bool, title: LocalizedStringKey) -> some View {
-        Button { readyOnly = ready } label: {
-            Text(title)
-                .font(.subheadline.weight(ready == readyOnly ? .bold : .medium))
-                .foregroundStyle(ready == readyOnly ? LanReadColors.ink : LanReadColors.secondary)
+    private func filterButton(_ title: Text, period option: RecommendationPeriod? = nil, ready: Bool = false) -> some View {
+        let selected = activePeriod == option && readyOnly == ready
+        return Button {
+            if option != nil { search = "" }
+            searchFocused = false
+            period = option
+            readyOnly = ready
+        } label: {
+            title
+                .font(.subheadline.weight(selected ? .bold : .medium))
+                .foregroundStyle(selected ? LanReadColors.ink : LanReadColors.secondary)
                 .frame(minHeight: 44)
                 .overlay(alignment: .bottom) {
-                    if ready == readyOnly { Capsule().fill(LanReadColors.accent).frame(height: 2) }
+                    if selected { Capsule().fill(LanReadColors.accent).frame(height: 2) }
                 }
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(readyOnly == ready ? .isSelected : [])
-        .accessibilityIdentifier(ready ? "recommendations.filter.ready" : "recommendations.filter.all")
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("recommendations.filter." + (option?.rawValue ?? (ready ? "ready" : "all")))
     }
 
     @ViewBuilder private var networkStatus: some View {
@@ -281,15 +298,26 @@ struct RecommendationsView: View {
     }
 
     private func catalog(width: CGFloat) -> some View {
-        let section: LocalizedStringKey = !search.isEmpty ? "recommendations.search_results"
+        let section: LocalizedStringKey = !filtersForRequest.search.isEmpty ? "recommendations.search_results"
             : (readyOnly ? "recommendations.ready" : "recommendations.ranking")
         return VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(section)
-                    .font(.system(.title2, design: .serif, weight: .semibold))
-                    .foregroundStyle(LanReadColors.ink).accessibilityAddTraits(.isHeader)
+                if let activePeriod, let snapshot = rankings?[activePeriod] {
+                    let date = Date(timeIntervalSince1970: snapshot.asOf)
+                    let timestamp = date.formatted(.dateTime.year().month().day().hour().minute().locale(settings.language.locale))
+                    Text(verbatim: copy["rankingUpdated"].replacingOccurrences(of: "{date}", with: timestamp))
+                        .font(.footnote).foregroundStyle(LanReadColors.secondary)
+                        .accessibilityIdentifier("recommendations.updated")
+                } else if activePeriod == nil {
+                    Text(section)
+                        .font(.system(.title2, design: .serif, weight: .semibold))
+                        .foregroundStyle(LanReadColors.ink).accessibilityAddTraits(.isHeader)
+                }
                 Spacer(minLength: 0)
-                Text(total, format: .number).font(.caption.monospacedDigit())
+                let count = (activePeriod == nil ? total : books.count).formatted(.number.locale(settings.language.locale))
+                Text(verbatim: copy["bookCount"].replacingOccurrences(of: "{count}", with: count))
+                    .font(.caption.monospacedDigit())
+                    .accessibilityIdentifier("recommendations.total")
                     .foregroundStyle(LanReadColors.secondary)
             }
             .padding(.bottom, layout == .shelf ? 14 : 3)
@@ -335,9 +363,11 @@ struct RecommendationsView: View {
 
     private func bookButton(_ item: RecommendedBook, style: RecommendationBookCard.Style) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Button { showDetails(item) } label: {
+            Button { showDetails(item, source: activePeriod) } label: {
                 RecommendationBookCard(book: item, title: item.displayTitle(in: settings.language), style: style,
-                                       hasGuide: !item.guides.isEmpty, opening: openRequest?.book.id == item.id)
+                                       periodLabel: activePeriod.flatMap { period in
+                                           item.periodCount.map { period.countLabel($0, copy: copy) }
+                                       }, hasGuide: !item.guides.isEmpty, opening: openRequest?.book.id == item.id)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier((style == .featured ? "featuredRecommendation." : "recommendation.") + item.id)
@@ -348,9 +378,13 @@ struct RecommendationsView: View {
     }
 
     private func showDetails(_ item: RecommendedBook) {
+        showDetails(item, source: nil)
+    }
+
+    private func showDetails(_ item: RecommendedBook, source: RecommendationPeriod?) {
         searchFocused = false
-        if case let .detail(current) = path.last, current.id == item.id { return }
-        path.append(.detail(item))
+        if case let .detail(current, _) = path.last, current.id == item.id { return }
+        path.append(.detail(item, source))
     }
 
     @MainActor
@@ -421,14 +455,21 @@ struct RecommendationsView: View {
         defer { if requestID == token { requestID = nil } }
         do {
             if debounce { try await Task.sleep(nanoseconds: 250_000_000) }
+            if filter.ranked {
+                let snapshots = try await RecommendationAPI.live.rankings()
+                guard !Task.isCancelled, requestID == token, filtersForRequest == filter else { return }
+                rankings = snapshots
+                offline = false
+                return
+            }
             let page = try await RecommendationAPI.live.page(search: filter.search, readyOnly: filter.readyOnly, offset: offset)
             guard !Task.isCancelled, requestID == token, filtersForRequest == filter else { return }
             if offset == 0 {
-                books = page.books
+                catalogBooks = page.books
                 featured = page.featured
             } else {
                 let existing = Set(books.map(\.id))
-                books.append(contentsOf: page.books.filter { !existing.contains($0.id) })
+                catalogBooks.append(contentsOf: page.books.filter { !existing.contains($0.id) })
             }
             total = page.total
             nextOffset = page.nextOffset

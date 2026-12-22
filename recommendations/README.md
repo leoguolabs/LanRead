@@ -150,6 +150,8 @@ uv run --frozen uvicorn app.discovery:site --host 127.0.0.1 --port 8762
 
 在仓库根目录运行 `python3 recommendations/scripts/package_site.py` 即可生成可独立解压运行的 `build/LanRead-Discover.tar.gz`。包内含网站、发布工具和逐文件校验清单。
 
+App 的「推荐」页默认显示季度推荐。季度和年度榜都读取网页的 `/discover/data/rankings.json`，按 `periodCount` 展示推荐人数，按 `asOf` 显示更新时间。搜索默认查全部图书，选择「可读导读」后只查有导读的书。
+
 从「推荐」页或书籍详情可打开「书籍星图」。点星图右上角的双箭头切换全屏。全屏下可拖动、缩放、点选星点，再点中心星点打开书籍详情。退出全屏会保留选中的书和当前视野。
 
 网页和 App 共用 `data/map.json`。全图包含 `data/books.json` 中的所有作品，按首个主题分区。每本书的位置固定。总览优先显示推荐人数较多的书，放大到 2、4、8 倍会逐级显示更多星点，8 倍起可看到视野内的所有书，最大可放大到 16 倍。顶部统计对应整张图或所选主题，缩放时保持不变。
@@ -158,7 +160,15 @@ uv run --frozen uvicorn app.discovery:site --host 127.0.0.1 --port 8762
 
 `build_catalog.py` 会自动生成星图。只更新坐标和连线时，在仓库根目录运行 `python3 recommendations/scripts/build_book_map.py`。每个节点按顺序保存作品编号、横坐标、纵坐标和显示所需的最低缩放倍数，连线用两个节点的数组下标表示。Xcode 构建时用 `scripts/build-book-map-index.py` 核对全库作品编号并打包星图和搜索索引。App 优先使用线上星图。线上 `data/catalog.json` 的校验值和星图作品编号集合都匹配时复用内置书目，否则下载新书目。若旧服务器只提供部分星图且书目校验值匹配，App 使用内置全图。
 
-App 通过 LanRead 服务的 `/discover/api/v1/` 浏览书单。列表接口 `books` 支持 `q`、`ready`、`offset` 和 `limit`，默认每页 60 本。`books/{作品编号}` 返回这本书的简介、讨论和相关书目。浏览数据和网络封面仅保存在内存。只有选择概览或章节阅读时，App 才通过 `guides/{SHA-256}` 获取导读，校验后存入书库。读者可以从书库离线打开已保存的导读，继续阅读和做笔记。为 App 提供接口需运行 Python 服务。若另用域名托管独立站，在 Xcode 的 `LANREAD_DISCOVERY_SITE_URL` 构建设置中填入该站的 HTTPS 根地址。站点域名也用于 RSS 和站点地图，重建时通过 `build_catalog.py --base-url` 指定。书页的「在 LanRead 中阅读」使用已注册的 `lanread://recommendation/` 链接，可携带语言和当前章节。未安装 App 的读者可以直接在网页读完。
+App 通过 LanRead 服务的 `/discover/api/v1/` 搜索和浏览完整书库。列表接口 `books` 支持 `q`、`ready`、`offset` 和 `limit`，默认每页 60 本。`books/{作品编号}` 返回这本书的简介、讨论和相关书目。浏览数据和网络封面仅保存在内存。只有选择概览或章节阅读时，App 才通过 `guides/{SHA-256}` 获取导读，校验后存入书库。读者可以从书库离线打开已保存的导读，继续阅读和做笔记。为 App 提供接口需运行 Python 服务。若另用域名托管独立站，在 Xcode 的 `LANREAD_DISCOVERY_SITE_URL` 构建设置中填入该站的 HTTPS 根地址。站点域名也用于 RSS 和站点地图，重建时通过 `build_catalog.py --base-url` 指定。书页的「在 LanRead 中阅读」使用已注册的 `lanread://recommendation/` 链接，可携带语言和当前章节。未安装 App 的读者可以直接在网页读完。
+
+## 永久免费、无广告的导读
+
+[免费导读清单](../server/app/static/discover/locales/policies/free-guides.json)按作品编号记录 29 本书的来源和许可。网站和 iOS 共用这份清单。全书导读、核心观点、全部章节和离线阅读均免费，不需要登录、订阅、购买去广告权益或观看广告。后续增加付费或广告入口时，须继续按作品编号豁免这些导读，不受内容更新或缓存版本影响。
+
+导读末段保留五语说明、署名、来源标题、原文和许可链接。发布器会用 `free_guide_footer(work_id, language)` 核对末段。修订时请保留这一段，如来源变更请先更新清单并核实许可。《Thinking Forth》和《Python 编程快速上手》的改编部分分别沿用 [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/) 和 [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/)。商业化前仍需结合实际用途核实[非商业条件](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)。
+
+网站更新时需一并发布 `locales/policies/`、阅读器、服务工作线程、导读清单及对应内容。iOS 通过项目内的 `locales` 资源目录打包清单。在投放广告的旧版 App 上，单独更新导读文件无法关闭客户端广告。
 
 ## 制作一本书的导读
 

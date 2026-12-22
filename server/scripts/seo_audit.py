@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live Technical SEO Baseline Audit for LanRead (isla-reader.top)."""
+"""Live Technical SEO Baseline Audit for LanRead (lanread.top)."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ def fetch(url: str, method: str = "GET", timeout: int = 12) -> tuple[int, dict, 
         url,
         method=method,
         headers={
-            "User-Agent": "LanRead-SEO-Audit/1.0 (+https://isla-reader.top)",
+            "User-Agent": "LanRead-SEO-Audit/1.0 (+https://lanread.top)",
             "Accept-Encoding": "gzip",
         },
     )
@@ -139,7 +139,7 @@ def audit_site(base_url: str) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit LanRead technical SEO baseline.")
-    parser.add_argument("--base-url", default="https://isla-reader.top", help="Site base URL")
+    parser.add_argument("--base-url", default="https://lanread.top", help="Site base URL")
     parser.add_argument("--json", action="store_true", help="Print raw JSON output")
     args = parser.parse_args()
 

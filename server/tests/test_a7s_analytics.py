@@ -344,8 +344,8 @@ def test_client_scripts_wire_a7s_events_and_cache_versions_match():
     assert 'window.a7s("tool_complete"' in epub_local
     assert 'window.a7s("appstore_click"' in shelf_js
     assert "window.a7s(target, props)" in shelf_js
-    assert "./shelf.js?v=30" in discover_html
-    assert "./shelf.js?v=30" in discover_sw
+    assert "./shelf.js?v=31" in discover_html
+    assert "./shelf.js?v=31" in discover_sw
 
 
 def test_a7s_isolates_domains_on_shared_server(monkeypatch: pytest.MonkeyPatch):

@@ -22,11 +22,12 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     let subtitle: String?
     let mentions: Int?
     let score: Int?
+    let periodCount: Int?
     let aliases: [String]?
 
     private enum CodingKeys: String, CodingKey {
         case id, title, zh, authors, topics, readers, recommendations, year, cover, openLibraryCover
-        case coverArtwork, subtitle, mentions, score, aliases
+        case coverArtwork, subtitle, mentions, score, periodCount, aliases
         case guideVersions = "guides"
         case siteCover = "hasSiteCover"
     }
@@ -155,15 +156,50 @@ struct PublishedReadingGuide: Decodable {
     let chapters: [SkimmingChapterSummary]
 
     func readerMetadata(author: String?, rightsCopy: BooklistCopy? = nil) -> EPubMetadata {
+        let copy = rightsCopy ?? BooklistCopy(language: AppLanguage(rawValue: language) ?? .system)
         let readingChapters = chapters.enumerated().map { index, chapter in
-            let paragraphs = [chapter.aiNarrative] +
-                chapter.structure.map { "\($0.label) — \($0.insight)" } +
-                chapter.keySentences + [chapter.keywords.joined(separator: " · ")] + chapter.inspectionQuestions
-            var body = paragraphs.filter { !$0.isEmpty }.map { "<p>\(Self.escapeHTML($0))</p>" }.joined()
+            var paragraphs: [String] = []
+            var body = ""
+
+            func appendSection(_ items: [String], heading: String? = nil) {
+                let entries = items.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+                guard !entries.isEmpty else { return }
+                if let heading {
+                    paragraphs.append(heading)
+                    body += "<h2>\(Self.escapeHTML(heading))</h2>"
+                }
+                for entry in entries {
+                    paragraphs.append(entry)
+                    body += "<p>\(Self.escapeHTML(entry))</p>"
+                }
+            }
+
+            appendSection([chapter.aiNarrative])
+            appendSection(chapter.structure.map { "\($0.label) — \($0.insight)" })
+            appendSection(chapter.keySentences, heading: copy["keyPoints"])
+            let keywords = chapter.keywords.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+            appendSection([keywords.joined(separator: " · ")], heading: copy["readerKeywords"])
+            appendSection(chapter.inspectionQuestions, heading: copy["questions"])
+
             if let rightsCopy {
                 let rights = GuideRights(copy: rightsCopy, title: title, author: author,
                                          workID: workID, language: language, read: String(index + 1),
                                          chapterTitle: chapter.chapterTitle)
+                if let guide = rights.freeGuide {
+                    let source = guide.source
+                    let notice = guide.notice
+                    body += """
+                    <hr><p><strong>\(Self.escapeHTML(notice.access))</strong></p>
+                    <p>\(Self.escapeHTML(notice.changes)) \(Self.escapeHTML(source.credit))</p>
+                    <p><a href="\(Self.escapeHTML(source.sourceURL.absoluteString))">\(Self.escapeHTML(source.title))</a></p>
+                    """
+                    if source.license.contains("-SA ") {
+                        body += "<p>\(Self.escapeHTML(notice.shareAlike))</p>"
+                    }
+                    body += """
+                    <p><a rel="license" href="\(Self.escapeHTML(source.licenseURL.absoluteString))">\(Self.escapeHTML(source.license))</a></p>
+                    """
+                }
                 let href = Self.escapeHTML(rights.mailURL.absoluteString)
                 body += """
                 <hr><p><small>\(Self.escapeHTML(rights.notice))</small></p>
@@ -209,6 +245,15 @@ struct GuideSelection: Equatable {
 }
 
 struct RecommendationCatalog {
+    static func libraryID(workID: String, language: String) -> UUID {
+        // Each work/language has one library entry. A revised guide keeps its bookmarks and progress.
+        let identifier = SHA256.hash(data: Data("lanread-guide/\(workID)/\(language)".utf8))
+        var bytes = Array(identifier.prefix(16))
+        bytes[6] = (bytes[6] & 15) | 0x80
+        bytes[8] = (bytes[8] & 63) | 0x80
+        return bytes.withUnsafeBytes { UUID(uuid: $0.loadUnaligned(as: uuid_t.self)) }
+    }
+
     // Older builds saved Discover pages here. User-selected guides live separately in Books.
     static func discardLegacyBrowseCache() {
         let cache = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
@@ -262,12 +307,7 @@ struct RecommendationCatalog {
     static func open(_ item: RecommendedBook, selection: GuideSelection, in viewContext: NSManagedObjectContext,
                      booksDirectory: URL? = BookFileLocator.booksDirectory(), api: RecommendationAPI = .live) async throws -> Book {
         guard let directory = booksDirectory else { throw CocoaError(.fileWriteUnknown) }
-        // Each work/language has one library entry. A revised guide keeps its bookmarks and progress.
-        let identifier = SHA256.hash(data: Data("lanread-guide/\(item.id)/\(selection.language)".utf8))
-        var bytes = Array(identifier.prefix(16))
-        bytes[6] = (bytes[6] & 15) | 0x80
-        bytes[8] = (bytes[8] & 63) | 0x80
-        let bookID = bytes.withUnsafeBytes { UUID(uuid: $0.loadUnaligned(as: uuid_t.self)) }
+        let bookID = libraryID(workID: item.id, language: selection.language)
         let query = Book.fetchRequest()
         query.predicate = NSPredicate(format: "id == %@ AND fileFormat == %@", bookID as NSUUID, PublishedReadingGuide.fileFormat)
         query.fetchLimit = 1

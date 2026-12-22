@@ -1,0 +1,16 @@
+# Only website documents move. Keep API, OAuth, verification and downloads on the original host.
+(lanread_move) {
+    @legacy_page {
+        host isla-reader.top www.isla-reader.top www.lanread.top
+        method GET HEAD
+        path_regexp legacy_page ^/((zh|ja|ko|hi|en|zh-Hans)/?)?((privacy|terms|terms-of-use|terms[.]html|support[.]html|changelog[.]html|tools|features/[^/]+|compare/[^/]+|tools/[^/]+)/?|discover/|discover/index[.]html|showcase/iphone|llms[.]txt)?$
+    }
+    redir @legacy_page https://lanread.top{uri} 301
+
+    @legacy_catalog {
+        host isla-reader.top www.isla-reader.top www.lanread.top
+        method GET HEAD
+        path /discover
+    }
+    redir @legacy_catalog https://lanread.top/discover/?{query} 301
+}

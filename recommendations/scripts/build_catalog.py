@@ -97,7 +97,9 @@ def subscription_files(site, base, catalog, date):
             title = (book.get("zh") if language == "zh-Hans" else None) or book["title"]
             counts = copy["recommendationCounts"].format(recommended=book["recommendations"], readers=book["readers"])
             href = url(ui=language, book=book["id"])
-            for tag, value in (("title", title), ("link", href), ("guid", href), ("description", counts)):
+            # Keep the historical RSS identity so existing subscribers do not see duplicate items.
+            guid = href.replace("https://lanread.top/", "https://isla-reader.top/", 1)
+            for tag, value in (("title", title), ("link", href), ("guid", guid), ("description", counts)):
                 ET.SubElement(item, tag).text = value
         suffix = "" if language == "zh-Hans" else "." + language
         ET.ElementTree(rss).write(site / f"feed{suffix}.xml", encoding="utf-8", xml_declaration=True)
@@ -126,7 +128,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, required=True, help="Use an empty directory for a new upstream snapshot")
     parser.add_argument("--output", type=Path, default=SITE / "data")
-    parser.add_argument("--base-url", default="https://isla-reader.top/discover/")
+    parser.add_argument("--base-url", default="https://lanread.top/discover/")
     args = parser.parse_args()
     args.cache.mkdir(parents=True, exist_ok=True)
     load = lambda name: load_source(args.cache, name)

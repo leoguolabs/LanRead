@@ -387,7 +387,9 @@ struct LibraryView: View {
     }
 
     private func presentAISummary(for book: Book, source: String) {
-        BannerAdPreloadManager.shared.preloadSummaryBannerIfNeeded(trigger: source)
+        if !FreeGuidePolicy.isPermanentlyFree(book) {
+            BannerAdPreloadManager.shared.preloadSummaryBannerIfNeeded(trigger: source)
+        }
         bookToShowAISummary = book
     }
 

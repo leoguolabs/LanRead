@@ -2,6 +2,7 @@
 import argparse
 from contextlib import contextmanager
 import fcntl
+from functools import lru_cache
 import hashlib
 from html.parser import HTMLParser
 import ipaddress
@@ -78,9 +79,31 @@ def validate(guide):
     return guide
 
 
+@lru_cache(maxsize=1)
+def free_guide_policy():
+    return json.loads((SITE / "locales/policies/free-guides.json").read_bytes())
+
+
+def free_guide_footer(work_id, language):
+    """Keep the attribution with the text in downloaded and older clients."""
+    policy = free_guide_policy()
+    source = policy["works"].get(work_id)
+    if source is None:
+        return None
+    copy = policy["messages"][language]
+    lines = [copy["access"], copy["changes"], source["credit"], source["title"], source["sourceURL"]]
+    if "-SA " in source["license"]:
+        lines.append(copy["shareAlike"])
+    lines.extend([source["license"], source["licenseURL"]])
+    return "\n".join(lines)
+
+
 def validate_for_publication(guide):
     """Apply editorial minimums to new publications without rejecting old guides on read."""
     validate(guide)
+    footer = free_guide_footer(guide["workID"], guide["language"])
+    if footer and not guide["summary"].endswith("\n\n" + footer):
+        raise ValueError("Free guide requires its complete localized attribution and license")
     for number, chapter in enumerate(guide["chapters"], 1):
         for field, minimum in (("keywords", 3), ("inspectionQuestions", 2), ("keySentences", 3)):
             values = strings(chapter[field])

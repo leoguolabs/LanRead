@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh LanRead Google common crawler ranges daily
+
+[Timer]
+OnCalendar=*-*-* 03:30:00 UTC
+RandomizedDelaySec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -32,6 +32,55 @@ final class RecommendationLayoutUITests: XCTestCase {
         add(attachment)
     }
 
+    func testQuarterlyAndAnnualRankingsOpenDetailsAndBookMap() throws {
+        XCTAssertTrue(app.buttons["recommendations.filter.quarterly"].isSelected)
+        app.buttons["recommendations.layout.list"].tap()
+        for period in ["quarterly", "annual"] {
+            let tab = app.buttons["recommendations.filter." + period]
+            tab.tap()
+            XCTAssertTrue(tab.isSelected)
+            XCTAssertTrue(app.staticTexts["recommendations.updated"].waitForExistence(timeout: 30))
+            XCTAssertEqual(app.staticTexts["recommendations.total"].label, "120 本")
+            let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "recommendation."))
+            let window = period == "quarterly" ? "近 90 天" : "近一年"
+            var expectedCounts = [Int]()
+            var entries = [String]()
+            for index in 0..<3 {
+                let row = rows.element(boundBy: index)
+                let label = row.label
+                let value = try XCTUnwrap(label.components(separatedBy: window + "有 ").dropFirst().first)
+                let count = try XCTUnwrap(Int(value.prefix(while: \.isNumber)))
+                XCTAssertGreaterThan(count, 0)
+                expectedCounts.append(count)
+                entries.append("\(row.identifier) \(label)")
+            }
+            XCTAssertEqual(expectedCounts, expectedCounts.sorted(by: >))
+            let report = XCTAttachment(string: entries.joined(separator: "\n"))
+            report.name = period + "-leaders"
+            report.lifetime = .keepAlways
+            add(report)
+            screenshot("Discover-" + period)
+            let leader = rows.element(boundBy: 0)
+            let workID = String(leader.identifier.dropFirst("recommendation.".count))
+            leader.tap()
+            let count = app.staticTexts["recommendations.detail.period"]
+            XCTAssertTrue(count.waitForExistence(timeout: 10))
+            XCTAssertEqual(count.label, "\(window)有 \(expectedCounts[0]) 人推荐")
+            if period == "annual" {
+                app.buttons["recommendations.detail.map"].tap()
+                let focused = app.buttons["bookMap.detail." + workID]
+                XCTAssertTrue(focused.waitForExistence(timeout: 45))
+                screenshot("Map-from-ranking")
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+                XCTAssertTrue(count.waitForExistence(timeout: 8))
+            }
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(tab.waitForExistence(timeout: 8))
+            XCTAssertTrue(tab.isSelected)
+        }
+        app.buttons["recommendations.layout.shelf"].tap()
+    }
+
     func testFullscreenMapKeepsZoomAndSelectionAcrossDetailsAndRotation() throws {
         app.buttons["recommendations.map"].tap()
         let enter = app.buttons["bookMap.fullscreen"]
@@ -154,7 +203,7 @@ final class RecommendationLayoutUITests: XCTestCase {
         app.buttons["bookMap.reset"].tap()
         XCTAssertEqual(stats.label, full)
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.buttons["recommendations.filter.all"].isSelected)
+        XCTAssertTrue(app.buttons["recommendations.filter.quarterly"].isSelected)
     }
 
     func testShelfAndListArrangeTheSameWorksAndRememberTheChoice() {
@@ -190,21 +239,21 @@ final class RecommendationLayoutUITests: XCTestCase {
         app.buttons["recommendations.filter.ready"].tap()
         let search = app.descendants(matching: .any)["recommendations.search"]
         search.tap()
-        search.typeText("SICP\n")
-        let result = app.buttons["recommendation.OL3267304W"]
+        search.typeText("DDIA\n")
+        let result = app.buttons["recommendation.OL19293745W"]
         for mode in ["list", "shelf"] {
             app.buttons["recommendations.layout." + mode].tap()
             XCTAssertTrue(app.buttons["recommendations.filter.ready"].isSelected)
-            XCTAssertEqual(search.value as? String, "SICP")
-            XCTAssertTrue(result.waitForExistence(timeout: 5))
-            XCTAssertTrue(result.label.contains("计算机程序的构造和解释"))
+            XCTAssertEqual(search.value as? String, "DDIA")
+            XCTAssertTrue(result.waitForExistence(timeout: 15))
+            XCTAssertTrue(result.label.contains("设计数据密集型应用"))
             XCTAssertFalse(app.buttons["recommendation.OL88800W"].exists)
             result.tap()
             XCTAssertTrue(app.staticTexts["recommendations.detail.title"].waitForExistence(timeout: 8))
             XCTAssertTrue(app.buttons["recommendations.detail.chapters"].exists)
             app.navigationBars.buttons.element(boundBy: 0).tap()
             XCTAssertTrue(app.buttons["recommendations.filter.ready"].isSelected)
-            XCTAssertEqual(search.value as? String, "SICP")
+            XCTAssertEqual(search.value as? String, "DDIA")
         }
     }
 
@@ -213,13 +262,14 @@ final class RecommendationLayoutUITests: XCTestCase {
         XCTAssertTrue(source.exists)
         XCTAssertTrue(source.label.contains("Hacker News"))
         screenshot("Booklist-source")
-        let featured = app.buttons["featuredRecommendation.OL3267304W"]
+        app.buttons["recommendations.filter.all"].tap()
+        let featured = app.buttons["featuredRecommendation.OL19293745W"]
         XCTAssertTrue(featured.waitForExistence(timeout: 15))
         featured.tap()
         let title = app.staticTexts["recommendations.detail.title"]
         XCTAssertTrue(title.waitForExistence(timeout: 8))
-        XCTAssertEqual(title.label, "计算机程序的构造和解释")
-        XCTAssertTrue(app.staticTexts["Hacker News 读者书单"].exists)
+        XCTAssertEqual(title.label, "设计数据密集型应用")
+        XCTAssertTrue(app.staticTexts["Hacker News 社区数据"].exists)
         let mentions = app.descendants(matching: .any)["recommendations.detail.mentions"].firstMatch
         XCTAssertNotNil(mentions.label.rangeOfCharacter(from: .decimalDigits))
         let synopsis = app.staticTexts["recommendations.detail.synopsis"]
@@ -239,6 +289,7 @@ final class RecommendationLayoutUITests: XCTestCase {
 
     func testBooksWithoutGuidesHaveDetailsDiscussionsAndRelatedBooks() {
         app.buttons["recommendations.layout.shelf"].tap()
+        app.buttons["recommendations.filter.all"].tap()
         let work = app.buttons["recommendation.OL1063267W"]
         XCTAssertTrue(work.waitForExistence(timeout: 8))
         work.tap()
@@ -267,13 +318,14 @@ final class RecommendationLayoutUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["recommendations.layout.shelf"].isSelected)
     }
+
     func testBookLinksShowDetailsAndSourceInTheSelectedAppLanguage() throws {
         guard #available(iOS 16.4, *) else { throw XCTSkip("URL opening requires iOS 16.4") }
         let url = try XCTUnwrap(URL(string: "lanread://recommendation/OL3267304W"))
         for (language, detailTitle, sourceText) in [
-            ("ja", "書籍の詳細", "推薦データ"),
-            ("ko", "책 상세 정보", "추천 데이터"),
-            ("hi", "किताब का विवरण", "सुझावों"),
+            ("ja", "書籍の詳細", "読者による推薦"),
+            ("ko", "책 상세 정보", "독자 토론"),
+            ("hi", "किताब का विवरण", "सुझाव"),
         ] {
             app.terminate()
             app.launchArguments = ["-app_language", language]

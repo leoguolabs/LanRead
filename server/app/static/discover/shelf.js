@@ -379,13 +379,36 @@ function guideLanguageNote(version) {
   return version.lang !== locale && !version.versions[locale]
     ? `<small>${t("guideFallback", { language: localizedLanguageName(version.lang) })}</small>` : "";
 }
+function freeGuideNotice(work, language) {
+  const policy = catalog.freeGuides;
+  const source = policy?.works[work];
+  if (!source) return "";
+  const notice = policy.messages[language] || policy.messages.en;
+  const share = source.license.includes("-SA ") ? `<p>${esc(notice.shareAlike)}</p>` : "";
+  return `<div class="guide-rights" lang="${esc(language)}" data-free-guide data-nosnippet>
+    <strong>${esc(notice.access)}</strong>
+    <p>${esc(notice.changes)} ${esc(source.credit)}</p>
+    <a href="${esc(source.sourceURL)}">${esc(source.title)}</a>
+    ${share}<p><a rel="license" href="${esc(source.licenseURL)}">${esc(source.license)}</a></p>
+  </div>`;
+}
+
+function overviewText(guide) {
+  const source = catalog.freeGuides?.works[guide.workID];
+  const end = guide.summary.lastIndexOf("\n\n");
+  if (source && end >= 0 && guide.summary.slice(end).includes(source.sourceURL)) {
+    return guide.summary.slice(0, end);
+  }
+  return guide.summary;
+}
+
 function guideRights(b, language, read, chapterTitle) {
   const email = "support@isla-reader.top";
   const page = new URL(link({ book: b.id, lang: language, read }), location.href);
   const subject = `${msg("guideRightsReport")} · ${title(b)}`.replace(/[\r\n]/g, " ");
   const body = [title(b), b.authors.join(", "), chapterTitle, page.href].filter(Boolean).join("\r\n");
   const mail = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return `<div class="guide-rights" data-nosnippet>
+  return `${freeGuideNotice(b.id, language)}<div class="guide-rights" data-nosnippet>
     <p>${t("guideRightsNotice")} ${t("guideRightsRequest")}</p>
     <a href="${esc(mail)}">${t("guideRightsReport")} · ${email}</a>
   </div>`;
@@ -431,7 +454,7 @@ function guideReader(b, guide, selection, p, saved = false) {
        ${chapter.keySentences.length ? `<section><h2>${t("keyPoints")}</h2>${bullets(chapter.keySentences)}</section>` : ""}
        ${chapter.keywords.length ? `<section><h2>${t("readerKeywords")}</h2><p lang="${lang}">${chapter.keywords.map(esc).join(" · ")}</p></section>` : ""}
        ${chapter.inspectionQuestions.length ? `<section><h2>${t("questions")}</h2>${bullets(chapter.inspectionQuestions)}</section>` : ""}`
-    : `<div class="reader-summary" lang="${lang}">${paragraphs(guide.summary)}</div>
+    : `<div class="reader-summary" lang="${lang}">${paragraphs(overviewText(guide))}</div>
        ${guide.keyPoints.length ? `<section><h2>${t("keyPoints")}</h2>${bullets(guide.keyPoints)}</section>` : ""}`;
   const tocItem = (target, name, current, language) =>
     `<li><a href="${href(target)}"${current ? ' aria-current="page"' : ""}><span lang="${language}">${esc(name)}</span></a></li>`;
@@ -1203,7 +1226,11 @@ async function render({ scroll = false } = {}) {
       const loadNotes = !catalog.guides[id] && !p.has("read");
       const noteRequest = loadNotes ? json("./reading-notes.json").catch(() => null) : null;
       const rankingRequest = catalog.guides[id] && p.has("read") ? null : loadRankings(ticket).catch(() => null);
-      [, notes] = await Promise.all([ensureWorks([id]), noteRequest, rankingRequest]);
+      // Keep reading available even if only the downloaded, attributed text survives offline.
+      const policy = catalog.guides[id] && !catalog.freeGuides
+        ? json("./locales/policies/free-guides.json").then((value) => { catalog.freeGuides = value; }).catch(() => {})
+        : null;
+      [, notes] = await Promise.all([ensureWorks([id]), noteRequest, rankingRequest, policy]);
     } else if (view === "ready") await ensureWorks(Object.keys(catalog.guides));
     else if (view === "shelf") await ensureWorks(Object.keys(profile.marks));
     else if (view === "shared") await ensureWorks((p.get("ids") || "").split(","));

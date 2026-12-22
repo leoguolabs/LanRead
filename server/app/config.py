@@ -70,7 +70,7 @@ class Settings(BaseSettings):
         validation_alias=AliasChoices("ISLA_NOTION_REDIRECT_URI", "NOTION_REDIRECT_URI"),
     )
     # SEO, site canonicalization, and privacy-friendly web analytics
-    site_base_url: str = "https://isla-reader.top"
+    site_base_url: str = "https://lanread.top"
     google_site_verification: Optional[str] = None
     plausible_domain: Optional[str] = None
     plausible_script_url: str = "https://plausible.io/js/script.outbound-links.js"

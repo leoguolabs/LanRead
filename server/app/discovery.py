@@ -27,7 +27,7 @@ from .weekly_schedule import weekly_lifespan
 from .discovery_api import ROOT, catalog, dataset, detail_shard, routes as native_routes
 
 DEFAULT_LANGUAGE = "zh-Hans"
-OFFICIAL_ORIGIN = "https://isla-reader.top"
+OFFICIAL_ORIGIN = "https://lanread.top"
 OFFICIAL_HOSTS = {"isla-reader.top", "www.isla-reader.top", "lanread.top", "www.lanread.top"}
 PUBLIC_HTML_CACHE = "public, max-age=3600, stale-while-revalidate=86400"
 SITEMAP_CACHE = "public, max-age=3600"
@@ -266,9 +266,9 @@ def localize_markup(markup, copy, official_base):
 
 def render_footer(language, official_base="", download=None):
     markup = localize_markup((ROOT / "site-footer.html").read_text(encoding="utf-8"), locales()[language], official_base)
-    markup = markup.replace('href="https://isla-reader.top/discover/?ui=zh-Hans" data-booklists-link',
+    markup = markup.replace('href="https://lanread.top/discover/?ui=zh-Hans" data-booklists-link',
                             f'href="{official_base}/discover/?ui={language}" data-booklists-link')
-    markup = markup.replace('src="https://isla-reader.top/discover/icon.png" data-site-icon',
+    markup = markup.replace('src="https://lanread.top/discover/icon.png" data-site-icon',
                             f'src="{official_base}/discover/icon.png" data-site-icon')
     markup = markup.replace('data-site-year>2026', f'data-site-year>{date.today().year}')
     if download:
@@ -440,6 +440,25 @@ def _render_book_cta(book_id: str, interface: str, seo: Dict[str, str]) -> str:
     )
 
 
+@lru_cache(maxsize=1)
+def free_guide_policy():
+    return json.loads((ROOT / "locales/policies/free-guides.json").read_bytes())
+
+
+def free_guide_notice(source, language):
+    messages = free_guide_policy()["messages"]
+    notice = messages.get(language, messages["en"])
+    share = f'<p>{escape(notice["shareAlike"])}</p>' if "-SA " in source["license"] else ""
+    return (
+        f'<div class="guide-rights" lang="{escape(language)}" data-free-guide data-nosnippet>'
+        f'<strong>{escape(notice["access"])}</strong>'
+        f'<p>{escape(notice["changes"])} {escape(source["credit"])}</p>'
+        f'<a href="{escape(source["sourceURL"])}">{escape(source["title"])}</a>'
+        f'{share}<p><a rel="license" href="{escape(source["licenseURL"])}">{escape(source["license"])}</a></p>'
+        '</div>'
+    )
+
+
 def book_page(book, params, interface, copy, books, origin):
     work = book["id"]
     seo = SEO_COPY.get(interface, SEO_COPY["en"])
@@ -451,6 +470,7 @@ def book_page(book, params, interface, copy, books, origin):
     context = _book_context(work)
     bibliography = context.get("bibliography", {})
     language, guide = edition_for(work, params.get("lang"), interface)
+    free_source = free_guide_policy()["works"].get(work) if guide else None
 
     note = None
     note_path = ROOT / "reading-notes.json"
@@ -469,7 +489,14 @@ def book_page(book, params, interface, copy, books, origin):
 
     if guide is not None:
         lang = escape(language, quote=True)
-        intro += f'<h2>{escape(copy["quickGuide"])}</h2><p lang="{lang}">{escape(guide["summary"])}</p>'
+        summary = guide["summary"]
+        if free_source:
+            text, separator, tail = summary.rpartition("\n\n")
+            if separator and free_source["sourceURL"] in tail:
+                summary = text
+        intro += f'<h2>{escape(copy["quickGuide"])}</h2><p lang="{lang}">{escape(summary)}</p>'
+        if free_source:
+            intro += free_guide_notice(free_source, language)
         key_points = guide.get("keyPoints") or []
         if key_points and "read" not in params:
             intro += f'<section class="guide-keypoints"><h3>{escape(seo["keypoints_heading"])}</h3><ul lang="{lang}">'
@@ -671,6 +698,18 @@ def book_page(book, params, interface, copy, books, origin):
             "inLanguage": interface,
             "mainEntity": faq_entities,
         })
+
+    if free_source:
+        if is_chapter_view:
+            ld_items[0]["isAccessibleForFree"] = True
+        else:
+            # Access applies to the guide, not the underlying book.
+            ld_items[0]["subjectOf"] = {
+                "@type": "Article",
+                "isAccessibleForFree": True,
+                "inLanguage": language,
+                "url": absolute_discover_url(origin, interface, book=work, lang=language, read="overview"),
+            }
 
     analytics_path = f"/discover/guide/{work}/ch/{params['read']}" if is_chapter_view else f"/discover/book/{work}"
     return {

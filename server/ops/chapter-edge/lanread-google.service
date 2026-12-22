@@ -1,0 +1,8 @@
+[Unit]
+Description=Update LanRead Google common crawler IP ranges
+After=network-online.target nginx.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/lanread-google-ranges
+TimeoutStartSec=60
