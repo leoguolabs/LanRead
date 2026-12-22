@@ -688,9 +688,9 @@ final class LibraryReaderJourneyTests: XCTestCase {
         if decline.waitForExistence(timeout: 3) { decline.tap() }
         openSampleMenu()
         tap(app.buttons["Highlights & Notes"])
-        let noteText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", String(note))).firstMatch
-        XCTAssertTrue(noteText.waitForExistence(timeout: 6))
-        let row = app.cells.containing(.staticText, identifier: noteText.label).firstMatch
+        // SwiftUI can expose the note as a button or static text depending on the OS.
+        let row = app.cells.containing(NSPredicate(format: "label == %@", String(note))).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 6))
         tap(row.buttons["Share Note"])
         XCTAssertTrue(app.navigationBars["Share Preview"].waitForExistence(timeout: 10))
         tap(app.buttons["Share Image"])

@@ -6,6 +6,7 @@
 # Usage:
 #   ./scripts/preflight-app-review.sh
 #   ./scripts/preflight-app-review.sh --full
+#   ./scripts/preflight-app-review.sh --app=/path/to/LanRead.app
 ################################################################################
 
 set -euo pipefail
@@ -21,21 +22,26 @@ PROJECT_DIR="$( cd "$SCRIPT_DIR/.." && pwd )"
 cd "$PROJECT_DIR"
 
 FULL_MODE=false
+RELEASE_APP=""
 
 for arg in "$@"; do
     case "$arg" in
         --full)
             FULL_MODE=true
             ;;
+        --app=?*)
+            RELEASE_APP=${arg#--app=}
+            ;;
         -h|--help)
-            echo "Usage: ./scripts/preflight-app-review.sh [--full]"
+            echo "Usage: ./scripts/preflight-app-review.sh [--full] [--app=PATH]"
             echo "  default : static preflight checks only"
             echo "  --full  : include localization/epub checks + xcodebuild test"
+            echo "  --app   : check an existing Release .app bundle"
             exit 0
             ;;
         *)
             echo "Unknown argument: $arg"
-            echo "Usage: ./scripts/preflight-app-review.sh [--full]"
+            echo "Usage: ./scripts/preflight-app-review.sh [--full] [--app=PATH]"
             exit 1
             ;;
     esac
@@ -69,9 +75,9 @@ has_pattern() {
     local pattern="$1"
     shift
     if command -v rg >/dev/null 2>&1; then
-        rg -n --hidden --glob '!**/.git/**' "$pattern" "$@" >/dev/null 2>&1
+        rg -n --hidden --glob '!**/.git/**' --glob '!**/docs/**' "$pattern" "$@" >/dev/null 2>&1
     else
-        grep -R -n -E --exclude-dir=.git "$pattern" "$@" >/dev/null 2>&1
+        grep -R -n -E --exclude-dir=.git --exclude-dir=docs "$pattern" "$@" >/dev/null 2>&1
     fi
 }
 
@@ -232,7 +238,7 @@ section "6) Account deletion (conditional)"
 has_account_creation=false
 has_account_deletion=false
 
-if has_pattern "create account|sign up|signup|register|注册账号|创建账号|アカウント作成|회원가입" "Isla Reader"; then
+if has_pattern "create account|sign up|signup|(^|[^[:alnum:]_])[Rr]egister([^[:alnum:]_]|$)|registerAccount|registerUser|注册账号|创建账号|アカウント作成|회원가입" "Isla Reader"; then
     has_account_creation=true
 fi
 
@@ -286,15 +292,30 @@ else
     pass "No unresolved placeholders in source Info.plist"
 fi
 
-release_app_plist="build/Build/Products/Release-iphonesimulator/LanRead.app/Info.plist"
-if [ -f "$release_app_plist" ]; then
-    if has_pattern '\$\([A-Za-z0-9_]+\)' "$release_app_plist"; then
+release_app="${RELEASE_APP:-build/Build/Products/Release-iphonesimulator/LanRead.app}"
+if [ -f "$release_app/Info.plist" ]; then
+    # Binary plists must be decoded before checking for unresolved variables.
+    if ! release_info=$(plutil -convert xml1 -o - "$release_app/Info.plist"); then
+        fail "Release app Info.plist could not be read"
+    elif [[ "$release_info" == *'$('* ]]; then
         fail "Release app Info.plist still contains unresolved placeholders"
     else
         pass "Release app Info.plist has no unresolved placeholders"
     fi
+    if plutil -lint "$release_app/PrivacyInfo.xcprivacy" >/dev/null 2>&1; then
+        pass "Release app includes a readable privacy manifest"
+    else
+        fail "Release app privacy manifest is missing or malformed"
+    fi
+    if compgen -G "$release_app/*.md" >/dev/null || compgen -G "$release_app/LanReadIcon*.png" >/dev/null; then
+        fail "Release app includes internal documentation or source icons"
+    else
+        pass "Internal documentation and source icons excluded"
+    fi
+elif [ -n "$RELEASE_APP" ]; then
+    fail "Specified Release app is missing Info.plist"
 else
-    warn "Release app Info.plist not found (skip built artifact placeholder check)"
+    warn "Release app Info.plist not found (skip built artifact check)"
 fi
 
 if [ "$FULL_MODE" = true ]; then
