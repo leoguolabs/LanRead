@@ -32,6 +32,131 @@ final class RecommendationLayoutUITests: XCTestCase {
         add(attachment)
     }
 
+    func testFullscreenMapKeepsZoomAndSelectionAcrossDetailsAndRotation() throws {
+        app.buttons["recommendations.map"].tap()
+        let enter = app.buttons["bookMap.fullscreen"]
+        let exit = app.buttons["bookMap.exitFullscreen"]
+        let sky = app.descendants(matching: .any)["bookMap.sky"].firstMatch
+        let search = app.textFields["bookMap.search"]
+        XCTAssertTrue(enter.waitForExistence(timeout: 45))
+        screenshot("Map-inline")
+        let embeddedHeight = sky.frame.height
+        app.buttons["bookMap.mapZoomIn"].tap()
+        let zoom = try XCTUnwrap(sky.value as? String)
+        enter.tap()
+        XCTAssertTrue(exit.waitForExistence(timeout: 5))
+        XCTAssertFalse(search.exists)
+        XCTAssertFalse(app.tabBars.firstMatch.isHittable)
+        XCTAssertEqual(sky.value as? String, zoom)
+        XCTAssertEqual(sky.frame.width, app.frame.width, accuracy: 2)
+        XCTAssertEqual(sky.frame.height, app.frame.height, accuracy: 2)
+        app.buttons["bookMap.mapReset"].tap()
+        screenshot("Map-fullscreen")
+        let portraitSize = app.frame.size
+        func rotate(_ orientation: UIDeviceOrientation, to size: CGSize) {
+            XCUIDevice.shared.orientation = orientation
+            let resized = NSPredicate { _, _ in
+                let frame = sky.frame
+                return abs(frame.width - size.width) < 2 && abs(frame.height - size.height) < 2
+            }
+            let settled = XCTNSPredicateExpectation(predicate: resized, object: sky)
+            XCTAssertEqual(XCTWaiter.wait(for: [settled], timeout: 8), .completed)
+        }
+        rotate(.landscapeLeft, to: CGSize(width: portraitSize.height, height: portraitSize.width))
+        screenshot("Map-landscape")
+        rotate(.portrait, to: portraitSize)
+        app.buttons["bookMap.mapZoomIn"].tap()
+        sky.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+            .press(forDuration: 0.1, thenDragTo: sky.coordinate(withNormalizedOffset: CGVector(dx: 0.65, dy: 0.65)))
+        screenshot("Map-panned")
+        exit.tap()
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCTAssertEqual(sky.value as? String, zoom)
+        XCTAssertEqual(sky.frame.height, embeddedHeight, accuracy: 2)
+        screenshot("Map-panned-inline")
+        search.tap()
+        search.typeText("SICP")
+        let result = app.buttons["bookMap.focus.OL3267304W"]
+        XCTAssertTrue(result.waitForExistence(timeout: 6))
+        result.tap()
+        let detail = app.buttons["bookMap.detail.OL3267304W"]
+        XCTAssertTrue(detail.waitForExistence(timeout: 6))
+        enter.tap()
+        XCTAssertTrue(exit.waitForExistence(timeout: 5))
+        XCTAssertFalse(detail.exists)
+        screenshot("Map-fullscreen-focused")
+        sky.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let title = app.staticTexts["recommendations.detail.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 8))
+        XCTAssertEqual(title.label, "计算机程序的构造和解释")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(exit.waitForExistence(timeout: 5))
+        exit.tap()
+        XCTAssertTrue(detail.waitForExistence(timeout: 5))
+        XCTAssertTrue(search.isHittable)
+        XCTAssertTrue(app.tabBars.firstMatch.isHittable)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["recommendations.map"].waitForExistence(timeout: 6))
+    }
+
+    func testMapSearchConnectionsDetailsAndReturn() throws {
+        app.buttons["recommendations.map"].tap()
+        let stats = app.staticTexts["bookMap.stats"]
+        XCTAssertTrue(stats.waitForExistence(timeout: 45))
+        let full = stats.label
+        XCTAssertTrue(full.contains("15,719") && full.contains("20,371"), full)
+        screenshot("Map-overview")
+        let sky = app.descendants(matching: .any)["bookMap.sky"].firstMatch
+        let originalZoom = try XCTUnwrap(sky.value as? String)
+        app.buttons["bookMap.mapZoomIn"].tap()
+        XCTAssertNotEqual(sky.value as? String, originalZoom)
+        app.buttons["bookMap.mapReset"].tap()
+        XCTAssertEqual(sky.value as? String, originalZoom)
+        app.buttons["bookMap.topics"].tap()
+        app.buttons["编程与技术"].tap()
+        XCTAssertNotEqual(stats.label, full)
+        let search = app.textFields["bookMap.search"]
+        search.tap()
+        search.typeText("Wanda June")
+        let distant = app.buttons["bookMap.focus.OL98467W"]
+        XCTAssertTrue(distant.waitForExistence(timeout: 6))
+        distant.tap()
+        XCTAssertTrue(app.buttons["bookMap.detail.OL98467W"].waitForExistence(timeout: 6))
+        XCTAssertNotEqual(sky.value as? String, originalZoom)
+        search.tap()
+        search.typeText("SICP")
+        let result = app.buttons["bookMap.focus.OL3267304W"]
+        XCTAssertTrue(result.waitForExistence(timeout: 6))
+        result.tap()
+        XCTAssertTrue(app.buttons["bookMap.detail.OL3267304W"].waitForExistence(timeout: 8))
+        XCTAssertEqual(stats.label, full)
+        XCTAssertNotEqual(sky.value as? String, originalZoom)
+        screenshot("Map-SICP")
+        XCTAssertTrue(sky.exists)
+        sky.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        let focusedTitle = app.staticTexts["recommendations.detail.title"]
+        XCTAssertTrue(focusedTitle.waitForExistence(timeout: 8))
+        XCTAssertEqual(focusedTitle.label, "计算机程序的构造和解释")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["bookMap.detail.OL3267304W"].waitForExistence(timeout: 8))
+        let neighbor = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "bookMap.focus.")).firstMatch
+        let id = String(neighbor.identifier.dropFirst("bookMap.focus.".count))
+        neighbor.tap()
+        let detail = app.buttons["bookMap.detail." + id]
+        XCTAssertTrue(detail.waitForExistence(timeout: 8))
+        let name = detail.label
+        detail.tap()
+        let title = app.staticTexts["recommendations.detail.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 8))
+        XCTAssertTrue(name.contains(title.label))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(detail.waitForExistence(timeout: 8))
+        app.buttons["bookMap.reset"].tap()
+        XCTAssertEqual(stats.label, full)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["recommendations.filter.all"].isSelected)
+    }
+
     func testShelfAndListArrangeTheSameWorksAndRememberTheChoice() {
         let shelf = app.buttons["recommendations.layout.shelf"]
         let list = app.buttons["recommendations.layout.list"]

@@ -25,6 +25,7 @@ TOOLS = ROOT.parents[3] / "recommendations/scripts"
 sys.path.insert(0, str(TOOLS))
 import guide  # noqa: E402
 from build_book_context import valid_isbn  # noqa: E402
+from build_book_map import build_map  # noqa: E402
 
 
 @pytest.mark.parametrize("load", [catalog, search_index])
@@ -221,6 +222,24 @@ def test_interface_language_reaches_html_feeds_and_reading_without_changing_an_e
         channel = ElementTree.fromstring(client.get(f"/feed{suffix}.xml").content).find("channel")
         assert channel.findtext("language") == language
         assert brand in channel.findtext("title")
+
+
+def test_map_includes_every_work_and_only_real_discussion_links():
+    data = ROOT / "data"
+    books = json.loads((data / "books.json").read_bytes())
+    related = json.loads((data / "co-index.json").read_bytes())
+    layout = json.loads((data / "map.json").read_bytes())
+    assert layout == build_map(books, related)
+    nodes = layout["nodes"]
+    ids = {book["id"] for book in books}
+    assert len(nodes) == len(ids) == len({(x, y) for _, x, y, _ in nodes})
+    assert {node[0] for node in nodes} == ids
+    assert {node[3] for node in nodes} == {1, 2, 4, 8}
+    assert all(0 < x < 1000 and 0 < y < 1000 for _, x, y, _ in nodes)
+    expected = {frozenset((a, b)) for a in related for b in related[a] if a in ids and b in ids and a != b}
+    actual = {frozenset((nodes[a][0], nodes[b][0])) for a, b in layout["edges"]}
+    assert actual == expected
+    assert len(actual) == len(layout["edges"])
 
 
 def test_book_metadata_and_discussion_shards_cover_the_catalog():

@@ -9,6 +9,7 @@ import {
   computeZoomAt,
   computePinch,
   mountMap,
+  findStars,
 } from "../../server/app/static/discover/book-map.js";
 
 test("zoom math preserves focal point and respects zoom limits", () => {
@@ -186,7 +187,7 @@ function createMockCanvas() {
   return canvas;
 }
 
-function setupMapHarness({ fullscreen = false } = {}) {
+function setupMapHarness({ fullscreen = false, focusIndex = null, layered = false } = {}) {
   const prev = {
     document: globalThis.document,
     window: globalThis.window,
@@ -287,6 +288,10 @@ function setupMapHarness({ fullscreen = false } = {}) {
     { book: { id: "A", recommendations: 300, authors: ["Author A"] }, x: 0, y: 0, group: "tech", label: "Book A", href: "?view=map&focus=A", neighbors: [] },
     { book: { id: "B", recommendations: 100, authors: ["Author B"] }, x: 100, y: 100, group: "science", label: "Book B", href: "?view=map&focus=B", neighbors: [] },
   ];
+  if (layered) {
+    Object.assign(stars[0], { x: 510, y: 485, minZoom: 1 });
+    Object.assign(stars[1], { x: 540, y: 520, minZoom: 8 });
+  }
   stars[0].neighbors.push(stars[1]);
   stars[1].neighbors.push(stars[0]);
 
@@ -296,7 +301,7 @@ function setupMapHarness({ fullscreen = false } = {}) {
     stars,
     edges: [[stars[0], stars[1]]],
     searchStars: stars,
-    focus: null,
+    focus: stars[focusIndex] ?? null,
     group: "",
     normalized: (s) => s.toLowerCase(),
     go: (href) => navigated.push(href),
@@ -418,4 +423,39 @@ test("mountMap supports fullscreen toggle, Escape/F shortcuts, and cleans up lis
   // Global listeners removed after dispose.
   assert.equal(h.mockDocument.listenerCount("keydown"), 0);
   assert.equal(h.mockDocument.listenerCount("fullscreenchange"), 0);
+});
+
+test("deep stars stay hidden until zoomed in and can be located directly", () => {
+  const overview = setupMapHarness({ layered: true });
+  try {
+    assert.equal(overview.stars[1].px, undefined);
+    for (let i = 0; i < 6; i++) overview.zoomBox.dispatch("click", { target: overview.zoomInBtn });
+    assert.ok(overview.stars[1].px > 400);
+    overview.zoomBox.dispatch("click", { target: overview.resetBtn });
+    assert.ok(!overview.labels.children.some((label) => label.textContent === "Book B"));
+  } finally {
+    overview.cleanup();
+  }
+  const focused = setupMapHarness({ layered: true, focusIndex: 1 });
+  try {
+    const [a, b] = focused.stars;
+    assert.ok(Math.abs(b.px - 400) < 1e-6);
+    assert.ok(Math.abs(b.py - 250) < 1e-6);
+    assert.ok(Math.abs(a.px - (400 - 0.03 * 800 * 8)) < 1e-6);
+    focused.zoomBox.dispatch("click", { target: focused.zoomOutBtn });
+    assert.ok(Math.abs(b.px - 400) < 1e-6);
+    assert.ok(Math.abs(b.py - 250) < 1e-6);
+  } finally {
+    focused.cleanup();
+  }
+});
+
+test("finder ranks exact titles across all levels and accepts multi-word queries", () => {
+  const stars = [
+    { book: { title: "The Bible Code", search: "the bible code" } },
+    { book: { title: "Bible", zh: "圣经", search: "bible 圣经 shengjing" }, minZoom: 8 },
+  ];
+  const normalize = (text) => (text || "").toLowerCase();
+  assert.equal(findStars(stars, "bible", normalize)[0], stars[1]);
+  assert.deepEqual(findStars(stars, "shengjing bible", normalize), [stars[1]]);
 });

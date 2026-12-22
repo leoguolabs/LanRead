@@ -12,14 +12,30 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     let readers: Int
     let recommendations: Int
     let year: Int?
-    let guides: [String: String]
-    let hasSiteCover: Bool
+    private var guideVersions: [String: String]?
+    private var siteCover: Bool?
+    var guides: [String: String] { guideVersions ?? [:] }
+    var hasSiteCover: Bool { siteCover == true }
     let cover: Int?
     let openLibraryCover: Int?
     let coverArtwork: RecommendationCoverArtwork?
     let subtitle: String?
     let mentions: Int?
     let score: Int?
+    let aliases: [String]?
+
+    private enum CodingKeys: String, CodingKey {
+        case id, title, zh, authors, topics, readers, recommendations, year, cover, openLibraryCover
+        case coverArtwork, subtitle, mentions, score, aliases
+        case guideVersions = "guides"
+        case siteCover = "hasSiteCover"
+    }
+
+    // Static Discover datasets publish guide and cover availability separately.
+    mutating func apply(_ assets: DiscoveryAssets) {
+        guideVersions = assets.guides[id]
+        siteCover = assets.covers.contains(id)
+    }
 
     var remoteCoverURLs: [URL] {
         if let image = coverArtwork?.image, image.scheme == "https" { return [image] }

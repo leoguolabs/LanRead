@@ -150,6 +150,14 @@ uv run --frozen uvicorn app.discovery:site --host 127.0.0.1 --port 8762
 
 在仓库根目录运行 `python3 recommendations/scripts/package_site.py` 即可生成可独立解压运行的 `build/LanRead-Discover.tar.gz`。包内含网站、发布工具和逐文件校验清单。
 
+从「推荐」页或书籍详情可打开「书籍星图」。点星图右上角的双箭头切换全屏。全屏下可拖动、缩放、点选星点，再点中心星点打开书籍详情。退出全屏会保留选中的书和当前视野。
+
+网页和 App 共用 `data/map.json`。全图包含 `data/books.json` 中的所有作品，按首个主题分区。每本书的位置固定。总览优先显示推荐人数较多的书，放大到 2、4、8 倍会逐级显示更多星点，8 倍起可看到视野内的所有书，最大可放大到 16 倍。顶部统计对应整张图或所选主题，缩放时保持不变。
+
+在星图里输入书名、作者、别名或已收录的拼音，可以跨主题搜索全库。选中结果后，星图会回到全库视图，放大到 8 倍并将这本书居中。选中的书和与它相连的书会在缩小时保留。关联列表包含视野外的书。连线取自 `data/co-index.json` 的共同讨论记录，双向记录合并为一条线。没有记录的书也可定位。
+
+`build_catalog.py` 会自动生成星图。只更新坐标和连线时，在仓库根目录运行 `python3 recommendations/scripts/build_book_map.py`。每个节点按顺序保存作品编号、横坐标、纵坐标和显示所需的最低缩放倍数，连线用两个节点的数组下标表示。Xcode 构建时用 `scripts/build-book-map-index.py` 核对全库作品编号并打包星图和搜索索引。App 优先使用线上星图。线上 `data/catalog.json` 的校验值和星图作品编号集合都匹配时复用内置书目，否则下载新书目。若旧服务器只提供部分星图且书目校验值匹配，App 使用内置全图。
+
 App 通过 LanRead 服务的 `/discover/api/v1/` 浏览书单。列表接口 `books` 支持 `q`、`ready`、`offset` 和 `limit`，默认每页 60 本。`books/{作品编号}` 返回这本书的简介、讨论和相关书目。浏览数据和网络封面仅保存在内存。只有选择概览或章节阅读时，App 才通过 `guides/{SHA-256}` 获取导读，校验后存入书库。读者可以从书库离线打开已保存的导读，继续阅读和做笔记。为 App 提供接口需运行 Python 服务。若另用域名托管独立站，在 Xcode 的 `LANREAD_DISCOVERY_SITE_URL` 构建设置中填入该站的 HTTPS 根地址。站点域名也用于 RSS 和站点地图，重建时通过 `build_catalog.py --base-url` 指定。书页的「在 LanRead 中阅读」使用已注册的 `lanread://recommendation/` 链接，可携带语言和当前章节。未安装 App 的读者可以直接在网页读完。
 
 ## 制作一本书的导读

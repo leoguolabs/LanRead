@@ -37,7 +37,14 @@ struct RecommendationsView: View {
     private var loading: Bool { requestID != nil }
     @State private var openRequest: OpenRequest?
     @State private var guideTask: Task<Void, Never>?
-    @State private var path: [RecommendedBook] = []
+    @State private var map: BookMap?
+
+    private enum Destination: Hashable {
+        case detail(RecommendedBook)
+        case map(RecommendedBook?)
+    }
+
+    @State private var path: [Destination] = []
     @State private var errorMessage: String?
 
     private enum CatalogLayout: String { case shelf, list }
@@ -86,15 +93,20 @@ struct RecommendationsView: View {
             .lanReadPage()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar(sizeClass == .compact ? .hidden : .automatic, for: .navigationBar)
-            .navigationDestination(for: RecommendedBook.self) { item in
-                RecommendationDetailView(item: item, language: settings.language,
-                    openingOverview: openRequest?.book.id == item.id ? openRequest?.showOverview : nil,
-                    openGuide: { book, language, overview in
-                        readGuide(book, language: language, chapterIndex: overview ? nil : 0, showOverview: overview)
-                    }, showBook: showDetails)
-                    .onDisappear {
-                        if openRequest?.book.id == item.id { cancelGuide() }
-                    }
+            .navigationDestination(for: Destination.self) { destination in
+                switch destination {
+                case let .detail(item):
+                    RecommendationDetailView(item: item, language: settings.language,
+                        openingOverview: openRequest?.book.id == item.id ? openRequest?.showOverview : nil,
+                        openGuide: { book, language, overview in
+                            readGuide(book, language: language, chapterIndex: overview ? nil : 0, showOverview: overview)
+                        }, showBook: showDetails, showMap: { path.append(.map($0)) })
+                        .onDisappear {
+                            if openRequest?.book.id == item.id { cancelGuide() }
+                        }
+                case let .map(focus):
+                    BookMapView(map: $map, initialFocus: focus, language: settings.language, showBook: showDetails)
+                }
             }
         }
         .task(id: filtersForRequest) {
@@ -146,13 +158,28 @@ struct RecommendationsView: View {
         }
     }
 
+    private var copy: BooklistCopy { BooklistCopy(language: settings.language) }
+
     private var masthead: some View {
         VStack(alignment: .leading, spacing: 3) {
-            Text("recommendations.booklists")
-                .font(.system(.largeTitle, design: .serif, weight: .semibold))
-                .foregroundStyle(LanReadColors.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text(verbatim: BooklistCopy(language: settings.language)["homeSource"])
+            HStack {
+                Text("recommendations.booklists")
+                    .font(.system(.largeTitle, design: .serif, weight: .semibold))
+                    .foregroundStyle(LanReadColors.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 0)
+                Button {
+                    searchFocused = false
+                    path.append(.map(nil))
+                } label: {
+                    Label(copy["view.map"], systemImage: "sparkles")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(LanReadColors.accent)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier("recommendations.map")
+            }
+            Text(verbatim: copy["homeSource"])
                 .font(.footnote).foregroundStyle(LanReadColors.secondary)
                 .accessibilityIdentifier("recommendations.source")
         }
@@ -322,7 +349,8 @@ struct RecommendationsView: View {
 
     private func showDetails(_ item: RecommendedBook) {
         searchFocused = false
-        if path.last?.id != item.id { path.append(item) }
+        if case let .detail(current) = path.last, current.id == item.id { return }
+        path.append(.detail(item))
     }
 
     @MainActor

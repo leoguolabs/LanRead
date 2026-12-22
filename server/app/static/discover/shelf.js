@@ -743,10 +743,14 @@ async function bookDetail(b, p, note, rankingRows) {
     <div class="book-identity"><div class="book-titles"><h1>${esc(title(b))}</h1>
       ${title(b) !== b.title ? `<p class="catalog-title">${esc(b.title)}</p>` : ""}
       <p class="book-subtitle">${esc(subtitle)}</p></div>
-      <dl class="book-facts" id="work-facts">${bookFacts(b, bibliography)}</dl></div>
+      <dl class="book-facts" id="work-facts">${bookFacts(b, bibliography)}</dl>
+      <a class="primary book-map-link" href="${mapLink(b.id)}">
+        <span aria-hidden="true">✦</span>${t("view.map")}<span aria-hidden="true">→</span>
+      </a>
+    </div>
     </header>
     <div class="shelf-strip"><div class="shelf-controls">${readingControls(b)}</div>
-    <div class="share-tools"><a href="${mapLink(b.id)}">${t("view.map")} →</a>
+    <div class="share-tools">
       ${button(msg("copyLink"), "share-book")}${button(msg("saveCard"), "share-card")}</div></div>
     ${bookSynopsis(b, bibliography, note)}
     ${version ? `<section class="panel"><h2>${t("guidesHeading")}</h2><div class="actions">${read}</div>
@@ -997,13 +1001,16 @@ function mapPanel(star) {
 }
 
 async function mapView(p) {
-  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=2")]);
+  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=3")]);
   const groups = Object.keys(mapGroups);
-  function mapStar([id, x, y]) {
+  function mapStar([id, x, y, minZoom]) {
     const book = catalog.byID.get(id);
     if (!book) return null;
     const group = groups.find((key) => mapGroups[key].includes(book.topics[0])) || "humanities";
-    return { book, x, y, group, label: title(book), href: mapLink(id), neighbors: [] };
+    return {
+      book, x, y, group, minZoom: data.version === 2 ? minZoom : 1,
+      label: title(book), get href() { return mapLink(id); }, neighbors: [],
+    };
   }
   const nodes = data.nodes.map(mapStar);
   const byRecommendations = (a, b) => b.book.recommendations - a.book.recommendations;
@@ -1018,7 +1025,8 @@ async function mapView(p) {
   }
   const focusID = p.get("focus");
   let focus = stars.find((star) => star.book.id === focusID);
-  // The overview is curated. Build a local neighborhood for other catalog books.
+  // Archived titles can still be opened from old detail links.
+  const local = !focus && !!focusID;
   if (!focus && focusID) {
     await ensureWorks([focusID]);
     focus = mapStar([focusID, 0, 0]);
@@ -1037,12 +1045,12 @@ async function mapView(p) {
   let shown = stars;
   if (focus) {
     focus.neighbors.sort(byRecommendations);
-    shown = [focus, ...focus.neighbors];
+    if (local) shown = [focus, ...focus.neighbors];
   } else if (group) {
     shown = stars.filter((star) => star.group === group);
   }
-  const visible = new Set(shown);
-  const lines = edges.filter(([a, b]) => visible.has(a) && visible.has(b));
+  const lines = shown === stars ? edges : edges.filter(([a, b]) =>
+    local ? a === focus : a.group === group && b.group === group);
   const all = link({ view: "map" });
   const legend = ["", ...groups].map((key) => {
     const active = !focus && key === group;
@@ -1107,6 +1115,7 @@ async function mapView(p) {
       stars: shown,
       edges: lines,
       searchStars: stars,
+      local,
       focus,
       group,
       normalized,

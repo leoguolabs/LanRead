@@ -7,6 +7,8 @@ from urllib.request import urlopen
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+from build_book_map import build_map
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT.parent / "server/app/static/discover"
 SOURCE = "https://hackerbooks.qiaomu.ai/data/"
@@ -160,7 +162,10 @@ def main():
         write_json(out / "records" / f"{number:02d}.json", records)
     write_json(out / "catalog.json", {"version": 1, "date": meta["generated"], "count": len(catalog),
                "mentions": meta["n_mentions"], "topics": topics, "lastYear": meta["last_year"]})
-    for name in ("co-index", "trends", "topic-years", "map"):
+    related = load("co-index")
+    write_json(out / "co-index.json", related)
+    write_json(out / "map.json", build_map(catalog, related))
+    for name in ("trends", "topic-years"):
         write_json(out / (name + ".json"), load(name))
     paths = {slug: {level: [b["id"] for b in group] for level, group in tiers.items()}
              for slug, tiers in load("paths").items()}

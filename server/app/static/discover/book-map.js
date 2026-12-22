@@ -1,5 +1,5 @@
 export const MIN_ZOOM = 0.6;
-export const MAX_ZOOM = 8;
+export const MAX_ZOOM = 16;
 
 const ATLAS_TICKS = Array.from({ length: 360 }, (_, degree) => {
   const rad = degree * Math.PI / 180;
@@ -73,20 +73,14 @@ function setupFinder(page, { searchStars, normalized, searchLink, go }) {
     input.setAttribute("aria-expanded", "false");
     select(-1);
   }
-  function show() {
-    const query = normalized(input.value);
-    const words = query.split(/\s+/);
-    matches = searchStars.filter(({ book }) => words.every((word) => book.search.includes(word)));
-    if (query) {
-      const exact = ({ book, label }) => normalized(label) === query || normalized(book.title) === query;
-      matches.sort((a, b) => Number(exact(b)) - Number(exact(a)));
-    }
-    list.replaceChildren(...matches.map((star, i) => {
+  function appendResults() {
+    const start = list.children.length;
+    for (const star of matches.slice(start, start + 32)) {
       const option = document.createElement("a");
       option.href = star.href;
       option.setAttribute("role", "option");
       option.tabIndex = -1;
-      option.id = "map-option-" + i;
+      option.id = "map-option-" + list.children.length;
       const dot = document.createElement("i");
       dot.className = "map-dot";
       dot.dataset.group = star.group;
@@ -95,8 +89,17 @@ function setupFinder(page, { searchStars, normalized, searchLink, go }) {
       const author = document.createElement("small");
       author.textContent = star.book.authors.join(" · ");
       option.append(dot, label, author);
-      return option;
-    }));
+      list.append(option);
+    }
+  }
+  list.addEventListener("scroll", () => {
+    if (list.scrollTop + list.clientHeight >= list.scrollHeight - 80) appendResults();
+  });
+  function show() {
+    const query = normalized(input.value);
+    matches = query ? findStars(searchStars, query, normalized) : searchStars;
+    list.replaceChildren();
+    appendResults();
     list.scrollTop = 0;
     popup.querySelector("p").hidden = !!matches.length;
     finder.querySelector(".map-global").href = searchLink(input.value.trim());
@@ -121,6 +124,7 @@ function setupFinder(page, { searchStars, normalized, searchLink, go }) {
       if (popup.hidden) show();
       if (matches.length) {
         const next = event.key === "ArrowDown" ? selected + 1 : selected - 1;
+        if (next >= list.children.length) appendResults();
         select(Math.max(0, Math.min(next, matches.length - 1)));
       }
     }
@@ -130,55 +134,48 @@ function setupFinder(page, { searchStars, normalized, searchLink, go }) {
   });
 }
 
-// Blend the original coordinates with their percentile to spread dense clusters
-// without letting a few outliers squeeze most of the books into one corner.
-function layoutMap(stars, width, height) {
-  for (const axis of ["x", "y"]) {
-    const sorted = [...stars].sort((a, b) => a[axis] - b[axis]);
-    const min = sorted[0][axis], range = sorted.at(-1)[axis] - min || 1;
-    sorted.forEach((star, i) => {
-      const ratio = (star[axis] - min) / range;
-      const position = 0.37 * ratio + 0.63 * i / Math.max(1, stars.length - 1);
-      if (axis === "x") star.left = 25 + position * (width - 50);
-      else star.top = 30 + position * (height - 94);
-    });
+export function findStars(stars, query, normalized) {
+  const words = query.split(/\s+/);
+  const exact = [], partial = [];
+  for (const star of stars) {
+    const { book } = star;
+    if (!words.every((word) => book.search.includes(word))) continue;
+    if (normalized(book.title) === query || normalized(book.zh) === query) exact.push(star);
+    else partial.push(star);
   }
+  return exact.concat(partial);
+}
 
-  // Separate adjacent stars just enough to keep both selectable.
-  const gap = Math.min(18, Math.sqrt(width * height / stars.length) * 0.59);
-  const sorted = [...stars];
-  for (let pass = 0; pass < 8; pass++) {
-    sorted.sort((a, b) => a.left - b.left);
-    for (let i = 0; i < sorted.length; i++) {
-      const a = sorted[i];
-      for (let j = i + 1; j < sorted.length; j++) {
-        const b = sorted[j];
-        const dx = b.left - a.left, dy = b.top - a.top;
-        if (dx > gap) break;
-        if (Math.abs(dy) > gap) continue;
-        const distance = Math.hypot(dx, dy);
-        if (!distance || distance >= gap) continue;
-        const shift = (gap - distance) / (2 * distance);
-        a.left -= dx * shift;
-        a.top -= dy * shift;
-        b.left += dx * shift;
-        b.top += dy * shift;
-      }
+// The full map uses the same stable coordinates as the app. Fit a filtered
+// sector to the viewport without changing the order of its stars.
+function layoutMap(stars, group) {
+  let minX = 0, maxX = 1000, minY = 0, maxY = 1000;
+  if (group) {
+    minX = minY = 1000;
+    maxX = maxY = 0;
+    for (const { x, y } of stars) {
+      minX = Math.min(minX, x);
+      minY = Math.min(minY, y);
+      maxX = Math.max(maxX, x);
+      maxY = Math.max(maxY, y);
     }
+  }
+  for (const star of stars) {
+    star.left = group ? 0.05 + 0.9 * (star.x - minX) / (maxX - minX || 1) : star.x / 1000;
+    star.top = group ? 0.05 + 0.9 * (star.y - minY) / (maxY - minY || 1) : star.y / 1000;
   }
 }
 
-function layoutFocus(star, width, height) {
-  star.left = width / 2;
-  star.top = height / 2;
+function layoutFocus(star) {
+  star.left = star.top = 0.5;
   const neighbors = [...star.neighbors].sort((a, b) =>
     Math.atan2(a.y - star.y, a.x - star.x) - Math.atan2(b.y - star.y, b.x - star.x));
   neighbors.forEach((other, i) => {
     // Preserve the order around the book while staggering adjacent titles.
     const angle = (i + 0.35) * Math.PI * 2 / neighbors.length;
     const radius = neighbors.length > 6 ? 0.77 + 0.22 * Math.sin(i * 2.4) : 0.73;
-    other.left = star.left + Math.cos(angle) * radius * (star.left - 35);
-    other.top = star.top + Math.sin(angle) * radius * (star.top - 55);
+    other.left = star.left + Math.cos(angle) * radius * 0.45;
+    other.top = star.top + Math.sin(angle) * radius * 0.4;
   });
 }
 
@@ -254,13 +251,13 @@ function placeLabels(layer, measure, visible, { focus, width, height, group, det
   const limit = compact ? 112 : 210;
   if (font) measure.font = font;
   for (const star of visible) {
-    if (occupied.length >= maxLabels && !focus) break;
+    if (occupied.length >= maxLabels) break;
     const { px, py, radius } = star;
-    if (!focus && occupied.some((box) =>
+    if (star !== focus && occupied.some((box) =>
       Math.abs(px - box.star.px) < width / 7 && Math.abs(py - box.star.py) < height / 5.8)) continue;
     const text = star.label.split("——")[0];
     const measured = Math.ceil(measure.measureText(text).width) + 8;
-    if (measured > limit && !focus) continue;
+    if (measured > limit && star !== focus && occupied.length) continue;
     const w = Math.min(limit, measured);
     const offset = radius + (star === focus ? 16 : 7);
     const positions = [
@@ -274,8 +271,8 @@ function placeLabels(layer, measure, visible, { focus, width, height, group, det
       !(x + w > width - 64 && y < 60) &&
       !(x + w > width - 150 && y + 22 > height - 64) &&
       !occupied.some((b) => x < b.right + 12 && x + w > b.x - 12 && Math.abs(y - b.y) < 30) &&
-      !visible.some((other) => other !== star && (focus || other.radius > 3.0) &&
-        other.px > x - 5 && other.px < x + w + 5 && other.py > y - 4 && other.py < y + 26));
+      (star === focus || !visible.some((other) => other !== star && other.radius > 3.0 &&
+        other.px > x - 5 && other.px < x + w + 5 && other.py > y - 4 && other.py < y + 26)));
     if (!spot) continue;
     const [x, y] = spot;
     const label = document.createElement("a");
@@ -295,7 +292,7 @@ function placeLabels(layer, measure, visible, { focus, width, height, group, det
 
 export function mountMap(page, options) {
   const {
-    stars, edges, focus, group, go,
+    stars, edges, focus, group, local, go,
     fullscreen: initialFullscreen = false,
     onFullscreenChange,
     fullscreenLabels = { enter: "Full screen", exit: "Exit full screen" },
@@ -315,16 +312,21 @@ export function mountMap(page, options) {
   const background = document.createElement("canvas");
   let width = 0, height = 0, hover, drag, pinch, frame, resizeFrame, suppressTimer;
   let labelFont = "";
-  let visible = [];
+  let visible = [], visibleEdges = [];
   let zoom = 1, panX = 0, panY = 0;
   let suppressClick = false;
   let isFullscreen = Boolean(initialFullscreen);
   let nativeFullscreen = document.fullscreenElement === document.documentElement;
   const pointers = new Map();
 
+  if (local && focus) layoutFocus(focus);
+  else layoutMap(stars, group);
+  const connected = new Set(focus?.neighbors);
+  const colors = new Map();
   stars.forEach((star, index) => {
     star.index = index;
-    star.color = style.getPropertyValue("--map-" + star.group).trim();
+    if (!colors.has(star.group)) colors.set(star.group, style.getPropertyValue("--map-" + star.group).trim());
+    star.color = colors.get(star.group);
   });
 
   function syncControls() {
@@ -379,10 +381,10 @@ export function mountMap(page, options) {
     ctx.clearRect(0, 0, width, height);
     ctx.drawImage(background, 0, 0, width, height);
     paintAtlas(ctx, width, height, zoom, panX, panY);
-    for (const [a, b] of edges) {
+    for (const [a, b] of visibleEdges) {
       const highlighted = hover === a || hover === b;
       const direct = focus && (a === focus || b === focus);
-      ctx.globalAlpha = direct ? 0.53 : 0.25;
+      ctx.globalAlpha = direct ? 0.85 : focus ? 0.09 : 0.25;
       ctx.strokeStyle = a.group === b.group ? a.color : "#aecdf2";
       ctx.lineWidth = direct ? 1 : 0.75;
       if (hover) {
@@ -397,15 +399,14 @@ export function mountMap(page, options) {
       ctx.lineTo(b.px, b.py);
       ctx.stroke();
     }
-    for (const star of stars) {
-      const margin = Math.max(40, star.radius * 6);
-      if (star.px < -margin || star.px > width + margin || star.py < -margin || star.py > height + margin) continue;
+    for (const star of visible) {
       const highlighted = hover === star || hover?.neighbors.includes(star);
-      ctx.globalAlpha = hover && !highlighted ? 0.36 : 1;
+      const dim = hover ? !highlighted : focus && star !== focus && !connected.has(star);
+      ctx.globalAlpha = dim ? 0.36 : 1;
       paintStar(ctx, star, star === focus || highlighted || star.book.recommendations >= 235);
     }
     ctx.globalAlpha = 1;
-    if (hover || focus) {
+    if (hover || (focus && visible.includes(focus))) {
       const star = hover || focus;
       const ring = star === focus ? star.radius + 10 : star.radius + 6;
       ctx.strokeStyle = star.color;
@@ -422,19 +423,31 @@ export function mountMap(page, options) {
     }
   }
 
+  function priority(star) {
+    if (star === focus) return 2;
+    return connected.has(star) ? 1 : 0;
+  }
+
   function draw() {
     if (!width || !height) return;
     const clamped = clampPan(panX, panY, width, height, zoom);
     panX = clamped.panX;
     panY = clamped.panY;
-    const density = Math.sqrt(width * height / stars.length);
-    const scale = Math.min(1.2, density / 24) * Math.pow(zoom, 0.3);
+    visible = [];
+    const scale = Math.min(1.25, Math.max(0.75, Math.sqrt(width * height) / 600));
     for (const star of stars) {
-      star.px = width / 2 + (star.left - width / 2) * zoom + panX;
-      star.py = height / 2 + (star.top - height / 2) * zoom + panY;
-      star.radius = (0.88 + Math.pow(star.book.recommendations, 0.74) * 0.048) * scale;
+      if (star !== focus && !connected.has(star) && star.minZoom > Math.max(1, zoom)) continue;
+      const x = width * (0.5 + (star.left - 0.5) * zoom) + panX;
+      const y = height * (0.5 + (star.top - 0.5) * zoom) + panY;
+      if (x < 0 || y < 0 || x > width || y > height) continue;
+      star.px = x;
+      star.py = y;
+      star.radius = star === focus ? 6 : (1.4 + Math.sqrt(star.book.recommendations) * 0.18) * scale;
+      visible.push(star);
     }
-    visible = stars.filter(({ px, py }) => px >= 0 && py >= 0 && px <= width && py <= height);
+    if (focus) visible.sort((a, b) => priority(b) - priority(a));
+    const onScreen = new Set(visible);
+    visibleEdges = edges.filter(([a, b]) => onScreen.has(a) && onScreen.has(b));
     paint();
     placeLabels(labels, ctx, visible, {
       focus, width, height, group, detail: options.detail, font: labelFont,
@@ -454,6 +467,10 @@ export function mountMap(page, options) {
     if (width && height) {
       panX = panX * (nextWidth / width);
       panY = panY * (nextHeight / height);
+    } else if (focus && !local) {
+      zoom = 8;
+      panX = (0.5 - focus.left) * nextWidth * zoom;
+      panY = (0.5 - focus.top) * nextHeight * zoom;
     }
     width = nextWidth;
     height = nextHeight;
@@ -470,8 +487,6 @@ export function mountMap(page, options) {
     const skyContext = background.getContext("2d");
     skyContext.scale(ratio, ratio);
     paintDust(skyContext, width, height);
-    if (focus) layoutFocus(focus, width, height);
-    else layoutMap(stars, width, height);
     draw();
   }
 

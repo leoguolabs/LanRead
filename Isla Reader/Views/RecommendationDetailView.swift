@@ -7,6 +7,7 @@ struct RecommendationDetailView: View {
     let openingOverview: Bool?
     let openGuide: (_ book: RecommendedBook, _ language: String, _ overview: Bool) -> Void
     let showBook: (RecommendedBook) -> Void
+    let showMap: (RecommendedBook) -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var details: RecommendationBookDetails?
@@ -57,6 +58,12 @@ struct RecommendationDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.visible, for: .navigationBar)
         .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button { showMap(book) } label: {
+                    Label(copy["view.map"], systemImage: "sparkles")
+                }
+                .accessibilityIdentifier("recommendations.detail.map")
+            }
             if let shareURL {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     ShareLink(item: shareURL, subject: Text(verbatim: title))

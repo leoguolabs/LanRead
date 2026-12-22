@@ -184,6 +184,7 @@
 				CA285BAB2E714BCF008BE112 /* Sources */,
 				CA285BAC2E714BCF008BE112 /* Frameworks */,
 				CA285BAD2E714BCF008BE112 /* Resources */,
+				BE1D00012FABC00000000001 /* Build book map index */,
 				D10200092FABC00000000001 /* Embed App Extensions */,
 			);
 			buildRules = (
@@ -356,6 +357,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		BE1D00012FABC00000000001 /* Build book map index */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/scripts/build-book-map-index.py",
+				"$(SRCROOT)/server/app/static/discover/data/catalog.json",
+				"$(SRCROOT)/server/app/static/discover/data/map.json",
+				"$(SRCROOT)/server/app/static/discover/data/books.json",
+			);
+			name = "Build book map index";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/BookMapIndex.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "/usr/bin/python3 \"$SCRIPT_INPUT_FILE_0\" \"$SRCROOT/server/app/static/discover/data\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		CA285BAB2E714BCF008BE112 /* Sources */ = {

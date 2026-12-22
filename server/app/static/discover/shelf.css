@@ -635,6 +635,15 @@ main {
 .book-facts dt, .source-note { color: var(--muted); font-size: 13px; }
 .book-facts dd { margin: 0; }
 .book-facts dd a { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.book-map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 20px;
+}
+.book-map-link span { font-size: 19px; line-height: 1; }
 .shelf-strip, .shelf-controls, .share-tools {
   display: flex;
   align-items: center;
@@ -1049,6 +1058,7 @@ kbd {
   .book-titles { align-self: center; }
   .book-identity h1 { font-size: clamp(24px, 6vw, 33px); }
   .book-facts { grid-column: 1 / -1; gap: 5px 18px; margin: 0; }
+  .book-map-link { grid-column: 1 / -1; margin-top: 0; }
   .shelf-strip { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; padding: 10px 0; }
   .shelf-status { grid-area: 1 / 1; }
   .share-tools { grid-area: 1 / 2; justify-content: flex-end; gap: 0 12px; }
