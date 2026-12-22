@@ -1276,65 +1276,12 @@ struct NotionAuthView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
-                Spacer()
-
-                NotionWorkspaceIconView(iconValue: notionSessionManager.workspaceIcon, size: 60)
-
-                VStack(spacing: 8) {
-                    Text(NSLocalizedString("notion.connect_to", comment: ""))
-                        .font(.title)
-                        .fontWeight(.bold)
-
-                    Text(NSLocalizedString("notion.auth.description", comment: ""))
-                        .font(.body)
-                        .foregroundColor(LanReadColors.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal)
+            ViewThatFits(in: .vertical) {
+                authorizationContent
+                ScrollView {
+                    authorizationContent
                 }
-
-                statusContent
-
-                Button(action: requestAuthorizationConsent) {
-                    HStack {
-                        Image(systemName: "key.fill")
-                        Text(authorizationButtonTitle)
-                    }
-                    .font(.headline)
-                    .foregroundColor(LanReadColors.paper)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(isAuthorizationButtonDisabled ? LanReadColors.secondary : LanReadColors.accent)
-                    .cornerRadius(12)
-                }
-                .disabled(isAuthorizationButtonDisabled)
-                .padding(.horizontal)
-
-                if notionSessionManager.isConnected {
-                    Button(role: .destructive, action: requestDisconnectConfirmation) {
-                        Text(NSLocalizedString("notion.connection.disconnect", comment: ""))
-                            .font(.subheadline)
-                    }
-                }
-
-                // 说明文本
-                VStack(spacing: 8) {
-                    Text(NSLocalizedString("notion.auth.privacy_notice", comment: ""))
-                        .font(.footnote)
-                        .foregroundColor(LanReadColors.secondary)
-                        .multilineTextAlignment(.center)
-
-                    Link(destination: privacyPolicyURL) {
-                        Text(NSLocalizedString("app.privacy_policy", comment: ""))
-                            .font(.footnote)
-                            .fontWeight(.semibold)
-                    }
-                }
-                .padding(.horizontal)
-
-                Spacer()
             }
-            .padding()
             .lanReadPage()
             .navigationTitle(NSLocalizedString("notion.sync.title", comment: ""))
             #if os(iOS)
@@ -1415,6 +1362,68 @@ struct NotionAuthView: View {
                 .interactiveDismissDisabled(isCreatingDatabase)
             }
         }
+    }
+
+    private var authorizationContent: some View {
+        VStack(spacing: 24) {
+            Spacer()
+
+            NotionWorkspaceIconView(iconValue: notionSessionManager.workspaceIcon, size: 60)
+
+            VStack(spacing: 8) {
+                Text(NSLocalizedString("notion.connect_to", comment: ""))
+                    .font(.title)
+                    .fontWeight(.bold)
+
+                Text(NSLocalizedString("notion.auth.description", comment: ""))
+                    .font(.body)
+                    .foregroundColor(LanReadColors.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
+            }
+
+            statusContent
+
+            Button(action: requestAuthorizationConsent) {
+                HStack {
+                    Image(systemName: "key.fill")
+                    Text(authorizationButtonTitle)
+                }
+                .font(.headline)
+                .foregroundColor(LanReadColors.paper)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(isAuthorizationButtonDisabled ? LanReadColors.secondary : LanReadColors.accent)
+                .cornerRadius(12)
+            }
+            .disabled(isAuthorizationButtonDisabled)
+            .padding(.horizontal)
+
+            if notionSessionManager.isConnected {
+                Button(role: .destructive, action: requestDisconnectConfirmation) {
+                    Text(NSLocalizedString("notion.connection.disconnect", comment: ""))
+                        .font(.subheadline)
+                }
+            }
+
+            // 说明文本
+            VStack(spacing: 8) {
+                Text(NSLocalizedString("notion.auth.privacy_notice", comment: ""))
+                    .font(.footnote)
+                    .foregroundColor(LanReadColors.secondary)
+                    .multilineTextAlignment(.center)
+
+                Link(destination: privacyPolicyURL) {
+                    Text(NSLocalizedString("app.privacy_policy", comment: ""))
+                        .font(.footnote)
+                        .fontWeight(.semibold)
+                }
+            }
+            .padding(.horizontal)
+
+            Spacer()
+        }
+        .padding()
     }
 
     @ViewBuilder
