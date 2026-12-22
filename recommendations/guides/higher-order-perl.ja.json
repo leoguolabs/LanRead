@@ -4,7 +4,7 @@
   "title": "Higher-Order Perl",
   "language": "ja",
   "edition": "Mark Jason Dominus, Higher-Order Perl, 2005, second printing",
-  "summary": "結果を一つ見つけたところで処理を止め、必要になったら続きを求めるにはどうすればよいか。Mark Jason Dominus は再帰とコールバックから始め、イテレーター、遅延ストリーム、解析器へと進む。\n\nディレクトリ探索、宝物の分配、ウェブクローラー、温度変換が繰り返し登場する。最後には、図形を制約で記述するプログラムに、それまでの道具を集める。\n\n本書のコードと性能の数値は Perl 5.8 時代の文脈にある。使用する環境で確認しながら読みたい。",
+  "summary": "『Higher-Order Perl: Transforming Programs with Programs』は、マーク・ジェイソン・ドミナスが書いたPerlの本です。タイトルが示すとおり、プログラムを使ってプログラムを作り変えることを教えます。CとUnixに強いPerlプログラマーを想定した内容です。\n\n本で扱う技法は、Lispのような関数型プログラミング言語に由来します。著者は、Perlプログラマーも同じ技法を使えると示します。読者は、関数を普通の値として渡したり組み合わせたりする方法、クロージャに状態を保つ方法、より柔軟にコードを組み立てる方法を学びます。\n\n全体はいくつかの大きなテーマで構成されています。前半では再帰とコールバック、ディスパッチテーブル、キャッシュとメモ化、イテレータを扱います。後半では、これらの方法を構文解析、宣言的なプログラミング、より複雑なプログラム構造に応用します。著者は一つのパターンが別の仕事でもどう再利用できるかを繰り返し示し、読者は組み合わせられる部品としてコードを書くことを学びます。\n\n2013年6月には、中国の機械工業出版社から中国語版が出ました。全文はオンラインで二つの無料形式で読めます。Plain Old Documentation形式の変種とPDFです。書評はACM Computing Reviews、Linux Journal、Weblabor、Dr. Dobb's Journal、The Prague Bulletin of Mathematical Linguisticsなどに掲載されました。\n\n出典：Wikipedia contributors、記事「Higher-Order Perl」、固定版 1384261743、https://en.wikipedia.org/w/index.php?oldid=1384261743&title=Higher-Order_Perl、ライセンス CC BY-SA 4.0。本ガイドはこの版を要約し改変したもので、署名とライセンスを保持します。",
   "keyPoints": [
     "再帰の各呼び出しが持つ状態を追う。",
     "コールバックとクロージャで処理を組み立てる。",

@@ -4,7 +4,7 @@
   "title": "Higher-Order Perl",
   "language": "zh-Hans",
   "edition": "Mark Jason Dominus, Higher-Order Perl, 2005, second printing",
-  "summary": "怎样让一个程序在找到结果后暂停，又在需要时接着往下走？Mark Jason Dominus 从递归、回调和缓存讲起，带读者逐步搭建迭代器、惰性流与解析器。目录遍历、网页蜘蛛、宝物分配和温度转换，让抽象的函数有了可以观察的动作。\n\n书中的例子会反复回来。前面写过的遍历器可以换上不同回调，宝物问题可以改成逐个产出答案的搜索，迭代器又为解析器提供输入。最后，作者将这些工具放进一个用约束描述图形的程序。\n\n本书写于 Perl 5.8 时代。代码、性能数字和网络环境都有当年的背景，阅读时要结合自己使用的语言版本检查。",
+  "summary": "《高阶 Perl：用程序改造程序》是马克·杰森·多米努斯写的一本 Perl 书。它的书名点出了全书目标：教读者用程序去生成和改造程序。目标读者是有扎实 C 和 Unix 背景的 Perl 程序员。\n\n书里讲的技术来自 Lisp 这类函数式编程语言。作者想说明，这些技术同样可以在 Perl 里使用。读者会学到怎样把函数当作普通值来传递和组合，怎样用闭包保存状态，以及怎样用更灵活的方式组织代码。\n\n全书围绕几个大主题展开。前半部分讲递归与回调、分发表、缓存与记忆化、迭代器。后半部分把这些方法用到解析、声明式编程和更复杂的程序结构上。作者反复展示同一个模式怎样在不同任务里复用，读者能学会把代码写成可以组合的部件。\n\n2013年6月，机械工业出版社出版了这本书的中文版。全书在网上提供两种免费版本，一种是 Plain Old Documentation 格式的变体，另一种是 PDF。这本书收到过不少评论，来源包括 ACM Computing Reviews、Linux Journal、Weblabor、Dr. Dobb's Journal 和 The Prague Bulletin of Mathematical Linguistics。\n\n资料来源：维基百科贡献者，条目“Higher-Order Perl”，修订版本 1384261743，https://en.wikipedia.org/w/index.php?oldid=1384261743&title=Higher-Order_Perl，许可为 CC BY-SA 4.0。本文依据该修订压缩和改编，保留署名与许可。",
   "keyPoints": [
     "跟随汉诺塔和目录遍历，观察递归如何保存每层状态。",
     "比较回调、分发表和闭包，理解程序如何把行为当作参数。",

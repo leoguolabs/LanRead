@@ -20,7 +20,7 @@
   "guideOrIndexModified": false,
   "notes": "alice-wonderland-gutenberg11-independent.md",
   "catalogIdentityNote": "理事榜第341名 OL151449W 为 Alice in Wonderland；书单另有 OL138052W Alice’s Adventures in Wonderland，均归 Lewis Carroll，同一 Gutenberg #11 正文。两条是独立目录 ID，分别保留。",
-  "status": "five-language-guides-locally-published",
+  "status": "published-locally-and-verified",
   "guideLanguages": [
     "zh-Hans",
     "en",
@@ -32,6 +32,17 @@
   "localVerification": "5 overviews, 60 chapter pages, detail/download APIs and SHA-256 passed",
   "limitations": "所读版本无正文插图；插图未核验；五语未经独立母语审校，也尚未远程部署。",
   "editorialUpdates": [
-    "2026-12-19: Checked keywords, questions and points in 12 chapters against existing notes and corrected scene details; source not reread, illustrations and regional rights unverified."
-  ]
+    "2026-12-19: Checked keywords, questions and points in 12 chapters against existing notes and corrected scene details; source not reread, illustrations and regional rights unverified.",
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
+  ],
+  "guideHashes": {
+    "zh-Hans": "0b240b68ffa0a472ef9c4ff06e237a62b0b2bd10321671b9c22e72ea2d10bf6c",
+    "en": "8556a308f31cd0b6dc56dc6cf3fb3b456d7fbee9c6417a1fa42ffd2474779163",
+    "ja": "88db0c114002f864088bd7fb7ea69a391272d484c3c20a70c71f4fd5cdb03355",
+    "ko": "08192b78859f0752ce113c8805d799e20bf806760c0ef584cf8c7aeacd6b7219",
+    "hi": "44b6bcae2625118f4ac20f3a4a0d6da1eff88ce5b86f956f5d8376e5b59fd5e3"
+  }
 }

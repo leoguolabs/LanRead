@@ -1,0 +1,42 @@
+{
+  "workID": "OL20389247W",
+  "title": "The Nature of Code",
+  "author": "Daniel Shiffman",
+  "edition": "Daniel Shiffman, The Nature of Code, 2012 first edition, Processing. Author-maintained first-edition archive; exact print impression not independently verified.",
+  "sourceURL": "https://github.com/nature-of-code/The-Nature-of-Code-archive",
+  "sourceRetained": false,
+  "readingCoverage": {
+    "complete": true,
+    "method": "Read the author-maintained first-edition archive text: preface, introduction, and chapters 1-10. Existing notes record visual checks of the numbered figures in chapters 1-10 and selected introduction figures. Processing code was not run, and not every formula asset was independently checked.",
+    "notes": [
+      "Preface and introduction: the author explains the book's purpose, Processing and object-oriented prerequisites, random walks, probability distributions, rejection sampling, and Perlin noise. The text is a programming book that borrows scientific ideas without claiming strict scientific completeness.",
+      "Chapters 1-5: vectors, forces, oscillation, particle systems, and physics libraries. The notes cover position, velocity, acceleration, friction, drag, attraction, springs, inheritance and polymorphism, Box2D, and Verlet integration, with the book's simplified models and code caveats recorded.",
+      "Chapters 6-10: autonomous agents, cellular automata, fractals, genetic algorithms, and neural networks. The notes cover Reynolds steering, flow fields, path following, boids, rule 90, the Game of Life, recursion, L-systems, fitness and selection, perceptrons, XOR, and the book's illustrative neural-network examples.",
+      "The archive identifies the text as version 1.0, generated 6 December 2012, with ISBN-13 978-0985930806. The archive README marks the book text CC BY-NC 3.0 and code LGPL 2.1 or later. Exact correspondence between the archive and a particular print impression, and the direct ISBN-to-OL mapping, were not independently confirmed."
+    ]
+  },
+  "cautions": "Some figure and formula assets were not independently checked, and the Processing code was not run. The author's historical software versions and maintenance plans are not present-day facts. The book text and code use different licenses.",
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
+  ],
+  "readingUnits": 12,
+  "status": "published-locally-and-verified",
+  "editorialUpdates": [
+    "2026-12-21: Reconstructed the progress record from the existing first-edition reading notes and applied the five-language whole-book guide adapted from the author's preface.",
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
+  ],
+  "guideHashes": {
+    "zh-Hans": "aa8e35bfc352192bf16f2e7e38f6bb476342f4aaefe9c7f35de323beaeab1b60",
+    "en": "c360b5e321b36d4d78c13dd9e5ebf333753a76b1609eb6dae21ab140654d0855",
+    "ja": "5d0750db075db3e4cd1aa083440991750312b551a090f73ef8d8e09eb41405fe",
+    "ko": "75755a342f9f5c3b017757d98ee0d1909605d7fb1ffe3f58d24971ecaebc80ce",
+    "hi": "ade1c0ae11cb053196665cf96ada68df50b0154e9561939b5e705acdaa264b1e"
+  }
+}

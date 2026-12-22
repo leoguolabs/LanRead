@@ -152,11 +152,11 @@
   ],
   "readingUnits": 42,
   "guideHashes": {
-    "zh-Hans": "ac5672713d6902da2746b1e8348b6b07cbbc1ec4a3f6511ad695c1316e18d482",
-    "en": "1a832afdba778590cd9fbd5bf2694b32ad9b75801290de9b4514b34acdec14cc",
-    "ja": "27260e4344f58554634cf282652edc85a4dab63e8dcf0f57f51949fa47f64566",
-    "ko": "2ea3dfa2dc8e990c1debac7de5193623d754e65f8e0a7e59b1cea87ab338334b",
-    "hi": "8cd4b232c068f9426846e1a1d27957708ba17729894e475bd48af2e07c8675cd"
+    "zh-Hans": "4d184b682ef178e323ff2dda4806d0789e9998ba6fe149245ac7b6ba1a0ae3d5",
+    "en": "1bacba5ad4a26b0b00488ade6b78d62b93198a9df12c9c5ee5dd72bc810fc525",
+    "ja": "0b9d83f521880a703eb75240be34fbe2a6dd31603ab75231c76149661ddb11ea",
+    "ko": "fdf8cd1134383f237c5dd2ab937811adf6908046524753cee12e260de6c5de56",
+    "hi": "05ff65da88082690ed124fad20e2a9825d96cd997509a9c31cdc479473e6f573"
   },
   "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 210 chapter pages, web and app API content and SHA-256. No remote deployment. All five languages reviewed against earlier drafts and existing reading records. Original titles and reading times preserved. This is an editorial revision, not a fresh full-text read.",
   "algorithmCheck": {
@@ -180,5 +180,11 @@
     "zeroTests": 9,
     "result": 177,
     "note": "Recomputed from Figure 155 with the larger number first. The final call tests the second argument, zero, and returns 177 without another division."
-  }
+  },
+  "editorialUpdates": [
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
+  ]
 }

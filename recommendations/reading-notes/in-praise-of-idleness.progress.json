@@ -8,7 +8,7 @@
   "edition": "In Praise of Idleness and Other Essays, George Allen & Unwin, London, Holland-printed scan; copyright page says October 1915, inconsistent with 1935 original publication and later title list; exact impression unverified",
   "sourceURL": "https://russell-j.com/cool/IPI_1935.pdf",
   "sourceRetained": false,
-  "status": "published-locally-and-verified-coverage-limited",
+  "status": "published-locally-and-verified",
   "readingCoverage": {
     "complete": false,
     "method": "Ego Lite 下载 PDF，PDFKit 提取 OCR，顺序逐段阅读；文本有 OCR 错误，需核对。扫描件最终一页被截断，结尾另需以可靠版本补齐，扫描图也须检查。 扫描件可提取正文已逐段读至末尾，末尾缺失以 https://www.academia.edu/164467569/Russell_Bertrand_In_Praise_of_Idleness_Routledge_2005_ 所示转录补读；未逐页核原图，OCR破损和版次疑点仍限制准确性。",
@@ -132,14 +132,18 @@
   ],
   "readingUnits": 15,
   "guideHashes": {
-    "zh-Hans": "767e4aa517fe09833441013da4e98659d141a88a20c19cbf6fbd4753fb40e47b",
-    "en": "b6ae7b458ccf25ba135b93dd419f401cf21e33b452d50b76ae92f16888ec201b",
-    "ja": "622ea38efb440b8ed15038d3167cde7156f154d3124c728d4017883671cc566f",
-    "ko": "60c13595d63ca6575af2c0e4822a71275d477295bbd88330fa000b0134fd8bb5",
-    "hi": "62b73f950ff6c83aa01a7dcca56d8c1617cd42e065a8dabd10bd03302bc1c73e"
+    "zh-Hans": "25f609181b340b6b999686c32c1fd2c59558fac890dec9d6e482cfc64a1d7588",
+    "en": "49ee9b8d4901f4632b16fbc501ddafac8e46aabf02090af497b23c5f0301bf65",
+    "ja": "3a8b04840d24f7f2688f733595a9562da9b53c0aa40e3483f126c631ce91abaa",
+    "ko": "80ba676372fc06bc4f0e400d15ecb3f9d4c3bd3b34874ec695b41c4c9ec2a4eb",
+    "hi": "a56e1306d96e7b943288e4aa9181cd650c0ba7554e6df35543a8261a7816b9f9"
   },
   "editorialReview": "Five language guide and 15 essays revised for concrete examples, reasoning and historical limits with ste80-humanizer. Local schema, 5 overview pages, 75 chapter pages, APIs and SHA-256 verified. Reading coverage remains incomplete due to OCR, print identification and missing ending in scan. No remote deployment.",
   "editorialUpdates": [
-    "2026-12-19: Reviewed 15 essays in five languages against existing notes; scan edition and OCR uncertain, final essay ending supplemented from a 2005 transcription."
+    "2026-12-19: Reviewed 15 essays in five languages against existing notes; scan edition and OCR uncertain, final essay ending supplemented from a 2005 transcription.",
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
   ]
 }

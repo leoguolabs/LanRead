@@ -9,7 +9,7 @@
   "sourceURL": "https://thinking-forth.sourceforge.net/tf-kindle.pdf",
   "sourceLicense": "CC BY-NC-SA 2.0 as stated in source; provenance and reuse conditions apply",
   "sourceRetained": false,
-  "status": "published-with-reading-limitations",
+  "status": "published-locally-and-verified",
   "readingCoverage": {
     "complete": false,
     "method": "已依序阅读 PDFKit 提取的卷首、八章、尾声、附录及索引文字；提取缺少部分代码与版面，图示和图片没有逐张验证，故未声称版本完整阅读。",
@@ -105,11 +105,11 @@
   ],
   "readingUnits": 13,
   "guideHashes": {
-    "zh-Hans": "fcc2ff16f4824dd32150a9e2dcfb5c0f95b76ab8d8300ee481c37d3f8160cbc5",
-    "en": "8da733c38bfdc403a6bf4f35e0eba2426644500f69070d6f08b55c234aa9b06d",
-    "ja": "30dee75de17a8e97fe92906eb9ae3fbdb710cd58b6995874ea59cccaed0d2828",
-    "ko": "faaa1815401b0190ff148afe78043785e9ce0ce47b1dff76bf56eca4cccc0dca",
-    "hi": "4e881cae1af4864926f1995b1374241f5d635931783998a9b024b4e2de04a456"
+    "zh-Hans": "c9d43277afd026789e21400d7fcaf16dc2825b5d988145b0c04f2986a5862e5f",
+    "en": "406e531d61c6477af6b3d8a8dfc51b870e794e0c7913ab8c45e60accde0cdc25",
+    "ja": "e08e05f73fc5d8a89a4ad62ea98f106c255b9d43defa66683f0c340a0ec567cc",
+    "ko": "95cc6fc199e81342a9e206707c9bac95b52f19f34d5921ff59840edbf9257631",
+    "hi": "6a89f2bb83b80845493f2d2c10732ee1b0d05ce47af3deaa75151e4f54aaac5b"
   },
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 40 chapter pages, web and app API content and SHA-256. No remote deployment.",
   "guideSHA256": {
@@ -120,6 +120,10 @@
     "thinking-forth.zh-Hans.json": "e3efd61d824ac5ed331d023f6d967b0bcbd9e69fc0f3d7328c02089bbf64dfda"
   },
   "editorialUpdates": [
-    "2026-12-19: Re-read prefaces, afterword and appendices A–E from same-hash reprint; added five five-language units. Some code extraction and figures incomplete; source CC BY-NC-SA 2.0."
+    "2026-12-19: Re-read prefaces, afterword and appendices A–E from same-hash reprint; added five five-language units. Some code extraction and figures incomplete; source CC BY-NC-SA 2.0.",
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
   ]
 }

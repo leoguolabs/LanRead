@@ -4,7 +4,7 @@
   "title": "Effective Java",
   "language": "zh-Hans",
   "edition": "Joshua Bloch, Effective Java, third edition (2018), ISBN 9780134685991",
-  "summary": "一个程序可以通过测试，却在换一个输入、一个线程或一个维护者时露出问题。Joshua Bloch 从这些容易忽略的细节出发，讨论如何设计让调用者更容易正确使用的 Java 代码。\n\n他用营养标签、扑克牌、日期区间和词频统计等例子，解释对象创建、泛型、流、异常与并发中的取舍。每条建议都有适用条件，作者也会展示规则的代价和例外。\n\n本导读依据第三版，书中环境主要是 Java 7 至 Java 9。示例未在本次阅读中运行，性能数字属于作者当年的测量；动手时请结合自己的 JDK 和工作负载验证。",
+  "summary": "《Effective Java》是 Joshua Bloch 写的一本 Java 编程指南。第一版在 2001 年出版，获得当年的 Jolt Award。第二版在 2008 年推出，第三版在 2017 年推出。Bloch 不是只写书的人。他在 Sun Microsystems 领导了 Java Collections Framework、java.math 包和 assert 机制的设计与实现。后来他成为 Google 的首席 Java 架构师。2004 年，《Java Developer's Journal》把他列入“世界软件业 40 位顶尖人物”。\n\nBloch 还合著了《Java Puzzlers》和《Java Concurrency in Practice》。他提出过两项 Java 语言扩展：Concise Instance Creation Expressions 和 Automatic Resource Management。后者在 JDK 7 中变成了 try-with-resources。2006 年，他发表过一篇很有名的文章《How to design a good API and why it matters》。这些经历让《Effective Java》带着浓厚的工程味道。它讨论的是怎样写出别人愿意用、也容易维护的 Java 代码。\n\n这本书的形式是许多独立的条目。每条讲一个具体问题，给出建议，再解释原因和例外。读者不必从头读到尾，可以按问题查。书里关心的东西很实在：类怎样设计，接口怎样用，泛型怎样处理，错误怎样报，并发怎样写。Bloch 的写法偏重取舍。他会告诉你某条规则为什么存在，也会提醒你什么时候不该死守。对 Java 开发者来说，这种写法比单纯列语法更有用。\n\n第三版对应 Java 7 以后的现代 Java。Java 8 引入 lambda 和 Stream，后来的版本又加入了更多特性。书里的建议也随之更新。读《Effective Java》的人，最好一边读一边对照自己手上的代码。哪条建议能减少 bug，哪条建议会让接口更清楚，哪条建议在当前项目里不适用。把它当工具箱，比当教条更有价值。Bloch 后来在卡内基梅隆大学软件与社会系统系担任实践教授，继续参与软件设计教育。\n\n来源：Wikipedia contributors，“Joshua Bloch”，revision 1392696040，https://en.wikipedia.org/w/index.php?oldid=1392696040&title=Joshua_Bloch，CC BY-SA 4.0。本文压缩并改编了该条目，保留署名和许可。",
   "keyPoints": [
     "让接口的正确用法清楚可见",
     "通过封装和不可变性保护对象状态",

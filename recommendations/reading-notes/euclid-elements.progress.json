@@ -66,11 +66,11 @@
     "validation": "publish_batch dry run passed; each source JSON equals the content-addressed file and API bytes, hashes checked; all 65 chapter pages return 200 and contain the expected title and narrative; each chapter has three paragraphs, five keywords, two questions, and empty structure."
   },
   "guideHashes": {
-    "zh-Hans": "79d5222b1a2d2a0741fee5fdecd1ec0dbe77f93e3d978f3c2883966843a6af20",
-    "en": "28223411a5a863b703bf7509b47ecf40b6f5c255c9823d28d3fd4f19a6df1909",
-    "ja": "dca85b057ff2005a6727ce4bef52b2ceeb135fcb5fa0c5778ad2e8dfcc8f9521",
-    "ko": "62b88ce5230c14430aba2d33f2bd905f4e6a4b2b59bea524539a0ac67d45a55e",
-    "hi": "2460f43b3beea5b2ae6ebde39a42c5ba2ce7b6f769a514d74ccd80f5346d8864"
+    "zh-Hans": "704ea55466b5ab5f458c62ddd5171d50ea579f996958d0333a9deb9d81874773",
+    "en": "4df76f785250fc6809ff9de9b4ccb182170a3b61978901421fdc0951948af104",
+    "ja": "7635a5e24898fc315a2c066778be7cc441367f3192559eef25caa31fe4101ba8",
+    "ko": "4f20474796ad26eae742633501b17299d56ef55c25fd4b712bfed39ad9482037",
+    "hi": "abf34decf58be3418122b7c6e53d8f12011408ff5d7e49a3c6ad981177c0241e"
   },
   "editorialReview": "2026-12-13: Edited with ste80-humanizer. Verified 5 local guide pages, 65 chapter pages, web and app API content and SHA-256. No remote deployment. All five languages reviewed against earlier drafts and existing reading records. Original titles and reading times preserved. This is an editorial revision, not a fresh full-text read.",
   "guideLanguages": [
@@ -83,6 +83,14 @@
   "readingUnits": 13,
   "editorialUpdates": [
     "2026-12-19: Reviewed 13 five-language books against existing Joyce edition notes; proof steps and all diagrams not independently rechecked, textual and numbering discrepancies remain.",
-    "2026-12-19: Rechecked Joyce I.47 proof text and clarified Japanese rectangles are not necessarily equal in area; interactive figure not visually verified."
+    "2026-12-19: Rechecked Joyce I.47 proof text and clarified Japanese rectangles are not necessarily equal in area; interactive figure not visually verified.",
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    },
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
   ]
 }

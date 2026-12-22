@@ -697,11 +697,11 @@
     "editorialReview": "五语33章均通过结构门禁；依据阅读笔记检查核心论点及限定条件，英文、印地文补充具体细节并移除部分重复，中文对较短章节补足背景；ste80-humanizer 检查英文并处理分号和模板化句式。未完成逐句跨语审校；仅对部分图表抽查，第一卷图表与希腊语未全部核验，第二三卷未读。未正式发布。 此为第一卷候选稿原始复审记录；之后第二卷正文已通读并加入本地指南，图表仍部分核验，第三卷正文已通读且指南制作中。"
   },
   "guideHashes": {
-    "en": "448d8b170c69a51fd20802abf0db9442761de1559a17557041ca4e2bb074ed23",
-    "hi": "0623a16ed7ba9b03aea31413ed0cfbe876edf0881656071440ce971320746fbe",
-    "ja": "f1ca8774afb9ded825dcc59b7922a526b5c6631639e81906a7659af3ac3c610a",
-    "ko": "3ac91240bd900f362fa0e5558382f5e817988924c641790318634f747cc4e2bc",
-    "zh-Hans": "4971b3f643804dd664ac01e732ee9ab8343c2b1d1f78e3f2a825b835140377c3"
+    "en": "3bd8d0f8afa3026c1bb11265ffcd407b32bdac9c83021c9428560772472a675d",
+    "hi": "cc842517907e1cbf745c799e6f4cd869d02546ed9626ac9e4214b39667d2b13a",
+    "ja": "66364f4e6656e2a649b377d1763420515e5b506a32ce44782a40cc18b021e9c4",
+    "ko": "807320d4eeebca7d1e3acd33357086e697b28e5b2e80ddddbfee474d4fa30fa2",
+    "zh-Hans": "1e3809ab249871ece2d26a8abdad5925a185ac569724c823d1d4d078b90f0fd9"
   },
   "readingUnits": 106,
   "editorialReview": "2026-12-15: Edited with ste80-humanizer. Verified 5 local guide pages, 530 chapter pages, web and app API content and SHA-256. No remote deployment.",
@@ -723,6 +723,10 @@
     "2026-12-20: Reviewed volume III units 71–94 against existing notes, revised identified omissions and wording, and verified five-language local API. Chapter figures, formula comparison, other-language proofreading and source-rights checks remain incomplete.",
     "2026-12-20: Compared chapter 18 with CUNY Manifold’s 1887 translation: formulas I and II were visually seen; formula III and examples were read from semantic/DOM text only because screenshots stopped responding. This edition differs from the recorded Kerr/Untermann edition, and the latter’s formula images and small tables remain unverified. CUNY source is recorded in book-source-links.csv.",
     "2026-12-20: Checked five-language chapter questions, keywords and points against existing notes; corrected detected gaps in units 34, 65, 95, 97–99, 101–103 and 106. Local API, required fields and SHA-256 verified. Original edition formula images and some tables remain unchecked; third-party language proofreading and non-US guide-source rights remain open.",
-    "2026-12-20: Corrected unsupported attribution in unit 71 English and Japanese against the recorded 1909 Liberty Fund edition; local API verified. No claim of full formula or table review."
+    "2026-12-20: Corrected unsupported attribution in unit 71 English and Japanese against the recorded 1909 Liberty Fund edition; local API verified. No claim of full formula or table review.",
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
   ]
 }

@@ -5,7 +5,7 @@
   "author": "Immanuel Kant",
   "source": "https://www.gutenberg.org/cache/epub/4280/pg4280-images.html",
   "edition": "J. M. D. Meiklejohn English translation, Project Gutenberg #4280",
-  "status": "published-local-text",
+  "status": "published-locally-and-verified",
   "readingCoverage": {
     "complete": false,
     "readThroughExclusive": 1269310,
@@ -30,13 +30,24 @@
     "nativeLanguageReview": "No independent native-speaker review for Japanese, Korean or Hindi."
   },
   "guideHashes": {
-    "zh-Hans": "8614b962a119361dc1a2d6402126b5a942271371ff6f01ec4706dd56cee7c5db",
-    "en": "4c906209d9202d7b87882dceaada942caf1d841cc2161aa4904cf6cd53e59bc5",
-    "ja": "120be59365a3ce428dd772e27e89c995806b2b5f6fa22aa745e7c182edc1aaee",
-    "ko": "0feba275b11decfaa830b118622a3da487fe33ffadbd74bf869f96451a882a96",
-    "hi": "08ed07dd9beb11935ab753d7af7ec7fc612e706f3cc001906a4b8a15d95e1178"
+    "zh-Hans": "d91440b3a77eea1ccddd5dc547378689421579c4932b9cf310577ff3220ffae5",
+    "en": "c68b377d6a27542cac2cc36b3ec92fe43a56666a5b5756e941ab9217ec2746f9",
+    "ja": "0534713ba4954045bc52e3bc14addcc4f6b00d94cecefa74cd1413df74b9acea",
+    "ko": "be561d0a450be67b48e951fbe11d146472d8ca4426ddf02d32c7331c0851d71f",
+    "hi": "894d698cf78d015cbfa05a21f5afbd03491123f9030d708d765a227e48274061"
   },
   "editorialUpdates": [
-    "2026-12-19: Reviewed 24 five-language units against Meiklejohn reading notes; German original, classical citations and print figures not individually compared."
+    "2026-12-19: Reviewed 24 five-language units against Meiklejohn reading notes; German original, classical citations and print figures not individually compared.",
+    {
+      "date": "2026-12-21",
+      "note": "Replaced the five-language whole-book guide with an attributed adaptation of a named open review; chapter units and local publication hashes verified."
+    }
+  ],
+  "guideLanguages": [
+    "zh-Hans",
+    "en",
+    "ja",
+    "ko",
+    "hi"
   ]
 }
