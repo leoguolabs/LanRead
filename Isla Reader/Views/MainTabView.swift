@@ -125,6 +125,7 @@ struct MainTabView: View {
             processPendingContinueReadingRequestIfNeeded(isSceneActive: isSceneActive)
             processPendingReminderTapIfNeeded(isSceneActive: isSceneActive)
             if isSceneActive {
+                AdPrivacy.shared.updateTrackingStatus()
                 presentPendingRecommendationReader()
                 updatePromptCoordinator.checkForUpdateIfNeeded(trigger: .foreground)
             }
@@ -353,7 +354,7 @@ struct MainTabView: View {
     }
 }
 
-private struct AIPrivacyLaunchConsentSheet: View {
+struct AIPrivacyLaunchConsentSheet: View {
     @State private var dontShowAgain = false
     @State private var providerDisclosureText: String = LocalizationHelper.localizedString(
         "ai.consent.launch.third_party_provider_loading",

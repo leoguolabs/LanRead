@@ -86,12 +86,15 @@ struct AIProviderDescriptor {
     }
 }
 
-enum AIConfigError: LocalizedError {
+enum AIConfigError: LocalizedError, Equatable {
+    case adsRequired
     case permissionRequired
     case unavailable
 
     var errorDescription: String? {
         switch self {
+        case .adsRequired:
+            return LocalizationHelper.localizedString("ai.error.ads_required")
         case .permissionRequired:
             return NSLocalizedString("ai.error.permission_required", comment: "")
         case .unavailable:
@@ -102,7 +105,7 @@ enum AIConfigError: LocalizedError {
 
 enum AIConfig {
     static func current() async throws -> AIConfiguration {
-        guard let grant = AIConsentManager.shared.currentGrant else { throw AIConfigError.permissionRequired }
+        let grant = try AIConsentManager.shared.requireOnlineAccess()
         do {
             let config = try await SecureAPIKeyService.shared.fetchAIConfiguration()
             guard AIConsentManager.shared.permits(config.endpoint, grant: grant) else {
@@ -112,6 +115,7 @@ enum AIConfig {
         } catch let error as AIConfigError {
             throw error
         } catch {
+            _ = try AIConsentManager.shared.requireOnlineAccess()
             throw AIConfigError.unavailable
         }
     }
@@ -166,7 +170,8 @@ final class AIConsentManager: ObservableObject {
             defaults.set(false, forKey: Keys.suppressLaunchPrompt)
         }
 
-        guard !defaults.bool(forKey: Keys.suppressLaunchPrompt) else {
+        guard AdDisplayPolicy.accessToken(defaults: defaults) != nil,
+              !defaults.bool(forKey: Keys.suppressLaunchPrompt) else {
             isLaunchConsentPresented = false
             return
         }
@@ -211,7 +216,7 @@ final class AIConsentManager: ObservableObject {
         isLaunchConsentPresented = true
     }
 
-    var currentGrant: String? {
+    private var dataSharingGrant: String? {
         guard defaults.bool(forKey: Keys.permissionGranted), !needsConsentRefresh(),
               defaults.string(forKey: Keys.approvedHost) != nil else { return nil }
         return defaults.string(forKey: Keys.grant)
@@ -222,7 +227,25 @@ final class AIConsentManager: ObservableObject {
         return currentGrant == grant && provider.host == defaults.string(forKey: Keys.approvedHost)
     }
 
-    func isPermissionGranted() -> Bool { hasExplicitPermission() }
+    // Never use an ATT, analytics or Google consent result as an AI entitlement.
+    // Re-enabling ads issues a new grant, so pre-withdrawal requests stay invalid.
+    var currentGrant: String? {
+        guard let support = AdDisplayPolicy.accessToken(defaults: defaults),
+              let sharing = dataSharingGrant else { return nil }
+        return "\(support).\(sharing)"
+    }
+
+    var accessError: AIConfigError? {
+        if AdDisplayPolicy.accessToken(defaults: defaults) == nil { return .adsRequired }
+        return dataSharingGrant == nil ? .permissionRequired : nil
+    }
+
+    func requireOnlineAccess() throws -> String {
+        guard let grant = currentGrant else { throw accessError ?? AIConfigError.permissionRequired }
+        return grant
+    }
+
+    func isPermissionGranted() -> Bool { dataSharingGrant != nil }
 
     func hasExplicitPermission() -> Bool { currentGrant != nil }
 

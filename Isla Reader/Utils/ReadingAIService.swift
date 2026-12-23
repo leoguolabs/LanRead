@@ -77,11 +77,6 @@ final class ReadingAIService {
     // MARK: - Private
 
     private func callAI(with prompt: String, temperature: Double, maxTokens: Int, source: UsageMetricsSource) async throws -> String {
-        guard AIConsentManager.shared.hasExplicitPermission() else {
-            DebugLogger.warning("ReadingAIService: 用户未授权，已阻止 AI 请求")
-            throw ReadingAIError.permissionRequired
-        }
-
         let config: AIConfiguration
         do {
             config = try await AIConfig.current()
@@ -163,6 +158,8 @@ final class ReadingAIService {
 
             DebugLogger.success("ReadingAIService: 收到AI响应")
             return completion.content
+        } catch let error as AIConfigError {
+            throw error
         } catch let error as ReadingAIError {
             throw error
         } catch {

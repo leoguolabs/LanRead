@@ -1,3 +1,4 @@
+import AppTrackingTransparency
 import Foundation
 import GoogleMobileAds
 import UIKit
@@ -18,6 +19,14 @@ enum AdRequestPolicy {
         // Our only regional form is the European message. "Obtained" also
         // includes a refusal. Missing or inconsistent flags must fail closed.
         return status == .obtained && gdprApplies && purposeConsents?.first == "1"
+    }
+
+    static func shouldRequestTracking(
+        userInitiated: Bool,
+        isActive: Bool,
+        authorization: ATTrackingManager.AuthorizationStatus
+    ) -> Bool {
+        userInitiated && isActive && authorization == .notDetermined
     }
 
     @MainActor
@@ -42,9 +51,11 @@ enum AdRequestPolicy {
 @MainActor
 final class AdPrivacy: ObservableObject {
     static let shared = AdPrivacy()
-    private static let choiceKey = "contextualAdvertisingPermissionV1"
+    private static let declinedGoogleKey = "declinedGoogleAdStorage"
 
-    @Published private(set) var choice: Bool?
+    @Published private(set) var choice: Bool
+    @Published private(set) var googleDeclined: Bool
+    @Published private(set) var trackingStatus = ATTrackingManager.trackingAuthorizationStatus
     @Published private(set) var isUpdating = false
     @Published private(set) var needsPrivacyOptions = false
     @Published private(set) var paused = false
@@ -56,33 +67,48 @@ final class AdPrivacy: ObservableObject {
 
     private init() {
         let defaults = UserDefaults.standard
-        choice = defaults.object(forKey: Self.choiceKey) as? Bool
+        choice = defaults.string(forKey: AdDisplayPolicy.supportKey) != nil
+        googleDeclined = defaults.bool(forKey: Self.declinedGoogleKey)
         // Keep the withdrawal entry point reachable after relaunch, without
         // contacting Google while local permission is off.
-        needsPrivacyOptions = choice != nil && defaults.bool(forKey: "IABTCF_gdprApplies")
+        needsPrivacyOptions = defaults.bool(forKey: "IABTCF_gdprApplies")
     }
 
     func resumeIfNeeded() {
-        guard choice == true, AppSettings.shared.offersAds, !checkedAtLaunch else { return }
+        guard choice, AppSettings.shared.offersAds, !checkedAtLaunch, !googleDeclined else { return }
+        refresh()
+    }
+
+    func updateTrackingStatus() {
+        let status = ATTrackingManager.trackingAuthorizationStatus
+        guard trackingStatus != status else { return }
+        trackingStatus = status
+        guard !isUpdating, choice, !googleDeclined, AppSettings.shared.offersAds else { return }
+        // Discard preloaded ads if permission changed in iOS Settings.
         refresh()
     }
 
     func choose(_ enabled: Bool) {
-        let revisitOptions = enabled && choice == false && needsPrivacyOptions
-        UserDefaults.standard.set(enabled, forKey: Self.choiceKey)
+        guard choice != enabled else { return }
+        suspendRequests()
+        AdDisplayPolicy.setAdSupport(enabled)
         choice = enabled
         if enabled {
-            refresh(manageOptions: revisitOptions)
+            refresh(manageOptions: googleDeclined && needsPrivacyOptions, userInitiated: true)
         } else {
-            suspendRequests()
             SkimmingModeService.shared.clearAdProgress()
+            Task { await SecureAPIKeyService.shared.cache.clear() }
         }
     }
 
     func reset() {
         suspendRequests()
-        UserDefaults.standard.removeObject(forKey: Self.choiceKey)
-        choice = nil
+        let defaults = UserDefaults.standard
+        defaults.removeObject(forKey: AdDisplayPolicy.supportKey)
+        defaults.removeObject(forKey: Self.declinedGoogleKey)
+        defaults.removeObject(forKey: "contextualAdvertisingPermissionV1")
+        choice = false
+        googleDeclined = false
         hasCurrentConsentInfo = false
         needsPrivacyOptions = false
     }
@@ -114,11 +140,11 @@ final class AdPrivacy: ObservableObject {
         }
     }
 
-    func refresh(manageOptions: Bool = false) {
-        guard !isUpdating, manageOptions || (choice == true && AppSettings.shared.offersAds) else { return }
+    func refresh(manageOptions: Bool = false, userInitiated: Bool = false) {
+        guard !isUpdating, manageOptions || (choice && AppSettings.shared.offersAds) else { return }
         suspendRequests()
         isUpdating = true
-        checkedAtLaunch = choice == true
+        checkedAtLaunch = choice
         let current = generation
 
         Task {
@@ -141,6 +167,11 @@ final class AdPrivacy: ObservableObject {
                     hasCurrentConsentInfo = true
                     needsPrivacyOptions = info.privacyOptionsRequirementStatus == .required
                 }
+                // Never open a consent form over the library on launch or resume.
+                if !userInitiated && info.consentStatus == .required {
+                    paused = choice
+                    return
+                }
                 if manageOptions && needsPrivacyOptions && info.consentStatus != .required {
                     try await presentOptions(generation: current)
                 } else {
@@ -152,33 +183,49 @@ final class AdPrivacy: ObservableObject {
                 let gdprApplies = defaults.bool(forKey: "IABTCF_gdprApplies")
                 let purposes = defaults.string(forKey: "IABTCF_PurposeConsents")
                 if info.consentStatus == .obtained, gdprApplies, purposes?.first == "0" {
-                    // A refusal isn't a network failure. Reflect it in the switch
-                    // and don't retry on launch unless the reader opts back in.
-                    choose(false)
+                    // A regional storage refusal stops Google ads, never the
+                    // user's choice of ad-supported reading or access to AI.
+                    googleDeclined = true
+                    defaults.set(true, forKey: Self.declinedGoogleKey)
+                    SkimmingModeService.shared.clearAdProgress()
                     return
                 }
                 guard AdRequestPolicy.allowsRequests(
-                    optedIn: choice == true && AppSettings.shared.offersAds,
+                    optedIn: choice && AppSettings.shared.offersAds,
                     canRequestAds: info.canRequestAds,
                     status: info.consentStatus,
                     gdprApplies: gdprApplies,
                     purposeConsents: purposes
                 ) else {
-                    paused = choice == true
+                    paused = choice
                     return
                 }
 
+                googleDeclined = false
+                defaults.removeObject(forKey: Self.declinedGoogleKey)
+
+                // Let UMP finish first. ATT only affects access to the IDFA.
+                // A denial or restriction never blocks non-personalized ads.
+                if AdRequestPolicy.shouldRequestTracking(
+                    userInitiated: userInitiated,
+                    isActive: UIApplication.shared.applicationState == .active,
+                    authorization: ATTrackingManager.trackingAuthorizationStatus
+                ) {
+                    _ = await ATTrackingManager.requestTrackingAuthorization()
+                }
+                guard generation == current, choice, AppSettings.shared.offersAds, info.canRequestAds else { return }
+                trackingStatus = ATTrackingManager.trackingAuthorizationStatus
                 AdRequestPolicy.configure()
                 if !started {
                     _ = await MobileAds.shared.start()
                     started = true
                 }
-                guard generation == current, choice == true, info.canRequestAds else { return }
+                guard generation == current, choice, info.canRequestAds else { return }
                 AppSettings.shared.setAdRequestsAllowed(true)
                 BannerAdPreloadManager.shared.preloadSummaryBannerIfNeeded(trigger: "consent")
             } catch {
                 guard generation == current else { return }
-                paused = choice == true || manageOptions
+                paused = choice || manageOptions
                 DebugLogger.warning("AdMob: consent flow unavailable, ad requests paused")
             }
         }

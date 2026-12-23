@@ -142,6 +142,7 @@ def test_current_privacy_document(client, prefix):
     for required in ("2026-12-23", "1.1.0", "5,000", "dashscope-us.aliyuncs.com", "support@isla-reader.top",
                      "policies.google.com/technologies/retention", "data-retention-policy/", "notion.com/help/privacy"):
         assert required in response.text
+    assert "ATT" in response.text and "IDFA" in response.text
     assert "__AI_PROVIDER" not in response.text
     assert "seo-beacon" not in response.text and "a7s.ai/" not in response.text
     assert response.headers["cache-control"] == "no-store"

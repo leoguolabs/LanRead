@@ -6,10 +6,10 @@
 import Foundation
 
 actor SecureAIConfigCache {
-    private var entry: (config: SecureAIConfiguration, issuedAt: Date, expiresAt: Date)?
+    private var entry: (config: SecureAIConfiguration, grant: String, issuedAt: Date, expiresAt: Date)?
 
-    func cached(at date: Date = Date()) -> SecureAIConfiguration? {
-        guard let entry, date < entry.expiresAt else { return nil }
+    func cached(for grant: String, at date: Date = Date()) -> SecureAIConfiguration? {
+        guard let entry, entry.grant == grant, date < entry.expiresAt else { return nil }
         return entry.config
     }
 
@@ -17,9 +17,9 @@ actor SecureAIConfigCache {
         entry = nil
     }
 
-    func store(_ config: SecureAIConfiguration, issuedAt: Date, expiresIn: Int) {
+    func store(_ config: SecureAIConfiguration, for grant: String, issuedAt: Date, expiresIn: Int) {
         if let entry, entry.issuedAt > issuedAt { return }
-        entry = (config, issuedAt, issuedAt.addingTimeInterval(TimeInterval(expiresIn)))
+        entry = (config, grant, issuedAt, issuedAt.addingTimeInterval(TimeInterval(expiresIn)))
     }
 }
 
@@ -58,8 +58,8 @@ struct SecureAPIKeyService {
     }
 
     func fetchAIConfiguration() async throws -> SecureAIConfiguration {
-        guard let grant = consent.currentGrant else { throw AIConfigError.permissionRequired }
-        if let cached = await cache.cached(), consent.permits(cached.endpoint, grant: grant) {
+        let grant = try consent.requireOnlineAccess()
+        if let cached = await cache.cached(for: grant), consent.permits(cached.endpoint, grant: grant) {
             return cached
         }
 
@@ -79,7 +79,7 @@ struct SecureAPIKeyService {
             endpoint: response.apiEndpoint,
             model: response.model
         )
-        await cache.store(config, issuedAt: start, expiresIn: response.expiresIn)
+        await cache.store(config, for: grant, issuedAt: start, expiresIn: response.expiresIn)
         guard consent.currentGrant == grant else {
             await cache.clear()
             throw AIConfigError.permissionRequired

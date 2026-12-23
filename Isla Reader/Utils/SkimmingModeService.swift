@@ -398,6 +398,7 @@ final class SkimmingModeService {
         
         guard book.fileFormat != PublishedReadingGuide.fileFormat else { throw SkimmingModeError.metadataCorrupted }
 
+        let grant = try AIConsentManager.shared.requireOnlineAccess()
         let modelKnowsChapter: Bool
         do {
             DebugLogger.info("SkimmingModeService: 略读流程[步骤1] 开始章节知识探测")
@@ -411,6 +412,7 @@ final class SkimmingModeService {
             DebugLogger.info("SkimmingModeService: 略读流程[步骤1结果] 章节知识探测异常，强制按 NO 处理")
         }
         
+        guard AIConsentManager.shared.currentGrant == grant else { throw AIConfigError.permissionRequired }
         let context = buildPromptContext(for: chapter, modelKnowsChapter: modelKnowsChapter)
         DebugLogger.info(
             """
@@ -758,11 +760,6 @@ final class SkimmingModeService {
         temperature: Double = 0.4,
         maxTokens: Int = 2400
     ) async throws -> String {
-        guard AIConsentManager.shared.hasExplicitPermission() else {
-            DebugLogger.warning("SkimmingModeService: 用户未授权，已阻止 AI 请求")
-            throw SkimmingModeError.permissionRequired
-        }
-
         let config: AIConfiguration
         do {
             config = try await AIConfig.current()
@@ -828,6 +825,8 @@ final class SkimmingModeService {
             }
             tokensUsed = completion.tokens
             return completion.content
+        } catch let error as AIConfigError {
+            throw error
         } catch let error as SkimmingModeError {
             throw error
         } catch {

@@ -112,6 +112,7 @@ class AISummaryService: ObservableObject {
             }
             
             guard book.fileFormat != PublishedReadingGuide.fileFormat else { throw AISummaryError.invalidBookContent }
+            _ = try AIConsentManager.shared.requireOnlineAccess()
             // 解析书籍内容并生成全书摘要
             await updateProgress(0.45)
             let bookSummary = try await generateBookSummary(
@@ -185,6 +186,7 @@ class AISummaryService: ObservableObject {
                     }
                     
                     guard book.fileFormat != PublishedReadingGuide.fileFormat else { throw AISummaryError.invalidBookContent }
+                    _ = try AIConsentManager.shared.requireOnlineAccess()
                     DebugLogger.info("AISummaryService: 没有缓存，需要生成新摘要")
                     
                     // 解析书籍内容
@@ -356,7 +358,7 @@ class AISummaryService: ObservableObject {
     }
     
     private func generateBookSummaryRawResponse(title: String, author: String, chapters: [Chapter], language: AppLanguage) async throws -> String {
-        guard AIConsentManager.shared.hasExplicitPermission() else { throw AISummaryError.permissionRequired }
+        _ = try AIConsentManager.shared.requireOnlineAccess()
         let prompt = try bookSummaryPrompt(title: title, author: author, chapters: chapters, language: language)
         return try await callAIAPI(prompt: prompt, source: .startReading, temperature: 0.3)
     }
@@ -635,11 +637,6 @@ class AISummaryService: ObservableObject {
         temperature: Double = 0.7,
         maxTokens: Int = 2000
     ) async throws -> String {
-        guard AIConsentManager.shared.hasExplicitPermission() else {
-            DebugLogger.warning("AISummaryService: 用户未授权，已阻止 AI 请求")
-            throw AISummaryError.permissionRequired
-        }
-
         let config = try await AIConfig.current()
         
         DebugLogger.info("AISummaryService: ===== 开始调用AI API =====")

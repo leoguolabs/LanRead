@@ -193,7 +193,6 @@ struct LibraryView: View {
                     }
                 }
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) { LibraryAdChoice() }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
                 searchText = ""
             }

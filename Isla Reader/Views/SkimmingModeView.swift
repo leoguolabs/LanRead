@@ -258,9 +258,7 @@ struct SkimmingModeView: View {
         .onChange(of: currentChapterIndex) { newValue in
             guard isActive else { return }
             guard chapters.indices.contains(newValue) else { return }
-            service.storeLastVisitedChapterIndex(newValue, for: book)
-            preloadSummaries(from: newValue)
-            reportSkimmingChapterOpenMetric(for: newValue)
+            activateCurrentChapterIfReady()
             attemptPendingInterstitialAfterChapterSettled(reason: "chapter_index_changed")
         }
         .onChange(of: isCurrentChapterLoading) { newValue in
@@ -439,6 +437,11 @@ struct SkimmingModeView: View {
         if chapterSummaries[index] != nil || loadingChapterIndices.contains(index) {
             return
         }
+        if book.fileFormat != PublishedReadingGuide.fileFormat,
+           let reason = AIConsentManager.shared.accessError {
+            chapterErrors[index] = reason.localizedDescription
+            return
+        }
         loadingChapterIndices.insert(index)
         chapterErrors[index] = nil
         let chapter = chapters[index]
@@ -448,6 +451,9 @@ struct SkimmingModeView: View {
                 await MainActor.run {
                     self.chapterSummaries[index] = summary
                     self.loadingChapterIndices.remove(index)
+                    if isActive && currentChapterIndex == index {
+                        startReadingVisibleChapter()
+                    }
                     incrementSkimmingUsageAndPrepareAdIfNeeded(for: index)
                 }
             } catch {
@@ -740,12 +746,6 @@ struct SkimmingModeView: View {
         syncLiveActivityReadingProgressIfNeeded(reason: "skimming.pauseReadingSession")
     }
 
-    private func resumeReadingSession() {
-        readingStartTime = Date()
-        isActivelyReading = true
-        syncLiveActivityReadingProgressIfNeeded(reason: "skimming.resumeReadingSession")
-    }
-
     private func updateReadingTime(resetStartTime: Bool = false) {
         guard let startTime = readingStartTime, isActivelyReading else { return }
 
@@ -803,8 +803,8 @@ struct SkimmingModeView: View {
         guard isActive else { return }
         switch phase {
         case .active:
-            if !isActivelyReading {
-                resumeReadingSession()
+            if !isActivelyReading && chapterSummaries[currentChapterIndex] != nil {
+                startReadingVisibleChapter()
             }
         case .inactive, .background:
             if isActivelyReading {
@@ -844,10 +844,6 @@ struct SkimmingModeView: View {
     }
 
     private func activateSkimmingMode() {
-        if !isActivelyReading {
-            startReadingSession()
-        }
-        startReadingHeartbeat()
         activateCurrentChapterIfReady()
         syncLiveActivityReadingProgressIfNeeded(reason: "skimming.activate")
         if appSettings.adsEnabled(for: book) {
@@ -865,7 +861,23 @@ struct SkimmingModeView: View {
     @MainActor
     private func activateCurrentChapterIfReady() {
         guard chapters.indices.contains(currentChapterIndex) else { return }
+        if chapterSummaries[currentChapterIndex] != nil {
+            startReadingVisibleChapter()
+        } else if isActivelyReading {
+            stopReadingHeartbeat()
+            pauseReadingSession()
+        }
         preloadSummaries(from: currentChapterIndex)
+    }
+
+    @MainActor
+    private func startReadingVisibleChapter() {
+        guard isActive, scenePhase == .active, chapterSummaries[currentChapterIndex] != nil else { return }
+        if !isActivelyReading {
+            startReadingSession()
+            startReadingHeartbeat()
+        }
+        service.storeLastVisitedChapterIndex(currentChapterIndex, for: book)
         reportSkimmingChapterOpenMetric(for: currentChapterIndex)
     }
 
@@ -963,7 +975,11 @@ private struct SkimmingChapterPage: View {
                 if isLoading {
                     loadingSection
                 } else if let error {
-                    chapterErrorView(error)
+                    if rights == nil && !AIConsentManager.shared.hasExplicitPermission() {
+                        OnlineAIAccessView(onContinue: onRequestSummary)
+                    } else {
+                        chapterErrorView(error)
+                    }
                 } else if let summary {
                     summarySections(summary)
                 } else {
@@ -971,6 +987,8 @@ private struct SkimmingChapterPage: View {
                 }
                 if let rights {
                     GuideRightsNotice(rights: rights)
+                } else if summary != nil {
+                    ReadingAdBanner(localOnly: true)
                 }
             }
             .padding(24)

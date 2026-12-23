@@ -14,6 +14,7 @@ struct AISummaryView: View {
     @StateObject private var summaryService = AISummaryService.shared
     @StateObject private var appSettings = AppSettings.shared
     @State private var showingSummary = false
+    @State private var requiresAccess = false
     @State private var isFirstOpen = true
     @State private var navigateToSkimmingMode = false
     @State private var publication: PublishedReadingGuide?
@@ -121,9 +122,8 @@ struct AISummaryView: View {
             // 摘要头部
             summaryHeader
             
-            if appSettings.adsEnabled(for: book), let bannerUnitID = AdMobAdUnitIDs.fixedBanner {
-                ReadingAdBanner(adUnitID: bannerUnitID, placement: .summary)
-                    .padding(.top, 8)
+            if !FreeGuidePolicy.isPermanentlyFree(book) {
+                ReadingAdBanner(placement: .summary)
             }
             
             // 摘要内容
@@ -164,6 +164,8 @@ struct AISummaryView: View {
             let workID = publication?.workID ?? FreeGuidePolicy.workID(for: book)
             summaryTextView(text: FreeGuidePolicy.overview(savedGuide.summary, workID: workID),
                             keyPoints: savedGuide.keyPoints)
+        } else if requiresAccess {
+            OnlineAIAccessView(onContinue: checkAndGenerateSummary)
         } else if summaryService.isGenerating {
             generatingView
                 .onAppear {
@@ -374,7 +376,11 @@ struct AISummaryView: View {
         // 刷新 Book 对象以确保获取最新数据
         viewContext.refresh(book, mergeChanges: true)
         
-        if savedGuide != nil {
+        requiresAccess = savedGuide == nil && book.fileFormat != PublishedReadingGuide.fileFormat &&
+            !AIConsentManager.shared.hasExplicitPermission()
+        if requiresAccess {
+            showingSummary = true
+        } else if savedGuide != nil {
             showingSummary = true
             Task {
                 await summaryService.refreshSavedGuideIfNeeded(for: book)
@@ -404,6 +410,7 @@ struct AISummaryView: View {
                 }
                 DebugLogger.success("AISummaryView: 摘要生成完成")
             } catch {
+                requiresAccess = !AIConsentManager.shared.hasExplicitPermission()
                 DebugLogger.error("AISummaryView: 生成摘要失败 - \(error.localizedDescription)")
                 DebugLogger.error("AISummaryView: 错误详情 - \(error)")
             }
