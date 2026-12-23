@@ -24,6 +24,7 @@ def client(monkeypatch, tmp_path):
         "ISLA_REQUIRE_HTTPS": "false",
         "ISLA_LOG_FILE": str(tmp_path / "test.log"),
         "ISLA_METRICS_DATA_FILE": str(tmp_path / "metrics.jsonl"),
+        "ISLA_SEO_ANALYTICS_FILE": str(tmp_path / "seo_events.jsonl"),
     }
     for name, value in settings.items():
         monkeypatch.setenv(name, value)
@@ -144,6 +145,21 @@ def test_current_privacy_document(client, prefix):
     assert "__AI_PROVIDER" not in response.text
     assert "seo-beacon" not in response.text and "a7s.ai/" not in response.text
     assert response.headers["cache-control"] == "no-store"
+
+
+@pytest.mark.parametrize("language", ["en", "zh", "ja", "ko", "hi"])
+def test_site_privacy_summaries_cover_network_use_beyond_ai_and_notion(client, language):
+    prefix = "" if language == "en" else f"/{language}"
+    home = client.get(prefix + "/")
+    feature = client.get(prefix + "/features/local-first-privacy")
+    localized = client.get(f"/content/{language}.json")
+    assert home.status_code == feature.status_code == localized.status_code == 200
+    panel = home.text.split('<section id="privacy"', 1)[1].split("</section>", 1)[0]
+    assert f'href="{prefix}/privacy"' in panel
+    for summary in (panel, feature.text, " ".join(localized.json()["privacy"]["lines"])):
+        assert all(term in summary for term in ("1.1.0", "Notion", "AI"))
+    assert "Network only when you ask" not in feature.text
+    assert "network is used only" not in panel
 
 
 def test_invalid_sensitive_input_is_not_reflected(client):

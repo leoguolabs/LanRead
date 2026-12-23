@@ -55,7 +55,7 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
             },
             {
                 "q": "Does LanRead upload my EPUB library to the cloud?",
-                "a": "No. Your EPUB files, highlights, bookmarks, and reading statistics stay locally on your device. Network requests are only made when you explicitly trigger an AI action or enable Notion sync.",
+                "a": "LanRead stores imported EPUB files locally. If you allow AI sharing, it can send book details, text and questions to the provider. Notion sync can copy book details, reading progress, highlights and notes to the workspace you connect.",
             },
             {
                 "q": "Is LanRead free and which platforms are supported?",
@@ -79,7 +79,7 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
             },
             {
                 "q": "导入的 EPUB 书籍会上传到云端服务器吗？",
-                "a": "不会。你的 EPUB 文件、高亮、书签与阅读进度全部保存在本地设备。只有在你主动触发 AI 摘要/翻译/提问，或主动开启 Notion 同步时才会发生网络请求。",
+                "a": "导入的 EPUB 文件保存在本机。允许 AI 数据共享后，应用会按功能需要向服务商发送书籍信息、文本和问题。连接 Notion 后，书籍信息、阅读进度、高亮和笔记可同步到你选择的工作区。",
             },
             {
                 "q": "LanRead 是免费的吗？支持哪些设备？",
@@ -103,7 +103,7 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
             },
             {
                 "q": "EPUB ファイルはクラウドにアップロードされますか？",
-                "a": "いいえ。書籍ファイル、ハイライト、しおり、読書記録はすべて端末内に保存されます。通信が発生するのは AI 機能を呼び出したときと Notion 同期を有効にしたときだけです。",
+                "a": "取り込んだ EPUB ファイルは端末に保存されます。AI との共有を許可すると、書籍情報、本文、質問が提供元に送信されることがあります。Notion との連携により、書籍情報、進捗、ハイライト、メモを接続先のワークスペースに同期できます。",
             },
             {
                 "q": "LanRead は無料ですか？対応デバイスは？",
@@ -127,7 +127,7 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
             },
             {
                 "q": "내 EPUB 책 파일이 클라우드에 업로드되나요?",
-                "a": "아니요. EPUB 파일, 하이라이트, 북마크, 독서 통계는 모두 기기 내부에 저장됩니다. AI 기능을 요청하거나 Notion 동기화를 켠 경우에만 네트워크를 사용합니다.",
+                "a": "가져온 EPUB 파일은 기기에 보관됩니다. AI 공유를 허용하면 도서 정보, 본문, 질문이 제공업체로 전송될 수 있습니다. Notion을 연결하면 도서 정보, 독서 진행 상황, 하이라이트와 메모를 해당 워크스페이스에 동기화할 수 있습니다.",
             },
             {
                 "q": "무료인가요? 어떤 기기를 지원하나요?",
@@ -151,7 +151,7 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
             },
             {
                 "q": "क्या LanRead मेरी EPUB लाइब्रेरी क्लाउड पर अपलोड करता है?",
-                "a": "आपकी EPUB फ़ाइलें, हाइलाइट, बुकमार्क और पठन आँकड़े डिवाइस पर रहते हैं। AI सुविधा माँगने या Notion सिंक चालू करने पर ही संबंधित नेटवर्क अनुरोध भेजे जाते हैं।",
+                "a": "आयात की गई EPUB फ़ाइलें आपके डिवाइस पर रहती हैं। AI से साझा करने की अनुमति देने पर किताब की जानकारी, पाठ और प्रश्न सेवा प्रदाता को भेजे जा सकते हैं। Notion जोड़ने पर किताब की जानकारी, प्रगति, हाइलाइट और नोट चुने हुए वर्कस्पेस से सिंक हो सकते हैं।",
             },
             {
                 "q": "क्या LanRead मुफ़्त है और किन डिवाइस पर चलता है?",

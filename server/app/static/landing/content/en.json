@@ -28,7 +28,7 @@
   "facts": [
     { "label": "Platforms", "value": "iOS / iPadOS (macOS planned)" },
     { "label": "Storage", "value": "Saved locally by default, no signup required" },
-    { "label": "Reading data", "value": "On-device only" },
+    { "label": "Reading data", "value": "On device by default" },
     { "label": "Export", "value": "Notion export for highlights and bookmarks" },
     { "label": "Share Notes", "value": "Turn highlights and annotations into shareable note cards" }
   ],
@@ -110,9 +110,9 @@
   "privacy": {
     "title": "Privacy",
     "lines": [
-      "Your library, annotations, and reading history stay on your device by default.",
-      "Network requests happen only when you actively use AI features or export content.",
-      "We minimize unnecessary data exposure so reading stays private."
+      "LanRead stores imported EPUB files locally. If you allow AI sharing, it can send book details, text and questions to the provider. Notion sync can copy book details, reading progress, highlights and notes to the workspace you connect.",
+      "Looking up the AI provider, checking for updates and loading book lists, covers or guides use the internet. Ads and usage reports also use the network.",
+      "From iOS app version 1.1.0, non-personalized ads and usage statistics are separate choices in Settings. Older versions may contact ad and reporting services automatically."
     ]
   },
   "footer": {

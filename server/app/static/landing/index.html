@@ -917,7 +917,7 @@ section{padding:124px 0}
     <div>
       <div class="pill rv"><b>v1.0.5</b><span data-i="hero.pill">EPUB reader for iPhone &amp; iPad</span></div>
       <h1 class="rv" data-i="hero.title" data-html>Read deeper.<br><em>Think</em> further.</h1>
-      <p class="lede rv" data-i="hero.lede">LanRead turns every EPUB into a conversation. Highlight a line, ask what it means, translate it, or skim a whole chapter in seconds — while your library never leaves your device.</p>
+      <p class="lede rv" data-i="hero.lede">Read an EPUB on your device. Highlight a line, ask AI to explain or translate a passage, or skim a chapter. You decide when to share text with AI.</p>
       <div class="cta rv">
         <a class="btn primary" href="{{ app_store_href }}" data-cta="appstore" data-cta-label="home_hero">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.4-.9-2.4-3.7zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
@@ -927,7 +927,7 @@ section{padding:124px 0}
       <div class="meta rv">
         <div><strong>EPUB</strong><span data-i="meta.format">native import</span></div>
         <div><strong>{{ language_count }}</strong><span data-i="meta.langs">interface languages</span></div>
-        <div><strong>100%</strong><span data-i="meta.local">local library</span></div>
+        <div><strong data-i="meta.offline">Offline</strong><span data-i="meta.local">reading</span></div>
       </div>
     </div>
 
@@ -1074,15 +1074,16 @@ section{padding:124px 0}
       <div class="head rv" style="margin:0">
         <span class="mono" data-i="p.kicker">Privacy by design</span>
         <h2 data-i="p.title" data-html>Your books are <em>yours</em>.</h2>
-        <p data-i="p.sub">Your library, highlights and progress live on your device. The network is used only when you ask for AI help or turn on Notion sync. Export or wipe everything whenever you want.</p>
+        <p data-i="p.sub">You can read imported EPUBs offline. Book lists, covers, guides and update checks use the internet. In iOS app version 1.1.0, you choose separately whether to share text with AI, sync to Notion, allow ads or share usage statistics.</p>
+        <p><a href="{{ localized_paths.privacy }}" data-i="p.link" style="text-decoration:underline;text-underline-offset:4px">Read the privacy policy</a></p>
       </div>
       <div class="ledger rv">
-        <div><span data-i="l1">Books &amp; EPUB files</span><span class="loc" data-i="on">ON DEVICE</span></div>
-        <div><span data-i="l2">Highlights, notes, bookmarks</span><span class="loc" data-i="on">ON DEVICE</span></div>
-        <div><span data-i="l3">Reading stats &amp; goals</span><span class="loc" data-i="on">ON DEVICE</span></div>
-        <div><span data-i="l4">AI requests</span><span class="net" data-i="ask">WHEN YOU ASK</span></div>
+        <div><span data-i="l1">Imported EPUBs</span><span class="loc" data-i="on">LOCAL BY DEFAULT</span></div>
+        <div><span data-i="l2">Highlights, notes, bookmarks</span><span class="loc" data-i="on">LOCAL BY DEFAULT</span></div>
+        <div><span data-i="l3">Reading progress and goals</span><span class="loc" data-i="on">LOCAL BY DEFAULT</span></div>
+        <div><span data-i="l4">AI requests</span><span class="net" data-i="ask">WITH PERMISSION</span></div>
         <div><span data-i="l5">Notion sync</span><span class="net" data-i="opt">OPT-IN</span></div>
-        <div><span data-i="l6">JSON export &amp; full reset</span><span class="loc" data-i="any">ANY TIME</span></div>
+        <div><span data-i="l6">JSON export and local reset</span><span class="loc" data-i="any">ANY TIME</span></div>
       </div>
     </div>
   </section>
@@ -1149,9 +1150,9 @@ section{padding:124px 0}
 const T={
 zh:{"nav.features":"功能","nav.flow":"使用方式","nav.privacy":"隐私","nav.changelog":"更新日志","cta.short":"获取应用",
 "hero.pill":"为 iPhone 与 iPad 打造的 EPUB 阅读器","hero.title":"读得更深，<br><em>想</em>得更远。",
-"hero.lede":"LanRead 让每一本 EPUB 都能与你对话。划一句话，问它的含义、即时翻译，或几秒内略读整章——而你的书库始终留在你的设备上。",
+"hero.lede":"在本机读 EPUB，随手划下喜欢的句子。想看翻译、了解一段话的含义，或略读整章时，由你决定是否把文本分享给 AI。",
 "cta.store":"在 App Store 下载","cta.source":"查看源码","cta.android":"Android 源码",
-"meta.format":"原生导入","meta.langs":"种界面语言","meta.local":"本地书库",
+"meta.format":"原生导入","meta.langs":"种界面语言","meta.offline":"离线","meta.local":"阅读",
 "float.t":"今日 · 24 分钟","float.s":"目标 72%","page.chap":"第四章 · 灯塔","page.h":"论慢慢专注的艺术",
 "page.p1":"我们阅读，不是为了读完一本书，而是为了被它改变。<span class=\"hl\">每一个让我们停留的句子，都会变成一间可以随时回去的小屋</span>，里面摆满了我们自己的思考。",
 "page.p2":"所以，页边从来不是空白。那是读者开始回信的地方。",
@@ -1169,14 +1170,14 @@ zh:{"nav.features":"功能","nav.flow":"使用方式","nav.privacy":"隐私","na
 "w.kicker":"使用方式","w.title":"从文件到<em>洞见</em>，只需四步。",
 "s1.t":"导入","s1.d":"从「文件」打开任意 EPUB，自动识别重复书籍。","s2.t":"阅读","s2.d":"自定主题、字体与翻页方式，书签与完整目录。","s3.t":"标记","s3.d":"高亮、批注、合并高亮，随时跳回原处。","s4.t":"理解","s4.d":"摘要、略读与 AI 回答，把阅读变成理解。",
 "g.kicker":"应用内一览","g.play":"开始自动滚动","g.pause":"暂停自动滚动","g.prev":"上一张截图","g.next":"下一张截图",
-"p.kicker":"隐私优先","p.title":"你的书，<br><em>只属于你</em>。","p.sub":"书库、高亮与进度都保存在你的设备上。只有在你请求 AI 帮助或开启 Notion 同步时才会联网。随时导出或清除全部数据。",
-"l1":"书籍与 EPUB 文件","l2":"高亮、笔记、书签","l3":"阅读统计与目标","l4":"AI 请求","l5":"Notion 同步","l6":"JSON 导出与完全重置","on":"仅在设备","ask":"按需","opt":"可选","any":"随时",
+"p.kicker":"隐私优先","p.title":"你的书，<br><em>只属于你</em>。","p.link":"查看隐私政策","p.sub":"导入的 EPUB 可以离线阅读。加载书单、封面和导读，以及检查更新时需要联网。从 iOS 版 1.1.0 起，你可以分别决定是否向 AI 分享文本、同步到 Notion、允许广告或分享使用统计。",
+"l1":"导入的 EPUB","l2":"高亮、笔记与书签","l3":"阅读进度与目标","l4":"AI 请求","l5":"Notion 同步","l6":"导出 JSON 与清除本机数据","on":"默认本地","ask":"需授权","opt":"可选","any":"随时",
 "end.title":"<span>下一本书</span><span>正在<em>等你</em></span>","end.sub":"iPhone 与 iPad 免费下载，也提供 Android 版本。",
 "tick":["划线","笔记","AI 摘要","翻译","略读","书签","阅读目标","Notion 同步","分享卡片","实时活动"]},
 ja:{"nav.features":"機能","nav.flow":"使い方","nav.privacy":"プライバシー","nav.changelog":"更新履歴","cta.short":"入手する",
 "hero.pill":"iPhone・iPad のための EPUB リーダー","hero.title":"深く読む。<br>もっと<em>考える</em>。",
-"hero.lede":"LanRead はすべての EPUB を対話に変えます。一文を選んで意味を尋ね、翻訳し、章全体を数秒で流し読み。ライブラリはデバイスから出ません。",
-"cta.store":"App Store でダウンロード","cta.source":"ソースを見る","cta.android":"Android ソース","meta.format":"ネイティブ読込","meta.langs":"表示言語","meta.local":"ローカル保存",
+"hero.lede":"端末で EPUB を読み、気になる一文にハイライトを付けましょう。文章の解説や翻訳、章の要約を頼むときは、AI とテキストを共有するかどうかを選べます。",
+"cta.store":"App Store でダウンロード","cta.source":"ソースを見る","cta.android":"Android ソース","meta.format":"ネイティブ読込","meta.langs":"表示言語","meta.offline":"オフライン","meta.local":"読書",
 "ai.explain":"解説","ai.translate":"翻訳","ai.ask":"質問",
 "ai.out":"著者は心に残る一節を『部屋』にたとえています。何度も立ち戻り、自分の思索で満たしていく場所という意味です。",
 "ai.out.translate":"「立ち止まって味わう一文はどれも、いつでも戻れる小さな部屋になり、私たち自身の思考で満たされていく。」",
@@ -1185,13 +1186,13 @@ ja:{"nav.features":"機能","nav.flow":"使い方","nav.privacy":"プライバ�
 "b1.t":"翻訳・解説・質問をページの上で。","b2.t":"一ページ目の前に本を知る。","b3.t":"章ごとに、ひと目で。","b4.t":"習慣が形になるのを見る。","b5.t":"ハイライトを Notion へ。","b6.t":"シェアしたくなる一文。","b7.t":"ライブアクティビティ。",
 "w.title":"ファイルから<em>洞察</em>まで、四つのステップ。","s1.t":"読み込む","s2.t":"読む","s3.t":"印をつける","s4.t":"理解する",
 "g.kicker":"アプリ画面","g.play":"自動スクロールを開始","g.pause":"自動スクロールを一時停止","g.prev":"前のスクリーンショット","g.next":"次のスクリーンショット",
-"p.title":"あなたの本は<em>あなたのもの</em>。","p.sub":"ライブラリ、ハイライト、進捗はデバイスに保存されます。通信は AI を使うときと Notion 同期をオンにしたときだけ。",
-"on":"端末内","ask":"必要時","opt":"任意","any":"いつでも","end.title":"次の一冊が<br><em>待っている</em>。","end.sub":"iPhone・iPad で無料。Android 版もあります。",
+"p.title":"あなたの本は<em>あなたのもの</em>。","p.link":"プライバシーポリシーを読む","p.sub":"取り込んだ EPUB はオフラインで読めます。書籍リスト、表紙、読書ガイドの取得や更新の確認には通信が必要です。iOS 版 1.1.0 以降では、AI とのテキスト共有、Notion 同期、広告、利用統計を個別に選択できます。",
+"l1":"取り込んだ EPUB","l2":"ハイライト、メモ、しおり","l3":"読書の進捗と目標","l4":"AI リクエスト","l5":"Notion 同期","l6":"JSON 出力と端末内データの削除","on":"標準は端末内","ask":"許可後","opt":"任意","any":"いつでも","end.title":"次の一冊が<br><em>待っている</em>。","end.sub":"iPhone・iPad で無料。Android 版もあります。",
 "tick":["ハイライト","メモ","AI 要約","翻訳","流し読み","しおり","読書目標","Notion 同期","シェアカード","ライブアクティビティ"]},
 ko:{"nav.features":"기능","nav.flow":"사용 방법","nav.privacy":"개인정보","nav.changelog":"변경 기록","cta.short":"앱 받기",
 "hero.pill":"iPhone·iPad를 위한 EPUB 리더","hero.title":"더 깊이 읽고,<br>더 멀리 <em>생각</em>하다.",
-"hero.lede":"LanRead는 모든 EPUB을 대화로 바꿉니다. 문장을 선택해 의미를 묻고, 번역하고, 한 챕터를 몇 초 만에 훑어보세요. 서재는 기기를 떠나지 않습니다.",
-"cta.store":"App Store에서 다운로드","cta.source":"소스 보기","cta.android":"Android 소스","meta.format":"기본 가져오기","meta.langs":"인터페이스 언어","meta.local":"로컬 서재",
+"hero.lede":"기기에서 EPUB을 읽고 마음에 드는 문장에 표시하세요. 구절을 설명하거나 번역하고 챕터를 요약할 때 AI와 텍스트를 공유할지 직접 선택할 수 있습니다.",
+"cta.store":"App Store에서 다운로드","cta.source":"소스 보기","cta.android":"Android 소스","meta.format":"기본 가져오기","meta.langs":"인터페이스 언어","meta.offline":"오프라인","meta.local":"독서",
 "ai.explain":"설명","ai.translate":"번역","ai.ask":"질문",
 "ai.out":"저자는 기억에 남는 문장을 '방'에 비유합니다. 시간이 지나도 다시 돌아와 자신의 생각으로 채워가는 공간이라는 뜻입니다.",
 "ai.out.translate":"“우리가 오래 머무는 모든 문장은 언제든 돌아갈 수 있는 작은 방이 되어, 우리만의 생각으로 채워집니다.”",
@@ -1200,8 +1201,8 @@ ko:{"nav.features":"기능","nav.flow":"사용 방법","nav.privacy":"개인정�
 "b1.t":"번역, 설명, 질문을 페이지 위에서.","b2.t":"첫 페이지 전에 책을 파악하세요.","b3.t":"챕터별로 한눈에.","b4.t":"습관이 자라는 걸 지켜보세요.","b5.t":"하이라이트를 Notion으로.","b6.t":"공유하고 싶은 문장.","b7.t":"라이브 액티비티.",
 "w.title":"파일에서 <em>통찰</em>까지 네 단계.","s1.t":"가져오기","s2.t":"읽기","s3.t":"표시하기","s4.t":"이해하기",
 "g.kicker":"앱 화면 미리보기","g.play":"자동 스크롤 시작","g.pause":"자동 스크롤 일시 중지","g.prev":"이전 스크린샷","g.next":"다음 스크린샷",
-"p.title":"당신의 책은 <em>당신의 것</em>.","p.sub":"서재, 하이라이트, 진행 상황은 기기에 저장됩니다. AI 도움을 요청하거나 Notion 동기화를 켤 때만 네트워크를 사용합니다.",
-"on":"기기 내","ask":"요청 시","opt":"선택","any":"언제든","end.title":"다음 책이<br><em>기다리고</em> 있어요.","end.sub":"iPhone·iPad 무료. Android 버전도 있습니다.",
+"p.title":"당신의 책은 <em>당신의 것</em>.","p.link":"개인정보 처리방침 보기","p.sub":"가져온 EPUB은 오프라인에서 읽을 수 있습니다. 도서 목록, 표지, 가이드와 업데이트 정보를 불러올 때는 인터넷을 사용합니다. iOS 앱 1.1.0부터 AI 텍스트 공유, Notion 동기화, 광고, 사용 통계를 각각 선택할 수 있습니다.",
+"l1":"가져온 EPUB","l2":"하이라이트, 메모, 북마크","l3":"독서 진행 상황과 목표","l4":"AI 요청","l5":"Notion 동기화","l6":"JSON 내보내기 및 기기 데이터 삭제","on":"기본은 기기 저장","ask":"허용 후","opt":"선택","any":"언제든","end.title":"다음 책이<br><em>기다리고</em> 있어요.","end.sub":"iPhone·iPad 무료. Android 버전도 있습니다.",
 "tick":["하이라이트","노트","AI 요약","번역","훑어보기","북마크","독서 목표","Notion 동기화","공유 카드","라이브 액티비티"]}
 };
 const EN_TICK=["Highlights","Notes","AI summaries","Translation","Skimming","Bookmarks","Reading goals","Notion sync","Share cards","Live Activity"];
