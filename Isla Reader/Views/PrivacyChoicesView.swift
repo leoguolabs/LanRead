@@ -20,6 +20,8 @@ struct OnlineAIAccessView: View {
                 Button("ai.access.continue", action: onContinue)
                     .accessibilityIdentifier("ai.access.continue")
                     .buttonStyle(.borderedProminent)
+                    .foregroundStyle(LanReadColors.paper)
+                    .tint(LanReadColors.accent)
             }
         }
         .frame(maxWidth: .infinity)
