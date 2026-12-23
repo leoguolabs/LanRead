@@ -42,6 +42,7 @@ enum LibraryFilterType: Equatable {
 struct LibraryView: View {
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var typeSize
     @StateObject private var summaryService = AISummaryService.shared
     @StateObject private var importService = BookImportService.shared
     
@@ -90,12 +91,42 @@ struct LibraryView: View {
         return items
     }
     
+    private var cardWidth: CGFloat {
+        typeSize.isAccessibilitySize ? 260 : ResponsiveLayout.cardWidth(for: horizontalSizeClass)
+    }
+
     private var columns: [GridItem] {
-        let width = ResponsiveLayout.cardWidth(for: horizontalSizeClass)
         let spacing = ResponsiveLayout.spacing(for: horizontalSizeClass)
-        return [GridItem(.adaptive(minimum: width), spacing: spacing)]
+        return [GridItem(.adaptive(minimum: cardWidth), spacing: spacing)]
     }
     
+    private var libraryTitle: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarLeading) {
+            Text("library.title")
+                .font(.largeTitle.bold())
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("library.title")
+        }
+    }
+
+    private var importButton: some ToolbarContent {
+        ToolbarItem(placement: .navigationBarTrailing) {
+            Button(action: handleAddBookTapped) {
+                Image(systemName: "plus")
+                    .font(.title2)
+                    .foregroundStyle(LanReadColors.accent)
+                    .frame(width: 44, height: 44)
+                    .lanReadGlassSurface(cornerRadius: 22, interactive: true)
+                    .contentShape(Circle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text("library.import.title"))
+            .accessibilityIdentifier("library.import")
+        }
+    }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
@@ -118,6 +149,7 @@ struct LibraryView: View {
                     Button(action: { showingFilterSheet = true }) {
                         Image(systemName: selectedFilter != .all ? "line.3.horizontal.decrease.circle.fill" : "line.3.horizontal.decrease.circle")
                             .font(.title3)
+                            .adaptiveDynamicTypeSize()
                             .foregroundColor(LanReadColors.ink)
                             .frame(width: 38, height: 38)
                     }
@@ -142,7 +174,7 @@ struct LibraryView: View {
                     ScrollView {
                         LazyVGrid(columns: columns, spacing: 20) {
                             ForEach(filteredBooks, id: \.objectID) { item in
-                                BookCardView(libraryItem: item, onTap: {
+                                BookCardView(libraryItem: item, cardWidth: cardWidth, onTap: {
                                     withResolvedBook(from: item, actionName: "书籍卡片点击") { book in
                                         DebugLogger.info("LibraryView: 书籍卡片点击")
                                         DebugLogger.info("LibraryView: 点击的书籍 = \(book.displayTitle)")
@@ -197,30 +229,15 @@ struct LibraryView: View {
                 searchText = ""
             }
             .lanReadPage()
-            .navigationTitle(NSLocalizedString("library.title", comment: ""))
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.large)
-            #endif
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                #if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: handleAddBookTapped) {
-                        Image(systemName: "plus")
-                            .font(.title2)
-                    }
-                    .lanReadGlassButtonStyle()
-                    .accessibilityLabel(Text("library.import.title"))
-                    .accessibilityIdentifier("library.import")
+                if #available(iOS 26, *) {
+                    libraryTitle.sharedBackgroundVisibility(.hidden)
+                    importButton.sharedBackgroundVisibility(.hidden)
+                } else {
+                    libraryTitle
+                    importButton
                 }
-                #else
-                ToolbarItem(placement: .primaryAction) {
-                    Button(action: handleAddBookTapped) {
-                        Image(systemName: "plus")
-                            .font(.title2)
-                    }
-                    .lanReadGlassButtonStyle()
-                }
-                #endif
             }
             .sheet(isPresented: $showingImportSheet) {
                 ImportBookView(onBookImported: { book in
@@ -555,6 +572,7 @@ private struct LibraryGuideCover: View {
 
 struct BookCardView: View {
     let libraryItem: LibraryItem
+    let cardWidth: CGFloat
     var onTap: (() -> Void)? = nil
     var onSkim: (() -> Void)? = nil
     var onShowBookmarks: (() -> Void)? = nil
@@ -563,12 +581,7 @@ struct BookCardView: View {
     var onContinueReading: (() -> Void)? = nil
     var onToggleFavorite: (() -> Void)? = nil
     var onRemoveFromLibrary: (() -> Void)? = nil
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    
-    private var cardWidth: CGFloat {
-        ResponsiveLayout.cardWidth(for: horizontalSizeClass)
-    }
-    
+
     private var cardHeight: CGFloat {
         cardWidth * 1.4
     }
@@ -608,17 +621,22 @@ struct BookCardView: View {
             
             // Progress Indicator, Favorite Badge and Status Badge
             VStack {
-                HStack(spacing: 6) {
-                    // Progress Indicator - show for all books with reading progress > 0
-                    if let progress = libraryItem.book.readingProgress,
-                       progress.progressPercentage > 0 {
-                        ProgressIndicatorBadge(progress: progress.progressPercentage)
+                if let progress = libraryItem.book.readingProgress?.progressPercentage, progress > 0 {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 0) {
+                            ProgressIndicatorBadge(progress: progress)
+                            Spacer(minLength: 4)
+                            StatusBadge(status: libraryItem.status)
+                        }
+                        VStack(alignment: .trailing, spacing: 4) {
+                            StatusBadge(status: libraryItem.status)
+                            ProgressIndicatorBadge(progress: progress)
+                        }
                     }
-                    
-                    Spacer()
-                    
-                    // Status Badge
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                } else {
                     StatusBadge(status: libraryItem.status)
+                        .frame(maxWidth: .infinity, alignment: .trailing)
                 }
                 Spacer()
                 HStack {

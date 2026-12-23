@@ -178,6 +178,21 @@ final class LibraryReaderJourneyTests: XCTestCase {
         XCTAssertTrue(sample.waitForExistence(timeout: 4))
     }
 
+    func testLibraryTitleAndImportShareRowAboveSearch() {
+        let title = app.staticTexts["library.title"]
+        let add = app.buttons["library.import"]
+        let search = app.textFields["Search books or authors"]
+        XCTAssertTrue(title.waitForExistence(timeout: 8))
+        XCTAssertTrue(add.isHittable)
+        XCTAssertEqual(title.label, "Library")
+        XCTAssertGreaterThanOrEqual(add.frame.height, 44)
+        XCTAssertGreaterThanOrEqual(add.frame.width, 44)
+        XCTAssertGreaterThan(title.frame.width, 90)
+        XCTAssertLessThan(title.frame.maxX, add.frame.minX)
+        XCTAssertEqual(title.frame.midY, add.frame.midY, accuracy: 3)
+        XCTAssertLessThanOrEqual(add.frame.maxY, search.frame.minY)
+    }
+
     func testImportSheetAdvertisesEPUBAndCancels() {
         tap(app.buttons["library.import"])
         XCTAssertTrue(app.staticTexts["Import EPUB books from Files or another app."].exists)
