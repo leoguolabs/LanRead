@@ -107,6 +107,9 @@ struct LibraryView: View {
                         TextField("library.search.placeholder", text: $searchText,
                                   prompt: Text("library.search.placeholder").foregroundColor(LanReadColors.secondary))
                             .textFieldStyle(PlainTextFieldStyle())
+                            .autocorrectionDisabled()
+                            .textInputAutocapitalization(.never)
+                            .privacySensitive()
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
@@ -189,6 +192,10 @@ struct LibraryView: View {
                         .id(refreshID)
                     }
                 }
+            }
+            .safeAreaInset(edge: .bottom, spacing: 0) { LibraryAdChoice() }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+                searchText = ""
             }
             .lanReadPage()
             .navigationTitle(NSLocalizedString("library.title", comment: ""))

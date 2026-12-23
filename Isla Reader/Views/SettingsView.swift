@@ -5,12 +5,14 @@
 //  Created by 郭亮 on 2025/9/10.
 //
 
+import CoreData
 import SwiftUI
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @StateObject private var appSettings = AppSettings.shared
     @StateObject private var aiConsentManager = AIConsentManager.shared
+    @ObservedObject private var discussions = DiscussionPreferences.shared
     @EnvironmentObject private var notionSessionManager: NotionSessionManager
     @State private var showingAbout = false
     @State private var showingDataManagement = false
@@ -139,6 +141,23 @@ struct SettingsView: View {
                         }
                     }
 
+                    NavigationLink(destination: PrivacyChoicesView()) {
+                        settingsRowLabel(
+                            NSLocalizedString("privacy.choices.title", comment: ""),
+                            systemImage: "hand.raised"
+                        )
+                    }
+                    .accessibilityIdentifier("settings.privacy.choices")
+
+                    if !discussions.hidden.isEmpty {
+                        NavigationLink {
+                            HiddenDiscussionAuthorsView(preferences: discussions)
+                        } label: {
+                            settingsRowLabel(NSLocalizedString("discussion.hidden", comment: ""), systemImage: "person.slash")
+                        }
+                        .accessibilityIdentifier("settings.discussions.hidden")
+                    }
+
                     Button(action: { showingDataManagement = true }) {
                         settingsRowLabel(
                             NSLocalizedString("settings.data_management", comment: ""),
@@ -175,6 +194,13 @@ struct SettingsView: View {
                                 .font(.caption)
                                 .foregroundColor(LanReadColors.secondary)
                         }
+                    }
+
+                    Link(destination: URL(string: "mailto:\(GuideRights.email)?subject=LanRead%20AI%20feedback")!) {
+                        settingsRowLabel(
+                            NSLocalizedString("ai.feedback", comment: ""),
+                            systemImage: "flag"
+                        )
                     }
 
                     Link(destination: privacyPolicyURL) {
@@ -1778,4 +1804,23 @@ private struct NotionParentPagePickerView: View {
 #Preview {
     SettingsView()
         .environmentObject(NotionSessionManager.shared)
+}
+
+private struct HiddenDiscussionAuthorsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var preferences: DiscussionPreferences
+
+    var body: some View {
+        List(preferences.hidden.sorted(), id: \.self) { author in
+            HStack {
+                Text(verbatim: author)
+                Spacer()
+                Button("discussion.restore") {
+                    preferences.show(author)
+                    if preferences.hidden.isEmpty { dismiss() }
+                }
+            }
+        }
+        .navigationTitle("discussion.hidden")
+    }
 }

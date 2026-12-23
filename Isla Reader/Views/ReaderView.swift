@@ -2479,17 +2479,8 @@ struct ReaderView: View {
         Group {
             if appSettings.adsEnabled(for: book) {
                 if let adUnit = AdMobAdUnitIDs.fixedBanner {
-                    BannerAdView(adUnitID: adUnit)
+                    ReadingAdBanner(adUnitID: adUnit)
                         .frame(maxWidth: .infinity)
-                        .frame(height: 60)
-                } else {
-                    Text(NSLocalizedString("ads.slot_not_configured", comment: ""))
-                        .font(.footnote)
-                        .foregroundColor(LanReadColors.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(LanReadColors.surface)
-                        .cornerRadius(12)
                 }
             }
         }
@@ -3700,7 +3691,8 @@ private struct LinkTargetPreviewWebView: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> WKWebView {
-        let webView = WKWebView(frame: .zero)
+        let webView = WKWebView(frame: .zero, configuration: ReaderContentPolicy.configuration())
+        webView.allowsLinkPreview = false
         webView.navigationDelegate = context.coordinator
         webView.isOpaque = false
         webView.backgroundColor = .clear
@@ -3730,6 +3722,7 @@ private struct LinkTargetPreviewWebView: UIViewRepresentable {
         <html>
         <head>
             <meta charset="UTF-8">
+            \(ReaderContentPolicy.meta)
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <style>
                 html, body {
@@ -3774,6 +3767,10 @@ private struct LinkTargetPreviewWebView: UIViewRepresentable {
 
         init(fragment: String?) {
             self.fragment = fragment
+        }
+
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+            return ReaderContentPolicy.navigation(to: navigationAction.request.url)
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

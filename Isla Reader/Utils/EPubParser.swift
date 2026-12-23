@@ -105,6 +105,13 @@ class EPubParser {
     private static let tocEntryInitialDetailedCount = 3
     private static let tocEntryProgressInterval = 50
     
+    static func clearMetadataCache() {
+        cacheLock.lock()
+        defer { cacheLock.unlock() }
+        metadataCache.removeAll()
+        metadataCacheOrder.removeAll()
+    }
+
     static func parseEPub(from url: URL) throws -> EPubMetadata {
         DebugLogger.info("EPubParser: 开始解析ePub文件")
         DebugLogger.info("EPubParser: 文件URL: \(url.absoluteString)")
@@ -112,7 +119,7 @@ class EPubParser {
         
         // 检查文件是否存在
         let fileManager = FileManager.default
-        guard fileManager.fileExists(atPath: url.path) else {
+        guard url.isFileURL, fileManager.fileExists(atPath: url.path) else {
             DebugLogger.error("EPubParser: 文件不存在: \(url.path)")
             throw EPubParseError.fileNotFound
         }
@@ -169,7 +176,9 @@ class EPubParser {
             DebugLogger.info("EPubParser: OPF文件路径: \(rootfilePath)")
             
             // 解析 OPF 文件
-            let opfPath = tempDir.appendingPathComponent(rootfilePath)
+            guard let opfPath = localResource(rootfilePath, relativeTo: tempDir, in: tempDir) else {
+                throw EPubParseError.invalidContainer
+            }
             let opfBaseURL = opfPath.deletingLastPathComponent()
             
             let opfData = try Data(contentsOf: opfPath)
@@ -185,11 +194,20 @@ class EPubParser {
             DebugLogger.info("EPubParser: 语言: \(language ?? "未知")")
             
             // 解析目录（TOC）
-            let tocEntries = parseTOC(opfInfo: opfInfo, baseURL: opfBaseURL, coverId: opfInfo.coverId)
+            let tocEntries = parseTOC(
+                opfInfo: opfInfo, baseURL: opfBaseURL, root: tempDir, coverId: opfInfo.coverId
+            )
             DebugLogger.info("EPubParser: 从TOC解析了 \(tocEntries.count) 个标题（含层级）")
             
             // 解析章节
-            let chapterResult = try parseChapters(spineItems: opfInfo.spineItems, manifestMap: opfInfo.manifestMap, baseURL: opfBaseURL, tocEntries: tocEntries, coverId: opfInfo.coverId)
+            let chapterResult = try parseChapters(
+                spineItems: opfInfo.spineItems,
+                manifestMap: opfInfo.manifestMap,
+                baseURL: opfBaseURL,
+                root: tempDir,
+                tocEntries: tocEntries,
+                coverId: opfInfo.coverId
+            )
             let chapters = chapterResult.chapters
             DebugLogger.success("EPubParser: 成功解析 \(chapters.count) 个章节")
             
@@ -201,7 +219,8 @@ class EPubParser {
                 coverId: opfInfo.coverId,
                 coverHref: opfInfo.coverHref,
                 manifestMap: opfInfo.manifestMap,
-                baseURL: opfBaseURL
+                baseURL: opfBaseURL,
+                root: tempDir
             )
             
             let metadata = EPubMetadata(
@@ -1011,20 +1030,20 @@ class EPubParser {
         return ordered
     }
 
-    private static func resolveRelativePathURL(_ href: String, relativeTo baseURL: URL) -> URL {
-        let withoutFragment = href.components(separatedBy: "#").first ?? href
-        let withoutQuery = withoutFragment.components(separatedBy: "?").first ?? withoutFragment
-        let decodedPath = withoutQuery.removingPercentEncoding ?? withoutQuery
-
-        if let absolute = URL(string: decodedPath), absolute.isFileURL {
-            return absolute.standardizedFileURL
-        }
-
-        if let relative = URL(string: decodedPath, relativeTo: baseURL) {
-            return relative.standardizedFileURL
-        }
-
-        return baseURL.appendingPathComponent(decodedPath).standardizedFileURL
+    // Only load resources that belong to this extracted EPUB. A chapter
+    // may refer to a sibling folder, so check the resolved path against
+    // the book root rather than the current chapter's directory.
+    static func localResource(_ href: String, relativeTo baseURL: URL, in root: URL) -> URL? {
+        let path = href.prefix { $0 != "#" && $0 != "?" }
+        let decoded = (path.removingPercentEncoding ?? String(path))
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard root.isFileURL, baseURL.isFileURL, !decoded.isEmpty,
+              !decoded.hasPrefix("/"), !decoded.contains("\0"),
+              URLComponents(string: decoded)?.scheme == nil else { return nil }
+        let target = baseURL.appendingPathComponent(decoded).standardizedFileURL.resolvingSymlinksInPath()
+        let directory = root.standardizedFileURL.resolvingSymlinksInPath()
+        guard target.path.hasPrefix(directory.path + "/") else { return nil }
+        return target
     }
 
     // MARK: - 非内容项过滤
@@ -1233,7 +1252,7 @@ class EPubParser {
     
     // MARK: - 目录解析
     
-    private static func parseTOC(opfInfo: OPFInfo, baseURL: URL, coverId: String?) -> [TOCEntry] {
+    private static func parseTOC(opfInfo: OPFInfo, baseURL: URL, root: URL, coverId: String?) -> [TOCEntry] {
         let candidates = buildTOCCandidateIds(from: opfInfo)
         if candidates.isEmpty {
             DebugLogger.info("EPubParser: 未找到TOC候选项")
@@ -1242,8 +1261,8 @@ class EPubParser {
 
         for candidateId in candidates {
             guard let tocHref = opfInfo.manifestMap[candidateId] else { continue }
-            let tocURL = resolveRelativePathURL(tocHref, relativeTo: baseURL)
-            guard let tocData = try? Data(contentsOf: tocURL),
+            guard let tocURL = localResource(tocHref, relativeTo: baseURL, in: root),
+                  let tocData = try? Data(contentsOf: tocURL),
                   let tocString = decodeXMLText(tocData) else {
                 DebugLogger.warning("EPubParser: 无法读取TOC文件: id=\(candidateId), href=\(tocHref)")
                 continue
@@ -1646,7 +1665,15 @@ class EPubParser {
     
     // MARK: - 章节解析
     
-    private static func parseChapters(spineItems: [String], manifestMap: [String: String], baseURL: URL, tocEntries: [TOCEntry], coverId: String?, skipCovers: Bool = true) throws -> (chapters: [Chapter], hrefToChapterIndex: [String: Int]) {
+    private static func parseChapters(
+        spineItems: [String],
+        manifestMap: [String: String],
+        baseURL: URL,
+        root: URL,
+        tocEntries: [TOCEntry],
+        coverId: String?,
+        skipCovers: Bool = true
+    ) throws -> (chapters: [Chapter], hrefToChapterIndex: [String: Int]) {
         DebugLogger.info("EPubParser: 开始解析章节")
         DebugLogger.info("EPubParser: Spine中有 \(spineItems.count) 个项目")
         DebugLogger.info("EPubParser: Manifest中有 \(manifestMap.count) 个项目")
@@ -1705,7 +1732,7 @@ class EPubParser {
                 continue
             }
             
-            let chapterURL = resolveRelativePathURL(decodedHref, relativeTo: baseURL)
+            guard let chapterURL = localResource(href, relativeTo: baseURL, in: root) else { continue }
             
             do {
                 let htmlContent = try String(contentsOf: chapterURL, encoding: .utf8)
@@ -1727,7 +1754,7 @@ class EPubParser {
                 }
                 
                 // 清理HTML用于移动端显示，并嵌入图片
-                let cleanedHTML = cleanHTMLForMobileDisplay(htmlContent, baseURL: chapterURL.deletingLastPathComponent())
+                let cleanedHTML = cleanHTMLForMobileDisplay(htmlContent, baseURL: chapterURL.deletingLastPathComponent(), root: root)
                 
                 let chapterIndex = chapters.count
                 if hrefToChapterIndex[normalizedHref] == nil {
@@ -1754,7 +1781,7 @@ class EPubParser {
         }
         
         if skippedCoverCount > 0 && skippedCoverCount == spineItems.count {
-            return try parseChapters(spineItems: spineItems, manifestMap: manifestMap, baseURL: baseURL,
+            return try parseChapters(spineItems: spineItems, manifestMap: manifestMap, baseURL: baseURL, root: root,
                                      tocEntries: tocEntries, coverId: coverId, skipCovers: false)
         }
         guard !chapters.isEmpty else { throw EPubParseError.noReadableChapters }
@@ -1866,7 +1893,7 @@ class EPubParser {
     }
     
     // 清理HTML用于移动端显示，保留结构但移除不需要的元素
-    private static func cleanHTMLForMobileDisplay(_ html: String, baseURL: URL) -> String {
+    private static func cleanHTMLForMobileDisplay(_ html: String, baseURL: URL, root: URL) -> String {
         var cleanedHTML = html
         
         // 移除脚本和样式标签
@@ -1882,7 +1909,7 @@ class EPubParser {
         cleanedHTML = cleanedHTML.replacingOccurrences(of: "max-width:\\s*\\d+px", with: "max-width: 100%", options: .regularExpression)
         
         // 处理图片标签，将图片转换为base64嵌入
-        cleanedHTML = embedImagesAsBase64(in: cleanedHTML, baseURL: baseURL)
+        cleanedHTML = embedImagesAsBase64(in: cleanedHTML, baseURL: baseURL, root: root)
         
         // 提取body内容（如果存在）
         if let bodyRange = cleanedHTML.range(of: "<body[^>]*>([\\s\\S]*?)</body>", options: .regularExpression) {
@@ -1969,7 +1996,7 @@ class EPubParser {
     }
     
     // 将HTML中的图片转换为base64嵌入
-    private static func embedImagesAsBase64(in html: String, baseURL: URL) -> String {
+    private static func embedImagesAsBase64(in html: String, baseURL: URL, root: URL) -> String {
         var result = html
         
         // 查找所有img标签
@@ -1997,7 +2024,7 @@ class EPubParser {
                 }
                 
                 // 构建图片文件的完整路径
-                let imageURL = resolveRelativePathURL(src, relativeTo: baseURL)
+                guard let imageURL = localResource(src, relativeTo: baseURL, in: root) else { continue }
                 
                 // 尝试读取图片数据
                 if let imageData = try? Data(contentsOf: imageURL) {
@@ -2042,29 +2069,19 @@ class EPubParser {
     
     // MARK: - 封面提取
     
-    private static func extractCoverImage(coverId: String?, coverHref: String?, manifestMap: [String: String], baseURL: URL) -> Data? {
-        // 如果有 cover id，尝试查找对应的图片
-        if let coverId = coverId, let href = manifestMap[coverId] {
-            let coverURL = resolveRelativePathURL(href, relativeTo: baseURL)
-            return try? Data(contentsOf: coverURL)
+    private static func extractCoverImage(
+        coverId: String?, coverHref: String?, manifestMap: [String: String], baseURL: URL, root: URL
+    ) -> Data? {
+        let preferred = [coverId.flatMap { manifestMap[$0] }, coverHref].compactMap { $0 }
+        let fallback = manifestMap.values.filter { href in
+            ["jpg", "jpeg", "png", "gif"].contains((href as NSString).pathExtension.lowercased())
         }
-
-        if let coverHref {
-            let coverURL = resolveRelativePathURL(coverHref, relativeTo: baseURL)
-            return try? Data(contentsOf: coverURL)
-        }
-        
-        // 如果没有找到，尝试查找第一个图片文件
-        for (_, href) in manifestMap {
-            if href.hasSuffix(".jpg") || href.hasSuffix(".jpeg") || 
-               href.hasSuffix(".png") || href.hasSuffix(".gif") {
-                let imageURL = resolveRelativePathURL(href, relativeTo: baseURL)
-                if let imageData = try? Data(contentsOf: imageURL) {
-                    return imageData
-                }
+        for href in preferred + fallback {
+            if let url = localResource(href, relativeTo: baseURL, in: root),
+               let data = try? Data(contentsOf: url) {
+                return data
             }
         }
-        
         return nil
     }
 

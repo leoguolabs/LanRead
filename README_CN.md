@@ -70,16 +70,16 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
 - 本地数据一键清除（Core Data + 已导入书籍文件 + 摘要缓存）
 
 ### 安全与运维能力
-- 通过后端安全下发 AI 配置（`/v1/keys/ai`，HMAC 签名）
-- 本地 `xcconfig` 兜底 AI 配置
+- AI 在征求同意前显示当前服务商。安装来源验证通过后，服务端只提供临时凭据。 (`GET /v1/ai/provider`, `POST /v2/ios/ai`)
+- 搜索在设备内完成，使用统计默认关闭。
 - 版本更新策略拉取（`/v1/app/update-policy`）
-- 可选指标上报（`/v1/metrics`）
+- 可选指标上报（`POST /v2/ios/metrics`, `POST /v1/metrics`）
 
 ### 广告（可选配置）
 - 集成 Google Mobile Ads
 - 摘要页/阅读器弹层中的 Banner 广告位
-- 略读流程中的激励插屏预加载
-- 未配置广告位或使用占位/测试广告位时会自动跳过请求
+- 非个性化横幅和插屏需用户同意，并通过地区隐私检查。
+- 正式版会跳过空白或测试广告位。调试版使用 Google 官方测试广告位。
 
 ## 技术栈
 
@@ -92,7 +92,7 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
 
 ### 后端（`server/`）
 - FastAPI（Python 3.11+）
-- HTTPS + HMAC 请求签名
+- HTTPS + [StoreKit AppTransaction](https://developer.apple.com/documentation/storekit/apptransaction)
 - 提供 AI Key 下发、Notion OAuth finalize、指标上报、更新策略等接口
 
 ## 项目结构
@@ -130,7 +130,7 @@ cd LanRead
 open "Isla Reader.xcodeproj"
 ```
 
-### 2）配置应用密钥
+### 2）配置应用
 
 默认基础配置已提交：
 - `Config/Base.xcconfig`
@@ -141,14 +141,11 @@ open "Isla Reader.xcodeproj"
 cp Config/AISecrets.xcconfig.example Config/AISecrets.xcconfig
 ```
 
-推荐生产式配置：
-- 填写安全服务配置（`SECURE_SERVER_BASE_URL`、`SECURE_SERVER_CLIENT_ID`、`SECURE_SERVER_CLIENT_SECRET`、`SECURE_SERVER_REQUIRE_TLS`）
-- 由后端下发 `api_endpoint`、`model`、`api_key`
-- 填写 AdMob 广告位（`ADMOB_BANNER_AD_UNIT_ID`、`ADMOB_INTERSTITIAL_AD_UNIT_ID`、`ADMOB_REWARDED_INTERSTITIAL_AD_UNIT_ID`）
-- 在奖励插屏广告位尚未通过实体机归档包验证前，保持 `ADMOB_ENABLE_REWARDED_INTERSTITIAL_FALLBACK = NO`
-
-本地兜底配置：
-- 填写 `AI_API_ENDPOINT`、`AI_MODEL`、`AI_API_KEY`
+- 服务地址必须使用 HTTPS。长期密钥和共享凭据仅存放在服务端，App 和 Xcode Cloud 均无需配置。 `SECURE_SERVER_BASE_URL`, `SECURE_SERVER_REQUIRE_TLS = YES`
+- 通过 TestFlight 或 App Store 验证正式安装凭证。普通模拟器安装不能获取真实 AI 访问凭证。
+- AdMob · `ADMOB_BANNER_AD_UNIT_ID`, `ADMOB_INTERSTITIAL_AD_UNIT_ID`
+- Notion · `NOTION_CLIENT_ID`, `NOTION_REDIRECT_URI`
+- 要测试欧洲地区同意弹窗，给模拟器的 Debug 构建添加启动参数 `-LanReadConsentTestEEA`
 
 ### 3）构建并运行
 

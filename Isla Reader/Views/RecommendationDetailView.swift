@@ -12,6 +12,7 @@ struct RecommendationDetailView: View {
     let showMap: (RecommendedBook) -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ObservedObject private var discussions = DiscussionPreferences.shared
     @State private var details: RecommendationBookDetails?
     @State private var failed = false
     @State private var attempt = 0
@@ -331,9 +332,10 @@ struct RecommendationDetailView: View {
     }
 
     private var discussion: some View {
+        let periodPosts = discussions.visible(self.periodPosts)
         let periodIDs = Set(periodPosts.map(\.id))
-        let excerpts = (details?.excerpts ?? []).filter { !periodIDs.contains($0.id) }
-        let citations = (details?.context?.citations ?? []).filter { !periodIDs.contains($0.id) }
+        let excerpts = discussions.visible(details?.excerpts ?? []).filter { !periodIDs.contains($0.id) }
+        let citations = discussions.visible(details?.context?.citations ?? []).filter { !periodIDs.contains($0.id) }
         return VStack(alignment: .leading, spacing: 0) {
             if let period, !periodPosts.isEmpty {
                 section("view." + period.rawValue) { discussionRows(periodPosts) }
@@ -349,13 +351,16 @@ struct RecommendationDetailView: View {
                         if !posts.isEmpty {
                             DisclosureGroup(copy[stance == "r" ? "recommendPosts" : (stance == "c" ? "criticPosts" : "neutralPosts")]) {
                                 ForEach(posts) { post in
-                                    Link(destination: post.url) {
-                                        HStack {
-                                            Text(verbatim: post.author)
-                                            Spacer()
-                                            Text(verbatim: post.date)
-                                            Image(systemName: "arrow.up.right")
-                                        }.padding(.vertical, 6)
+                                    HStack {
+                                        Link(destination: post.url) {
+                                            HStack {
+                                                Text(verbatim: post.author)
+                                                Spacer()
+                                                Text(verbatim: post.date)
+                                                Image(systemName: "arrow.up.right")
+                                            }.padding(.vertical, 6)
+                                        }
+                                        discussionActions(post)
                                     }.font(.footnote)
                                 }
                             }
@@ -371,23 +376,57 @@ struct RecommendationDetailView: View {
         ForEach(posts) { post in
             VStack(alignment: .leading, spacing: 7) {
                 if !post.content.isEmpty { Text(verbatim: post.content).font(.callout) }
-                Link(destination: post.url) {
-                    HStack(spacing: 6) {
-                        Text(verbatim: post.author).fontWeight(.semibold)
-                        Text(verbatim: post.date)
-                        Spacer(minLength: 4)
-                        Text(verbatim: copy["originalDiscussion"])
-                        Image(systemName: "arrow.up.right").font(.caption2)
+                HStack(spacing: 4) {
+                    Link(destination: post.url) {
+                        HStack(spacing: 6) {
+                            Text(verbatim: post.author).fontWeight(.semibold)
+                            Text(verbatim: post.date)
+                            Spacer(minLength: 4)
+                            Text(verbatim: copy["originalDiscussion"])
+                            Image(systemName: "arrow.up.right").font(.caption2)
+                        }
+                        .frame(minHeight: 32)
                     }
-                    .frame(minHeight: 32)
+                    .font(.footnote)
+                    .accessibilityLabel(Text(verbatim: [copy["originalDiscussion"], post.author, post.date].joined(separator: ", ")))
+                    .accessibilityIdentifier("recommendations.detail.post.\(post.id)")
+                    discussionActions(post)
                 }
-                .font(.footnote)
-                .accessibilityLabel(Text(verbatim: [copy["originalDiscussion"], post.author, post.date].joined(separator: ", ")))
-                .accessibilityIdentifier("recommendations.detail.post.\(post.id)")
             }
             .padding(.leading, 11)
             .overlay(alignment: .leading) { Rectangle().fill(LanReadColors.rule).frame(width: 2) }
         }
+    }
+
+    private func discussionActions(_ post: BooklistPost) -> some View {
+        Menu {
+            Button(role: .destructive) {
+                discussions.hide(post.author)
+            } label: {
+                Label("discussion.hide_author", systemImage: "person.slash")
+            }
+            Link(destination: reportURL(for: post)) {
+                Label("discussion.report", systemImage: "flag")
+            }
+            Text(GuideRights.email)
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .font(.body)
+                .frame(width: 44, height: 44)
+        }
+        .accessibilityLabel(Text("discussion.options"))
+        .accessibilityIdentifier("discussion.options.\(post.id)")
+    }
+
+    private func reportURL(for post: BooklistPost) -> URL {
+        var mail = URLComponents()
+        mail.scheme = "mailto"
+        mail.path = GuideRights.email
+        mail.queryItems = [
+            URLQueryItem(name: "subject", value: NSLocalizedString("discussion.report", comment: "")),
+            URLQueryItem(name: "body", value: post.url.absoluteString + "\n\n")
+        ]
+        return mail.url ?? URL(string: "mailto:\(GuideRights.email)")!
     }
 
     @ViewBuilder private var relatedBooks: some View {

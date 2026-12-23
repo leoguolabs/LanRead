@@ -352,9 +352,19 @@ class AppSettings: ObservableObject {
         }
     }
 
-    var areAdsEnabled: Bool {
+    var offersAds: Bool {
         AdDisplayPolicy.isAdsEnabled(adRemovalUnlocked: isAdRemovalUnlocked)
     }
+
+    // Eligibility is recomputed after UMP on every launch, never restored from disk.
+    @Published private(set) var adRequestsAllowed = false
+
+    @MainActor
+    func setAdRequestsAllowed(_ allowed: Bool) {
+        adRequestsAllowed = allowed && offersAds
+    }
+
+    var areAdsEnabled: Bool { offersAds && adRequestsAllowed }
 
     func adsEnabled(for book: Book) -> Bool {
         areAdsEnabled && !FreeGuidePolicy.isPermanentlyFree(book)

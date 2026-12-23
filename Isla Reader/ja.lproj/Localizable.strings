@@ -248,7 +248,7 @@
 "data.clear.success_title" = "データを削除しました";
 "data.clear.failure_title" = "削除に失敗しました";
 "data.clear.success_message" = "合計 %1$d 冊の本を削除し、%2$@ の容量を解放しました。";
-"settings.data.clear_warning" = "すべての本、読書進捗、メモ、設定が削除されます。この操作は元に戻せません。";
+"settings.data.clear_warning" = "端末の書籍、進捗、メモ、設定、許可の記録を完全に削除し、Notion の接続を解除して同期待ちのデータを消去します。Notion や他のサービスに送信済みのデータは削除されません。";
 "settings.export.title" = "データをエクスポート";
 "settings.export.select_data_types" = "エクスポートするデータの種類を選択";
 "settings.export.reading_progress" = "読書進捗";
@@ -444,20 +444,20 @@
 "ai.error.permission_required" = "データ送信への許可があるまで、AI 機能は利用できません。";
 "ai.disclaimer" = "AI は誤った情報を生成する可能性があります";
 "ai.consent.launch.title" = "AIデータ利用の許可";
-"ai.consent.launch.intro" = "選択した読書コンテンツを AI に送信する前に、LanRead は許可を必要とします。";
-"ai.consent.launch.usage" = "利用目的: 選択テキスト、章の抜粋、プロンプトは、あなたが要求した AI 要約・翻訳・解説のためにのみ使用されます。";
-"ai.consent.launch.location" = "処理場所: リクエストは端末から LanRead が設定したクラウド AI サーバーへ送信され、そこで処理されます。";
-"ai.consent.launch.third_party" = "第三者共有: 応答生成のため、選択テキストとプロンプトは以下に明記された AI 提供者にのみ送信されます。";
+"ai.consent.launch.intro" = "AI の利用は任意です。拒否しても読書を続けられます。";
+"ai.consent.launch.usage" = "要約、章のガイド、翻訳、質問への回答のため、書名、著者、章の見出しと抜粋、選択した文章、質問、指示を下記の事業者に直接送る場合があります。";
+"ai.consent.launch.location" = "短時間だけ使える AI アクセス権の発行時に、LanRead は Apple の署名付きアプリ取引情報を一時的に確認します。読書内容は含みません。";
+"ai.consent.launch.third_party" = "保存済みの要約を開くと、バックグラウンドで更新する場合があります。Alibaba Cloud は通常、入力と応答を最長 30 日間保存します。法令やセキュリティ上の例外があります。";
 "ai.consent.launch.third_party_provider_loading" = "第三者AI提供者: 確認中...";
 "ai.consent.launch.third_party_provider_format" = "第三者AI提供者: %@";
 "ai.consent.launch.third_party_provider_location_format" = "リージョン情報: %@";
 "ai.consent.launch.third_party_provider_unknown" = "第三者AI提供者: 現在確認できません。有効化前にプライバシーポリシーを確認してください。";
-"ai.consent.launch.explicit_permission" = "「AIデータ共有を許可」を選ぶと、AI リクエスト送信前の明示的な許可となります。";
+"ai.consent.launch.explicit_permission" = "送信する権利のある内容だけを共有し、個人情報は入力しないでください。";
 "ai.consent.launch.dont_show_again" = "今後このメッセージを表示しない";
 "ai.consent.launch.privacy_policy_link" = "プライバシーポリシーを確認";
 "ai.consent.launch.manage_in_settings" = "この許可は後で「設定 > AI データとプライバシー」から変更できます。";
 "ai.consent.launch.allow" = "AIデータ共有を許可";
-"ai.consent.launch.decline" = "今はしない";
+"ai.consent.launch.decline" = "許可しない";
 "ai.provider.location.us" = "us: 接続先とデータ保存先はいずれも米国（バージニア）で、モデル推論の計算資源はグローバルに動的スケジューリングされます。";
 "ai.provider.location.intl" = "intl: 接続先とデータ保存先はいずれもシンガポールで、モデル推論の計算資源はグローバルに動的スケジューリングされます（中国本土を除く）。";
 
@@ -474,7 +474,7 @@
 "notion.auth.failed" = "認証に失敗しました";
 "notion.auth.privacy_notice" = "許可したコンテンツのみにアクセスし、その他のデータにはアクセスしません。";
 "notion.auth.preflight.title" = "Notion 連携前の確認";
-"notion.auth.preflight.message" = "アプリはあなたの Notion ワークスペースへのアクセス許可を求めます。選択したページ配下に「LanRead Library」データベースを作成します。読書記録はこのデータベースへ一方向で同期され、アプリが Notion 内の他データを読み取ったり変更したりすることはありません。";
+"notion.auth.preflight.message" = "許可したページを読み取り、選択した場所にライブラリを作成します。書名、著者、読書状態、進捗、ハイライト、メモを、接続前から端末で待機していた変更も含め Notion に同期します。接続を解除すると同期が停止し、端末の接続情報と待機リストを消去します。Notion に送信済みの内容は残ります。";
 "notion.auth.preflight.confirm" = "同意して続行";
 "notion.auth.preflight.cancel" = "キャンセル";
 "notion.disconnect.confirm.title" = "連携を解除しますか？";
@@ -577,3 +577,26 @@
 "recommendations.basis.source" = "ローカルの書籍本文をもとに作成";
 "recommendations.basis.contents" = "指定の目次とローカルモデルの知識をもとに作成";
 "recommendations.basis.model" = "この版に関するローカルモデルの知識をもとに作成";
+
+"privacy.choices.title" = "広告と利用状況";
+"privacy.ads.title" = "パーソナライズされていない広告";
+"privacy.ads.intro" = "広告の表示を許可しますか？ Google は広告の配信、効果測定、不正防止のために IP アドレス、端末情報、広告の操作履歴を使用します。広告はパーソナライズされず、拒否しても読書できます。";
+"privacy.ads.allow" = "広告を許可";
+"privacy.ads.decline" = "許可しない";
+"privacy.ads.explanation" = "Google AdMob は、広告枠、IP アドレスから推定した地域、端末の識別子、広告の操作、診断データを配信、効果測定、不正防止に使用する場合があります。個人向けの広告はリクエストせず、検索語、書籍、メモを広告の選定用に Google に送りません。オフにすると新たな広告のリクエストが止まります。読書は続けられます。";
+"privacy.ads.about" = "広告について・問題を報告";
+"privacy.ads.options" = "Google のプライバシー設定";
+"privacy.ads.checking" = "地域の設定を確認中…";
+"privacy.ads.paused" = "広告を一時停止中です。接続またはプライバシー設定をご確認ください。";
+"privacy.ads.report" = "不適切な広告を報告";
+"privacy.ads.report_body" = "広告主、表示された場所と日時、不適切と感じた理由をお知らせください。個人情報や読書内容は含めないでください。";
+"privacy.metrics.title" = "利用統計を共有";
+"privacy.metrics.detail" = "任意です。書籍、章、要約を開いた回数と、AI や広告のリクエストの状態、所要時間、サイズ、再試行回数、トークン数を記録します。アプリの確認に Apple の署名付き取引情報を一時的に使います。検索語、書名、本文、メモ、質問、広告応答 ID は含めません。いつでもオフにできます。";
+"ai.error.service_unavailable" = "AI を利用できません。接続と、App Store または TestFlight からインストールしたことをご確認ください。オフラインでの読書は続けられます。";
+
+"discussion.hide_author" = "この投稿者を非表示";
+"discussion.report" = "この投稿を報告";
+"discussion.options" = "投稿のオプション";
+"discussion.restore" = "再表示";
+"discussion.hidden" = "非表示の投稿者";
+"ai.feedback" = "AI の回答を報告";

@@ -7,10 +7,6 @@ import Foundation
 
 struct SecureServerConfiguration {
     let baseURL: URL
-    let clientId: String
-    let clientSecret: String
-    let requireTLS: Bool
-    let metricsIngestToken: String?
 }
 
 enum SecureServerConfigError: LocalizedError {
@@ -48,40 +44,13 @@ enum SecureServerConfig {
     }
 
     static func current() throws -> SecureServerConfiguration {
-        let baseURLString = trimmedValue(for: "SecureServerBaseURL")
-        let clientId = trimmedValue(for: "SecureServerClientID")
-        let clientSecret = trimmedValue(for: "SecureServerClientSecret")
-        let requireTLSSource = trimmedValue(for: "SecureServerRequireTLS")
-        let metricsToken = trimmedValue(for: "SecureServerMetricsToken")
-
-        var missing: [String] = []
-        if baseURLString.isEmpty { missing.append("SecureServerBaseURL") }
-        if clientId.isEmpty { missing.append("SecureServerClientID") }
-        if clientSecret.isEmpty { missing.append("SecureServerClientSecret") }
-
-        if !missing.isEmpty {
-            DebugLogger.error("SecureServerConfig: 缺少配置 \(missing.joined(separator: ", "))")
-            throw SecureServerConfigError.missing(keys: missing)
-        }
-
-        guard let baseURL = URL(string: baseURLString) else {
-            DebugLogger.error("SecureServerConfig: 基础地址无效")
+        guard let baseURL = publicURL(for: "SecureServerBaseURL") else {
             throw SecureServerConfigError.invalidURL
         }
-
-        let requireTLS = parseBool(requireTLSSource, defaultValue: true)
-        if requireTLS && baseURL.scheme?.lowercased() != "https" {
-            DebugLogger.error("SecureServerConfig: 仅允许 HTTPS 连接")
+        guard baseURL.scheme == "https", baseURL.port == nil || baseURL.port == 443 else {
             throw SecureServerConfigError.insecureURL
         }
-
-        return SecureServerConfiguration(
-            baseURL: baseURL,
-            clientId: clientId,
-            clientSecret: clientSecret,
-            requireTLS: requireTLS,
-            metricsIngestToken: metricsToken.isEmpty ? nil : metricsToken
-        )
+        return SecureServerConfiguration(baseURL: baseURL)
     }
 
     private static func parseBool(_ value: String, defaultValue: Bool) -> Bool {

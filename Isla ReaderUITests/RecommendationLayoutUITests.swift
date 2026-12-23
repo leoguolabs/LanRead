@@ -287,6 +287,53 @@ final class RecommendationLayoutUITests: XCTestCase {
         XCTAssertTrue(source.waitForExistence(timeout: 8))
     }
 
+    #if targetEnvironment(simulator)
+    func testSearchClearsWhenDiscoverEntersBackground() {
+        app.buttons["recommendations.filter.all"].tap()
+        let field = app.descendants(matching: .any)["recommendations.search"].firstMatch
+        let probe = "readerprivacyxq"
+        field.tap()
+        field.typeText(probe + "\n")
+        XCTAssertEqual(field.value as? String, probe)
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10))
+        app.activate()
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        XCTAssertNotEqual(field.value as? String, probe)
+        XCTAssertTrue(app.buttons["recommendation.OL1063267W"].waitForExistence(timeout: 20))
+    }
+
+    func testReportHideAndRestoreDiscussionAuthor() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "Phone tab navigation")
+        app.buttons["recommendations.layout.shelf"].tap()
+        app.buttons["recommendations.filter.all"].tap()
+        let book = app.buttons["recommendation.OL1063267W"]
+        XCTAssertTrue(book.waitForExistence(timeout: 20))
+        book.tap()
+        XCTAssertTrue(app.staticTexts["recommendations.detail.synopsis"].waitForExistence(timeout: 15))
+        let menu = app.buttons["discussion.options.48747497"].firstMatch
+        for _ in 0..<10 where !menu.isHittable { app.swipeUp() }
+        XCTAssertTrue(menu.isHittable)
+        menu.tap()
+        let hide = app.buttons["隐藏此作者的发言"].firstMatch
+        XCTAssertTrue(hide.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["举报此条发言"].firstMatch.exists)
+        hide.tap()
+        XCTAssertTrue(menu.waitForNonExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tabBars.buttons["设置"].tap()
+        let hiddenAuthors = app.buttons["settings.discussions.hidden"]
+        for _ in 0..<8 where !hiddenAuthors.isHittable { app.swipeUp() }
+        XCTAssertTrue(hiddenAuthors.isHittable)
+        hiddenAuthors.tap()
+        XCTAssertTrue(app.staticTexts["vlan121"].waitForExistence(timeout: 5))
+        app.buttons["取消隐藏"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["vlan121"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        XCTAssertFalse(hiddenAuthors.exists)
+    }
+    #endif
+
     func testBooksWithoutGuidesHaveDetailsDiscussionsAndRelatedBooks() {
         app.buttons["recommendations.layout.shelf"].tap()
         app.buttons["recommendations.filter.all"].tap()

@@ -124,7 +124,7 @@ final class ReadingAIService {
         let requestBytes = jsonData.count
         var statusCode = 0
         var tokensUsed: Int?
-        var errorReason: String?
+
         defer {
             let latencyMs = Date().timeIntervalSince(startTime) * 1000
             UsageMetricsReporter.shared.record(
@@ -134,15 +134,14 @@ final class ReadingAIService {
                 requestBytes: requestBytes,
                 tokens: tokensUsed,
                 retryCount: 0,
-                source: source,
-                errorReason: errorReason
+                source: source
             )
         }
 
         DebugLogger.info("ReadingAIService: 发送AI请求 model=\(config.model)")
 
         do {
-            let (data, response) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await AIConfig.send(request, using: config)
 
             guard let httpResponse = response as? HTTPURLResponse else {
                 DebugLogger.error("ReadingAIService: 响应类型无效")
@@ -151,9 +150,8 @@ final class ReadingAIService {
             statusCode = httpResponse.statusCode
 
             guard httpResponse.statusCode == 200 else {
-                let message = String(data: data, encoding: .utf8) ?? "Unknown error"
-                DebugLogger.error("ReadingAIService: AI接口返回错误 \(httpResponse.statusCode) - \(message)")
-                errorReason = message
+                let message = "HTTP \(httpResponse.statusCode)"
+
                 throw ReadingAIError.api(message)
             }
 
@@ -166,11 +164,10 @@ final class ReadingAIService {
             DebugLogger.success("ReadingAIService: 收到AI响应")
             return completion.content
         } catch let error as ReadingAIError {
-            errorReason = error.localizedDescription
             throw error
         } catch {
             DebugLogger.error("ReadingAIService: 网络或解析异常 - \(error.localizedDescription)")
-            errorReason = error.localizedDescription
+
             throw ReadingAIError.network
         }
     }

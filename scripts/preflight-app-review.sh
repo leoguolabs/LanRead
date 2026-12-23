@@ -193,11 +193,12 @@ section "4) Payments / IAP"
 has_iap=false
 has_restore=false
 
-if has_pattern "StoreKit|Product\(|SKPaymentQueue|Transaction\.currentEntitlements|InAppPurchase|SubscriptionStoreView" "Isla Reader"; then
+# AppTransaction also verifies installation for free apps. Look for purchases.
+if has_pattern 'Product\.(products|PurchaseResult)|\.purchase\(|SKPayment|SKProduct|Transaction\.currentEntitlements|InAppPurchase|SubscriptionStoreView|ProductView\(|StoreView\(|PurchaseAction|AppStore\.sync\(' "Isla Reader"; then
     has_iap=true
 fi
 
-if has_pattern "restorePurchases|Restore Purchases|恢复购买|復元|복원" "Isla Reader"; then
+if has_pattern "restorePurchases|restoreCompletedTransactions|AppStore\.sync\(|Restore Purchases|恢复购买|購入を復元|購入の復元|구매 복원" "Isla Reader"; then
     has_restore=true
 fi
 
@@ -238,7 +239,7 @@ section "6) Account deletion (conditional)"
 has_account_creation=false
 has_account_deletion=false
 
-if has_pattern "create account|sign up|signup|(^|[^[:alnum:]_])[Rr]egister([^[:alnum:]_]|$)|registerAccount|registerUser|注册账号|创建账号|アカウント作成|회원가입" "Isla Reader"; then
+if has_pattern "create account|sign up|signup|(^|[^[:alnum:]_.])[Rr]egister([^[:alnum:]_]|$)|registerAccount|registerUser|注册账号|创建账号|アカウント作成|회원가입" "Isla Reader"; then
     has_account_creation=true
 fi
 
@@ -259,11 +260,11 @@ section "7) UGC / chat safety (conditional)"
 has_ugc=false
 has_report_or_block=false
 
-if has_pattern "public post|community feed|comment thread|user generated content|聊天室|社区帖子|评论区|匿名聊天|随机聊天" "Isla Reader"; then
+if has_pattern "BooklistPost|public post|community feed|comment thread|user generated content|聊天室|社区帖子|评论区|匿名聊天|随机聊天" "Isla Reader"; then
     has_ugc=true
 fi
 
-if has_pattern "report user|report content|block user|举报用户|举报内容|拉黑|신고|차단|通報|ブロック" "Isla Reader"; then
+if has_pattern "discussion\.report|report user|report content|block user|举报用户|举报内容|拉黑|신고|차단|通報|ブロック" "Isla Reader"; then
     has_report_or_block=true
 fi
 
@@ -273,6 +274,16 @@ elif [ "$has_ugc" = true ] && [ "$has_report_or_block" = true ]; then
     pass "UGC/chat safety markers found"
 else
     pass "No obvious UGC/chat marker detected"
+fi
+
+if has_pattern "BooklistPost" "Isla Reader"; then
+    if has_pattern 'discussion\.report' "Isla Reader/Views/RecommendationDetailView.swift" &&
+        has_pattern 'discussions\.hide\(' "Isla Reader/Views/RecommendationDetailView.swift" &&
+        has_pattern 'discussions\.visible\(' "Isla Reader/Views/RecommendationDetailView.swift"; then
+        pass "Discussion filtering, reporting and author hiding entries found"
+    else
+        fail "Check the discussion filters, reporting and author hiding controls"
+    fi
 fi
 
 section "8) Export compliance / encryption prompts"
@@ -295,12 +306,23 @@ fi
 release_app="${RELEASE_APP:-build/Build/Products/Release-iphonesimulator/LanRead.app}"
 if [ -f "$release_app/Info.plist" ]; then
     # Binary plists must be decoded before checking for unresolved variables.
+    release_info=""
     if ! release_info=$(plutil -convert xml1 -o - "$release_app/Info.plist"); then
         fail "Release app Info.plist could not be read"
     elif [[ "$release_info" == *'$('* ]]; then
         fail "Release app Info.plist still contains unresolved placeholders"
     else
         pass "Release app Info.plist has no unresolved placeholders"
+    fi
+    if printf '%s' "$release_info" | grep -Eq '<key>(AIAPIKey|SecureServerClientSecret|SecureServerMetricsToken)</key>'; then
+        fail "Release Info.plist includes a static service credential field"
+    fi
+    if printf '%s' "$release_info" | grep -q '<key>GADApplicationIdentifier</key>'; then
+        if [ "$(plutil -extract GADDelayAppMeasurementInit raw -o - "$release_app/Info.plist" 2>/dev/null)" = true ]; then
+            pass "Ad measurement startup is deferred"
+        else
+            fail "Ad measurement startup must wait for user choice"
+        fi
     fi
     if plutil -lint "$release_app/PrivacyInfo.xcprivacy" >/dev/null 2>&1; then
         pass "Release app includes a readable privacy manifest"

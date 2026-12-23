@@ -111,6 +111,13 @@ struct MainTabView: View {
                 )
             }
         }
+        .onChange(of: appSettings.offersAds) { offersAds in
+            if offersAds {
+                AdPrivacy.shared.resumeIfNeeded()
+            } else {
+                AdPrivacy.shared.suspendRequests()
+            }
+        }
         .onChange(of: scenePhase) { phase in
             let isSceneActive = phase == .active
             recommendationSceneIsActive = isSceneActive
@@ -129,6 +136,7 @@ struct MainTabView: View {
             hasTriggeredLaunchUpdateCheck = true
             aiConsentManager.presentLaunchConsentIfNeeded()
             waitingForLaunchConsentDismissal = aiConsentManager.isLaunchConsentPresented
+            if !waitingForLaunchConsentDismissal { AdPrivacy.shared.resumeIfNeeded() }
             processPendingContinueReadingRequestIfNeeded(isSceneActive: scenePhase == .active)
             presentPendingRecommendationReader()
             updatePromptCoordinator.checkForUpdateIfNeeded(trigger: .launch)
@@ -178,11 +186,12 @@ struct MainTabView: View {
         }
         .sheet(isPresented: $aiConsentManager.isLaunchConsentPresented, onDismiss: {
             waitingForLaunchConsentDismissal = false
+            AdPrivacy.shared.resumeIfNeeded()
             presentPendingRecommendationReader()
         }) {
             AIPrivacyLaunchConsentSheet(
-                onAllow: { dontShowAgain in
-                    aiConsentManager.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain)
+                onAllow: { dontShowAgain, host in
+                    aiConsentManager.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, host: host)
                 },
                 onDecline: { dontShowAgain in
                     aiConsentManager.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: dontShowAgain)
@@ -243,7 +252,9 @@ struct MainTabView: View {
 
     @ViewBuilder
     private var appShell: some View {
-        if horizontalSizeClass == .regular {
+        // Max-size iPhones become regular width in landscape. Keep their tab
+        // hierarchy mounted so rotating never drops the open map or book.
+        if UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular {
             NavigationSplitView {
                 List(MainTab.allCases, id: \.self, selection: Binding<MainTab?>(get: { selectedPhoneTab }, set: { if let tab = $0 { selectedPhoneTab = tab } })) { tab in
                     NavigationLink(value: tab) {
@@ -349,7 +360,11 @@ private struct AIPrivacyLaunchConsentSheet: View {
         comment: ""
     )
 
-    let onAllow: (Bool) -> Void
+    @State private var approvedHost: String?
+    @State private var loadAttempt = 0
+    @State private var loadFailed = false
+
+    let onAllow: (Bool, String) -> Void
     let onDecline: (Bool) -> Void
 
     var body: some View {
@@ -392,7 +407,12 @@ private struct AIPrivacyLaunchConsentSheet: View {
                     }
                     .toggleStyle(.switch)
 
-                    Button(action: { onAllow(dontShowAgain) }) {
+                    if loadFailed {
+                        Button(localized("ai.summary.error.retry")) { loadAttempt += 1 }
+                    }
+                    Button(action: {
+                        if let approvedHost { onAllow(dontShowAgain, approvedHost) }
+                    }) {
                         Text(localized("ai.consent.launch.allow"))
                             .font(.headline)
                             .foregroundStyle(LanReadColors.paper)
@@ -401,6 +421,9 @@ private struct AIPrivacyLaunchConsentSheet: View {
                             .background(LanReadColors.accent, in: Capsule())
                     }
                     .buttonStyle(.plain)
+                    .disabled(approvedHost == nil)
+                    .opacity(approvedHost == nil ? 0.5 : 1)
+                    .accessibilityIdentifier("ai.consent.allow")
 
                     Button(action: { onDecline(dontShowAgain) }) {
                         Text(localized("ai.consent.launch.decline"))
@@ -422,9 +445,14 @@ private struct AIPrivacyLaunchConsentSheet: View {
             .navigationBarTitleDisplayMode(.inline)
         }
         .interactiveDismissDisabled(true)
-        .task {
+        .task(id: loadAttempt) {
+            approvedHost = nil
+            loadFailed = false
+            providerDisclosureText = localized("ai.consent.launch.third_party_provider_loading")
             let descriptor = await AIConfig.currentProviderDescriptor()
+            guard !Task.isCancelled else { return }
             if descriptor.isUnknown {
+                loadFailed = true
                 providerDisclosureText = localized("ai.consent.launch.third_party_provider_unknown")
                 return
             }
@@ -437,6 +465,7 @@ private struct AIPrivacyLaunchConsentSheet: View {
                 disclosureText += "\n" + String(format: locationFormat, locationDescription)
             }
             providerDisclosureText = disclosureText
+            approvedHost = descriptor.host
         }
     }
 

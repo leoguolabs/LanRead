@@ -370,6 +370,12 @@ final class SkimmingModeService {
         }
     }
 
+    func clearAdProgress() {
+        for key in defaults.dictionaryRepresentation().keys where key.hasPrefix(skimmingAdProgressKeyPrefix) {
+            defaults.removeObject(forKey: key)
+        }
+    }
+
     func clearAllStoredProgress() {
         for key in defaults.dictionaryRepresentation().keys where
             key.hasPrefix(skimmingProgressKeyPrefix) || key.hasPrefix(skimmingAdProgressKeyPrefix)
@@ -418,9 +424,7 @@ final class SkimmingModeService {
         )
         
         let prompt = buildPrompt(book: book, chapter: chapter, context: context)
-        DebugLogger.info("SkimmingModeService: === 略读提示词开始 ===")
-        DebugLogger.info("\n\(prompt)")
-        DebugLogger.info("SkimmingModeService: === 略读提示词结束 ===")
+
         DebugLogger.info("SkimmingModeService: 提示词长度 = \(prompt.count) 字符")
         
         let response = try await callAIAPI(prompt: prompt, source: .skimming)
@@ -503,9 +507,7 @@ final class SkimmingModeService {
         - Do not output anything else.
         """
 
-        DebugLogger.info("SkimmingModeService: === 章节知识探测提示词开始 ===")
-        DebugLogger.info("\n\(prompt)")
-        DebugLogger.info("SkimmingModeService: === 章节知识探测提示词结束 ===")
+
         DebugLogger.info("SkimmingModeService: 章节知识探测提示词长度 = \(prompt.count) 字符")
         
         let response = try await callAIAPI(
@@ -549,8 +551,7 @@ final class SkimmingModeService {
         if normalized.hasPrefix("NO") {
             return false
         }
-        
-        DebugLogger.warning("SkimmingModeService: 章节知识探测响应无法识别，按 NO 处理。原始响应 = \(response)")
+
         return false
     }
 
@@ -798,7 +799,7 @@ final class SkimmingModeService {
         let requestBytes = jsonData.count
         var statusCode = 0
         var tokensUsed: Int?
-        var errorReason: String?
+
         defer {
             let latency = Date().timeIntervalSince(startTime) * 1000
             UsageMetricsReporter.shared.record(
@@ -808,21 +809,19 @@ final class SkimmingModeService {
                 requestBytes: requestBytes,
                 tokens: tokensUsed,
                 retryCount: 0,
-                source: source,
-                errorReason: errorReason
+                source: source
             )
         }
         
         do {
-            let (data, response) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await AIConfig.send(request, using: config)
             guard let httpResponse = response as? HTTPURLResponse else {
                 throw SkimmingModeError.networkError
             }
             statusCode = httpResponse.statusCode
             guard httpResponse.statusCode == 200 else {
-                let message = String(data: data, encoding: .utf8) ?? "Unknown error"
-                errorReason = message
-                throw SkimmingModeError.apiError("HTTP \(httpResponse.statusCode): \(message)")
+                let message = "HTTP \(httpResponse.statusCode)"
+                throw SkimmingModeError.apiError(message)
             }
             guard let completion = AIChatCompletion(data: data) else {
                 throw SkimmingModeError.parseError
@@ -830,10 +829,9 @@ final class SkimmingModeService {
             tokensUsed = completion.tokens
             return completion.content
         } catch let error as SkimmingModeError {
-            errorReason = error.localizedDescription
             throw error
         } catch {
-            errorReason = error.localizedDescription
+
             throw SkimmingModeError.networkError
         }
     }

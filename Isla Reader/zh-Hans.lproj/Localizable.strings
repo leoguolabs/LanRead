@@ -248,7 +248,7 @@
 "data.clear.success_title" = "数据已清除";
 "data.clear.failure_title" = "清除失败";
 "data.clear.success_message" = "已清除 %1$d 本书，释放 %2$@ 存储空间。";
-"settings.data.clear_warning" = "此操作将删除所有书籍、阅读进度、笔记和设置。此操作不可撤销。";
+"settings.data.clear_warning" = "这将永久删除本机的书籍、进度、笔记、设置和授权记录，断开 Notion 并清除待同步队列。已同步到 Notion 或发给其他服务的数据不会随之删除。";
 "settings.export.title" = "导出数据";
 "settings.export.select_data_types" = "选择要导出的数据类型";
 "settings.export.reading_progress" = "阅读进度";
@@ -444,20 +444,20 @@
 "ai.error.permission_required" = "在你授权数据传输前，AI 功能暂不可用。";
 "ai.disclaimer" = "AI 可能生成错误信息";
 "ai.consent.launch.title" = "AI 数据权限提示";
-"ai.consent.launch.intro" = "在将所选阅读内容发送给 AI 前，LanRead 需要先获得你的许可。";
-"ai.consent.launch.usage" = "用途说明：所选文字、章节片段和提示词仅用于你主动发起的 AI 导读、翻译和解释。";
-"ai.consent.launch.location" = "处理位置：请求会从你的设备发送到 LanRead 配置的云端 AI 服务器进行处理。";
-"ai.consent.launch.third_party" = "第三方共享：为生成结果，所选文字与提示词仅会发送给下方标明的 AI 服务提供方。";
+"ai.consent.launch.intro" = "AI 是可选功能。拒绝后仍可正常阅读。";
+"ai.consent.launch.usage" = "为生成摘要、章节导读、翻译和答疑，设备可能把书名、作者、章节标题及摘录、选中文字、问题和指令直接发给下方服务商。";
+"ai.consent.launch.location" = "澜阅会临时核验 Apple 签名的 App 交易凭据，用于签发短期 AI 访问凭据。验证不包含阅读内容。";
+"ai.consent.launch.third_party" = "打开已保存的摘要时，澜阅可能在后台更新它。阿里云通常将输入和回复保留最多 30 天，法律或安全要求可能例外。";
 "ai.consent.launch.third_party_provider_loading" = "第三方 AI 提供方：识别中...";
 "ai.consent.launch.third_party_provider_format" = "第三方 AI 提供方：%@";
 "ai.consent.launch.third_party_provider_location_format" = "地域说明：%@";
 "ai.consent.launch.third_party_provider_unknown" = "第三方 AI 提供方：暂时无法识别。启用前请先查看隐私政策。";
-"ai.consent.launch.explicit_permission" = "点击“同意并继续”即表示你明确授权在发起 AI 请求时传输相关数据。";
+"ai.consent.launch.explicit_permission" = "只分享你有权发送的内容，请勿输入敏感信息。";
 "ai.consent.launch.dont_show_again" = "不再提示";
 "ai.consent.launch.privacy_policy_link" = "查看隐私政策";
 "ai.consent.launch.manage_in_settings" = "你可以稍后在“设置 > AI 数据与隐私”中查看并修改该权限。";
 "ai.consent.launch.allow" = "同意并继续";
-"ai.consent.launch.decline" = "暂不使用";
+"ai.consent.launch.decline" = "不允许";
 "ai.provider.location.us" = "us：接入点与数据存储均位于美国（弗吉尼亚）地域，模型推理计算资源在全球范围内动态调度。";
 "ai.provider.location.intl" = "intl：接入点与数据存储均位于新加坡地域，模型推理计算资源在全球范围内动态调度（不含中国内地）。";
 
@@ -474,7 +474,7 @@
 "notion.auth.failed" = "授权失败";
 "notion.auth.privacy_notice" = "我们将只访问你授权的内容，不会访问其他数据。";
 "notion.auth.preflight.title" = "连接 Notion 须知";
-"notion.auth.preflight.message" = "App 将申请访问您的 Notion 空间。我们将在您选择的页面下创建一个‘LanRead Library’数据库。您的阅读记录将仅单向同步至该库，App 不会读取或修改您 Notion 中的其他数据。";
+"notion.auth.preflight.message" = "澜阅会读取你授权的页面供你选择，在选定页面创建书库，并向 Notion 同步书名、作者、阅读状态、进度、划线和笔记，包括连接前在本机排队的更改。断开后停止同步并清除本机连接和队列，已同步的内容仍保留在 Notion。";
 "notion.auth.preflight.confirm" = "同意并继续";
 "notion.auth.preflight.cancel" = "取消";
 "notion.disconnect.confirm.title" = "确认断开连接";
@@ -577,3 +577,26 @@
 "recommendations.basis.source" = "据本地书稿整理";
 "recommendations.basis.contents" = "据指定目录和本地模型知识整理";
 "recommendations.basis.model" = "据本地模型对该版本的了解整理";
+
+"privacy.choices.title" = "广告与统计";
+"privacy.ads.title" = "非个性化广告";
+"privacy.ads.intro" = "是否允许非个性化广告？Google 会使用 IP 地址、设备信息和广告互动数据投放广告、衡量效果及防范欺诈。拒绝不影响阅读。";
+"privacy.ads.allow" = "允许广告";
+"privacy.ads.decline" = "不允许";
+"privacy.ads.explanation" = "Google AdMob 可能使用广告位、由 IP 推测的地区、设备标识、广告互动和诊断数据来投放广告、衡量效果及防范欺诈。我们只请求非个性化广告，不会将搜索词、书籍或笔记发送给 Google 用于定向。关闭后停止新的广告请求，不影响阅读。";
+"privacy.ads.about" = "了解或举报广告";
+"privacy.ads.options" = "管理 Google 隐私选择";
+"privacy.ads.checking" = "正在检查地区隐私选项…";
+"privacy.ads.paused" = "广告已暂停。请检查网络或隐私选择。";
+"privacy.ads.report" = "举报不适宜的广告";
+"privacy.ads.report_body" = "请说明广告主、广告出现的位置和时间，以及不适宜的原因。请勿包含个人资料或阅读内容。";
+"privacy.metrics.title" = "分享使用统计";
+"privacy.metrics.detail" = "可选。澜阅会统计打开书籍、章节和摘要的次数，记录 AI 和广告请求的状态、耗时、大小、重试次数和词元数。仅临时使用 Apple 签名的 App 交易凭据验证应用。统计不含搜索词、书名、正文、笔记、问题或广告响应标识。可随时关闭。";
+"ai.error.service_unavailable" = "AI 暂时不可用。请检查网络，确认 App 安装自 App Store 或 TestFlight。你仍可离线阅读。";
+
+"discussion.hide_author" = "隐藏此作者的发言";
+"discussion.report" = "举报此条发言";
+"discussion.options" = "讨论选项";
+"discussion.restore" = "取消隐藏";
+"discussion.hidden" = "已隐藏的讨论作者";
+"ai.feedback" = "反馈 AI 回答问题";

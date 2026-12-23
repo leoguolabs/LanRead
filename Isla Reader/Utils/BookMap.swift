@@ -87,8 +87,7 @@ struct BookMap {
         self.linkCount = layout.edges.count
         self.isLocal = isLocal
         searchText = ordered.map { book in
-            let fields = [book.title, book.zh ?? "", book.subtitle ?? ""] + book.authors + (book.aliases ?? [])
-            return Self.normalized(fields.joined(separator: " "))
+            book.searchText
         }
     }
 
@@ -130,7 +129,7 @@ struct BookMap {
         return neighbors[index].map { books[$0] }
     }
 
-    private static func normalized(_ text: String) -> String {
+    static func normalized(_ text: String) -> String {
         text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: .current)
     }
 
@@ -161,20 +160,40 @@ extension RecommendationAPI {
         let books: [RecommendedBook]
     }
 
+    private func currentBundledIndex() async throws -> MapIndex? {
+        guard let file = Bundle.main.url(forResource: "BookMapIndex", withExtension: "json"),
+              let manifest = try? await data(from: site.appendingPathComponent("data/catalog.json"))
+        else { return nil }
+        try Task.checkCancellation()
+        let digest = SHA256.hash(data: manifest).map { String(format: "%02x", $0) }.joined()
+        guard let index = try? JSONDecoder().decode(MapIndex.self, from: Data(contentsOf: file)),
+              digest == index.catalogDigest else { return nil }
+        return index
+    }
+
+    func searchBooks() async throws -> [RecommendedBook] {
+        async let manifests = discoveryAssets()
+        var books: [RecommendedBook]
+        if let index = try await currentBundledIndex() {
+            books = index.books
+        } else {
+            try Task.checkCancellation()
+            books = try await dataset("books", as: [RecommendedBook].self)
+        }
+        let assets = try await manifests
+        for i in books.indices { books[i].apply(assets) }
+        return books
+    }
+
     private func mapData() async throws -> (BookMap.Layout, [RecommendedBook]) {
         async let remote = dataset("map", as: BookMap.Layout.self)
-        if let file = Bundle.main.url(forResource: "BookMapIndex", withExtension: "json"),
-           let manifest = try? await data(from: site.appendingPathComponent("data/catalog.json")),
-           let index = try? JSONDecoder().decode(MapIndex.self, from: Data(contentsOf: file)) {
-            let digest = SHA256.hash(data: manifest).map { String(format: "%02x", $0) }.joined()
-            if digest == index.catalogDigest {
-                // Prefer live positions and links. Older servers only have the partial overview.
-                guard let layout = try? await remote, layout.version == 2 else {
-                    return (index.layout, index.books)
-                }
-                if Set(layout.nodes.map(\.id)) == Set(index.books.map(\.id)) {
-                    return (layout, index.books)
-                }
+        if let index = try await currentBundledIndex() {
+            // Prefer live positions and links. Older servers only have the partial overview.
+            guard let layout = try? await remote, layout.version == 2 else {
+                return (index.layout, index.books)
+            }
+            if Set(layout.nodes.map(\.id)) == Set(index.books.map(\.id)) {
+                return (layout, index.books)
             }
         }
         try Task.checkCancellation()

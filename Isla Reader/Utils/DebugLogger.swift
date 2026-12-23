@@ -16,10 +16,17 @@ class DebugLogger {
     private init() {}
     
     func log(_ message: String, level: OSLogType = .default, function: String = #function, file: String = #file, line: Int = #line) {
+        #if DEBUG
         let fileName = URL(fileURLWithPath: file).lastPathComponent
         let logMessage = "[\(getCurrentTimestamp())] [\(fileName):\(line)] \(function) - \(message)"
         
-        logger.log(level: level, "\(logMessage)")
+        logger.log(level: level, "\(logMessage, privacy: .private)")
+        #else
+        // Release diagnostics never interpolate user content, file paths, or service replies.
+        if level == .fault || level == .error {
+            logger.log(level: level, "LanRead: \(function, privacy: .public) failed at line \(line)")
+        }
+        #endif
     }
     
     func logError(_ message: String, error: Error? = nil, function: String = #function, file: String = #file, line: Int = #line) {

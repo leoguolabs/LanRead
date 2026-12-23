@@ -27,16 +27,15 @@ final class NotionAuthService: NSObject, ObservableObject {
     @Published private(set) var state: NotionAuthState = .idle
     @Published private(set) var workspaceIcon: String?
 
+    private var authorizationGeneration = 0
     private var pendingState: String?
     private var authSession: ASWebAuthenticationSession?
     private var currentSession: NotionOAuthStoredSession?
 
     private let secureStore: NotionAuthSecureStore
-    private let networkSession: URLSession
 
     private override init() {
         self.secureStore = NotionAuthKeychainStore()
-        self.networkSession = .shared
         super.init()
         restoreSession()
     }
@@ -71,6 +70,7 @@ final class NotionAuthService: NSObject, ObservableObject {
             return
         }
 
+        authorizationGeneration += 1
         let generatedState = generateState()
         pendingState = generatedState
 
@@ -85,7 +85,8 @@ final class NotionAuthService: NSObject, ObservableObject {
             callbackURLScheme: Self.callbackScheme
         ) { [weak self] callbackURL, sessionError in
             Task { @MainActor [weak self] in
-                self?.handleAuthCallback(callbackURL: callbackURL, error: sessionError)
+                guard let self, self.pendingState == generatedState else { return }
+                self.handleAuthCallback(callbackURL: callbackURL, error: sessionError)
             }
         }
 
@@ -108,19 +109,18 @@ final class NotionAuthService: NSObject, ObservableObject {
         }
     }
 
-    func disconnect() {
+    func disconnect() throws {
+        authorizationGeneration += 1
         authSession?.cancel()
         cleanupAuthSession()
-
+        currentSession = nil
+        workspaceIcon = nil
         do {
             try secureStore.delete()
         } catch {
             state = .error(NotionAuthError.keychainFailure(error.localizedDescription).localizedDescription)
-            return
+            throw error
         }
-
-        currentSession = nil
-        workspaceIcon = nil
         state = .idle
     }
 
@@ -195,8 +195,9 @@ final class NotionAuthService: NSObject, ObservableObject {
 
         do {
             let sessionID = try parseSessionID(from: callbackURL)
+            let generation = authorizationGeneration
             Task { [weak self] in
-                await self?.finalizeOAuth(sessionID: sessionID)
+                await self?.finalizeOAuth(sessionID: sessionID, generation: generation)
             }
         } catch {
             let authError = (error as? NotionAuthError) ?? .invalidCallback
@@ -256,11 +257,13 @@ final class NotionAuthService: NSObject, ObservableObject {
         return sessionID
     }
 
-    private func finalizeOAuth(sessionID: String) async {
+    private func finalizeOAuth(sessionID: String, generation: Int) async {
+        guard generation == authorizationGeneration else { return }
         state = .finalizing
 
         do {
             let payload = try await finalizeRequest(sessionID: sessionID)
+            guard generation == authorizationGeneration else { return }
             let session = try buildStoredSession(from: payload)
 
             if let existingWorkspaceId = currentSession?.workspaceId,
@@ -275,8 +278,9 @@ final class NotionAuthService: NSObject, ObservableObject {
             currentSession = session
             workspaceIcon = session.workspaceIcon
             state = .connected(workspaceName: session.workspaceName)
-            DebugLogger.success("Notion OAuth connected workspace=\(session.workspaceName)")
+            DebugLogger.success("Notion OAuth connected")
         } catch {
+            guard generation == authorizationGeneration else { return }
             let authError = (error as? NotionAuthError) ?? .networkFailure(error.localizedDescription)
             state = .error(authError.localizedDescription)
             DebugLogger.error("Notion OAuth finalize failed", error: error)
@@ -306,7 +310,7 @@ final class NotionAuthService: NSObject, ObservableObject {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await networkSession.data(for: request)
+            (data, response) = try await PrivateTransport.shared.data(for: request)
         } catch {
             throw NotionAuthError.networkFailure(error.localizedDescription)
         }
@@ -340,20 +344,10 @@ final class NotionAuthService: NSObject, ObservableObject {
     }
 
     private func finalizeEndpointURL() throws -> URL {
-        let baseURLString = trimmedInfoValue(for: "SecureServerBaseURL")
-        guard !baseURLString.isEmpty, let baseURL = URL(string: baseURLString) else {
+        guard let baseURL = try? SecureServerConfig.current().baseURL,
+              let url = URL(string: "/v1/oauth/finalize", relativeTo: baseURL) else {
             throw NotionAuthError.invalidConfiguration
         }
-
-        let requireTLS = parseBool(trimmedInfoValue(for: "SecureServerRequireTLS"), defaultValue: true)
-        if requireTLS && baseURL.scheme?.lowercased() != "https" {
-            throw NotionAuthError.invalidConfiguration
-        }
-
-        guard let url = URL(string: "/v1/oauth/finalize", relativeTo: baseURL) else {
-            throw NotionAuthError.invalidConfiguration
-        }
-
         return url
     }
 
@@ -379,18 +373,6 @@ final class NotionAuthService: NSObject, ObservableObject {
     private func cleanupAuthSession() {
         authSession = nil
         pendingState = nil
-    }
-
-    private func parseBool(_ value: String, defaultValue: Bool) -> Bool {
-        guard !value.isEmpty else { return defaultValue }
-        switch value.lowercased() {
-        case "1", "true", "yes":
-            return true
-        case "0", "false", "no":
-            return false
-        default:
-            return defaultValue
-        }
     }
 
     private func trimmedInfoValue(for key: String) -> String {

@@ -5,6 +5,7 @@
 //  Created by AI Assistant on 2025/1/20.
 //
 
+import CoreData
 import SwiftUI
 
 struct AISummaryView: View {
@@ -121,9 +122,7 @@ struct AISummaryView: View {
             summaryHeader
             
             if appSettings.adsEnabled(for: book), let bannerUnitID = AdMobAdUnitIDs.fixedBanner {
-                BannerAdView(adUnitID: bannerUnitID, placement: .summary)
-                    .frame(width: 320, height: 50)
-                    .padding(.horizontal)
+                ReadingAdBanner(adUnitID: bannerUnitID, placement: .summary)
                     .padding(.top, 8)
             }
             

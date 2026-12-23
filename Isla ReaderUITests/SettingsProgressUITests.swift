@@ -39,6 +39,60 @@ final class SettingsProgressUITests: XCTestCase {
         XCTAssertTrue(element.exists && element.isHittable, "Expected a visible control: \(element)", file: file, line: line)
     }
 
+    #if targetEnvironment(simulator)
+    func testDecliningAdsKeepsTheLibraryAvailableAfterRelaunch() throws {
+        let decline = app.buttons["privacy.ads.decline"]
+        try XCTSkipUnless(decline.waitForExistence(timeout: 5), "Requires a fresh ad choice on the simulator")
+        XCTAssertTrue(app.buttons["privacy.ads.allow"].exists)
+        decline.tap()
+        XCTAssertTrue(decline.waitForNonExistence(timeout: 5))
+        let search = app.textFields["Search books or authors"]
+        XCTAssertTrue(search.isHittable)
+        app.terminate()
+        launch()
+        XCTAssertTrue(search.waitForExistence(timeout: 8))
+        XCTAssertFalse(decline.exists)
+        XCTAssertFalse(app.buttons["privacy.ads.allow"].exists)
+        openSettings()
+        let preferences = app.buttons["settings.privacy.choices"]
+        reveal(preferences)
+        preferences.tap()
+        let toggle = app.switches["privacy.ads.toggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        XCTAssertEqual(toggle.value as? String, "0")
+    }
+
+    func testAdAndMetricsPermissionsAreSeparateAndRevocable() throws {
+        func openChoices() {
+            openSettings()
+            let preferences = app.buttons["settings.privacy.choices"]
+            reveal(preferences)
+            preferences.tap()
+        }
+
+        openChoices()
+        let ads = app.switches["privacy.ads.toggle"].firstMatch
+        let metrics = app.switches["privacy.metrics.toggle"].firstMatch
+        try XCTSkipUnless(ads.waitForExistence(timeout: 5), "Requires an ad-supported test profile")
+        XCTAssertEqual(ads.value as? String, "0")
+        XCTAssertTrue(app.descendants(matching: .any)["privacy.ads.report"].firstMatch.exists)
+        reveal(metrics)
+        XCTAssertEqual(metrics.value as? String, "0")
+        let control = metrics.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+        control.tap()
+        XCTAssertEqual(metrics.value as? String, "1")
+        XCTAssertEqual(ads.value as? String, "0")
+        control.tap()
+        XCTAssertEqual(metrics.value as? String, "0")
+        app.terminate()
+        launch()
+        openChoices()
+        XCTAssertTrue(metrics.waitForExistence(timeout: 5))
+        XCTAssertEqual(metrics.value as? String, "0")
+        XCTAssertEqual(ads.value as? String, "0")
+    }
+    #endif
+
     func testVersionMatchesReleaseInSettingsAndAbout() throws {
         openSettings()
         let version = app.staticTexts["settings.version"]

@@ -261,7 +261,7 @@
 "data.clear.success_title" = "Data cleared";
 "data.clear.failure_title" = "Clear failed";
 "data.clear.success_message" = "Cleared %1$d books and freed %2$@ of storage.";
-"settings.data.clear_warning" = "This will delete all books, reading progress, notes, and settings. This action cannot be undone.";
+"settings.data.clear_warning" = "This permanently deletes local books, progress, notes, settings and permissions. It disconnects Notion and clears pending sync. Copies in Notion and data already sent to other services are not deleted.";
 "settings.export.title" = "Export Data";
 "settings.export.select_data_types" = "Select data types to export";
 "settings.export.reading_progress" = "Reading Progress";
@@ -457,20 +457,20 @@
 "ai.error.permission_required" = "AI features are disabled until you grant data-sharing permission.";
 "ai.disclaimer" = "AI may generate incorrect information";
 "ai.consent.launch.title" = "AI Data Permission";
-"ai.consent.launch.intro" = "LanRead needs your permission before sending selected reading content to AI.";
-"ai.consent.launch.usage" = "How data is used: selected text, chapter excerpts, and prompts are used only for AI summaries, translation, and explanations you request.";
-"ai.consent.launch.location" = "Where data is processed: requests are sent from your device to LanRead-configured cloud AI servers for processing.";
-"ai.consent.launch.third_party" = "Third-party sharing: selected text and prompts are sent only to the AI provider identified below to generate responses.";
+"ai.consent.launch.intro" = "AI is optional. You can decline and keep reading.";
+"ai.consent.launch.usage" = "For summaries, chapter guides, translation and Q&A, your device may send the title, author, chapter headings and excerpts, selected text, questions and instructions directly to the provider below.";
+"ai.consent.launch.location" = "LanRead temporarily verifies Apple’s signed app transaction to issue short-lived AI access. This check does not include your reading content.";
+"ai.consent.launch.third_party" = "When you open a saved summary, LanRead may refresh it in the background. Alibaba Cloud normally retains prompts and replies for up to 30 days. Legal or security exceptions may apply.";
 "ai.consent.launch.third_party_provider_loading" = "Third-party AI provider: detecting...";
 "ai.consent.launch.third_party_provider_format" = "Third-party AI provider: %@";
 "ai.consent.launch.third_party_provider_location_format" = "Region details: %@";
 "ai.consent.launch.third_party_provider_unknown" = "Third-party AI provider: temporarily unavailable. Please review the Privacy Policy before enabling AI.";
-"ai.consent.launch.explicit_permission" = "Choose Allow AI Data Sharing to give explicit permission before any AI request is sent.";
+"ai.consent.launch.explicit_permission" = "Only share content you have permission to send. Avoid private information.";
 "ai.consent.launch.dont_show_again" = "Don't show this message again";
 "ai.consent.launch.privacy_policy_link" = "Review Privacy Policy";
 "ai.consent.launch.manage_in_settings" = "You can review and update this permission later in Settings > AI Data & Privacy.";
 "ai.consent.launch.allow" = "Allow AI Data Sharing";
-"ai.consent.launch.decline" = "Not Now";
+"ai.consent.launch.decline" = "Don’t allow";
 "ai.provider.location.us" = "us: endpoint and data storage are both in the United States (Virginia), and model inference compute is dynamically scheduled globally.";
 "ai.provider.location.intl" = "intl: endpoint and data storage are both in Singapore, and model inference compute is dynamically scheduled globally (excluding mainland China).";
 
@@ -487,7 +487,7 @@
 "notion.auth.failed" = "Authorization Failed";
 "notion.auth.privacy_notice" = "We will only access the content you authorize, and won't access any other data.";
 "notion.auth.preflight.title" = "Before connecting Notion";
-"notion.auth.preflight.message" = "The app will request access to your Notion workspace. We will create a 'LanRead Library' database under the page you choose. Your reading records are only synced one-way to that database. The app will not read or modify any other data in your Notion workspace.";
+"notion.auth.preflight.message" = "LanRead reads the pages you authorize to find a destination and creates a library there. It syncs titles, authors, reading status, progress, highlights and notes to Notion, including changes queued on this device before connecting. Disconnecting stops future sync and clears the local connection and queue. Copies already in Notion remain there.";
 "notion.auth.preflight.confirm" = "Agree and Continue";
 "notion.auth.preflight.cancel" = "Cancel";
 "notion.disconnect.confirm.title" = "Disconnect Notion?";
@@ -577,3 +577,26 @@
 "recommendations.basis.source" = "Prepared from the local book text";
 "recommendations.basis.contents" = "Prepared from the supplied contents and the local model’s knowledge";
 "recommendations.basis.model" = "Prepared from the local model’s knowledge of this edition";
+
+"privacy.choices.title" = "Ads & Analytics";
+"privacy.ads.title" = "Non-personalized ads";
+"privacy.ads.intro" = "Allow non-personalized ads? Google uses your IP address, device information and ad activity to deliver and measure ads and prevent fraud. You can still read if you decline.";
+"privacy.ads.allow" = "Allow ads";
+"privacy.ads.decline" = "No ads";
+"privacy.ads.explanation" = "Google AdMob can use the ad placement, your IP-based region, device identifiers, ad interactions and diagnostics for delivery, measurement and fraud prevention. We request non-personalized ads and do not send your searches, books or notes to Google for targeting. Turn this off to stop new requests. Reading stays available.";
+"privacy.ads.about" = "About this ad or report a problem";
+"privacy.ads.options" = "Manage Google privacy choices";
+"privacy.ads.checking" = "Checking regional choices…";
+"privacy.ads.paused" = "Ads are paused. Check your connection or privacy choices.";
+"privacy.ads.report" = "Report an inappropriate ad";
+"privacy.ads.report_body" = "Please describe the advertiser, where and when the ad appeared, and why it was inappropriate. Omit personal details and reading content.";
+"privacy.metrics.title" = "Share usage statistics";
+"privacy.metrics.detail" = "Optional. LanRead counts book, chapter and summary opens and records AI and ad request status, timing, size, retries and token counts. Apple’s signed app transaction verifies the app temporarily. Reports exclude search terms, titles, text, notes, questions and ad response IDs. Turn off at any time.";
+"ai.error.service_unavailable" = "AI is unavailable. Check your internet connection and that the app was installed from the App Store or TestFlight. You can still read offline.";
+
+"discussion.hide_author" = "Hide this author’s posts";
+"discussion.report" = "Report this post";
+"discussion.options" = "Discussion options";
+"discussion.restore" = "Unhide";
+"discussion.hidden" = "Hidden discussion authors";
+"ai.feedback" = "Report an AI response";

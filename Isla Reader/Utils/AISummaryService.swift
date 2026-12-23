@@ -158,7 +158,7 @@ class AISummaryService: ObservableObject {
         DebugLogger.info("AISummaryService: 书籍 = \(book.displayTitle)")
         
         return AsyncThrowingStream { continuation in
-            Task {
+            Task { @MainActor in
                 do {
                     DebugLogger.info("AISummaryService: 开始流式生成流程")
                     
@@ -206,11 +206,9 @@ class AISummaryService: ObservableObject {
                     DebugLogger.error("AISummaryService: 流式生成出错 - \(error.localizedDescription)")
                     DebugLogger.error("AISummaryService: 错误详情 - \(error)")
                     
-                    await MainActor.run {
-                        self.error = error.localizedDescription
-                        currentSummary = cachedSummary(for: book, includingOutdated: true, language: language)?.summary ?? ""
-                        isGenerating = false
-                    }
+                    self.error = error.localizedDescription
+                    currentSummary = cachedSummary(for: book, includingOutdated: true, language: language)?.summary ?? ""
+                    isGenerating = false
                     continuation.finish(throwing: error)
                 }
             }
@@ -626,9 +624,7 @@ class AISummaryService: ObservableObject {
         \(language)
         """
         
-        DebugLogger.info("AISummaryService: === 章节提示词开始 ===")
-        DebugLogger.info("\n\(prompt)")
-        DebugLogger.info("AISummaryService: === 章节提示词结束 ===")
+
         
         return prompt
     }
@@ -690,7 +686,7 @@ class AISummaryService: ObservableObject {
         let requestBytes = jsonData.count
         var statusCode = 0
         var tokensUsed: Int?
-        var errorReason: String?
+
         defer {
             let latency = Date().timeIntervalSince(startTime) * 1000
             UsageMetricsReporter.shared.record(
@@ -700,8 +696,7 @@ class AISummaryService: ObservableObject {
                 requestBytes: requestBytes,
                 tokens: tokensUsed,
                 retryCount: 0,
-                source: source,
-                errorReason: errorReason
+                source: source
             )
         }
         
@@ -709,7 +704,7 @@ class AISummaryService: ObservableObject {
         
         // Make the API call
         do {
-            let (data, response) = try await URLSession.shared.data(for: request)
+            let (data, response) = try await AIConfig.send(request, using: config)
             
             guard let httpResponse = response as? HTTPURLResponse else {
                 DebugLogger.error("AISummaryService: 响应类型无效")
@@ -720,17 +715,16 @@ class AISummaryService: ObservableObject {
             statusCode = httpResponse.statusCode
             
             guard httpResponse.statusCode == 200 else {
-                let errorMessage = String(data: data, encoding: .utf8) ?? "Unknown error"
-                DebugLogger.error("AISummaryService: API返回错误 - \(errorMessage)")
-                errorReason = errorMessage
-                throw AISummaryError.apiError("API returned status code \(httpResponse.statusCode): \(errorMessage)")
+                let errorMessage = "HTTP \(httpResponse.statusCode)"
+
+                throw AISummaryError.apiError(errorMessage)
             }
             
             // Parse the response
             guard let completion = AIChatCompletion(data: data) else {
                 DebugLogger.error("AISummaryService: 响应解析失败")
-                let responseString = String(data: data, encoding: .utf8) ?? "Unable to decode"
-                DebugLogger.error("AISummaryService: 原始响应 = \(responseString)")
+
+
                 throw AISummaryError.parseError
             }
             
@@ -738,9 +732,7 @@ class AISummaryService: ObservableObject {
             let content = completion.content
             
             DebugLogger.success("AISummaryService: API请求成功")
-            DebugLogger.info("AISummaryService: === AI响应 (Response) 开始 ===")
-            DebugLogger.info("\n\(content)")
-            DebugLogger.info("AISummaryService: === AI响应 (Response) 结束 ===")
+
             DebugLogger.info("AISummaryService: 响应内容长度 = \(content.count) 字符")
             DebugLogger.success("AISummaryService: ===== AI API调用完成 =====")
             
@@ -748,14 +740,13 @@ class AISummaryService: ObservableObject {
             
         } catch let error as AIConfigError {
             DebugLogger.error("AISummaryService: 配置错误 - \(error.localizedDescription)")
-            errorReason = error.localizedDescription
+
             throw AISummaryError.apiError(error.localizedDescription)
         } catch let error as AISummaryError {
-            errorReason = error.localizedDescription
             throw error
         } catch {
             DebugLogger.error("AISummaryService: 网络请求失败 - \(error.localizedDescription)")
-            errorReason = error.localizedDescription
+
             throw AISummaryError.networkError
         }
     }

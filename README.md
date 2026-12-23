@@ -70,16 +70,16 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 - Full local data reset (Core Data + imported book files + cached summaries)
 
 ### Security and Operations
-- Secure AI config fetch via backend (`/v1/keys/ai`, HMAC signed)
-- Local fallback for AI endpoint/model/key via `xcconfig`
+- AI discloses the current provider before consent. Verified installations receive temporary access. (`GET /v1/ai/provider`, `POST /v2/ios/ai`)
+- Search runs on the device. Usage statistics are off by default.
 - App update prompt policy fetch (`/v1/app/update-policy`)
-- Optional metrics reporting to backend (`/v1/metrics`)
+- Optional metrics reporting to backend (`POST /v2/ios/metrics`, `POST /v1/metrics`)
 
 ### Ads (Optional by Config)
 - Google Mobile Ads integration
 - Banner slots in summary/reader sheets
-- Rewarded interstitial preparation in skimming flow
-- Ad requests are skipped automatically when ad unit IDs are missing or placeholder/test IDs
+- Non-personalized banners and interstitials require a local opt-in and regional consent checks.
+- Release builds skip missing or test ad units. Debug builds use Google demo units.
 
 ## Tech Stack
 
@@ -92,7 +92,7 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 
 ### Backend (`server/`)
 - FastAPI (Python 3.11+)
-- HTTPS + HMAC request signing
+- HTTPS + [StoreKit AppTransaction](https://developer.apple.com/documentation/storekit/apptransaction)
 - Endpoints for AI key delivery, Notion OAuth finalize, metrics, and update policy
 
 ## Project Structure
@@ -130,7 +130,7 @@ cd LanRead
 open "Isla Reader.xcodeproj"
 ```
 
-### 2) Configure app secrets
+### 2) Configure the app
 
 Base config is already committed:
 - `Config/Base.xcconfig`
@@ -141,14 +141,11 @@ Optional local override (gitignored):
 cp Config/AISecrets.xcconfig.example Config/AISecrets.xcconfig
 ```
 
-Recommended production-style setup:
-- Fill secure server values (`SECURE_SERVER_BASE_URL`, `SECURE_SERVER_CLIENT_ID`, `SECURE_SERVER_CLIENT_SECRET`, `SECURE_SERVER_REQUIRE_TLS`)
-- Let backend return `api_endpoint`, `model`, `api_key`
-- Fill AdMob unit IDs (`ADMOB_BANNER_AD_UNIT_ID`, `ADMOB_INTERSTITIAL_AD_UNIT_ID`, `ADMOB_REWARDED_INTERSTITIAL_AD_UNIT_ID`)
-- Keep `ADMOB_ENABLE_REWARDED_INTERSTITIAL_FALLBACK = NO` until the rewarded-interstitial unit has been verified on a physical-device/archive build
-
-Fallback local-only setup:
-- Fill `AI_API_ENDPOINT`, `AI_MODEL`, `AI_API_KEY`
+- Use HTTPS for the service. Keep permanent keys and shared secrets out of the app, including Xcode Cloud build settings. `SECURE_SERVER_BASE_URL`, `SECURE_SERVER_REQUIRE_TLS = YES`
+- Use TestFlight or the App Store for signed installation checks. An ordinary simulator installation cannot request live AI access.
+- AdMob · `ADMOB_BANNER_AD_UNIT_ID`, `ADMOB_INTERSTITIAL_AD_UNIT_ID`
+- Notion · `NOTION_CLIENT_ID`, `NOTION_REDIRECT_URI`
+- For regional consent testing, launch a Debug simulator build with `-LanReadConsentTestEEA`
 
 ### 3) Build and run
 
