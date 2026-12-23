@@ -33,6 +33,8 @@ def test_configured_server_starts_and_serves_browser_and_app_clients(tmp_path):
             cwd=Path(__file__).resolve().parents[1],
             pass_fds=(listener.fileno(),),
             env=env,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
         )
         try:
             with httpx.Client(base_url=f"http://127.0.0.1:{port}", trust_env=False, timeout=10) as client:
@@ -61,10 +63,21 @@ def test_configured_server_starts_and_serves_browser_and_app_clients(tmp_path):
                 result = client.post("/v1/keys/ai", json={
                     "client_id": client_id, "nonce": nonce, "timestamp": timestamp, "signature": signature,
                 })
-                assert result.status_code == 200
-                assert result.json()["model"] == "test-model"
-                assert result.json()["api_key"] == "test-provider-key"
-                assert result.json()["nonce"] == nonce
+                # Unsupported providers must fail closed, including for a valid
+                # legacy signature. A local AI key is never a fallback credential.
+                assert result.status_code == 503
+                assert env["ISLA_API_KEY"] not in result.text
+                for path, code in [
+                    ("/discover/api/v1/books?q=private-query-1122&limit=1", 200),
+                    ("/discover/api/v1/books?q=private-query-1122&offset=-1", 400),
+                    ("/notion/callback?state=bad&code=private-code-1122", 302),
+                ]:
+                    response = client.get(path)
+                    assert response.status_code == code
+                    assert response.headers["cache-control"] == "no-store"
         finally:
             process.terminate()
-            process.wait(timeout=10)
+            output, _ = process.communicate(timeout=10)
+            assert b"private-query-1122" not in output
+            assert b"private-code-1122" not in output
+            assert "private-" not in (tmp_path / "server.log").read_text()

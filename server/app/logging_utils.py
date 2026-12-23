@@ -17,6 +17,9 @@ def configure_logging(settings: Settings) -> logging.Logger:
     Configure a shared application logger that writes to both stdout and a rotating file.
     Subsequent calls are no-ops to avoid duplicate handlers.
     """
+    # A bare uvicorn launch must be safe too. Its access logger emits raw URLs,
+    # including legacy search text, OAuth code and state, on errors and redirects.
+    logging.getLogger("uvicorn.access").disabled = True
     logger = logging.getLogger("isla")
     if logger.handlers:
         return logger

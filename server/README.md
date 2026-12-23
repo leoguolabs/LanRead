@@ -1,10 +1,10 @@
 # LanRead Server
 
-基于 FastAPI 的轻量级服务，用于安全地向 iOS 客户端分发大模型 API Key，并为后续用户注册、登录和阅读数据同步留出扩展空间。
+FastAPI 为 LanRead 提供书单、导读、临时 AI 访问、Notion 授权交接、可选统计与更新检查。
 
 ## 特性
 
-- HMAC 请求签名校验（`client_id` + `nonce` + `timestamp`）防止重放与伪造。
+- iOS 1.1.0 使用 StoreKit 的签名安装凭证。仅旧版接口兼容 HMAC 签名请求。
 - 严格的 HTTPS 要求与 HSTS 响应头，默认拒绝明文请求。
 - `.env` 配置驱动，方便本地/生产环境切换。
 - 模块化的 `app/` 目录，便于后续添加用户与阅读数据相关路由。
@@ -63,13 +63,11 @@ uvicorn app.main:app --host 0.0.0.0 --port 8443 \
 
 ```
 
-1. 验证：
+1. 验证服务与当前 AI 提供方。查询不需要密钥，也不会发起推理。
 
 ```bash
-curl -k -X POST https://localhost:8443/v1/keys/ai \
-  -H"Content-Type: application/json" \
-  -d'{"client_id":"your-client-id","nonce":"123","timestamp":1700000000,"signature":"hmac_hex"}'
-
+curl --cacert certs/server.crt https://localhost:8443/health
+curl --cacert certs/server.crt https://localhost:8443/v1/ai/provider
 ```
 
 ---
@@ -77,14 +75,17 @@ curl -k -X POST https://localhost:8443/v1/keys/ai \
 ## 端点
 
 - `GET /health` — 健康检查。
-- `GET /privacy` — 静态隐私政策页面（客户端/审核可直接访问）。
-- `POST /v1/keys/ai` — 返回 AI API Key 以及可远程调配的 `api_endpoint`、`model`。请求体需签名，响应默认带 `Cache-Control: no-store`。
+- `GET /privacy` 以及 `/zh/privacy`、`/ja/privacy`、`/ko/privacy`、`/hi/privacy` 按当前提供方展示政策，不载入站点分析脚本。
+- `GET /v1/ai/provider` 仅提供当前服务商主机名，用户确认前不申请令牌。
+- `POST /v2/ios/ai` 接收 `signed_app_transaction`，使用 Apple 官方服务端库验证签名、环境和 Bundle ID。生产凭证另验 Apple App ID。令牌请求有效期最多 300 秒，返回的可用期扣除 15 秒余量。服务不可用时停止签发。
+- `POST /v2/ios/metrics` 使用同样的安装验证，返回有效期 15 分钟、仅可写入统计的随机票据。票据与凭证不建立持久映射。验证阶段不保存交易原文。iOS 默认不启用统计。
+- `POST /v1/keys/ai` 兼容旧客户端签名。该接口同样只返回临时令牌及服务地址、模型。
     - 签名计算：`HMAC_SHA256(client_id + "." + nonce + "." + timestamp, client_secret)`，并使用十六进制字符串传输。
 - `GET /notion/callback` — Notion OAuth 回调地址。服务端校验 `state` 与 `code`，向 Notion `/v1/oauth/token` 交换 Access Token，生成一次性 `session_id`（缓存 60 秒），再 `302` 跳转到 `lanread://notion/finish?session=...&state=...`（失败则跳到 `lanread://notion/error?msg=...`）。
 - `POST /v1/oauth/finalize` — iOS 端携带 `{session_id}` 获取 Notion token JSON。`session_id` 仅可使用一次，读取后立即删除；过期/不存在返回 400。
-- `POST /v1/metrics` — 采集客户端上报的 AI/API 调用指标，需携带 `X-Metrics-Key`（默认与 `client_secret` 相同，可单独配置 `ISLA_METRICS_INGEST_TOKEN`）。请确保与 iOS 构建时的 `SECURE_SERVER_METRICS_TOKEN` 一致，否则会被 401 拒绝。
+- `POST /v1/metrics` 接收 `X-Metrics-Key` 临时票据或旧客户端令牌。限定事件类别和来源，不保存请求 ID 或原始错误文本。`ISLA_METRICS_INGEST_TOKEN` 和管理端会话密钥应独立设置。
 - `GET /v1/app/update-policy` — 客户端拉取升级策略（软更新/强更新、最低支持版本、App Store 跳转链接、提醒间隔）。
-- `GET /admin/metrics/ads` — 登录后返回最近 7 天广告加载成功/失败次数及失败原因统计，数据由客户端上报（`source=ads`）。
+- `GET /admin/metrics/ads` 登录后查看最近 7 天用户自愿上报的广告加载状态。新记录不含广告响应标识或上游错误明文。
 - `GET /admin/metrics` — 登录后查看实时统计面板（`ISLA_DASHBOARD_USERNAME`/`ISLA_DASHBOARD_PASSWORD`），数据持久化在 `ISLA_METRICS_DATA_FILE`（默认 `data/metrics.jsonl`，保留数量由 `ISLA_METRICS_MAX_EVENTS` 控制）。
 - `POST /admin/metrics/clear` — 登录后清空所有已保留 metrics 事件（内存 + 持久化文件），适合发布前清理测试数据。
 - `GET /admin/update-policy` — 登录后可视化编辑升级策略；配置持久化到 `ISLA_UPDATE_POLICY_FILE`（默认 `data/update_policy.json`）。
@@ -95,15 +96,16 @@ curl -k -X POST https://localhost:8443/v1/keys/ai \
 ## 日志与监控
 
 - 应用日志默认写入 `app/logs/server.log`（由 `ISLA_LOG_FILE` 控制，使用相对路径时以 `app/` 目录为基准），同时也会输出到 stdout，并按 `ISLA_LOG_MAX_BYTES`/`ISLA_LOG_BACKUP_COUNT` 进行轮转。
-- 日志等级由 `ISLA_LOG_LEVEL` 控制，可设置为 `INFO` 或 `DEBUG` 以便排查。
-- 指标事件写入 `ISLA_METRICS_DATA_FILE`，默认路径为 `app/data/metrics.jsonl`，文件不存在会自动创建；收到上报后可在日志中搜索 `Metrics ingested` 以确认写入成功。
+- 生产服务避免 DEBUG 日志。API 和书单服务均使用 `--no-access-log` 或 [systemd 覆盖配置](systemd/90-private-requests.conf)。Caddy 另需在全局配置加入[请求过滤规则](ops/domain-move/private-logging.caddy)，并避免额外记录完整请求地址、查询、请求头或重定向响应头。
+- 统计写至 `ISLA_METRICS_DATA_FILE`，可用管理面板核对聚合结果。搜索在新版 iOS 设备上完成。用无敏感内容的唯一测试词分别检查旧接口的正常与失败请求，并核对代理、journal、syslog、应用日志、统计文件均无命中。历史日志遵循原轮转周期。
 
 ---
 
 ## 安全建议
 
 - 生产环境务必使用受信任证书并保持 `ISLA_REQUIRE_HTTPS=true`（配合反向代理的 `X-Forwarded-Proto` 识别）。
-- 为不同客户端分配独立的 `client_id`/`client_secret`，定期轮换。
+- Apple 验证需要 `app/apple_roots/*.cer`。在 TestFlight 验证沙盒路径，正式商店安装使用生产路径。普通 Xcode 安装无法替代这两项检查。生产长期密钥只留在服务端，轮换前检查旧客户端兼容性。
+- 票据、OAuth 交接和签发频率限制保存在进程内。单实例部署保持单个工作进程。多实例需要共享短期状态或保证请求落到同一进程，避免票据或授权交接丢失。
 - 配置 Notion OAuth 时请仅在服务端 `.env` 设置 `ISLA_NOTION_CLIENT_ID` / `ISLA_NOTION_CLIENT_SECRET`（兼容 `NOTION_CLIENT_ID` / `NOTION_CLIENT_SECRET`），不要下发到客户端。
 - 部署时尽量仅暴露必要端口：推荐只暴露 `80/443`，后端应用端口仅本机监听。
 

@@ -1,280 +1,315 @@
 {
   "en": {
     "title": "LanRead · Privacy",
-    "description": "LanRead privacy & data use. Local-first by default with secure AI key exchange.",
+    "description": "How LanRead for iOS handles books, search, optional AI, ads, analytics and Notion sync, and how to change your choices.",
     "heading": "Privacy & Data Use",
-    "lead": "We collect only the minimum data needed to provide reading and AI features. Books and reading content stay on your device by default, and required network traffic is encrypted. This policy applies to the LanRead iOS app and its companion backend (isla-reader.top).",
-    "updated": "Updated: 2026-03-17",
+    "lead": "This policy covers LanRead for iPhone and iPad and our services at lanread.top and isla-reader.top. You can read local books without an account. The new controls described here apply from iOS app version 1.1.0. Earlier versions are described separately.",
+    "updated": "Updated: 2026-12-23",
     "sections": {
       "principles": {
-        "title": "Our Principles",
+        "title": "Your library and search",
         "items": [
-          "No account is required; your library data remains local to your device by default.",
-          "Book content is not uploaded unless you trigger AI features (summaries, translation, etc.).",
-          "When you use AI, ad, or secure-config features, we send minimal technical telemetry (status, latency, request size, token usage, request/error IDs) to our backend for reliability monitoring.",
-          "You can export, import, or erase local data anytime in \"Settings > Data Management.\""
-        ]
-      },
-      "admob": {
-        "title": "AdMob Data Use",
-        "items": [
-          "We use Google AdMob to show banner, interstitial, and rewarded interstitial ads that keep the app free.",
-          "AdMob may collect device info such as IDFA (if permitted), IP address, device model, OS version, coarse location (IP-based), and ad performance/fraud signals.",
-          "We do not send your imported books, notes, or account data to AdMob; ad requests include only the SDK’s necessary device signals.",
-          "You can limit ad personalization via iOS \"Allow Apps to Request to Track\" and \"Personalized Ads.\" See the <a href=\"https://policies.google.com/privacy\">Google Privacy Policy</a>."
+          "Books you import, progress, highlights, notes, saved guides, local preferences and the list of discussion authors you hide stay on your device by default. System backups may include app data. Exporting or sharing sends only what you choose to the destination you select.",
+          "Library, book map and Discover searches match text on your device. Discover downloads a public index. The app does not save your search terms or send them to our search service, AI, Notion or advertising partners. Older search clients can still send text for immediate matching. We have turned off request logging for those queries.",
+          "Browsing, viewing details or downloading a guide can request public lists, book or guide identifiers and language from our servers. For covers, a request may go to Hacker Books, Open Library, Google Books, the Internet Archive or the cover host. These services receive the image identifier and network address and apply their own access-log policies. Version 1.1.0 blocks remote resources embedded in imported EPUB text."
         ]
       },
       "ai": {
-        "title": "AI Feature Uploads",
+        "title": "Optional AI",
         "items": [
-          "Before any AI upload, the app shows an explicit consent screen and no data is sent until you tap Allow. You can revoke or change this in Settings > AI Data & Privacy.",
-          "Current third-party AI recipient: __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__). The same recipient identity is shown in-app before sharing.",
-          "Data sent for AI: selected text/chapter excerpts, your prompt, and minimal request metadata needed to return results (for example language/model/request ID). We do not send your contacts, photos, or unrelated device files.",
-          "Purpose of processing: generate the summary, translation, explanation, or skimming output you requested.",
-          "API keys can be issued by the secure server (isla-reader.top/v1/keys/ai); this server does not store your book content and only signs and forwards credentials. Uploaded text is not persisted on our server; generated summaries/key points remain on your device unless you export them.",
-          "We require third-party AI processors to provide confidentiality and security protections that are the same as or stronger than this policy, and we review their privacy commitments before use."
+          "The app can check the current provider, __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__), without sending reading content. Only after you allow AI sharing may it send the title, author, headings, chapter excerpts, selected text, questions, instructions, language and technical request details directly to this provider. This supports summaries, guided reading, translation, explanations and Q&A. Opening a saved summary may refresh it in the background.",
+          "The permission screen names the provider and processing region. With the US endpoint, storage is in the United States and inference can run in other countries. Alibaba Cloud normally keeps inputs and replies for up to 30 days. Legal and service security exceptions may extend this period. See <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud’s data retention policy</a>.",
+          "To prevent new requests, choose Don’t Allow under Settings → AI Data & Privacy. You can still read locally. Please avoid sending sensitive information or material you have no right to share."
+        ]
+      },
+      "admob": {
+        "title": "Advertising",
+        "items": [
+          "In 1.1.0, we start Google AdMob and request banners or interstitial ads only after you opt in and applicable regional checks permit requests. We request non-personalized ads, enable restricted data processing, disable Google’s publisher first-party ID for this app and do not request access to Apple’s advertising identifier (IDFA). We do not supply search terms, books, notes or AI questions for targeting.",
+          "Google and its advertising partners may process IP addresses and inferred regions, device or app identifiers, device and OS details, impressions, interactions, crashes and performance for delivery, measurement, security and fraud prevention. An ad can depend on placement or approximate region. Retention depends on data type and purpose. See <a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google’s privacy policy</a> and <a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">data retention policy</a>.",
+          "In Settings → Ads & Analytics you can stop new ad requests, reopen Google privacy options when available, or report an inappropriate ad. Declining does not restrict reading. Apple’s tracking permission is separate from these choices."
+        ]
+      },
+      "usage": {
+        "title": "Usage and service security",
+        "items": [
+          "Sharing usage statistics is off by default in 1.1.0. If you enable it, we receive events such as opening a book, chapter or summary, AI usage and ad loading, with time, status, latency, request size, retries and token counts. These reports omit titles, search terms, passages, questions, notes, raw error messages and ad response IDs. Disable sharing in Settings → Ads & Analytics.",
+          "For AI access or optional reporting, our server checks Apple’s signed app transaction. It may contain an app transaction identifier, version, dates and device verification information. We use it only to verify the installation, without saving it or attaching it to events. We issue short-lived credentials. An in-memory rate limit uses a temporary network-address hash for one minute. Reporting tickets expire after 15 minutes.",
+          "Connections use HTTPS. The servers receive the network address and technical information such as app version, build and platform to deliver content, check for updates and protect the service. The metrics file keeps the most recent 5,000 events across users. Operational logs rotate separately. We require service providers handling data for us to protect it to the standard described here."
         ]
       },
       "notion": {
-        "title": "Notion Sync (Optional)",
+        "title": "Notion sync",
         "items": [
-          "If you opt into syncing highlights or notes to Notion, we perform only the OAuth code exchange on the server to keep the Notion client secret off your device.",
-          "Data we receive: the authorization code and OAuth state from Notion callback. We send these to Notion over HTTPS, then create a one-time session ID for app handoff.",
-          "The Notion token payload is cached for up to 60 seconds only (in-memory/Redis style ephemeral cache), returned to your device via <code>/v1/oauth/finalize</code>, and deleted immediately after retrieval.",
-          "Application logs keep minimal metadata (such as status, workspace_id/name, bot_id) plus sanitized operational errors; authorization codes and access tokens are not intentionally logged. In deployment, access logs should be disabled or redacted.",
-          "Book content and notes are not proxied through our server for Notion sync; your device uses the token to call Notion’s API directly.",
-          "You may revoke the integration anytime in Notion (“Settings & Members → My connections”) or disconnect in the app; expired temporary sessions are automatically removed."
+          "After you authorize Notion and choose a page, the app reads authorized page information and creates a library. Titles, authors, reading status, progress, highlights and notes sync from this device to your workspace, including changes queued before you connected.",
+          "Our server exchanges the OAuth code and passes the token and workspace or bot details to your device over HTTPS. The one-time handoff stays in memory until retrieved or for at most 60 seconds. A random state value helps prevent reuse for 10 minutes. Your device keeps the connection in Keychain and sends reading data directly to Notion.",
+          "Disconnect in Settings to remove the local connection and pending queue. You can revoke access in Notion. Previously synced copies remain until you remove them in the workspace, subject to its retention rules and <a href=\"https://www.notion.com/help/privacy\" rel=\"noreferrer\">Notion’s privacy practices</a>."
+        ]
+      },
+      "history": {
+        "title": "Earlier versions and past records",
+        "items": [
+          "Older versions may initialize AdMob automatically and use publisher identifiers or personalized advertising where available. They may send reading events and diagnostics automatically, including error details and ad response IDs. The server now discards incoming free-text errors and ad response IDs. Update to use the new controls.",
+          "Before our logging changes, some access records included search text or Notion callback parameters, network addresses and timestamps. Previous service logs may also contain workspace identifiers. These historical records expire through normal log rotation. System log expiry depends on time and storage limits. Separate backup copies follow their own retention schedules."
         ]
       },
       "rights": {
-        "title": "Your Rights & Contact",
+        "title": "Your choices and contact",
         "items": [
-          "You can export or erase local reading data anytime via \"Data Management.\" Core book, note, and summary data stays on-device; server-side retention is limited to the minimal technical events described above.",
-          "For questions about this policy or data handling, contact <a href=\"mailto:support@isla-reader.top\">support@isla-reader.top</a>."
+          "Data Management lets you export or delete local data. In 1.1.0, clearing all data also resets in-app privacy choices and disconnects Notion. It does not erase earlier reports, external copies, system permissions or provider records. Use the provider’s own controls or contact us for assistance.",
+          "Email <a href=\"mailto:support@isla-reader.top\" rel=\"noreferrer\">support@isla-reader.top</a> to ask about access, correction, deletion or a privacy concern. We use the address and details you send to handle your request and keep them as needed to resolve it and meet legal obligations. Please leave out passwords, tokens and private reading material."
         ]
       }
     }
   },
   "zh": {
     "title": "LanRead · 隐私",
-    "description": "LanRead 隐私与数据使用。默认本地优先，并采用安全 AI 密钥交换。",
+    "description": "澜阅 iOS 版如何处理书籍、搜索、AI、广告、使用统计和 Notion 同步数据，以及如何更改选择。",
     "heading": "隐私与数据使用",
-    "lead": "我们仅收集提供阅读与 AI 功能所需的最少数据。默认情况下书籍与阅读内容保留在你的设备上，必要的网络传输会加密。本政策适用于 LanRead iOS 应用及其配套后端（isla-reader.top）。",
-    "updated": "更新日期：2026-03-17",
+    "lead": "本政策适用于澜阅 iPhone 和 iPad 版，以及 lanread.top 和 isla-reader.top 提供的配套服务。无需注册即可在本机阅读。下文的新开关从 iOS 版 1.1.0 起提供，旧版差异见后文。",
+    "updated": "更新日期：2026-12-23",
     "sections": {
       "principles": {
-        "title": "我们的原则",
+        "title": "书库与搜索",
         "items": [
-          "无需账号；你的书库与阅读数据默认保留在设备本地。",
-          "除非你触发 AI 功能（摘要、翻译等），书籍内容不会上传。",
-          "当你使用 AI、广告或安全配置功能时，我们会向后端发送最小化技术指标（状态码、时延、请求大小、Token 用量、请求 ID/错误原因）用于稳定性监控。",
-          "你可以随时在“设置 > 数据管理”导出、导入或清除本地数据。"
-        ]
-      },
-      "admob": {
-        "title": "AdMob 数据使用",
-        "items": [
-          "我们使用 Google AdMob 展示横幅、插屏和激励插屏广告以保持应用免费。",
-          "AdMob 可能收集设备信息，如 IDFA（若允许）、IP 地址、设备型号、系统版本、粗略位置（基于 IP）及广告表现/反欺诈信号。",
-          "我们不会向 AdMob 发送你导入的书籍、笔记或账号数据；广告请求仅包含 SDK 必需的设备信号。",
-          "你可在 iOS“允许 App 请求跟踪”和“个性化广告”中限制个性化广告。详见 <a href=\"https://policies.google.com/privacy\">Google 隐私政策</a>。"
+          "导入的图书、进度、划线、笔记、已保存的导读、偏好和你隐藏的讨论作者名单默认保存在本机。系统备份可能包含这些数据。主动导出或分享时，所选内容会发送到你指定的位置。",
+          "书库、星图和推荐页均在设备上匹配搜索文字。推荐页会下载公共索引。App 不保存搜索词，也不会将其发送给搜索服务、AI、Notion 或广告合作方。旧客户端仍可能发送搜索词供即时匹配，服务端已关闭这类请求的访问记录。",
+          "浏览、查看详情或下载导读时，设备可能向服务器请求公共书单、作品或导读标识及语言对应的内容。加载书封时，Hacker Books、Open Library、Google Books、互联网档案馆或其他封面托管方可能收到图片标识和网络地址，并按各自规则管理访问记录。1.1.0 会阻止导入的 EPUB 正文自动加载外部网络资源。"
         ]
       },
       "ai": {
-        "title": "AI 功能上传",
+        "title": "可选的 AI 功能",
         "items": [
-          "在任何 AI 数据上传前，应用会先展示明确同意弹窗；只有你点击同意后才会发送。你可在“设置 > AI 数据与隐私”随时修改或撤销。",
-          "当前第三方 AI 接收方：__AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。该接收方身份也会在应用内传输前展示。",
-          "AI 传输数据包括：你选中的文本/章节片段、你的提示词，以及返回结果所需的最小请求元数据（如语言/模型/请求 ID）。我们不会上传通讯录、相册或无关设备文件。",
-          "处理目的仅限于生成你主动发起的摘要、翻译、解释和略读结果。",
-          "API 密钥可由安全服务器（isla-reader.top/v1/keys/ai）签发；该服务器不存储你的书籍内容，只负责签名与转发凭证。我们不会在服务器持久化上传文本；除非你主动导出，生成结果默认保留在设备本地。",
-          "我们要求第三方 AI 处理方提供不低于本政策的保密与安全保护，并在接入前审查其隐私承诺。"
+          "App 可以在不发送阅读内容的情况下查询当前服务商 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。只有你同意后，设备才可能向该服务商直接发送书名、作者、章节标题及摘录、选中文字、提问、指令、语言和必要的技术信息，用于生成摘要、导读、翻译、解释和答疑。打开旧摘要时也可能在后台刷新。",
+          "授权页会显示服务商和处理地区。使用美国接入点时，数据存储在美国，推理计算可能在其他国家或地区进行。阿里云通常将输入和回复保留最多 30 天，法律或服务安全要求可能延长该期限。详见<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">阿里云数据保留政策</a>。",
+          "如需停止新的内容请求，可在「设置」中的 AI 数据与隐私选项选择「不允许」。你仍可在本机阅读。请避免发送敏感信息或无权分享的内容。"
+        ]
+      },
+      "admob": {
+        "title": "广告",
+        "items": [
+          "1.1.0 仅在你选择允许且适用地区的隐私流程允许后，才启动 Google AdMob 并请求横幅或插屏广告。我们只请求非个性化广告，启用受限数据处理，关闭本 App 的 Google 发布商第一方标识，不申请使用 Apple 广告标识符（IDFA）。我们不向广告合作方提供搜索词、书籍、笔记或 AI 问题用于定向投放。",
+          "Google 及其广告合作方可能处理 IP 地址及据此推测的大致地区、设备或应用标识、设备与系统信息、广告展示和互动、崩溃及性能数据，用于投放、衡量效果、安全和防范欺诈。广告可能依广告位置或大致地区而异。保留时间因数据类型和用途而异，详见<a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google 隐私政策</a>及<a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">数据保留说明</a>。",
+          "可在「设置 → 广告与统计」关闭新广告请求、重新打开适用的 Google 隐私选项或举报不适宜的广告。拒绝不影响阅读。Apple 的跟踪授权与这些选项相互独立。"
+        ]
+      },
+      "usage": {
+        "title": "使用统计与服务安全",
+        "items": [
+          "1.1.0 默认关闭使用统计。开启后，我们会接收打开书籍、章节、摘要、使用 AI 和加载广告等事件，以及发生时间、状态、耗时、请求大小、重试次数和词元数。统计不含书名、搜索词、正文、问题、笔记、原始报错或广告响应标识。可在「设置 → 广告与统计」随时关闭。",
+          "使用 AI 或开启统计时，服务器会核验 Apple 签名的 App 交易凭据，其中可能含 App 交易标识、版本、日期和设备验证信息。我们仅用它验证安装来源，不保存凭据，也不附加到统计事件中。服务器签发短期访问凭据。限流时在内存中使用网络地址的临时散列值，约一分钟后失效。统计凭据 15 分钟后失效。",
+          "服务通过 HTTPS 传输数据。为提供内容、检查更新及保障安全，服务器会接收网络地址、应用版本、构建号及平台等技术信息。统计文件保留所有用户合计最近 5,000 条事件。运行日志单独轮转。我们要求受托处理数据的服务商提供与本政策相当的保护。"
         ]
       },
       "notion": {
-        "title": "Notion 同步（可选）",
+        "title": "Notion 同步",
         "items": [
-          "若你选择同步高亮或笔记至 Notion，我们仅在服务器完成 OAuth code 交换，以避免 Notion 客户端密钥出现在设备上。",
-          "我们接收的数据：Notion 回调中的授权码与 OAuth state；随后通过 HTTPS 向 Notion 换取访问令牌，并生成一次性 session_id 回传 App。",
-          "Notion Token JSON 仅会在 60 秒内临时缓存（内存/Redis 类短期缓存）；App 调用 <code>/v1/oauth/finalize</code> 取回后会立即删除。",
-          "应用日志仅保留最小元数据（如 status、workspace_id/name、bot_id）及脱敏错误信息；不会主动记录授权码和访问令牌。部署时应关闭或脱敏访问日志。",
-          "Notion 同步的书籍内容与笔记不会经过服务器代理；设备使用令牌直接调用 Notion API。",
-          "你可以在 Notion（“Settings & Members → My connections”）或应用内随时撤销；过期的一次性会话会自动清理。"
+          "经你授权后，App 会读取已授权的 Notion 页面信息，在你选中的页面下创建书库，并将书名、作者、阅读状态、进度、划线和笔记从设备单向同步到你的工作区，包括连接前在本机排队的更改。",
+          "服务器通过 HTTPS 交换 OAuth 授权码，将令牌及工作区或机器人信息一次性交给设备。交接数据仅在内存中保存，取走即删除，最长 60 秒。随机状态值用于防止 10 分钟内重复使用。设备将连接凭据存放在钥匙串，阅读数据由设备直接发往 Notion。",
+          "在设置中断开连接会清除本机连接和待同步队列。也可在 Notion 中撤销授权。已同步的副本需在工作区内删除，其保留方式取决于工作区规则及<a href=\"https://www.notion.com/help/privacy\" rel=\"noreferrer\">Notion 隐私说明</a>。"
+        ]
+      },
+      "history": {
+        "title": "旧版本与历史记录",
+        "items": [
+          "旧版可能自动启动 AdMob，在适用时使用发布商标识或个性化广告。旧版也可能自动发送阅读事件和诊断数据，包括错误详情和广告响应标识。服务器现已丢弃新上报的自由文本错误和广告响应标识。更新后可使用新的开关。",
+          "在访问日志调整前，部分记录包含搜索词或 Notion 回调参数、网络地址和时间。旧服务日志也可能包含工作区标识。这些历史记录按原有轮转周期淘汰。系统日志的实际保留时间取决于时间和存储上限，独立备份遵循各自的保留周期。"
         ]
       },
       "rights": {
-        "title": "你的权利与联系",
+        "title": "管理数据与联系我们",
         "items": [
-          "你可以随时在“数据管理”导出或清除本地阅读数据；书籍/笔记/摘要等核心内容保留在设备上，服务器仅保留上文所述最小化技术事件。",
-          "如对本政策或数据处理有疑问，请联系 <a href=\"mailto:support@isla-reader.top\">support@isla-reader.top</a>。"
+          "「数据管理」可导出或清除本机数据。1.1.0 清除全部数据时还会重置 App 内的隐私选择并断开 Notion。之前的统计、外部副本、系统权限和服务商记录不随之清除。可通过相应服务管理或联系我们协助。",
+          "如需查询、更正、删除数据或反馈隐私问题，请联系 <a href=\"mailto:support@isla-reader.top\" rel=\"noreferrer\">support@isla-reader.top</a>。我们使用你提供的邮箱和信息处理请求，并在解决问题和履行法定义务所需期间内保留。请勿发送密码、令牌或私密阅读内容。"
         ]
       }
     }
   },
   "ja": {
     "title": "LanRead · プライバシー",
-    "description": "LanRead のプライバシーとデータ利用。ローカル優先で安全な AI キー交換を採用。",
+    "description": "iOS 版 LanRead の書籍、検索、AI、広告、利用統計、Notion 同期に関するデータの扱いと設定方法をご案内します。",
     "heading": "プライバシーとデータ利用",
-    "lead": "本アプリは読書とAI機能に必要な最小限のデータのみを収集します。書籍と読書内容は原則として端末内に保存され、必要な通信は暗号化されます。本ポリシーは LanRead iOS アプリとそのバックエンド（isla-reader.top）に適用されます。",
-    "updated": "更新日：2026-03-17",
+    "lead": "このポリシーは iPhone・iPad 版 LanRead と、lanread.top および isla-reader.top の関連サービスに適用されます。端末内の読書にアカウントは不要です。新しい設定は iOS 版 1.1.0 から利用できます。旧版との違いも下記に記載しています。",
+    "updated": "更新日：2026-12-23",
     "sections": {
       "principles": {
-        "title": "基本方針",
+        "title": "ライブラリと検索",
         "items": [
-          "アカウントは不要です。ライブラリと読書データは既定で端末内に保持されます。",
-          "AI機能（要約・翻訳など）を使わない限り、書籍内容は送信されません。",
-          "AI・広告・安全な設定配信機能を使う場合、安定性監視のため最小限の技術テレメトリ（status、latency、request size、token usage、request/error ID）をバックエンドへ送信します。",
-          "「設定 > データ管理」からいつでもエクスポート／インポート／消去できます。"
-        ]
-      },
-      "admob": {
-        "title": "AdMob のデータ利用",
-        "items": [
-          "無料提供のため Google AdMob のバナー／インタースティシャル／リワード付きインタースティシャル広告を使用します。",
-          "AdMob は IDFA（許可時）、IP、端末モデル、OS バージョン、概算位置（IPベース）、広告パフォーマンス／不正対策シグナル等を収集する可能性があります。",
-          "書籍・ノート・アカウント情報は AdMob に送信しません。広告リクエストは SDK の必要な端末シグナルのみを含みます。",
-          "iOS の「Appにトラッキングを許可」「パーソナライズド広告」で制限できます。詳しくは <a href=\"https://policies.google.com/privacy\">Google プライバシーポリシー</a> を参照してください。"
+          "取り込んだ本、読書の進捗、ハイライト、メモ、保存したガイド、設定、非表示にした投稿者の一覧は、通常は端末内に保存されます。システムのバックアップに含まれる場合があります。共有や書き出しでは選択した内容を指定した宛先に送ります。",
+          "ライブラリ、星図、おすすめの検索語は端末内で照合します。おすすめでは公開の索引を取得します。アプリは検索語を保存せず、検索サービス、AI、Notion、広告事業者にも送りません。旧クライアントが即時検索のために送る文字列についても、サーバーのアクセス記録を停止しました。",
+          "閲覧、詳細の表示、ガイドの取得時に、書籍やガイドの識別子、言語を使ってサーバーに公開情報を要求する場合があります。表紙の配信元である Hacker Books、Open Library、Google Books、Internet Archive などは画像の識別子とネットワークアドレスを受け取り、各社の規則でアクセス記録を管理します。1.1.0 では取り込んだ EPUB 本文から外部リソースを自動取得しません。"
         ]
       },
       "ai": {
-        "title": "AI 機能の送信",
+        "title": "任意の AI 機能",
         "items": [
-          "AI 送信の前に、アプリで明示的な同意画面を表示し、許可を押すまでデータは送信されません。設定 > AI データとプライバシーから後で変更・撤回できます。",
-          "現在の第三者 AI 送信先：__AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。この送信先情報は送信前にアプリ内にも表示されます。",
-          "AI に送信されるデータ：選択した本文/章抜粋、入力プロンプト、結果返却に必要な最小メタデータ（例：言語/モデル/request ID）。連絡先・写真・無関係ファイルは送信しません。",
-          "利用目的は、あなたが要求した要約・翻訳・解説・スキミング結果の生成に限定されます。",
-          "API キーは安全サーバー（isla-reader.top/v1/keys/ai）経由で発行可能で、サーバーは書籍本文を保存せず署名と転送のみを行います。送信本文はサーバーに永続保存しません。生成結果はエクスポートしない限り端末に保持されます。",
-          "第三者 AI 事業者には本ポリシーと同等以上の機密性・安全性保護を契約で求め、利用前にプライバシー方針を確認します。"
+          "読書内容を送らずに、現在の事業者 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）を確認できます。許可した場合のみ、要約、ガイド、翻訳、解説、質問への回答のために、書名、著者、章の見出しや抜粋、選択した文、質問、指示、言語、必要な技術情報を端末から直接送ることがあります。過去に保存した要約を開くとバックグラウンドで更新する場合があります。",
+          "許可画面で事業者と処理地域を確認できます。米国の接続先では米国内にデータを保存し、推論は他国で行われることもあります。Alibaba Cloud は通常、入力と応答を最長 30 日間保管します。法律やサービスの安全上、延長される場合があります。<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud のデータ保持ポリシー</a>をご覧ください。",
+          "設定の AI データとプライバシーで「許可しない」を選ぶと新規送信が止まります。端末内の読書は続けられます。機密情報や共有する権利のない内容は送らないでください。"
+        ]
+      },
+      "admob": {
+        "title": "広告",
+        "items": [
+          "1.1.0 は、利用者が許可し、地域ごとのプライバシー確認も済んだ場合にのみ Google AdMob を起動してバナー広告やインタースティシャル広告をリクエストします。広告のパーソナライズを無効にし、制限付きデータ処理を有効にします。このアプリの Google パブリッシャーのファーストパーティ ID を無効にし、Apple の広告識別子（IDFA）の利用許可を求めません。広告の選定に検索語、書籍、メモ、AI への質問を提供しません。",
+          "Google と広告パートナーは、配信、効果測定、安全確保、不正防止のために、IP アドレス、推定地域、端末やアプリの識別子、機種、OS、広告表示と操作、クラッシュ、性能情報を処理することがあります。広告は表示場所やおおよその地域によって変わることがあります。保存期間は種類と目的によって異なります。<a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google のプライバシーポリシー</a>と<a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">データ保存期間</a>をご覧ください。",
+          "「設定 → 広告と利用状況」で、新たな広告のリクエストを止め、対象地域では Google のプライバシー設定を開き、不適切な広告を報告できます。拒否しても読書に制限はありません。Apple のトラッキング許可は別の設定です。"
+        ]
+      },
+      "usage": {
+        "title": "利用統計と安全対策",
+        "items": [
+          "1.1.0 では利用統計の共有は初期状態でオフです。オンにすると書籍、章、要約を開いたことや AI の利用、広告の読み込みについて、時刻、状態、所要時間、サイズ、再試行回数、トークン数を受け取ります。書名、検索語、本文、質問、メモ、エラー原文、広告応答 ID は含めません。「設定 → 広告と利用状況」でオフにできます。",
+          "AI または任意の統計を使う際、サーバーは Apple の署名付きアプリ取引情報を確認します。取引識別子、バージョン、日付、端末検証情報を含む場合があります。インストールの確認にのみ使用し、保存したり統計に結び付けたりしません。有効期間の短い認証情報を発行します。頻度の制限に使うネットワークアドレスの一時的なハッシュはメモリ内で約 1 分、統計の送信チケットは 15 分で失効します。",
+          "HTTPS を使用します。配信、更新確認、安全確保のためにサーバーはネットワークアドレスやバージョン、ビルド、プラットフォームなどを受け取ります。統計ファイルは全ユーザー合計で直近 5,000 件を保管します。運用ログは別の周期で更新します。委託先にも本ポリシーと同水準の保護を求めます。"
         ]
       },
       "notion": {
-        "title": "Notion 同期（任意）",
+        "title": "Notion との同期",
         "items": [
-          "Notion 同期を選択した場合、サーバーで OAuth のコード交換のみを行い、クライアントシークレットを端末外に保持します。",
-          "受信するデータ：Notion コールバックの認可コードと OAuth state。HTTPS で Notion に送信してアクセストークンを取得し、アプリ引き渡し用の一時 session_id を発行します。",
-          "Notion の token JSON は最大 60 秒だけ一時キャッシュ（メモリ/Redis 相当）され、<code>/v1/oauth/finalize</code> で取得後すぐ削除されます。",
-          "アプリケーションログには最小メタデータ（status、workspace_id/name、bot_id など）とマスク済み運用エラーのみを残し、認可コード/アクセストークンは意図的に記録しません。運用時はアクセスログを無効化またはマスクしてください。",
-          "書籍内容とノートはサーバーを経由せず、端末がトークンで Notion API を直接呼び出します。",
-          "Notion 側またはアプリでいつでも解除可能。期限切れの一時セッションは自動削除されます。"
+          "許可した Notion ページの情報を読み取り、選んだページにライブラリを作成します。書名、著者、読書状態、進捗、ハイライト、メモを、接続前に端末で待機していた変更も含め、端末からワークスペースへ一方向に同期します。",
+          "サーバーは HTTPS で OAuth コードを交換し、トークンとワークスペースやボットの情報を端末に渡します。一度限りの受け渡しデータは取得時に削除し、メモリ内で最長 60 秒間保持します。再使用防止のためランダムな状態値を 10 分間使用します。接続情報はキーチェーンに保存し、読書データは端末から直接 Notion に送ります。",
+          "設定で接続を解除すると端末の接続情報と同期待ちのデータを削除します。Notion からも許可を取り消せます。送信済みの内容はワークスペースで削除してください。ワークスペースの保存規則と<a href=\"https://www.notion.com/help/privacy\" rel=\"noreferrer\">Notion のプライバシー保護方針</a>が適用されます。"
+        ]
+      },
+      "history": {
+        "title": "旧版と過去の記録",
+        "items": [
+          "旧版では AdMob が自動起動し、利用可能な範囲でパブリッシャーの識別子やパーソナライズド広告が使われる場合があります。読書イベントやエラー詳細、広告応答 ID を含む診断情報が自動送信されることもあります。現在のサーバーは新たに受信した自由記述のエラーと広告応答 ID を破棄します。新しい設定を使うには更新してください。",
+          "ログ設定の変更前、一部のアクセス記録に検索語や Notion コールバックのパラメータ、ネットワークアドレス、時刻が含まれていました。過去の運用ログにワークスペース識別子が含まれることもあります。既存の周期に従って順次失効します。システムログは期間と容量、別のバックアップは個別の保管規則に従います。"
         ]
       },
       "rights": {
-        "title": "権利と連絡先",
+        "title": "データの管理と連絡先",
         "items": [
-          "「データ管理」からいつでもローカル読書データをエクスポート／消去できます。書籍・ノート・要約などの中核データは端末内に保持され、サーバー側保持は上記の最小技術イベントに限定されます。",
-          "本ポリシーやデータ取り扱いについては <a href=\"mailto:support@isla-reader.top\">support@isla-reader.top</a> までお問い合わせください。"
+          "データ管理から端末のデータを書き出し、削除できます。1.1.0 で全データを消去するとアプリ内のプライバシー設定も初期化し、Notion との接続を解除します。以前の統計、外部のコピー、システムの許可、事業者の記録は残ります。各サービスの設定を使うか、お問い合わせください。",
+          "開示、訂正、削除のご希望やご質問は <a href=\"mailto:support@isla-reader.top\" rel=\"noreferrer\">support@isla-reader.top</a> までお送りください。送信いただいたアドレスと内容は対応に使用し、解決や法的義務に必要な期間保管します。パスワード、トークン、個人的な読書内容は送らないでください。"
         ]
       }
     }
   },
   "ko": {
     "title": "LanRead · 개인정보",
-    "description": "LanRead 개인정보 및 데이터 사용. 기본 로컬 우선과 안전한 AI 키 교환.",
+    "description": "iOS용 LanRead에서 책, 검색, AI, 광고, 사용 통계 및 Notion 동기화 데이터를 처리하는 방식과 설정 변경 방법을 안내합니다.",
     "heading": "개인정보 및 데이터 사용",
-    "lead": "독서 및 AI 기능에 필요한 최소한의 데이터만 수집합니다. 기본적으로 책과 독서 내용은 기기 내에 보관되며 필요한 네트워크 통신은 암호화됩니다. 이 정책은 LanRead iOS 앱과 동반 백엔드(isla-reader.top)에 적용됩니다.",
-    "updated": "업데이트: 2026-03-17",
+    "lead": "이 정책은 iPhone 및 iPad용 LanRead와 lanread.top 및 isla-reader.top의 관련 서비스에 적용됩니다. 계정 없이 기기에 있는 책을 읽을 수 있습니다. 새로운 설정은 iOS 앱 1.1.0부터 제공됩니다. 이전 버전의 차이점은 아래에서 설명합니다.",
+    "updated": "업데이트: 2026-12-23",
     "sections": {
       "principles": {
-        "title": "핵심 원칙",
+        "title": "서재와 검색",
         "items": [
-          "계정이 필요 없으며 라이브러리/독서 데이터는 기본적으로 기기에 로컬 보관됩니다.",
-          "AI 기능(요약, 번역 등)을 사용하지 않는 한 책 내용은 업로드되지 않습니다.",
-          "AI/광고/보안 설정 전달 기능을 사용할 때는 안정성 모니터링을 위해 최소 기술 텔레메트리(status, latency, request size, token usage, request/error ID)를 백엔드로 전송합니다.",
-          "“설정 > 데이터 관리”에서 언제든 내보내기/가져오기/삭제할 수 있습니다."
-        ]
-      },
-      "admob": {
-        "title": "AdMob 데이터 사용",
-        "items": [
-          "앱을 무료로 제공하기 위해 Google AdMob 배너, 전면(인터스티셜), 리워드 인터스티셜 광고를 사용합니다.",
-          "AdMob은 IDFA(허용 시), IP 주소, 기기 모델, OS 버전, 대략적 위치(IP 기반), 광고 성과/부정 신호 등을 수집할 수 있습니다.",
-          "책/노트/계정 데이터는 AdMob에 전송하지 않으며, 광고 요청에는 SDK에 필요한 기기 신호만 포함됩니다.",
-          "iOS의 “앱 추적 요청 허용” 및 “맞춤형 광고”에서 개인화 광고를 제한할 수 있습니다. 자세한 내용은 <a href=\"https://policies.google.com/privacy\">Google 개인정보처리방침</a>을 참고하세요."
+          "가져온 책, 진도, 하이라이트, 메모, 저장한 가이드, 환경설정과 숨긴 작성자 목록은 기본적으로 기기에 저장됩니다. 시스템 백업에 포함될 수 있습니다. 내보내기 또는 공유를 선택하면 선택한 내용이 지정한 대상으로 전송됩니다.",
+          "서재, 별 지도, 추천 검색은 기기에서 처리합니다. 추천은 공개 색인을 내려받습니다. 앱은 검색어를 저장하거나 검색 서비스, AI, Notion 또는 광고 파트너에 보내지 않습니다. 이전 클라이언트는 즉시 검색을 위해 텍스트를 보낼 수 있습니다. 서버에서는 이런 요청의 접속 기록을 중단했습니다.",
+          "둘러보기, 상세 정보 확인, 가이드 다운로드 시 서버에 공개 목록, 책 또는 가이드 식별자와 언어에 해당하는 자료를 요청할 수 있습니다. Hacker Books, Open Library, Google Books, Internet Archive 등 표지 제공처는 이미지 식별자와 네트워크 주소를 받으며 자체 접속 기록 정책을 적용합니다. 1.1.0은 가져온 EPUB 본문의 외부 리소스 자동 로드를 차단합니다."
         ]
       },
       "ai": {
-        "title": "AI 기능 업로드",
+        "title": "선택적 AI 기능",
         "items": [
-          "AI 전송 전에는 앱에서 명시적 동의 화면을 먼저 보여주며, 허용을 누르기 전까지 데이터는 전송되지 않습니다. 설정 > AI 데이터 및 개인정보에서 언제든 변경/철회할 수 있습니다.",
-          "현재 제3자 AI 수신자: __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__). 이 수신자 정보는 전송 전에 앱에서도 동일하게 표시됩니다.",
-          "AI 전송 데이터: 선택한 텍스트/장 발췌, 사용자 프롬프트, 결과 반환에 필요한 최소 메타데이터(예: 언어/모델/request ID). 연락처, 사진, 무관한 기기 파일은 전송하지 않습니다.",
-          "처리 목적은 사용자가 요청한 요약/번역/설명/스키밍 결과 생성으로 제한됩니다.",
-          "API 키는 보안 서버(isla-reader.top/v1/keys/ai)에서 발급될 수 있으며, 서버는 책 내용을 저장하지 않고 서명과 전달만 수행합니다. 업로드 본문은 서버에 영구 저장하지 않으며, 생성 결과는 사용자가 내보내기 전까지 기기에 보관됩니다.",
-          "제3자 AI 처리자에게는 본 정책과 동일하거나 그 이상의 기밀성/보안 보호를 계약으로 요구하고, 사용 전 개인정보 약속을 검토합니다."
+          "앱은 읽은 내용을 전송하지 않고 현재 제공업체 __AI_PROVIDER_NAME__(__AI_PROVIDER_HOST__)를 확인합니다. 사용자가 허용한 후에만 기기에서 책 제목, 저자, 장 제목과 발췌문, 선택한 글, 질문, 지시문, 언어 및 필요한 기술 정보를 해당 업체로 직접 보낼 수 있습니다. 요약, 가이드, 번역, 설명 및 질의응답에 사용합니다. 이전에 저장한 요약을 열면 백그라운드에서 갱신할 수 있습니다.",
+          "권한 화면에서 제공업체와 처리 지역을 확인할 수 있습니다. 미국 접속점을 사용할 경우 미국에 데이터를 저장하며 다른 국가에서 추론을 수행할 수 있습니다. Alibaba Cloud는 일반적으로 입력과 응답을 최대 30일간 보관합니다. 법률 또는 서비스 보안상 기간이 연장될 수 있습니다. <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud의 데이터 보관 정책</a>을 참조하세요.",
+          "설정의 AI 데이터 및 개인 정보 보호에서 ‘허용 안 함’을 선택하면 새 전송이 중단됩니다. 계속해서 기기에 있는 책을 읽을 수 있습니다. 민감한 정보나 공유 권한이 없는 자료를 보내지 마세요."
+        ]
+      },
+      "admob": {
+        "title": "광고",
+        "items": [
+          "1.1.0에서는 사용자가 허용하고 해당 지역의 개인 정보 확인 절차를 통과한 후에만 Google AdMob을 시작하여 배너 또는 전면 광고를 요청합니다. 비개인 맞춤 광고만 요청하고 제한된 데이터 처리를 사용합니다. 이 앱의 Google 게시자 퍼스트 파티 ID를 비활성화하고 Apple 광고 식별자(IDFA) 사용 권한을 요청하지 않습니다. 타겟팅을 위해 검색어, 책, 메모 또는 AI 질문을 제공하지 않습니다.",
+          "Google과 광고 파트너는 광고 게재, 성과 측정, 보안 및 부정행위 방지에 IP 주소와 추정 지역, 기기나 앱 식별자, 기종과 OS 정보, 광고 노출과 상호작용, 충돌 및 성능 정보를 처리할 수 있습니다. 광고는 게재 위치나 대략적인 지역에 따라 달라질 수 있습니다. 보관 기간은 데이터 유형과 목적에 따라 다릅니다. <a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google 개인정보처리방침</a> 및 <a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">데이터 보관 정책</a>을 참조하세요.",
+          "설정 → 광고 및 사용 통계에서 새 광고 요청을 끄거나 지원 지역에서 Google 개인 정보 보호 설정을 다시 열고 부적절한 광고를 신고할 수 있습니다. 거부해도 독서에는 제한이 없습니다. Apple의 추적 권한은 별도입니다."
+        ]
+      },
+      "usage": {
+        "title": "사용 통계와 서비스 보안",
+        "items": [
+          "1.1.0에서는 사용 통계 공유가 기본적으로 꺼져 있습니다. 켜면 책, 장, 요약을 열거나 AI를 사용하고 광고를 불러온 이벤트 및 시간, 상태, 소요 시간, 요청 크기, 재시도 횟수와 토큰 수가 전송됩니다. 제목, 검색어, 본문, 질문, 메모, 원본 오류 메시지와 광고 응답 ID는 제외됩니다. 설정 → 광고 및 사용 통계에서 끌 수 있습니다.",
+          "AI 또는 선택적 통계를 이용하면 서버는 Apple이 서명한 앱 거래 정보를 확인합니다. 앱 거래 식별자, 버전, 날짜, 기기 확인 정보가 포함될 수 있습니다. 설치 확인에만 사용하며 저장하거나 통계에 연결하지 않습니다. 단기 접속 권한을 발급합니다. 요청 횟수 제한을 위해 메모리에서 사용하는 네트워크 주소의 임시 해시는 약 1분 후, 통계 전송용 티켓은 15분 후 만료됩니다.",
+          "통신에는 HTTPS를 사용합니다. 서버는 콘텐츠 제공, 업데이트 확인, 보안을 위해 네트워크 주소, 앱 버전, 빌드, 플랫폼 등의 기술 정보를 수신합니다. 통계 파일은 전체 사용자 기준 최근 5,000건을 보관합니다. 운영 로그는 별도 주기로 교체합니다. 데이터 처리 위탁업체에도 이 정책과 같은 수준의 보호를 요구합니다."
         ]
       },
       "notion": {
-        "title": "Notion 동기화(선택)",
+        "title": "Notion 동기화",
         "items": [
-          "Notion 동기화를 선택하면 OAuth 코드 교환만 서버에서 수행하여 클라이언트 시크릿을 기기에 두지 않습니다.",
-          "수신 데이터: Notion 콜백의 인증 코드와 OAuth state. 이를 HTTPS로 Notion에 전송해 토큰을 교환하고 앱 전달용 1회성 session_id를 발급합니다.",
-          "Notion 토큰 JSON은 최대 60초 동안만 임시 캐시(메모리/Redis 성격)에 저장되며, <code>/v1/oauth/finalize</code>로 조회 후 즉시 삭제됩니다.",
-          "애플리케이션 로그는 최소 메타데이터(status, workspace_id/name, bot_id 등)와 마스킹된 운영 오류만 유지하며, 인증 코드/액세스 토큰은 의도적으로 기록하지 않습니다. 운영 환경에서는 접근 로그를 비활성화하거나 마스킹해야 합니다.",
-          "책 내용과 노트는 서버를 거치지 않으며, 기기가 토큰으로 Notion API를 직접 호출합니다.",
-          "Notion 또는 앱에서 언제든지 연결을 해제할 수 있으며, 만료된 임시 세션은 자동으로 정리됩니다."
+          "Notion을 승인하면 앱은 권한을 받은 페이지 정보를 읽고 선택한 페이지에 서재를 만듭니다. 연결 전 기기에 대기 중이던 변경 사항을 포함해 책 제목, 저자, 독서 상태, 진도, 하이라이트와 메모를 기기에서 워크스페이스로 단방향 동기화합니다.",
+          "서버는 HTTPS로 OAuth 코드를 교환하고 토큰 및 워크스페이스나 봇 정보를 기기에 전달합니다. 일회용 전달 데이터는 가져오는 즉시 삭제하며 최대 60초간 메모리에 보관합니다. 임의의 상태 값을 10분간 사용해 재사용을 막습니다. 연결 정보는 기기 키체인에 저장하고 독서 데이터는 기기에서 Notion으로 직접 보냅니다.",
+          "설정에서 연결을 해제하면 기기의 연결 정보와 동기화 대기열이 지워집니다. Notion에서 권한을 취소할 수도 있습니다. 이전에 동기화된 사본은 워크스페이스에서 직접 삭제해야 하며 워크스페이스의 보관 규칙 및 <a href=\"https://www.notion.com/help/privacy\" rel=\"noreferrer\">Notion의 개인 정보 보호 정책</a>이 적용됩니다."
+        ]
+      },
+      "history": {
+        "title": "이전 버전과 과거 기록",
+        "items": [
+          "이전 버전에서는 AdMob이 자동으로 시작되고 가능한 경우 게시자 식별자나 개인 맞춤 광고를 사용할 수 있습니다. 오류 상세 정보와 광고 응답 ID를 포함한 독서 이벤트 및 진단 정보가 자동 전송될 수도 있습니다. 서버는 이제 새로 들어오는 자유 형식 오류와 광고 응답 ID를 폐기합니다. 새 설정을 이용하려면 업데이트하세요.",
+          "기록 방식을 변경하기 전에는 일부 접속 기록에 검색어 또는 Notion 콜백 매개변수, 네트워크 주소 및 시간이 포함되었습니다. 이전 운영 로그에는 워크스페이스 식별자가 포함되었을 수 있습니다. 해당 기록은 기존 교체 주기에 따라 만료됩니다. 시스템 로그는 시간 및 저장 용량 제한에 따르며 별도 백업은 자체 보관 일정을 따릅니다."
         ]
       },
       "rights": {
-        "title": "권리 및 문의",
+        "title": "데이터 관리 및 문의",
         "items": [
-          "“데이터 관리”에서 언제든 로컬 독서 데이터를 내보내기/삭제할 수 있습니다. 책/노트/요약 같은 핵심 데이터는 기기에 남고, 서버 보관은 위에 설명한 최소 기술 이벤트로 제한됩니다.",
-          "정책 또는 데이터 처리 관련 문의는 <a href=\"mailto:support@isla-reader.top\">support@isla-reader.top</a>으로 연락하세요."
+          "데이터 관리에서 기기 데이터를 내보내거나 지울 수 있습니다. 1.1.0에서 모두 지우면 앱 내 개인 정보 설정도 초기화되고 Notion 연결이 해제됩니다. 이전 통계, 외부 사본, 시스템 권한 및 제공업체 기록은 남습니다. 해당 서비스의 설정을 이용하거나 도움을 요청하세요.",
+          "열람, 정정, 삭제 요청이나 개인 정보 관련 문의는 <a href=\"mailto:support@isla-reader.top\" rel=\"noreferrer\">support@isla-reader.top</a>으로 보내 주세요. 이메일 주소와 보내 주신 내용은 요청 처리에 사용하며 문제 해결과 법적 의무에 필요한 기간 동안 보관합니다. 비밀번호, 토큰 또는 사적인 독서 내용은 보내지 마세요."
         ]
       }
     }
   },
   "hi": {
     "title": "LanRead · गोपनीयता",
-    "description": "LanRead की गोपनीयता और डेटा उपयोग नीति। डेटा डिफ़ॉल्ट रूप से डिवाइस पर रहता है। AI कुंजियों का सुरक्षित आदान-प्रदान होता है।",
+    "description": "जानें कि iOS के लिए LanRead किताबों, खोज, AI, विज्ञापनों, इस्तेमाल के आँकड़ों और Notion सिंक का डेटा कैसे संभालता है और आप अपने विकल्प कैसे बदल सकते हैं।",
     "heading": "गोपनीयता और डेटा का उपयोग",
-    "lead": "हम पढ़ने और AI की सुविधाएँ देने के लिए ज़रूरी न्यूनतम डेटा जुटाते हैं। किताबें और पढ़ने की सामग्री डिफ़ॉल्ट रूप से आपके डिवाइस पर रहती हैं। ज़रूरी नेटवर्क ट्रैफ़िक एन्क्रिप्ट किया जाता है। यह नीति LanRead के iOS ऐप और उससे जुड़ी सर्वर सेवा (isla-reader.top) पर लागू होती है।",
-    "updated": "अंतिम अपडेट: 2026-03-17",
+    "lead": "यह नीति iPhone और iPad के लिए LanRead और lanread.top व isla-reader.top पर हमारी सेवाओं पर लागू होती है। डिवाइस पर पढ़ने के लिए खाता ज़रूरी नहीं है। नए विकल्प iOS ऐप के संस्करण 1.1.0 से उपलब्ध हैं। पुराने संस्करणों के अंतर नीचे दिए गए हैं।",
+    "updated": "अंतिम अपडेट: 2026-12-23",
     "sections": {
       "principles": {
-        "title": "हमारे सिद्धांत",
+        "title": "लाइब्रेरी और खोज",
         "items": [
-          "खाता बनाने की ज़रूरत नहीं है। लाइब्रेरी का डेटा डिफ़ॉल्ट रूप से आपके डिवाइस पर रहता है।",
-          "किताब के अंश तभी अपलोड होते हैं जब आप AI की कोई सुविधा, जैसे सारांश या अनुवाद, इस्तेमाल करते हैं।",
-          "AI, विज्ञापन या सुरक्षित कॉन्फ़िगरेशन की सुविधाएँ इस्तेमाल करने पर हम सेवा की विश्वसनीयता की निगरानी के लिए सर्वर को न्यूनतम तकनीकी डेटा भेजते हैं। इसमें स्थिति, प्रतिक्रिया में लगा समय, अनुरोध का आकार, टोकन का उपयोग तथा अनुरोध और त्रुटि की पहचान संख्याएँ शामिल हैं।",
-          "आप सेटिंग्स > डेटा प्रबंधन में किसी भी समय डिवाइस का डेटा निर्यात, आयात या मिटा सकते हैं।"
-        ]
-      },
-      "admob": {
-        "title": "AdMob में डेटा का उपयोग",
-        "items": [
-          "हम ऐप को मुफ़्त रखने के लिए Google AdMob से बैनर, पूरी स्क्रीन वाले विज्ञापन और इनाम वाले पूरी स्क्रीन के विज्ञापन दिखाते हैं।",
-          "AdMob अनुमति मिलने पर IDFA, IP पता, डिवाइस मॉडल, ऑपरेटिंग सिस्टम का संस्करण, IP पर आधारित अनुमानित स्थान और विज्ञापन के प्रदर्शन तथा धोखाधड़ी से जुड़े संकेत जुटा सकता है।",
-          "हम आयात की गई किताबें, नोट या खाते का डेटा AdMob को नहीं भेजते। विज्ञापन अनुरोधों में केवल SDK के लिए ज़रूरी डिवाइस संकेत होते हैं।",
-          "आप iOS की ऐप ट्रैकिंग की अनुमति और वैयक्तिकृत विज्ञापन सेटिंग्स से विज्ञापन का वैयक्तिकरण सीमित कर सकते हैं। <a href=\"https://policies.google.com/privacy\">Google की गोपनीयता नीति</a> देखें।"
+          "आयात की गई किताबें, पढ़ने की प्रगति, हाइलाइट, नोट, सहेजी गई गाइड, सेटिंग और चर्चा में छिपाए गए लेखकों की सूची आम तौर पर इसी डिवाइस पर रहती हैं। सिस्टम बैकअप में ये शामिल हो सकती हैं। निर्यात या साझा करने पर चुनी हुई सामग्री आपके बताए स्थान पर भेजी जाती है।",
+          "लाइब्रेरी, स्टार मैप और सुझावों में खोज डिवाइस पर ही होती है। सुझावों के लिए सार्वजनिक सूची डाउनलोड होती है। ऐप खोज के शब्द न तो सहेजता है और न ही हमारी खोज सेवा, AI, Notion या विज्ञापन भागीदारों को भेजता है। पुराने क्लाइंट तुरंत मिलान के लिए शब्द भेज सकते हैं। सर्वर पर ऐसे अनुरोधों का एक्सेस लॉग बंद कर दिया गया है।",
+          "सूची देखने, विवरण खोलने या गाइड डाउनलोड करने पर सर्वर से सार्वजनिक सूची, किताब या गाइड की आईडी और भाषा से जुड़ी जानकारी माँगी जा सकती है। कवर दिखाने के लिए Hacker Books, Open Library, Google Books, Internet Archive या दूसरे प्रदाताओं को इमेज आईडी और नेटवर्क पता मिलता है। वे अपने नियमों के अनुसार एक्सेस रिकॉर्ड रखते हैं। 1.1.0 आयात की गई EPUB की सामग्री में जुड़े बाहरी संसाधनों को अपने आप लोड होने से रोकता है।"
         ]
       },
       "ai": {
-        "title": "AI सुविधाओं के लिए अपलोड",
+        "title": "वैकल्पिक AI सुविधाएँ",
         "items": [
-          "AI के लिए डेटा भेजने से पहले ऐप स्पष्ट अनुमति माँगता है। जब तक आप अनुमति नहीं देते, डेटा भेजा नहीं जाता। आप सेटिंग्स > AI डेटा और गोपनीयता में अनुमति बदल सकते हैं या वापस ले सकते हैं।",
-          "वर्तमान तृतीय-पक्ष AI प्राप्तकर्ता: __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__)। ऐप डेटा साझा करने से पहले इसी प्राप्तकर्ता की पहचान दिखाता है।",
-          "AI के लिए चुने हुए पाठ या अध्याय के अंश, आपका निर्देश और जवाब देने के लिए ज़रूरी न्यूनतम अनुरोध डेटा, जैसे भाषा, मॉडल और अनुरोध की पहचान संख्या, भेजे जाते हैं। हम आपके संपर्क, फ़ोटो या डिवाइस की असंबंधित फ़ाइलें नहीं भेजते।",
-          "इस डेटा से आपके अनुरोध का सारांश, अनुवाद, व्याख्या या अध्याय की झलक बनाई जाती है।",
-          "सुरक्षित सर्वर (isla-reader.top/v1/keys/ai) API कुंजियाँ जारी कर सकता है। यह केवल क्रेडेंशियल पर हस्ताक्षर करके उन्हें आगे भेजता है और आपकी किताब की सामग्री सहेजता नहीं है। अपलोड किया गया पाठ हमारे सर्वर पर सहेजा नहीं जाता। तैयार सारांश और मुख्य बिंदु आपके डिवाइस पर रहते हैं, जब तक आप उन्हें निर्यात न करें।",
-          "हम तृतीय-पक्ष AI सेवा प्रदाताओं से इस नीति के बराबर या उससे बेहतर गोपनीयता और सुरक्षा की माँग करते हैं और इस्तेमाल से पहले उनकी गोपनीयता प्रतिबद्धताओं की समीक्षा करते हैं।"
+          "ऐप आपकी पढ़ने की सामग्री भेजे बिना मौजूदा प्रदाता __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__) की पहचान देख सकता है। अनुमति के बाद ही आपका डिवाइस सारांश, गाइड, अनुवाद, व्याख्या और सवालों के जवाब के लिए किताब का नाम, लेखक, अध्याय के शीर्षक और अंश, चुना हुआ पाठ, सवाल, निर्देश, भाषा व ज़रूरी तकनीकी जानकारी प्रदाता को सीधे भेज सकता है। पहले सहेजा हुआ सारांश खोलने पर वह पृष्ठभूमि में अपडेट हो सकता है।",
+          "अनुमति स्क्रीन पर प्रदाता और डेटा संसाधित करने का क्षेत्र दिखता है। अमेरिकी सेवा का उपयोग करने पर डेटा अमेरिका में रखा जाता है और मॉडल की गणना दूसरे देशों में भी हो सकती है। Alibaba Cloud आम तौर पर इनपुट और जवाब अधिकतम 30 दिन रखता है। कानून या सेवा सुरक्षा के लिए अवधि बढ़ सकती है। <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud की डेटा रखने की नीति</a> देखें।",
+          "सेटिंग में AI डेटा और निजता के तहत ‘अनुमति न दें’ चुनने से नए अनुरोध रुक जाते हैं। डिवाइस पर पढ़ना जारी रहता है। संवेदनशील जानकारी या ऐसी सामग्री न भेजें जिसे साझा करने का अधिकार आपके पास नहीं है।"
+        ]
+      },
+      "admob": {
+        "title": "विज्ञापन",
+        "items": [
+          "1.1.0 में आपकी सहमति और लागू क्षेत्रीय निजता जाँच के बाद ही Google AdMob शुरू होता है और बैनर या फ़ुल-स्क्रीन विज्ञापन माँगे जाते हैं। हम केवल गैर-वैयक्तिकृत विज्ञापन माँगते हैं, सीमित डेटा प्रोसेसिंग चालू रखते हैं, इस ऐप के लिए Google की प्रकाशक प्रथम-पक्ष आईडी बंद रखते हैं और Apple के विज्ञापन पहचानकर्ता (IDFA) की अनुमति नहीं माँगते। विज्ञापन चुनने के लिए खोज, किताबें, नोट या AI से पूछे सवाल नहीं देते।",
+          "विज्ञापन दिखाने, असर मापने, सुरक्षा और धोखाधड़ी रोकने के लिए Google और उसके विज्ञापन भागीदार आईपी पता और उससे अनुमानित क्षेत्र, डिवाइस या ऐप की आईडी, डिवाइस और ऑपरेटिंग सिस्टम का विवरण, विज्ञापन दिखने और उन पर की गई कार्रवाइयों, क्रैश और प्रदर्शन का डेटा संसाधित कर सकते हैं। विज्ञापन उसकी जगह या अनुमानित क्षेत्र पर निर्भर हो सकता है। डेटा रखने की अवधि उसके प्रकार और उद्देश्य पर निर्भर करती है। <a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google की निजता नीति</a> और <a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">डेटा रखने की नीति</a> देखें।",
+          "सेटिंग → विज्ञापन और इस्तेमाल के आँकड़े में नए विज्ञापन अनुरोध रोक सकते हैं, उपलब्ध होने पर Google की निजता सेटिंग फिर से खोल सकते हैं और अनुचित विज्ञापन की शिकायत कर सकते हैं। मना करने से पढ़ने पर कोई रोक नहीं है। Apple की ट्रैकिंग अनुमति अलग है।"
+        ]
+      },
+      "usage": {
+        "title": "इस्तेमाल के आँकड़े और सेवा सुरक्षा",
+        "items": [
+          "1.1.0 में आँकड़े साझा करना डिफ़ॉल्ट रूप से बंद है। इसे चालू करने पर हमें किताब, अध्याय या सारांश खोलने, AI के इस्तेमाल और विज्ञापन लोड होने की घटनाएँ मिलती हैं। इनमें समय, स्थिति, अवधि, अनुरोध का आकार, दोबारा कोशिशों और टोकन की संख्या शामिल हैं। शीर्षक, खोज, पाठ, सवाल, नोट, त्रुटि का मूल संदेश और विज्ञापन प्रतिक्रिया आईडी शामिल नहीं हैं। आप इसे सेटिंग → विज्ञापन और इस्तेमाल के आँकड़े में बंद कर सकते हैं।",
+          "AI या वैकल्पिक रिपोर्टिंग के लिए सर्वर Apple के हस्ताक्षर वाले ऐप लेन-देन की पुष्टि करता है। इसमें लेन-देन आईडी, संस्करण, तारीख और डिवाइस सत्यापन की जानकारी हो सकती है। इसे केवल इंस्टॉलेशन की पुष्टि के लिए इस्तेमाल करते हैं। इसे सहेजते या आँकड़ों से जोड़ते नहीं हैं। थोड़े समय के लिए पहुँच दी जाती है। अनुरोध की सीमा के लिए नेटवर्क पते का अस्थायी हैश लगभग एक मिनट मेमोरी में रहता है। रिपोर्टिंग टिकट 15 मिनट में समाप्त होता है।",
+          "डेटा HTTPS से भेजा जाता है। सामग्री देने, अपडेट जाँचने और सुरक्षा के लिए सर्वर नेटवर्क पता, ऐप संस्करण, बिल्ड और प्लेटफ़ॉर्म जैसी तकनीकी जानकारी पाता है। आँकड़ों की फ़ाइल में सभी उपयोगकर्ताओं की कुल सबसे हाल की 5,000 घटनाएँ रहती हैं। संचालन के लॉग अलग चक्र में बदलते हैं। हमारी ओर से डेटा सँभालने वाले प्रदाताओं से हम इस नीति के समान स्तर की सुरक्षा की अपेक्षा रखते हैं।"
         ]
       },
       "notion": {
-        "title": "Notion सिंक (वैकल्पिक)",
+        "title": "Notion सिंक",
         "items": [
-          "यदि आप हाइलाइट या नोट Notion से सिंक करते हैं, तो हम सर्वर पर केवल OAuth कोड का आदान-प्रदान करते हैं, ताकि Notion का क्लाइंट सीक्रेट आपके डिवाइस पर न रहे।",
-          "Notion के कॉलबैक से हमें प्राधिकरण कोड और OAuth की स्थिति मिलती है। हम इन्हें HTTPS से Notion को भेजते हैं और ऐप को परिणाम सौंपने के लिए एक बार इस्तेमाल होने वाली सत्र पहचान संख्या बनाते हैं।",
-          "Notion टोकन का डेटा अस्थायी कैश (मेमोरी या Redis जैसे कैश) में अधिकतम 60 सेकंड तक रहता है। यह <code>/v1/oauth/finalize</code> के ज़रिए आपके डिवाइस को मिलता है और प्राप्ति के तुरंत बाद मिटा दिया जाता है।",
-          "ऐप के लॉग में न्यूनतम मेटाडेटा (जैसे स्थिति, वर्कस्पेस की पहचान संख्या या नाम और बॉट की पहचान संख्या) तथा संवेदनशील विवरण हटाकर संचालन संबंधी त्रुटियाँ दर्ज होती हैं। प्राधिकरण कोड और ऐक्सेस टोकन जानबूझकर लॉग नहीं किए जाते। तैनाती के दौरान ऐक्सेस लॉग बंद रखें या संवेदनशील विवरण हटा दें।",
-          "Notion सिंक के लिए किताब के अंश और नोट हमारे सर्वर से होकर नहीं जाते। आपका डिवाइस टोकन से सीधे Notion API को अनुरोध भेजता है।",
-          "आप Notion में “Settings &amp; Members → My connections” से कभी भी इंटीग्रेशन की अनुमति वापस ले सकते हैं या ऐप से कनेक्शन हटा सकते हैं। अवधि पूरी कर चुके अस्थायी सत्र अपने आप हट जाते हैं।"
+          "आपकी अनुमति से ऐप Notion के अधिकृत पेजों की जानकारी पढ़ता है और चुने हुए पेज पर लाइब्रेरी बनाता है। किताबों के नाम, लेखक, पढ़ने की स्थिति, प्रगति, हाइलाइट और नोट डिवाइस से आपके वर्कस्पेस में एक दिशा में सिंक होते हैं। इसमें कनेक्ट करने से पहले डिवाइस की कतार में रखे बदलाव भी शामिल हैं।",
+          "सर्वर HTTPS पर OAuth कोड का आदान-प्रदान करके टोकन और वर्कस्पेस या बॉट की जानकारी डिवाइस को देता है। एक बार भेजने के लिए रखी जानकारी मिलते ही मिट जाती है और अधिकतम 60 सेकंड मेमोरी में रहती है। दोबारा इस्तेमाल रोकने के लिए एक यादृच्छिक स्टेट मान 10 मिनट तक इस्तेमाल होता है। कनेक्शन की जानकारी Keychain में रहती है। पढ़ने का डेटा सीधे डिवाइस से Notion तक जाता है।",
+          "सेटिंग में डिस्कनेक्ट करने से स्थानीय कनेक्शन और कतार मिट जाते हैं। आप Notion में भी अनुमति हटा सकते हैं। पहले सिंक हो चुकी प्रतियाँ वर्कस्पेस में अलग से हटानी होंगी। उन पर वर्कस्पेस के नियम और <a href=\"https://www.notion.com/help/privacy\" rel=\"noreferrer\">Notion की निजता नीति</a> लागू होते हैं।"
+        ]
+      },
+      "history": {
+        "title": "पुराने संस्करण और रिकॉर्ड",
+        "items": [
+          "पुराने संस्करण AdMob को अपने आप चालू कर सकते हैं और उपलब्ध होने पर प्रकाशक पहचानकर्ता या वैयक्तिकृत विज्ञापन इस्तेमाल कर सकते हैं। वे पढ़ने की घटनाएँ और तकनीकी जानकारी अपने आप भेज सकते हैं जिनमें त्रुटि का विवरण और विज्ञापन प्रतिक्रिया आईडी शामिल हैं। सर्वर अब आने वाले त्रुटि संदेश और विज्ञापन प्रतिक्रिया आईडी हटा देता है। नए विकल्पों के लिए ऐप अपडेट करें।",
+          "लॉगिंग में बदलाव से पहले कुछ एक्सेस रिकॉर्ड में खोज के शब्द या Notion कॉलबैक पैरामीटर, नेटवर्क पता और समय दर्ज थे। पुराने सेवा लॉग में वर्कस्पेस आईडी भी हो सकती है। ये रिकॉर्ड मौजूदा लॉग चक्र के अनुसार हटते हैं। सिस्टम लॉग की अवधि समय और उपलब्ध जगह पर निर्भर करती है। बैकअप अपनी अलग अवधि के अनुसार हटते हैं।"
         ]
       },
       "rights": {
-        "title": "आपके अधिकार और संपर्क",
+        "title": "आपके विकल्प और संपर्क",
         "items": [
-          "डेटा प्रबंधन में पढ़ने का स्थानीय डेटा कभी भी निर्यात या मिटा सकते हैं। किताबों, नोट और सारांश का मुख्य डेटा डिवाइस पर रहता है। सर्वर पर केवल ऊपर बताई गई न्यूनतम तकनीकी घटनाओं का रिकॉर्ड रहता है।",
-          "नीति या डेटा के इस्तेमाल के बारे में सवालों के लिए <a href=\"mailto:support@isla-reader.top\">support@isla-reader.top</a> पर संपर्क करें।"
+          "डेटा प्रबंधन में आप स्थानीय डेटा निर्यात या मिटा सकते हैं। 1.1.0 में पूरा डेटा मिटाने से ऐप के निजता विकल्प रीसेट होते हैं और Notion डिस्कनेक्ट होता है। पुरानी रिपोर्ट, बाहरी प्रतियाँ, सिस्टम अनुमतियाँ और प्रदाताओं के रिकॉर्ड अलग रहते हैं। संबंधित सेवा की सेटिंग इस्तेमाल करें या मदद के लिए हमसे संपर्क करें।",
+          "अपने डेटा को देखने, सुधारने या हटाने के अनुरोध और निजता से जुड़े सवाल <a href=\"mailto:support@isla-reader.top\" rel=\"noreferrer\">support@isla-reader.top</a> पर भेजें। हम आपके ईमेल पते और दी गई जानकारी का इस्तेमाल अनुरोध संभालने के लिए करते हैं और उसे समाधान व कानूनी दायित्वों के लिए ज़रूरी अवधि तक रखते हैं। पासवर्ड, टोकन या निजी पठन सामग्री न भेजें।"
         ]
       }
     }

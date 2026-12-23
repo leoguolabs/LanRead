@@ -12,10 +12,21 @@ from pydantic import BaseModel, Field
 from ..config import Settings, get_settings
 from ..admin_locale import render_admin
 from ..logging_utils import get_logger
-from ..metrics_store import MetricEvent, MetricsStore, get_metrics_store
+from ..ios_access import is_metrics_ticket
+from ..metrics_store import (
+    AD_LOAD_INTERFACES, AI_MODEL_INTERFACE_PATH, COUNTER_INTERFACES, MetricEvent, MetricsStore, get_metrics_store,
+)
 
 router = APIRouter(tags=["metrics"])
 logger = get_logger("metrics")
+
+
+# Keep event names closed to free-form data, including on the legacy endpoint.
+SOURCES = {
+    "start_reading", "chapter_summary", "inline_translation", "inline_explain", "inline_question",
+    "skimming", "secure_config", "ads", "reader", "ai_knowledge", "other",
+}
+INTERFACES = COUNTER_INTERFACES | set(AD_LOAD_INTERFACES) | {AI_MODEL_INTERFACE_PATH, "/v1/keys/ai", "start_reading"}
 
 
 class MetricIngestPayload(BaseModel):
@@ -39,13 +50,14 @@ class LoginRequest(BaseModel):
 def _require_metrics_token(request: Request, settings: Settings) -> None:
     token = request.headers.get("x-metrics-key")
     expected = settings.resolved_metrics_token()
+    if token and is_metrics_ticket(token):
+        return
     if not expected:
         logger.warning("Metrics ingest rejected: metrics ingest token is not configured")
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid metrics token")
 
-    if token != expected:
-        client_host = request.client.host if request.client else "unknown"
-        logger.warning("Metrics ingest rejected from %s: invalid token", client_host)
+    if not token or not hmac.compare_digest(token.encode(), expected.encode()):
+        logger.warning("Metrics ingest rejected: invalid token")
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid metrics token")
 
 
@@ -107,37 +119,27 @@ async def ingest_metrics(
         ts = ts.replace(tzinfo=timezone.utc)
 
     event = MetricEvent(
-        interface=payload.interface,
+        interface=payload.interface if payload.interface in INTERFACES else "other",
         status_code=payload.status_code,
         latency_ms=payload.latency_ms,
         request_bytes=payload.request_bytes,
         tokens=payload.tokens,
         retry_count=payload.retry_count,
-        source=payload.source,
-        request_id=payload.request_id,
-        error_reason=payload.error_reason,
+        source=payload.source if payload.source in SOURCES else "other",
+        # Older clients could send ad response IDs and unfiltered provider errors.
+        request_id=None,
+        error_reason=None,
         timestamp=ts,
     )
     try:
         store.add(event)
-    except Exception as exc:
-        logger.error("Failed to persist metrics to %s: %s", store.path, exc)
+    except Exception:
+        logger.error("Failed to persist metrics")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to persist metrics",
-        ) from exc
+        ) from None
 
-    logger.info(
-        "Metrics ingested interface=%s status=%s source=%s latency=%.2fms bytes=%s tokens=%s request_id=%s file=%s",
-        event.interface,
-        event.status_code,
-        event.source,
-        event.latency_ms,
-        event.request_bytes,
-        event.tokens,
-        event.request_id,
-        store.path,
-    )
     return {"status": "queued"}
 
 

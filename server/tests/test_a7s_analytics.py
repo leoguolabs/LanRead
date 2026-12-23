@@ -79,7 +79,6 @@ def test_a7s_head_tags_injected_once_across_site_and_discover_without_leaking_se
             "/compare/lanread-vs-readwise-reader",
             "/tools/",
             "/tools/epub-word-count",
-            "/privacy",
             "/discover/?ui=en",
             "/discover/?ui=en&book=OL3267304W",
         ):
@@ -95,6 +94,13 @@ def test_a7s_head_tags_injected_once_across_site_and_discover_without_leaking_se
             assert 'referrerpolicy="no-referrer"' in resp.text
             assert 'src="https://a7s.ai/js/a7s-privacy.js"' in resp.text
             assert "a7s_sk_super_secret_do_not_leak" not in resp.text
+
+        for prefix in ("", "/zh", "/ja", "/ko", "/hi"):
+            privacy = client.get(f"{prefix}/privacy")
+            assert privacy.status_code == 200
+            assert "a7s.ai/" not in privacy.text and "seo-beacon.js" not in privacy.text
+            assert privacy.headers["referrer-policy"] == "no-referrer"
+            assert privacy.headers["cache-control"] == "no-store"
 
 
 def test_extract_trusted_single_ip_rejects_spoofed_or_multi_value_headers():
@@ -196,6 +202,7 @@ def test_build_a7s_server_event_filtering_and_sanitization(monkeypatch: pytest.M
         "/assets/seo-beacon.js",
         "/discover/shelf.css",
         "/discover/icon.png",
+        "/privacy", "/zh/privacy", "/v2/ios/ai", "/v2/ios/metrics", "/notion/callback",
         "/discover/data/catalog.json",
         "/v1/keys/ai",
         "/admin/metrics",
