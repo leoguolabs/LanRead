@@ -32,6 +32,13 @@ final class RecommendationLayoutUITests: XCTestCase {
         add(attachment)
     }
 
+    private func goBackFromDetails(file: StaticString = #filePath, line: UInt = #line) {
+        // The first navigation button on iPad may toggle the sidebar.
+        let back = app.navigationBars.buttons["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5), file: file, line: line)
+        back.tap()
+    }
+
     func testQuarterlyAndAnnualRankingsOpenDetailsAndBookMap() throws {
         XCTAssertTrue(app.buttons["recommendations.filter.quarterly"].isSelected)
         app.buttons["recommendations.layout.list"].tap()
@@ -251,7 +258,8 @@ final class RecommendationLayoutUITests: XCTestCase {
             result.tap()
             XCTAssertTrue(app.staticTexts["recommendations.detail.title"].waitForExistence(timeout: 8))
             XCTAssertTrue(app.buttons["recommendations.detail.chapters"].exists)
-            app.navigationBars.buttons.element(boundBy: 0).tap()
+            goBackFromDetails()
+            XCTAssertTrue(result.waitForExistence(timeout: 8))
             XCTAssertTrue(app.buttons["recommendations.filter.ready"].isSelected)
             XCTAssertEqual(search.value as? String, "DDIA")
         }
@@ -283,7 +291,7 @@ final class RecommendationLayoutUITests: XCTestCase {
         XCTAssertTrue(app.buttons["ai.summary.start_reading"].exists)
         close.tap()
         XCTAssertTrue(title.waitForExistence(timeout: 8))
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        goBackFromDetails()
         XCTAssertTrue(source.waitForExistence(timeout: 8))
     }
 
@@ -350,7 +358,7 @@ final class RecommendationLayoutUITests: XCTestCase {
             let post = app.descendants(matching: .any)["recommendations.detail.post.49395862"].firstMatch
             for _ in 0..<10 where !post.isHittable { app.swipeUp() }
             XCTAssertTrue(post.isHittable)
-            app.navigationBars.buttons["BackButton"].firstMatch.tap()
+            goBackFromDetails()
             XCTAssertTrue(title.waitForNonExistence(timeout: 5))
         }
     }
@@ -383,10 +391,15 @@ final class RecommendationLayoutUITests: XCTestCase {
         XCTAssertTrue(related.isHittable)
         let relatedTitle = related.label
         related.tap()
-        XCTAssertEqual(title.label, relatedTitle)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let relatedHeading = app.staticTexts.matching(NSPredicate(
+            format: "identifier == %@ AND label == %@", "recommendations.detail.title", relatedTitle
+        )).firstMatch
+        XCTAssertTrue(relatedHeading.waitForExistence(timeout: 8))
+        goBackFromDetails()
+        XCTAssertTrue(relatedHeading.waitForNonExistence(timeout: 8))
         XCTAssertEqual(title.label, "自私的基因")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        goBackFromDetails()
+        XCTAssertTrue(work.waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["recommendations.layout.shelf"].isSelected)
     }
 
