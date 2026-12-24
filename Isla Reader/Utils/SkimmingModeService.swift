@@ -192,6 +192,7 @@ final class SkimmingModeService {
     private init() {}
     
     func chapters(from book: Book) throws -> [SkimmingChapterMetadata] {
+        guard !GuideRestrictions.isHidden(book) else { throw URLError(.resourceUnavailable) }
         if book.fileFormat == PublishedReadingGuide.fileFormat { return try decodeChaptersFromMetadata(book) }
         if let enriched = try? buildChaptersFromFile(book: book), !enriched.isEmpty {
             return enriched
@@ -285,7 +286,7 @@ final class SkimmingModeService {
     }
     
     func publishedSummaries(for book: Book) -> [Int: SkimmingChapterSummary] {
-        guard let json = book.skimmingSummaries else { return [:] }
+        guard !GuideRestrictions.isHidden(book), let json = book.skimmingSummaries else { return [:] }
         return (try? JSONDecoder().decode([Int: SkimmingChapterSummary].self, from: Data(json.utf8))) ?? [:]
     }
 

@@ -866,7 +866,8 @@ class AISummaryService: ObservableObject {
         includingOutdated: Bool = false,
         language: AppLanguage = AppSettings.shared.language.resolved()
     ) -> BookSummary? {
-        guard let text = book.aiSummary, !text.isEmpty, let date = book.aiSummaryGeneratedAt else { return nil }
+        guard !GuideRestrictions.isHidden(book), let text = book.aiSummary, !text.isEmpty,
+              let date = book.aiSummaryGeneratedAt else { return nil }
         let data = Data((book.aiKeyPoints ?? "").utf8)
         let decoder = JSONDecoder()
         let details = try? decoder.decode(SavedGuideDetails.self, from: data)

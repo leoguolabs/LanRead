@@ -25,6 +25,7 @@ struct RecommendationDetailView: View {
     private var title: String { book.displayTitle(in: language) }
     private var bibliography: BooklistBibliography? { details?.context?.bibliography }
     private var shareURL: URL? {
+        guard !book.isGuideHidden else { return nil }
         var parts = URLComponents(url: SecureServerConfig.discoverySiteURL, resolvingAgainstBaseURL: false)
         parts?.queryItems = [URLQueryItem(name: "book", value: book.id),
                              URLQueryItem(name: "ui", value: language.resolved().rawValue)]
@@ -36,7 +37,7 @@ struct RecommendationDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 identity
-                guide
+                if !book.isGuideHidden { guide }
                 statistics
                 if let synopsis = bibliography?.synopsis(in: language), !synopsis.isEmpty {
                     introduction(synopsis)
@@ -71,6 +72,11 @@ struct RecommendationDetailView: View {
             if let shareURL {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     ShareLink(item: shareURL, subject: Text(verbatim: title))
+                        .labelStyle(.iconOnly)
+                }
+            } else if book.isGuideHidden {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    ShareLink(item: ([title] + book.authors).joined(separator: " · "))
                         .labelStyle(.iconOnly)
                 }
             }

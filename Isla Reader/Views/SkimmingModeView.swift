@@ -278,7 +278,7 @@ struct SkimmingModeView: View {
         return GuideRights(copy: BooklistCopy(language: appSettings.language),
                            title: book.displayTitle, author: book.author,
                            workID: guideWorkID ?? FreeGuidePolicy.workID(for: book), language: book.language,
-                           read: String(index + 1), chapterTitle: chapters[index].title)
+                           read: String(index + 1), chapterTitle: chapters[index].title, summary: book.aiSummary)
     }
 
     private var bottomProgress: some View {

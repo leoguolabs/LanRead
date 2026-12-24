@@ -144,7 +144,7 @@ struct AISummaryView: View {
                             copy: BooklistCopy(language: appSettings.language),
                             title: publication?.title ?? book.displayTitle, author: book.author,
                             workID: publication?.workID ?? FreeGuidePolicy.workID(for: book), language: publication?.language ?? book.language,
-                            read: "overview"
+                            read: "overview", summary: publication?.summary ?? book.aiSummary
                         ))
                     }
                 }

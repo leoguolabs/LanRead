@@ -48,6 +48,7 @@ struct LibraryView: View {
     
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(keyPath: \LibraryItem.lastAccessedAt, ascending: false)],
+        predicate: GuideRestrictions.visibleLibraryItems,
         animation: .default)
     private var libraryItems: FetchedResults<LibraryItem>
     

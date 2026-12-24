@@ -84,6 +84,7 @@ struct ReadingProgressView: View {
     
     var body: some View {
         let entries = recentlyReadEntries
+        let readableEntries = entries.filter { !GuideRestrictions.isHidden($0.book) }
         let detailedSeconds = entries.reduce(Int64(0)) { $0 + $1.time.detailed }
         let skimmingSeconds = entries.reduce(Int64(0)) { $0 + $1.time.skimming }
         let totalMinutes = Int((detailedSeconds + skimmingSeconds) / 60)
@@ -160,7 +161,7 @@ struct ReadingProgressView: View {
                     .padding(.horizontal)
                     
                     // Recent Reading Activity
-                    if !entries.isEmpty {
+                    if !readableEntries.isEmpty {
                         VStack(alignment: .leading, spacing: 16) {
                             HStack {
                                 Text(NSLocalizedString("progress.recent_reads", comment: ""))
@@ -170,7 +171,7 @@ struct ReadingProgressView: View {
                             }
                             .padding(.horizontal)
                             
-                            ForEach(entries.prefix(5)) { entry in
+                            ForEach(readableEntries.prefix(5)) { entry in
                                 RecentReadingCard(
                                     progress: entry.progress,
                                     book: entry.book,
