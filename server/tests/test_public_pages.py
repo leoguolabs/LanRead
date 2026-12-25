@@ -152,6 +152,12 @@ def test_china_app_store_availability_note_only_renders_in_chinese(home, interfa
             else:
                 assert note not in html
                 assert '<p class="site-footer__note" data-copy="footerRegionNote"></p>' in footer
+        home_html = client.get(home).text
+        if expect_note:
+            assert '<p class="cta-region-note rv">暂未在中国大陆 App Store 上架</p>' in home_html
+        else:
+            assert 'class="cta-region-note' not in home_html
+            assert "暂未在中国大陆 App Store 上架" not in home_html
 
 
 @pytest.mark.parametrize("lang", ["zh", "ja", "ko", "hi"])

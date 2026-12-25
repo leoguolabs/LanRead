@@ -86,6 +86,14 @@ h1 em{font-weight:300}
   max-width:520px;
 }
 .cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta-region-note{
+  margin:12px 0 0;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--mute);
+  opacity:.82;
+}
+.cta-region-note+.meta{margin-top:30px}
 {% if discover_href %}
 :is(.links, .mobile-nav-links) a[href="{{ discover_href }}"],
 .hero .btn.ghost.booklists-cta {
@@ -924,6 +932,9 @@ section{padding:124px 0}
           <span data-i="cta.store">Download on the App Store</span></a>
         <a class="btn ghost booklists-cta" href="{{ discover_href }}">{{ discover_label }} <span aria-hidden="true">↗</span></a>
       </div>
+      {% if lang == 'zh' %}
+      <p class="cta-region-note rv">暂未在中国大陆 App Store 上架</p>
+      {% endif %}
       <div class="meta rv">
         <div><strong>EPUB</strong><span data-i="meta.format">native import</span></div>
         <div><strong>{{ language_count }}</strong><span data-i="meta.langs">interface languages</span></div>
