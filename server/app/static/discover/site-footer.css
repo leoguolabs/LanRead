@@ -100,6 +100,18 @@
   font-size: inherit;
 }
 
+.site-footer__note {
+  flex: 1 0 100%;
+  margin: 2px 0 0;
+  color: var(--footer-muted);
+  font-size: 12px;
+  opacity: .75;
+}
+
+.site-footer__note:empty {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .site-footer__inner {
     width: calc(100% - 40px);

@@ -131,7 +131,27 @@ def test_official_site_and_booklists_link_to_each_other_in_the_current_language(
         assert f'href="{home}" data-lanread-path="/"' in response.text
         assert f'href="{home}tools/" data-lanread-path="/tools/"' in response.text
         assert f'href="?ui={interface}&amp;view=about"' in response.text
-        assert client.get("/discover/site-footer.css?v=1").headers["content-type"].startswith("text/css")
+        assert client.get("/discover/site-footer.css?v=3").headers["content-type"].startswith("text/css")
+
+
+@pytest.mark.parametrize(("home", "interface", "expect_note"), [
+    ("/", "en", False),
+    ("/zh/", "zh-Hans", True),
+    ("/ja/", "ja", False),
+    ("/ko/", "ko", False),
+    ("/hi/", "hi", False),
+])
+def test_china_app_store_availability_note_only_renders_in_chinese(home, interface, expect_note):
+    note = "iOS / iPadOS 版暂未在中国大陆 App Store 上架"
+    with TestClient(app) as client:
+        for path in (home, home + "tools/", f"/discover/?ui={interface}"):
+            html = client.get(path).text
+            footer = html.split('<footer class="site-footer">', 1)[1].split("</footer>", 1)[0]
+            if expect_note:
+                assert f'<p class="site-footer__note" data-copy="footerRegionNote">{note}</p>' in footer
+            else:
+                assert note not in html
+                assert '<p class="site-footer__note" data-copy="footerRegionNote"></p>' in footer
 
 
 @pytest.mark.parametrize("lang", ["zh", "ja", "ko", "hi"])

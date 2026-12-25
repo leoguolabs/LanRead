@@ -83,7 +83,7 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
             },
             {
                 "q": "LanRead 是免费的吗？支持哪些设备？",
-                "a": "LanRead 可在 App Store 免费下载，支持 iPhone 与 iPad（iOS/iPadOS 16.0+），并在 GitHub 开源了 iOS 与 Android 版本代码。",
+                "a": "LanRead 可在 App Store 免费下载，支持 iPhone 与 iPad（iOS/iPadOS 16.0+），并在 GitHub 开源了 iOS 与 Android 版本代码。注：iOS / iPadOS 版暂未在中国大陆 App Store 上架。",
             },
         ],
     },
