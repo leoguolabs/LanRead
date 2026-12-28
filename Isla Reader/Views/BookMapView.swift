@@ -72,6 +72,10 @@ struct BookMapView: View {
         .toolbar(fullscreen ? .hidden : .visible, for: .navigationBar)
         .toolbar(fullscreen ? .hidden : .automatic, for: .tabBar)
         .statusBarHidden(fullscreen)
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+            query = ""
+            matches = nil
+        }
         .task(id: Request(focus: selection?.id, attempt: attempt)) {
             failed = false
             guard visible == nil else { return }
@@ -138,6 +142,7 @@ struct BookMapView: View {
             Image(systemName: "magnifyingglass")
             TextField(copy["mapPrompt"], text: $query)
                 .focused($searching).autocorrectionDisabled().textInputAutocapitalization(.never)
+                .privacySensitive()
                 .accessibilityIdentifier("bookMap.search")
             if !query.isEmpty {
                 Button { query = "" } label: { Image(systemName: "xmark.circle.fill") }

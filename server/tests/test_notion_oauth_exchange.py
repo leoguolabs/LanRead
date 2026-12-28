@@ -121,7 +121,8 @@ def test_callback_success_and_finalize_is_one_time(monkeypatch: pytest.MonkeyPat
         finalize_response = client.post("/v1/oauth/finalize", json={"session_id": session_id})
         assert finalize_response.status_code == 200
         assert finalize_response.headers.get("cache-control") == "no-store"
-        assert finalize_response.json() == notion_payload
+        assert finalize_response.json() == {k: v for k, v in notion_payload.items() if k != "owner"}
+        assert "user-1" not in finalize_response.text
 
         reused_response = client.post("/v1/oauth/finalize", json={"session_id": session_id})
         assert reused_response.status_code == 400

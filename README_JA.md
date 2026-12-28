@@ -70,16 +70,16 @@ LanRead は SwiftUI ベースの EPUB リーディングアプリです。AI に
 - ローカルデータ全削除（Core Data + EPUB ファイル + AI キャッシュ）
 
 ### セキュリティ/運用
-- バックエンド経由の安全な AI 設定配布（`/v1/keys/ai`、HMAC 署名）
-- `xcconfig` によるローカルフォールバック設定
+- 同意の前に現在の AI 提供元を表示します。インストールを検証した後、一時的な認証情報を取得します。 (`GET /v1/ai/provider`, `POST /v2/ios/ai`)
+- 検索は端末内で実行します。利用統計の送信は初期状態ではオフです。
 - 更新ポリシー取得（`/v1/app/update-policy`）
-- 任意のメトリクス送信（`/v1/metrics`）
+- 任意のメトリクス送信（`POST /v2/ios/metrics`, `POST /v1/metrics`）
 
 ### 広告（任意設定）
 - Google Mobile Ads 統合
 - サマリー画面/リーダー内シートのバナー枠
-- スキミング中のリワード型インタースティシャル準備
-- 広告ユニット ID 未設定やテスト ID の場合は自動でリクエストをスキップ
+- 非パーソナライズ広告のバナーとインタースティシャルは、アプリ内の同意と地域別の確認が必要です。
+- リリース版は空の ID とテスト ID を除外します。デバッグ版では Google のテスト広告を使用します。
 
 ## 技術スタック
 
@@ -92,7 +92,7 @@ LanRead は SwiftUI ベースの EPUB リーディングアプリです。AI に
 
 ### バックエンド（`server/`）
 - FastAPI（Python 3.11+）
-- HTTPS + HMAC 署名
+- HTTPS + [StoreKit AppTransaction](https://developer.apple.com/documentation/storekit/apptransaction)
 - AI Key 配布、Notion OAuth finalize、メトリクス、更新ポリシー API
 
 ## プロジェクト構成
@@ -130,7 +130,7 @@ cd LanRead
 open "Isla Reader.xcodeproj"
 ```
 
-### 2) シークレット設定
+### 2) アプリの設定
 
 基本設定はコミット済み:
 - `Config/Base.xcconfig`
@@ -141,12 +141,11 @@ open "Isla Reader.xcodeproj"
 cp Config/AISecrets.xcconfig.example Config/AISecrets.xcconfig
 ```
 
-推奨構成:
-- `SECURE_SERVER_BASE_URL` / `SECURE_SERVER_CLIENT_ID` / `SECURE_SERVER_CLIENT_SECRET` / `SECURE_SERVER_REQUIRE_TLS` を設定
-- `api_endpoint` / `model` / `api_key` はバックエンドから配布
-
-ローカルフォールバック:
-- `AI_API_ENDPOINT` / `AI_MODEL` / `AI_API_KEY` を設定
+- HTTPS を使い、長期キーや共有シークレットはサーバーだけに保存します。 `SECURE_SERVER_BASE_URL`, `SECURE_SERVER_REQUIRE_TLS = YES`
+- インストールの検証には TestFlight または App Store を使用します。通常のシミュレータでは本番の AI を利用できません。
+- AdMob · `ADMOB_BANNER_AD_UNIT_ID`, `ADMOB_INTERSTITIAL_AD_UNIT_ID`
+- Notion · `NOTION_CLIENT_ID`, `NOTION_REDIRECT_URI`
+- 欧州向けの同意画面を確認する場合は、シミュレータの Debug 版に次の起動引数を指定します。 `-LanReadConsentTestEEA`
 
 ### 3) ビルドと実行
 

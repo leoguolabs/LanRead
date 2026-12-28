@@ -70,16 +70,16 @@ LanRead est une application de lecture SwiftUI, centrée sur EPUB, l'assistance 
 - Réinitialisation complète locale (Core Data + EPUB importés + cache IA)
 
 ### Sécurité et exploitation
-- Récupération sécurisée de la config IA via backend (`/v1/keys/ai`, signé HMAC)
-- Fallback local endpoint/modèle/clé via `xcconfig`
+- L’application indique le fournisseur d’IA avant de demander le consentement. Les installations vérifiées reçoivent un accès temporaire. (`GET /v1/ai/provider`, `POST /v2/ios/ai`)
+- La recherche est locale. Les statistiques d’utilisation sont désactivées par défaut.
 - Récupération de la politique de mise à jour (`/v1/app/update-policy`)
-- Reporting métriques optionnel (`/v1/metrics`)
+- Reporting métriques optionnel (`POST /v2/ios/metrics`, `POST /v1/metrics`)
 
 ### Publicités (optionnel)
 - Intégration Google Mobile Ads
 - Emplacements bannière dans les écrans résumé/reader
-- Préparation d'interstitiels récompensés dans le flux skimming
-- Requêtes pub ignorées automatiquement si IDs absents ou IDs test/placeholder
+- Les bannières et interstitiels non personnalisés nécessitent un accord dans l’application et une vérification régionale.
+- Les versions de production ignorent les identifiants manquants ou de test. Debug utilise les annonces de test de Google.
 
 ## Stack technique
 
@@ -92,7 +92,7 @@ LanRead est une application de lecture SwiftUI, centrée sur EPUB, l'assistance 
 
 ### Backend (`server/`)
 - FastAPI (Python 3.11+)
-- HTTPS + signature HMAC
+- HTTPS + [StoreKit AppTransaction](https://developer.apple.com/documentation/storekit/apptransaction)
 - Endpoints pour distribution clé IA, finalize OAuth Notion, métriques et politique de mise à jour
 
 ## Structure du projet
@@ -130,7 +130,7 @@ cd LanRead
 open "Isla Reader.xcodeproj"
 ```
 
-### 2) Configurer les secrets
+### 2) Configurer l’application
 
 Configuration de base déjà commitée:
 - `Config/Base.xcconfig`
@@ -141,12 +141,11 @@ Override local optionnel (gitignored):
 cp Config/AISecrets.xcconfig.example Config/AISecrets.xcconfig
 ```
 
-Configuration recommandée:
-- renseigner `SECURE_SERVER_BASE_URL`, `SECURE_SERVER_CLIENT_ID`, `SECURE_SERVER_CLIENT_SECRET`, `SECURE_SERVER_REQUIRE_TLS`
-- récupérer `api_endpoint`, `model`, `api_key` depuis le backend
-
-Fallback local:
-- renseigner `AI_API_ENDPOINT`, `AI_MODEL`, `AI_API_KEY`
+- Utilisez HTTPS. Conservez les clés permanentes et les secrets partagés uniquement sur le serveur. `SECURE_SERVER_BASE_URL`, `SECURE_SERVER_REQUIRE_TLS = YES`
+- Vérifiez l’installation via TestFlight ou l’App Store. Une installation locale sur simulateur ne reçoit pas d’accès réel à l’IA.
+- AdMob · `ADMOB_BANNER_AD_UNIT_ID`, `ADMOB_INTERSTITIAL_AD_UNIT_ID`
+- Notion · `NOTION_CLIENT_ID`, `NOTION_REDIRECT_URI`
+- Pour tester le consentement européen sur simulateur, lancez la version Debug avec `-LanReadConsentTestEEA`
 
 ### 3) Build et exécution
 

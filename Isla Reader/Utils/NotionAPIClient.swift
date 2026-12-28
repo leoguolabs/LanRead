@@ -193,18 +193,18 @@ final class NotionAPIClient {
     static let notionVersion = "2022-06-28"
 
     private let baseURL: URL
-    private let session: URLSession
+    private let transport: PrivateTransport
     private let tokenProvider: NotionAccessTokenProviding
     private let notificationCenter: NotificationCenter
 
     init(
         baseURL: URL = URL(string: "https://api.notion.com/v1")!,
-        session: URLSession = .shared,
+        transport: PrivateTransport = .shared,
         tokenProvider: NotionAccessTokenProviding = NotionKeychainAccessTokenProvider(),
         notificationCenter: NotificationCenter = .default
     ) {
         self.baseURL = baseURL
-        self.session = session
+        self.transport = transport
         self.tokenProvider = tokenProvider
         self.notificationCenter = notificationCenter
     }
@@ -361,7 +361,7 @@ final class NotionAPIClient {
         let response: URLResponse
 
         do {
-            (data, response) = try await session.data(for: request)
+            (data, response) = try await transport.data(for: request)
         } catch {
             throw NotionAPIError.transportFailure(error.localizedDescription)
         }

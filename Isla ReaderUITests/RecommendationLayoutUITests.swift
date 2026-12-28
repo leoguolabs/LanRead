@@ -32,6 +32,13 @@ final class RecommendationLayoutUITests: XCTestCase {
         add(attachment)
     }
 
+    private func goBackFromDetails(file: StaticString = #filePath, line: UInt = #line) {
+        // The first navigation button on iPad may toggle the sidebar.
+        let back = app.navigationBars.buttons["BackButton"].firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5), file: file, line: line)
+        back.tap()
+    }
+
     func testQuarterlyAndAnnualRankingsOpenDetailsAndBookMap() throws {
         XCTAssertTrue(app.buttons["recommendations.filter.quarterly"].isSelected)
         app.buttons["recommendations.layout.list"].tap()
@@ -251,7 +258,8 @@ final class RecommendationLayoutUITests: XCTestCase {
             result.tap()
             XCTAssertTrue(app.staticTexts["recommendations.detail.title"].waitForExistence(timeout: 8))
             XCTAssertTrue(app.buttons["recommendations.detail.chapters"].exists)
-            app.navigationBars.buttons.element(boundBy: 0).tap()
+            goBackFromDetails()
+            XCTAssertTrue(result.waitForExistence(timeout: 8))
             XCTAssertTrue(app.buttons["recommendations.filter.ready"].isSelected)
             XCTAssertEqual(search.value as? String, "DDIA")
         }
@@ -283,39 +291,115 @@ final class RecommendationLayoutUITests: XCTestCase {
         XCTAssertTrue(app.buttons["ai.summary.start_reading"].exists)
         close.tap()
         XCTAssertTrue(title.waitForExistence(timeout: 8))
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        goBackFromDetails()
         XCTAssertTrue(source.waitForExistence(timeout: 8))
+    }
+
+    #if targetEnvironment(simulator)
+    func testSearchClearsWhenDiscoverEntersBackground() {
+        app.buttons["recommendations.filter.all"].tap()
+        let field = app.descendants(matching: .any)["recommendations.search"].firstMatch
+        let probe = "readerprivacyxq"
+        field.tap()
+        field.typeText(probe + "\n")
+        XCTAssertEqual(field.value as? String, probe)
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10))
+        app.activate()
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        XCTAssertNotEqual(field.value as? String, probe)
+        XCTAssertTrue(app.buttons["recommendation.OL1063267W"].waitForExistence(timeout: 20))
+    }
+
+    func testReportHideAndRestoreDiscussionAuthor() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone, "Phone tab navigation")
+        app.buttons["recommendations.layout.shelf"].tap()
+        app.buttons["recommendations.filter.all"].tap()
+        let book = app.buttons["recommendation.OL1063267W"]
+        XCTAssertTrue(book.waitForExistence(timeout: 20))
+        book.tap()
+        XCTAssertTrue(app.staticTexts["recommendations.detail.synopsis"].waitForExistence(timeout: 15))
+        let menu = app.buttons["discussion.options.48747497"].firstMatch
+        for _ in 0..<10 where !menu.isHittable { app.swipeUp() }
+        XCTAssertTrue(menu.isHittable)
+        menu.tap()
+        let hide = app.buttons["隐藏此作者的发言"].firstMatch
+        XCTAssertTrue(hide.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["举报此条发言"].firstMatch.exists)
+        hide.tap()
+        XCTAssertTrue(menu.waitForNonExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tabBars.buttons["设置"].tap()
+        let hiddenAuthors = app.buttons["settings.discussions.hidden"]
+        for _ in 0..<8 where !hiddenAuthors.isHittable { app.swipeUp() }
+        XCTAssertTrue(hiddenAuthors.isHittable)
+        hiddenAuthors.tap()
+        XCTAssertTrue(app.staticTexts["vlan121"].waitForExistence(timeout: 5))
+        app.buttons["取消隐藏"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["vlan121"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        XCTAssertFalse(hiddenAuthors.exists)
+    }
+    #endif
+
+    func testHiddenGuideLinksKeepTheBookAndItsDiscussionAvailable() throws {
+        guard #available(iOS 16.4, *) else { throw XCTSkip("URL opening requires iOS 16.4") }
+        for query in ["lang=en&read=overview", "lang=ja&read=2"] {
+            let url = try XCTUnwrap(URL(string: "lanread://recommendation/OL15992072W?\(query)"))
+            app.open(url)
+            let title = app.staticTexts["recommendations.detail.title"]
+            XCTAssertTrue(title.waitForExistence(timeout: 15))
+            XCTAssertEqual(title.label, "思考，快与慢")
+            XCTAssertTrue(app.staticTexts["recommendations.detail.synopsis"].waitForExistence(timeout: 10))
+            XCTAssertFalse(app.buttons["recommendations.detail.overview"].exists)
+            XCTAssertFalse(app.buttons["recommendations.detail.chapters"].exists)
+            XCTAssertFalse(app.descendants(matching: .any)["recommendations.detail.pending"].firstMatch.exists)
+            screenshot("Book-without-guide-" + query)
+            let post = app.descendants(matching: .any)["recommendations.detail.post.49395862"].firstMatch
+            for _ in 0..<10 where !post.isHittable { app.swipeUp() }
+            XCTAssertTrue(post.isHittable)
+            goBackFromDetails()
+            XCTAssertTrue(title.waitForNonExistence(timeout: 5))
+        }
     }
 
     func testBooksWithoutGuidesHaveDetailsDiscussionsAndRelatedBooks() {
         app.buttons["recommendations.layout.shelf"].tap()
         app.buttons["recommendations.filter.all"].tap()
-        let work = app.buttons["recommendation.OL1063267W"]
-        XCTAssertTrue(work.waitForExistence(timeout: 8))
+        let search = app.descendants(matching: .any)["recommendations.search"].firstMatch
+        search.tap()
+        search.typeText("The Selfish Gene\n")
+        let work = app.buttons["recommendation.OL1966488W"]
+        XCTAssertTrue(work.waitForExistence(timeout: 15))
         work.tap()
         let title = app.staticTexts["recommendations.detail.title"]
         XCTAssertTrue(title.waitForExistence(timeout: 8))
-        XCTAssertEqual(title.label, "人性的弱点")
+        XCTAssertEqual(title.label, "自私的基因")
         XCTAssertTrue(app.descendants(matching: .any)["recommendations.detail.pending"].firstMatch.exists)
         let explicitlyRecommended = app.descendants(matching: .any)["recommendations.detail.explicitlyRecommended"].firstMatch
         XCTAssertNotNil(explicitlyRecommended.label.rangeOfCharacter(from: .decimalDigits))
         XCTAssertTrue(app.staticTexts["recommendations.detail.synopsis"].waitForExistence(timeout: 8))
         screenshot("Booklist-catalog-detail")
 
-        let post = app.descendants(matching: .any)["recommendations.detail.post.48747497"].firstMatch
+        let post = app.descendants(matching: .any)["recommendations.detail.post.48986093"].firstMatch
         let related = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "recommendations.detail.related.")).firstMatch
         for _ in 0..<10 where !post.isHittable { app.swipeUp() }
         XCTAssertTrue(post.isHittable)
-        XCTAssertTrue(post.label.contains("vlan121"))
+        XCTAssertTrue(post.label.contains("pdonis"))
         screenshot("Booklist-discussion")
         for _ in 0..<12 where !related.isHittable { app.swipeUp() }
         XCTAssertTrue(related.isHittable)
         let relatedTitle = related.label
         related.tap()
-        XCTAssertEqual(title.label, relatedTitle)
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertEqual(title.label, "人性的弱点")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        let relatedHeading = app.staticTexts.matching(NSPredicate(
+            format: "identifier == %@ AND label == %@", "recommendations.detail.title", relatedTitle
+        )).firstMatch
+        XCTAssertTrue(relatedHeading.waitForExistence(timeout: 8))
+        goBackFromDetails()
+        XCTAssertTrue(relatedHeading.waitForNonExistence(timeout: 8))
+        XCTAssertEqual(title.label, "自私的基因")
+        goBackFromDetails()
+        XCTAssertTrue(work.waitForExistence(timeout: 8))
         XCTAssertTrue(app.buttons["recommendations.layout.shelf"].isSelected)
     }
 

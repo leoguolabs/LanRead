@@ -14,7 +14,8 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     let year: Int?
     private var guideVersions: [String: String]?
     private var siteCover: Bool?
-    var guides: [String: String] { guideVersions ?? [:] }
+    var isGuideHidden: Bool { GuideRestrictions.hiddenWorkIDs.contains(id) }
+    var guides: [String: String] { isGuideHidden ? [:] : (guideVersions ?? [:]) }
     var hasSiteCover: Bool { siteCover == true }
     let cover: Int?
     let openLibraryCover: Int?
@@ -36,6 +37,11 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     mutating func apply(_ assets: DiscoveryAssets) {
         guideVersions = assets.guides[id]
         siteCover = assets.covers.contains(id)
+    }
+
+    var searchText: String {
+        let fields = [title, zh ?? "", subtitle ?? ""] + authors + (aliases ?? [])
+        return BookMap.normalized(fields.joined(separator: " "))
     }
 
     var remoteCoverURLs: [URL] {
@@ -68,10 +74,55 @@ struct RecommendationPage: Decodable {
     let nextOffset: Int?
 }
 
+/// Cache public catalog data only. Never key a cache, URL or log entry by the reader's text.
+private actor CatalogSearch {
+    private struct Row {
+        let book: RecommendedBook
+        let text: String
+    }
+
+    private var rows = [Row]()
+    private var refreshed = Date.distantPast
+    private var loading: Task<[Row], Error>?
+
+    private func index(using api: RecommendationAPI) async throws -> [Row] {
+        if Date().timeIntervalSince(refreshed) < 300 { return rows }
+        if let loading { return try await loading.value }
+        let task = Task {
+            try await api.searchBooks().map { Row(book: $0, text: $0.searchText) }
+        }
+        loading = task
+        defer { loading = nil }
+        rows = try await task.value
+        refreshed = Date()
+        return rows
+    }
+
+    func page(using api: RecommendationAPI, search: String, readyOnly: Bool, offset: Int) async throws -> RecommendationPage {
+        let catalog = try await index(using: api)
+        try Task.checkCancellation()
+        let terms = Set(BookMap.normalized(search).split(whereSeparator: \.isWhitespace).map(String.init))
+        var books = [RecommendedBook]()
+        var total = 0
+        for row in catalog {
+            if readyOnly && row.book.guides.isEmpty { continue }
+            guard terms.allSatisfy({ row.text.contains($0) }) else { continue }
+            if total >= offset && books.count < 60 { books.append(row.book) }
+            total += 1
+        }
+        let next = offset + books.count
+        return RecommendationPage(books: books, featured: [], total: total, nextOffset: next < total ? next : nil)
+    }
+}
+
 struct RecommendationAPI {
+    private let searchCatalog = CatalogSearch()
+
     static let live: Self = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.urlCache = nil
+        configuration.httpCookieStorage = nil
+        configuration.httpShouldSetCookies = false
         configuration.requestCachePolicy = .reloadIgnoringLocalCacheData
         return Self(site: SecureServerConfig.discoverySiteURL, session: URLSession(configuration: configuration))
     }()
@@ -80,11 +131,24 @@ struct RecommendationAPI {
     let session: URLSession
 
     func data(from url: URL) async throws -> Data {
-        let (data, response) = try await session.data(from: url)
-        guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
-        if http.statusCode == 404 { throw URLError(.resourceUnavailable) }
-        guard http.statusCode == 200 else { throw URLError(.badServerResponse) }
-        return data
+        // Retry one interrupted GET. Never retry an invalid request or a missing book.
+        for attempt in 0...1 {
+            try Task.checkCancellation()
+            do {
+                let (data, response) = try await session.data(from: url)
+                guard let http = response as? HTTPURLResponse else { throw URLError(.badServerResponse) }
+                if http.statusCode == 200 { return data }
+                if http.statusCode == 404 { throw URLError(.resourceUnavailable) }
+                guard attempt == 0, [502, 503, 504].contains(http.statusCode) else {
+                    throw URLError(.badServerResponse)
+                }
+            } catch let error as URLError {
+                guard attempt == 0, [.timedOut, .networkConnectionLost, .cannotConnectToHost, .cannotFindHost].contains(error.code)
+                else { throw error }
+            }
+            try await Task.sleep(nanoseconds: 600_000_000)
+        }
+        throw URLError(.badServerResponse)
     }
 
     private func endpoint(_ path: String) -> URL {
@@ -92,15 +156,20 @@ struct RecommendationAPI {
     }
 
     func page(search: String, readyOnly: Bool, offset: Int) async throws -> RecommendationPage {
+        guard offset >= 0 else { throw URLError(.badURL) }
+        let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Filter the complete public index before counting or paginating. The
+        // website's ready-only results include works unavailable in the app.
+        if readyOnly || !query.isEmpty {
+            return try await searchCatalog.page(using: self, search: query, readyOnly: readyOnly, offset: offset)
+        }
         var parts = URLComponents(url: endpoint("books"), resolvingAgainstBaseURL: false)
-        parts?.queryItems = [URLQueryItem(name: "q", value: search),
-                             URLQueryItem(name: "ready", value: readyOnly ? "true" : "false"),
+        parts?.queryItems = [URLQueryItem(name: "ready", value: "false"),
                              URLQueryItem(name: "offset", value: String(offset))]
-        // Form-style query parsing on the server interprets a literal plus as a space.
-        let query = parts?.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
-        parts?.percentEncodedQuery = query
         guard let url = parts?.url else { throw URLError(.badURL) }
-        return try await JSONDecoder().decode(RecommendationPage.self, from: data(from: url))
+        let page = try await JSONDecoder().decode(RecommendationPage.self, from: data(from: url))
+        return RecommendationPage(books: page.books, featured: page.featured.filter { !$0.guides.isEmpty },
+                                  total: page.total, nextOffset: page.nextOffset)
     }
 
     func details(for workID: String) async throws -> RecommendationBookDetails {
@@ -184,7 +253,7 @@ struct PublishedReadingGuide: Decodable {
             if let rightsCopy {
                 let rights = GuideRights(copy: rightsCopy, title: title, author: author,
                                          workID: workID, language: language, read: String(index + 1),
-                                         chapterTitle: chapter.chapterTitle)
+                                         chapterTitle: chapter.chapterTitle, summary: summary)
                 if let guide = rights.freeGuide {
                     let source = guide.source
                     let notice = guide.notice
@@ -224,7 +293,9 @@ struct PublishedReadingGuide: Decodable {
     }
 
     static func read(from url: URL) throws -> Self {
-        try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+        let guide = try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+        guard !GuideRestrictions.hiddenWorkIDs.contains(guide.workID) else { throw URLError(.resourceUnavailable) }
+        return guide
     }
 }
 
@@ -306,6 +377,8 @@ struct RecommendationCatalog {
     @MainActor
     static func open(_ item: RecommendedBook, selection: GuideSelection, in viewContext: NSManagedObjectContext,
                      booksDirectory: URL? = BookFileLocator.booksDirectory(), api: RecommendationAPI = .live) async throws -> Book {
+        // Check before both the saved-edition shortcut and the network fallback.
+        guard !item.isGuideHidden else { throw URLError(.resourceUnavailable) }
         guard let directory = booksDirectory else { throw CocoaError(.fileWriteUnknown) }
         let bookID = libraryID(workID: item.id, language: selection.language)
         let query = Book.fetchRequest()

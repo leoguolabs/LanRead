@@ -65,6 +65,21 @@
 		CA285BD52E714BD2008BE112 /* Exceptions for "Isla Reader" folder in "LanRead" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				"Icon/LanReadIcon1024-NoAlpha-Right.png",
+				"Icon/LanReadIcon1024-NoAlpha.png",
+				"Icon/LanReadIcon1024.png",
+				"Icon/LanReadIcon1024Dark-NoAlpha-Right.png",
+				"Icon/LanReadIcon1024Dark-NoAlpha.png",
+				"Icon/LanReadIcon1024Dark.png",
+				"docs/CREDIT_PRICING_STRATEGY_2026-10-13.md",
+				"docs/NOTION_OAUTH_IMPLEMENTATION_SUMMARY.md",
+				"docs/NOTION_OAUTH_QUICKSTART.md",
+				"docs/NOTION_OAUTH_SETUP.md",
+				"docs/SECURITY_AUDIT_REPORT.md",
+				"docs/app_store_ai_privacy_submission.md",
+				"docs/prompt_strategy.md",
+				"docs/reading_interaction_design.md",
+				"docs/requirements.md",
 				Info.plist,
 			);
 			target = CA285BAE2E714BCF008BE112 /* LanRead */;
@@ -377,6 +392,7 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "/usr/bin/python3 \"$SCRIPT_INPUT_FILE_0\" \"$SRCROOT/server/app/static/discover/data\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -842,7 +858,7 @@
 			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 11.0.0;
+				minimumVersion = 13.13.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

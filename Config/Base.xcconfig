@@ -2,31 +2,20 @@
 // Local overrides: create Config/AISecrets.xcconfig (gitignored).
 // Values in AISecrets.xcconfig will override these defaults.
 
-// AI fallback config (usually served by secure backend in production)
-AI_API_ENDPOINT =
-AI_API_KEY =
-AI_MODEL =
-
 // Notion OAuth (client_id is safe to embed)
 NOTION_CLIENT_ID =
 NOTION_REDIRECT_URI =
 
 // Secure server config for fetching AI settings
 SECURE_SERVER_BASE_URL = https:\/\/isla-reader.top:443
-SECURE_SERVER_CLIENT_ID =
-SECURE_SERVER_CLIENT_SECRET =
 SECURE_SERVER_REQUIRE_TLS = true
-SECURE_SERVER_METRICS_TOKEN =
 
 // Optional public root of the book discovery site. The default is /discover/ on the LanRead server.
 LANREAD_DISCOVERY_SITE_URL =
 
 // AdMob ad unit IDs
 ADMOB_BANNER_AD_UNIT_ID =
-ADMOB_REWARDED_INTERSTITIAL_AD_UNIT_ID =
 ADMOB_INTERSTITIAL_AD_UNIT_ID =
-// Keep rewarded fallback off unless the rewarded-interstitial unit has been verified on device builds.
-ADMOB_ENABLE_REWARDED_INTERSTITIAL_FALLBACK = NO
 
 // Advertising build toggle: keep empty by default for cloud-safe builds.
 // Set `ADS_SWIFT_FLAGS = -DLANREAD_ADS_DISABLED` for an ad-free build variant.

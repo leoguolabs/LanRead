@@ -59,6 +59,7 @@ struct ReaderView: View {
     @State private var aiResponseTitle = ""
     @State private var aiResponseContent = ""
     @State private var aiActionInFlight: AIAction?
+    @State private var pendingAIText: String?
     @State private var aiInsertionTarget: AIInsertionTarget?
     @State private var isLoadingAIResponse = false
     @State private var aiErrorMessage: String?
@@ -176,7 +177,11 @@ struct ReaderView: View {
         .sheet(isPresented: $showingNoteEditor) {
             noteEditorSheet
         }
-        .sheet(isPresented: $showingAIResponse) {
+        .sheet(isPresented: $showingAIResponse, onDismiss: {
+            pendingAIText = nil
+            aiActionInFlight = nil
+            aiInsertionTarget = nil
+        }) {
             aiResponseSheet
         }
         .sheet(isPresented: $showingSelectionAskComposer) {
@@ -1691,6 +1696,11 @@ struct ReaderView: View {
         aiResponseContent = ""
         aiErrorMessage = nil
         showingAIResponse = true
+        guard AIConsentManager.shared.hasExplicitPermission() else {
+            pendingAIText = resolvedText
+            return
+        }
+        pendingAIText = nil
         isLoadingAIResponse = true
 
         let text = resolvedText
@@ -2126,9 +2136,7 @@ struct ReaderView: View {
                             .tint(.red)
                         }
 
-                        if appSettings.adsEnabled(for: book) {
-                            adBannerSection
-                        }
+                        adBannerSection
                     }
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
@@ -2341,6 +2349,16 @@ struct ReaderView: View {
                             .foregroundColor(LanReadColors.secondary)
                     }
                     .frame(maxWidth: .infinity, alignment: .center)
+                } else if let pendingAIText, let action = aiActionInFlight {
+                    ScrollView {
+                        OnlineAIAccessView {
+                            if case .highlight(let highlight) = aiInsertionTarget {
+                                startAIRequest(action, sourceText: pendingAIText, targetHighlight: highlight)
+                            } else {
+                                startAIRequest(action, sourceText: pendingAIText)
+                            }
+                        }
+                    }
                 } else if let error = aiErrorMessage {
                     Text(error)
                         .accessibilityIdentifier("reader.ai.response.error")
@@ -2387,9 +2405,6 @@ struct ReaderView: View {
                     }
                 }
             }
-        }
-        .onDisappear {
-            aiInsertionTarget = nil
         }
     }
 
@@ -2475,29 +2490,16 @@ struct ReaderView: View {
         deletingNoteOnly = false
     }
 
+    @ViewBuilder
     private var adBannerSection: some View {
-        Group {
-            if appSettings.adsEnabled(for: book) {
-                if let adUnit = AdMobAdUnitIDs.fixedBanner {
-                    BannerAdView(adUnitID: adUnit)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 60)
-                } else {
-                    Text(NSLocalizedString("ads.slot_not_configured", comment: ""))
-                        .font(.footnote)
-                        .foregroundColor(LanReadColors.secondary)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(LanReadColors.surface)
-                        .cornerRadius(12)
-                }
-            }
+        if !FreeGuidePolicy.isPermanentlyFree(book) {
+            ReadingAdBanner()
         }
     }
 
     @ViewBuilder
     private var adBannerFooter: some View {
-        if appSettings.adsEnabled(for: book) {
+        if appSettings.offersAds && !FreeGuidePolicy.isPermanentlyFree(book) {
             Spacer(minLength: 0)
             adBannerSection
         }
@@ -3700,7 +3702,8 @@ private struct LinkTargetPreviewWebView: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> WKWebView {
-        let webView = WKWebView(frame: .zero)
+        let webView = WKWebView(frame: .zero, configuration: ReaderContentPolicy.configuration())
+        webView.allowsLinkPreview = false
         webView.navigationDelegate = context.coordinator
         webView.isOpaque = false
         webView.backgroundColor = .clear
@@ -3730,6 +3733,7 @@ private struct LinkTargetPreviewWebView: UIViewRepresentable {
         <html>
         <head>
             <meta charset="UTF-8">
+            \(ReaderContentPolicy.meta)
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <style>
                 html, body {
@@ -3774,6 +3778,10 @@ private struct LinkTargetPreviewWebView: UIViewRepresentable {
 
         init(fragment: String?) {
             self.fragment = fragment
+        }
+
+        func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+            return ReaderContentPolicy.navigation(to: navigationAction.request.url)
         }
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {

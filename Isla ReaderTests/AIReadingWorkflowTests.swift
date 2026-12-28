@@ -41,12 +41,12 @@ struct AIReadingWorkflowTests {
         let next = SecureAIConfiguration(apiKey: "test", endpoint: "https://example.invalid", model: "next")
         let issuedAt = Date(timeIntervalSince1970: 100)
         let expiry = issuedAt.addingTimeInterval(30)
-        await cache.store(first, issuedAt: issuedAt, expiresIn: 30)
-        #expect(await cache.cached(at: issuedAt)?.model == "first")
-        #expect(await cache.cached(at: expiry) == nil)
-        await cache.store(next, issuedAt: expiry, expiresIn: 30)
-        await cache.store(first, issuedAt: issuedAt, expiresIn: 30)
-        #expect(await cache.cached(at: expiry)?.model == "next")
+        await cache.store(first, for: "session", issuedAt: issuedAt, expiresIn: 30)
+        #expect(await cache.cached(for: "session", at: issuedAt)?.model == "first")
+        #expect(await cache.cached(for: "session", at: expiry) == nil)
+        await cache.store(next, for: "session", issuedAt: expiry, expiresIn: 30)
+        await cache.store(first, for: "session", issuedAt: issuedAt, expiresIn: 30)
+        #expect(await cache.cached(for: "session", at: expiry)?.model == "next")
     }
 
     @Test @MainActor

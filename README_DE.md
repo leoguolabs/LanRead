@@ -70,16 +70,16 @@ LanRead ist eine SwiftUI-Lese-App mit Fokus auf EPUB, KI-gestütztem Verständni
 - Vollständiger lokaler Daten-Reset (Core Data + importierte EPUBs + Summary-Cache)
 
 ### Sicherheit und Betrieb
-- Sicherer KI-Config-Fetch über Backend (`/v1/keys/ai`, HMAC-signiert)
-- Lokaler Fallback für Endpoint/Model/Key via `xcconfig`
+- Die App zeigt vor der Einwilligung den KI-Anbieter. Verifizierte Installationen erhalten einen temporären Zugang. (`GET /v1/ai/provider`, `POST /v2/ios/ai`)
+- Die Suche erfolgt lokal. Nutzungsstatistiken sind standardmäßig deaktiviert.
 - Abruf einer Update-Policy (`/v1/app/update-policy`)
-- Optionales Metrics-Reporting (`/v1/metrics`)
+- Optionales Metrics-Reporting (`POST /v2/ios/metrics`, `POST /v1/metrics`)
 
 ### Werbung (optional)
 - Google Mobile Ads integriert
 - Banner-Slots in Summary-/Reader-Sheets
-- Vorbereitung von Rewarded Interstitials im Skimming-Flow
-- Bei fehlenden oder Test-/Placeholder-Ad-IDs werden Requests automatisch übersprungen
+- Nicht personalisierte Banner und Interstitials erfordern eine Zustimmung in der App und die regionale Prüfung.
+- Release-Builds überspringen fehlende oder Test-IDs. Debug-Builds nutzen Google-Testanzeigen.
 
 ## Tech-Stack
 
@@ -92,7 +92,7 @@ LanRead ist eine SwiftUI-Lese-App mit Fokus auf EPUB, KI-gestütztem Verständni
 
 ### Backend (`server/`)
 - FastAPI (Python 3.11+)
-- HTTPS + HMAC-Signatur
+- HTTPS + [StoreKit AppTransaction](https://developer.apple.com/documentation/storekit/apptransaction)
 - Endpunkte für KI-Key-Auslieferung, Notion OAuth finalize, Metrics und Update-Policy
 
 ## Projektstruktur
@@ -130,7 +130,7 @@ cd LanRead
 open "Isla Reader.xcodeproj"
 ```
 
-### 2) Secrets konfigurieren
+### 2) App konfigurieren
 
 Basis-Konfiguration ist bereits im Repo:
 - `Config/Base.xcconfig`
@@ -141,12 +141,11 @@ Optionaler lokaler Override (gitignored):
 cp Config/AISecrets.xcconfig.example Config/AISecrets.xcconfig
 ```
 
-Empfohlene Konfiguration:
-- `SECURE_SERVER_BASE_URL`, `SECURE_SERVER_CLIENT_ID`, `SECURE_SERVER_CLIENT_SECRET`, `SECURE_SERVER_REQUIRE_TLS` setzen
-- `api_endpoint`, `model`, `api_key` vom Backend beziehen
-
-Lokaler Fallback:
-- `AI_API_ENDPOINT`, `AI_MODEL`, `AI_API_KEY` setzen
+- HTTPS verwenden. Dauerhafte Schlüssel und gemeinsame Geheimnisse gehören ausschließlich auf den Server. `SECURE_SERVER_BASE_URL`, `SECURE_SERVER_REQUIRE_TLS = YES`
+- Für den Installationsnachweis TestFlight oder den App Store verwenden. Eine lokale Simulatorinstallation erhält keinen KI-Zugang.
+- AdMob · `ADMOB_BANNER_AD_UNIT_ID`, `ADMOB_INTERSTITIAL_AD_UNIT_ID`
+- Notion · `NOTION_CLIENT_ID`, `NOTION_REDIRECT_URI`
+- Für den europäischen Einwilligungstest im Debug-Simulator das folgende Startargument verwenden `-LanReadConsentTestEEA`
 
 ### 3) Bauen und starten
 

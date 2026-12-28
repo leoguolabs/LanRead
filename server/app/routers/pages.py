@@ -535,7 +535,7 @@ def _document_response(request: Request, page: str, lang: str) -> Response:
     meta = LANG_META[code]
     app_href = app_store_url(page, code, settings.app_store_provider_token)
 
-    if request.method == "GET":
+    if request.method == "GET" and page != "privacy":
         record_page_hit(request, request.url.path, code, status_code=200)
 
     html = _templates.get_template("document.html").render(
@@ -549,7 +549,7 @@ def _document_response(request: Request, page: str, lang: str) -> Response:
         hreflangs=hreflang_links(base_url, page),
         og_image=f"{base_url}/assets/og-card.png",
         json_ld=build_document_json_ld(base_url, page, code, doc["title"], doc["description"]),
-        analytics_tags=build_analytics_head_tags(settings, request.headers.get("host", "")),
+        analytics_tags="" if page == "privacy" else build_analytics_head_tags(settings, request.headers.get("host", "")),
         home_href=localized_path("home", code),
         localized_paths=_localized_doc_paths(code),
         language_switcher=_language_switcher_items(page, code),
@@ -565,6 +565,8 @@ def _document_response(request: Request, page: str, lang: str) -> Response:
         "Cache-Control": _PUBLIC_HTML_CACHE,
         "Vary": "Accept-Encoding",
     }
+    if page == "privacy":
+        headers.update({"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
     if request.method == "HEAD":
         return Response(status_code=200, headers={**headers, "Content-Type": "text/html; charset=utf-8"})
     return HTMLResponse(html, headers=headers)

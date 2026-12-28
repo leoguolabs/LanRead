@@ -1,0 +1,14 @@
+# Inside the global options block. Do not emit request targets or redirect
+# headers from reverse-proxy errors (including search and OAuth parameters).
+log default {
+    format filter {
+        wrap json
+        fields {
+            request>uri delete
+            request>headers delete
+            request>remote_ip delete
+            request>client_ip delete
+            resp_headers delete
+        }
+    }
+}

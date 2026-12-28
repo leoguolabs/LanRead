@@ -9,6 +9,28 @@ import SwiftUI
 import WebKit
 import QuartzCore
 
+enum ReaderContentPolicy {
+    static let meta = """
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:">
+    """
+
+    @MainActor private static let store = WKWebsiteDataStore.nonPersistent()
+
+    @MainActor
+    static func configuration() -> WKWebViewConfiguration {
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = store
+        return config
+    }
+
+    // Both readers receive HTML through loadHTMLString. Link taps are
+    // handled separately by the reader's preview and confirmation UI.
+    static func navigation(to url: URL?) -> WKNavigationActionPolicy {
+        // WebKit may represent the initial about document with an empty path.
+        url?.scheme == "about" ? .allow : .cancel
+    }
+}
+
 struct SelectedTextInfo: Equatable {
     let text: String
     let startOffset: Int
@@ -101,6 +123,10 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         self.parent = parent
     }
     
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        return ReaderContentPolicy.navigation(to: navigationAction.request.url)
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         DebugLogger.info("[HighlightNav] didFinish: 页面加载完成，准备 applyPagination, highlightToken=\(parent.highlightNavigationToken), highlightOffset=\(parent.highlightTextOffset.map(String.init) ?? "nil")")
         applyPagination(on: webView)
@@ -1053,6 +1079,10 @@ struct ReaderWebView: UIViewRepresentable {
     var onContentLinkTap: ((ReaderLinkTapInfo) -> Void)?
     var onLoadFinished: (() -> Void)?
 
+    static func clearRenderedHTML() {
+        renderedHTMLCache.removeAllObjects()
+    }
+
     static func makeContentID(bookID: UUID, chapterOrder: Int) -> String {
         "\(bookID.uuidString)-\(chapterOrder)"
     }
@@ -1109,6 +1139,7 @@ struct ReaderWebView: UIViewRepresentable {
         <html>
         <head>
             <meta charset="UTF-8">
+            \(ReaderContentPolicy.meta)
             <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
             <style>
                 \(css)
@@ -1146,7 +1177,7 @@ struct ReaderWebView: UIViewRepresentable {
     }
     
     func makeUIView(context: Context) -> UIView {
-        let configuration = WKWebViewConfiguration()
+        let configuration = ReaderContentPolicy.configuration()
         
         // 配置用户脚本
         let userContentController = WKUserContentController()
@@ -1182,6 +1213,7 @@ struct ReaderWebView: UIViewRepresentable {
         
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
+        webView.allowsLinkPreview = false
         webView.isOpaque = false
         webView.backgroundColor = .clear
         webView.scrollView.backgroundColor = .clear

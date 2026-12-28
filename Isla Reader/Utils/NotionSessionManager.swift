@@ -47,6 +47,7 @@ final class NotionSessionManager: ObservableObject {
     @Published private(set) var notionDatabaseID: String?
     @Published private(set) var isInitialized = false
 
+    private var connectionGeneration = 0
     private let authService: NotionAuthService
     private let notionClient: NotionAPIClient
     private let mappingStore: NotionDatabaseMappingStoring
@@ -107,26 +108,22 @@ final class NotionSessionManager: ObservableObject {
     }
 
     func disconnect() {
-        let clearedMappingsCount = mappingStore.clearAllMappings()
-        initializationStore.clear()
-        let cleanupResult: NotionLogoutCleanupResult
         do {
-            cleanupResult = try syncDataCleaner.clearForLogout()
+            try disconnectAndClearSession()
         } catch {
-            cleanupResult = NotionLogoutCleanupResult(clearedBookMappingsCount: 0, removedQueueItemsCount: 0)
-            DebugLogger.error("Notion logout cleanup failed", error: error)
+            connectionState = .error(error.localizedDescription)
+            DebugLogger.error("Notion logout cleanup failed")
         }
+    }
+
+    func disconnectAndClearSession() throws {
+        connectionGeneration += 1
         notionDatabaseID = nil
         isInitialized = false
-        authService.disconnect()
-        if clearedMappingsCount > 0 {
-            DebugLogger.info("Notion mapping store cleared count=\(clearedMappingsCount)")
-        }
-        if cleanupResult.clearedBookMappingsCount > 0 || cleanupResult.removedQueueItemsCount > 0 {
-            DebugLogger.info(
-                "Notion sync data cleared mappings=\(cleanupResult.clearedBookMappingsCount) queueItems=\(cleanupResult.removedQueueItemsCount)"
-            )
-        }
+        try authService.disconnect()
+        _ = mappingStore.clearAllMappings()
+        initializationStore.clear()
+        _ = try syncDataCleaner.clearForLogout()
     }
 
     func fetchParentPagesForInitialization() async throws -> [NotionParentPageOption] {
@@ -146,6 +143,7 @@ final class NotionSessionManager: ObservableObject {
     }
 
     func initializeLibraryDatabase(parentPageID: String) async throws {
+        let generation = connectionGeneration
         let schema: Object = [
             "title": .array([
                 .object([
@@ -161,6 +159,7 @@ final class NotionSessionManager: ObservableObject {
 
         do {
             let response = try await notionClient.createDatabase(parentPageId: parentPageID, schema: schema)
+            guard generation == connectionGeneration, authService.isConnected else { throw CancellationError() }
             let databaseID = response["id"]?.stringValue?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
             guard !databaseID.isEmpty else {
@@ -176,7 +175,7 @@ final class NotionSessionManager: ObservableObject {
             )
             notionDatabaseID = databaseID
             isInitialized = true
-            DebugLogger.success("Notion initialization completed databaseID=\(databaseID)")
+            DebugLogger.success("Notion initialization completed")
         } catch let error as NotionAPIError {
             if Self.isPermissionDenied(error) {
                 throw NotionInitializationError.permissionDenied

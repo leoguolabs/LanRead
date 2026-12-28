@@ -5,6 +5,8 @@ from pathlib import Path
 from time import monotonic
 
 from fastapi import Depends, FastAPI, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -134,11 +136,19 @@ def _is_https(request: Request) -> bool:
     return request.url.scheme == "https" or forwarded_proto == "https"
 
 
+@app.exception_handler(RequestValidationError)
+async def safe_validation_error(request: Request, exc: RequestValidationError):
+    # FastAPI normally echoes invalid input, including the full Apple proof or a credential.
+    if request.url.path.startswith(("/v2/ios/", "/v1/keys/", "/v1/oauth/", "/notion/")) or request.url.path == "/v1/metrics":
+        return JSONResponse(status_code=422, content={"detail": "Invalid request"})
+    return await request_validation_exception_handler(request, exc)
+
+
 @app.middleware("http")
 async def enforce_https(request: Request, call_next):
     settings = get_settings()
     if settings.require_https and not _is_https(request):
-        logger.warning("Rejecting non-HTTPS request path=%s client=%s", request.url.path, request.client)
+        logger.warning("Rejecting non-HTTPS request")
         return JSONResponse(status_code=400, content={"detail": "HTTPS is required for this endpoint"})
 
     response = await call_next(request)
@@ -147,6 +157,8 @@ async def enforce_https(request: Request, call_next):
         f"max-age={settings.hsts_max_age}; includeSubDomains",
     )
     response.headers.setdefault("Cache-Control", "no-store")
+    if request.url.path.startswith(("/v1/", "/v2/", "/notion/", "/discover/api/")):
+        response.headers["Referrer-Policy"] = "no-referrer"
     return response
 
 

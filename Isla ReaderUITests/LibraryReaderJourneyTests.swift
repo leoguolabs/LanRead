@@ -33,6 +33,24 @@ final class LibraryReaderJourneyTests: XCTestCase {
         sample.press(forDuration: 1)
     }
 
+    #if targetEnvironment(simulator)
+    func testOnlineGuidePromptsForAIConsentWithoutSendingText() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
+        openSampleMenu()
+        tap(app.buttons["Skimming Mode"])
+        let openSettings = app.buttons["ai.access.settings"].firstMatch
+        XCTAssertTrue(openSettings.waitForExistence(timeout: 8))
+        let achievement = app.buttons["achievement.celebration.continue"]
+        if achievement.exists { achievement.tap() }
+        XCTAssertTrue(openSettings.isHittable)
+        openSettings.tap()
+        let decline = app.buttons["ai.consent.decline"].firstMatch
+        XCTAssertTrue(decline.waitForExistence(timeout: 5))
+        decline.tap()
+        XCTAssertTrue(openSettings.waitForExistence(timeout: 5))
+    }
+    #endif
+
     func testPortraitDiscoverGuideChaptersAndLibraryCover() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .pad)
         func capture(_ name: String) {
@@ -42,22 +60,47 @@ final class LibraryReaderJourneyTests: XCTestCase {
             add(attachment)
         }
 
-        let discover = app.buttons["Discover"].firstMatch
-        if !discover.isHittable {
-            let sidebar = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "sidebar")).firstMatch
-            if sidebar.exists { sidebar.tap() }
+        // The chapter label updates before WebKit has drawn the next page.
+        func waitForVisibleBody(_ name: String, file: StaticString = #filePath, line: UInt = #line) throws {
+            let deadline = ProcessInfo.processInfo.systemUptime + 8
+            var contrast: Int
+            repeat {
+                let pixels = try chapterBodySample()
+                let light = try XCTUnwrap(pixels.max())
+                let dark = try XCTUnwrap(pixels.min())
+                contrast = Int(light) - Int(dark)
+            } while contrast <= 24 && ProcessInfo.processInfo.systemUptime < deadline
+            capture(name)
+            XCTAssertGreaterThan(contrast, 24, "No chapter body visible in " + name, file: file, line: line)
         }
-        tap(discover)
-        tap(app.buttons["recommendations.filter.ready"])
-        let work = app.buttons["recommendation.OL3267304W"]
+
+        let sidebar = app.buttons["Show Sidebar"].firstMatch
+        if sidebar.exists { sidebar.tap() }
+        tap(app.buttons["Discover"].firstMatch)
+        let ready = app.buttons["recommendations.filter.ready"]
+        tap(ready)
+        XCTAssertTrue(ready.isSelected)
+
+        // The live catalog can add or withdraw guides between releases.
+        let availableGuide = NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
+            "recommendation.", "Includes a chapter guide"
+        )
+        let work = app.buttons.matching(availableGuide).firstMatch
         XCTAssertTrue(work.waitForExistence(timeout: 18))
         work.tap()
+        let title = app.staticTexts["recommendations.detail.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        let bookTitle = title.label
+        XCTAssertFalse(bookTitle.isEmpty)
         tap(app.buttons["recommendations.detail.chapters"])
         func guidePage(_ number: Int) -> XCUIElement {
             app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "\(number)/[0-9]+")).firstMatch
         }
         let first = guidePage(1)
         XCTAssertTrue(first.waitForExistence(timeout: 18))
+        let achievement = app.buttons["achievement.celebration.continue"].firstMatch
+        if achievement.waitForExistence(timeout: 5) { achievement.tap() }
         capture("Guide-first")
         app.swipeLeft()
         XCTAssertTrue(guidePage(2).waitForExistence(timeout: 8))
@@ -72,7 +115,7 @@ final class LibraryReaderJourneyTests: XCTestCase {
         let chapter = app.staticTexts["reader.chapterTitle"].firstMatch
         XCTAssertTrue(chapter.waitForExistence(timeout: 8))
         XCTAssertLessThan(web.frame.width, web.frame.height)
-        capture("Reader-start")
+        try waitForVisibleBody("Reader-start")
         let forward = web.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5))
         let initialTitle = chapter.label
         for turn in 1...3 {
@@ -81,15 +124,11 @@ final class LibraryReaderJourneyTests: XCTestCase {
             let changed = NSPredicate(format: "label != %@ AND label != ''", previous)
             let advanced = XCTNSPredicateExpectation(predicate: changed, object: chapter)
             XCTAssertEqual(XCTWaiter.wait(for: [advanced], timeout: 8), .completed)
-            capture("Reader-turn-\(turn)")
-            let pixels = try chapterBodySample()
-            let light = try XCTUnwrap(pixels.max())
-            let dark = try XCTUnwrap(pixels.min())
-            XCTAssertGreaterThan(Int(light) - Int(dark), 24)
+            try waitForVisibleBody("Reader-turn-\(turn)")
         }
         for _ in 1...3 { web.swipeRight() }
         XCTAssertEqual(chapter.label, initialTitle)
-        capture("Reader-return")
+        try waitForVisibleBody("Reader-return")
         app.terminate()
         app.launch()
         let consent = app.buttons["ai.consent.decline"]
@@ -97,8 +136,9 @@ final class LibraryReaderJourneyTests: XCTestCase {
         if !app.buttons["library.import"].waitForExistence(timeout: 4) {
             tap(app.buttons["Library"].firstMatch)
         }
+        // The catalog and the saved guide can capitalize the same title differently.
         let card = app.buttons.matching(identifier: "library.book.card")
-            .matching(NSPredicate(format: "label CONTAINS %@", "Structure and Interpretation")).firstMatch
+            .matching(NSPredicate(format: "label CONTAINS[c] %@", bookTitle)).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: 12))
         XCTAssertTrue(card.isHittable)
         let cards = app.buttons.matching(identifier: "library.book.card")
@@ -111,6 +151,13 @@ final class LibraryReaderJourneyTests: XCTestCase {
         cover.name = "Saved-cover"
         cover.lifetime = .keepAlways
         add(cover)
+
+        tap(card)
+        tap(app.buttons["ai.summary.start_reading"])
+        XCTAssertTrue(web.waitForExistence(timeout: 15))
+        XCTAssertTrue(chapter.waitForExistence(timeout: 8))
+        XCTAssertFalse(chapter.label.isEmpty)
+        try waitForVisibleBody("Reopened-guide")
     }
 
     func testSearchAuthorNoMatchesAndReset() {
@@ -124,6 +171,21 @@ final class LibraryReaderJourneyTests: XCTestCase {
         XCTAssertFalse(sample.exists)
         tap(app.buttons["Clear search and filters"])
         XCTAssertTrue(sample.waitForExistence(timeout: 4))
+    }
+
+    func testLibraryTitleAndImportShareRowAboveSearch() {
+        let title = app.staticTexts["library.title"]
+        let add = app.buttons["library.import"]
+        let search = app.textFields["Search books or authors"]
+        XCTAssertTrue(title.waitForExistence(timeout: 8))
+        XCTAssertTrue(add.isHittable)
+        XCTAssertEqual(title.label, "Library")
+        XCTAssertGreaterThanOrEqual(add.frame.height, 44)
+        XCTAssertGreaterThanOrEqual(add.frame.width, 44)
+        XCTAssertGreaterThan(title.frame.width, 90)
+        XCTAssertLessThan(title.frame.maxX, add.frame.minX)
+        XCTAssertEqual(title.frame.midY, add.frame.midY, accuracy: 3)
+        XCTAssertLessThanOrEqual(add.frame.maxY, search.frame.minY)
     }
 
     func testImportSheetAdvertisesEPUBAndCancels() {
@@ -688,9 +750,9 @@ final class LibraryReaderJourneyTests: XCTestCase {
         if decline.waitForExistence(timeout: 3) { decline.tap() }
         openSampleMenu()
         tap(app.buttons["Highlights & Notes"])
-        let noteText = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", String(note))).firstMatch
-        XCTAssertTrue(noteText.waitForExistence(timeout: 6))
-        let row = app.cells.containing(.staticText, identifier: noteText.label).firstMatch
+        // SwiftUI can expose the note as a button or static text depending on the OS.
+        let row = app.cells.containing(NSPredicate(format: "label == %@", String(note))).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 6))
         tap(row.buttons["Share Note"])
         XCTAssertTrue(app.navigationBars["Share Preview"].waitForExistence(timeout: 10))
         tap(app.buttons["Share Image"])

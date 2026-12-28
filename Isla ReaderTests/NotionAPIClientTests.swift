@@ -19,7 +19,7 @@ struct NotionAPIClientTests {
             ])
         ]
 
-        let session = makeMockSession()
+        let transport = makeMockTransport()
         let requestCapture = RequestCapture()
         MockURLProtocol.removeAllHandlers()
         defer { MockURLProtocol.removeAllHandlers() }
@@ -38,7 +38,7 @@ struct NotionAPIClientTests {
         }
 
         let client = NotionAPIClient(
-            session: session,
+            transport: transport,
             tokenProvider: StubTokenProvider(token: "test_token"),
             notificationCenter: NotificationCenter()
         )
@@ -78,7 +78,7 @@ struct NotionAPIClientTests {
             ])
         ]]
 
-        let session = makeMockSession()
+        let transport = makeMockTransport()
         let requestCapture = RequestCapture()
         MockURLProtocol.removeAllHandlers()
         defer { MockURLProtocol.removeAllHandlers() }
@@ -97,7 +97,7 @@ struct NotionAPIClientTests {
         }
 
         let client = NotionAPIClient(
-            session: session,
+            transport: transport,
             tokenProvider: StubTokenProvider(token: "test_token"),
             notificationCenter: NotificationCenter()
         )
@@ -143,7 +143,7 @@ struct NotionAPIClientTests {
                 return (HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, Data("{}".utf8))
             }
         }
-        let client = NotionAPIClient(session: makeMockSession(), tokenProvider: StubTokenProvider(token: "test_token"))
+        let client = NotionAPIClient(transport: makeMockTransport(), tokenProvider: StubTokenProvider(token: "test_token"))
         let note = BlockBuilder.calloutBlock(content: "My note")
         let richText = try #require(note["callout"]?.objectValue?["rich_text"])
         _ = try await client.appendBlockChildren(blockId: "page", children: [note], after: "quote")
@@ -162,7 +162,7 @@ struct NotionAPIClientTests {
     @Test
     func listBlockChildrenBuildsExpectedQueryParameters() async throws {
         let blockID = "page_123"
-        let session = makeMockSession()
+        let transport = makeMockTransport()
         let requestCapture = RequestCapture()
         MockURLProtocol.removeAllHandlers()
         defer { MockURLProtocol.removeAllHandlers() }
@@ -181,7 +181,7 @@ struct NotionAPIClientTests {
         }
 
         let client = NotionAPIClient(
-            session: session,
+            transport: transport,
             tokenProvider: StubTokenProvider(token: "test_token"),
             notificationCenter: NotificationCenter()
         )
@@ -197,7 +197,7 @@ struct NotionAPIClientTests {
     @Test
     func archiveBlockBuildsPatchRequest() async throws {
         let blockID = "block_to_archive"
-        let session = makeMockSession()
+        let transport = makeMockTransport()
         let requestCapture = RequestCapture()
         MockURLProtocol.removeAllHandlers()
         defer { MockURLProtocol.removeAllHandlers() }
@@ -215,7 +215,7 @@ struct NotionAPIClientTests {
         }
 
         let client = NotionAPIClient(
-            session: session,
+            transport: transport,
             tokenProvider: StubTokenProvider(token: "test_token"),
             notificationCenter: NotificationCenter()
         )
@@ -232,10 +232,10 @@ struct NotionAPIClientTests {
 }
 
 private extension NotionAPIClientTests {
-    func makeMockSession() -> URLSession {
+    func makeMockTransport() -> PrivateTransport {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [MockURLProtocol.self]
-        return URLSession(configuration: configuration)
+        return PrivateTransport(configuration: configuration)
     }
 
     func extractBodyData(from request: URLRequest) -> Data? {

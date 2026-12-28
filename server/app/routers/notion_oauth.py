@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import re
 from threading import Lock
 from time import monotonic
@@ -59,6 +60,10 @@ class EphemeralSessionCache:
             self._evict_expired(monotonic())
             self._store[session_id] = (expires_at, dict(payload))
 
+    def discard(self, session_id: str) -> None:
+        with self._lock:
+            self._store.pop(session_id, None)
+
     def pop(self, session_id: str) -> Optional[Dict[str, Any]]:
         now = monotonic()
         with self._lock:
@@ -96,6 +101,14 @@ class StateReplayGuard:
             if state in self._seen:
                 raise ValueError("state_replayed")
             self._seen[state] = now
+
+    def schedule_expiry(self, state: str) -> None:
+        asyncio.get_running_loop().call_later(self._ttl_seconds, self._discard, state)
+
+    def _discard(self, state: str) -> None:
+        with self._lock:
+            if self._seen.get(state, 0) <= monotonic() - self._ttl_seconds:
+                self._seen.pop(state, None)
 
     def clear(self) -> None:
         with self._lock:
@@ -177,6 +190,7 @@ async def notion_oauth_callback(
 ) -> RedirectResponse:
     try:
         verified_state = _validate_state_or_raise(state)
+        _STATE_GUARD.schedule_expiry(verified_state)
     except ValueError as exc:
         logger.warning("Notion callback rejected: invalid state reason=%s", str(exc))
         return _redirect_error("Invalid OAuth state")
@@ -200,7 +214,7 @@ async def notion_oauth_callback(
             token_url=settings.notion_token_url,
         )
     except httpx.RequestError as exc:
-        logger.error("Notion token request failed (network): %s", exc)
+        logger.error("Notion token request failed (%s)", type(exc).__name__)
         return _redirect_error("Failed to reach Notion API", verified_state)
 
     response_body: Dict[str, Any]
@@ -210,17 +224,8 @@ async def notion_oauth_callback(
         response_body = {}
 
     if notion_resp.status_code >= 400:
-        error_msg = (
-            str(response_body.get("error_description") or response_body.get("message") or response_body.get("error"))
-            if response_body
-            else f"HTTP {notion_resp.status_code}"
-        )
-        logger.warning(
-            "Notion token exchange failed status=%s error=%s",
-            notion_resp.status_code,
-            error_msg,
-        )
-        return _redirect_error(f"Notion OAuth failed: {error_msg}", verified_state)
+        logger.warning("Notion token exchange failed status=%s", notion_resp.status_code)
+        return _redirect_error("Notion OAuth failed", verified_state)
 
     if not isinstance(response_body, dict):
         logger.error("Notion token response had unexpected payload type=%s", type(response_body).__name__)
@@ -232,14 +237,13 @@ async def notion_oauth_callback(
         return _redirect_error("Notion response missing access_token", verified_state)
 
     session_id = str(uuid4())
-    _SESSION_CACHE.set(session_id, response_body, SESSION_TTL_SECONDS)
-    logger.info(
-        "Notion OAuth callback succeeded workspace_id=%s workspace_name=%s bot_id=%s session_ttl=%ss",
-        response_body.get("workspace_id"),
-        response_body.get("workspace_name"),
-        response_body.get("bot_id"),
-        SESSION_TTL_SECONDS,
-    )
+    # The app does not need the owner's personal profile, email or user ID.
+    fields = ("access_token", "workspace_id", "workspace_name", "workspace_icon", "bot_id")
+    handoff = {key: response_body[key] for key in fields if key in response_body}
+    _SESSION_CACHE.set(session_id, handoff, SESSION_TTL_SECONDS)
+    # Expire idle sessions too, including when the app never resumes.
+    asyncio.get_running_loop().call_later(SESSION_TTL_SECONDS, _SESSION_CACHE.discard, session_id)
+    logger.info("Notion authorization handoff created")
 
     redirect_url = _build_app_redirect("finish", session=session_id, state=verified_state)
     return RedirectResponse(

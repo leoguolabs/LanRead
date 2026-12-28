@@ -21,16 +21,14 @@ struct CacheUsage {
 final class CacheCleanupService {
     static let shared = CacheCleanupService()
     
-    private let fileManager: FileManager
     private let skimmingService: SkimmingModeService
     
-    init(fileManager: FileManager = .default, skimmingService: SkimmingModeService = .shared) {
-        self.fileManager = fileManager
+    init(skimmingService: SkimmingModeService = .shared) {
         self.skimmingService = skimmingService
     }
     
     func currentUsage(context: NSManagedObjectContext) async -> CacheUsage {
-        let directoryBytes = cacheDirectorySize()
+        let directoryBytes = Int64(URLCache.shared.currentDiskUsage)
         let coreDataBreakdown = await coreDataUsage(context: context)
         
         return CacheUsage(
@@ -43,10 +41,13 @@ final class CacheCleanupService {
     func clearCaches(context: NSManagedObjectContext) async throws -> CacheUsage {
         DebugLogger.info("CacheCleanupService: 开始清理缓存")
         
-        let directoryFreed = try removeCacheDirectoryContents()
-        DebugLogger.info("CacheCleanupService: 已删除缓存目录文件 \(directoryFreed) bytes")
+        // System caches include open SQLite stores. Use their APIs and
+        // never unlink the contents of the entire Library/Caches directory.
         URLCache.shared.removeAllCachedResponses()
-        
+        RecommendationCatalog.discardLegacyBrowseCache()
+        EPubParser.clearMetadataCache()
+        await MainActor.run { ReaderWebView.clearRenderedHTML() }
+
         let clearedCoreData = try await clearCoreDataCaches(context: context)
         DebugLogger.info("CacheCleanupService: 清理了 Core Data 缓存 ai=\(clearedCoreData.aiBytes) bytes, skimming=\(clearedCoreData.skimmingBytes) bytes")
         
@@ -65,56 +66,6 @@ final class CacheCleanupService {
     }
     
     // MARK: - Private Helpers
-    
-    private func cacheDirectoryURL() -> URL? {
-        fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first
-    }
-    
-    private func cacheDirectorySize() -> Int64 {
-        guard let cacheURL = cacheDirectoryURL(),
-              let enumerator = fileManager.enumerator(
-                at: cacheURL,
-                includingPropertiesForKeys: [.totalFileAllocatedSizeKey, .fileAllocatedSizeKey],
-                options: [.skipsHiddenFiles]
-              ) else {
-            return 0
-        }
-        
-        var size: Int64 = 0
-        for case let fileURL as URL in enumerator {
-            if let values = try? fileURL.resourceValues(forKeys: [.isDirectoryKey, .totalFileAllocatedSizeKey, .fileAllocatedSizeKey]),
-               values.isDirectory == false {
-                if let total = values.totalFileAllocatedSize {
-                    size += Int64(total)
-                } else if let allocated = values.fileAllocatedSize {
-                    size += Int64(allocated)
-                }
-            }
-        }
-        
-        return size
-    }
-    
-    private func removeCacheDirectoryContents() throws -> Int64 {
-        let freedBytes = cacheDirectorySize()
-        guard let cacheURL = cacheDirectoryURL() else { return freedBytes }
-        
-        do {
-            let contents = try fileManager.contentsOfDirectory(at: cacheURL, includingPropertiesForKeys: nil)
-            for url in contents {
-                do {
-                    try fileManager.removeItem(at: url)
-                } catch {
-                    DebugLogger.warning("CacheCleanupService: 无法删除缓存文件 \(url.lastPathComponent) - \(error.localizedDescription)")
-                }
-            }
-        } catch {
-            DebugLogger.error("CacheCleanupService: 读取缓存目录失败 - \(error.localizedDescription)")
-            throw error
-        }
-        
-        return freedBytes
-    }
     
     private func coreDataUsage(context: NSManagedObjectContext) async -> (aiBytes: Int64, skimmingBytes: Int64) {
         await context.perform {

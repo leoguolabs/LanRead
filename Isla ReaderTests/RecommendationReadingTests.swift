@@ -8,6 +8,7 @@ private final class DiscoverFixture: URLProtocol {
     static let guide = Data(#"{"version":1,"workID":"OL1W","language":"en","title":"Test guide","edition":"First","summary":"Overview","keyPoints":["Point"],"chapters":[{"chapterTitle":"One","aiNarrative":"Chapter one"}]}"#.utf8)
     static let digest = SHA256.hash(data: guide).map { String(format: "%02x", $0) }.joined()
     static let card = #"{"id":"OL1W","title":"Test guide","authors":["Author"],"topics":[],"readers":2,"recommendations":1,"hasSiteCover":true,"guides":{"en":"\#(digest)"}}"#
+    static let hiddenCard = card.replacingOccurrences(of: "OL1W", with: "OL893414W")
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -23,7 +24,13 @@ private final class DiscoverFixture: URLProtocol {
                 context.fill(CGRect(x: 0, y: 0, width: 20, height: 30))
             }
         case "/discover/api/v1/books":
-            data = Data(#"{"books":[\#(Self.card)],"featured":[],"total":1,"nextOffset":null}"#.utf8)
+            data = Data(#"{"books":[\#(Self.card),\#(Self.hiddenCard)],"featured":[\#(Self.hiddenCard),\#(Self.card)],"total":2,"nextOffset":null}"#.utf8)
+        case "/discover/data/books.json":
+            data = Data("[\(Self.hiddenCard),\(Self.card)]".utf8)
+        case "/discover/data/guides.json":
+            data = Data(#"{"OL893414W":{"ja":"\#(Self.digest)"},"OL1W":{"en":"\#(Self.digest)"}}"#.utf8)
+        case "/discover/data/catalog.json", "/discover/data/covers.json":
+            data = Data("{}".utf8)
         case "/discover/api/v1/books/OL1W":
             data = Data(#"{"book":\#(Self.card),"context":null,"excerpts":[[123,"reader","2026-01-01","text"]],"sameDiscussion":false,"suggestions":[],"related":[]}"#.utf8)
         case "/discover/api/v1/guides/" + Self.digest:
@@ -40,6 +47,105 @@ private final class DiscoverFixture: URLProtocol {
 }
 
 struct RecommendationReadingTests {
+    @Test
+    func adFreeGuideCreditsFollowTheDownloadedEdition() throws {
+        let previous = try #require(FreeGuidePolicy.shared)
+        for (workID, oldSource) in previous.works {
+            let current = try #require(FreeGuidePolicy.credits(for: workID, summary: nil))
+            let newSource = try #require(current.works[workID])
+            #expect(newSource.license == "CC BY-SA 4.0")
+            #expect(current.messages.keys.sorted() == previous.messages.keys.sorted())
+            for source in [newSource, oldSource] {
+                let summary = "Overview\n\nCredit\n\(source.sourceURL.absoluteString)"
+                let credits = FreeGuidePolicy.credits(for: workID, summary: summary)
+                #expect(credits?.works[workID]?.sourceURL == source.sourceURL)
+                #expect(FreeGuidePolicy.overview(summary, workID: workID) == "Overview")
+            }
+            let unmatched = "Overview\n\nCredit from another edition"
+            #expect(FreeGuidePolicy.credits(for: workID, summary: unmatched) == nil)
+            #expect(FreeGuidePolicy.overview(unmatched, workID: workID) == unmatched)
+        }
+    }
+
+    @Test
+    func restrictedBooksRemainDiscoverableButDoNotCountAsReadyOrFeatured() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [DiscoverFixture.self]
+        let api = RecommendationAPI(site: URL(string: "https://example.test/discover/")!,
+                                    session: URLSession(configuration: configuration))
+        defer { api.session.invalidateAndCancel() }
+
+        let all = try await api.page(search: "", readyOnly: false, offset: 0)
+        #expect(all.total == 2 && all.books.count == 2)
+        #expect(all.featured.map(\.id) == ["OL1W"])
+        let hidden = try #require(all.books.first { $0.id == "OL893414W" })
+        #expect(hidden.hasSiteCover && hidden.guides.isEmpty)
+        #expect(GuideSelection.resolve(hidden.guides, preferred: "en") == nil)
+        let search = try await api.page(search: "Test", readyOnly: false, offset: 0)
+        #expect(search.total == 2 && search.books.first?.guides.isEmpty == true)
+        for query in ["", "Test"] {
+            let ready = try await api.page(search: query, readyOnly: true, offset: 0)
+            #expect(ready.books.map(\.id) == ["OL1W"])
+            #expect(ready.total == 1 && ready.nextOffset == nil)
+        }
+    }
+
+    @Test @MainActor
+    func restrictedDownloadsStayPrivateWithoutDeletingReadingDataOrAffectingImports() async throws {
+        let store = PersistenceController(inMemory: true)
+        let context = store.container.viewContext
+        let book = Book(context: context)
+        let item = LibraryItem(context: context)
+        item.book = book
+        let visible = GuideRestrictions.visibleLibraryItems
+        #expect(GuideRestrictions.hiddenWorkIDs.count == 21)
+        for work in GuideRestrictions.hiddenWorkIDs {
+            for language in AppLanguage.allCases where language != .system {
+                book.id = RecommendationCatalog.libraryID(workID: work, language: language.rawValue)
+                book.fileFormat = PublishedReadingGuide.fileFormat
+                #expect(GuideRestrictions.isHidden(book))
+                #expect(!visible.evaluate(with: item))
+                book.fileFormat = "epub"
+                #expect(!GuideRestrictions.isHidden(book))
+                #expect(visible.evaluate(with: item))
+            }
+        }
+
+        let card = try JSONDecoder().decode(RecommendedBook.self, from: Data(DiscoverFixture.hiddenCard.utf8))
+        let selection = GuideSelection(language: "en", digest: DiscoverFixture.digest)
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent("guide.json")
+        let json = String(decoding: DiscoverFixture.guide, as: UTF8.self).replacingOccurrences(of: "OL1W", with: card.id)
+        try Data(json.utf8).write(to: file)
+        book.fileFormat = PublishedReadingGuide.fileFormat
+        book.id = RecommendationCatalog.libraryID(workID: card.id, language: selection.language)
+        book.checksum = selection.digest
+        book.filePath = file.lastPathComponent
+        book.aiSummary = "Previously saved summary"
+        book.aiSummaryGeneratedAt = Date()
+        book.metadata = #"[{"title":"Chapter","content":"Saved text","order":"0"}]"#
+        book.skimmingSummaries = #"{"0":{"chapterTitle":"One","aiNarrative":"Chapter one"}}"#
+        let progress = ReadingProgress(context: context)
+        progress.book = book
+        progress.currentPage = 5
+        let note = Highlight(context: context)
+        note.book = book
+        note.note = "Private note"
+        #expect(ReadingReminderCoordinator.mostRecentlyReadBook(in: [progress]) == nil)
+        #expect(AISummaryService.shared.cachedSummary(for: book) == nil)
+        #expect(SkimmingModeService.shared.publishedSummaries(for: book).isEmpty)
+        #expect(throws: URLError.self) { try SkimmingModeService.shared.chapters(from: book) }
+        #expect(throws: URLError.self) { try PublishedReadingGuide.read(from: file) }
+        await #expect(throws: URLError(.resourceUnavailable)) {
+            try await RecommendationCatalog.open(card, selection: selection, in: context, booksDirectory: directory)
+        }
+        #expect(progress.currentPage == 5 && note.note == "Private note")
+        #expect(!book.isDeleted && !item.isDeleted && book.aiSummary != nil)
+        #expect(try Data(contentsOf: file) == Data(json.utf8))
+    }
+
     @Test @MainActor
     func permanentlyFreeGuidesSkipAdsBeforeLoadingSavedFiles() throws {
         let policy = try #require(FreeGuidePolicy.shared)

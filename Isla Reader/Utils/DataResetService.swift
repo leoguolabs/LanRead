@@ -35,6 +35,15 @@ final class DataResetService {
     func wipeAllData(context: NSManagedObjectContext) async throws -> DataResetResult {
         DebugLogger.info("DataResetService: 开始清除所有数据")
         
+        // Invalidate authorizations before starting destructive file and database work.
+        try await MainActor.run {
+            try NotionSessionManager.shared.disconnectAndClearSession()
+            AIConsentManager.shared.reset()
+            UsageMetricsReporter.shared.setEnabled(false)
+            AdPrivacy.shared.reset()
+            DiscussionPreferences.shared.reset()
+        }
+        await SecureAPIKeyService.shared.cache.clear()
         let bookIds = await fetchBookIds(context: context)
         let initialCacheUsage = await cacheCleanupService.currentUsage(context: context)
         

@@ -6,7 +6,6 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
-from pathlib import Path
 from subprocess import run
 import sys
 from threading import Barrier, Thread
@@ -307,7 +306,7 @@ def test_book_profile_keeps_first_publication_separate_from_the_catalog_edition(
         assert "About the book" in html
 
 
-@pytest.mark.parametrize("material", ["epub", "toc", "title", "unknown"])
+@pytest.mark.parametrize("material", ["epub", "json", "toc", "title", "unknown"])
 def test_generate_through_local_model_then_read_published_chapters(tmp_path, material):
     source = tmp_path / "edition.epub"
     with ZipFile(source, "w") as z:
@@ -325,16 +324,14 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
             req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             prompt = req["messages"][1]["content"]
             calls.append(prompt)
-            if prompt.startswith("Identify this exact edition"):
-                reply = {"unavailable": True} if material == "unknown" else {"chapters": ["Morning", "Evening"]}
-            elif prompt.startswith("Return aiNarrative"):
-                reply = dict(sample["chapters"][0], aiNarrative=(
-                    f"Draft {len(calls)} opens the chapter.\n\n"
-                    "The next paragraph develops its central idea.\n\n"
-                    "The final paragraph considers what follows."
-                ))
-            else:
-                reply = {"summary": "A quick guide.", "keyPoints": ["First light, then night."]}
+            assert prompt.startswith("Return aiNarrative")
+            reply = dict(sample["chapters"][0], aiNarrative=(
+                f"Draft {len(calls)} opens the chapter.\n\n"
+                "The next paragraph develops its central idea.\n\n"
+                "The final paragraph considers what follows."
+            ))
+            if material == "unknown":
+                reply = {"unavailable": True}
             body = json.dumps({"choices": [{"message": {"content": json.dumps(reply)}}]}).encode()
             self.send_response(200)
             self.end_headers()
@@ -347,13 +344,30 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     draft = tmp_path / "draft.json"
-    toc = tmp_path / "contents.json"
-    toc.write_text('["Morning","Evening"]')
+    overview = tmp_path / "overview.json"
+    overview.write_text(json.dumps({
+        "summary": "A quick guide.", "keyPoints": ["First light, then night."],
+        "attribution": "Test edition", "sourceURL": "https://example.org/guide"
+    }))
+    if material != "epub":
+        source = tmp_path / "chapters.json"
+        entries = [{"title": "Morning", "text": "Sunrise"}, {"title": "Evening", "text": "Sunset"}]
+        if material == "toc":
+            entries = [{"title": entry["title"], "text": ""} for entry in entries]
+        elif material == "title":
+            entries = []
+        source.write_text(json.dumps({"chapters": entries}))
     args = SimpleNamespace(endpoint=f"http://127.0.0.1:{server.server_port}/v1", language="en",
-        model="contract-test", chunk_chars=10000, source=source if material == "epub" else None,
-        toc=toc if material == "toc" else None, title=None, work="OL88800W",
+        model="contract-test", chunk_chars=10000, source=source,
+        overview=overview, title=None, work="OL88800W",
         edition="Test edition", output=draft, timeout=5)
     try:
+        if material in {"title", "toc"}:
+            # A title or table of contents alone is no longer a valid source.
+            with pytest.raises(ValueError):
+                guide.generate(args)
+            assert calls == [] and not draft.exists()
+            return
         if material == "unknown":
             with pytest.raises(ValueError, match="could not identify"):
                 guide.generate(args)
@@ -366,19 +380,17 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
     if material == "unknown":
         assert len(calls) == 1 and not draft.exists()
         return
-    assert len(calls) == (4 if material == "title" else 3)
-    if material == "epub":
-        assert "Sunrise" in calls[0] and "Sunset" not in calls[0]
-        assert "Sunset" in calls[1] and "Sunrise" not in calls[1]
-    else:
-        assert not any("Sunrise" in call or "Sunset" in call for call in calls)
+    assert len(calls) == 2
+    assert "Sunrise" in calls[0] and "Sunset" not in calls[0]
+    assert "Sunset" in calls[1] and "Sunrise" not in calls[1]
     root = tmp_path / "site"
     (root / "data").mkdir(parents=True)
     (root / "data/books.json").write_text('[{"id":"OL88800W"}]')
     digest = run([sys.executable, str(TOOLS / "guide.py"), "publish", str(draft), "--site", str(root)],
                  text=True, capture_output=True, check=True).stdout.strip()
     published = json.loads((root / "data/guides" / (digest + ".json")).read_bytes())
-    assert published["basis"] == {"epub":"source", "toc":"contents", "title":"model"}[material]
+    assert published["summary"] == "A quick guide.\n\nTest edition https://example.org/guide"
+    assert published["keyPoints"] == ["First light, then night."]
     assert [c["chapterTitle"] for c in published["chapters"]] == ["Morning", "Evening"]
     assert not any(s in json.dumps(published) for s in ("Sunrise", "Sunset"))
     assert json.loads((root / "data/guides.json").read_bytes())["OL88800W"]["en"] == digest

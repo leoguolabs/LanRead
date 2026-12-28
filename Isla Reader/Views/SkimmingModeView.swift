@@ -106,7 +106,7 @@ struct SkimmingModeView: View {
             }
             .onChange(of: appSettings.adsEnabled(for: book)) { enabled in
                 if enabled {
-                    updateInterstitialReadinessIfNeeded(for: currentChapterIndex)
+                    restoreAdProgressState()
                     return
                 }
                 pendingInterstitialBeforeNextChapter = false
@@ -258,9 +258,7 @@ struct SkimmingModeView: View {
         .onChange(of: currentChapterIndex) { newValue in
             guard isActive else { return }
             guard chapters.indices.contains(newValue) else { return }
-            service.storeLastVisitedChapterIndex(newValue, for: book)
-            preloadSummaries(from: newValue)
-            reportSkimmingChapterOpenMetric(for: newValue)
+            activateCurrentChapterIfReady()
             attemptPendingInterstitialAfterChapterSettled(reason: "chapter_index_changed")
         }
         .onChange(of: isCurrentChapterLoading) { newValue in
@@ -280,7 +278,7 @@ struct SkimmingModeView: View {
         return GuideRights(copy: BooklistCopy(language: appSettings.language),
                            title: book.displayTitle, author: book.author,
                            workID: guideWorkID ?? FreeGuidePolicy.workID(for: book), language: book.language,
-                           read: String(index + 1), chapterTitle: chapters[index].title)
+                           read: String(index + 1), chapterTitle: chapters[index].title, summary: book.aiSummary)
     }
 
     private var bottomProgress: some View {
@@ -439,6 +437,11 @@ struct SkimmingModeView: View {
         if chapterSummaries[index] != nil || loadingChapterIndices.contains(index) {
             return
         }
+        if book.fileFormat != PublishedReadingGuide.fileFormat,
+           let reason = AIConsentManager.shared.accessError {
+            chapterErrors[index] = reason.localizedDescription
+            return
+        }
         loadingChapterIndices.insert(index)
         chapterErrors[index] = nil
         let chapter = chapters[index]
@@ -448,6 +451,9 @@ struct SkimmingModeView: View {
                 await MainActor.run {
                     self.chapterSummaries[index] = summary
                     self.loadingChapterIndices.remove(index)
+                    if isActive && currentChapterIndex == index {
+                        startReadingVisibleChapter()
+                    }
                     incrementSkimmingUsageAndPrepareAdIfNeeded(for: index)
                 }
             } catch {
@@ -524,7 +530,7 @@ struct SkimmingModeView: View {
     
     @MainActor
     private func incrementSkimmingUsageAndPrepareAdIfNeeded(for chapterIndex: Int) {
-        guard !FreeGuidePolicy.isPermanentlyFree(book) else { return }
+        guard appSettings.adsEnabled(for: book) else { return }
         skimmingAIRequestCount += 1
         DebugLogger.info("SkimmingModeView: 略读AI调用计数 = \(skimmingAIRequestCount)")
         persistAdProgressState()
@@ -533,7 +539,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func incrementForwardChapterSwipeCountAndPrepareAdIfNeeded(for chapterIndex: Int) {
-        guard !FreeGuidePolicy.isPermanentlyFree(book) else { return }
+        guard appSettings.adsEnabled(for: book) else { return }
         forwardChapterSwipeCount += 1
         DebugLogger.info("SkimmingModeView: 前进滑动章节计数 = \(forwardChapterSwipeCount)")
         persistAdProgressState()
@@ -549,7 +555,7 @@ struct SkimmingModeView: View {
         let completedTriggerCount = min(skimmingAIRequestCount / 3, forwardChapterSwipeCount / 3)
         guard completedTriggerCount > interstitialPresentedCount else { return }
         pendingInterstitialBeforeNextChapter = true
-        RewardedInterstitialAdManager.shared.loadAd()
+        ReadingInterstitialManager.shared.loadAd()
         DebugLogger.info(
             "SkimmingModeView: 满足插屏阈值，准备在下一次进入新章节前展示。AI计数=\(skimmingAIRequestCount), 滑动计数=\(forwardChapterSwipeCount), 已展示=\(interstitialPresentedCount)"
         )
@@ -574,14 +580,14 @@ struct SkimmingModeView: View {
             guard pendingInterstitialTargetChapterIndex == currentChapterIndex else { return }
             guard !isCurrentChapterLoading else { return }
 
-            let result = RewardedInterstitialAdManager.shared.presentFromTopControllerIfAvailable()
+            let result = ReadingInterstitialManager.shared.presentFromTopControllerIfAvailable()
             switch result {
             case .presented:
                 pendingInterstitialBeforeNextChapter = false
                 pendingInterstitialTargetChapterIndex = nil
                 interstitialPresentedCount += 1
                 persistAdProgressState()
-                DebugLogger.info("SkimmingModeView: 已在章节切换完成后展示奖励插屏广告 (reason=\(reason))")
+                DebugLogger.info("SkimmingModeView: 已在章节切换完成后展示插屏广告 (reason=\(reason))")
                 updateInterstitialReadinessIfNeeded(for: currentChapterIndex)
             case .skippedNotReady:
                 pendingInterstitialTargetChapterIndex = nil
@@ -599,7 +605,7 @@ struct SkimmingModeView: View {
         thirdNoticeShownTriggerCounts.insert(triggerCount)
         persistAdProgressState()
 
-        let availability = RewardedInterstitialAdManager.shared.availabilityStatus()
+        let availability = ReadingInterstitialManager.shared.availabilityStatus()
         switch availability {
         case .ready:
             showAdvanceNoticeIfEnabled("skimming.ad_notice.third_ready")
@@ -680,7 +686,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func restoreAdProgressState() {
-        guard !FreeGuidePolicy.isPermanentlyFree(book) else { return }
+        guard appSettings.adsEnabled(for: book) else { return }
         let adProgress = service.adProgress(for: book)
         skimmingAIRequestCount = adProgress.skimmingAIRequestCount
         forwardChapterSwipeCount = adProgress.forwardChapterSwipeCount
@@ -695,6 +701,7 @@ struct SkimmingModeView: View {
 
     @MainActor
     private func persistAdProgressState() {
+        guard appSettings.adsEnabled(for: book) else { return }
         let adProgress = SkimmingAdProgress(
             skimmingAIRequestCount: skimmingAIRequestCount,
             forwardChapterSwipeCount: forwardChapterSwipeCount,
@@ -737,12 +744,6 @@ struct SkimmingModeView: View {
         readingStartTime = nil
         isActivelyReading = false
         syncLiveActivityReadingProgressIfNeeded(reason: "skimming.pauseReadingSession")
-    }
-
-    private func resumeReadingSession() {
-        readingStartTime = Date()
-        isActivelyReading = true
-        syncLiveActivityReadingProgressIfNeeded(reason: "skimming.resumeReadingSession")
     }
 
     private func updateReadingTime(resetStartTime: Bool = false) {
@@ -802,8 +803,8 @@ struct SkimmingModeView: View {
         guard isActive else { return }
         switch phase {
         case .active:
-            if !isActivelyReading {
-                resumeReadingSession()
+            if !isActivelyReading && chapterSummaries[currentChapterIndex] != nil {
+                startReadingVisibleChapter()
             }
         case .inactive, .background:
             if isActivelyReading {
@@ -843,14 +844,10 @@ struct SkimmingModeView: View {
     }
 
     private func activateSkimmingMode() {
-        if !isActivelyReading {
-            startReadingSession()
-        }
-        startReadingHeartbeat()
         activateCurrentChapterIfReady()
         syncLiveActivityReadingProgressIfNeeded(reason: "skimming.activate")
         if appSettings.adsEnabled(for: book) {
-            RewardedInterstitialAdManager.shared.loadAd()
+            ReadingInterstitialManager.shared.loadAd()
         }
     }
 
@@ -864,7 +861,23 @@ struct SkimmingModeView: View {
     @MainActor
     private func activateCurrentChapterIfReady() {
         guard chapters.indices.contains(currentChapterIndex) else { return }
+        if chapterSummaries[currentChapterIndex] != nil {
+            startReadingVisibleChapter()
+        } else if isActivelyReading {
+            stopReadingHeartbeat()
+            pauseReadingSession()
+        }
         preloadSummaries(from: currentChapterIndex)
+    }
+
+    @MainActor
+    private func startReadingVisibleChapter() {
+        guard isActive, scenePhase == .active, chapterSummaries[currentChapterIndex] != nil else { return }
+        if !isActivelyReading {
+            startReadingSession()
+            startReadingHeartbeat()
+        }
+        service.storeLastVisitedChapterIndex(currentChapterIndex, for: book)
         reportSkimmingChapterOpenMetric(for: currentChapterIndex)
     }
 
@@ -962,7 +975,11 @@ private struct SkimmingChapterPage: View {
                 if isLoading {
                     loadingSection
                 } else if let error {
-                    chapterErrorView(error)
+                    if rights == nil && !AIConsentManager.shared.hasExplicitPermission() {
+                        OnlineAIAccessView(onContinue: onRequestSummary)
+                    } else {
+                        chapterErrorView(error)
+                    }
                 } else if let summary {
                     summarySections(summary)
                 } else {
@@ -970,6 +987,8 @@ private struct SkimmingChapterPage: View {
                 }
                 if let rights {
                     GuideRightsNotice(rights: rights)
+                } else if summary != nil {
+                    ReadingAdBanner(localOnly: true)
                 }
             }
             .padding(24)

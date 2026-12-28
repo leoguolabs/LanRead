@@ -39,6 +39,34 @@ final class SettingsProgressUITests: XCTestCase {
         XCTAssertTrue(element.exists && element.isHittable, "Expected a visible control: \(element)", file: file, line: line)
     }
 
+    #if targetEnvironment(simulator)
+    func testAdsAndAnalyticsSettingsShowReportEntryAndMetricsStartOff() throws {
+        func openChoices() {
+            openSettings()
+            let preferences = app.buttons["settings.privacy.choices"]
+            reveal(preferences)
+            preferences.tap()
+        }
+
+        openChoices()
+        XCTAssertFalse(app.switches["privacy.ads.toggle"].exists)
+        reveal(app.descendants(matching: .any)["privacy.ads.report"].firstMatch)
+        let metrics = app.switches["privacy.metrics.toggle"].firstMatch
+        reveal(metrics)
+        XCTAssertEqual(metrics.value as? String, "0")
+        let control = metrics.switches.firstMatch
+        control.tap()
+        XCTAssertEqual(metrics.value as? String, "1")
+        control.tap()
+        XCTAssertEqual(metrics.value as? String, "0")
+        app.terminate()
+        launch()
+        openChoices()
+        reveal(metrics)
+        XCTAssertEqual(metrics.value as? String, "0")
+    }
+    #endif
+
     func testVersionMatchesReleaseInSettingsAndAbout() throws {
         openSettings()
         let version = app.staticTexts["settings.version"]

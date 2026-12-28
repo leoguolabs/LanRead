@@ -128,9 +128,11 @@ struct RecommendationsView: View {
             nextOffset = nil
             total = 0
             offline = false
+            guard scenePhase != .background else { return }
             await refresh(debounce: !filtersForRequest.search.isEmpty)
         }
         .onChange(of: scenePhase) { phase in
+            if phase == .background { search = "" }
             if phase == .active { Task { await refresh() } }
         }
         .task(id: link) { await consumeLink() }
@@ -201,6 +203,7 @@ struct RecommendationsView: View {
                 .foregroundStyle(LanReadColors.ink)
                 .textInputAutocapitalization(.never).disableAutocorrection(true)
                 .focused($searchFocused).submitLabel(.search)
+                .privacySensitive()
                 .onSubmit { searchFocused = false }
                 .accessibilityAddTraits(.isSearchField)
                 .accessibilityIdentifier("recommendations.search")
@@ -477,7 +480,7 @@ struct RecommendationsView: View {
         } catch {
             guard !Task.isCancelled, requestID == token, filtersForRequest == filter else { return }
             offline = true
-            DebugLogger.warning("Discover catalog: \(error.localizedDescription)")
+            DebugLogger.warning("Discover catalog unavailable, code \((error as NSError).code)")
         }
     }
 }

@@ -5,12 +5,14 @@
 //  Created by 郭亮 on 2025/9/10.
 //
 
+import CoreData
 import SwiftUI
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @StateObject private var appSettings = AppSettings.shared
     @StateObject private var aiConsentManager = AIConsentManager.shared
+    @ObservedObject private var discussions = DiscussionPreferences.shared
     @EnvironmentObject private var notionSessionManager: NotionSessionManager
     @State private var showingAbout = false
     @State private var showingDataManagement = false
@@ -139,6 +141,23 @@ struct SettingsView: View {
                         }
                     }
 
+                    NavigationLink(destination: PrivacyChoicesView()) {
+                        settingsRowLabel(
+                            NSLocalizedString("privacy.choices.title", comment: ""),
+                            systemImage: "hand.raised"
+                        )
+                    }
+                    .accessibilityIdentifier("settings.privacy.choices")
+
+                    if !discussions.hidden.isEmpty {
+                        NavigationLink {
+                            HiddenDiscussionAuthorsView(preferences: discussions)
+                        } label: {
+                            settingsRowLabel(NSLocalizedString("discussion.hidden", comment: ""), systemImage: "person.slash")
+                        }
+                        .accessibilityIdentifier("settings.discussions.hidden")
+                    }
+
                     Button(action: { showingDataManagement = true }) {
                         settingsRowLabel(
                             NSLocalizedString("settings.data_management", comment: ""),
@@ -175,6 +194,13 @@ struct SettingsView: View {
                                 .font(.caption)
                                 .foregroundColor(LanReadColors.secondary)
                         }
+                    }
+
+                    Link(destination: URL(string: "mailto:\(GuideRights.email)?subject=LanRead%20AI%20feedback")!) {
+                        settingsRowLabel(
+                            NSLocalizedString("ai.feedback", comment: ""),
+                            systemImage: "flag"
+                        )
                     }
 
                     Link(destination: privacyPolicyURL) {
@@ -1276,65 +1302,12 @@ struct NotionAuthView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
-                Spacer()
-
-                NotionWorkspaceIconView(iconValue: notionSessionManager.workspaceIcon, size: 60)
-
-                VStack(spacing: 8) {
-                    Text(NSLocalizedString("notion.connect_to", comment: ""))
-                        .font(.title)
-                        .fontWeight(.bold)
-
-                    Text(NSLocalizedString("notion.auth.description", comment: ""))
-                        .font(.body)
-                        .foregroundColor(LanReadColors.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal)
+            ViewThatFits(in: .vertical) {
+                authorizationContent
+                ScrollView {
+                    authorizationContent
                 }
-
-                statusContent
-
-                Button(action: requestAuthorizationConsent) {
-                    HStack {
-                        Image(systemName: "key.fill")
-                        Text(authorizationButtonTitle)
-                    }
-                    .font(.headline)
-                    .foregroundColor(LanReadColors.paper)
-                    .frame(maxWidth: .infinity)
-                    .padding()
-                    .background(isAuthorizationButtonDisabled ? LanReadColors.secondary : LanReadColors.accent)
-                    .cornerRadius(12)
-                }
-                .disabled(isAuthorizationButtonDisabled)
-                .padding(.horizontal)
-
-                if notionSessionManager.isConnected {
-                    Button(role: .destructive, action: requestDisconnectConfirmation) {
-                        Text(NSLocalizedString("notion.connection.disconnect", comment: ""))
-                            .font(.subheadline)
-                    }
-                }
-
-                // 说明文本
-                VStack(spacing: 8) {
-                    Text(NSLocalizedString("notion.auth.privacy_notice", comment: ""))
-                        .font(.footnote)
-                        .foregroundColor(LanReadColors.secondary)
-                        .multilineTextAlignment(.center)
-
-                    Link(destination: privacyPolicyURL) {
-                        Text(NSLocalizedString("app.privacy_policy", comment: ""))
-                            .font(.footnote)
-                            .fontWeight(.semibold)
-                    }
-                }
-                .padding(.horizontal)
-
-                Spacer()
             }
-            .padding()
             .lanReadPage()
             .navigationTitle(NSLocalizedString("notion.sync.title", comment: ""))
             #if os(iOS)
@@ -1415,6 +1388,68 @@ struct NotionAuthView: View {
                 .interactiveDismissDisabled(isCreatingDatabase)
             }
         }
+    }
+
+    private var authorizationContent: some View {
+        VStack(spacing: 24) {
+            Spacer()
+
+            NotionWorkspaceIconView(iconValue: notionSessionManager.workspaceIcon, size: 60)
+
+            VStack(spacing: 8) {
+                Text(NSLocalizedString("notion.connect_to", comment: ""))
+                    .font(.title)
+                    .fontWeight(.bold)
+
+                Text(NSLocalizedString("notion.auth.description", comment: ""))
+                    .font(.body)
+                    .foregroundColor(LanReadColors.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
+            }
+
+            statusContent
+
+            Button(action: requestAuthorizationConsent) {
+                HStack {
+                    Image(systemName: "key.fill")
+                    Text(authorizationButtonTitle)
+                }
+                .font(.headline)
+                .foregroundColor(LanReadColors.paper)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .background(isAuthorizationButtonDisabled ? LanReadColors.secondary : LanReadColors.accent)
+                .cornerRadius(12)
+            }
+            .disabled(isAuthorizationButtonDisabled)
+            .padding(.horizontal)
+
+            if notionSessionManager.isConnected {
+                Button(role: .destructive, action: requestDisconnectConfirmation) {
+                    Text(NSLocalizedString("notion.connection.disconnect", comment: ""))
+                        .font(.subheadline)
+                }
+            }
+
+            // 说明文本
+            VStack(spacing: 8) {
+                Text(NSLocalizedString("notion.auth.privacy_notice", comment: ""))
+                    .font(.footnote)
+                    .foregroundColor(LanReadColors.secondary)
+                    .multilineTextAlignment(.center)
+
+                Link(destination: privacyPolicyURL) {
+                    Text(NSLocalizedString("app.privacy_policy", comment: ""))
+                        .font(.footnote)
+                        .fontWeight(.semibold)
+                }
+            }
+            .padding(.horizontal)
+
+            Spacer()
+        }
+        .padding()
     }
 
     @ViewBuilder
@@ -1769,4 +1804,23 @@ private struct NotionParentPagePickerView: View {
 #Preview {
     SettingsView()
         .environmentObject(NotionSessionManager.shared)
+}
+
+private struct HiddenDiscussionAuthorsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject var preferences: DiscussionPreferences
+
+    var body: some View {
+        List(preferences.hidden.sorted(), id: \.self) { author in
+            HStack {
+                Text(verbatim: author)
+                Spacer()
+                Button("discussion.restore") {
+                    preferences.show(author)
+                    if preferences.hidden.isEmpty { dismiss() }
+                }
+            }
+        }
+        .navigationTitle("discussion.hidden")
+    }
 }

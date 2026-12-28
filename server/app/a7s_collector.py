@@ -35,7 +35,8 @@ ASSET_PATH_RE = re.compile(
 )
 SKIP_PATH_RE = re.compile(
     r"^/(?:"
-    r"v1(?:/|$)|admin(?:/|$)|metrics(?:/|$)|health(?:/|$)|"
+    r"v[0-9]+(?:/|$)|admin(?:/|$)|metrics(?:/|$)|health(?:/|$)|notion(?:/|$)|"
+    r"(?:[a-z]{2}/)?privacy(?:/|$)|"
     r"discover/api(?:/|$)|discover/data(?:/|$)|discover/covers(?:/|$)|"
     r"api(?:/|$)|\.env(?:\.|$)|\.git(?:/|$)|"
     r"wp-login\.php|wp-admin(?:/|$)|xmlrpc\.php|phpmyadmin(?:/|$)"

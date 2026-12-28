@@ -11,9 +11,11 @@ struct GuideRights {
     let language: String?
     var read: String? = nil
     var chapterTitle: String? = nil
+    var summary: String? = nil
 
     var freeGuide: (source: FreeGuidePolicy.Source, notice: FreeGuidePolicy.Notice)? {
-        guard let workID, let policy = FreeGuidePolicy.shared, let source = policy.works[workID],
+        guard let workID, let policy = FreeGuidePolicy.credits(for: workID, summary: summary),
+              let source = policy.works[workID],
               let notice = policy.messages[language ?? copy.language.resolved().rawValue] ?? policy.messages["en"]
         else { return nil }
         return (source, notice)

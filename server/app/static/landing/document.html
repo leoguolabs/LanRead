@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/assets/document.css" />
   <script type="application/ld+json">{{ json_ld|safe }}</script>
   {% if analytics_tags %}{{ analytics_tags|safe }}{% endif %}
-  <script defer src="/assets/seo-beacon.js"></script>
+  {% if page != "privacy" %}<script defer src="/assets/seo-beacon.js"></script>{% endif %}
 </head>
 {% macro brand() -%}
   <a class="brand" href="{{ home_href }}" aria-label="LanRead · {{ nav.home }}"><img src="/assets/lanread-icon.png" width="26" height="26" alt="LanRead" />LanRead</a>
