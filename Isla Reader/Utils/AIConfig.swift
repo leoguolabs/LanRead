@@ -87,14 +87,11 @@ struct AIProviderDescriptor {
 }
 
 enum AIConfigError: LocalizedError, Equatable {
-    case adsRequired
     case permissionRequired
     case unavailable
 
     var errorDescription: String? {
         switch self {
-        case .adsRequired:
-            return LocalizationHelper.localizedString("ai.error.ads_required")
         case .permissionRequired:
             return NSLocalizedString("ai.error.permission_required", comment: "")
         case .unavailable:
@@ -170,8 +167,7 @@ final class AIConsentManager: ObservableObject {
             defaults.set(false, forKey: Keys.suppressLaunchPrompt)
         }
 
-        guard AdDisplayPolicy.accessToken(defaults: defaults) != nil,
-              !defaults.bool(forKey: Keys.suppressLaunchPrompt) else {
+        guard !defaults.bool(forKey: Keys.suppressLaunchPrompt) else {
             isLaunchConsentPresented = false
             return
         }
@@ -228,16 +224,12 @@ final class AIConsentManager: ObservableObject {
     }
 
     // Never use an ATT, analytics or Google consent result as an AI entitlement.
-    // Re-enabling ads issues a new grant, so pre-withdrawal requests stay invalid.
     var currentGrant: String? {
-        guard let support = AdDisplayPolicy.accessToken(defaults: defaults),
-              let sharing = dataSharingGrant else { return nil }
-        return "\(support).\(sharing)"
+        dataSharingGrant
     }
 
     var accessError: AIConfigError? {
-        if AdDisplayPolicy.accessToken(defaults: defaults) == nil { return .adsRequired }
-        return dataSharingGrant == nil ? .permissionRequired : nil
+        dataSharingGrant == nil ? .permissionRequired : nil
     }
 
     func requireOnlineAccess() throws -> String {

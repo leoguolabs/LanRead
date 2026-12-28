@@ -125,6 +125,9 @@ struct MainTabView: View {
             processPendingContinueReadingRequestIfNeeded(isSceneActive: isSceneActive)
             processPendingReminderTapIfNeeded(isSceneActive: isSceneActive)
             if isSceneActive {
+                if !aiConsentManager.isLaunchConsentPresented && !waitingForLaunchConsentDismissal {
+                    AdPrivacy.shared.resumeIfNeeded()
+                }
                 AdPrivacy.shared.updateTrackingStatus()
                 presentPendingRecommendationReader()
                 updatePromptCoordinator.checkForUpdateIfNeeded(trigger: .foreground)
@@ -137,7 +140,9 @@ struct MainTabView: View {
             hasTriggeredLaunchUpdateCheck = true
             aiConsentManager.presentLaunchConsentIfNeeded()
             waitingForLaunchConsentDismissal = aiConsentManager.isLaunchConsentPresented
-            if !waitingForLaunchConsentDismissal { AdPrivacy.shared.resumeIfNeeded() }
+            if !waitingForLaunchConsentDismissal && scenePhase == .active {
+                AdPrivacy.shared.resumeIfNeeded()
+            }
             processPendingContinueReadingRequestIfNeeded(isSceneActive: scenePhase == .active)
             presentPendingRecommendationReader()
             updatePromptCoordinator.checkForUpdateIfNeeded(trigger: .launch)

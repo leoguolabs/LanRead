@@ -3,7 +3,8 @@ import SwiftUI
 /// Never submit a pending passage just because the reader changed a preference.
 struct OnlineAIAccessView: View {
     let onContinue: () -> Void
-    @State private var showingSettings = false
+    @ObservedObject private var aiConsent = AIConsentManager.shared
+    @State private var showingConsent = false
     @State private var reason = AIConsentManager.shared.accessError
 
     var body: some View {
@@ -13,7 +14,7 @@ struct OnlineAIAccessView: View {
                     .foregroundStyle(LanReadColors.secondary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                Button("ai.access.settings") { showingSettings = true }
+                Button("ai.access.settings") { showingConsent = true }
                     .accessibilityIdentifier("ai.access.settings")
                     .buttonStyle(.bordered)
             } else {
@@ -26,17 +27,19 @@ struct OnlineAIAccessView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
-        .sheet(isPresented: $showingSettings, onDismiss: {
-            reason = AIConsentManager.shared.accessError
+        .sheet(isPresented: $showingConsent, onDismiss: {
+            reason = aiConsent.accessError
         }) {
-            NavigationStack {
-                PrivacyChoicesView()
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("common.done") { showingSettings = false }
-                        }
-                    }
-            }
+            AIPrivacyLaunchConsentSheet(
+                onAllow: { dontShowAgain, host in
+                    aiConsent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, host: host)
+                    showingConsent = false
+                },
+                onDecline: { dontShowAgain in
+                    aiConsent.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: dontShowAgain)
+                    showingConsent = false
+                }
+            )
         }
     }
 }
@@ -50,14 +53,9 @@ struct PrivacyChoicesView: View {
 
     var body: some View {
         List {
-            if settings.offersAds || privacy.choice || privacy.needsPrivacyOptions {
+            if settings.offersAds || privacy.needsPrivacyOptions {
                 Section {
                     if settings.offersAds {
-                        Toggle("privacy.ads.allow", isOn: Binding(
-                            get: { privacy.choice },
-                            set: { privacy.choose($0) }
-                        ))
-                        .accessibilityIdentifier("privacy.ads.toggle")
                         Text("privacy.ads.explanation")
                             .font(.subheadline)
                             .fixedSize(horizontal: false, vertical: true)
@@ -65,7 +63,7 @@ struct PrivacyChoicesView: View {
                             .foregroundStyle(LanReadColors.secondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    if privacy.choice && privacy.googleDeclined {
+                    if privacy.googleDeclined {
                         Text("privacy.ads.on_device").font(.footnote)
                             .accessibilityIdentifier("privacy.ads.on_device")
                     }
@@ -73,14 +71,14 @@ struct PrivacyChoicesView: View {
                         ProgressView("privacy.ads.checking")
                     }
                     if privacy.needsPrivacyOptions {
-                        Button("privacy.ads.options") { privacy.refresh(manageOptions: true, userInitiated: true) }
+                        Button("privacy.ads.options") { privacy.refresh(manageOptions: true) }
                             .disabled(privacy.isUpdating)
                             .accessibilityIdentifier("privacy.ads.options")
                     }
                     if privacy.paused {
                         Text("privacy.ads.paused").font(.footnote)
                         Button("ai.summary.error.retry") {
-                            privacy.refresh(manageOptions: privacy.needsPrivacyOptions, userInitiated: true)
+                            privacy.refresh(manageOptions: privacy.needsPrivacyOptions)
                         }
                     }
                     AdReportLink()
@@ -101,7 +99,6 @@ struct PrivacyChoicesView: View {
                     }
                 }
                 .accessibilityIdentifier("privacy.ai.manage")
-                .disabled(privacy.isUpdating)
             } header: {
                 Text("settings.ai_privacy.section")
             }
@@ -172,12 +169,11 @@ private struct AdReportLink: View {
 struct ReadingAdBanner: View {
     var placement: BannerAdPlacement?
     var localOnly = false
-    @ObservedObject private var privacy = AdPrivacy.shared
     @ObservedObject private var settings = AppSettings.shared
     @State private var showOptions = false
 
     var body: some View {
-        if settings.offersAds && privacy.choice && (!localOnly || !settings.areAdsEnabled) {
+        if settings.offersAds && (!localOnly || !settings.areAdsEnabled) {
             VStack(spacing: 6) {
                 if settings.areAdsEnabled, let adUnitID = AdMobAdUnitIDs.fixedBanner {
                     BannerAdView(adUnitID: adUnitID, placement: placement)

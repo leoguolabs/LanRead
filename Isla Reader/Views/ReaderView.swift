@@ -2499,7 +2499,7 @@ struct ReaderView: View {
 
     @ViewBuilder
     private var adBannerFooter: some View {
-        if appSettings.offersAds && AdPrivacy.shared.choice && !FreeGuidePolicy.isPermanentlyFree(book) {
+        if appSettings.offersAds && !FreeGuidePolicy.isPermanentlyFree(book) {
             Spacer(minLength: 0)
             adBannerSection
         }

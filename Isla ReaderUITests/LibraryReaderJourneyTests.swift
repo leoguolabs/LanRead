@@ -34,24 +34,19 @@ final class LibraryReaderJourneyTests: XCTestCase {
     }
 
     #if targetEnvironment(simulator)
-    func testOnlineGuideOpensSettingsWithoutEnablingAdsOrSendingText() throws {
+    func testOnlineGuidePromptsForAIConsentWithoutSendingText() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
         openSampleMenu()
         tap(app.buttons["Skimming Mode"])
         let openSettings = app.buttons["ai.access.settings"].firstMatch
         XCTAssertTrue(openSettings.waitForExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(
-            format: "label BEGINSWITH %@", "Online AI needs ads"
-        )).firstMatch.exists)
         let achievement = app.buttons["achievement.celebration.continue"]
         if achievement.exists { achievement.tap() }
         XCTAssertTrue(openSettings.isHittable)
         openSettings.tap()
-        let ads = app.switches["privacy.ads.toggle"].firstMatch
-        XCTAssertTrue(ads.waitForExistence(timeout: 5))
-        XCTAssertEqual(ads.value as? String, "0")
-        XCTAssertFalse(app.alerts.firstMatch.exists)
-        tap(app.buttons["Done"].firstMatch)
+        let decline = app.buttons["ai.consent.decline"].firstMatch
+        XCTAssertTrue(decline.waitForExistence(timeout: 5))
+        decline.tap()
         XCTAssertTrue(openSettings.waitForExistence(timeout: 5))
     }
     #endif

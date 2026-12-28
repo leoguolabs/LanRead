@@ -462,14 +462,14 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
     "local-first-privacy": {
         "en": {
             "title": "Local-First, Privacy-Focused EPUB Reader for iOS — LanRead",
-            "description": "You can read imported EPUBs offline. Book lists, covers, guides and update checks use the internet. In iOS app version 1.1.0, you choose separately whether to share text with AI, sync to Notion, allow ads or share usage statistics.",
+            "description": "You can read imported EPUBs offline. Book lists, covers, guides and update checks use the internet. In iOS app version 1.1.0, LanRead is ad-supported with ATT and regional privacy controls, while AI sharing, Notion sync and usage statistics are optional.",
             "kicker": "Privacy by Design",
             "heading": "A local-first EPUB reader where <em>your books stay yours</em>.",
             "lead": "Open a local EPUB without creating an account. In iOS app version 1.1.0, LanRead matches searches on your device and does not save the terms.",
             "highlights": [
                 {"tag": "LIBRARY", "title": "Read offline", "body": "LanRead stores imported EPUB files locally. If you allow AI sharing, it can send book details, text and questions to the provider. Notion sync can copy book details, reading progress, highlights and notes to the workspace you connect."},
                 {"tag": "NETWORK", "title": "See what uses the internet", "body": "Looking up the AI provider, checking for updates and loading book lists, covers or guides use the internet. Ads and usage reports also use the network."},
-                {"tag": "SHARING", "title": "Choose what to share", "body": "From iOS app version 1.1.0, non-personalized ads and usage statistics are separate choices in Settings. Older versions may contact ad and reporting services automatically."},
+                {"tag": "SHARING", "title": "Choose what to share", "body": "From iOS app version 1.1.0, LanRead is ad-supported by default with ATT and regional privacy controls, while usage statistics are optional and off by default in Settings."},
             ],
             "workflow": [
                 {"step": "01", "title": "Import directly from Files", "body": "Keep full ownership of your DRM-free EPUB collection on iPhone and iPad."},
@@ -484,14 +484,14 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
         },
         "zh": {
             "title": "本地优先、隐私保护的 iOS 开源 EPUB 阅读器 — LanRead 澜悦",
-            "description": "导入的 EPUB 可以离线阅读。加载书单、封面和导读，以及检查更新时需要联网。从 iOS 版 1.1.0 起，你可以分别决定是否向 AI 分享文本、同步到 Notion、允许广告或分享使用统计。",
+            "description": "导入的 EPUB 可以离线阅读。加载书单、封面和导读，以及检查更新时需要联网。从 iOS 版 1.1.0 起，澜阅默认通过广告支持免费使用并提供 ATT 与地区隐私选项，AI 文本分享、Notion 同步和使用统计均为可选项。",
             "kicker": "隐私优先设计",
             "heading": "本地优先的 EPUB 阅读器：<em>你的书，永远只属于你</em>。",
             "lead": "无需注册账号就能阅读本地 EPUB。从 iOS 版 1.1.0 起，搜索在设备上完成，应用不保存搜索词。",
             "highlights": [
                 {"tag": "书库", "title": "离线阅读", "body": "导入的 EPUB 文件保存在本机。允许 AI 数据共享后，应用会按功能需要向服务商发送书籍信息、文本和问题。连接 Notion 后，书籍信息、阅读进度、高亮和笔记可同步到你选择的工作区。"},
                 {"tag": "联网功能", "title": "哪些操作需要联网", "body": "获取 AI 服务商信息、检查更新、加载书单、封面和导读都需要联网。广告和使用统计也会用到网络。"},
-                {"tag": "隐私选择", "title": "分别管理共享权限", "body": "从 iOS 版 1.1.0 起，你可以在设置里分别选择是否允许非个性化广告和分享使用统计。旧版可能会自动连接广告和统计服务。"},
+                {"tag": "隐私选择", "title": "分别管理共享权限", "body": "从 iOS 版 1.1.0 起，澜阅默认通过广告支持免费使用，并提供 ATT 与地区隐私选项；使用统计为可选项，在设置中默认关闭。"},
             ],
             "workflow": [
                 {"step": "01", "title": "自由管理本地 EPUB", "body": "完全掌控你自己的无 DRM 电子书，不受商业书城锁定。"},
@@ -506,14 +506,14 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
         },
         "ja": {
             "title": "ローカル優先・プライバシー重視の iOS オープンソース EPUB リーダー — LanRead",
-            "description": "取り込んだ EPUB はオフラインで読めます。書籍リスト、表紙、読書ガイドの取得や更新の確認には通信が必要です。iOS 版 1.1.0 以降では、AI とのテキスト共有、Notion 同期、広告、利用統計を個別に選択できます。",
+            "description": "取り込んだ EPUB はオフラインで読めます。書籍リスト、表紙、読書ガイドの取得や更新の確認には通信が必要です。iOS 版 1.1.0 以降、LanRead は ATT と地域のプライバシー設定に対応した広告付き無料アプリであり、AI とのテキスト共有、Notion 同期、利用統計は任意です。",
             "kicker": "プライバシー設計",
             "heading": "ローカル優先の EPUB リーダー。<em>あなたの本はあなたのもの</em>。",
             "lead": "アカウントを作らずに端末内の EPUB を読めます。iOS 版 1.1.0 以降は端末内で検索し、検索語を保存しません。",
             "highlights": [
                 {"tag": "ライブラリ", "title": "オフラインで読む", "body": "取り込んだ EPUB ファイルは端末に保存されます。AI との共有を許可すると、書籍情報、本文、質問が提供元に送信されることがあります。Notion との連携により、書籍情報、進捗、ハイライト、メモを接続先のワークスペースに同期できます。"},
                 {"tag": "通信", "title": "通信する機能を確認する", "body": "AI 提供元やアップデートの確認、書籍リスト、表紙、ガイドの取得、広告の表示、利用統計の送信には通信が発生します。"},
-                {"tag": "共有設定", "title": "共有する内容を選ぶ", "body": "iOS 版 1.1.0 以降は、設定でパーソナライズされていない広告と利用統計を個別に選べます。旧版では広告や統計のサービスに自動で接続することがあります。"},
+                {"tag": "共有設定", "title": "共有する内容を選ぶ", "body": "iOS 版 1.1.0 以降、LanRead は ATT と地域のプライバシー設定に対応した広告付き無料アプリとして提供され、利用統計の共有は設定で初期状態オフの任意項目です。"},
             ],
             "workflow": [
                 {"step": "01", "title": "ローカルから EPUB を追加", "body": "ストアに縛られず手元の EPUB ファイルを自由に管理できます。"},
@@ -528,14 +528,14 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
         },
         "ko": {
             "title": "로컬 우선·프라이버시 중심 iOS 오픈소스 EPUB 리더 — LanRead",
-            "description": "가져온 EPUB은 오프라인에서 읽을 수 있습니다. 도서 목록, 표지, 가이드와 업데이트 정보를 불러올 때는 인터넷을 사용합니다. iOS 앱 1.1.0부터 AI 텍스트 공유, Notion 동기화, 광고, 사용 통계를 각각 선택할 수 있습니다.",
+            "description": "가져온 EPUB은 오프라인에서 읽을 수 있습니다. 도서 목록, 표지, 가이드와 업데이트 정보를 불러올 때는 인터넷을 사용합니다. iOS 앱 1.1.0부터 LanRead는 ATT 및 지역별 개인정보 설정이 적용된 광고 기반 무료 앱이며 AI 텍스트 공유, Notion 동기화, 사용 통계는 선택 사항입니다.",
             "kicker": "프라이버시 우선 설계",
             "heading": "로컬 우선 EPUB 리더: <em>당신의 책은 온전히 당신의 것</em>.",
             "lead": "계정 없이 기기에 저장된 EPUB을 읽을 수 있습니다. iOS 앱 1.1.0부터 기기에서 검색하며 검색어를 저장하지 않습니다.",
             "highlights": [
                 {"tag": "서재", "title": "오프라인에서 읽기", "body": "가져온 EPUB 파일은 기기에 보관됩니다. AI 공유를 허용하면 도서 정보, 본문, 질문이 제공업체로 전송될 수 있습니다. Notion을 연결하면 도서 정보, 독서 진행 상황, 하이라이트와 메모를 해당 워크스페이스에 동기화할 수 있습니다."},
                 {"tag": "네트워크", "title": "인터넷을 사용하는 기능", "body": "AI 제공업체와 업데이트를 확인하거나 도서 목록, 표지, 가이드를 가져올 때 인터넷을 사용합니다. 광고와 사용 통계 전송에도 네트워크를 사용합니다."},
-                {"tag": "공유 설정", "title": "공유할 항목 선택", "body": "iOS 앱 1.1.0부터 설정에서 비개인 맞춤 광고와 사용 통계를 각각 선택할 수 있습니다. 이전 버전은 광고 및 통계 서비스에 자동으로 연결할 수 있습니다."},
+                {"tag": "공유 설정", "title": "공유할 항목 선택", "body": "iOS 앱 1.1.0부터 LanRead는 ATT 및 지역별 개인정보 설정이 적용된 광고 기반 무료 앱으로 제공되며, 사용 통계 공유는 설정에서 기본적으로 꺼져 있는 선택 사항입니다."},
             ],
             "workflow": [
                 {"step": "01", "title": "파일에서 바로 가져오기", "body": "DRM 없는 개인 EPUB 컬렉션을 기기에서 직접 관리하세요."},
@@ -550,14 +550,14 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
         },
         "hi": {
             "title": "iOS के लिए गोपनीयता पर केंद्रित EPUB रीडर — LanRead",
-            "description": "आयात की गई EPUB किताबें ऑफ़लाइन पढ़ें। किताबों की सूची, कवर, गाइड और अपडेट की जाँच के लिए इंटरनेट चाहिए। iOS ऐप के संस्करण 1.1.0 से आप AI से पाठ साझा करने, Notion सिंक, विज्ञापन और उपयोग के आँकड़ों के लिए अलग-अलग फ़ैसले ले सकते हैं।",
+            "description": "आयात की गई EPUB किताबें ऑफ़लाइन पढ़ें। किताबों की सूची, कवर, गाइड और अपडेट की जाँच के लिए इंटरनेट चाहिए। iOS ऐप के संस्करण 1.1.0 से LanRead ATT और क्षेत्रीय निजता विकल्पों के साथ विज्ञापनों द्वारा समर्थित मुफ़्त ऐप है, जबकि AI से पाठ साझा करना, Notion सिंक और उपयोग के आँकड़े वैकल्पिक हैं।",
             "kicker": "गोपनीयता और स्थानीय डेटा",
             "heading": "आपकी EPUB किताबें <em>आपके डिवाइस पर</em>।",
             "lead": "खाता बनाए बिना डिवाइस पर मौजूद EPUB पढ़ें। iOS ऐप के संस्करण 1.1.0 से खोज डिवाइस पर ही होती है और खोजे गए शब्द सहेजे नहीं जाते।",
             "highlights": [
                 {"tag": "लाइब्रेरी", "title": "ऑफ़लाइन पढ़ें", "body": "आयात की गई EPUB फ़ाइलें आपके डिवाइस पर रहती हैं। AI से साझा करने की अनुमति देने पर किताब की जानकारी, पाठ और प्रश्न सेवा प्रदाता को भेजे जा सकते हैं। Notion जोड़ने पर किताब की जानकारी, प्रगति, हाइलाइट और नोट चुने हुए वर्कस्पेस से सिंक हो सकते हैं।"},
                 {"tag": "इंटरनेट", "title": "कब इंटरनेट चाहिए", "body": "AI प्रदाता और अपडेट की जाँच तथा किताबों की सूची, कवर और गाइड लोड करने के लिए इंटरनेट चाहिए। विज्ञापन और उपयोग के आँकड़े भेजने के लिए भी नेटवर्क का उपयोग होता है।"},
-                {"tag": "साझा करना", "title": "क्या साझा करें", "body": "iOS ऐप के संस्करण 1.1.0 से सेटिंग्स में गैर-वैयक्तिकृत विज्ञापन और उपयोग के आँकड़े अलग-अलग चुने जा सकते हैं। पुराने संस्करण विज्ञापन और आँकड़ों की सेवाओं से अपने आप जुड़ सकते हैं।"},
+                {"tag": "साझा करना", "title": "क्या साझा करें", "body": "iOS ऐप के संस्करण 1.1.0 से LanRead ATT और क्षेत्रीय निजता विकल्पों के साथ डिफ़ॉल्ट रूप से विज्ञापनों द्वारा समर्थित मुफ़्त ऐप है, जबकि इस्तेमाल के आँकड़े सेटिंग्स में वैकल्पिक और डिफ़ॉल्ट रूप से बंद हैं।"},
             ],
             "workflow": [
                 {"step": "01", "title": "फ़ाइलों से सीधे आयात करें", "body": "बिना DRM वाली EPUB किताबें iPhone या iPad पर अपने पास रखें।"},

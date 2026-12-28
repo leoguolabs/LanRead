@@ -10,21 +10,6 @@ import SwiftUI
 import UIKit
 
 enum AdDisplayPolicy {
-    // The free tier is funded by displaying ads, independent of tracking,
-    // Google storage consent, measurement, network status and ad fill.
-    static let supportKey = "adSupportedReadingGrant"
-
-    static func setAdSupport(_ enabled: Bool, defaults: UserDefaults = .standard) {
-        defaults.set(enabled ? UUID().uuidString : nil, forKey: supportKey)
-    }
-
-    static func accessToken(defaults: UserDefaults) -> String? {
-        guard isAdsEnabled(adRemovalUnlocked: defaults.bool(forKey: AppSettings.adRemovalUnlockedKey)) else {
-            return "ad-free"
-        }
-        return defaults.string(forKey: supportKey).flatMap(UUID.init(uuidString:))?.uuidString
-    }
-
     #if LANREAD_ADS_DISABLED
     static let isAdBuildEnabled = false
     #else

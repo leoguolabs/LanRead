@@ -40,28 +40,7 @@ final class SettingsProgressUITests: XCTestCase {
     }
 
     #if targetEnvironment(simulator)
-    func testAdsStartOffInSettingsWithoutALibraryPrompt() throws {
-        let search = app.textFields["Search books or authors"]
-        XCTAssertTrue(search.waitForExistence(timeout: 10))
-        XCTAssertTrue(search.isHittable)
-        XCTAssertFalse(app.buttons["privacy.ads.allow"].exists)
-        XCTAssertFalse(app.buttons["privacy.ads.decline"].exists)
-        XCTAssertFalse(app.switches["privacy.ads.toggle"].exists)
-        app.terminate()
-        launch()
-        XCTAssertTrue(search.waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["privacy.ads.decline"].exists)
-        XCTAssertFalse(app.buttons["privacy.ads.allow"].exists)
-        openSettings()
-        let preferences = app.buttons["settings.privacy.choices"]
-        reveal(preferences)
-        preferences.tap()
-        let toggle = app.switches["privacy.ads.toggle"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        XCTAssertEqual(toggle.value as? String, "0")
-    }
-
-    func testAdAndMetricsPermissionsAreSeparateAndRevocable() throws {
+    func testAdsAndAnalyticsSettingsShowReportEntryAndMetricsStartOff() throws {
         func openChoices() {
             openSettings()
             let preferences = app.buttons["settings.privacy.choices"]
@@ -70,17 +49,14 @@ final class SettingsProgressUITests: XCTestCase {
         }
 
         openChoices()
-        let ads = app.switches["privacy.ads.toggle"].firstMatch
-        let metrics = app.switches["privacy.metrics.toggle"].firstMatch
-        try XCTSkipUnless(ads.waitForExistence(timeout: 5), "Requires an ad-supported test profile")
-        XCTAssertEqual(ads.value as? String, "0")
+        XCTAssertFalse(app.switches["privacy.ads.toggle"].exists)
         reveal(app.descendants(matching: .any)["privacy.ads.report"].firstMatch)
+        let metrics = app.switches["privacy.metrics.toggle"].firstMatch
         reveal(metrics)
         XCTAssertEqual(metrics.value as? String, "0")
         let control = metrics.switches.firstMatch
         control.tap()
         XCTAssertEqual(metrics.value as? String, "1")
-        XCTAssertEqual(ads.value as? String, "0")
         control.tap()
         XCTAssertEqual(metrics.value as? String, "0")
         app.terminate()
@@ -88,7 +64,6 @@ final class SettingsProgressUITests: XCTestCase {
         openChoices()
         reveal(metrics)
         XCTAssertEqual(metrics.value as? String, "0")
-        XCTAssertEqual(ads.value as? String, "0")
     }
     #endif
 

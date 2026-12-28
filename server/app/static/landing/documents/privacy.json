@@ -4,7 +4,7 @@
     "description": "How LanRead for iOS handles books, search, optional AI, ads, analytics and Notion sync, and how to change your choices.",
     "heading": "Privacy & Data Use",
     "lead": "This policy covers LanRead for iPhone and iPad and our services at lanread.top and isla-reader.top. You can read local books without an account. The new controls described here apply from iOS app version 1.1.0. Earlier versions are described separately.",
-    "updated": "Updated: 2026-12-23",
+    "updated": "Updated: 2026-12-28",
     "sections": {
       "principles": {
         "title": "Your library and search",
@@ -17,7 +17,7 @@
       "ai": {
         "title": "Optional AI",
         "items": [
-          "In the ad-supported version, online AI needs both Allow ads and separate permission to share text with the AI provider. Turning either off stops new requests, including background refreshes. You can still read your books, published guides and saved results. Tracking and usage statistics are optional.",
+          "Online AI is optional and requires your separate permission before any reading text is shared with the AI provider. Choosing Don’t Allow stops new requests, including background refreshes. You can still read your books, published guides and saved results. Tracking and usage statistics are optional and never required to use AI.",
           "The app can check the current provider, __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__), without sending reading content. Only after you allow AI sharing may it send the title, author, headings, chapter excerpts, selected text, questions, instructions, language and technical request details directly to this provider. This supports summaries, guided reading, translation, explanations and Q&A. Opening a saved summary may refresh it in the background.",
           "The permission screen names the provider and processing region. With the US endpoint, storage is in the United States and inference can run in other countries. Alibaba Cloud normally keeps inputs and replies for up to 30 days. Legal and service security exceptions may extend this period. See <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud’s data retention policy</a>.",
           "To prevent new requests, choose Don’t Allow under Settings → AI Data & Privacy. You can still read locally. Please avoid sending sensitive information or material you have no right to share."
@@ -26,10 +26,10 @@
       "admob": {
         "title": "Advertising",
         "items": [
-          "Ads are off by default in 1.1.0. You can turn on Allow ads in Settings → Ads & Analytics. We request non-personalized Google AdMob banners and interstitials only when regional choices permit. We enable restricted data processing, disable Google’s publisher first-party ID for this app and do not share searches, books, notes or AI questions for ad targeting.",
-          "After you turn on ads, iOS may ask separately for permission to track you across other companies’ apps and websites (App Tracking Transparency, or ATT). If you agree, Google AdMob may use the Apple advertising identifier (IDFA) to measure ads and limit how often you see them. If you decline, Google can still serve ads without IDFA where regional choices permit. Declining tracking does not limit AI.",
+          "LanRead is free and supported by Google AdMob banners and interstitials by default once applicable regional privacy choices are completed. We do not share your searches, books, notes or AI questions with Google for ad targeting.",
+          "iOS may ask for permission to track you across other companies’ apps and websites (App Tracking Transparency, or ATT). If you agree, Google AdMob may use the Apple advertising identifier (IDFA) to deliver more relevant ads, measure ad performance and limit how often you see an ad. If you decline, LanRead requests non-personalized ads without IDFA, enables restricted data processing and disables Google’s publisher first-party ID. Declining tracking never limits reading or AI.",
           "Google and its advertising partners may process IP addresses and inferred regions, device or app identifiers, device and OS details, impressions, interactions, crashes and performance for delivery, measurement, security and fraud prevention. An ad can depend on placement or approximate region. Retention depends on data type and purpose. See <a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google’s privacy policy</a> and <a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">data retention policy</a>.",
-          "Turn off Allow ads to stop new ad and online AI requests. You can report an ad or reopen available Google privacy options. If you decline the required storage permission in Google’s regional form, Google ad requests stop. LanRead can show built-in promotions that collect no data. Change tracking permission in iOS Settings → Privacy & Security → Tracking."
+          "In Settings → Ads & Analytics, you can report an ad or reopen available regional Google privacy options. If you decline the required storage permission in Google’s regional form, Google ad requests stop and LanRead can show built-in promotions that collect no data without limiting AI. Change tracking permission anytime in iOS Settings → Privacy & Security → Tracking."
         ]
       },
       "usage": {
@@ -69,7 +69,7 @@
     "description": "澜阅 iOS 版如何处理书籍、搜索、AI、广告、使用统计和 Notion 同步数据，以及如何更改选择。",
     "heading": "隐私与数据使用",
     "lead": "本政策适用于澜阅 iPhone 和 iPad 版，以及 lanread.top 和 isla-reader.top 提供的配套服务。无需注册即可在本机阅读。下文的新开关从 iOS 版 1.1.0 起提供，旧版差异见后文。",
-    "updated": "更新日期：2026-12-23",
+    "updated": "更新日期：2026-12-28",
     "sections": {
       "principles": {
         "title": "书库与搜索",
@@ -82,7 +82,7 @@
       "ai": {
         "title": "可选的 AI 功能",
         "items": [
-          "在广告支持的版本中，发起新的在线 AI 请求（包括后台刷新）需要同时开启「允许广告」和 AI 数据共享授权。关闭任一项后，App 会停止新的 AI 请求。你仍可阅读书籍、已发布的导读和已保存的结果。跟踪和使用统计均可拒绝。",
+          "在线 AI 为可选功能，仅在获得你单独的 AI 数据共享授权后才会发起新请求（包括后台刷新）。选择「不允许」后，App 会停止新的 AI 请求，你仍可阅读书籍、已发布的导读和已保存的结果。跟踪和使用统计均为可选项，拒绝不影响使用 AI。",
           "App 可以在不发送阅读内容的情况下查询当前服务商 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。只有你同意后，设备才可能向该服务商直接发送书名、作者、章节标题及摘录、选中文字、提问、指令、语言和必要的技术信息，用于生成摘要、导读、翻译、解释和答疑。打开旧摘要时也可能在后台刷新。",
           "授权页会显示服务商和处理地区。使用美国接入点时，数据存储在美国，推理计算可能在其他国家或地区进行。阿里云通常将输入和回复保留最多 30 天，法律或服务安全要求可能延长该期限。详见<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">阿里云数据保留政策</a>。",
           "如需停止新的内容请求，可在「设置」中的 AI 数据与隐私选项选择「不允许」。你仍可在本机阅读。请避免发送敏感信息或无权分享的内容。"
@@ -91,10 +91,10 @@
       "admob": {
         "title": "广告",
         "items": [
-          "1.1.0 默认关闭广告。你可以在「设置 → 广告与统计」开启「允许广告」。App 会在适用地区的隐私流程允许后，请求 Google AdMob 非个性化横幅和插屏广告。我们启用受限数据处理，关闭本 App 的 Google 发布商第一方标识。我们不会向 Google 发送搜索词、书籍、笔记或 AI 问题用于广告定向。",
-          "开启广告后，iOS 可能通过 App 跟踪透明度（ATT）弹窗，单独询问是否允许跨其他公司的 App 和网站跟踪。允许后，Google AdMob 可能使用 Apple 广告标识符（IDFA）衡量广告效果、限制展示频次。拒绝后，若地区隐私选择允许，Google 仍可在不使用 IDFA 的情况下投放广告。拒绝跟踪不影响 AI 使用。",
+          "澜阅为免费应用，在适用地区的隐私流程完成后，默认通过 Google AdMob 展示横幅和插屏广告。我们不会向 Google 发送搜索词、书籍、笔记或 AI 问题用于广告定向。",
+          "iOS 可能通过 App 跟踪透明度（ATT）弹窗，询问是否允许跨其他公司的 App 和网站跟踪。允许后，Google AdMob 可能使用 Apple 广告标识符（IDFA）展示更相关的广告、衡量广告效果并限制展示频次。拒绝后，澜阅会请求不使用 IDFA 的非个性化广告，并启用受限数据处理、关闭本 App 的 Google 发布商第一方标识。拒绝跟踪不影响阅读或 AI 使用。",
           "Google 及其广告合作方可能处理 IP 地址及据此推测的大致地区、设备或应用标识、设备与系统信息、广告展示和互动、崩溃及性能数据，用于投放、衡量效果、安全和防范欺诈。广告可能依广告位置或大致地区而异。保留时间因数据类型和用途而异，详见<a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google 隐私政策</a>及<a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">数据保留说明</a>。",
-          "关闭「允许广告」会停止新的广告和在线 AI 请求。你还可以举报广告，或重新打开适用的 Google 隐私选项。如果在 Google 地区表单中拒绝必要的设备存储权限，App 会停止请求 Google 广告，可改为显示不收集数据的澜阅内置推广。可在 iOS「设置 → 隐私与安全性 → 跟踪」中更改跟踪授权。"
+          "在「设置 → 广告与统计」中，你可以举报广告，或在适用地区重新打开 Google 隐私选项。如果在 Google 地区表单中拒绝必要的设备存储权限，App 会停止请求 Google 广告并改为显示不收集数据的澜阅内置推广，且不影响 AI 使用。你可随时在 iOS「设置 → 隐私与安全性 → 跟踪」中更改跟踪授权。"
         ]
       },
       "usage": {
@@ -134,7 +134,7 @@
     "description": "iOS 版 LanRead の書籍、検索、AI、広告、利用統計、Notion 同期に関するデータの扱いと設定方法をご案内します。",
     "heading": "プライバシーとデータ利用",
     "lead": "このポリシーは iPhone・iPad 版 LanRead と、lanread.top および isla-reader.top の関連サービスに適用されます。端末内の読書にアカウントは不要です。新しい設定は iOS 版 1.1.0 から利用できます。旧版との違いも下記に記載しています。",
-    "updated": "更新日：2026-12-23",
+    "updated": "更新日：2026-12-28",
     "sections": {
       "principles": {
         "title": "ライブラリと検索",
@@ -147,7 +147,7 @@
       "ai": {
         "title": "任意の AI 機能",
         "items": [
-          "広告付きのバージョンでは、オンライン AI には広告の表示と AI 提供元へのデータ共有の許可が必要です。どちらかをオフにするとバックグラウンド更新を含む新たな AI リクエストが停止します。書籍、公開ガイド、保存済みの結果は引き続き読めます。トラッキングと利用統計の共有は任意です。",
+          "オンライン AI は任意の機能であり、AI 提供元へのデータ共有を別途許可した場合のみ、バックグラウンド更新を含む新たなリクエストを送信します。許可を取り消すと新たな AI リクエストは停止し、書籍、公開ガイド、保存済みの結果は引き続き読めます。トラッキングと利用統計の共有は任意であり、AI の利用には不要です。",
           "読書内容を送らずに、現在の事業者 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）を確認できます。許可した場合のみ、要約、ガイド、翻訳、解説、質問への回答のために、書名、著者、章の見出しや抜粋、選択した文、質問、指示、言語、必要な技術情報を端末から直接送ることがあります。過去に保存した要約を開くとバックグラウンドで更新する場合があります。",
           "許可画面で事業者と処理地域を確認できます。米国の接続先では米国内にデータを保存し、推論は他国で行われることもあります。Alibaba Cloud は通常、入力と応答を最長 30 日間保管します。法律やサービスの安全上、延長される場合があります。<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud のデータ保持ポリシー</a>をご覧ください。",
           "設定の AI データとプライバシーで「許可しない」を選ぶと新規送信が止まります。端末内の読書は続けられます。機密情報や共有する権利のない内容は送らないでください。"
@@ -156,10 +156,10 @@
       "admob": {
         "title": "広告",
         "items": [
-          "1.1.0 では広告は初期設定でオフです。「設定 → 広告と利用状況」で「広告を許可」をオンにできます。対象地域のプライバシー設定で許可された場合に Google AdMob のパーソナライズされていないバナー広告やインタースティシャル広告をリクエストします。制限付きデータ処理を有効にし、このアプリの Google パブリッシャーのファーストパーティ ID を無効にします。広告の選定のために検索語、書籍、メモ、AI への質問を Google に送信することはありません。",
-          "広告をオンにすると、iOS の App トラッキングの透明性（ATT）で、他社のアプリや Web サイトを横断したトラッキングの許可を別途求められる場合があります。許可した場合、Google AdMob は効果測定や表示回数の制限に Apple の広告識別子（IDFA）を使用することがあります。拒否した場合も地域の設定で許可されていれば IDFA を使わずに広告を表示できます。拒否しても AI は利用できます。",
+          "LanRead は無料で、対象地域のプライバシー手続きが完了した後、初期設定で Google AdMob のバナー広告やインタースティシャル広告を表示します。広告のターゲティングのために検索語、書籍、メモ、AI への質問を Google に送信することはありません。",
+          "iOS の App トラッキングの透明性（ATT）で、他社のアプリや Web サイトを横断したトラッキングの許可を求められる場合があります。許可した場合、Google AdMob は関連性の高い広告の表示、効果測定、表示回数の制限に Apple の広告識別子（IDFA）を使用することがあります。拒否した場合、LanRead は IDFA を使わないパーソナライズされていない広告をリクエストし、制限付きデータ処理を有効にして Google パブリッシャーのファーストパーティ ID を無効にします。トラッキングを拒否しても読書や AI は引き続き利用できます。",
           "Google と広告パートナーは、配信、効果測定、安全確保、不正防止のために、IP アドレス、推定地域、端末やアプリの識別子、機種、OS、広告表示と操作、クラッシュ、性能情報を処理することがあります。広告は表示場所やおおよその地域によって変わることがあります。保存期間は種類と目的によって異なります。<a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google のプライバシーポリシー</a>と<a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">データ保存期間</a>をご覧ください。",
-          "「広告を許可」をオフにすると新たな広告とオンライン AI のリクエストが停止します。広告の報告や、対象地域での Google のプライバシー設定の変更も可能です。Google の地域別フォームで必要な端末への保存を拒否すると、Google 広告のリクエストは停止し、データを収集しない LanRead の自社広告が表示される場合があります。トラッキングの許可は iOS の「設定 → プライバシーとセキュリティ → トラッキング」で変更できます。"
+          "「設定 → 広告と利用状況」で広告の報告や、対象地域での Google のプライバシー設定の変更が可能です。Google の地域別フォームで必要な端末への保存を拒否すると、Google 広告のリクエストは停止し、データを収集しない LanRead の自社広告が表示されます（AI の利用は制限されません）。トラッキングの許可は iOS の「設定 → プライバシーとセキュリティ → トラッキング」でいつでも変更できます。"
         ]
       },
       "usage": {
@@ -199,7 +199,7 @@
     "description": "iOS용 LanRead에서 책, 검색, AI, 광고, 사용 통계 및 Notion 동기화 데이터를 처리하는 방식과 설정 변경 방법을 안내합니다.",
     "heading": "개인정보 및 데이터 사용",
     "lead": "이 정책은 iPhone 및 iPad용 LanRead와 lanread.top 및 isla-reader.top의 관련 서비스에 적용됩니다. 계정 없이 기기에 있는 책을 읽을 수 있습니다. 새로운 설정은 iOS 앱 1.1.0부터 제공됩니다. 이전 버전의 차이점은 아래에서 설명합니다.",
-    "updated": "업데이트: 2026-12-23",
+    "updated": "업데이트: 2026-12-28",
     "sections": {
       "principles": {
         "title": "서재와 검색",
@@ -212,7 +212,7 @@
       "ai": {
         "title": "선택적 AI 기능",
         "items": [
-          "광고로 운영되는 버전에서 백그라운드 새로고침을 포함한 새 온라인 AI 요청을 보내려면 광고 표시와 AI 제공사에 대한 데이터 공유를 모두 허용해야 합니다. 둘 중 하나를 끄면 새 요청이 중단됩니다. 책과 공개된 가이드, 저장된 결과는 계속 볼 수 있습니다. 추적과 사용 통계 공유는 선택 사항입니다.",
+          "온라인 AI는 선택 기능이며, AI 제공사에 대한 데이터 공유를 별도로 허용한 경우에만 백그라운드 새로고침을 포함한 새 요청을 보냅니다. 허용을 철회하면 새 요청이 중단되며 책과 공개된 가이드, 저장된 결과는 계속 볼 수 있습니다. 추적과 사용 통계 공유는 선택 사항이며 AI 이용에 필요하지 않습니다.",
           "앱은 읽은 내용을 전송하지 않고 현재 제공업체 __AI_PROVIDER_NAME__(__AI_PROVIDER_HOST__)를 확인합니다. 사용자가 허용한 후에만 기기에서 책 제목, 저자, 장 제목과 발췌문, 선택한 글, 질문, 지시문, 언어 및 필요한 기술 정보를 해당 업체로 직접 보낼 수 있습니다. 요약, 가이드, 번역, 설명 및 질의응답에 사용합니다. 이전에 저장한 요약을 열면 백그라운드에서 갱신할 수 있습니다.",
           "권한 화면에서 제공업체와 처리 지역을 확인할 수 있습니다. 미국 접속점을 사용할 경우 미국에 데이터를 저장하며 다른 국가에서 추론을 수행할 수 있습니다. Alibaba Cloud는 일반적으로 입력과 응답을 최대 30일간 보관합니다. 법률 또는 서비스 보안상 기간이 연장될 수 있습니다. <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud의 데이터 보관 정책</a>을 참조하세요.",
           "설정의 AI 데이터 및 개인 정보 보호에서 ‘허용 안 함’을 선택하면 새 전송이 중단됩니다. 계속해서 기기에 있는 책을 읽을 수 있습니다. 민감한 정보나 공유 권한이 없는 자료를 보내지 마세요."
@@ -221,10 +221,10 @@
       "admob": {
         "title": "광고",
         "items": [
-          "1.1.0에서는 기본적으로 광고가 꺼져 있습니다. 설정 → 광고 및 사용 통계에서 광고 허용을 켤 수 있습니다. 지역별 개인정보 설정에서 허용한 경우에만 Google AdMob에 비개인 맞춤 배너 광고와 전면 광고를 요청합니다. 제한된 데이터 처리를 사용하고 이 앱의 Google 게시자 퍼스트 파티 ID는 사용하지 않습니다. 광고 타겟팅을 위해 검색어, 책, 메모, AI 질문을 Google에 보내지 않습니다.",
-          "광고를 켜면 iOS의 앱 추적 투명성(ATT) 창에서 다른 회사의 앱 및 웹사이트에 걸친 추적을 별도로 허용할지 묻는 경우가 있습니다. 허용 시 Google AdMob은 광고 효과 측정과 노출 횟수 제한을 위해 Apple 광고 식별자(IDFA)를 사용할 수 있습니다. 거부해도 지역별 설정에서 허용하면 IDFA 없이 광고를 표시할 수 있습니다. 추적을 거부해도 AI는 계속 이용할 수 있습니다.",
+          "LanRead는 무료 앱이며, 해당 지역의 개인정보 설정 확인 후 기본적으로 Google AdMob 배너 광고와 전면 광고로 운영됩니다. 광고 타겟팅을 위해 검색어, 책, 메모, AI 질문을 Google에 보내지 않습니다.",
+          "iOS의 앱 추적 투명성(ATT) 창에서 다른 회사의 앱 및 웹사이트에 걸친 추적을 허용할지 묻는 경우가 있습니다. 허용 시 Google AdMob은 더 관련성 높은 광고 표시, 광고 효과 측정, 노출 횟수 제한을 위해 Apple 광고 식별자(IDFA)를 사용할 수 있습니다. 거부 시 LanRead는 IDFA 없이 비개인 맞춤 광고를 요청하며 제한된 데이터 처리를 켜고 Google 게시자 퍼스트 파티 ID를 끕니다. 추적을 거부해도 독서와 AI는 계속 이용할 수 있습니다.",
           "Google과 광고 파트너는 광고 게재, 성과 측정, 보안 및 부정행위 방지에 IP 주소와 추정 지역, 기기나 앱 식별자, 기종과 OS 정보, 광고 노출과 상호작용, 충돌 및 성능 정보를 처리할 수 있습니다. 광고는 게재 위치나 대략적인 지역에 따라 달라질 수 있습니다. 보관 기간은 데이터 유형과 목적에 따라 다릅니다. <a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google 개인정보처리방침</a> 및 <a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">데이터 보관 정책</a>을 참조하세요.",
-          "광고 허용을 끄면 새 광고 및 온라인 AI 요청이 중단됩니다. 광고를 신고하거나 지원 지역에서 Google 개인정보 설정을 다시 열 수도 있습니다. Google의 지역별 양식에서 필수 기기 저장 권한을 거부하면 Google 광고 요청이 중단되고 데이터를 수집하지 않는 LanRead 자체 광고가 표시될 수 있습니다. iOS 설정 → 개인정보 보호 및 보안 → 추적에서 추적 권한을 변경할 수 있습니다."
+          "설정 → 광고 및 사용 통계에서 광고를 신고하거나 지원 지역에서 Google 개인정보 설정을 다시 열 수 있습니다. Google의 지역별 양식에서 필수 기기 저장 권한을 거부하면 Google 광고 요청이 중단되고 데이터를 수집하지 않는 LanRead 자체 광고가 표시되며, AI 이용에는 제한이 없습니다. iOS 설정 → 개인정보 보호 및 보안 → 추적에서 추적 권한을 언제든 변경할 수 있습니다."
         ]
       },
       "usage": {
@@ -264,7 +264,7 @@
     "description": "जानें कि iOS के लिए LanRead किताबों, खोज, AI, विज्ञापनों, इस्तेमाल के आँकड़ों और Notion सिंक का डेटा कैसे संभालता है और आप अपने विकल्प कैसे बदल सकते हैं।",
     "heading": "गोपनीयता और डेटा का उपयोग",
     "lead": "यह नीति iPhone और iPad के लिए LanRead और lanread.top व isla-reader.top पर हमारी सेवाओं पर लागू होती है। डिवाइस पर पढ़ने के लिए खाता ज़रूरी नहीं है। नए विकल्प iOS ऐप के संस्करण 1.1.0 से उपलब्ध हैं। पुराने संस्करणों के अंतर नीचे दिए गए हैं।",
-    "updated": "अंतिम अपडेट: 2026-12-23",
+    "updated": "अंतिम अपडेट: 2026-12-28",
     "sections": {
       "principles": {
         "title": "लाइब्रेरी और खोज",
@@ -277,7 +277,7 @@
       "ai": {
         "title": "वैकल्पिक AI सुविधाएँ",
         "items": [
-          "विज्ञापन वाले संस्करण में बैकग्राउंड अपडेट समेत नए ऑनलाइन AI अनुरोधों के लिए विज्ञापन दिखाने और AI सेवा के साथ सामग्री साझा करने की अलग-अलग अनुमतियाँ चाहिए। कोई भी अनुमति बंद करते ही नए अनुरोध रुक जाते हैं। आप किताबें, प्रकाशित गाइड और सहेजे गए नतीजे पढ़ सकते हैं। ट्रैकिंग और इस्तेमाल के आँकड़े साझा करना वैकल्पिक है।",
+          "ऑनलाइन AI वैकल्पिक है और AI सेवा के साथ सामग्री साझा करने की आपकी अलग अनुमति के बाद ही बैकग्राउंड अपडेट समेत नए अनुरोध भेजता है। अनुमति न देने पर नए अनुरोध रुक जाते हैं, और आप किताबें, प्रकाशित गाइड व सहेजे गए नतीजे पढ़ सकते हैं। ट्रैकिंग और इस्तेमाल के आँकड़े साझा करना वैकल्पिक है और AI के लिए ज़रूरी नहीं है।",
           "ऐप आपकी पढ़ने की सामग्री भेजे बिना मौजूदा प्रदाता __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__) की पहचान देख सकता है। अनुमति के बाद ही आपका डिवाइस सारांश, गाइड, अनुवाद, व्याख्या और सवालों के जवाब के लिए किताब का नाम, लेखक, अध्याय के शीर्षक और अंश, चुना हुआ पाठ, सवाल, निर्देश, भाषा व ज़रूरी तकनीकी जानकारी प्रदाता को सीधे भेज सकता है। पहले सहेजा हुआ सारांश खोलने पर वह पृष्ठभूमि में अपडेट हो सकता है।",
           "अनुमति स्क्रीन पर प्रदाता और डेटा संसाधित करने का क्षेत्र दिखता है। अमेरिकी सेवा का उपयोग करने पर डेटा अमेरिका में रखा जाता है और मॉडल की गणना दूसरे देशों में भी हो सकती है। Alibaba Cloud आम तौर पर इनपुट और जवाब अधिकतम 30 दिन रखता है। कानून या सेवा सुरक्षा के लिए अवधि बढ़ सकती है। <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud की डेटा रखने की नीति</a> देखें।",
           "सेटिंग में AI डेटा और निजता के तहत ‘अनुमति न दें’ चुनने से नए अनुरोध रुक जाते हैं। डिवाइस पर पढ़ना जारी रहता है। संवेदनशील जानकारी या ऐसी सामग्री न भेजें जिसे साझा करने का अधिकार आपके पास नहीं है।"
@@ -286,10 +286,10 @@
       "admob": {
         "title": "विज्ञापन",
         "items": [
-          "1.1.0 में विज्ञापन डिफ़ॉल्ट रूप से बंद हैं। सेटिंग्स → विज्ञापन और इस्तेमाल के आँकड़े में “विज्ञापन दिखाएँ” चालू कर सकते हैं। क्षेत्रीय निजता विकल्पों से अनुमति मिलने के बाद ही ऐप Google AdMob से गैर-वैयक्तिकृत बैनर और फ़ुल-स्क्रीन विज्ञापन माँगता है। हम सीमित डेटा प्रोसेसिंग चालू रखते हैं और इस ऐप में Google का पब्लिशर फ़र्स्ट-पार्टी आईडी बंद रखते हैं। हम विज्ञापन चुनने के लिए खोज के शब्द, किताबें, नोट्स या AI के सवाल Google को नहीं भेजते।",
-          "विज्ञापन चालू करने के बाद iOS, ऐप ट्रैकिंग पारदर्शिता (ATT) के ज़रिए दूसरी कंपनियों के ऐप और वेबसाइटों पर ट्रैकिंग की अलग अनुमति माँग सकता है। अगर आप अनुमति दें, तो Google AdMob विज्ञापनों का असर मापने और उन्हें दिखाने की संख्या सीमित करने के लिए Apple का विज्ञापन पहचानकर्ता (IDFA) इस्तेमाल कर सकता है। मना करने पर भी क्षेत्रीय विकल्पों के अनुसार IDFA के बिना विज्ञापन दिखाए जा सकते हैं। ट्रैकिंग से मना करने पर AI बंद नहीं होता।",
+          "LanRead मुफ़्त है और लागू क्षेत्रीय निजता विकल्प पूरे होने के बाद डिफ़ॉल्ट रूप से Google AdMob बैनर और फ़ुल-स्क्रीन विज्ञापनों से चलता है। हम विज्ञापन चुनने के लिए खोज के शब्द, किताबें, नोट्स या AI के सवाल Google को नहीं भेजते।",
+          "iOS, ऐप ट्रैकिंग पारदर्शिता (ATT) के ज़रिए दूसरी कंपनियों के ऐप और वेबसाइटों पर ट्रैकिंग की अनुमति माँग सकता है। अनुमति देने पर Google AdMob अधिक प्रासंगिक विज्ञापन दिखाने, असर मापने और विज्ञापन दिखने की संख्या सीमित करने के लिए Apple का विज्ञापन पहचानकर्ता (IDFA) इस्तेमाल कर सकता है। मना करने पर LanRead बिना IDFA के गैर-वैयक्तिकृत विज्ञापन माँगता है, सीमित डेटा प्रोसेसिंग चालू करता है और Google का पब्लिशर फ़र्स्ट-पार्टी आईडी बंद रखता है। ट्रैकिंग से मना करने पर पढ़ना या AI बंद नहीं होता।",
           "विज्ञापन दिखाने, असर मापने, सुरक्षा और धोखाधड़ी रोकने के लिए Google और उसके विज्ञापन भागीदार आईपी पता और उससे अनुमानित क्षेत्र, डिवाइस या ऐप की आईडी, डिवाइस और ऑपरेटिंग सिस्टम का विवरण, विज्ञापन दिखने और उन पर की गई कार्रवाइयों, क्रैश और प्रदर्शन का डेटा संसाधित कर सकते हैं। विज्ञापन उसकी जगह या अनुमानित क्षेत्र पर निर्भर हो सकता है। डेटा रखने की अवधि उसके प्रकार और उद्देश्य पर निर्भर करती है। <a href=\"https://policies.google.com/privacy\" rel=\"noreferrer\">Google की निजता नीति</a> और <a href=\"https://policies.google.com/technologies/retention\" rel=\"noreferrer\">डेटा रखने की नीति</a> देखें।",
-          "“विज्ञापन दिखाएँ” बंद करने पर विज्ञापनों और ऑनलाइन AI के नए अनुरोध रुक जाते हैं। आप अनुचित विज्ञापन की शिकायत कर सकते हैं या उपलब्ध Google निजता विकल्प दोबारा खोल सकते हैं। Google के क्षेत्रीय फ़ॉर्म में डिवाइस पर डेटा सेव करने की ज़रूरी अनुमति न देने पर Google विज्ञापनों के अनुरोध रुक जाते हैं। इसके बाद LanRead ऐप में मौजूद अपने प्रचार दिखा सकता है जो कोई डेटा इकट्ठा नहीं करते। ट्रैकिंग की अनुमति iOS सेटिंग्स → निजता और सुरक्षा → ट्रैकिंग में बदल सकते हैं।"
+          "सेटिंग्स → विज्ञापन और इस्तेमाल के आँकड़े में आप अनुचित विज्ञापन की शिकायत कर सकते हैं या उपलब्ध क्षेत्रीय Google निजता विकल्प दोबारा खोल सकते हैं। Google के क्षेत्रीय फ़ॉर्म में डिवाइस पर डेटा सेव करने की ज़रूरी अनुमति न देने पर Google विज्ञापनों के अनुरोध रुक जाते हैं और LanRead बिना डेटा इकट्ठा किए अपने प्रचार दिखा सकता है, जबकि AI उपलब्ध रहता है। ट्रैकिंग की अनुमति iOS सेटिंग्स → निजता और सुरक्षा → ट्रैकिंग में कभी भी बदल सकते हैं।"
         ]
       },
       "usage": {

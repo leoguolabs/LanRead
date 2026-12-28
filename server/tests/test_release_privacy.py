@@ -139,7 +139,7 @@ def test_notion_callback_omits_provider_message_and_workspace(client, monkeypatc
 def test_current_privacy_document(client, prefix):
     response = client.get(prefix + "/privacy")
     assert response.status_code == 200
-    for required in ("2026-12-23", "1.1.0", "5,000", "dashscope-us.aliyuncs.com", "support@isla-reader.top",
+    for required in ("2026-12-28", "1.1.0", "5,000", "dashscope-us.aliyuncs.com", "support@isla-reader.top",
                      "policies.google.com/technologies/retention", "data-retention-policy/", "notion.com/help/privacy"):
         assert required in response.text
     assert "ATT" in response.text and "IDFA" in response.text

@@ -153,22 +153,22 @@ struct ReleasePrivacyTests {
     }
 
     @Test
-    func adRequestsRequireLocalPermissionAndRegionalConsent() {
-        #expect(!AdRequestPolicy.allowsRequests(optedIn: false, canRequestAds: true, status: .notRequired, gdprApplies: false, purposeConsents: nil))
-        #expect(!AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: false, status: .obtained, gdprApplies: true, purposeConsents: "111"))
-        #expect(!AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: true, status: .unknown, gdprApplies: false, purposeConsents: nil))
-        #expect(!AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: true, status: .required, gdprApplies: true, purposeConsents: "111"))
+    func adRequestsRespectAdBuildAndRegionalConsent() {
+        #expect(!AdRequestPolicy.allowsRequests(offersAds: false, canRequestAds: true, status: .notRequired, gdprApplies: false, purposeConsents: nil))
+        #expect(!AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: false, status: .obtained, gdprApplies: true, purposeConsents: "111"))
+        #expect(!AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: true, status: .unknown, gdprApplies: false, purposeConsents: nil))
+        #expect(!AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: true, status: .required, gdprApplies: true, purposeConsents: "111"))
         for denied in [nil, "", "0", "011"] as [String?] {
-            #expect(!AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: true, status: .obtained, gdprApplies: true, purposeConsents: denied))
+            #expect(!AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: true, status: .obtained, gdprApplies: true, purposeConsents: denied))
         }
-        #expect(!AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: true, status: .obtained, gdprApplies: false, purposeConsents: nil))
-        #expect(!AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: true, status: .notRequired, gdprApplies: true, purposeConsents: nil))
-        #expect(AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: true, status: .obtained, gdprApplies: true, purposeConsents: "100"))
-        #expect(AdRequestPolicy.allowsRequests(optedIn: true, canRequestAds: true, status: .notRequired, gdprApplies: false, purposeConsents: nil))
+        #expect(!AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: true, status: .obtained, gdprApplies: false, purposeConsents: nil))
+        #expect(!AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: true, status: .notRequired, gdprApplies: true, purposeConsents: nil))
+        #expect(AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: true, status: .obtained, gdprApplies: true, purposeConsents: "100"))
+        #expect(AdRequestPolicy.allowsRequests(offersAds: true, canRequestAds: true, status: .notRequired, gdprApplies: false, purposeConsents: nil))
     }
 
     @Test @MainActor
-    func onlineAIRequiresAdSupportAndSharingButNeverTrackingOrAnalytics() async throws {
+    func onlineAIRequiresExplicitSharingPermissionOnly() async throws {
         let name = UUID().uuidString
         let defaults = try #require(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
@@ -179,52 +179,41 @@ struct ReleasePrivacyTests {
         let service = SecureAPIKeyService(access: access, consent: consent)
         let endpoint = "https://dashscope-us.aliyuncs.com/v1"
         let host = "dashscope-us.aliyuncs.com"
-        // An old ad preference is not an opt-in to the new ad-supported tier.
-        defaults.set(true, forKey: "contextualAdvertisingPermissionV1")
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: host)
-        #expect(consent.isPermissionGranted())
-        if AdDisplayPolicy.isAdBuildEnabled {
-            #expect(consent.currentGrant == nil)
-            await #expect(throws: AIConfigError.adsRequired) { try await service.fetchAIConfiguration() }
-        }
-        AdDisplayPolicy.setAdSupport(true, defaults: defaults)
+        #expect(consent.currentGrant == nil)
+        await #expect(throws: AIConfigError.permissionRequired) { try await service.fetchAIConfiguration() }
+        // Declining regional ad storage or usage metrics never blocks AI once AI sharing is granted.
         defaults.set("0000000", forKey: "IABTCF_PurposeConsents")
         #expect(defaults.object(forKey: UsageMetricsReporter.grantKey) == nil)
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: host)
+        #expect(consent.isPermissionGranted())
         let original = try #require(consent.currentGrant)
         _ = try await service.fetchAIConfiguration()
         #expect(await service.cache.cached(for: original) != nil)
         #expect(consent.permits(endpoint, grant: original))
-        AdDisplayPolicy.setAdSupport(false, defaults: defaults)
-        #expect(consent.isPermissionGranted())
-        if AdDisplayPolicy.isAdBuildEnabled {
-            #expect(!consent.permits(endpoint, grant: original))
-            await #expect(throws: AIConfigError.adsRequired) { try await service.fetchAIConfiguration() }
-            let restored = AIConsentManager(defaults: defaults)
-            #expect(restored.currentGrant == nil)
-            AdDisplayPolicy.setAdSupport(true, defaults: defaults)
-            let next = try #require(restored.currentGrant)
-            #expect(next != original)
-            #expect(!restored.permits(endpoint, grant: original))
-            #expect(await service.cache.cached(for: next) == nil)
-        }
         consent.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: true)
         #expect(consent.currentGrant == nil)
+        #expect(!consent.permits(endpoint, grant: original))
         await #expect(throws: AIConfigError.permissionRequired) { try await service.fetchAIConfiguration() }
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: host)
+        let next = try #require(consent.currentGrant)
+        #expect(next != original)
+        #expect(!consent.permits(endpoint, grant: original))
+        #expect(await service.cache.cached(for: next) == nil)
     }
 
     @Test @MainActor
-    func adWithdrawalDuringAppVerificationPreventsSendingTheProof() async throws {
-        guard AdDisplayPolicy.isAdBuildEnabled else { return }
+    func consentRevocationDuringAppVerificationPreventsSendingTheProof() async throws {
         let name = UUID().uuidString
         let defaults = try #require(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let consent = AIConsentManager(defaults: defaults)
-        AdDisplayPolicy.setAdSupport(true, defaults: defaults)
         consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "dashscope-us.aliyuncs.com")
         let grant = try #require(consent.currentGrant)
         let access = StoreAccess(transport: PrivateTransport(configuration: configuration("temporary"))) {
-            AdDisplayPolicy.setAdSupport(false, defaults: defaults)
-            AdDisplayPolicy.setAdSupport(true, defaults: defaults)
+            await MainActor.run {
+                consent.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: true)
+                consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "dashscope-us.aliyuncs.com")
+            }
             return "outdated-proof"
         }
         let service = SecureAPIKeyService(access: access, consent: consent)
@@ -233,27 +222,16 @@ struct ReleasePrivacyTests {
         #expect(consent.currentGrant != grant)
     }
 
-    @Test @MainActor
-    func existingAdFreeEntitlementPreservesAIDataChoice() throws {
-        let name = UUID().uuidString
-        let defaults = try #require(UserDefaults(suiteName: name))
-        defer { defaults.removePersistentDomain(forName: name) }
-        let consent = AIConsentManager(defaults: defaults)
-        defaults.set(true, forKey: "adRemovalUnlocked")
-        #expect(consent.currentGrant == nil)
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "dashscope-us.aliyuncs.com")
-        #expect(consent.currentGrant != nil)
-        defaults.set(false, forKey: "adRemovalUnlocked")
-        #expect((consent.currentGrant == nil) == AdDisplayPolicy.isAdBuildEnabled)
-    }
-
     @Test
-    func trackingPromptIsUserInitiatedAndNeverRepeatsAfterAnAnswer() {
-        #expect(AdRequestPolicy.shouldRequestTracking(userInitiated: true, isActive: true, authorization: .notDetermined))
-        #expect(!AdRequestPolicy.shouldRequestTracking(userInitiated: false, isActive: true, authorization: .notDetermined))
-        #expect(!AdRequestPolicy.shouldRequestTracking(userInitiated: true, isActive: false, authorization: .notDetermined))
+    func trackingPromptOnlyRunsWhenActiveAndUndeterminedAndControlsPersonalization() {
+        #expect(AdRequestPolicy.shouldRequestTracking(isActive: true, authorization: .notDetermined))
+        #expect(!AdRequestPolicy.shouldRequestTracking(isActive: false, authorization: .notDetermined))
         for status in [ATTrackingManager.AuthorizationStatus.denied, .restricted, .authorized] {
-            #expect(!AdRequestPolicy.shouldRequestTracking(userInitiated: true, isActive: true, authorization: status))
+            #expect(!AdRequestPolicy.shouldRequestTracking(isActive: true, authorization: status))
+        }
+        #expect(AdRequestPolicy.allowsPersonalizedAds(authorization: .authorized))
+        for status in [ATTrackingManager.AuthorizationStatus.notDetermined, .denied, .restricted] {
+            #expect(!AdRequestPolicy.allowsPersonalizedAds(authorization: status))
         }
     }
 
@@ -264,7 +242,6 @@ struct ReleasePrivacyTests {
         defer { defaults.removePersistentDomain(forName: name) }
         defaults.set(true, forKey: "aiPrivacyPermissionGranted")
         defaults.set(2, forKey: "aiPrivacyConsentVersion")
-        AdDisplayPolicy.setAdSupport(true, defaults: defaults)
         let consent = AIConsentManager(defaults: defaults)
         let access = StoreAccess(transport: PrivateTransport(configuration: configuration("disclosure"))) {
             Issue.record("The disclosure or denied state requested a proof")
@@ -296,7 +273,6 @@ struct ReleasePrivacyTests {
         let name = UUID().uuidString
         let defaults = UserDefaults(suiteName: name)!
         defer { defaults.removePersistentDomain(forName: name) }
-        AdDisplayPolicy.setAdSupport(true, defaults: defaults)
         let consent = AIConsentManager(defaults: defaults)
         consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "dashscope-us.aliyuncs.com")
         let grant = try #require(consent.currentGrant)
