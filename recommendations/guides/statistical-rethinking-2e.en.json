@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "By the time you’ve read “10 times 20,” you’ve probably finished the multiplication. McElreath is just getting started. He takes the numbers 1 and 2, multiplies both by ten, takes their logs, adds the logs, then exponentiates the sum. At long last, 200.\n\nRun the script one line at a time and you can see what x holds at each step. Keeping the script makes it easier to find the step where something went wrong.\n\nA change in calculation order can rescue a result. Raise 0.01 to the 200th power and take the natural log. The computer says negative infinity. Somewhere along the way the number got so small the machine rounded it to zero. Take the log first and multiply by 200 and there’s your answer, about −921. That lost speck of a number will come to mind again when the book starts multiplying strings of probabilities.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "scaffolding": "Like the supports around a building, the long calculation of 10 times 20 puts each step within reach while the reader learns the structure.",
+        "running one line at a time": "Watching the value of x after each instruction makes it possible to trace a surprising answer back to the line where it first appeared.",
+        "logarithms": "A roundabout way to get 200 earns its keep with tiny probabilities. Adding their logs can preserve a result that ordinary multiplication loses.",
+        "numerical underflow": "The computer rounds 0.01 raised to the 200th power to zero. Taking the log first preserves an answer near −921.",
+        "prior prediction": "Before showing a model any measurements, McElreath asks what sort of world its starting assumptions would lead it to expect."
+      }
     },
     {
       "chapterTitle": "Chapter 1: The Golem of Prague",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "A glance through the window tells you the trees are swaying hard. You’d put good money on a strong wind outside. Now suppose someone wants a breeze. They send a crowd up into the trees to give the branches a good shake. Inside, the view looks much the same. Where’s the wind?\n\nIn a Prague legend, writing a word on the forehead of a clay figure brings it to life. McElreath recognizes an old friend in this obedient creature. His own statistical models do exactly as they’re told. Feed one the movement of the branches and it reports wind. Give it an entirely different job and it will cheerfully follow the old instructions.\n\nMcElreath’s point is that selecting a statistical test does not settle the question being asked. Predicting whether to take a coat is a different task from making still air move. Swaying branches may help predict wind, but that alone does not mean shaking branches will create it; an intervention question also calls for causal reasoning.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "clay golem": "A word brings the Prague legend’s obedient creature to life. A statistical model can be just as obedient even when given the wrong job.",
+        "test selection": "Choosing a test by the kind of numbers on the page leaves open whether the reader wants to predict wind or produce a breeze.",
+        "black swans": "One black swan can settle a claim about every swan. It leaves a claim about what colour most swans are very much alive.",
+        "the blur of Saturn": "Another look through the same blurry instrument may leave several explanations of Saturn’s shape just as plausible as before.",
+        "causal intervention": "Swaying branches are a good reason to expect wind outside. Sending people up the trees to shake them makes a poor plan for cooling the room."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Small Worlds and Large Worlds",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Four marbles in a bag. Draw one, note its color, put it back and shake. You see blue, white, blue. All white and all blue are out. That leaves one, two or three blue marbles. Which bag would you bet on?\n\nGive the white marbles little numbers. With just one blue, you must have drawn the very same marble first and last, but any of three whites could have turned up in between. Three paths. With two blues you get eight paths, with three you get nine. Give the five mixes equal chances at the start and three blues wins by a whisker. Another blue draw widens the lead.\n\nThen word comes from the factory. They make twice as many bags with two blues as with three. Run the count again and two blues pulls ahead, 32 to 27. The globe-tossing example also starts with a prior distribution: before observing the catches, possible proportions of water can already carry different weights.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "forking paths": "Blue, white, blue can happen three ways with one blue marble in the bag, eight with two and nine with three.",
+        "sampling with replacement": "The first blue marble goes back into the bag. That same marble can turn up again on the very next draw.",
+        "prior weights": "The factory makes twice as many bags with two blues as with three. That earlier information can change which bag wins after four draws.",
+        "globe tossing": "Nine catches put a fingertip on water six times. The unknown quantity the exercise tracks is how much of the globe water covers.",
+        "grid approximation": "Imagine marking regular stops between no water and all water. Each proposed proportion gets a weight from the prior and the catches."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Sampling the Imaginary",
@@ -96,9 +117,16 @@
         "A test catches 95 of the 100 vampires in a town of 100,000. It also flags 999 mortals. How worried should someone with a positive result be?",
         "Six landings on water or six switches between water and land. Which comes as more of a surprise to the model?"
       ],
-      "aiNarrative": "The nine results are water, land, water, water, water, land, water, land, water. There are six water landings and six switches between water and land. The total alone misses that pattern.\n\nLet the computer toss the globe, too. For each round it draws a proportion of water from the posterior, then uses that proportion to simulate nine landings. Even if you knew the proportion, you couldn’t say where your finger would land next. And you’re still a little hazy on the proportion itself.\n\nIn the simulations a longest run of three identical outcomes is most common, while the observed sequence switches between water and land six times relatively rarely. The water total looks ordinary, but the order suggests checking the toss and independence assumptions; it is a clue, not proof that they fail.",
+      "aiNarrative": "The nine results are water, land, water, water, water, land, water, land, water. There are six water landings and six switches between water and land. The total alone misses that pattern.\n\nLet the computer toss the globe, too. For each round it draws a proportion of water from the posterior, then uses that proportion to simulate nine landings. Even if you knew the proportion, you couldn’t say where your finger would land next. And you’re still a little hazy on the proportion itself.\n\nIn the simulations, the most common longest run is three identical outcomes. Relatively few simulations match the six switches we saw in the actual tosses. The water total looks ordinary, but the order suggests checking the toss and independence assumptions; it is a clue, not proof that they fail.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "vampire test": "In a fictional city of 100,000, the test picks out 95 vampires and gives 999 false alarms. Finding a real vampire remains unusual.",
+        "natural frequencies": "Count who receives a positive result. The 95 vampires stand among 1,094 residents, making the scale of the false alarms visible.",
+        "highest posterior density interval": "For a chosen share of the posterior, the shortest interval can sit against a boundary. A central interval may miss that dense end.",
+        "loss function": "Charging by the size of a miss favours the median here. Squaring the miss before charging shifts the preferred answer to the mean.",
+        "posterior predictive check": "Simulated tosses often match the six water landings. Six switches between land and water are less common, a clue to look at the throwing."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Geocentric Models",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "McElreath stands 178 centimeters tall, so he centers his prior for average height there. To reduce the influence of his own height, he tries a very wide prior. The simulated results include negative heights and extreme values above 272 centimeters. The example shows how a broad prior can assign weight to implausible outcomes.\n\nWith data from ten adults, plausible regression lines spread widely at the ends of the weight range. With all 352 adults, uncertainty about the mean relationship narrows, though individuals of the same weight still vary in height.\n\nA model’s 89% interval for mean height at a given weight therefore differs from its 89% interval for an individual prediction. The latter also accounts for individual variation around the mean and is usually wider.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Ptolemy’s epicycles": "Circles riding on circles can tell us where to look for Mars. Sending a probe there asks more of an explanation.",
+        "prior predictive simulation": "Let the model imagine heights before measuring anyone. A very broad prior produces some adults below zero centimetres and others above 272.",
+        "centering weight": "Subtracting the sample’s average weight moves zero to a useful place. The intercept now describes expected height for someone of average weight.",
+        "individual prediction interval": "Even with 352 adults to learn from, two people of equal weight may differ in height. The individual prediction band includes that variation.",
+        "cherry blossoms and B-splines": "Smooth pieces of curve work together to follow flowering dates through time. A local bend need have little effect on distant years."
+      }
     },
     {
       "chapterTitle": "Chapter 5: The Many Variables & The Spurious Waffles",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "A Waffle House still open after a hurricane is a reassuring sight for relief workers. Yet the state data put the chain in an awkward position: states with more outlets per million residents tend to have higher divorce rates. The chain began in Georgia and expanded largely across the South, a shared regional background worth considering when interpreting the association.\n\nSwap the waffles for the marriage rate and the joke gets harder to spot. On its own, the rate gives you a pretty good guess at how common divorce is in a state. What if you already know the median age at marriage? The estimated standardized slope for marriage rate shrinks to about −0.07. Even its sign is up for grabs.\n\nThe primate milk data offer a different surprise. Species with a larger proportion of neocortex in the brain also tend to be heavier. Yet the two traits point in opposite directions for milk energy. Put both in the model and the slopes they’d been hiding from each other get steeper. The picture is clear enough. There’s still more than one way to draw the causal arrows.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Waffle House": "States with more outlets per million people tend to have higher divorce rates. The chain’s concentration in the South supplies a geographical clue.",
+        "median age at marriage": "Line up the ages at which people first married. The middle of that line helps explain why two states with similar marriage rates might differ.",
+        "conditional independence": "Once first-marriage age enters the model, knowing the marriage rate may add little to a divorce prediction. Even the remaining slope’s sign is uncertain.",
+        "masking": "In the primate data, body mass and neocortex proportion rise together yet point in opposite directions for milk energy. Each can obscure the other.",
+        "category index": "A number can tell the model which group’s parameters to use. Assigning a country the number six gives it no natural rank above five."
+      }
     },
     {
       "chapterTitle": "Chapter 6: The Haunted DAG & The Causal Terror",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "Twenty grants for two hundred proposals. The panel gives newsworthiness and trustworthiness equal weight. In the simulation the two scores start out independent. Look only at the winners and the correlation comes to −0.77. Imagine a proposal with little chance of making headlines. How convincing would the science have to be to get it into the top twenty?\n\nMcElreath cooks up another odd world. Everybody gets a happiness score at birth and keeps it through every birthday. Yet split the adults into married and single groups and average happiness falls with age in both.\n\nIn this simulation, happier people are more likely to marry early; as age increases, less happy people also enter the married group. Meanwhile, happier people keep leaving the unmarried group. No individual’s happiness changes, but group composition does, creating a misleading age trend when the data are split by marital status.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "blue dots for funded proposals": "Only 20 of 200 simulated proposals receive grants. Among the blue dots, trustworthiness and news value show a correlation near −0.77.",
+        "collider bias": "Both scores help determine funding. Selecting just the winners makes independent strengths appear to compete, since a quiet proposal needs unusually convincing science.",
+        "multicollinearity": "Left and right leg lengths tell such similar stories that the model can estimate their combined contribution far better than either separate share.",
+        "post-treatment bias": "Controlling for an intermediate result can hide the very part of an intervention’s effect that works through that result.",
+        "backdoor paths": "A region can influence both sides of an observed association. A causal diagram helps distinguish that indirect connection from the effect under study."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Ulysses’ Compass",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "The model fits the mean brain volumes of seven hominin species exactly, yet near a body mass of 58 kilograms its curve crosses zero and even predicts negative brain volume. The sample has no species in that weight range. A perfect fit at the observed points conceals an absurd prediction in the gap.\n\nBefore scoring a model, decide what the test is. A new forecaster rolls into town, predicts sunshine every day and gets seven days out of ten right. Follow his advice and you get soaked on the other three. In the book’s little accounting system, an umbrella costs one point and a soaking costs five. Still ready to fire the old forecaster?\n\nCross-validation lets each observation take a turn as the test. Put it aside, let the model learn from the rest, then bring it out. If you also want to know what would happen after an intervention, even a runaway win on prediction does not establish causation. A causal graph helps identify what to adjust for and which adjustments could introduce bias.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "overfitting": "A curve passes perfectly through all seven species’ averages and predicts negative brain volume near 58 kilograms, in a gap between the observations.",
+        "regularizing prior": "A prior favouring modest slopes gives a large coefficient less freedom to follow a stray observation unless the other evidence supports it.",
+        "KL divergence": "Using one distribution to predict outcomes from another costs information on average. This measure asks how much the choice costs in that direction.",
+        "leave-one-out cross-validation": "One species at a time sits out the fitting. Its observed brain volume then gives the curve a test on a point it never saw.",
+        "WAIC": "This score combines the model’s predictions for individual observations with an allowance for complexity to estimate how well it might predict fresh observations."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Conditional Manatees",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "The author compares tulips under different watering and shade conditions in a greenhouse. Under heavier shade, the model predicts a smaller change in bloom size as water increases; with more light, the same increase in water can have a larger effect.\n\nWithout an interaction, the model gives water the same slope at every shade level: changing shade can shift the prediction up or down but cannot change water’s effect.\n\nAdding an interaction lets the water slope vary with shade. Conversely, the predicted effect of reducing shade can depend on soil moisture. These are relationships in the model and do not by themselves establish causation.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "conditioning on survival": "The scars on five living manatees record injuries they survived. The most common marks may tell us little about the injuries most likely to kill.",
+        "terrain ruggedness": "The fitted association with income changes direction between the African countries and the rest of the sample. Geography alone leaves the reason open.",
+        "interaction": "The predicted gain in tulip bloom size from extra water shrinks under heavier shade. One condition changes the effect associated with the other.",
+        "shade": "The greenhouse has three levels of shade. Holding each one steady in turn lets readers compare what the model expects from additional water.",
+        "triptych plot": "Three panels put the watering lines side by side. As shade deepens, the interaction model lets those lines grow flatter."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Markov Chain Monte Carlo",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "The king is on island ten. A coin toss nominates its neighbor, island one, with a tenth as many people. Into a bag go one shell and nine stones. He reaches in. If he pulls out a stone, he stays put. Write down “island ten” again.\n\nDuring the first hundred weeks the king’s location jumps around. Over 100,000 simulated weeks, the time spent on each island comes close to its share of the population. Let each island stand for a combination of parameter values. Once the chain settles down, the king’s whereabouts each week give us a draw from the joint posterior.\n\nWhat if the chain gets nowhere? In the book’s example, one intercept comes out around −365 and the other around +365. The effective sample size for each is two. Add 100 to the first and subtract 100 from the second. The predicted mean won’t budge. All the data can tell us about the two is their sum.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "island kingdom": "Over 100,000 simulated weeks the king spends roughly each island’s share of the population there. Even a week spent staying put counts.",
+        "Metropolis algorithm": "Going from island ten to island one takes a lucky draw from a bag containing one shell and nine stones. A stone means staying home.",
+        "leapfrog steps": "The second king rides through a valley. Short alternating changes in position and momentum trace an approximate route over the landscape.",
+        "rank histograms": "Mix the draws into one ordered list and look at where each chain’s draws fall. Uneven patterns can reveal disagreements between chains.",
+        "effective sample size": "Thousands of related draws may carry little independent information. In the two-intercept example, each estimate has an effective sample size of just two."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Big Entropy and the Generalized Linear Model",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Skip the formula for a moment. Ten numbered pebbles fall independently into five buckets, each bucket equally likely. There’s exactly one way for all ten to land in bucket three. Give one to bucket two. You have ten choices. Give another to bucket four. Nine choices left. The same innocent little row of counts, one, eight, one, now stands for 90 arrangements.\n\nTwo in each bucket? That’s 113,400 ways. McElreath has a practical question in mind. Given how little we know, how much of our own guesswork should go into the model? Maximum entropy honors the constraints we have and leaves as much room as possible for everything else.\n\nTry a new constraint. Draw twice with replacement, averaging 1.4 blues per pair. Can two whites and two blues still get a quarter of the probability each? Keep white-blue and blue-white separate. In the maximum entropy solution, blue-blue gets nearly half the probability all to itself. In a generalized linear model that mean can vary. Which link will keep a probability of 1.2 out of your predictions?",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "numbered pebbles": "Ten distinguishable pebbles can all fall into bucket three in just one way. Putting two in each of five buckets allows 113,400 arrangements.",
+        "maximum entropy": "The model keeps the constraints the reader actually knows, such as an average number of blue draws, while leaving other possibilities as open as it can.",
+        "sampling with replacement": "Putting the first ball back restores the original choice. Blue then white and white then blue still count as different paths.",
+        "inverse logit": "A straight line can sail past a probability of one. This conversion bends both ends back into the range of possible probabilities.",
+        "log link": "The model adds contributions on a logarithmic scale. Returning to the original scale keeps the expected count positive even when those contributions are negative."
+      }
     },
     {
       "chapterTitle": "Chapter 11: God Spiked the Integers",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Chimp two pulled the left lever 72 times. That’s out of 72.\n\nBoth dishes on the chimp’s side contain food, so either lever pays off for the chooser. On the far side only one dish has food. Researchers vary its position and whether a partner is present. Counting only food delivered across the table can miss chimp two’s persistent preference for the left lever.\n\nThe seven chimps do not all respond alike when a partner appears; some observed changes are pronounced. The model gives each chimp a separate side preference but shares the experimental-condition effect across them, producing flatter predictions. That raises a question: does the shared effect conceal individual differences?",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "tide prediction engine": "Lord Kelvin’s machine combines several periodic motions. Watching a single gear gives little sense of when the tide will reach its height.",
+        "left-side preference": "Chimp two pulled left 72 times out of 72. Counting only when a partner got food could miss that striking loyalty to one side.",
+        "binomial regression": "Within one experimental condition, the model can compare how often a chimp chose a lever with the total number of chances to choose it.",
+        "admission rates": "One overall figure for Berkeley’s 4,526 applications conceals how unevenly people applied to six departments with different chances of admission.",
+        "Poisson regression": "A week gives monks more time to finish manuscripts than a day. The model can compare counts while allowing for that difference in opportunity."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Monsters and Mixtures",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Call every zero in the ledger a drinking day and the monks have a fair complaint. True, when they open the wine cellar, no manuscript gets finished. But they could spend all day copying, fall one page short, and earn exactly the same zero.\n\nThe simulation assigns a 20% chance that the monks stop work to drink on a given day; even when they work, they may finish zero manuscripts. The model sees only daily completed counts and estimates a stop-work probability of about 22%, but cannot identify the cause of each zero. The author knows the simulated causes; real records need not reveal them.\n\nA different sort of number comes up in another example. How much do you like fish? Is the change of heart from one to two as big as the one from five to six? For the seven ratings in the trolley study, subtract the probability of scoring three or less from that of scoring four or less. The strip left over is the probability of exactly four.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "overdispersion": "Even after the predictors enter the model, the counts may scatter more widely than expected. Some variation still needs an explanation.",
+        "gamma-Poisson": "Different societies may have different underlying rates for the tools counted. Allowing those rates to vary gives the model room for a wider spread.",
+        "zero inflation": "A monk may finish nothing after a day drinking or a day copying an unfinished manuscript. The ledger records the same zero either way.",
+        "cumulative probability": "The probability of a rating up to four includes every lower rating. Subtract the probability up to three and exactly four remains.",
+        "ordered cutpoints": "Six boundaries divide a scale into seven possible responses. Their order matters, and the gaps between them need not be equal."
+      }
     },
     {
       "chapterTitle": "Chapter 13: Models With Memory",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "All ten tadpoles in the second tank survived. Looking at that tank alone gives a survival rate of 100 percent, but would that be a sound prediction for the next batch? The model also learns from the other 47 tanks, pulling this estimate a little toward the group.\n\nA tank that began with 35 tadpoles has more evidence of its own, so its estimate moves less. McElreath simulates 60 ponds with known survival probabilities and compares estimation errors: partial pooling helps markedly with five tadpoles per pond, but has no clear advantage with 25. Shrinking toward the group can also hurt when a pond really is an outlier.\n\nThe chimpanzee lever experiment brings individual variation back into view. Each simulated chimp has a connected set of choices across four treatments. An animal with an average preference cannot stand in for those who favor the same side no matter how the conditions change.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "coffee robot": "The robot has already waited four minutes. How much that tells it about today’s order depends partly on what it remembers about this café.",
+        "varying intercepts": "Each of the 48 tanks gets its own starting estimate of survival. The model can still learn something about what tanks have in common.",
+        "partial pooling": "All ten tadpoles in one tank survived. Evidence from the other 47 tempers the prediction for the next batch, especially in small tanks.",
+        "the Devil’s Funnel": "A broad region pinches into a narrow neck as the scale changes. A sampler comfortable in one part can struggle in the other.",
+        "chimpanzee preferences": "One animal picks the same side whatever the arrangement. A prediction for an average chimp can hide a great deal of individual consistency."
+      }
     },
     {
       "chapterTitle": "Chapter 14: Adventures in Covariance",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "A coffee-drinking robot samples morning and afternoon waits five times each at twenty imaginary cafés. A longer morning wait tends to accompany a more negative afternoon-minus-morning difference; compare the two waits directly, however, and a busy café may still be busier in the afternoon. Changing the quantity compared can change the direction of correlation.\n\nIn a Nicaraguan gift ledger, the estimated correlation between households’ overall tendencies to give and receive is about −0.40. After accounting for those tendencies, the estimated correlation between reciprocal effects for a particular pair is about +0.88. The ledger cannot separate repayment from obligations to relatives.\n\nMcElreath simulates 500 people with schooling’s true effect on wages set to zero. Ordinary regression estimates 0.40, and directly adding birth quarter moves the estimate to 0.64; an instrumental-variable model that jointly models residuals comes closer to zero. Its causal interpretation depends on independence and exclusion assumptions that require domain evidence.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "varying slopes": "A morning queue and an afternoon queue needn’t differ by the same amount at every café. Each shop gets its own estimate of the change.",
+        "covariance matrix": "The table records how much morning waits vary across cafés and whether a longer morning wait tends to accompany a bigger afternoon change.",
+        "quarter of birth": "In a simulation of 500 people, birth timing helps examine the relationship between schooling and pay. The interpretation rests on assumptions beyond the figures.",
+        "gifts between households": "Two households may give generously to each other even if generous households generally receive less. The ledger leaves family obligations and repayment tangled together.",
+        "Gaussian process": "The model lets nearby islands have similar tool counts. How much information one island lends another depends on their geographical separation."
+      }
     },
     {
       "chapterTitle": "Chapter 15: Missing Data and Other Opportunities",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "The Big Island of Hawaii gets one entry per century from 1000 to 1800. Did people believe in gods who rewarded good conduct or punished wrongdoing? Eight unknowns, then one yes. Fill those blanks with a casual string of zeros and you’ve just decided when a belief took hold.\n\nDropping every row with a blank has a price. Of 29 primate species, 12 lack a neocortex proportion; removing them also throws away their measured body masses and milk energy. McElreath estimates the missing values in a joint model with log body mass. Those estimates remain uncertain and are not observed measurements; the posterior mean correlation in this model is about 0.60.\n\nIf body mass can help with the primates, why is Hawaii such a problem? The very question under study is whether those beliefs affect population growth. Guess the beliefs from population size and you risk writing your answer into the data.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "measurement error": "Each state’s divorce rate comes with uncertainty of its own. In the model, a noisy estimate has more room to move than a precise one.",
+        "the dog ate my homework": "A noisy home might disrupt a pupil’s work and excite the dog. What the dog eats could then change the apparent link between effort and grades.",
+        "missingness mechanisms": "Eight centuries of blanks in Hawaii’s record leave the date of a belief’s arrival unknown. Writing zeros there would quietly answer the question in advance.",
+        "Bayesian imputation": "Twelve primate species lack one measurement. A joint model uses their recorded body masses while carrying several possible values for each missing entry.",
+        "marginalizing discrete variables": "In the birdsong example, the cat may be present or absent. The model gives both possibilities weight when judging the notes heard."
+      }
     },
     {
       "chapterTitle": "Chapter 16: Generalized Linear Madness",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "One box, three tubes in different colors. Four children each drop in a ball. Three pick one color, one picks another. The fifth child picks the same color as the three. Before you call that following the crowd, what if the child just copied whoever went first?\n\nLet the lone dissenter go first and the two strategies point to different tubes. Of 629 children, about 46% picked the majority color. McElreath gives five strategies a shot at explaining each choice, including picking a tube at random. In this model, following the majority accounts for roughly 20 to 30%. With just one turn per child, it’s hard to tell what any one of them had in mind.\n\nThe Hudson’s Bay Company recorded pelts in thousands. Even if the number of hares in the woods held steady, a changing fraction caught each year could send those figures swinging. To work backward to the wild population, one needs independent evidence about the capture fraction.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "the Vitruvian Can": "Picture a person as a cylinder whose width grows with height. That simple sketch suggests why weight might rise with the cube of height.",
+        "identifiability": "A wider cylinder of lighter material might weigh just as much. Height and weight alone leave the separate contributions of shape and density uncertain.",
+        "three colored tubes": "Three children choose one colour and a fourth another. Put the dissenter first and copying the first child becomes distinguishable from following the majority.",
+        "mixture of strategies": "About 46% chose the majority colour, yet several of the five proposed strategies can produce that choice. Each child had just one turn.",
+        "lynx and hares": "The Hudson’s Bay Company counted pelts. Its ledger mixes changes in wild populations with changes in the fraction caught each year."
+      }
     },
     {
       "chapterTitle": "Chapter 17: Horoscopes",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "Enrico Fermi once thought he had discovered elements 93 and 94 and even named them. What he had was a mixture of lighter elements already known to science. Neptunium and plutonium occupy those positions today. The tidy periodic table gives no hint of that detour.\n\nMcElreath pulls back from a single discovery to a whole population of competing hypotheses. Who gets the money to keep a study going for ten years? Who gets to spend time repeating someone else’s work? Even if a critic writes up a correction, will it travel with the original paper to the next reader?\n\nNear the end he leaves you with a small, practical job. Think of that familiar phrase, “available on request.” If you never answer tomorrow’s email, could a colleague still redraw your graph? As far as privacy allows, put the data, scripts and record of changes within reach.",
       "estimatedMinutes": 5,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "horoscopes": "A prediction broad enough to fit almost anyone can seem uncannily right afterward. McElreath suspects general statistical advice can have the same charm.",
+        "Fermi’s elements": "The supposed new elements 93 and 94 turned out to be a mixture of lighter ones. The tidy periodic table hides that wrong turn.",
+        "pessimistic induction": "How many confident explanations have already needed replacing? Their history gives readers a reason to leave room for error in today’s favourites.",
+        "publication bias": "Some results reach print more readily than others. Even a careful review can magnify the imbalance if those papers are all it has to work with.",
+        "preregistration": "Publishing a plan before the results arrive lets readers distinguish earlier decisions from later changes and examine the reasons for those changes."
+      }
     }
   ]
 }

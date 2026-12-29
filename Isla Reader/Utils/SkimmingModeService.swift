@@ -57,6 +57,7 @@ struct SkimmingChapterSummary: Codable, Identifiable, Hashable {
     let structure: [SkimmingStructurePoint]
     let keySentences: [String]
     let keywords: [String]
+    let keywordExplanations: [String: String]?
     let inspectionQuestions: [String]
     let aiNarrative: String
     let estimatedMinutes: Int
@@ -71,6 +72,7 @@ struct SkimmingChapterSummary: Codable, Identifiable, Hashable {
         case structure
         case keySentences
         case keywords
+        case keywordExplanations
         case inspectionQuestions
         case aiNarrative
         case estimatedMinutes
@@ -81,6 +83,7 @@ struct SkimmingChapterSummary: Codable, Identifiable, Hashable {
          structure: [SkimmingStructurePoint],
          keySentences: [String],
          keywords: [String],
+         keywordExplanations: [String: String]? = nil,
          inspectionQuestions: [String],
          aiNarrative: String,
          estimatedMinutes: Int) {
@@ -89,6 +92,7 @@ struct SkimmingChapterSummary: Codable, Identifiable, Hashable {
         self.structure = structure
         self.keySentences = keySentences
         self.keywords = keywords
+        self.keywordExplanations = keywordExplanations
         self.inspectionQuestions = inspectionQuestions
         self.aiNarrative = aiNarrative
         self.estimatedMinutes = estimatedMinutes
@@ -101,6 +105,7 @@ struct SkimmingChapterSummary: Codable, Identifiable, Hashable {
         self.structure = try container.decodeIfPresent([SkimmingStructurePoint].self, forKey: .structure) ?? []
         self.keySentences = try container.decodeIfPresent([String].self, forKey: .keySentences) ?? []
         self.keywords = try container.decodeIfPresent([String].self, forKey: .keywords) ?? []
+        self.keywordExplanations = try container.decodeIfPresent([String: String].self, forKey: .keywordExplanations)
         self.inspectionQuestions = try container.decodeIfPresent([String].self, forKey: .inspectionQuestions) ?? []
         self.aiNarrative = try container.decodeIfPresent(String.self, forKey: .aiNarrative) ?? ""
         
@@ -470,6 +475,7 @@ final class SkimmingModeService {
             structure: [],
             keySentences: summary.keySentences,
             keywords: summary.keywords,
+            keywordExplanations: summary.keywordExplanations,
             inspectionQuestions: summary.inspectionQuestions,
             aiNarrative: summary.aiNarrative,
             estimatedMinutes: summary.estimatedMinutes

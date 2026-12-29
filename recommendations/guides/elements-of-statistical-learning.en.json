@@ -29,7 +29,12 @@
       ],
       "aiNarrative": "More data does not make an answer appear by itself. In the first preface, the authors describe learning from data: when an outcome is available, inputs can be used to predict it; without an outcome, the question turns to relationships and patterns among inputs.\n\nThe book brings methods from statistics, computer science and engineering into a shared statistical framework. It emphasizes the ideas behind methods while acknowledging that some mathematical detail is needed.\n\nThe second preface describes four added chapters on random forests, ensemble learning, undirected graphical models and high-dimensional problems. The authors also acknowledge that the first edition did not clearly distinguish error conditional on a training set from unconditional error, and say they corrected it.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "supervised learning": "Examples with known answers teach a method to predict answers for new cases.",
+        "unsupervised learning": "A method looks for structure in data without labels telling it the outcome.",
+        "error assessment": "How well will a prediction hold up on new examples? In this edition the authors clarify two ways of asking that question."
+      }
     },
     {
       "chapterTitle": "Questions we can ask of data",
@@ -49,7 +54,12 @@
       ],
       "aiNarrative": "A spam message in your inbox is annoying. A vital message discarded as spam may cost much more. The authors begin with this familiar problem to show that a classifier must weigh consequences as well as count mistakes.\n\nNext come measurements used to predict a continuous value in a prostate-cancer study, and images of handwritten postal digits whose uncertain predictions can be held back for review. Change the inputs and outputs, and the learning problem changes with them. The medical data illustrate statistical methods, not personal treatment.\n\nWhat if there is no answer label? A gene-expression heatmap and clustering invite us to explore similarities among samples and genes. Those groupings still need interpretation; a color or a distance alone cannot establish a biological cause.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "supervised learning": "Recorded outcomes let a method learn how inputs relate to results.",
+        "unsupervised learning": "With no answer key, the search turns to groups of similar observations or directions of variation.",
+        "cost of errors": "A missed case and a false alarm both count as mistakes. Which one matters more depends on what happens next."
+      }
     },
     {
       "chapterTitle": "Two starting points for prediction",
@@ -69,7 +79,12 @@
       ],
       "aiNarrative": "Given labeled points, a linear classifier draws a boundary across the whole space. Nearest neighbors look around a new point and let nearby examples vote. The first relies on a stronger global assumption; the second is flexible but can be sensitive to local noise.\n\nWith one neighbor, a training point can recognize itself. Memorizing old cases is not the same as predicting new ones, though. More neighbors make the vote steadier, but may blur meaningful differences. The simulations show why no single level of complexity wins everywhere.\n\nIn many dimensions, even a neighborhood containing enough observations can stretch surprisingly far. Local approximations become harder to trust. Bias, variance and irreducible noise provide a recurring way to think about these choices. In the unit-cube example, a ten-dimensional neighborhood containing 10% of the volume spans about 79% of the range along every coordinate.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "least squares": "The aim is to minimize the sum of squared differences between predictions and observations.",
+        "nearest neighbors": "Several of the most similar examples vote on the class of a new example.",
+        "bias and variance": "A prediction can be consistently off the mark or change considerably from one sample to the next. The chapter gives each problem a name."
+      }
     },
     {
       "chapterTitle": "Making regression models smaller",
@@ -90,7 +105,13 @@
       ],
       "aiNarrative": "A regression can combine several variables, transformations and interactions; linearity refers to its coefficients. When predictors are strongly correlated, individual coefficients may move substantially with the sample, so a single number deserves a careful reading.\n\nSubset selection keeps or discards variables. Ridge shrinks coefficients, while the lasso can shrink some all the way to zero. These strategies treat correlated predictors differently, and the model best for prediction need not be the clearest explanation.\n\nThe prostate-data example compares methods on one problem: choose complexity within the training data, then assess the choice on held-out observations. Searching for variables also creates uncertainty that ordinary standard errors calculated after selection do not capture.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "least squares": "The regression coefficients are chosen to minimize the sum of squared residuals.",
+        "ridge": "A penalty on squared coefficient sizes can make estimates more stable.",
+        "lasso": "Penalizing the sum of absolute coefficient values can drive some coefficients all the way to zero.",
+        "feature selection": "From the candidate inputs, keep the ones that help predict the outcome."
+      }
     },
     {
       "chapterTitle": "Where should the boundary go?",
@@ -110,7 +131,12 @@
       ],
       "aiNarrative": "Classification offers several routes. Linear discriminant analysis starts with class distributions, logistic regression models class probabilities, and a separating hyperplane focuses on the space between classes. Similar-looking boundaries can rest on different assumptions. In one three-class example, linear regression on class indicators masks the middle class even though linear boundaries can separate the classes.\n\nShared class covariance yields a linear discriminant boundary; separate covariances allow a curved one but require more estimates. Class prior probabilities matter too, so the boundary need not lie halfway between class centers.\n\nLogistic regression avoids specifying the full distribution of the inputs, but perfectly separated training data can send unregularized maximum-likelihood coefficients toward infinity. A maximum-margin separator provides geometric intuition, not an automatic guarantee on new cases.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "discriminant analysis": "The distribution of observations within each class helps determine where a new example belongs.",
+        "logistic regression": "The inputs describe the log odds of one class relative to another.",
+        "maximum margin": "The boundary keeps as far as possible from the nearest samples on either side."
+      }
     },
     {
       "chapterTitle": "Curves with room to bend",
@@ -130,7 +156,12 @@
       ],
       "aiNarrative": "A straight line can be too rigid. Transform the input into basis functions and combine those functions linearly, however, and the resulting relationship can bend. A global polynomial does this, but a local change can affect the curve far away.\n\nSplines join separate polynomial pieces under smoothness constraints. Natural cubic splines also constrain behavior beyond the boundary knots; smoothing splines balance fit against a penalty on curvature. More smoothing can quiet noise while concealing a real turn.\n\nSpeech and health-study examples show why structure among neighboring frequencies or measurements can stabilize an estimate. The useful question is not whether to smooth as much as possible, but how much detail validation suggests retaining. In the phoneme example, coefficients vary smoothly across 256 frequencies. On that particular split the fit to training data worsens while test error falls; the result is not a guarantee for every dataset.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "basis functions": "These functions transform the input into a collection of basic shapes that can be combined.",
+        "splines": "A spline joins pieces of polynomial curves smoothly at points called knots.",
+        "smoothing penalty": "A sharp bend carries a cost. In the speech example the authors ask how much real detail might disappear along with the noise."
+      }
     },
     {
       "chapterTitle": "Learning from the neighborhood",
@@ -150,7 +181,12 @@
       ],
       "aiNarrative": "A kernel smoother does not force one curve to explain everything at once. At each prediction point it gives nearby observations more weight. Too narrow a window follows noise; too broad a window can erase a real change in direction.\n\nLocal linear regression fits a line within the neighborhood rather than just taking a weighted average. This can help near a boundary, where observations lie on only one side. Bandwidth still matters, and high dimensions make genuinely nearby observations harder to find.\n\nRelated ideas estimate densities and classify observations. Naive Bayes assumes features are independent within each class: often a simplification, but one that sharply reduces the number of parameters. Its usefulness depends on how that assumption meets the data.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "kernel smoothing": "Nearby observations usually carry greater weight in the prediction.",
+        "bandwidth": "Bandwidth controls how wide a neighborhood around the prediction point has an influence.",
+        "local linear regression": "A separate straight line fits the observations near each point where a prediction is needed."
+      }
     },
     {
       "chapterTitle": "Do not be fooled by training scores",
@@ -170,7 +206,12 @@
       ],
       "aiNarrative": "A model that knows its training examples perfectly may stumble on unfamiliar cases. Increasing flexibility often lowers training error while test error first falls and then rises. The challenge is to estimate that gap before the future arrives.\n\nCross-validation repeatedly holds out part of the training set. Feature selection must happen inside each training fold: choosing variables using all observations first lets information from the validation fold leak into the choice and makes the score optimistic.\n\nBootstrap estimates, complexity measures and the distinction between conditional and average test error answer related but different questions. Decide whether you want to judge this fitted model or the whole procedure that produced it before choosing a measure.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "test error": "Even a perfect score on familiar examples can hide trouble. This measure asks how much goes wrong on cases kept out of the fitting process.",
+        "cross-validation": "Different portions of the data take turns as unfamiliar examples, giving several glimpses of how well predictions travel.",
+        "data leakage": "Using validation data too early to select features can make scores look artificially good."
+      }
     },
     {
       "chapterTitle": "Resampling to see uncertainty",
@@ -191,7 +232,13 @@
       ],
       "aiNarrative": "One fitted answer does not reveal how much it might change with the sample. The bootstrap repeatedly samples with replacement from the observations and recalculates the estimate. Its usefulness still depends on whether the original sample and resampling scheme suit the problem.\n\nBayesian methods combine prior information and data in a posterior distribution. EM handles latent variables or incomplete data: it computes the conditional expectation of the complete-data log likelihood under current parameters, then updates the parameters. Both deal with quantities we do not observe, but they solve different problems.\n\nA tree can change sharply when its training sample changes. Bagging grows models on bootstrap samples and averages their predictions or votes. Averaging can reduce instability; it cannot automatically remove systematic bias. Stacking instead learns how to combine fitted models.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "bootstrap": "Repeatedly sampling the observations with replacement gives an estimate of how much a statistic varies.",
+        "Bayesian inference": "Observed evidence updates prior beliefs about the parameters of a model.",
+        "EM": "The algorithm alternates between estimating hidden quantities and updating model parameters.",
+        "bagging": "Separate models trained on resampled data contribute to a single combined prediction."
+      }
     },
     {
       "chapterTitle": "Models that branch",
@@ -211,7 +258,12 @@
       ],
       "aiNarrative": "An additive model expresses a prediction as smooth contributions from individual variables. A decision tree takes a different route, repeatedly asking splitting questions and assigning simple predictions to the resulting regions. A small tree is easy to explain, but another sample may produce a different tree.\n\nThe spam example uses a tree to combine word and punctuation frequencies. Trees can capture interactions, yet greedy splits need not find the best overall structure. Deep trees can memorize training cases, so pruning and validation help control complexity.\n\nThe chapter also introduces PRIM for finding high-response regions, MARS for building models from piecewise linear functions, and mixtures of experts. Each gives different regions different treatment, but constructs and controls those regions differently.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "additive models": "Smooth curves describing how individual inputs affect the response add up to give the prediction.",
+        "decision trees": "A succession of tests sorts observations into different leaves of the tree.",
+        "pruning": "Removing branches that offer little improvement helps keep a tree from overfitting."
+      }
     },
     {
       "chapterTitle": "Small trees take turns",
@@ -231,7 +283,12 @@
       ],
       "aiNarrative": "Boosting does more than collect independent votes. At each round it examines where the current model falls short and adds another learner. AdaBoost changes observation weights so later classifiers pay more attention to examples that were hard to classify.\n\nGradient boosting extends the relay to different loss functions: each step seeks a direction that improves the current prediction, then uses a small tree to approximate it. Tree size controls the interactions a member can express; learning rate and number of rounds shape the final fit together.\n\nSpam, California housing and New Zealand fish examples put the method to work on different tasks. Variable importance and partial-dependence plots can illuminate a fitted model, but they cannot by themselves establish causation.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "AdaBoost": "Examples misclassified in one round carry more weight in the next.",
+        "gradient boosting": "Each round adds a model that moves the predictions in a direction that reduces loss.",
+        "learning rate": "This setting limits how much each new model can change the predictions."
+      }
     },
     {
       "chapterTitle": "How neural networks combine features",
@@ -251,7 +308,12 @@
       ],
       "aiNarrative": "A neural network sends inputs through hidden units, each applying a transformation, and combines their outputs to make a prediction. It can express complex relationships, although a hidden unit is not necessarily as easy to explain as a branch of a tree.\n\nTraining adjusts weights through optimization. Starting values, input scales, the number of units and regularization can all affect the result. A low training error does not eliminate overfitting; handwritten postal digits provide a concrete example of pixels becoming class predictions.\n\nThe authors also discuss Bayesian neural networks, model averaging and methods from a historical competition. The experiments reflect their time; the enduring lesson is to connect model design with training and validation.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "hidden units": "Intermediate layers transform the original inputs into new features the network can use.",
+        "optimization": "Prediction losses guide repeated adjustments to the strengths of connections in the network.",
+        "regularization": "Limiting the network’s flexibility can help keep it from overfitting the training examples."
+      }
     },
     {
       "chapterTitle": "From margins to kernels",
@@ -271,7 +333,12 @@
       ],
       "aiNarrative": "A support-vector classifier seeks a boundary between classes. Support vectors are not restricted to points just beside that boundary: they can lie on or inside the margin, including misclassified points. When perfect separation is impossible, a soft margin tolerates some violations while penalizing them.\n\nKernel methods replace an inner product with a suitable kernel, allowing a nonlinear boundary in a richer feature space. The kernel and regularization strength still need careful selection: a more elaborate space does not solve overfitting for us.\n\nThe authors also extend discriminant analysis. A smoothness penalty can exploit structure in neighboring pixels, while a mixture model allows several prototypes within a class. The right choice depends on the data and its assumptions.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "support vectors": "These particular training examples help determine where the boundary between classes falls.",
+        "soft margin": "Examples can cross the margin at a cost reflected in the training objective.",
+        "kernels": "A kernel computes inner products in a new feature space without explicitly listing all the features."
+      }
     },
     {
       "chapterTitle": "Nearest to whom?",
@@ -291,7 +358,12 @@
       ],
       "aiNarrative": "A nearest-neighbor classifier keeps training observations and searches for similar examples. Prototype methods summarize the data with fewer representatives. The first preserves detail but requires search; the second is compact but may lose information near the boundary.\n\nDistance is itself a modeling decision. A small rotation can move a handwritten digit far in pixel space even when a person still recognizes it. Tangent distance attempts to tolerate appropriate small transformations, without treating every possible transformation as harmless.\n\nAdaptive neighbors use class information to change which directions matter, potentially differently in different regions. Simulations and image examples illustrate these choices, while reminding us that a useful distance for one problem may fail on another.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "nearest neighbors": "The word nearest depends on what you compare. Tilt a handwritten digit slightly and a person may see the same number where a pixel comparison sees a large change.",
+        "prototypes": "A few carefully chosen examples stand in for the collection, much as one sample of a handwritten digit might represent many similar ones.",
+        "distance metrics": "Choosing how to measure distance also determines which observations look alike."
+      }
     },
     {
       "chapterTitle": "Finding structure without labels",
@@ -311,7 +383,12 @@
       ],
       "aiNarrative": "Without a ready-made answer, exploration begins by asking what similarity means. Market-basket rules find items that occur together, but a common item can make a rule appear impressive. Support, confidence and lift answer different questions; association is not causation.\n\nClustering changes with distance, scaling, algorithm and number of groups. A dendrogram offers one way to organize observations, not proof of a unique natural hierarchy. The tumor-expression example is an exploration, not a diagnosis.\n\nPrincipal components, nonnegative factorization, independent components and manifold methods compress or reconstruct data in different ways. High variance need not mean predictive importance, and a decomposition may not be unique. A PageRank example closes with a historical model of recursively weighting links.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "association rules": "Two products turn up together in many baskets. How much that tells you depends in part on how often people buy each item anyway.",
+        "clustering": "Grouping similar cases can reveal patterns before anyone has named the groups. The first question is what should count as similar.",
+        "principal components": "Successive perpendicular directions capture as much of the remaining variation as possible."
+      }
     },
     {
       "chapterTitle": "A forest of trees",
@@ -331,7 +408,12 @@
       ],
       "aiNarrative": "A single tree can swing with accidental changes in its training data. Averaging many trees makes predictions steadier. A random forest adds another twist to bootstrap sampling: at each split, it considers only a random subset of features, making the trees less alike.\n\nObservations left out of a tree's bootstrap sample can be used to assess that tree. Aggregating those out-of-bag predictions gives an error estimate. Permuting a feature can measure its importance to the fitted forest, but it is not the same as retraining without the feature: correlated substitutes may take its place.\n\nIf too few features are considered at each split, useful ones may rarely get a chance. Spam, nested-sphere and housing examples produce different comparisons. More trees stabilize the average, yet the limiting forest itself may still overfit.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "random forests": "Many trees grown with random samples and random selections of features contribute to the forest’s predictions.",
+        "out-of-bag error": "Each observation gets a prediction from trees whose training samples left it out.",
+        "variable importance": "Shuffling one input reveals how much predictive performance suffers when its information is lost."
+      }
     },
     {
       "chapterTitle": "After the ensemble plays, choose its members",
@@ -351,7 +433,12 @@
       ],
       "aiNarrative": "Ensemble learning builds candidate models and then combines them. Error-correcting output codes turn a multiclass problem into several binary problems, using redundant codes to tolerate some incorrect answers.\n\nSmall-step boosting resembles a lasso regularization path, though the paths do not always coincide. The authors' bet on sparsity is that a few components may carry much of the signal; whether that is plausible depends on the feature dictionary, sample size and noise.\n\nMore boosting rounds are not always better: the chapter gives an overfitting example, so stopping requires validation. The authors also build diverse collections of trees and then select or reweight them with regularization. Breaking trees into rules can produce combinations that are easier to inspect.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "ensembles": "Several models contribute to a single prediction. The chapter asks how many voices the final chorus really needs.",
+        "sparsity": "The authors’ hunch is that a few members of a large ensemble may do most of the useful work.",
+        "early stopping": "Stopping while the score on familiar examples is still improving may leave a model better prepared for new ones."
+      }
     },
     {
       "chapterTitle": "Drawing conditional relationships",
@@ -371,7 +458,12 @@
       ],
       "aiNarrative": "Nodes represent random variables; edges allow possible conditional relationships but do not by themselves guarantee dependence. An absent edge indicates conditional independence given the remaining variables. That is a statistical statement, not a causal arrow.\n\nFor Gaussian graphical models, the inverse covariance matrix helps reveal conditional independence. The graphical lasso encourages some relationships to become zero. A flow-cytometry example shows how the penalty changes the density of a protein network.\n\nDiscrete variables create another difficulty: the number of possible states grows rapidly. A restricted Boltzmann machine separates visible and hidden units into layers without within-layer connections, simplifying some conditional calculations. A handwritten-digit example illustrates its use and the need for approximate training.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "graphical models": "Nodes and the lines between them represent variables and their dependencies.",
+        "conditional independence": "Once the other information is known, neither variable gives any additional clues about the other.",
+        "graphical lasso": "Estimating a sparse inverse covariance matrix helps identify connections between variables."
+      }
     },
     {
       "chapterTitle": "When features outnumber observations",
@@ -392,7 +484,13 @@
       ],
       "aiNarrative": "With thousands of features and few observations, a flexible model can mistake chance variation for a pattern. Shrinkage, nearest shrunken centroids and feature selection reduce what must be estimated, each in a different way.\n\nA protein-spectrum example makes a practical tradeoff visible: raw features may predict better, while a model organized around spectral peaks can be easier for researchers to investigate. Supervised principal components screen features for association with the outcome before extracting shared variation; screening belongs inside cross-validation.\n\nThe final problem shifts from prediction to testing many features at once. Ordinary thresholds applied one by one can accumulate chance findings. Family-wise error concerns at least one false positive; the false discovery rate concerns the expected proportion of false positives among discoveries. They answer different questions.",
       "structure": [],
-      "estimatedMinutes": 8
+      "estimatedMinutes": 8,
+      "keywordExplanations": {
+        "high dimensions": "The number of variables is large and can even exceed the number of observations.",
+        "shrinkage": "Unstable estimates move toward more conservative values to temper extreme results.",
+        "supervised principal components": "The outcome guides variable selection before the main directions of variation are extracted.",
+        "false discovery rate": "What share of the reported discoveries can we expect to be false alarms? The chance of getting even one false alarm is a separate question."
+      }
     }
   ]
 }

@@ -439,6 +439,20 @@ function remember(b) {
 }
 const heading = (text, next) =>
   `<p class="crumb"><a href="${link({ view: activePeriod() })}">${t("navDiscover")}</a> / ${next || esc(text)}</p>`;
+function readerKeywords(chapter, lang) {
+  const { keywords, keywordExplanations } = chapter;
+  if (!keywords.length) return "";
+  const heading = `<h2>${t("readerKeywords")}</h2>`;
+  if (!keywordExplanations) {
+    return `<section>${heading}<p lang="${lang}">${keywords.map(esc).join(" · ")}</p></section>`;
+  }
+  const entries = keywords.map((term) => {
+    const explanation = keywordExplanations[term];
+    const meaning = typeof explanation === "string" ? `<dd>${esc(explanation)}</dd>` : "";
+    return `<dt>${esc(term)}</dt>${meaning}`;
+  });
+  return `<section>${heading}<dl lang="${lang}">${entries.join("")}</dl></section>`;
+}
 function guideReader(b, guide, selection, p, saved = false) {
   const idx = Number(p.get("read")) - 1;
   const chapter = Number.isInteger(idx) ? guide.chapters[idx] : null;
@@ -452,7 +466,7 @@ function guideReader(b, guide, selection, p, saved = false) {
        <section><h2>${t("chapterOverview")}</h2><div lang="${lang}">${paragraphs(chapter.aiNarrative)}</div></section>
        ${chapter.structure.length ? `<section><h2>${t("chapterStructure")}</h2><dl lang="${lang}">${chapter.structure.map((point) => `<dt>${esc(point.label)}</dt><dd>${esc(point.insight)}</dd>`).join("")}</dl></section>` : ""}
        ${chapter.keySentences.length ? `<section><h2>${t("keyPoints")}</h2>${bullets(chapter.keySentences)}</section>` : ""}
-       ${chapter.keywords.length ? `<section><h2>${t("readerKeywords")}</h2><p lang="${lang}">${chapter.keywords.map(esc).join(" · ")}</p></section>` : ""}
+       ${readerKeywords(chapter, lang)}
        ${chapter.inspectionQuestions.length ? `<section><h2>${t("questions")}</h2>${bullets(chapter.inspectionQuestions)}</section>` : ""}`
     : `<div class="reader-summary" lang="${lang}">${paragraphs(overviewText(guide))}</div>
        ${guide.keyPoints.length ? `<section><h2>${t("keyPoints")}</h2>${bullets(guide.keyPoints)}</section>` : ""}`;

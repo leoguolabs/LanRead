@@ -29,9 +29,14 @@
         "In one anonymous company, staff and cost per line of code rose as code growth slowed.",
         "Developers have a stake in both behavior and ease of change."
       ],
-      "aiNarrative": "An anonymous company kept hiring engineers while the size of its code grew more slowly. Martin reads the curves as a warning: people can spend their days moving around old problems instead of adding useful behavior. Lines of code are a rough measure, and the charts alone do not establish the cause.\n\nMartin sees architecture in everyday decisions as well as large diagrams. A system may work today and still become expensive when requirements change. He asks developers to protect its structure alongside its behavior.\n\nHe also cites six Roman numeral exercises, alternating attempts with and without TDD. The small experiment supports his own argument for disciplined design. It does not guarantee the same result for every team. In that small sample, the TDD attempts were about 10% faster.",
+      "aiNarrative": "An anonymous company kept hiring engineers while the size of its code grew more slowly. Martin reads the curves as a warning: people can spend their days moving around old problems instead of adding useful behavior. Lines of code are a rough measure, and the charts alone do not establish the cause.\n\nMartin sees architecture in everyday decisions as well as large diagrams. A system may work today and still become expensive when requirements change. He asks developers to protect its structure alongside its behavior.\n\nHe also cites six Roman numeral exercises, alternating attempts with and without TDD. The TDD attempts were about 10% faster. Martin sees support for his argument for disciplined design in this small sample. It does not guarantee the same result for every team.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Cost of change": "The company keeps hiring while its output grows more slowly. Martin suspects each new request now requires too much work on old code.",
+        "Behavior and structure": "Behavior gets today’s job done. Structure helps determine what it will cost to make the system do something different tomorrow.",
+        "Maintenance": "Before adding one feature, how much old code must a newcomer understand? Everyday design choices help decide the answer."
+      }
     },
     {
       "chapterTitle": "Unit 2: Paradigms and testable programs (Chapters 3–4)",
@@ -51,7 +56,12 @@
       ],
       "aiNarrative": "Martin introduces three disciplines: restrictions on direct jumps, indirect calls and assignment. He connects them to algorithms, dependencies and data. His claim that there are only three paradigms is his own interpretation.\n\nDijkstra faced programs with more details than a person could hold in mind at once. He explored dividing them into smaller parts and reasoning through sequence, selection and iteration. Formal proofs are demanding, and the book acknowledges that they did not become everyday practice for all programmers.\n\nTesting asks a different question: can an input reveal a failure? A failed test gives useful evidence. A finite set of passing tests cannot cover every possible case, so Martin values boundaries that make small parts easier to test.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Control flow": "An instruction may lead straight to its neighbor, send execution down one branch or start another pass through a loop.",
+        "Structured programming": "Dijkstra’s sequence, selection and repetition let a reader reason about one manageable piece of a program at a time.",
+        "Tests": "One troublesome input can expose a failure. A collection of successful runs still leaves open what might happen on untried inputs."
+      }
     },
     {
       "chapterTitle": "Unit 3: Polymorphism and mutable state (Chapters 5–6)",
@@ -71,7 +81,12 @@
       ],
       "aiNarrative": "A copy program reads and writes characters without knowing which device is attached. Martin uses that example to explain polymorphism: devices implement a common interface while the program remains independent of their details. A source dependency can point in the opposite direction from a runtime call.\n\nThe functional programming chapter turns to mutable state. A Java loop and a lazy Clojure sequence calculate squares in different ways. Martin suggests keeping much of the computation immutable and protecting the smaller part that must change state.\n\nA bank balance can also be reconstructed from transactions, with snapshots to reduce repeated work. Event sourcing has storage and processing costs. Immutability removes some shared-state problems, but it does not eliminate every concurrency risk.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Dependency inversion": "A copy program calls a device at runtime. In the source, the device code can depend on a contract the copy program defines.",
+        "Polymorphism": "The same request to write a character can reach different devices. Each implements the operation in its own way.",
+        "Immutability": "When data stays as created, another task cannot change it halfway through a calculation. Martin isolates the smaller part that still needs updates."
+      }
     },
     {
       "chapterTitle": "Unit 4: Responsibility and extension (Chapters 7–8)",
@@ -91,7 +106,12 @@
       ],
       "aiNarrative": "An Employee class calculates pay, reports hours and saves data. The finance team changes a shared hours calculation. Payroll tests pass, but the HR report quietly becomes wrong. The two uses happened to share an algorithm while their reasons for changing were different.\n\nMartin separates responsibilities by the groups asking for change. He shows separate calculation, reporting and storage classes, with a facade as one way to coordinate them. A class can have several methods when they belong to the same responsibility.\n\nA financial summary then needs a black-and-white print version as well as a web page. The example separates calculation from presentation and directs dependencies toward the business policy. The open-closed principle is a design goal, not a promise that every future feature needs only new code.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Reasons for change": "Payroll, human resources and storage specialists may want different changes to the same Employee class. Martin starts with the people asking.",
+        "Employee hours": "Payroll and HR once counted hours alike. A change that passes every payroll test can quietly spoil the report HR still needs.",
+        "Financial reports": "A new black-and-white printout needs a different presentation of the same figures. The original arithmetic can stay where it is."
+      }
     },
     {
       "chapterTitle": "Unit 5: Substitution, interfaces and dependencies (Chapters 9–11)",
@@ -111,7 +131,12 @@
       ],
       "aiNarrative": "A rectangle interface allows width and height to change independently. A square must change both together, so substituting it can break a caller’s area assertion. The issue is the program’s contract, not the geometry.\n\nA taxi aggregator finds that one supplier calls a destination field dest. That small difference forces an exception into dispatch. The example shows why similar service interfaces also need compatible behavior.\n\nInterface segregation and dependency inversion ask what each caller actually needs. A factory can keep creation of volatile implementations at the edge. Martin also accepts stable concrete facilities, such as standard library types, without wrapping each one in an interface.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Substitution contract": "A rectangle’s caller expects to set width without affecting height. A square that changes both can break that promise despite its familiar shape.",
+        "Interface segregation": "A caller that needs one operation can depend on a small interface, sparing it changes to unrelated parts of a larger service.",
+        "Stable abstractions": "A dependable interface can outlast several concrete implementations. Martin sees little gain in wrapping a standard library type that rarely changes."
+      }
     },
     {
       "chapterTitle": "Unit 6: Composing components (Chapters 12–14)",
@@ -131,7 +156,12 @@
       ],
       "aiNarrative": "Early programs needed carefully assigned memory addresses. As an application grew, it could even have to jump around a fixed library. Relocatable code and linkers changed that arrangement, and dynamic loading later made plugins easier to deploy.\n\nWhich code should ship together? Martin weighs reuse, common reasons for change and the cost of depending on unused material. A young project may choose different boundaries from a mature library with many clients.\n\nA cycle can make a team assemble an entire ring of components just to test one part. An inverted dependency or a separate shared component can break it. The stability and abstraction measures point to places worth examining. Martin cautions that they are not a verdict on quality.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Component releases": "People who reuse a group of classes need to know which versions work together and when they can adopt an update.",
+        "Common change": "Classes touched by the same business decision can travel in one release. Grouping them differently might spread one request over many releases.",
+        "Dependency cycles": "If a chain of dependencies comes back to its starting point, testing a single component may require assembling the whole ring."
+      }
     },
     {
       "chapterTitle": "Unit 7: Architecture and independence (Chapters 15–16)",
@@ -151,7 +181,12 @@
       ],
       "aiNarrative": "Martin recalls software that printed large batches of advertising. Device abstraction let the program send output to tape for offline printers without changing its business logic. The experience shaped his preference for separating policy from technical choices.\n\nA system can have horizontal layers for presentation, business rules and storage, while also dividing work vertically into use cases such as adding or deleting an order. Two screens that look alike today may evolve separately. Prematurely merging them can tie their changes together.\n\nMartin distinguishes source, deployment and service boundaries. Network services add costs, so he prefers preserving the option to split before choosing it. Performance, data consistency and the team’s circumstances still need concrete evaluation.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Keeping options open": "Martin’s advertising program could send output to tape for offline printing. Its rules for producing ads survived a change of equipment.",
+        "Use-case slices": "Adding an order and deleting one each reach from screen to storage. Grouping work by task gives a team responsibility across those layers.",
+        "Deployment choices": "A division in source code needn’t mean two running services. Releasing parts separately brings its own questions of cost and consistency."
+      }
     },
     {
       "chapterTitle": "Unit 8: Drawing boundaries (Chapters 17–18)",
@@ -171,7 +206,12 @@
       ],
       "aiNarrative": "The composite story of company P describes a three-tier system built for an anticipated server farm. Adding one field required changes to several messages and handlers, yet the product was deployed on a single server. Martin uses it to illustrate the cost of committing too early.\n\nFitNesse took another route. Its team used a WikiPage interface, first with memory and then files, before deciding that files were sufficient. A MySQL implementation was later tried as needed. Martin does not claim that every technology replacement is effortless.\n\nA boundary can exist inside one executable or cross deployment units, processes and services. Function calls are usually cheap. Crossing processes or networks introduces serialization and waiting, so the shape of communication matters.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Plugins": "A component can plug into a contract defined by the core. Replacing it then leaves the business rules free of its particular technology.",
+        "FitNesse": "The team moved from memory to files through the same WikiPage interface. Files turned out to be enough for the features at hand.",
+        "Process boundaries": "Two programs can still depend closely on each other’s messages. Crossing into another process adds the expense of preparing data and waiting."
+      }
     },
     {
       "chapterTitle": "Unit 9: Policy and business rules (Chapters 19–20)",
@@ -191,7 +231,12 @@
       ],
       "aiNarrative": "A character conversion program reads from a device, translates through a table and writes the result. Martin wants the translation policy to work without knowing whether the device is a console or something else. The concrete readers and writers depend on interfaces defined near the policy.\n\nA loan entity holds data such as the balance and interest rate with its central rules. A separate application use case gathers contact information, checks the example credit score and decides whether to proceed to an estimate. Those responsibilities can change for different reasons.\n\nRequest and response structures carry the data a use case needs. Passing a database row or web request straight into the core would also carry the external technology’s dependencies. The score threshold is a fictional example in the book.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Policy levels": "A character conversion table can serve many devices. Reading from one particular console is a decision much closer to the edge.",
+        "Entities": "Martin’s loan object keeps a balance, an interest rate and the business rules that apply wherever the loan appears.",
+        "Use cases": "An application gathers contact information and decides whether to request an estimate. That sequence can vary while the loan itself follows the same rules."
+      }
     },
     {
       "chapterTitle": "Unit 10: An architecture that reveals its purpose (Chapters 21–22)",
@@ -211,7 +256,12 @@
       ],
       "aiNarrative": "A house plan shows a kitchen and living room. A library plan reveals reading areas and shelves. Martin wants a software project to reveal its healthcare, ordering or inventory use cases instead of leading with framework names.\n\nHis concentric-circle diagram places entities and use cases inside, with controllers, presenters and databases toward the outside. The number of circles is illustrative. Source dependencies point inward, even when a call reaches an outer implementation through an interface.\n\nIn the web example, a controller prepares input, a use case coordinates entities and a presenter creates a view model. Dates and money can be formatted at the edge. Business rules can then be tested without necessarily starting a web server and database.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Use cases": "Just as shelves and reading areas give away a library floor plan, an ordering system’s code should reveal what customers can do.",
+        "Dependency rule": "Source dependencies point toward the business rules. Even a call out to a database can go through an interface owned inside.",
+        "Adapters": "A controller can translate a web request into the few values the use case needs, leaving browser details at the edge."
+      }
     },
     {
       "chapterTitle": "Unit 11: Boundaries that support testing (Chapters 23–24)",
@@ -231,7 +281,12 @@
       ],
       "aiNarrative": "Screen tests can be fragile, yet many presentation decisions do not require a screen. A presenter can format a date and set a button’s state. A small view then displays the prepared values, leaving the decisions easier to test.\n\nThe same idea can isolate database gateways and service listeners. Business code depends on an interface, and focused tests can use a substitute. Real databases, devices and services still need suitable integration checks.\n\nAn independently deployable boundary needs interfaces, data structures and release management. Martin shows lighter choices, including keeping interfaces while deploying together or using a facade. He recalls a FitNesse boundary that weakened when nobody needed to separate it for a long time.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Humble object": "A view can be small enough to do little more than display prepared values. The decisions behind those values become easier to test separately.",
+        "Presenter": "Formatting a date and deciding whether a button is enabled can happen here, before any screen appears.",
+        "Partial boundary": "Two parts may keep separate interfaces and still ship together. Martin remembers one such division weakening when nobody needed to separate the parts."
+      }
     },
     {
       "chapterTitle": "Unit 12: Boundaries in a game (Chapters 25–26)",
@@ -251,7 +306,12 @@
       ],
       "aiNarrative": "Hunt the Wumpus sends a player through caverns in search of a monster. Martin imagines English and Spanish versions, then adds text messages, cloud storage and multiplayer networking. Each new variation suggests another possible boundary.\n\nThe small game is a stand-in for a larger system. Martin says that implementing every possible boundary can be excessive, while adding one after friction appears can also be costly. The decision needs to be revisited as the system develops.\n\nMain sits at the edge. It creates objects, reads configuration and starts the application. In the example it builds the map and input loop, then hands work to higher-level components. Different environments can assemble those components differently.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Wumpus": "A player hunts a monster in caverns. Adding Spanish messages or multiplayer play tests which parts of the game can stand on their own.",
+        "Axes of change": "A new language, a different display and cloud storage affect different decisions. The cavern map may survive changes to all three.",
+        "Main": "The entry point reads settings and assembles concrete objects. In the game it prepares the map and input loop before handing over control."
+      }
     },
     {
       "chapterTitle": "Unit 13: Services and tests (Chapters 27–28)",
@@ -271,7 +331,12 @@
       ],
       "aiNarrative": "A taxi aggregator adds kitten delivery. Some drivers are allergic to cats, and some passengers need cars that have not recently carried them. Finding, selecting and dispatching taxis are all affected. Splitting services alone does not remove the need to coordinate.\n\nMartin redraws the example with extensible components for rides and kittens. His point is that architectural boundaries can run inside services too. Independent deployment still depends on compatible interfaces and real operating conditions.\n\nTests need design as well. If every business test starts at login and clicks through the screens, a navigation change can break a large suite. Martin suggests a separate testing API. Capabilities that bypass security must be kept out of production deployment.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Kitten delivery": "A taxi may be available and still be unsuitable. A driver may be allergic, or a later passenger may need a car free of cats.",
+        "Cross-cutting change": "One new rule about cats can alter how the business finds, selects and dispatches cars, even when separate services handle those tasks.",
+        "Testing API": "A steady way into the business logic lets tests keep working when a designer moves a button or changes the login screens."
+      }
     },
     {
       "chapterTitle": "Unit 14: Clean embedded architecture (Chapter 29)",
@@ -291,7 +356,12 @@
       ],
       "aiNarrative": "During a move from TDM to VoIP, a team found that the old code was both the implementation and the only available specification. Call behavior was tangled with hardware details. James Grenning uses that experience to show the long-term cost of dependencies.\n\nHe shapes a hardware abstraction around services the application needs. The application may need to indicate a low battery, rather than know which GPIO controls an LED. Processor and operating-system specifics can likewise be contained in fewer places.\n\nSubstitutable interfaces let a team test some logic before the target arrives. Off-target tests do not replace checks of real hardware, timing and resource limits. The chapter’s remarks about C syntax also reflect the language versions of its time.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Hardware abstraction": "The application needs to indicate a low battery. Which pin lights the warning lamp belongs behind the device interface.",
+        "Off-target tests": "A substitute lets the team exercise logic before the board arrives. Timing, memory limits and real hardware behavior still need checks on the device.",
+        "Operating systems": "Keeping platform calls behind a boundary gives the team fewer places to revisit when the same application moves to another system."
+      }
     },
     {
       "chapterTitle": "Unit 15: Databases, the web and frameworks (Chapters 30–32)",
@@ -311,7 +381,12 @@
       ],
       "aiNarrative": "A telecom startup stored its data in files. Customers nevertheless expected a relational database as a purchasing requirement. Martin later recognized that market demand as real while still wanting the core logic separated from a particular database.\n\nHe treats the web as a delivery mechanism and seeks to keep business use cases from changing with every interface technology. He also acknowledges that browser interactions are complex and that finding the right boundary takes iteration.\n\nFrameworks can help teams move quickly. They can also enter business objects and make upgrades or replacement harder. Martin advises keeping them at the edge while accepting that dependencies such as standard libraries are difficult to avoid. His predictions about disks reflect the period in which he wrote.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Data model": "The relationships among business records can stay intact whether a telecom company keeps the records in files or in a relational database.",
+        "Delivery mechanism": "A web page and a command line can both deliver the same service. Browser interactions still need a boundary of their own.",
+        "Framework dependencies": "A framework can speed up development. When its types spread through business objects, even an upgrade may reach deep into the application."
+      }
     },
     {
       "chapterTitle": "Unit 16: From diagrams to code (Chapters 33–34)",
@@ -331,7 +406,12 @@
       ],
       "aiNarrative": "A video store has four groups of users. Authors submit work, purchasers choose licenses, viewers watch and administrators set prices. Martin starts with their different reasons for change, then arranges controllers, use cases and presenters.\n\nSimon Brown organizes an order feature by layer, feature, ports and adapters, and component. The pictures differ, but if every type is public, a controller may still bypass business logic and call a repository directly.\n\nBrown recommends using access modifiers, modules and build checks to put design intent into practice. Extra source trees and components also create maintenance work. Team size, skills and budget belong in the decision.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Video sales": "An author submits the work, a buyer chooses a license, a viewer watches and an administrator sets the price. Their requests can change independently.",
+        "Component encapsulation": "An order component can offer a single way in while keeping its storage and calculation details out of reach of the controller.",
+        "Access control": "If every class is public, a controller can call storage directly despite the diagram. Visibility rules put the intended boundary into the code."
+      }
     },
     {
       "chapterTitle": "Unit 17: Experience and practice (Appendix A and afterword)",
@@ -351,7 +431,12 @@
       ],
       "aiNarrative": "Early 4-TEL firmware occupied many EPROM chips. A code change could shift addresses and require field staff to replace the whole set. The team introduced indirect calls through a vector table and divided the program into parts that could be updated separately.\n\nMartin also recalls software for an architects’ examination. A general framework built around the first application did not fit the next ones. The team rebuilt it alongside several applications before reuse became easier. This is a project recollection, not a universal development recipe.\n\nIn the afterword, Jason Gorman remembers spending much of his time drawing architecture diagrams. Later he saw how fast delivery could also produce fragile designs. He advocates making code review, refactoring practice and discussion of concrete tradeoffs with colleagues part of daily work.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "Architecture archaeology": "Martin revisits old projects to see which decisions survived a second application and which left field staff changing an entire set of chips.",
+        "EPROM": "A small firmware edit once shifted addresses across many memory chips. Separate parts and indirect calls let field staff replace a smaller set.",
+        "Practice": "Gorman favors code review and repeated refactoring with colleagues. A concrete change gives them a way to judge yesterday’s diagram."
+      }
     }
   ]
 }

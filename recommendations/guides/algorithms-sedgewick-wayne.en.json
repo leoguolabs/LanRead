@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "How much work would it take to get those bars on the cover in order? Sorting alone takes up a whole chapter. The book connects algorithms to concrete tasks: Top M picks the largest few records from a much longer stream.\n\nAfter years of teaching at Princeton, Sedgewick and Wayne decided to go back to basics for this edition. Hundreds of students tried early drafts. The book gives complete Java examples, and the preface points to the companion site for animations, test data and variations.\n\nTry timing two ways of searching a table. Save the queries, too. Hitting the first item and going right to the end without a match can be very different jobs. Give both programs the same luck, then see how well your arithmetic predicts the gap.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "fourth edition": "Sedgewick and Wayne went back to basics for readers with a programming course behind them. Hundreds of Princeton students tried early drafts.",
+        "booksite": "The companion site pairs the Java programs with animations, test inputs and variations readers can try for themselves.",
+        "client program": "A client asks a data structure to do a job, such as keeping the largest few records, using only the operations it offers.",
+        "test data": "Give two search programs the very same queries. A lucky hit on the first item makes a poor comparison with an unsuccessful search.",
+        "mathematical model": "Count the operations that dominate a search, then compare the predicted gap between two methods with the times on the clock."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · How to prove 50 is missing",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "Find 23 among fifteen numbers. Your finger lands on 33 in the middle, goes left to 16, then right to 23. You can point to your answer. Now look for 50. How do you convince anyone that you haven't simply overlooked it?\n\nFor 50, the 33 is too small, so it goes gray along with everything to its left. The 68 is too big, and a stretch on the right goes gray. Next comes 54, then 48. To get past 48 you need to nudge the lower limit up one more place. That takes it past the upper limit. If 50 were anywhere, it would have to be somewhere in between. An empty interval is the recursive search’s base case: it returns “not found”, and each recursive step narrows the interval. The book also has a joke: to understand recursion, first understand recursion.\n\nThe little program around this search prints just the numbers it fails to find. Imagine a table of a million entries and ten million numbers coming in. That's ten million chances to earn back the cost of putting the table in order.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sorted array": "When the middle entry is 33, every number to its left is too small to be 50. The order makes that deduction possible.",
+        "middle entry": "A glance at 33 sends the search for 23 left and the search for 50 right.",
+        "search interval": "These bounds enclose all the places 50 could still be. Once the lower bound passes the upper one, there’s nowhere left to look.",
+        "standard input": "This is the common stream of numbers coming in for lookup. The program prints only the numbers missing from the table.",
+        "recursion": "The search calls itself on a smaller range each time. An empty range gives it a definite answer and a place to stop."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · Why the rectangle is empty",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "The authors sample 10,000 points uniformly in a unit square and test a rectangle from x = 0.2 to 0.5 and y = 0.5 to 0.6. A point inside increments a counter; only outside points are drawn, so the blank rectangle does not mean no points landed there.\n\nThe sample produces 297 hits: 297 divided by 10,000 is 0.0297, close to the area 0.3 × 0.1 = 0.03. The same sampling idea can estimate a more complicated area if we can test whether each point is inside it.\n\nA counter exposes operations to increment and read it, but references matter. One variable points to a counter already at one; copying the reference to a second variable and incrementing through it makes the first variable read two as well. Both names refer to the same counter.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "abstract data type": "A counter can increase by one and report its tally. Those promises tell a caller how to use it, regardless of how it’s built.",
+        "interface": "This is the agreement between a counter and its users, covering which operations they can call and what each call does.",
+        "object state": "After a point lands inside the rectangle, the counter remembers the extra hit. Its next reading includes that point.",
+        "alias": "Copying a reference gives the counter a second name. Increment through either name and both will report the new tally.",
+        "random sampling": "Of ten thousand points scattered uniformly across the square, 297 hit the rectangle. Their fraction gives a good estimate of its area."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · Where did the first 1 go?",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "A fully parenthesized expression starts with 1 plus quite a mouthful. Somewhere inside, you're to add 2 and 3, multiply 4 by 5, then multiply the two answers. By the time your eye gets to that last 5, who's keeping the first 1 handy for its turn?\n\nPicture Dijkstra's algorithm as two piles on a desk, one for numbers and one for operators. At a closing parenthesis, take the top operator and as many numbers as it needs off the other pile. The answers 5 and 20 go back on the pile in turn. Multiplication replaces them with 100. When the final addition takes 100 off, there's the 1. The answer is 101.\n\nTry running the piles like queues at a cinema. The 1 gets called up first and spoils the arithmetic inside. For averaging ten numbers, on the other hand, you just need them all present. A bag will do.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bag": "To average ten numbers you need all ten, in any order. A bag lets you visit each one without guaranteeing which comes first.",
+        "first in, first out": "Like a cinema queue, this arrangement calls the longest waiting item first. That would bring out the initial 1 far too soon.",
+        "last in, first out": "The latest addition to a stack comes off first. The initial 1 can wait at the bottom until the very last addition.",
+        "two-stack evaluation": "Numbers wait in one pile and operators in another. A closing parenthesis brings the top operator together with the values it needs.",
+        "linked list": "Each item carries a link to the next. A stack can grow by placing a new item at the head of that chain."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · How long until the next line appears?",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "While the authors wait for a count of triples that add to zero, a clock ticks away down the margin of the page. Take their seat. Eight thousand numbers just took 51.1 seconds. With sixteen thousand up next, is there time to put the kettle on?\n\nThe program tries every combination of three different positions. Double the input and you roughly double the choices for the first position, the second and the third. Together that makes about eight times as much work. Multiply 51.1 by eight and predict 408.8 seconds. This time the stopwatch reads 409.3.\n\nTwo counts are easy to confuse here. Replace the input with small positive integers. The number of hits drops to zero, yet this exhaustive program still does every last check. You can prove on paper how many times it reads the array. The stopwatch has made no promises about your next computer.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "3-sum": "The task is to count triples of distinct positions whose values add up to zero.",
+        "doubling test": "Time the same program on twice as much input. The ratio between the two times gives a clue to how the work grows.",
+        "cost model": "Decide what to count as one unit of work, such as comparing two entries, before comparing the costs of different programs.",
+        "order of growth": "As the input gets larger, the fastest-growing part of the running time eventually matters more than the smaller terms.",
+        "amortized analysis": "An occasional expensive operation may be cheap on average when its cost is spread over all the operations leading up to it."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · The sixth pair never made it into print",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Ten sites, eleven pairs of numbers, only eight pairs in the output. Take a look at the missing sixth pair. We've never seen 8 and 9 side by side. But 4 joined 3, then 3 joined 8, and 9 joined 4. Walk from 8 through 3 and 4 and you're already at 9.\n\nOne way to answer frequent questions about connections is to give each group a number. Quick to check, expensive to change. Joining groups means scanning the whole table to see whose number needs changing. Let each site remember just its parent instead. Once you find two different roots, a single link joins the trees. Unfortunately you can end up with quite a line of ancestors.\n\nKeep one extra count per root, the size of its tree. Attach the smaller tree to the larger. Every time a site goes one level deeper, its tree at least doubles in size. Eight sites will only pay for three doublings.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "dynamic connectivity": "Each new pair joins two sites or confirms a connection that’s already there. The answer for any two sites can change as pairs arrive.",
+        "union–find": "One operation identifies a site’s group. The other joins two groups when a new pair connects them.",
+        "connected component": "Sites 8 and 9 already belong together. The route through 3 and 4 explains why their pair never gets printed.",
+        "weighted union": "Hang the smaller tree from the larger one. Each time a site moves a level deeper, its group at least doubles in size.",
+        "path compression": "A search can leave the sites it visited closer to the root, saving the next visitor a long climb."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Read another label or move another crate?",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "An exercise takes you into a warehouse packed so tight there's just one crate's worth of free floor. Reading a shipping label is easy. Moving a crate takes some doing. To get everything in order of dispatch, would you spend a little longer reading labels?\n\nSelection sort would. Find the crate due out first among those still to be dealt with. Swap it with the first crate in line and that spot is settled. The price? Even in a perfectly ordered warehouse, you look the whole line over, then everything from the second crate on, and so forth.\n\nWith a hand of bridge cards, insertion sort feels natural. If the next card belongs at the right end, one glance settles it. The letters in EXAMPLE have eleven pairs out of order, exactly eleven adjacent swaps. A small card arriving late has quite a journey leftward. Shellsort lets it travel several places at a time before the final tidying up.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "selection sort": "Read every remaining shipping label, find the crate due out first and swap it into place. Extra reading saves heavy lifting.",
+        "insertion sort": "Take one more bridge card and slide it into the right place among the cards already in order in your hand.",
+        "inversion": "Two items form an inversion if the larger one comes first. The eleven in EXAMPLE account for eleven swaps of neighbors.",
+        "Shellsort": "A small item far from home can move several places at a time. Shorter jumps finish the job.",
+        "increment": "A gap of three, for instance, puts every third item in the same group. The final gap of one brings everyone together."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Which E goes first?",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "Two lines, EEGMR on the left and ACERT on the right. A and C from the right go through first. Now there's an E at the front of each line. Suppose each letter had somebody's name on the back. Suddenly it matters who gets the nod.\n\nThe rule here is to favor the left on a tie. Both its E's go through before the E on the right. Anyone who started ahead of another E stays ahead. Start sixteen letters in sixteen lines of their own. Merge them in pairs to get eight lines, then four, two and one. Each round handles just sixteen letters in all.\n\nHow many comparisons could we hope to save? Even with three distinct numbers there are six orders to tell apart. Asking which of two is smaller gives two possible answers, so two questions distinguish at most four orders. Carry that argument to N and mergesort has the right worst-case order of growth. The price of the extra array is a separate question.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "mergesort": "Two ordered lines feed a single new line. Comparing just the letters at their heads tells you which to take next.",
+        "auxiliary array": "This extra row of storage gives the letters a place to wait while their final positions are being filled.",
+        "stability": "Let the left line win a tie. Both of its E’s then keep their places ahead of the E from the right.",
+        "bottom-up merge": "Sixteen single letters become eight ordered pairs, then four longer lines, then two and finally one sorted line.",
+        "comparison lower bound": "Three different items can arrive in six orders. Two yes-or-no questions can distinguish at most four, so some cases need another comparison."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · K can sit out the rest",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "Sixteen letters shuffled, K at the front. Come in from both ends looking for letters on the wrong side. First there's a hefty R on the left and a little C on the right. Exchange them. Then swap T with I and L with E. Once the two searches cross, K moves into sixth place. On its left sits the jumble ECAIE.\n\nNothing among those five is bigger than K, and nothing to its right is smaller. Sort either side at leisure. K won't have to budge. The trouble comes if every pivot happens to be the smallest item. Almost the entire array is left to sort each time.\n\nThree-way partitioning uses B, R and W for three colors. With R as pivot, three B’s finish on the left, five R’s in the middle and four W’s on the right. After swapping a W to the right, its replacement still needs inspection; the middle group needs no further sorting.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "quicksort": "Put K in its final spot, then sort the two jumbled groups on either side independently. K can sit out the rest.",
+        "pivot": "K is the dividing letter. By the end of this pass everything on its left is at most K and everything on its right at least K.",
+        "random shuffle": "Mixing the letters before sorting makes a long run of badly unbalanced splits less likely to follow from the original order.",
+        "three-way partitioning": "With R as the dividing letter, three B’s go left, five R’s stay in the middle and four W’s go right.",
+        "duplicate keys": "Collecting the five R’s together settles their places in one pass. Only the other two groups need more attention."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Why keep looking for the smallest of the top five?",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "Sixteen transactions, with 4747.08 at the top of the list. The last arrival, 4050.20, looks respectable. How did it get thrown out so quickly? Look at fifth place. That's already worth 4121.85.\n\nTo keep the largest five, the one to watch is the smallest among them. Give it the top spot in a heap. Admit each new transaction and, whenever you have six, remove the smallest. A newcomer that can't beat the cutoff goes straight back out. Take the final five out in increasing order and push them on a stack. Pop them off and the winner appears first.\n\nKeeping watch requires surprisingly little order. A new entry can swim up one line of ancestors. The last entry, filling a vacancy at the top, can sink. Now put the largest at the top instead. Swap it with the last array entry and shrink the heap. A sorted stretch grows from the right.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "priority queue": "Keeping the five largest transactions means giving the smallest one first priority for removal as soon as a sixth arrives.",
+        "binary heap": "This tree fills level by level. Keeping each parent ahead of its children puts the next transaction to remove right at the top.",
+        "swim": "A newcomer that outranks its parent trades places with it and keeps climbing until the priority order holds again.",
+        "sink": "The last entry fills a vacancy at the top. It can move down by trading places with the child that has higher priority.",
+        "heapsort": "Keep the largest entry on top, swap it to the far end and shrink the heap. The sorted stretch grows from the right."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Chicago at nine o'clock comes in late",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Two lists both put the Chicago entries together. In one, an entry at 25 minutes and 52 seconds past nine comes before nine o'clock sharp. Can the person asked to sort by city reasonably claim to have done the job?\n\nThe eighteen records were already in time order. Sorting by city alone makes those two Chicago entries a tie. If the times still matter, the mergesort in this chapter will oblige. When merging two runs, take the record on the left whenever the cities match. Of course, if the times were scrambled to begin with, this rule will faithfully preserve the muddle.\n\nIn scheduling, even the question of who ought to go first needs care. With every job ready on one machine, run the short ones first to minimize average completion time. On several identical machines, the last finish may matter most. Try assigning the longest jobs first, each to the machine free soonest. A useful rule, though it can miss the best schedule.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sort key": "Choose the city as the field to compare and all the Chicago entries count as equal, whatever their times say.",
+        "stability": "The records start in time order. A stable sort by city keeps nine o’clock ahead of 9:25:52 within Chicago.",
+        "original order": "A stable sort preserves ties exactly as it finds them. If Chicago’s times start scrambled, they stay scrambled.",
+        "quickselect": "To find just the item of a particular rank, keep looking only among the entries on the side that can contain it.",
+        "job scheduling": "With every job ready on one machine, doing the short ones first brings down the average time people wait for completion."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Two trains at the same time",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Two trains arrive at the same time on different tracks. Enter the train numbers in a symbol table keyed by arrival time. When a passenger asks, only the second train turns up. Try including the track in the key. If passengers only know the time, a whole queue of trains filed under that time might be handier.\n\nThe same thing happens in SEARCHEXAMPLE. Counting from zero, E shows up at position 1, then 6 and 12. Store positions and the answer you get back is 12. To count occurrences, each new E needs the previous count so it can add one.\n\nArrange the ten distinct letters as ACEHLMPRSX. Ask for Q. Binary search consults L, R, M and P in turn. It comes up empty but tells you seven keys precede Q. There's your insertion point. To open up the slot, R, S and X still have to move right with their values.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "symbol table": "Each key leads to one value. File two train numbers under the same arrival time and the second replaces the first.",
+        "key–value pair": "One entry might pair an arrival time with a whole queue of trains, so passengers can find every train due at once.",
+        "rank": "Seven stored letters precede Q even though Q itself is missing. Its rank tells us where a new entry would go.",
+        "unordered linked list": "With no order to guide the search, proving a letter is missing can mean following every link to the end.",
+        "sorted array": "Finding Q’s place takes only a few comparisons. Opening up the space still means moving R, S and X with their values."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · A missing letter finds a home",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Look for L. At S, the root, turn left. At E turn right. Next come R, H and M. To the left of M the trail goes cold. For a lookup, that's enough to report L missing. For an insertion, it's exactly where to attach L. No second search needed.\n\nThere is still the journey back. M has gained a descendant. So have H, R, E and S. Update those counts and when someone asks for the fourth smallest key, you can tell how many items lie on the left and how many you'd skip by passing over the root as well.\n\nDeleting E presents another problem. It has children on both sides. Who can hold the line between smaller and larger keys? Bring in H, the smallest on the right. Detach it from its old spot and give it both sides of E's tree. Read left, node, right throughout. The alphabet comes out in order, one E short.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "binary search tree": "Each letter splits the alphabet still under consideration. Looking for L takes us left at S and right at E.",
+        "null link": "The empty space to the left of M tells us two things. L is missing, and here’s exactly where it belongs.",
+        "subtree size": "A node counts itself and all its descendants. Inserting L changes the counts all the way back up to S.",
+        "inorder traversal": "Read the smaller branch first, then the node itself and then the larger branch. The letters come out in alphabetical order.",
+        "successor": "H is the smallest letter on E’s right. When E goes, H can take its place between the two branches."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Two keys sharing a room",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Put the same ten letters into two trees in alphabetical order. An ordinary binary search tree grows straight to the right, reaching height nine. In the neighboring 2–3 tree it's only two edges from the root to the deepest node. Part of the secret is letting two letters share a room. That opens up a third way out, between them.\n\nWhat happens when D arrives to find A and C already sharing? Squeeze them together briefly and send C, the middle one, upstairs. E and J live there. With C joining them, they split too, sending E up. At the root there's only M, so E fits.\n\nNow draw one letter per node. Join former roommates with a red link leaning left. Lay those links flat to see the old picture. Every route from the root to an empty link crosses equally many black links, and no two reds run in succession. Even the unluckiest insertion order can make the height grow only logarithmically.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "2–3 tree": "A node holding two letters has three ways out, for letters before the pair, between them or after them.",
+        "red link": "A red link marks two letters that used to share a room. Lay it flat and the original three-way branch comes back into view.",
+        "rotation": "Turning a branch puts a different letter on top while leaving every letter in the same place in alphabetical order.",
+        "color flip": "Changing colors in the binary tree represents what happens when two roommates gain a third and send the middle letter upstairs.",
+        "black height": "From a given node, count black links on the way to any empty end. Whichever route you choose, the count stays the same."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Delete C and lose H",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "In a table with sixteen slots, H gets a starting address of 4. Unfortunately A, C and S already occupy 4, 5 and 6. On the fourth try H finally gets a place in slot 7. Looking it up later means retracing that walk from 4.\n\nTake out C and leave 5 vacant. Remember, the very reason H went farther was that 5 had somebody in it. Now a search for H sees A, hits an empty slot and declares defeat. Nobody's touched H. The deletion method here takes out and reinserts the following run of occupied entries, restoring the meaning of an empty slot.\n\nAnother option is to keep the keys that land together on a chain. Just search that chain. The picture has ten keys divided among five chains. Two on average, yet chain 1 is empty and chain 4 holds four. The average makes no promises about your next lookup.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "hash function": "This function turns a key into a position number within the table.",
+        "collision": "Two different keys can land in the same table position.",
+        "separate chaining": "When several keys share a position in the table, a separate list at that position keeps track of them all.",
+        "linear probing": "If the first place is taken, keep looking through consecutive slots until the key or an empty space turns up.",
+        "load factor": "Divide the number of keys by the number of positions in the table to get a measure of crowding."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · One actor's name for a whole list of films",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "A movie title followed by a long string of actors. Given the title, just read across. Ask what Kevin Bacon has appeared in and you could end up reading every line.\n\nThe authors make two entries on the first pass. For every title and name, add an actor to a movie and a movie to an actor. Now a query for Bacon brings up Mystic River among others. Try indexing four little files by word. Look up “age” and you get files three and four. Look up “was” and you get all four. To tell which word came first in a particular file, you'd need positions too.\n\nSometimes the useful part is what you leave out. In the first row of a five-by-five matrix, record just 0.90 in the second column. Missing entries count as zero. For a dot product with a vector, fetch its second entry, 0.04. One multiplication gives the answer, 0.036.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "set": "A set can answer whether a given name is present. That question needs no extra piece of information filed under the name.",
+        "inverted index": "Instead of opening each file to look for a word, look up “age” once and get files three and four.",
+        "two-way lookup": "File each actor under the movie and each movie under the actor. Now Kevin Bacon leads back to Mystic River.",
+        "sparse vector": "The first row needs just one entry, 0.90 in the second column. All the blank positions stand for zero.",
+        "dot product": "Multiply matching entries and add. Since only the second column contributes here, 0.90 times 0.04 gives the entire answer."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · Five films apart or just one?",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "Ask a film buff to connect Tom Hanks to Kevin Bacon and you might get a chain of five movies. Another fan names just one, Apollo 13. They were both in it. Why go the long way around?\n\nA six-vertex graph shows how easily it happens. From 0, depth-first search follows the list to 2, explores 1 and comes back, eventually reaching 5 through 3. Trace back the record of first arrivals and you get the route 0, 2, 3, 5. All along there was an edge straight from 0 to 5.\n\nBreadth-first search lines up all the neighbors of 0 first. Vertices 2, 1 and 5 each record 0 as their predecessor. Any newcomers found from 2 have to wait behind them. Reaching vertices a layer at a time gives paths with the fewest edges. In the film graph, actor to movie to actor takes two layers. Hanks has a Bacon number of one.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "undirected graph": "A link between actor and film works both ways. You can go from Tom Hanks to Apollo 13 and on to Kevin Bacon.",
+        "adjacency list": "Each point keeps a list of its immediate neighbors. The list for 0 already contains 5, though one search reaches it the long way round.",
+        "depth-first search": "Following a branch before checking all the alternatives takes the search through 2 and 3 on the way from 0 to 5.",
+        "breadth-first search": "Visit every direct neighbor of 0 before moving farther out. The search spots the single edge to 5 right away.",
+        "Bacon number": "Count the fewest shared-film links needed to reach Kevin Bacon. Tom Hanks scores one because they both appeared in Apollo 13."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · A course that's its own prerequisite",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "In the book's curriculum, artificial intelligence comes before machine learning and machine learning before neural networks. Draw an arrow from each prerequisite to the course that requires it. Taking one course at a time, can we line them all up so that every arrow points forward?\n\nTry the numbered graph first. Follow 0 to 5, 4 and 3. Suddenly 3 points to 5. What matters is that the visit to 5 is still in progress. The very path we're on takes us from 5 back to 5. As courses, none of those three could get started. Seeing a vertex whose visit has already finished wouldn't tell us that.\n\nOnce cycles are ruled out, write down a vertex only after exploring all the ways out of it. The destination of every arrow gets written down before its source. Read the list backward and there's a workable schedule. Two neighbors with no arrow between them can even trade places.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "directed graph": "The arrows point from prerequisites to courses that require them. Taking machine learning depends on artificial intelligence in this curriculum.",
+        "reachability": "Can you get from one course to another by following the prerequisite arrows forward, however many steps it takes?",
+        "directed cycle": "Following the arrows from 5 through 4 and 3 leads straight back to 5. None of the three courses could start first.",
+        "topological order": "Line up the courses so every prerequisite comes earlier than the course that requires it. Every arrow must point forward.",
+        "strong component": "From any member of this group you can follow arrows to every other member and still find a route back."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · The second cheapest edge has to wait",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "Eight vertices, sixteen possible edges. Connect everybody at the lowest total cost. The edge between 0 and 7 costs just 0.16, so take it. With a perfectly good edge available at 0.17, why does Prim spend 0.19 next to connect 1 and 7?\n\nSpread out the map. The tree growing from 0 contains only 0 and 7. Both ends of the bargain edge, 2 and 3, lie outside. Only after paying 0.26 to bring in 2 can we use it to bring in 3. Kruskal is happy to start several small trees. Connecting 2 and 3 makes no cycle, so it's the second choice.\n\nBoth methods end up spending 1.81 for seven edges. To see why a choice is safe, divide the vertices into two groups. Suppose a tree omits the one cheapest crossing. Add it to make a cycle. Getting back around the cycle requires another crossing. Remove that more expensive edge and you've saved money.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "minimum spanning tree": "Seven edges join all eight points without a loop. Both methods find a tree with the lowest possible bill, 1.81.",
+        "cut": "Draw a boundary between two groups of points. Only edges with one end on each side cross it.",
+        "Prim's algorithm": "The tree grows from a single point. The bargain link between 2 and 3 must wait until the tree reaches one of them.",
+        "Kruskal's algorithm": "This method can start several small trees. It takes the cheap link from 2 to 3 right away because it makes no loop.",
+        "union–find": "Checking which group each end belongs to tells Kruskal whether a new edge would connect two trees or close a loop."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · A shortcut in an old road table",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "An old road table in the exercises gives 101 as the shortest distance from Westerly to Norwich. But Westerly to New London takes just 18, and New London to Norwich another 12. A total of 30 is plenty to disprove 101. Claiming 30 is the shortest would take more work.\n\nThat check on a graph is called relaxation. The direct trip from 0 to 4 costs 0.38. A detour that's already cost 1.51 by the time we reach 6 looks hopeless. Except the last edge, from 6 to 4, counts for −1.25. That brings the total down to 0.26. Even the onward costs to 5 and 1 deserve another look.\n\nIn the queue version of Bellman–Ford, a vertex whose price drops can get back in line. What if a trip around a cycle saves a little each time? If you can reach that cycle from the start and still get to your destination afterward, there's no lowest cost.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "shortest path": "The route through New London costs only 30. That beats the old table’s 101, though another route could still beat 30.",
+        "relaxation": "Try reaching a destination by one more edge from a place you’ve already reached. If the trip costs less, revise the old figure.",
+        "nonnegative weight": "With every leg priced at zero or more, a trip can only get dearer or stay the same as it goes on.",
+        "topological order": "When all arrows point forward in the chosen order, each stop can receive the best distances from earlier stops before passing its own along.",
+        "negative cycle": "If each lap saves money and the route can still reach the destination, there’s always a cheaper trip one lap longer."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · The punch cards hit the floor",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "One line of a program per punched card. One slip of the hand and there's the whole program on the floor. Luckily the last few columns carry sequence numbers. Pick the cards up and sort them into ten piles by the units digit. Collect the piles in order, then deal by tens. Within each tens pile, take care to preserve the order you just earned on the units pass.\n\nThe trick works for twenty students grouped by class section. Three in the first section, five in the second, so the third starts at index 8. Read the original list in order and move each section's marker forward one place whenever you use it. Brown still precedes Davis in section three.\n\nSeven-character license plates can take seven such passes from the right. With words of different lengths, starting on the left feels natural. Group by first letter, inspect the next within each group, and when sea runs out of letters, put it ahead of seashells.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "key-indexed counting": "Three students in the first section and five in the second put the start of section three at index eight, counting from zero.",
+        "stability": "When the cards go into tens piles, keeping the order within each pile saves all the work done on the units digits.",
+        "least significant digit first": "Start at the right edge of the sequence numbers on the dropped cards. Sort by units, then tens, keeping unit digits in order within each pile.",
+        "most significant digit first": "Group words by their opening letters, then look farther into each group. A shorter word like “sea” comes before “seashells”.",
+        "three-way string quicksort": "Compare one character to divide the words into three groups. Only the middle group has finished comparing that position."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · Every letter is there. Where's the word?",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "The dictionary contains “she” and “shells”. Trace the branches spelling shell with your finger. All five steps work. Stop at the second l and ask for the value stored under this word. No such entry. You've reached a perfectly good stop along the way to shells, with nothing filed there.\n\nAsk a slightly different question. What’s the longest beginning of “shell” that the dictionary knows? Remember the last place along the way where you found a value. That’s “she”. Try “shellsort” and your finger gets farther, finding shells at the sixth letter. Now delete shells and prune back the empty branches. Stop at she.\n\nGiving every node an exit for every letter leaves plenty of vacant space along a lonely branch. A ternary search trie keeps just three ways out. Left and right keep looking for a letter in the same position. Get a match and take the middle link to try the next position.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "trie": "The paths for “she” and “shells” share three letters. Following the longer path partway can spell a word the dictionary never stored.",
+        "stored value": "There’s a place to stop at the second l of “shell” but no value there. Only a value marks a complete dictionary entry.",
+        "longest prefix": "The dictionary recognizes “she” at the start of “shell”. Give it “shellsort” and it can match all six letters of “shells”.",
+        "wildcard": "Leave one position open in the pattern. The search can try any letter there while the other positions still have to match.",
+        "ternary search trie": "Left and right keep looking for the current letter. A match takes the middle link and moves on to the next letter."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · Expecting C and getting another B",
@@ -516,7 +670,14 @@
       ],
       "aiNarrative": "You're looking for ABABAC in a long stretch of text. ABABA matches beautifully. At the sixth position you want a C and get a B. Five comparisons down the drain? Circle the last four letters of the ABABAB you've just read. They're exactly the first four of what you're looking for.\n\nKMP works these possibilities out in advance in a table. That extra B takes your progress from five back to four without moving your finger backward in the text. If A and C come next, you have a match. Throwing away all six letters would miss it.\n\nRabin and Karp keep a different record. To find 26535 among the digits of pi, start with its remainder on division by 997, namely 613. Slide a window of five digits along, subtracting the contribution of the departing digit and accounting for the new one. Different remainder? Move on. Same remainder? Check the digits to be sure. Other numbers give 613 too.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "substring search": "A match needs all the letters together in one stretch, as when the word “thing” appears inside “everything”.",
+        "KMP": "When the next letter disappoints, the search can still use what it knows about the beginning of the pattern that already matched.",
+        "bad-character rule": "A letter that breaks a match can also tell us which nearby starting positions have no chance of working.",
+        "rolling hash": "As the text window slides, the previous value helps compute the new window's summary.",
+        "fingerprint collision": "Two text fragments can have matching summaries and still contain different characters."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · Two ways to read the first A",
@@ -538,7 +699,14 @@
       ],
       "aiNarrative": "Here's a rule for a line of letters. It must end in D. Before that you can have any number of A's followed by B, or simply AC. Cover up everything but the first A. Are we entitled to expect a C next?\n\nKeep both guesses alive on the diagram. Reading the first A in AABD, one path treats it as the beginning of a run of A's. Another is already waiting for C. The second A closes off the path waiting for C. The surviving possibility can take B and then D. After each letter, follow the arrows that cost no letters, too, to collect every place you might be standing.\n\nNow try ABCCBD. The whole line fails the test. Look for a matching stretch anywhere inside, though, and the final BD does nicely. Any number of A's includes none at all. The line search in the book allows extra material at either end, so the whole line gets printed.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "regular expression": "A compact rule describes a family of acceptable strings. Here both AABD and BD qualify, and every acceptable string ends in D.",
+        "closure": "A star after A allows a run of any length, even zero. That’s how the last two letters of ABCCBD can match.",
+        "nondeterministic finite automaton": "After the first A the machine keeps two readings alive. Only the second A rules out the path waiting for C.",
+        "epsilon transition": "Some arrows cost no letters. The machine can follow them without moving its place in the line of text.",
+        "reachable states": "After each letter, collect every place the machine could now be, including the places reached by arrows that read nothing."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · The file grew when I compressed it",
@@ -560,7 +728,14 @@
       ],
       "aiNarrative": "A black-and-white picture of a lowercase q, thirty-two pixels to a row. Read across. Two whole rows of white, then fifteen more white pixels before the first black one. Just record seventy-nine white, seven black, then the next white count. Recording the lengths of runs brings the picture down from 1536 bits to 1144.\n\nTry that with ABRACADABRA! and 96 bits turn into 416. Five of these twelve characters are A's. Why not let A cost just one bit? Huffman coding puts the characters at the leaves of a tree. Reach a leaf, read off a character and start again at the root. No spaces needed between letters.\n\nThe message itself is down to 28 bits. But how will the reader know which tree to follow? Allow 59 bits for the tree, 32 for the original character count and one last bit to round up to a whole byte. That's 120 bits, a full three bytes longer than the original.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lossless compression": "The test is whether the original picture or text comes back bit for bit. Even a file that grew can pass that test.",
+        "run-length encoding": "Two blank rows and fifteen more white pixels become a single count of seventy-nine. Long stretches of one color make the saving possible.",
+        "Huffman coding": "Five of the twelve characters are A’s. Giving that frequent letter a short code saves space until the cost of sending the tree enters the bill.",
+        "prefix-free code": "Each code ends at a leaf of the tree. Reaching one tells the reader to start a fresh letter without waiting for a space.",
+        "LZW dictionary": "Writer and reader build matching collections of familiar strings as they go, so a short entry number can stand for a longer sequence."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Reverse every velocity",
@@ -582,7 +757,14 @@
       ],
       "aiNarrative": "Film a crowd of little discs by taking a look every so often. Wait too long between frames and two discs can pass right through one another when they should have collided. Take tiny steps and you're checking every pair over and over, usually for nothing.\n\nTry working out when something will happen next. A disc heading right should bounce while its center is still one radius from the wall. Put the predicted time in a priority queue. If another disc gets to it first, its collision count will disagree with the one on record. Throw out the old prediction. Redrawing the screen can have its own place in line so you needn't wait for a collision to see another frame.\n\nOne exercise asks you to reverse every velocity and run for the same length of time again. The discs ought to retrace their steps. How far from home do they end up? Suddenly there's a way to measure the effects of rounding those decimals.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "event-driven simulation": "The clock jumps straight to the next scheduled collision or redraw. The program can skip the quiet stretches between events.",
+        "elastic collisions": "A bounce changes the discs’ velocities while preserving their total kinetic energy. In the ideal model they can retrace their paths.",
+        "minimum priority queue": "Of all the predicted bounces and screen updates waiting in line, the event due soonest comes out first.",
+        "collision count": "If a disc has already bounced since a meeting was predicted, the old prediction may be wrong. A changed count gives it away.",
+        "roundoff error": "Reverse the discs’ velocities and run the clock for the same length of time. Their distance from home reveals the effect of small numerical errors."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · One A makes the whole B-tree taller",
@@ -604,7 +786,14 @@
       ],
       "aiNarrative": "In a thick index, the expensive part of looking something up can be finding the next page. Once your finger is on a page, two or three more letters cost very little. That's how a B-tree counts the work, especially when pages have to come from disk.\n\nSearch for E in one B-tree. The root has a star, smaller than every letter, and K. E comes before K, so follow the star. The next page narrows the range to D up to but excluding H. One more page and there's D, E, F. With hundreds of ways out per page, even a huge tree can stay shallow.\n\nA separate B-tree illustrates insertion. Insert A on a page holding the star, B, C, E and F. Six entries force a split. The new page starts at C. Send a copy of C and a link upstairs. Upstairs is full too. The root splits, a new page goes on top, and even untouched leaves are a level deeper.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "B-tree": "A page can hold many keys and offer hundreds of ways onward. Even a huge index may take only a few visits to disk.",
+        "page access": "The expensive part is fetching a page from disk. Checking another two or three letters once it arrives costs very little by comparison.",
+        "branching factor": "The more ranges a page can point to, the fewer levels a search may have to descend to reach a letter.",
+        "sentinel": "The star stands before every real letter. At a root containing the star and K, a search for E follows the star.",
+        "page split": "Adding A overfills the page. A new page begins at C, and the extra entry upstairs makes the root split too."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Finding “thing” inside “everything”",
@@ -626,7 +815,14 @@
       ],
       "aiNarrative": "An index of whole words misses the “thing” in “everything”. Entering every possible piece of a word separately would mean fifty-five choices of endpoints for those ten letters alone. Could we get by with just ten starting positions?\n\nRead from each position to the end. One of the ten suffixes starts with “thing”. Sort the suffixes in dictionary order, use binary search to locate the first possible match, then follow the common beginnings back to their contexts in the original. Try the line “to be or not to be”. The suffixes starting at the first and last “to” end up together. Their first five characters spell “to be”.\n\nMind the copying bill. The Java of this edition let substrings share the original storage. Starting with Java 7 Update 6, Oracle and OpenJDK generally take time and space proportional to the length extracted. Storing just the starting positions lets comparisons read the original without copying every suffix in full.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "suffix array": "Start at each letter and read to the end. Sorting those ten endings of “everything” puts one beginning with “thing” within easy reach.",
+        "longest common prefix": "The two endings that start at “to” agree on their first five characters, including the space in “to be”.",
+        "repeated substring": "Two nearby entries in the sorted list can point to distant places in the original line where the same stretch of text occurs.",
+        "lexicographic order": "Dictionary order brings all endings with the same beginning together, however far apart their starting points were on the page.",
+        "keyword in context": "After finding a match, go back to its neighbors in the original text to see whether “thing” stands alone or belongs to “everything”."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Take one back and deliver one more",
@@ -648,7 +844,14 @@
       ],
       "aiNarrative": "From 0 to 5, two units are going by way of 1 and 3, another by way of 2 and 4. Trace every route forward along the arrows and somewhere you'll hit a full edge. Are we stuck at three?\n\nLet 1 divert a unit originally bound for 3 to go through 4 instead, then on to 5. That frees a place at 3 for an extra unit from 0 via 2. The augmenting path in the diagram takes a curious backward step from 3 to 1. On the books it cancels one unit going from 1 to 3. Every intermediate stop still balances, yet four units arrive at the destination.\n\nHow do we know we're done this time? Draw a circle around 0 and 2 together. Just three edges lead out. The one from 0 to 1 carries at most two units. From 2 to 3 and 2 to 4, one each. To reach 5 you have to leave that circle. Four uses up every exit.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "network flow": "The arrows carry units from 0 to 5. Each has its own limit, so the challenge is how much can arrive altogether.",
+        "flow conservation": "At every stop between 0 and 5, just as much goes out as comes in, even when the routes change.",
+        "residual network": "This picture records both spare room going forward and earlier commitments that can be reduced. A backward step takes one unit back.",
+        "augmenting path": "Changing how one earlier unit travels frees room for another. Four units now reach 5 where only three got through before.",
+        "minimum cut": "Draw a circle around 0 and 2. The three ways out can carry just four units between them, so the new total is the best possible."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Both of Dave's jobs are taken",
@@ -670,7 +873,14 @@
       ],
       "aiNarrative": "Six students, six companies and five placements so far. Dave is still looking. Just two companies share his interest. Adobe is penciled in for Alice and Amazon for Bob. The opening is at Yahoo, and Dave isn't on Yahoo's list.\n\nBob is, though. Move Bob to Yahoo. Alice has an offer from Amazon too, so she can take Bob's place. Now the spot at Adobe originally set aside for Alice is free for Dave. Nobody needed a new vacancy or a company outside their list.\n\nDraw edges from a source to the students, from each student to the companies where there's mutual interest, and from the companies to a sink. Give each edge capacity one. Find an integral maximum flow and read the placements off the middle edges carrying flow. If somebody could produce a list with one more placement, it would also send one more unit through the network. That's why the number of placements is as high as it can go.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "reduction": "Recasting one problem as input to a familiar one makes the second problem's solution useful.",
+        "bipartite matching": "Pairs link one member of each group, with each member appearing at most once.",
+        "unit capacity": "Each corresponding edge has room for at most one unit of flow.",
+        "integral flow": "Whole units of flow make it easy to read off which pairs were chosen.",
+        "linear programming": "Linear constraints and an objective describe how limited resources might be allocated."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Checking a route and finding one",
@@ -692,7 +902,14 @@
       ],
       "aiNarrative": "The two little graphs are identical. Getting from 0 to 3 takes one step. Require a visit to every vertex exactly once and somebody hands you a longer route, 0, 2, 1, 3. Check for an edge between each successive pair and make sure each vertex appears once. Done in a glance.\n\nEnlarge the graph and there's still a straightforward way to check a route sheet. Take away the sheet. Faced with an arbitrary graph, can you always decide in polynomial time whether such a route exists? That's a way into the question of P versus NP.\n\nCook and Levin proved Boolean satisfiability NP-complete. Turn that problem into a new one in polynomial time and, provided the new problem belongs to NP, it carries the same weight. That's a long way from proving it requires exponential time. A closing exercise asks a subtler question. What does a fast average under some distribution of inputs promise about the worst case?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Hamiltonian path": "This path visits every vertex exactly once along the way.",
+        "polynomial time": "A fixed power of input length bounds how quickly the number of steps grows.",
+        "satisfiability": "Is there an assignment of values to the variables that makes the whole condition true?",
+        "NP-completeness": "In theoretical classifications these problems stand for a whole family of computational difficulties.",
+        "worst case": "Among inputs of the same size, attention falls on the one taking the longest."
+      }
     }
   ]
 }

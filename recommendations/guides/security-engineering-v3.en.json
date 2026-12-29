@@ -32,7 +32,14 @@
         "When a supervisor counts payments per hour, which part of the job would you want to watch on a busy day?"
       ],
       "aiNarrative": "Suppose a company requires two people to approve a large payment. Two check marks appear on the screen and the money leaves the account. Then the supplier phones to ask when to expect it. Did the second person see the full payment details or just the first check mark?\n\nAnderson asks four questions that depend on one another. What should the rule achieve? How does the system carry it out? What evidence would show that someone really checked? The fourth is easy to miss. How much time can a clerk afford to spend checking if the boss counts payments processed per hour?\n\nMove to a hospital and draw the boundary again. A patient, a receptionist, a doctor or the person running the network might spot trouble first. A diagram of the machines alone leaves out every one of them.",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "security policy": "With two approvers, specify what each person is expected to verify.",
+        "mechanisms": "Two check marks in an approval process need distinct checks behind them.",
+        "assurance": "The record should let someone reconstruct what was actually checked.",
+        "incentives": "The people deciding whether a change is worth the expense may never meet the customers who’ll pay if things go wrong.",
+        "system boundaries": "Ask which people and institutions beyond the screen take part in a single transfer."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Who Is the Opponent?",
@@ -54,7 +61,14 @@
         "When a chapter names a state as responsible for an event, how much of the case rests on public evidence?"
       ],
       "aiNarrative": "An accounts clerk opens an urgent request for payment. Someone else is worried that a person at home can see the screen they use to ask for help. In the first case a phone call might help clear things up. In the second you’d want to know whether it’s safe to take a call at all.\n\nThreat modeling starts there. Who has access to the person or the system? What do they want and what resources do they have? Anderson distinguishes people out for profit, insiders and states. He also makes room for researchers and whistleblowers who want a problem fixed.\n\nIn some cases even naming the party responsible is a judgment call. The accounts of intelligence programs and state activity draw on material available by 2020. Look for the point where the public record ends and the author’s inference begins.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "threat modeling": "Start by identifying who might suffer harm and whom they worry about finding out.",
+        "payment fraud": "Losses include the work of investigating and helping affected people recover their accounts.",
+        "state actors": "The resources a government agency can mobilize change the situation of those needing protection.",
+        "insiders": "Even legitimate permissions held by colleagues need clear lines of responsibility.",
+        "personal safety": "Someone seeking help may first have to consider who nearby could overhear."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Psychology and Usability",
@@ -76,7 +90,14 @@
         "Can a person who can’t read the image challenge finish the alternative route without having to ask a stranger for help?"
       ],
       "aiNarrative": "One person taps a familiar button before noticing that it does something different today. Another reads the warning carefully and thinks they’re saving a draft. Both may end up pressing Confirm. Could you tell a slip from a misunderstanding by looking at a click log?\n\nThen there’s the recovery question that the account holder can’t answer but someone in the household can. Anderson follows an account from registration through everyday use to the day its owner gets locked out. How much of the usual protection still holds on that day?\n\nRun the task past a person in a hurry or someone who can’t make out an image challenge. Some of the psychology studies in the chapter are contested, and the product advice dates to 2020. The screen in front of you still needs a trial with the people expected to use it.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "slips and mistakes": "A hand goes to the familiar button, or a reader misunderstands the question. The same wrong answer can have two different histories.",
+        "account recovery": "A genuine account holder who forgets an answer still needs a trustworthy way back in.",
+        "defaults": "Many people keep the settings they encounter the first time.",
+        "authentication factors": "Different kinds of evidence for identity offer different forms of assurance.",
+        "accessibility": "A check that seems effortless to one customer can shut another out altogether. What other way through does that person have?"
+      }
     },
     {
       "chapterTitle": "Chapter 4: Protocols",
@@ -98,7 +119,14 @@
         "Which details must the bank be able to match up later to show what the customer approved?"
       ],
       "aiNarrative": "A car gets the right reply from its key. Would you sign a statement saying the key was next to the car? Anderson separates two judgments that feel close together. Evidence that someone holds the right secret leaves the question of distance open.\n\nAt a bank the gap lies elsewhere. The customer really did sign in. To know whether the bank sent the payment they saw on screen, you need to know how the protocol tied the amount and the recipient to that particular approval.\n\nTimestamps, one-time values and key distribution each solve a different part of the problem. When you come to a formal proof, look at what the argument takes for granted. How much still holds if a device has been replaced or its clock is out?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "challenge and response": "A question and its answer help confirm the other party took part in this exchange.",
+        "message freshness": "Check whether a message belongs to the current round of communication.",
+        "key distribution": "Both parties need to know who received the keys they're relying on.",
+        "transaction authorization": "Approval of a payment needs to cover the particular recipient and amount.",
+        "protocol assumptions": "The conditions stated in a proof still need checking against actual practice."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Cryptography",
@@ -120,7 +148,14 @@
         "After a change of signing key, what evidence would someone need to check an old report?"
       ],
       "aiNarrative": "Suppose an observer can make nothing of a report as it travels between two hospitals. The receiving team still has questions. Are the figures the ones the first hospital sent? Was that hospital really the sender?\n\nFrom classical ciphers through symmetric and public-key cryptography, it’s tempting to judge the result by the jumble on the page. Anderson keeps asking what you can establish. A hash can help compare files, but where did you get the value you’re comparing against? Which keys would you trust for a message authentication code or a signature?\n\nMove the clock forward a few years. The hospital has replaced its signing key. Who can verify the old report now? Anderson’s estimates of how long algorithms would last date to 2020. Current choices call for current standards and a plan for looking after the keys.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "symmetric encryption": "Both parties protect the contents of their communication with a shared secret.",
+        "authenticated encryption": "This protects message contents and checks whether the message has been altered.",
+        "hashing": "A fixed-length digest represents the contents of the input.",
+        "digital signatures": "The corresponding public key verifies a signature and its owner's identity still matters.",
+        "key management": "Someone must take responsibility for issuing, replacing and retiring keys."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Access Control",
@@ -142,7 +177,14 @@
         "When the clerk changes jobs, which permissions still need attention after one name comes off a list?"
       ],
       "aiNarrative": "A clerk posts a payment and the balance changes. Imagine the clerk opening the ledger file and typing the new balance directly. Either way the same number appears on screen. If a customer asks where the money went, which change will be easier to explain?\n\nAuthentication has done its part by now. Authorization needs to distinguish the clerk, the posting program and the database. The program can write to the ledger because it also checks conditions and leaves a record. Give the clerk the same access and those checks may disappear from the story.\n\nAn access control list starts with a resource and names who may do what to it. A capability represents authority its holder can exercise. When the clerk changes jobs tomorrow, who still holds which permissions? That’s when the distinction begins to matter.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "authentication": "Check that the person making a request is who they claim to be.",
+        "authorization": "Decide what that identity is allowed to do with a particular resource.",
+        "access control lists": "The resource carries a list of who has which permissions.",
+        "capabilities": "Access to a resource depends on holding the corresponding grant of authority.",
+        "least privilege": "Staff can process transactions without needing permission to edit the ledger directly."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Distributed Systems",
@@ -164,7 +206,14 @@
         "After every live copy has picked up an error, how could a recovery exercise show that the customer’s account was right again?"
       ],
       "aiNarrative": "The branch says it has withdrawn a permission. Another machine is still waiting for the news. Elsewhere, two transactions on the same account have each checked the balance and may both be looking at the same old figure. Who knew what during those few seconds?\n\nA committed entry should survive the failures the database promises to withstand. That’s durability. What if the entry was wrong to begin with? A separate reversing entry can put the customer’s balance right and let a later reviewer see both sides of the correction.\n\nNow think about backups. A replica may take over when a machine breaks. If every replica has faithfully copied the same mistake, who can find the earlier record? Take a recovery exercise all the way through to the customer checking the balance again.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "concurrency": "The final accounts must make sense even when several operations overlap in time.",
+        "durability": "Confirmed transactions should survive the kinds of failure the system promises to withstand.",
+        "consistency": "A decision to revoke access can reach different locations at different times.",
+        "reversals": "A customer sees a charge and a later entry canceling it. Keeping both lets someone reconstruct what happened to the account.",
+        "recovery": "Actually restoring a backup shows whether work can resume from it."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Economics",
@@ -186,7 +235,14 @@
         "Who might switch services if all their contacts could come along?"
       ],
       "aiNarrative": "A platform works out that changing a service would be expensive. Leaving it alone looks cheap. If customers have to visit the bank, replace documents and wait for access to their accounts, whose figures include those hours?\n\nEconomists call a cost that spills over onto someone else an externality. A buyer may also have little chance of telling which service is safer before signing up. Anderson uses information asymmetry, moral hazard and game theory to ask how choices that make sense to each party can leave everyone worse off.\n\nEven walking away has a price. You can export your files, but will your contacts and colleagues move too? When everyone stays, are they content or just unwilling to leave first? The market examples have dates attached. Check who had a real choice before carrying a model into a new setting.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "incentives": "A company weighs the cost of changing its service. How different would the figures look if it paid for every customer’s trip to the bank?",
+        "externalities": "An hour a customer spends settling a dispute can disappear altogether from the company’s account of what its service costs.",
+        "information asymmetry": "Before signing, the buyer may know less than the seller about quality. Afterward it may be hard to see what the other party actually does.",
+        "network effects": "A service gets more useful as friends join. That same crowd of friends makes it harder for any one member to leave.",
+        "game theory": "Leaving a platform looks attractive if your friends come too. Each friend may be waiting to see who goes first."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Multilevel Security",
@@ -208,7 +264,14 @@
         "In the argument over System Z, which assumption about labels turns out to matter as much as the rules for reading and writing?"
       ],
       "aiNarrative": "Send a report to two colleagues with the same clearance. One gets a copy. The other can’t even see it in the catalogue. Before you call the help desk, look at the cover again. Alongside the classification is the name of a project.\n\nAnderson follows the report in two directions. Reading Bell–LaPadula, you worry about whose hands it might reach. With Biba, imagine you’re the one receiving it. What makes the material that went into this report fit to rely on?\n\nKeep those rules in mind during the debate over System Z. You’ve just worked through a very tidy argument about who may read and write. Did anyone say who was allowed to change the label?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "classification labels": "A secrecy marking raises a second question about who's allowed to change it.",
+        "need to know": "The right clearance still needs a reason to use information for a particular project.",
+        "information flow": "Follow a piece of information all the way to the people who eventually receive it.",
+        "integrity": "Alongside who can see the information, ask how trustworthy the incoming data is.",
+        "System Z": "The debate in the book illustrates why changes to labels also need rules."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Boundaries",
@@ -230,7 +293,14 @@
         "Who needs the exact location of a wildlife photograph, and who could do useful work with just the region?"
       ],
       "aiNarrative": "Two doctors at the same hospital have identical job titles. One is taking over the care of a patient who has just arrived. The other has never met the patient. A computer that goes by job titles might let both read the chart. A late update to the care team could shut out the one doctor who needs it now.\n\nAnderson opens the problem with a wildlife photograph. Researchers need to know where it was taken. Wider circulation of the location could put the animal at risk. He sketches access by species, region and user, a design he says still needs a field trial.\n\nBack on the ward, who may see a record in an emergency, who reviews the decision later and what can the patient find out? Even when researchers work inside a controlled setting, the statistics they take away deserve scrutiny.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "information boundaries": "Work requirements guide how information from separate projects should be kept apart.",
+        "medical privacy": "A job at the hospital may come with permission to use its computers. Which patients’ charts does the job actually require?",
+        "care relationships": "A clinician’s title stays the same from room to room. Responsibility for the care of a particular patient may change at the door.",
+        "emergency access": "Temporarily relaxing restrictions calls for a recorded reason someone can check later.",
+        "audit": "Records help establish who used which information and when."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Inference Control",
@@ -252,7 +322,14 @@
         "What gets left out of a privacy estimate that covers only the latest release of a recurring survey?"
       ],
       "aiNarrative": "A cell in a table has been left blank. The editor worried that a small count might give a neighbour away. The total at the end of the row is still there, though, and every other cell is full. How much has that patch of white space bought anyone?\n\nAnderson turns to film ratings, search histories and journeys. A few stars beside the names of films look innocuous. But you’ve talked about those films somewhere else too, perhaps even mentioning the dates you saw them. The stories start to match.\n\nAt the discussion of differential privacy, put yourself on the receiving end of a survey invitation. How much difference could your own answer make to the distribution of published results? And how often does the publisher plan to come back for another round?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "film ratings": "Even the set of films someone has seen can reveal something about their identity.",
+        "row and column totals": "Summary tables considered together can reveal more personal detail than any one alone.",
+        "re-identification": "Acquaintances may recognize a person from other clues even after names are removed.",
+        "differential privacy": "This framework quantifies how one person's participation can affect the distribution of results.",
+        "privacy budget": "The privacy costs of repeated releases have to be considered together."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Banking and Bookkeeping",
@@ -274,7 +351,14 @@
         "If both signatories saw the same slip, what kind of record could provide an independent check?"
       ],
       "aiNarrative": "Cash came out once. The account shows two debits. The bank checks the books and the debits and credits balance. In double-entry bookkeeping, each entry has a counterpart. Can adding up the entries tell us how many times the cash machine actually dispensed money?\n\nTwo signatures and a division of labor do different jobs, too. Two people may approve the same slip. Having one person post a transaction and another reconcile it against independent records can reveal a different set of mistakes. Anderson follows payments through authorization, posting and clearing.\n\nWhen the customer and the machine disagree, a successful identity check answers only a small part of the complaint. Who can bring the records from the terminal, the bank and the payment network together? The rules about responsibility vary by place and time.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "double-entry bookkeeping": "The debits and credits can balance perfectly while a customer is still asking where the money went.",
+        "separation of duties": "The person responsible for checking a payment needs a chance to question what the person who arranged it has done.",
+        "transaction authorization": "Establish which particular payment the customer actually approved.",
+        "audit trail": "Reconstruct a transaction step by step, from the person who started it to whoever approved it.",
+        "payment disputes": "One record describes a payment. The customer describes what arrived. Settling the complaint may require hearing both accounts."
+      }
     },
     {
       "chapterTitle": "Chapter 13: Locks and Alarms",
@@ -296,7 +380,14 @@
         "Who could tell you what the last false alarm cost the people on duty?"
       ],
       "aiNarrative": "Imagine taking charge of a building. Your predecessor hands over a sheaf of certificates. The top one tells you what tests the lock passed at the factory. Now it’s time to issue a key to the night shift. How many other copies are out there? When did anybody last count them? The certificate is silent.\n\nAs Anderson moves from locks to alarms, it’s worth changing the paperwork on your desk. Open the duty log. On the nights somebody was called out of bed, what did they find? Who wrote down the recurring nuisance and who got time to deal with it?\n\nThere’s one more group to reckon with. Some people in the building have valuables in their care. Others are there for a single shift. In a fire they all have to get out.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "inspection report": "The new manager inherits a sheaf of certificates. Each one describes what someone tested under particular conditions on a particular date.",
+        "keys": "A shift change calls for clarity about who now holds the keys.",
+        "duty log": "The shift is ending with work still open. The next person needs to know what’s left and who agreed to take it on.",
+        "false alarms": "A warning that has interrupted the staff pointlessly many times can sound very different to them the next time it rings.",
+        "occupant safety": "Protecting property also means leaving people a way to get out."
+      }
     },
     {
       "chapterTitle": "Chapter 14: Monitoring and Metering",
@@ -318,7 +409,14 @@
         "Which part of the journey can a signature on a record vouch for, and which part calls for a visit to the site?"
       ],
       "aiNarrative": "I only put money on the meter the other day. How could it be nearly gone? If you took that call with a signed record in front of you, you might start reading the numbers back. Your caller may have a different question. What price did you charge me for those units last week?\n\nAnderson finds room in his account of prepayment meters for storm damage and for refunds at a counter. A reading can travel all the way to the accounts office without a digit changing. The original measurement and the choice of tariff each need evidence of their own.\n\nWhen the record is a location report, a small error on paper can leave a person having to explain where they were. Think again about the person taking the call. What would they need on the desk to settle the matter fairly?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "prepayment meter": "The caller remembers paying only days ago. To explain the dwindling balance, someone has to distinguish credit added from electricity used.",
+        "tariff": "Two bills can disagree even if both give exactly the same reading. What price did each apply to a unit of electricity?",
+        "meter reading": "A number on a bill settles very little until the person taking the complaint can explain where that number came from.",
+        "signature": "Verifying where a record came from leaves the accuracy of the measurement a separate question.",
+        "location error": "The record puts somebody near the disputed place. How much precision can the person hearing the complaint reasonably expect of it?"
+      }
     },
     {
       "chapterTitle": "Chapter 15: Nuclear Command and Control",
@@ -340,7 +438,14 @@
         "If a memoir and a report quoting it agree, how many independent accounts do you have?"
       ],
       "aiNarrative": "The hardest parts of a near miss to read together are the beginning and the end. We already know how that day turned out. The people in the story are still waiting for news.\n\nAnderson’s account of the history of nuclear command draws on material in the public record. When somebody singles out a person for blame, cover the ending for a moment. What did that person actually see? What did they hear secondhand? How many years went by before they wrote it down?\n\nJot down the sources beside two accounts that sound much alike. Both authors can write with great confidence and still take you back to a single witness. One question these histories leave open is how much of that past survives today.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "public record": "A history built on public material can leave a great deal unknown. Anderson is especially cautious about what it tells us of the present.",
+        "participants": "The people making a hurried decision had only the news available that morning. The reader has already heard how the day ended.",
+        "memoirs": "A participant writing years later remembers events in the light of an outcome nobody in the room could have known at the time.",
+        "independent accounts": "A shelf of books can still lead back to a single witness if each writer has drawn on the same early account.",
+        "hindsight": "Once we know how a close call ended, it takes effort to see how uncertain the first report looked when it came in."
+      }
     },
     {
       "chapterTitle": "Chapter 16: Security Printing and Seals",
@@ -362,7 +467,14 @@
         "How much time can a passer-by, a cashier and a laboratory each give the same banknote?"
       ],
       "aiNarrative": "There’s a queue at the swimming pool. An attendant glances at a wristband and waves the next person through. After the chapter’s elaborate printing techniques this may seem a bit feeble. What would another thirty seconds per swimmer do to that queue?\n\nAnderson passes an object through several pairs of hands. Someone taking a banknote in change runs a thumb over the paper. How many notes has the cashier handled today? At a laboratory, how much time and how many specimens would an examiner have for comparison?\n\nWith a seal, the discovery that something looks odd is only the beginning. A parcel arrives with the seal broken. A careful record at the receiving desk gives the next person a chance to tell damage in transit from deliberate interference.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "pool wristband": "An attendant glances at a swimmer’s wrist and waves the queue along. A large part of the story is what that glance can tell.",
+        "security printing": "A printed mark helps only if the person checking the document can recognise it.",
+        "cashier": "The person at the till has a customer waiting and a queue forming. How much can anyone be expected to notice in that time?",
+        "seal": "Damage may come from ordinary wear and calls for a closer look at what happened.",
+        "inspection record": "A note made at the receiving desk can tell the next shift who looked at the package and what condition it arrived in."
+      }
     },
     {
       "chapterTitle": "Chapter 17: Biometrics",
@@ -384,7 +496,14 @@
         "In a glowing report on recognition rates, where do the people who couldn’t enrol appear?"
       ],
       "aiNarrative": "You hold up your phone in the morning. No luck. You change the angle a little and the screen lights up. If a stranger’s face could light it up too, you’d probably revise your opinion of that phone.\n\nSend the photograph to an archive of several million faces and the assignment changes. A check against one enrolment record becomes a search for the closest candidates in a crowd. Even a blurry picture can yield a first-place finish. How close did the winner actually come?\n\nIn Anderson’s discussion of fingerprint evidence, time enters the picture. Suppose everyone agrees on whose print it is. To say when that person was there, or what they came to do, takes evidence of another kind.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "identity verification": "Checking one claimed identity and finding candidates in a crowd are different tasks.",
+        "false acceptance": "The system mistakenly accepts someone who does not match the claimed identity.",
+        "false rejection": "The person waiting outside is exactly the one who ought to be admitted. The system has turned them away by mistake.",
+        "biometric templates": "The records of features used for comparison also need protection.",
+        "alternatives": "The person turned away in error still has a claim to be heard. How else can they establish who they are?"
+      }
     },
     {
       "chapterTitle": "Chapter 18: Tamper Resistance",
@@ -406,7 +525,14 @@
         "After a device comes back from repair, which parts of its original certification still apply?"
       ],
       "aiNarrative": "Both people at the counter are sure of their ground. The customer remembers one figure on the screen. The bill shows another. The bank has a signed record and good evidence that the key stayed inside its hardware all along.\n\nAnderson spends a fair number of pages on the difficulty of keeping that key safe. Put yourself in charge of the dispute, though, and the object you’d most like to see may be the little screen. What did it show? How many hands did the amount pass through between confirmation and signature?\n\nConsider certification and check the model and conditions in the report. The machine on the counter has had years of use. It may have been in for repairs and had new software installed. There’s some accounting to do before you can carry the result back to the counter.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "hardware security modules": "Dedicated, protected devices handle particular sensitive operations.",
+        "tamper response": "The agreed policy determines what happens when a device detects an irregularity.",
+        "key protection": "Alongside safekeeping, a key needs limits on who can use it.",
+        "interfaces": "An assessment also covers which operations the hardware offers to the outside world.",
+        "trusted display": "The amount shown on the screen should match the amount actually approved."
+      }
     },
     {
       "chapterTitle": "Chapter 19: Side Channels",
@@ -428,7 +554,14 @@
         "An editor cuts the words “on this device” from a headline. Can the result support that edit?"
       ],
       "aiNarrative": "A program returns the right answer. You’re about to close your notebook when the person beside you mentions keeping a record of how long each answer took. You watched the same calculation and came away with two different sets of results.\n\nAnderson wants to read the second notebook too. Time, electricity and the use of hardware shared with other programs can all vary with the work being done. Some of those things may have had no place in the world imagined by a proof of the algorithm.\n\nRead the illustrations with their captions attached. Which machine produced that trace? Under what conditions could the researchers see a difference? A crisp line in a graph about one product is still a measurement somebody would have to make again on another.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "side channels": "A design review also considers observable effects beyond the intended output.",
+        "timing": "The time an implementation takes to respond is also a privacy consideration.",
+        "power consumption": "Electricity use during operation forms part of a device's physical environment.",
+        "shared resources": "Tasks running on the same hardware still need isolation from one another.",
+        "threat model": "An assessment depends on stated assumptions about access and capabilities."
+      }
     },
     {
       "chapterTitle": "Chapter 20: Advanced Cryptographic Engineering",
@@ -450,7 +583,14 @@
         "If anyone can check a ledger entry, who can establish that the goods it describes are still there?"
       ],
       "aiNarrative": "A laptop has been left in a car. A colleague hears the disk was encrypted and breathes a little easier. The owner is still trying to remember whether the machine was switched off before the lid went down. Give that moment its due as you read.\n\nWith Signal, a sender might care a great deal about who can read a message along the way. On the point of confiding in an old friend, though, the sender has a more immediate concern. Who’s at the other end today?\n\nNow take a blockchain. A deposit is recorded for anyone to check and the custodian acknowledges it. A year later the owner wants the goods back. Who’s going to open the warehouse and look? Go back to the other stories. In each one, whose word were you taking, and for which part of the deal?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "full-disk encryption": "The book treats protection of offline data separately from account recovery.",
+        "encrypted messaging": "Protecting content also involves the devices at both ends and the identities of the participants.",
+        "anonymity networks": "Concealing who communicates with whom is a separate goal from keeping the text private.",
+        "hardware modules": "The author specifies the protective responsibilities assigned to the device itself.",
+        "blockchain": "A verifiable ledger still leaves assets and events outside it to be checked separately."
+      }
     },
     {
       "chapterTitle": "Chapter 21: Network Attack and Defence",
@@ -472,7 +612,14 @@
         "Tonight’s log gives the number of alerts received. Which other figures would tell you whether the shift had enough people?"
       ],
       "aiNarrative": "It’s almost time to go home and a long row of messages is still waiting. The easiest box on the shift report is the number that arrived. The next one takes some work. How many incidents deserve a closer look, and who’s following up?\n\nAnderson stretches a small complaint into a long journey through a network. A colleague can’t open a file. Between the computer finding a service’s address and the application deciding whether this person may read the file, several organisations have a hand in the result. The same colleague now works from home as well.\n\nBack at the desk, the ten minutes spent clearing up a false alarm usually come out of the next case. When the new shift arrives, will the log tell them how far the investigation got?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "network boundaries": "A request's origin alone establishes little about what it is entitled to do.",
+        "routing": "Routing determines which networks carry data to its destination.",
+        "name resolution": "A service name is matched to a network address that can be reached.",
+        "intrusion detection": "Assess both missed events and the volume of alerts staff can handle.",
+        "incident response": "After detection, someone needs to confirm the impact and organize recovery."
+      }
     },
     {
       "chapterTitle": "Chapter 22: Phones",
@@ -494,7 +641,14 @@
         "After getting a number back, why might a customer still have questions about other accounts?"
       ],
       "aiNarrative": "There’s a call on your bill you never made. The person at the telephone company can pull up a string of charging records. All you have is the bill. Anderson begins with payphones and soon you can feel the difference in the evidence available to two people arguing over the same charge.\n\nOn a smartphone the number has acquired a second job. Other services recognise it and may rely on it to help you recover an account. By the time the carrier gets your calls working again, the trouble elsewhere may only just be coming to light.\n\nApp permissions involve developers, platforms and the services behind an app. Anderson argues for requesting only what is needed and explaining why, so users can understand the choice. Device updates also depend on manufacturers, operating-system providers and other parties; support periods vary by model.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "mobile networks": "Network operators, phone operating systems and applications carry different responsibilities.",
+        "SIM swapping": "Moving a number to a new SIM can affect other services that depend on it.",
+        "account recovery": "Using a phone number to regain access links telecommunications with identity management.",
+        "application permissions": "Users need to know which features of a device an application is asking to use.",
+        "device updates": "Getting a fix onto a phone takes cooperation among several parties."
+      }
     },
     {
       "chapterTitle": "Chapter 23: Electronic and Information Warfare",
@@ -516,7 +670,14 @@
         "What evidence would show that a widely seen campaign actually changed somebody’s mind?"
       ],
       "aiNarrative": "The headlines differ but the details agree beautifully. Halfway through the second story you feel more confident about the first. At the foot of the page you discover that both writers are quoting the same passage. How much of that extra confidence survives?\n\nTake that hesitation into Anderson’s sections on information warfare. Where did a claim originate? Whose retelling brought it to this particular audience? Count every retelling as an observation and the number of witnesses on paper grows remarkably fast.\n\nSome claims in the chapter require another leap. We may know how much effort went into a public campaign and have a fair idea of how far it travelled. To say that somebody voted a certain way because of it, or even changed their mind, what else would we need?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "information warfare": "The author examines the spread of a message separately from whether listeners believe it.",
+        "source": "Two headlines and two bylines can still lead back to the same person who first told the story.",
+        "retelling": "A claim can travel from one news desk to another, picking up the appearance of confirmation with each fresh telling.",
+        "independent evidence": "A second reporter’s agreement means more once we know whether anyone went back to a different witness.",
+        "audience response": "A count of readers tells us how far a story travelled. It leaves open how many changed their minds or their votes."
+      }
     },
     {
       "chapterTitle": "Chapter 24: Copyright and Digital Restrictions",
@@ -538,7 +699,14 @@
         "When a platform blocks a use the creator approved, who can see the permission and who can reverse the decision?"
       ],
       "aiNarrative": "You kept the receipt. You still have the installer. Your old computer has earned its retirement, so you put the program on a new one. First it wants to check in with the firm that sold it to you. What if the firm has retired too?\n\nAnderson moves from software to music, films and spare parts. At the counter you talked about price. Years later you discover how much of the deal was about moving, keeping a backup and finding someone to do repairs. A way of collecting money once can turn into a service the buyer needs for years.\n\nChange seats when you get to automated recognition. Suppose you’re the creator and you gave a friend permission to use an excerpt. The platform has spotted your work. It got that part right. Where could it have read your agreement?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "copyright": "A platform can recognize an excerpt without knowing that the author gave permission to use it. Where would it see the agreement?",
+        "digital rights management": "Limits on copying can also affect backups and moves to other systems.",
+        "open licenses": "An author can give readers wide permission to share a work while keeping conditions that matter to its next publisher.",
+        "interoperability": "Can people keep using the content they have after switching devices?",
+        "preservation": "You’ve kept the receipt and the installer. Will you still be able to use what you bought long after the platform closes?"
+      }
     },
     {
       "chapterTitle": "Chapter 25: New Directions?",
@@ -560,7 +728,14 @@
         "A voter wants to know the vote counted and to keep the choice secret. Who has to make room for both wishes?"
       ],
       "aiNarrative": "Imagine being offered a job in the driving seat. For almost the entire trip there’s nothing to do. In the few seconds when the car meets a situation it finds unfamiliar, you’re expected to understand the whole scene at once. Would you take the job?\n\nAnderson looks back at the road test in Tempe, Arizona. It’s easy to begin with what the person in the car was doing. Include the earlier decisions about risk and the work the company expected of that person, and the story has to start much further back.\n\nElsewhere in the chapter the votes are in and somebody wants a recount. It’s awfully late to start discussing what evidence to keep. Hang on to the question mark at the end of the chapter title. Anderson was looking ahead from 2020.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "automated driving": "An assessment of a vehicle's performance needs to say where it drove.",
+        "machine learning": "Differences between training examples and actual users can change who experiences errors.",
+        "privacy": "Collecting data can affect people who never use the product themselves.",
+        "elections": "Getting a voter onto the register, counting a ballot and reviewing a disputed result each call for a different kind of evidence.",
+        "human oversight": "A driver may spend most of the journey with nothing to do, then have only seconds to make sense of what the car is doing."
+      }
     },
     {
       "chapterTitle": "Chapter 26: Surveillance or Privacy?",
@@ -582,7 +757,14 @@
         "If the event under investigation is rare, how can the investigator still end up with a desk full of files on innocent people?"
       ],
       "aiNarrative": "A call log might tempt you to guess who just changed jobs and who needs somebody to talk to late at night. You haven’t heard a word of the conversations. If the owner lent the phone to a friend one day, at which line would you stop and rewrite your story?\n\nAnderson moves from call records to large investigations. The event of interest is rare. The population under consideration is enormous. Even a small fraction of people flagged in error can keep an investigator busy all day.\n\nFor someone on that list, the hardest request to make may be a very ordinary one. Can I see why you think that about me? The institutions in these examples belong to specific places and times. Look for the person entitled to read the original record and the one empowered to correct it.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "surveillance": "The author weighs investigative results alongside effects on people unconnected to the inquiry.",
+        "metadata": "Who contacts whom and when can reveal relationships even without the contents of messages.",
+        "false positives": "When the sought-after event is rare, even a long list of alerts may be made up mostly of people who did nothing wrong.",
+        "privacy": "Assess what personal relationships a set of records can reveal.",
+        "oversight and remedies": "The person who can read the original record and the person who can put an error right may be sitting in different offices."
+      }
     },
     {
       "chapterTitle": "Chapter 27: Secure Systems Development",
@@ -604,7 +786,14 @@
         "When a fix ships, who knows how many affected users are still waiting for it?"
       ],
       "aiNarrative": "One large ATM-fraud risk in the book has a loss of $250,000 per incident and an average frequency of 0.2 a year. Multiplying gives an expected annual loss of $50,000, although the printed table says $100,000.\n\nArithmetic catches that discrepancy, but the frequency itself is harder to establish. Does once every five years come from a long record or from people’s estimates in a meeting? Data for rare, costly events can be sparse, and an average does not describe the worst case.\n\nAnderson goes from risk registers to software releases. A team can finish a fix long before the last customer gets it. Trace one change from the person who reported the fault to the person who installed the update. Did anyone own the stretch in between?",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "annual loss expectancy": "Estimate the year's expected loss by combining the likelihood of events with their costs.",
+        "risk register": "A list of possible losses becomes more useful when each entry also names someone responsible for following it up.",
+        "fault tree": "Work back from an unwanted outcome to the conditions that could produce it.",
+        "software delivery": "The day a fix is written can be far from the day users get it.",
+        "updates": "Check when devices still in service actually receive a fix."
+      }
     },
     {
       "chapterTitle": "Chapter 28: Assurance and Sustainability",
@@ -626,7 +815,14 @@
         "If a device outlasts the team that updates it, who should have asked about continuing support when it was bought?"
       ],
       "aiNarrative": "Two infusion pumps look much alike and have similar model markings, but their keypads differ. If someone used to one switches to the other in a busy ward, where will their hand go first?\n\nThe layout difference suggests a possible source of error; it does not establish how often an incident occurred or what caused one. A certificate also has a scope: which version was tested, in what setting and against which goals? Did the evaluation cover switching devices in a ward?\n\nEquipment may remain in use for years after its software team moves on. Who hears from staff about a problem and gets a fix to machines still in service? The book claims the US FDA does not cover usability, but the FDA issued medical-device human-factors and usability engineering guidance in 2016 and revised it in 2026. Guidance does not mean every device follows the same test procedure.",
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "security assurance": "Which tests and records of actual use support confidence in the promises made?",
+        "scope of certification": "Two products can look alike on a desk. An assessment tells us about the particular version and circumstances someone examined.",
+        "independent evaluation": "Another reader of the evidence may spot an assumption the original authors all took for granted.",
+        "long-term maintenance": "A piece of equipment can still be working on the day the last service it depends on closes down.",
+        "usability": "The two pumps look much alike until you reach for a key. What happens to a familiar gesture on the second keypad?"
+      }
     },
     {
       "chapterTitle": "Chapter 29: Beyond ‘Computer Says No’",
@@ -648,7 +844,14 @@
         "Who saves money when updates end, and who takes the loss if the device becomes unusable years later?"
       ],
       "aiNarrative": "“The computer says no.” The person on the phone may be eager to help and have only the same line of text you saw on your screen. Suppose they can see which entry is wrong but have no authority to correct it. Where does the call go next?\n\nAnderson closes with three difficulties. People influence one another, sometimes under pressure, so a convenience for one person can make it harder for another to ask for help. Cars and household devices need care long after the sale. And the people who can see records, change rules and reopen decisions have power.\n\nWriting in 2020, he urges engineers to join public policy debates. Time will test his predictions. Meanwhile the caller is still waiting. If the next person can explain the decision, check the evidence and correct an error, which earlier design choice made that possible?",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "system boundaries": "Even people who never use a system can feel its consequences.",
+        "social complexity": "A change that shortens one person’s task may leave a caller and several members of staff working longer to resolve the same problem.",
+        "long-term maintenance": "A device can have years of useful life left when the people providing its software service decide to stop.",
+        "appeals": "The person answering the phone sees the same refusal as the caller. Who can hear the caller’s account and reconsider the decision?",
+        "governance": "Being able to explain a refusal and having authority to reverse it are separate powers. Somebody decided where each would sit."
+      }
     }
   ]
 }

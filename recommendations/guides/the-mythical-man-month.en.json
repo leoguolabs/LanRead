@@ -29,9 +29,16 @@
         "What different work is needed to turn a personal program into a maintainable product and to integrate it into a system?",
         "Why can the wait between fixes get longer as the number of bugs dwindles?"
       ],
-      "aiNarrative": "The paper says two people in a converted garage have outdone a whole industrial programming team. Most programmers would happily believe it. Brooks will entertain the comparison too. First he’d like to put the two things they made side by side.\n\nA program its author can run becomes a product for others only after broader inputs, boundary tests and documentation receive attention. To become a system component, it also has to honor interface, memory and time constraints and be tested with its neighbors. Brooks roughly estimates each kind of work at at least three times the original effort; doing both comes to about nine times.\n\nWhere’s the fun in all this? He thinks of a child making a clay pencil holder specially for Dad’s office. There’s pleasure in picturing someone using a thing you made. He also remembers the frustrations: developers must depend on other people’s incomplete programs and tests, and the last few errors can take the longest to find.",
+      "aiNarrative": "The paper says two people in a converted garage have outdone a whole industrial programming team. Most programmers would happily believe it. Brooks will entertain the comparison too. First he’d like to put the two things they made side by side.\n\nA program its author can run becomes a product for others only after broader inputs, boundary tests and documentation receive attention. To become a system component, it also has to honor interface, memory and time constraints and be tested with its neighbors. Brooks estimates that each kind of work takes at least three times the original effort; doing both comes to about nine times.\n\nWhere’s the fun in all this? He thinks of a child making a clay pencil holder specially for Dad’s office. There’s pleasure in picturing someone using a thing you made. He also remembers the frustrations: developers must depend on other people’s incomplete programs and tests, and the last few errors can take the longest to find.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "La Brea tar pits": "A large project can sink like an animal in the tar. Dozens of small demands exert a pull that no single one could manage.",
+        "garage programmers": "Two people in a garage may build a fine program. Brooks wants to know who else can use it and what it has to work alongside.",
+        "input limits": "Once the manual says how large an input can be, testers know where to try a value just inside the limit and one just beyond it.",
+        "interfaces": "A program that runs on its own needs a shared agreement about what it sends its neighbors and what they can send back.",
+        "system integration": "Two programs can pass their own tests and still fail to work together. The joins take time to test too."
+      }
     },
     {
       "chapterTitle": "Chapter 2: The Mythical Man-Month",
@@ -51,9 +58,16 @@
         "How could being a month late at the first milestone leave either nine or eighteen man-months of work?",
         "Once all five people know the job, how much time is left?"
       ],
-      "aiNarrative": "A New Orleans restaurant puts a plea for patience right on the menu. Brooks borrows an omelet to explain scheduling. You promised it in two minutes and at two minutes it hasn’t set. Turn up the heat? You can end up with one end burnt and the other still raw.\n\nIn one example, three people take on a four-month job. What was due at the end of month one arrives at the end of month two. Let’s be generous and assume only the first part was underestimated. Nine man-months left, two months to go. Add two people and five ought to be plenty on paper.\n\nWhen the first milestone slips to the end of the second month, Brooks notes that the work remaining might be nine or as much as eighteen person-months, depending on progress. His later staffing calculation uses the more optimistic nine-person-month assumption.\n\nExcept that the newcomers spend a month learning the job from one of the original three. That leaves two people doing the original work. By the time all five are ready, they’ve got a month to do more than seven man-months of work. And a job cut three ways now has to be cut five ways, with more joins to test. Brooks is the first to admit how much his famous rule about late projects simplifies.\n\nIn Brooks’s rule of thumb, planning takes one third of the schedule and coding one sixth. Component and early system testing take one quarter, and testing the complete system another quarter. If the deadline cannot be met, he advises stating the delay or deliberately reducing scope. Rushing tends to cut design and testing without saying so.",
+      "aiNarrative": "A New Orleans restaurant puts a plea for patience right on the menu. Brooks borrows an omelet to explain scheduling. You promised it in two minutes and at two minutes it hasn’t set. Turn up the heat? You can end up with one end burnt and the other still raw.\n\nIn one example, three people take on a four-month job. What was due at the end of month one arrives at the end of month two. If everything else takes twice as long too, they could still have eighteen man-months of work ahead. Let’s be generous and assume only the first part was underestimated. Nine man-months left, two months to go. Add two people and five ought to be plenty on paper.\n\nExcept that the newcomers spend a month learning the job from one of the original three. That leaves two people doing the original work. By the time all five are ready, they’ve got a month to do more than seven man-months of work. And a job cut three ways now has to be cut five ways, with more joins to test. Brooks is the first to admit how much his famous rule about late projects simplifies.\n\nIn Brooks’s rule of thumb, planning takes one third of the schedule and coding one sixth. Component and early system testing take one quarter, and testing the complete system another quarter. If the deadline cannot be met, he advises stating the delay or deliberately reducing scope. Rushing tends to cut design and testing without saying so.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Restaurant Antoine": "A plea for patience on a New Orleans menu gives Brooks his scheduling lesson. Turning up the heat won’t finish a late omelet evenly.",
+        "twelve man-months": "Three people for four months sounds interchangeable with twelve for one. That assumes the job can be divided without anyone losing time.",
+        "training time": "Add two people and someone has to teach them. For the first month only two of the original three keep working on the job.",
+        "communication costs": "A job once divided three ways now has to be split five ways. Every new join gives people something else to agree on and test.",
+        "system test": "In Brooks’s rough schedule, testing the complete system alone gets a quarter of the time, more than writing the code."
+      }
     },
     {
       "chapterTitle": "Chapter 3: The Surgical Team",
@@ -73,9 +87,16 @@
         "If two partners each have a memory allowance, whose share should pay for a buffer they both need?",
         "What must the copilot have seen today to be able to take over tomorrow?"
       ],
-      "aiNarrative": "How about hiring just ten terrific people? Brooks grants them a generous sevenfold advantage for skill and another factor of seven for all the talking they won’t have to do. Divide the estimated five thousand person-years of OS/360 by that team’s capacity and you’re still looking at a decade. Who’ll be waiting for a system designed ten years ago?\n\nHarlan Mills suggests a visit to the operating room. In the ten-person version Brooks sketches, the surgeon writes the specifications, designs and codes the program and even drafts the documentation. The copilot knows the whole thing and argues the merits of alternatives. The partners never carve the program into separate territories.\n\nAn editor turns the draft into something fit to read. A toolsmith looks after the needs peculiar to this team. There’s room for plenty of hands around the table and little doubt about who settles a design question. A whole row of such tables brings another challenge.\n\nThe program clerk makes run records and versions available to the whole team. The tester prepares routine tests and also tries to find faults. Many such teams still need a common architecture and coordination across groups.\n\nOrdinary partners might negotiate over how much shared buffer memory each receives. In the surgical team the deputy contributes to the discussion, while the surgeon makes the final decision about shared resources.",
+      "aiNarrative": "How about hiring just ten terrific people? Brooks grants them a generous sevenfold advantage for skill and another factor of seven for all the talking they won’t have to do. Divide the estimated five thousand person-years of OS/360 by that team’s capacity and you’re still looking at a decade. Who’ll be waiting for a system designed ten years ago?\n\nHarlan Mills suggests a visit to the operating room. In the ten-person version Brooks sketches, the surgeon writes the specifications, designs and codes the program and even drafts the documentation. The copilot knows the whole thing and argues the merits of alternatives. The partners never carve the program into separate territories.\n\nAn editor turns the draft into something fit to read. A toolsmith looks after the needs peculiar to this team. The program clerk makes run records and versions available to the whole team. The tester prepares routine tests and also tries to find faults.\n\nThere’s room for plenty of hands around the table and little doubt about who settles a design question. Ordinary partners might negotiate over how much shared buffer memory each receives. In the surgical team the copilot joins the discussion, but the surgeon makes the final decision about shared resources.\n\nA whole row of such tables brings another challenge. Many such teams still need a common architecture and coordination across groups.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Harlan Mills": "His operating-room analogy puts several specialists around one principal designer. More people can help without dividing the design into separate territories.",
+        "chief programmer": "Brooks’s surgeon writes the specification, designs and codes the program, drafts the documentation and has the last word on design.",
+        "copilot": "This partner knows the whole program well enough to take over and can argue the merits of an alternative before the surgeon decides.",
+        "program clerk": "Making versions and records of runs available to everyone lets the team see which program produced which result.",
+        "toolsmith": "Someone on the team takes care of special tools the project needs beyond those already available to every programmer."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Aristocracy, Democracy, and System Design",
@@ -95,9 +116,16 @@
         "How did successive generations of builders leave Reims looking like the work of a single designer?",
         "With the machine configuration and time and space targets in hand, which jobs really need to wait for the last page of the manual?"
       ],
-      "aiNarrative": "Ten people needed ten months. A group of 150 offered to meet the seven-month deadline. Reluctant to let the bigger group sit idle, Brooks gave it the external specifications for OS/360. The architecture manager predicted the job would still run three months late and the quality would suffer. Right on both counts.\n\nEvery small choice in those manuals becomes something a user may have to remember. Brooks gives architecture a very concrete meaning here. For Brooks, architecture is the complete set of conventions visible to the user, including how functions are invoked and what results they produce. If one set of ideas holds throughout, what you learn in one place works elsewhere. Brooks reckons the lack of that unity cost an extra year in debugging alone. The user-facing conventions can stay consistent while implementations differ in performance and cost.\n\nHad the ten kept the job that evening, the larger group would still have had work to do. Once the broad functions, machine and resource limits were known, the others could have started drawing module boundaries, choosing algorithms and laying out tables. It’s an option the people at the table let slip away.\n\nReims Cathedral passed through eight generations of builders while retaining its basic plan. Brooks uses it to show how a coherent design can persist across many hands and generations.",
+      "aiNarrative": "Ten people needed ten months. A group of 150 offered to meet the seven-month deadline. Reluctant to let the bigger group sit idle, Brooks gave it the external specifications for OS/360. The architecture manager predicted the job would still run three months late and the quality would suffer. Right on both counts.\n\nEvery small choice in those manuals becomes something a user may have to remember. Brooks calls the whole set of conventions visible to a user the architecture. How do you call a function? What result do you get back? If one set of ideas holds throughout, what you learn in one place works elsewhere. Brooks reckons the lack of that unity cost an extra year in debugging alone. The user-facing conventions can stay consistent while implementations differ in performance and cost.\n\nHad the ten kept the job that evening, the larger group would still have had work to do. Once the broad functions, machine and resource limits were known, the others could have started drawing module boundaries, choosing algorithms and laying out tables. It’s an option the people at the table let slip away.\n\nReims Cathedral passed through eight generations of builders while retaining its basic plan. Brooks uses it to show how a coherent design can persist across many hands and generations.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Reims Cathedral": "Eight generations of builders worked from a common plan. Brooks wants users of a large system to find much the same unity.",
+        "conceptual integrity": "A user who learns how one function works should be able to make a good guess about another. Each exception costs something to remember.",
+        "user manuals": "When different teams write the external specifications, even a small inconsistency can become one more rule for a reader to learn.",
+        "architecture and implementation": "Two machines can offer users the same commands and results while differing internally in how much time and money they spend.",
+        "OS/360": "Giving 150 people the specifications failed to beat the ten-person team’s schedule. Brooks reckons the loss of unity cost another year in debugging alone."
+      }
     },
     {
       "chapterTitle": "Chapter 5: The Second-System Effect",
@@ -119,7 +147,14 @@
       ],
       "aiNarrative": "First time out, you’re careful. Even a flash of inspiration can go in the notebook for next time. Now it’s next time. You have confidence and a notebook full of good ideas. The danger, Brooks thinks, is that with just one project behind you, it’s hard to tell which lessons belonged to that project alone.\n\nThe toughest thing to give up may be a beautifully polished old skill. The OS/360 linkage editor let parts of a program take turns occupying the same memory. You could change the arrangement without recompiling. Yet the system was moving toward dynamic allocation, and the machinery for managing static overlays slowed down even ordinary linking jobs.\n\nBrooks would put a little arithmetic beside each feature. How many bytes would you give it permanently? How many microseconds each time it runs? Writing the numbers down might help separate the value of the feature from the pleasure you remember taking in the idea.\n\nWhen costs exceed the budget, Brooks suggests that an architect privately propose cuts or a cheaper implementation, respect implementers’ ideas, and accept other solutions that meet the target.\n\nHe also describes a resident routine that used 26 bytes for the last day of a leap year. This example belongs to its hardware context; it does not mean leap-year handling itself was unnecessary.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "second-system effect": "The first project fills a notebook with ideas saved for later. With one success behind them, designers can find every idea in it irresistible.",
+        "day 366": "Brooks recalls a routine occupying 26 bytes all the time for use on the last day of a leap year. His question concerns the permanent cost.",
+        "linkage editor": "The OS/360 tool could rearrange which parts shared space without recompiling. Handling all those possibilities slowed even ordinary linking jobs.",
+        "static overlays": "Sections that need the same memory at different times can take turns. The designer arranges the sharing before the program runs.",
+        "dynamic memory allocation": "As systems began handing out space while a program ran, elaborate plans for sharing every location in advance lost some of their appeal."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Passing the Word",
@@ -141,7 +176,14 @@
       ],
       "aiNarrative": "The manual is vague. Why not try it on the old machine? When it came time to emulate the IBM 1401 on System/360, the engineers found about thirty side effects of supposedly invalid operations that programmers had come to rely on. Even an accident of the old design might have to be reproduced.\n\nThat helps explain Brooks’s delight in an appendix on the limits of compatibility. It goes to considerable trouble to spell out just where results may differ. Supplement the prose with a formal definition and you still have to say which one settles a dispute. He recalls the sailor’s problem with taking two clocks to sea. If they disagree, which do you believe?\n\nOn an ordinary day, anyone in doubt could phone an architect. The questions and answers went into logs circulated weekly. When the big meetings to settle outstanding disputes came around, the real treat was waiting at your seat the next morning. Yesterday’s decisions were already in your copy of the manual. An independent test team should act as users early and look for gaps in the design.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "compatibility limits": "Engineers found about thirty side effects that users of the IBM 1401 relied on. An appendix spells out where the replacement might behave differently.",
+        "formal definitions": "Symbols can pin down a point the prose leaves vague. If the two accounts disagree, readers still need to know which one settles it.",
+        "manual revisions": "After a day of settling disputed points, Brooks could sit down the next morning to a manual that already reflected the decisions.",
+        "telephone logs": "An architect’s answer to one caller went into a weekly record so other teams could work from the same interpretation.",
+        "independent testing": "Brooks wants testers outside the design group reading the specifications as users early enough to ask about gaps while the design can still change."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Why Did the Tower of Babel Fail?",
@@ -163,7 +205,14 @@
       ],
       "aiNarrative": "Bricks, bitumen and plenty of people. Brooks opens Genesis and gives the Tower of Babel a management audit. Long before the tower could get high enough to test the limits of masonry, the people building it had lost the ability to understand one another.\n\nThe OS/360 team wanted everyone to have access to everything. In under six months a single copy of the project workbook was about five feet thick. An average day brought some 150 replacement pages, each to be slipped into its proper place. Microfiche let people replace a hundred pages at a time, saving money and labor.\n\nThat wretched filing job had one virtue. As you replaced a page, you stood a decent chance of seeing what had changed. Now a separate sheet summarizing the changes mattered all the more. A bar in the margin could pick out the altered lines. Delivery to every office did not guarantee that the people doing the work understood the changes.\n\nBrooks also separates the project manager’s responsibility for people, resources, and schedules from the technical leader’s responsibility for design. Reporting lines can form a tree, but colleagues need a more flexible network for exchanging information.\n\nOne team thought an overlay feature was rarely used and could be slower. Another team relied on its speed for a critical program. Without communication, a local decision could hurt the whole system.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Babel": "Bricks, bitumen and labor were all on hand. In Brooks’s reading, the tower project stalled when the builders could no longer understand one another.",
+        "project workbook": "On OS/360 the common set of plans and decisions grew to five feet thick in under six months. Each day brought about 150 replacement pages.",
+        "change bars": "A short line in the margin can show a busy reader which words changed on a replacement page.",
+        "microfiche": "Replacing a hundred pages at once saved labor. It also took away the chance to spot a change while filing individual sheets.",
+        "technical director": "The manager looks after people, money and time. The technical leader has to catch choices that fit one group’s needs at another’s expense."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Calling the Shot",
@@ -185,7 +234,14 @@
       ],
       "aiNarrative": "Nearly every job was taking twice as long as expected. The odd thing was how careful the estimates had been. Experienced teams had worked out hours for hundreds of individual tasks. Charles Portman asked everyone to keep a daily account of where the time went.\n\nOnly half the working week went to programming and debugging. The machine went down. A short, urgent job jumped the queue. There were meetings, paperwork, sick days. Knowing how many hours a task needs tells you surprisingly little about how many such hours you can find in a week.\n\nAt Bell Labs the number of debugged words per person-year varied enormously between control programs and language translators. Testing counts in these figures. Task difficulty, team size and division of work could all relate to the difference; the figures do not establish how much each contributed. Actual progress also diverged from the prediction. These historical figures measure different kinds of work and are not ready-made quotas for a new project.\n\nHe also warns that estimating coding time and multiplying by six can magnify errors in both estimates. In one historical project he cites, effort grew approximately with size to the 1.5 power; that is not a universal law.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Portman’s logs": "His daily accounts showed only half the working week going to programming and debugging. Meetings, breakdowns and urgent interruptions claimed much of the rest.",
+        "hundred-yard dash": "A burst of uninterrupted coding gives a poor estimate of a year that will also include meetings, machine failures and tests.",
+        "effort curve": "On one historical project effort grew faster than program size. Brooks warns against treating a figure from one team as a universal quota.",
+        "control programs": "At Bell Labs the number of tested words produced per year varied sharply between programs coordinating the system and those translating languages.",
+        "PL/I statements": "One line in a higher-level language can stand for several machine words. A productivity figure depends on which kind of line gets counted."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Ten Pounds in a Five-Pound Sack",
@@ -207,7 +263,14 @@
       ],
       "aiNarrative": "Everyone’s figures were within bounds. Then the OS/360 performance simulator started up. On a simulated Model 65 with drums the Fortran H compiler managed five statements a minute. Brooks and his colleagues went looking for an explanation.\n\nThey had capped each group’s use of resident memory. When a program got too big, the natural response was to split it into parts and fetch them in turn from secondary storage. Even frequently used supervisor routines were making trip after trip. The reports had a place for how much room each group took up. Nobody had asked how many journeys it took to fit.\n\nDigitek’s compiler offers a lovely piece of arithmetic in the other direction. Its own code was packed so tightly that it took extra time to decode. The saving in input and output more than covered the cost. If a program simply won’t fit, Brooks suggests examining the layout of the data as well as the code.\n\nBrooks argues that teams must track total and resident memory, external access and responsibilities across components together, while keeping a reserve for unexpected needs.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "memory rental": "When machine memory came with a monthly bill, keeping a rarely used routine in place cost money even while it sat idle.",
+        "resident space": "OS/360 teams met their limits on memory occupied continuously. The reports missed what happened to the work that no longer fit.",
+        "backing-store access": "Fetching pieces of a program from secondary storage freed up memory. A simulation revealed how much time repeated trips could consume.",
+        "overlays": "Parts of a program take turns in the same space. How often they have to trade places can matter as much as the room saved.",
+        "data representation": "When a program won’t fit, Brooks asks how the information itself is laid out. A different arrangement may save space without cutting features."
+      }
     },
     {
       "chapterTitle": "Chapter 10: The Documentary Hypothesis",
@@ -229,7 +292,14 @@
       ],
       "aiNarrative": "One machine took three years to develop and its instruction counter moved house about every six months. When speed mattered, the counter was built out of transistors. When the next round of cost cutting came along, back it went into memory. What kept it shuttling? Brooks draws three arrows in a loop.\n\nThe arrows connect the forecast, the cost estimate and the price. Expect to sell fewer units and each has to cover a bigger share of the costs. Raise the price and the forecast may shrink again. On another project Brooks remembers a manager who acted like a great heavy flywheel, steadying the machine through just such swings.\n\nFor somebody newly promoted from technical work, a deskful of forms can seem a poor bargain. Brooks asks for a few decisions on paper first. What will you deliver, when, with how much money, in what space and with whose help? Putting the decisions on paper reveals how many details were still outstanding when everyone nodded at the meeting.\n\nEven a small project benefits from short, early documents. Brooks invokes Conway’s observation that organizational divisions shape interfaces, so the organization may need to change as the design changes.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "instruction counter": "Every six months or so the counter moved between transistors and memory as the team swung from wanting more speed to needing lower cost.",
+        "sales forecast": "If fewer machines sell, each has to cover more of the bill. Raising the price may push expected sales down again.",
+        "budget": "Asking how much money, equipment and space the project needs can expose gaps in a plan everyone just nodded through.",
+        "organization chart": "Putting names and responsibilities on paper makes it easier to see which jobs still have nobody to do them.",
+        "Conway’s law": "The way teams talk to one another leaves traces in the way their programs fit together. A new design may call for new working relationships."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Plan to Throw One Away",
@@ -251,7 +321,14 @@
       ],
       "aiNarrative": "How far is it from getting the salt out of water in the lab to supplying two million gallons a day? Brooks uses a hypothetical intermediate plant producing ten thousand gallons a day to illustrate what engineers can learn about problems at a larger scale.\n\nThe first try at a new system may be too big, painfully slow or awkward at every turn. Promise delivery on the day it’s ready and customers have to live with it while the builders juggle support and redesign. Brooks would budget for the redesign up front. As for the stream of new requests, each version needs a date beyond which the next request waits for another release.\n\nUsers change too. Betty Campbell noticed that reports of bugs in a new release died down, then picked up again months later. Her guess was that people had grown skilled enough to put the new features through their paces and uncover subtler faults. Each repair calls for another run through old tests. Yesterday’s successes can be casualties of today’s fix.\n\nIBM offered parallel technical and managerial career paths, with comparable pay; status could still show up in offices and reassignment language. Brooks also worries that repeated patches can gradually disorder a system’s structure.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "desalination pilot plant": "Brooks imagines a plant producing ten thousand gallons a day between a laboratory success and the promise of two million gallons daily.",
+        "version freeze": "A cutoff date sends later requests to the next release. Testers can finally count on everyone working with the same set of changes.",
+        "dual career ladders": "IBM offered comparable pay on technical and management paths. Office assignments could still tell a different story about status.",
+        "bug reports": "Reports declined, then rose again months later. Betty Campbell suspected users had learned enough to uncover subtler problems.",
+        "regression tests": "Repairing one fault can undo a feature that worked yesterday. Running the earlier tests again gives that feature another check."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Sharp Tools",
@@ -273,7 +350,14 @@
       ],
       "aiNarrative": "Sixteen machines sat idle for months. Suddenly machine time had to be rationed. Everyone had got the first components ready at about the same time, and demand rose sharply as they all wanted to debug on the real machines.\n\nBrooks and his colleagues started with a central queue, sending each job to the first suitable machine. They even tracked thousands of jobs to see how long it took to get results back. But where exactly did you leave off, and why were you going to change that line? Hours later, the developer has to think it through again.\n\nEventually the fifteen people working on sorting got a machine for four to six hours at a stretch and made their own schedule. If it stood idle for a bit, nobody else could jump in. Brooks liked getting ten tries close enough together to keep a train of thought. You can hear that impatience with waiting in his enthusiasm for high-level languages and interactive work.\n\nA toolsmith maintains specialized tools. The program library separates personal experiments, system integration and the current release, recording changes as work moves between them.\n\nThe machine used for development may differ from the target machine. A simulator may be imperfect, but it can be more stable than early hardware that changes daily.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sixteen target machines": "After months of idleness, all sixteen machines were in demand as component teams reached the point of testing on real hardware together.",
+        "blocks of machine time": "Four to six hours with one machine let the sorting team try changes close enough together to remember what they meant to do next.",
+        "vehicle machines": "An older, dependable machine can take much of the preparation work while teams wait for a turn on the hardware their programs will eventually use.",
+        "simulator": "A model of the new machine can be imperfect yet give programmers a steadier target than early hardware changing from day to day.",
+        "program libraries": "Separate collections for personal experiments, combined testing and the current release let the team track changes without handing every experiment to users."
+      }
     },
     {
       "chapterTitle": "Chapter 13: The Whole and the Parts",
@@ -295,7 +379,14 @@
       ],
       "aiNarrative": "Among the yellow wires in a System/360 engineering model you might spot a strand of purple. A fault had needed a quick fix to keep tests moving. The color made it almost impossible to overlook. The change went into the log, drawings caught up and the proper fix appeared on a new back panel. Only then did the purple wire disappear.\n\nBrooks would like a purple wire for software too. Anyone picking up the work should be able to tell at a glance which change is a stopgap and which has been thought through, tested and documented. Today both may work equally well.\n\nA sort routine may not be ready yet. Its neighbors can borrow a stand-in that checks the format of incoming data and sends back a beautifully ordered set of meaningless values. There’s plenty to learn about whether each side can read what the other sends. When the stand-in retires, the actual sorting still has to prove itself.\n\nIndependent testers read specifications early to uncover unstated assumptions. Integration proceeds one component at a time, with previous tests rerun.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "stepwise refinement": "Sketch the main steps before filling them in. At each level a reader can see what the next round of detail has to accomplish.",
+        "test scaffolding": "A stand-in can give a program something to talk to while the real neighboring component is still under construction.",
+        "dummy sort": "The substitute checks incoming data and returns beautifully ordered nonsense. Both sides can learn about the exchange before anyone tests the real sort.",
+        "purple wire": "A purple strand among yellow wires marked a temporary repair until the drawings and the new back panel caught up.",
+        "regression tests": "Each time a new component joins the system, repeat the cases that passed yesterday."
+      }
     },
     {
       "chapterTitle": "Chapter 14: Hatching a Catastrophe",
@@ -315,9 +406,16 @@
         "What observable event could replace a milestone that stays at ninety percent for weeks?",
         "What impulse must the boss resist if team leaders are to speak up at the first hint of trouble?"
       ],
-      "aiNarrative": "Yesterday someone was ill and a meeting fell through. Today lightning struck a transformer and all the machines stopped. Tomorrow the disk routines are due for testing and the first disk is still on its way. No single mishap seems enough to put a project a year behind, yet small delays can accumulate.\n\nBad news faces one more hurdle. Brooks knew a boss who would be on the phone giving orders before reaching the end of the first paragraph of a status report. A team leader who thought the problem could still be fixed might hesitate to report it early. Brooks suggests two conversations. He suggests hearing the full story first and holding a separate meeting if action is needed.\n\nA report dated February 1, 1965 lists outstanding approvals and overdue tests. The critical path shows who is waiting on whom. It can come as a relief to hear the other group is late too. A team that uses up its own slack may later be the one holding everybody up.\n\nVerifiable milestones include an agreed specification, code entered into the library and a release passing all tests. Planned dates stand alongside forecasts from those closest to the work.",
+      "aiNarrative": "Yesterday someone was ill and a meeting fell through. Today lightning struck a transformer and all the machines stopped. Tomorrow the disk routines are due for testing and the first disk is still on its way. No single mishap seems enough to put a project a year behind, yet small delays can accumulate.\n\nBad news faces one more hurdle. Brooks knew a boss who would be on the phone giving orders before reaching the end of the first paragraph of a status report. A team leader who thought the problem could still be fixed might hesitate to report it early. Brooks would hear the full story first. If action is needed, he’d call a separate meeting to decide what to do.\n\nA report dated February 1, 1965 lists outstanding approvals and overdue tests. The critical path shows who is waiting on whom. It can come as a relief to hear the other group is late too. A team that uses up its own slack may later be the one holding everybody up.\n\nVerifiable milestones include an agreed specification, code entered into the library and a release passing all tests. Planned dates stand alongside forecasts from those closest to the work.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "daily slippage": "One missed meeting and a late disk each sound manageable. Put enough such days together and a project can finish a year late.",
+        "milestones": "A specification has been approved or it hasn’t. Code is in the library or it isn’t. Brooks wants checkpoints that leave little room for guesses.",
+        "critical path": "Follow the chain of jobs waiting on one another to see which delay will actually move the finish date.",
+        "status review": "A boss who starts giving orders halfway through a report may hear the next bad news late. Brooks separates getting the facts from deciding what to do.",
+        "estimated date": "Put the planned date beside the current forecast from the people doing the work. The gap says more than another claim of near completion."
+      }
     },
     {
       "chapterTitle": "Chapter 15: The Other Face",
@@ -339,7 +437,14 @@
       ],
       "aiNarrative": "On his first outing selling cash registers, Thomas Watson Sr. took a wagonload out and sold none. His boss listened for a while, asked for help loading up and hitching the horse again, then took him out to show him how it was done. After years of lecturing students to little effect on the importance of documentation, Brooks decided to load up a wagon too.\n\nDifferent readers need different information. A casual user needs to see what the program does. Someone staking a decision on the results needs examples to check them against. Whoever changes it needs to know where the data travels and where the original designer left room for changes.\n\nBrooks uses a sort routine to show how explanations can sit alongside code. The declarations have a guide to what each variable does. A paragraph at the top gives the source of the algorithm and the steps that differ here. A few arrows in the margin show where control goes. Brooks distrusts a sheaf of intricate flowcharts that can drift away from the code. A one-page map of how the parts fit together he’s happy to keep.\n\nUser documentation covers the operating environment, expected running time and precision, inputs and outputs, and normal and exceptional conditions. Tests include ordinary, barely valid and just-outside-boundary inputs.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "cash registers": "Watson’s first wagonload came home unsold. His boss hitched the horse again and took him out to demonstrate, a lesson Brooks borrows for teaching documentation.",
+        "input boundaries": "A useful manual spells out which values the program accepts and what happens just beyond the limit. Testers need both sides of that line.",
+        "structure graph": "Brooks likes a one-page map that lets the next developer see where the pieces connect and how information travels.",
+        "self-documentation": "A declaration explaining each variable and a short account of departures from the original algorithm can keep the explanation close to the code.",
+        "run log": "Recording the input and the result at the time of a run gives someone investigating a fault a way to reproduce what happened."
+      }
     }
   ]
 }

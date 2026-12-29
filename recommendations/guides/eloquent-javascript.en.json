@@ -4,7 +4,7 @@
   "title": "Eloquent JavaScript",
   "edition": "Marijn Haverbeke. Fourth English edition, 2024. Contains the introduction, 21 chapters, exercise hints and index.",
   "language": "en",
-  "summary": "The book starts with the structure of JavaScript: control flow, functions as reusable building blocks, and ways to organize data. The author then introduces techniques for using functions and objects to keep complex programs manageable.\n\nA delivery robot provides an early project. The language section also covers errors, regular expressions, modules, and asynchronous programming, before a project that builds a programming language. Haverbeke uses these larger examples to give a taste of real programming.\n\nThe browser section explores displaying content, responding to input, and communicating over a network. Its projects build a platform game and a pixel art editor. The final section introduces Node.js and uses it to build a small website. This describes the 2024 fourth edition online; the paper edition has an additional chapter outside this overview.\n\nAdapted from Marijn Haverbeke's introduction to Eloquent JavaScript, fourth edition: https://eloquentjavascript.net/00_intro.html#h-QzUnm0u8/B. License: CC BY-NC 3.0, https://creativecommons.org/licenses/by-nc/3.0/\n\nThe paper-edition note comes from the author’s table of contents: https://eloquentjavascript.net/ .",
+  "summary": "Follow a single click from the browser into a JavaScript function. What did the function know before you clicked, and what must wait for a reply? Haverbeke builds from values and functions to a language of your own and networked programs. Draw a timeline when the order on the page stops predicting the order of events.\n\nThree stops along the way\n\nChapter 1 · Values and Types. Can We Keep the Zero?\nHow can a textual 5 and a numerical 1 give us both 4 and 51?\n\nChapter 12 · Project Egg. Drawing a Syntax Tree\nWhy do both print calls have a place under the node for if?\n\nChapter 21 · Skill Sharing Project. Where Did My Half Sentence Go?\nHow long does the browser wait before asking again after a 304 and after a failed request?\n\nOverview adapted and expanded by LanRead with reading questions. Background source\nWikipedia contributors\nJavaScript\nhttps://en.wikipedia.org/w/index.php?oldid=1389035408\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
   "keyPoints": [
     "Which step actually takes Alice's parcel off the list?",
     "How can a series of shortest routes add up to a long day for the robot?",
@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "One through ten add up to fifty-five. In the machine’s calculation the answer is still fifty-five, but somehow an eleven has crept in. The nine dense lines of binary give the machine its instructions. Which slot holds the total so far? Which holds the number to add next?\n\nThe little machine has a peculiar limitation. All it can test for is zero. On the next trip around, it copies the count and subtracts eleven from the copy. A zero sends it straight to the output. Eleven gets to call a halt without ever joining the sum.\n\nWith a loop we can finally say what we mean. Keep adding as long as the count is at most ten. The shortest version simply asks for the sum of a range. Who supplies those two operations? The range and sum operations must be implemented separately; the book leaves them as exercises.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "binary": "In the opening example nine lines of zeros and ones tell a little machine how to add the numbers from one to ten.",
+        "counter": "After the machine adds ten, the counter advances to eleven. This time it signals the machine to stop.",
+        "sum": "The total grows with each pass through the loop. By the time the counter reaches eleven, the sum is already fifty-five.",
+        "abstraction": "Naming a whole operation lets us ask for the sum of a range in a single line.",
+        "ECMAScript": "This language standard sets out rules that different JavaScript implementations share."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · Values and Types. Can We Keep the Zero?",
@@ -52,9 +59,16 @@
         "How can a textual 5 and a numerical 1 give us both 4 and 51?",
         "If the fallback is 100, which operator respects a zero we deliberately supplied?"
       ],
-      "aiNarrative": "The opening picture takes thirteen apart into eight, four, and one. Change a few lights and you have a different number. The example then gives the program a 5 written as text. Its treatment depends on the operation that follows.\n\nSubtracting the number 1 gives the first result. Subtraction needs numbers here, so the answer is 4. Addition behaves differently. With a string already present, the 1 becomes text too, and the answer reads 51. On a screen that can look suspiciously like bad arithmetic.\n\nA fallback can make perfectly good data disappear just as quietly. We have a zero and offer 100 as a backup. Logical OR takes the hundred because zero counts as false here. If only null and undefined mean something is missing, nullish coalescing keeps our zero. Both operations can stop early. They disagree about when to consult the right side.\n\nIn code, `0 || 100` gives 100, while `0 ?? 100` gives 0. The first falls back for any falsy value; the second does so only for null or undefined.",
+      "aiNarrative": "The opening picture takes thirteen apart into eight, four, and one. Change a few lights and you have a different number. The example then gives the program a 5 written as text. Its treatment depends on the operation that follows.\n\nSubtracting the number 1 gives the first result. Subtraction needs numbers here, so the answer is 4. Addition behaves differently. With a string already present, the 1 becomes text too, and the answer reads 51. On a screen that can look suspiciously like bad arithmetic.\n\nA fallback can make perfectly good data disappear just as quietly. We have a zero and offer 100 as a backup. With logical OR, `0 || 100` gives us 100. Any falsy value triggers the fallback, and zero counts. Nullish coalescing checks for null or undefined alone, so `0 ?? 100` keeps our zero. Both operations can stop early. They disagree about when to consult the right side.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "number": "Ordinary numbers use floating-point storage, which can represent some decimal fractions only approximately.",
+        "string": "When the 5 is text, adding 1 joins the two characters to make the string “51”.",
+        "type coercion": "Subtraction treats the text “5” as a number. Addition with that same string turns the 1 into text instead.",
+        "short-circuit evaluation": "When the left side settles the result, the expression on the right never runs.",
+        "nullish coalescing": "The fallback applies only to null and undefined, so a perfectly good zero survives the offer of 100."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Program Structure and a Sunny Day That Turns Cloudy",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Luigi owes $140 and pays back $35. We can hardly squeeze the number 140 into the shape of 105. Picture a tentacle instead. The name that keeps track of the debt lets go of one number and grabs another. The next line gets a different answer when it asks what Luigi owes.\n\nA loop repeats the same sequence of operations. To calculate two to the tenth power, the result starts at 1 and the counter at 0. Each iteration doubles the result, increments the counter and checks whether ten multiplications are complete. When the counter reaches 10, the result is 1024.\n\nThe weather report has a small surprise. Rain calls for an umbrella, and that’s it. Sunshine calls for light clothes, then falls straight through to the cloudy case for an invitation to go outside. Dutifully adding a break to every case would fix that invitation right out of existence.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "binding": "A name gives us a way to look up a value. After Luigi pays $35, the same name points to $105.",
+        "side effect": "Displaying text changes something an observer outside the program can see.",
+        "branch": "The weather report chooses which advice to give according to the weather it receives.",
+        "loop": "Starting at 1 and doubling the result ten times gives 1,024. A counter tells the loop when to stop.",
+        "break": "A break ends the current loop or switch. Leaving it out lets sunny days get the advice for cloudy ones too."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Functions and the Tahini in the Hummus",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "One can of chickpeas, a quarter cup of tahini, and just as much lemon juice. Suppose we’re making several batches. Do we really have to repeat the number of batches with every ingredient?\n\nThere’s a little function tucked inside the recipe. Each time we call it, we supply an amount, a unit, and an ingredient. It can look up the multiplier right where it was defined. The outer function, on the other hand, can’t reach in for the unit in use on this particular call. The braces tell us more here than the order in which things happen.\n\nThe next example greets Harry. Printing the greeting takes us back to the greeting function, which still has to return to the main program. Printing the farewell takes us straight back out. The indented lines trace that journey home. If chicken calls egg and egg calls chicken forever, the stack runs out of room just remembering the way back.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "parameter": "Each time the recipe calls the ingredient function, its parameters receive an amount, a unit and an ingredient name.",
+        "local binding": "Each call to the ingredient function has its own unit, out of reach of the outer recipe.",
+        "lexical scope": "The ingredient function can use the batch multiplier because it’s defined inside the function that knows how many batches to make.",
+        "call stack": "Printing Harry’s greeting takes us back to the greeting function. The stack remembers where that function should return in turn.",
+        "default parameter": "A preset value applies when the caller omits the argument or passes undefined."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Closures, Recursion, and a Route to Thirteen",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "The example gives a function 2 and receives another function. Passing 5 to that function produces 10. The first call finished long ago, yet its multiplier is still within reach. The next puzzle also involves remembering things, including roads we haven’t taken. The returned function retains the lexical environment where it was defined, so it can still reach the multiplier bound there. This is a closure.\n\nThe search starts at 1 and may add 5 or multiply by 3. Its target is 13. Addition takes us to 6, then 11, then 16. Too far. The search returns to 11 and multiplies to get 33, then returns to 6 and multiplies to get 18. That leaves a choice we made right at the start.\n\nReturning to 1, the search multiplies by 3 and adds 5 twice. There we are. The program can even print the entire expression because every call carries the story so far. For 15, both main branches come up empty. The recursive calls return one by one until another branch is available.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "closure": "The first call is over, yet the function it returned still remembers the multiplier 2 when we give it 5.",
+        "recursion": "The search function calls itself to ask whether it can reach 13 from a new starting number.",
+        "base case": "Once the search reaches 13, it can return the full expression without making another call.",
+        "backtracking": "When one path fails, return to the last open choice and try another.",
+        "pure function": "Identical inputs yield identical results and the function leaves outside state unchanged."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · Objects and Arrays. Ninety Days in Jacques’s Journal",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Twice now Jacques has woken up on a slender oak branch. Worried about the neighbor’s cat, he shuts the windows at night and lays in walnuts. He keeps his journal at ten, occasionally catching up the next morning after climbing down from the bookcase.\n\nTry pizza against ninety days of entries. Neither pizza nor squirrel on 76 days, pizza alone on 9, squirrel alone on 4, both on 1. Counting from zero puts the third group at index 2. Each tick there marks another pizza-free night as a squirrel. The four numbers give a correlation of about 0.069. Keep looking.\n\nPeanuts score high and brushing teeth scores low. What if eating peanuts without brushing counts as a single event? In this journal it lines up perfectly with the transformations. Jacques gives up peanuts and enjoys a few quiet months. Then he gets bored, builds a tree house, and equips it with a peanut butter dispenser and a ten-year supply.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "journal": "Each day Jacques records what he did and whether he turned into a squirrel.",
+        "array index": "The count at index 2 is the third entry. It records the nights Jacques turned into a squirrel without eating pizza.",
+        "object property": "Separate fields in one journal entry record the day’s events and whether Jacques turned into a squirrel.",
+        "two-way table": "Pizza or no pizza, squirrel or no squirrel. Sorting each day both ways gives four counts.",
+        "phi coefficient": "This measure tells us how closely two events go together. A value near 0.069 gives Jacques little reason to suspect pizza."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · From Arrays to Lists. Three Beginnings and One Tail",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "Take an array of letters in order. You want a copy without the c at index 2 and you want to leave the original alone. Keep the part before 2, take another slice starting at 3, and join the two. When several people want the same stretch of material, there’s an even more economical arrangement.\n\nIn the linked list, the node holding 1 points to the node holding 2, followed by 3 and the end. To put 0 in front, add one node pointing to 1. A second list can begin with −1 by adding another node that points to that same 1.\n\nThere are now three places to start. Whichever you choose, you’ll eventually visit those very same three boxes. Draw a fresh tail for each list and the numbers read the same, but the drawing loses its best feature. If someone changes the shared 2, you’ll see the change from all three entrances.\n\nThe deep-comparison exercise separates object identity from contents. Two distinct objects can have matching properties and values. A recursive comparison also needs to exclude null, even though typeof reports it as object.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "slice": "A slice stops just short of its end index. Ending one at 2 and starting another at 3 leaves out the c.",
+        "rest parameter": "Arguments without individual parameter names can go into a single array.",
+        "spread syntax": "A collection expands so its values reach the function as separate arguments.",
+        "destructuring": "Positions or property names determine which values get assigned to which names.",
+        "linked list": "Each node points to the rest of the list. Three different lists can share the same stretch from 1 through 3."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · Higher-Order Functions and the Sound of Dogs Abroad",
@@ -184,9 +233,16 @@
         "Why do a horse’s head and a shoe make a string of length 4?",
         "Which characters go into the denominator behind 61%, 22%, and 17%?"
       ],
-      "aiNarrative": "One of the two recipes for pea soup leaves an awful lot out. A word like “simmer” passes responsibility for the heat to someone who knows what it means. A program can take a similar shortcut. The example counts items by group, while a function supplied by the caller decides what belongs together.\n\nThe example places a horse’s head and a shoe emoji side by side. Their combined length is 4. Look up one unit at a time and what writing system would you assign half a horse to? We want whole code points. JavaScript length counts UTF-16 code units. Each emoji in this example takes two units.\n\nThe sentence about dogs has them saying woof in one place and тяв in another. Once characters without an assigned script drop out, we have 11 Han characters, 4 Latin letters, and 3 Cyrillic letters. Dividing by 18 and rounding gives 61%, 22%, and 17%. A different grouping function lets the same counter tally writing directions.\n\nIterating by code point avoids splitting the emoji in this example, but a character as a person sees it can contain several code points. A code point is not always a complete visible character.",
+      "aiNarrative": "One of the two recipes for pea soup leaves an awful lot out. A word like “simmer” passes responsibility for the heat to someone who knows what it means. A program can take a similar shortcut. The example counts items by group, while a function supplied by the caller decides what belongs together.\n\nThe example places a horse’s head and a shoe emoji side by side. Their combined length is 4. Look up one unit at a time and what writing system would you assign half a horse to? JavaScript length counts UTF-16 code units. Each emoji in this example takes two units. Stepping through the string by code point keeps this horse intact, though a single visible character can contain several code points.\n\nThe sentence about dogs has them saying woof in one place and тяв in another. Once characters without an assigned script drop out, we have 11 Han characters, 4 Latin letters, and 3 Cyrillic letters. Dividing by 18 and rounding gives 61%, 22%, and 17%. A different grouping function lets the same counter tally writing directions.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "higher-order function": "The counting function accepts another function that decides how to group the items. Change that function and the same counter can tally writing directions.",
+        "code point": "The horse emoji has one numerical identifier, yet it takes up two units in the JavaScript string.",
+        "filtering": "The script count drops characters with no assigned script, leaving 18 for the comparison.",
+        "reduction": "Updating a running value for each item turns a whole collection into one result.",
+        "writing system": "Ranges of character codes help the program sort the dogs’ utterances into Latin and Cyrillic letters."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Objects and Prototypes. Do Rabbits Share Their Teeth?",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "Making pancake batter takes some acquaintance with the knobs on the mixer. That’s about it. The rabbits have a similar convenience. The white rabbit and the hungry rabbit can share a single way of speaking and still announce themselves correctly. Call the ordinary function as a method and the rabbit making the call supplies the value of “this”.\n\nWhen JavaScript looks up a rabbit’s teeth and finds no such property on the rabbit itself, it follows the prototype chain to the default small teeth. Give one rabbit its own teeth and that property is found first; the other rabbit still gets the prototype’s small teeth.\n\nPut this convenience to work recording ages in a plain object and you’re in for a surprise. Júlia is 62, fair enough. Is there someone named toString? The in operator says yes. It counted inherited names along the way. A Map makes it easier to ask who actually signed up.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "method": "The white rabbit and the hungry rabbit can both call the same function as a method to introduce themselves.",
+        "receiver": "When the white rabbit calls the speaking method, the word “this” inside it refers to the white rabbit.",
+        "prototype chain": "If the rabbit has no teeth of its own on record, JavaScript looks for them on its prototype and continues up the chain as needed.",
+        "shadowing": "A rabbit’s own teeth take precedence over the small teeth on its prototype. Other rabbits can still inherit the small ones.",
+        "Map": "A Map stores pairs of keys and values. It lets us check the age register without counting inherited names as people."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Object Interfaces and the Two Lengths of a Road",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "How long is this road? Two. Ask again and the answer is 21,500 meters. The route is an array, so looking up length by its usual name counts the two place names. You can keep the distance on the very same array under a symbol, even one with the word length written on its tag.\n\nSometimes we actually want everyone to use the same key. A loop needs a way to get values out of a string, an array, or a homemade linked list. The language supplies a shared symbol. The agreed method is defined under that symbol, allowing the loop to obtain an iterator that tracks its progress.\n\nFor OK, the iterator proceeds one character at a time. The first answer brings O, the second K. Each comes with a flag saying the iterator is still going. You already have the last letter in your hand when you ask the third question and finally learn there’s nothing left. For a list, all the iterator needs to remember is where the remaining tail starts.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "symbol key": "A symbol gives the road’s distance its own key, so the array’s ordinary length can still count the place names.",
+        "polymorphism": "Strings, arrays and lists can all answer a loop’s request for an iterator, each in its own way.",
+        "accessor": "Reading or writing a property can call a function to retrieve or update its value.",
+        "iterator": "The first two replies give O and K. Only the third tells us we’ve reached the end.",
+        "inheritance": "A subclass can reuse a parent’s methods or supply implementations of its own."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · A Robot on Its Rounds",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "The village has 11 places and 14 two-way roads. Alice’s house has no direct road to the marketplace. The route goes through the post office. The neighbor lists record both directions, so each end names the other.\n\nPicking roads at random, one robot takes 63 steps to deliver five parcels on a particular run. A fixed circuit visits every place in 13 steps from the post office and back. Twice around will do it. Everything can be picked up on the first lap and delivered by the second. That makes 26 an upper bound.\n\nFollowing shortest routes to collect and deliver the first outstanding parcel usually takes about 16 steps. But who looked at the parcels nearby before heading across town? The exercise gives both contestants the same 100 jobs. Now the averages are worth comparing.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "undirected graph": "The village has 14 roads. Each runs both ways, so each place lists the one at the other end as a neighbor.",
+        "village state": "The robot’s location and the undelivered parcels together describe the current situation.",
+        "route memory": "After each move the robot remembers which part of its route comes next.",
+        "breadth-first search": "Exploring one layer of neighbors at a time finds a route with the fewest steps first.",
+        "average steps": "Comparing the two robots’ averages is fairer when they both get the same hundred delivery jobs."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Bugs and Errors. Who Turned Thirteen into 1.3?",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "How hard can it be to write 13 in decimal? Peel off the 3 and you have 1. Peel off the 1 and you have zero. With that prediction in hand, watch the numbers the program prints. The second one gives the game away. After 13 comes 1.3, then 0.13. Division works fine. Somebody forgot to round the positive quotient down.\n\nThe program asking for directions is downright unfair. You’re told you gave a bad answer and should try again. You haven’t even seen the question. Another round goes by and you still can’t get a word in.\n\nOne missing letter keeps the program from finding the function that asks the question. The outer code treats every exception as a bad direction. Each helpful retry hides that missing p a little better. Give bad input a distinct error type and retry only on that one. Other failures get to leave with their clues intact.\n\nThe locked-box exercise gives cleanup a concrete shape. The box must regain its original lock state whether the callback returns normally or throws. A box that was already unlocked should stay unlocked.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "debugging": "Printing the intermediate values reveals the first surprise. After 13 the program gets 1.3 where we expected 1.",
+        "automated testing": "A program can repeatedly check the results for a set of known inputs.",
+        "exception": "The misspelled function name and a bad direction can both raise errors. Catching them together hides the spelling mistake.",
+        "cleanup": "Even if the work inside the box fails, the box should end up locked or unlocked just as it began.",
+        "assertion": "A condition that should always hold goes into the code so any failure raises an immediate error."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Regular Expressions and Three Pieces of a Date",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Show the program 1-30-2003 and ask whether it looks like a date. Yes, it says. Fine, but which year, month, and day? We’ll need considerably more than a yes. Put parentheses around the month, day, and year separately and the program can bring back all three pieces along with the whole match.\n\nJanuary says 1 on the page. On the way to the date constructor here, that number has to come down by one. Months start at zero and days still start at one. Move both back a step and there goes the thirtieth we just took such pains to extract.\n\nMore suspiciously, 100-1-30000 gets a match too. A search free to start late and finish early can leave extra digits at both ends. Are we fishing a date out of a paragraph or checking an entire field? Even after settling the second question, we still have a calendar to consult.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "character set": "Square brackets list the characters allowed at a particular position.",
+        "quantifier": "This specifies how many times the preceding pattern may repeat.",
+        "capture group": "Parentheses let the program bring back the month, day and year as three separate parts of the same match.",
+        "boundary": "Checking where the match begins and ends keeps extra digits from slipping past at either end of a date field.",
+        "date": "For January 30 the date constructor takes 0 for the month and 30 for the day. Only the month changes."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Regular Expressions and Second Chances",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "That little 103 takes quite a trip through the diagram. The binary route gets stuck at 3. Back up and try hexadecimal. All three digits are welcome, but at the end we’re missing the h this route requires. At last the decimal branch takes us all the way through.\n\nGoing a little too far costs us a perfectly good plus sign in the comment example. There are two comments, one on either side of the plus. A greedy match stretches from the beginning of the first to the end of the second. Try the shortest possibility first and the plus survives.\n\nWhat should we bring home from a search? A global search with match for “an” in “Banana” gives us two identical strings. For the numbers 3, 42, and 88 in a sentence, we also want their positions. Here matchAll returns an iterator. Each step yields a match array, with starting positions of 14, 33, and 40 in turn.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "backtracking": "When a later part fails to match, the search goes back to try a different division.",
+        "greedy matching": "Take as many characters as possible first, then give some back if the rest of the pattern needs them.",
+        "global search": "With a global search both occurrences of “an” in “Banana” turn up in the results.",
+        "lastIndex": "This property records the position where the next search should begin.",
+        "matchAll": "Each match comes with its position. For the three numbers in the sentence the starting positions are 14, 33 and 40."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · Modules and a Change of Name for Wednesday",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "The writer of a weekday module keeps the seven English names tucked away inside. Outsiders can do two things. The module converts a number to a name or a name to a number. In the example, the first function is imported under a French name. Passing it 3 still returns Wednesday because only its local name has changed.\n\nThe village post robot has more work to do. The route finder expects a different map representation. Our place names come with lists of neighbors. The package wants the cost of reaching each neighbor. Every road in town costs one step, so the example assigns each a weight of 1.\n\nThe example’s route from the post office to the cabin contains three names. Three steps? The first name is the post office under your feet. Only then come Alice’s house and the cabin. The returned route therefore has two steps.\n\nThe circular-dependency exercise adds a CommonJS detail: another module may receive an interface before it has been fully populated. In the book’s example, modules wait until loading finishes before accessing each other’s interface.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "module interface": "The weekday module offers two conversions, from a number to a name and back again. It keeps the list of names to itself.",
+        "static import": "The import tells us where the weekday function comes from and what the local code will call it. Wednesday still comes out in English.",
+        "dependency": "The robot relies on a route finder. Using that package means supplying a map in the form it expects.",
+        "package": "A set of modules can be released and installed together as a package.",
+        "bundling": "Separate modules come together in files suitable for delivery to users."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · Asynchronous Programming and a Receipt for What’s to Come",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "If your shopping list says peanut butter and bananas, you know what to buy as soon as you read it. Now imagine a list of filenames. Your job is to pick one at random and read the piece inside. Getting the list leaves quite a bit of work outstanding.\n\nThink of a promise as a receipt. Ask for the list and take a receipt on which you can arrange what happens when it arrives. Trim the edges, split the lines, draw a name. All that can happen on the spot. Reading the chosen file involves another wait. Hand back the new receipt and the next person in line will get the actual text.\n\nComparing two files whose names we know, we can ask for the second while waiting for the first. The waits overlap. With the draw we can’t. Until the list arrives, we don’t even know what to ask for.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "callback": "The caller supplies a function now for the operation to call when it finishes.",
+        "promise": "A promise is like a receipt for work still underway. Reading the file might yield its text or end in an error.",
+        "chaining": "Each step produces another promise. Returning the one for the chosen file lets the next step wait for the text.",
+        "rejection": "When an asynchronous operation fails, the reason travels down the chain.",
+        "recovery": "If a failure handler returns normally, the next step can receive a fresh value."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · Asynchronous Programming and the Last Line Standing",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "An empty table, several files, one line per file with its name and the length of its text. When the work is over, exactly one line survives. It looks as if the last file commandeered the whole sheet. The trouble actually started before anyone finished reading.\n\nEach task picked up the existing text of the table before pausing to wait for its file. They all got the empty string. Each added a line to that blank and wrote the whole thing back. Instead, let each task return just its line. Once Promise.all succeeds, assemble the lines in input order. File three can finish first and still occupy the third row.\n\nTime plays a similar trick. Arrange to come back in 20 milliseconds, then keep busy for 50. On the run in the book the callback finally gets a turn at 55. The clock was ready well before the program was.\n\nIf an input promise rejects, the promise returned by Promise.all rejects too. That does not automatically cancel the other tasks.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "async function": "Each call can pause to wait for a file while the other calls make progress on theirs.",
+        "await": "Execution resumes when the result is ready, leaving time for other work in the meantime.",
+        "event loop": "The timer is ready after 20 milliseconds. Its callback has to wait until the current work finishes before it gets a turn.",
+        "shared state": "Each task sees the same empty table before it pauses. When they all write to that table, only the last line survives.",
+        "Promise.all": "On success we get the lines in input order, even if file three finished first. A rejection needn’t stop the remaining work."
+      }
     },
     {
       "chapterTitle": "Chapter 12 · Project Egg. Drawing a Syntax Tree",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "Set x to 10 and ask whether it’s bigger than 5. We can already tell which word to print, yet the tree in the book carefully preserves both “large” and “small”, each with its very own print call. The job at hand is to account for everything on the page. Which branch gets used can wait.\n\nEgg recognizes values, words, and ways of applying something to arguments. Open a parenthesis and we may find another call inside. Use the same expression parser again. It hands back a little tree and the unread text, so the outer parser can tell whether a comma or a closing parenthesis comes next.\n\nEven matching the last parenthesis may leave us with work to do. Whatever the first call produces might itself be called immediately. That whole tree we just finished gets to sit where a simple function name might have gone in the next one.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "syntax tree": "The tree records how expressions fit together. It holds both print calls even though only one will run.",
+        "value": "A value node holds its contents directly, as with the number 10 or the text “large”.",
+        "word": "The word x tells the evaluator to look up a name. Its value depends on what the surrounding environment supplies.",
+        "application": "A call node brings together the expression being called and its arguments.",
+        "recursive parsing": "The parser uses the same rules again inside the parentheses, then hands back a smaller tree and the text still to read."
+      }
     },
     {
       "chapterTitle": "Chapter 12 · Project Egg. Remembering the Four",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "Time to run the tree. Treat if like any ordinary function and by the time we’re ready to make a choice, “large” and “small” will both be on the screen. The evaluator gives if the branches intact. Once the condition has a value, only the chosen branch runs. Here 10 beats 5, so “large” gets the screen to itself.\n\nA function definition involves a longer wait. Its last argument is the body, and we don’t even have values for the parameters yet. When a call comes in, we make a place for those values. Looking farther out leads straight to the environment where the function was defined.\n\nThe exercise deliberately splits an addition between two calls. Supply 4 and get a function back. Give it 5 later and it can still follow that path to 4. There’s the familiar 9. This time you can point to where a language of your own kept the 4.\n\nAnother exercise adds set. It searches outward through the scopes and updates the nearest existing binding, throwing an error if none exists. A closure retains its defining environment; updating a binding is a separate operation.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "evaluator": "Following the tree now means working out a result. The evaluator finds that 10 is greater than 5 and prints “large”.",
+        "special form": "Egg gives the conditional a choice about what to evaluate. That’s why we see only one of the two messages.",
+        "scope": "The search for a name begins in the current environment and works outward.",
+        "function body": "The expression at the end of a function definition waits for a call to supply the parameter values.",
+        "closure": "Even on the later call with 5, the returned function still has access to the 4 from its original environment."
+      }
     },
     {
       "chapterTitle": "Chapter 13 · JavaScript and the Browser. One Home Page Written Twice",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "Look at the home page first. There’s a large heading and two paragraphs. Near the end of the second, the word “here” has a line under it. Click and you can go somewhere else. Read every word on the page and you still haven’t read the address.\n\nPut the markup beside the picture and there it is. The address lives in an attribute of the link. The word on display sits between the tags. The page also has a name tucked away in its head. Even if it matches the big heading exactly, changing one leaves the other alone. The browser tab gets the first one.\n\nThen the same page turns up again, looking remarkably threadbare. Even the ends of paragraphs go unmarked. Under the rules of HTML, starting the next paragraph can close the previous one. As it parses the markup, the browser builds a document tree: nodes such as paragraphs have their places even when some optional tags were omitted from the markup.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "World Wide Web": "Links between pages connect documents stored on different servers.",
+        "URL": "The address tells us which protocol, server and resource path to use.",
+        "HTML": "The markup tells the browser which line is a heading and which two stretches of text are paragraphs.",
+        "attribute": "The link displays the word “here”. Its destination is tucked inside the opening tag.",
+        "document structure": "A heading in the body and a title in the head can have identical text and still occupy separate places in the document."
+      }
     },
     {
       "chapterTitle": "Chapter 14 · The Document Object Model. Where Did the Hat Go?",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "The book examines the body of a small home page. One heading, two paragraphs. Three children, surely. Count them with “childNodes” and there are seven. The other four are stretches of whitespace left by the layout of the source. Line breaks and indentation have their place too. Count just elements with “children” and we’re back to three.\n\nCounting can go wrong in a more entertaining way. Here are a cat and a hat. We want to trade each image that has a description for the words describing it. Get the images by tag name, replace the cat at index 0, and move on to index 1. Where’s the hat?\n\nStill on the page. The moment the cat left, the list of images shrank and the hat moved to 0. One step forward took us right past it. Replacing the hat first avoids the skip. As each picture leaves from the right, the ones waiting on the left stay put.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "DOM tree": "The browser gives even the whitespace between paragraphs a place in its tree of the document.",
+        "text node": "A period in a separate text node outside a link stays outside the clickable area.",
+        "child element": "Counting only elements gives one heading and two paragraphs. Counting all the nodes adds four stretches of whitespace.",
+        "live collection": "The image list changes along with the page. As soon as the cat leaves, the hat moves from index 1 to index 0.",
+        "alternative text": "A written description of each picture lets the program put words in place of the cat and the hat."
+      }
     },
     {
       "chapterTitle": "Chapter 14 · The Document Object Model. Measuring Xs and Moving a Cat",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "The conscientious way to fill 2,000 pixels with Xs seems to be to add one and ask how far we have to go. To answer, the browser has to take the latest change into account in its layout. Add another X and it may have to do the work all over again.\n\nThe other approach measures five, estimates the required count, and writes the rest in one go. On the run in the book the two approaches took 32 milliseconds and one millisecond. Those timings describe that particular run. The second approach avoids repeated layout measurements.\n\nA black cat now travels around a flat ellipse with a horizontal radius of 200 pixels and a vertical one of just 20. Here’s a question worth asking at every frame. How long since the last one? A longer interval buys a bigger turn. Even a browser too busy to draw one frame needn’t leave the cat permanently a step behind.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "layout": "Every time the program asks how wide the row of Xs has grown, the browser may have to work out the spacing again.",
+        "measurement": "Adding the scroll offset converts viewport coordinates into positions on the document.",
+        "selector": "Tags, classes and relationships between elements help locate the elements to work on.",
+        "relative positioning": "An element can shift away from its original spot while keeping that space in the layout.",
+        "animation frame": "The time since the previous frame tells the program how far to move the cat before the browser draws it again."
+      }
     },
     {
       "chapterTitle": "Chapter 15 · Handling Events Beyond the Orange Bar",
@@ -516,7 +670,14 @@
       ],
       "aiNarrative": "The orange bar is 60 pixels wide and only 20 high. Grab it and drag to the right. The tiniest detour can take you outside it. What good is a bar that listens for movement only on its own narrow patch?\n\nWhen the main button goes down, the bar remembers the horizontal coordinate and leaves the window to listen for movement. The difference between positions changes the width, down to a minimum of 10 pixels. On a later move the listener can retire if the button is up. Which button caused an event and which buttons are still down are separate questions.\n\nWhen a button sits inside a paragraph, a click can be handled by the button and then bubble up to the paragraph. Stopping that propagation and cancelling the browser’s default action are different operations.\n\nToo many events can be a nuisance too. For typing, cancel each pending appointment and act after 500 milliseconds of quiet. For reporting pointer positions, that could mean silence the entire trip. Schedule just one report in a 250-millisecond stretch and use the latest position when it’s due. We hear where the pointer is while the hand is still moving.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "event bubbling": "A click on a button inside a paragraph can reach the button’s handler first and the paragraph’s handler next.",
+        "event target": "A listener on the paragraph can hear about a click that began on the button inside it. The button remains the target.",
+        "dragging": "The orange bar remembers the starting coordinate and grows or shrinks as the pointer moves, even beyond its edge.",
+        "debouncing": "Each new keystroke puts off the response. Only a pause of 500 milliseconds lets it go ahead.",
+        "throttling": "The pointer can keep moving while the program limits reports to one per 250 milliseconds, using the latest position each time."
+      }
     },
     {
       "chapterTitle": "Chapter 16 · Platform Game Project. A Level in a Few Lines of Text",
@@ -538,7 +699,14 @@
       ],
       "aiNarrative": "Look at the blue scene first. Coins on the left, player on the right. In the level written in text they seem to have changed ends. This is a different little example, 22 squares across and 9 down. The player starts on the left, with two lowercase o’s above the platform on the right.\n\nA wall goes into the background. An o adds a moving coin but leaves empty space in the background. When the coin floats up, there’s no second coin underneath. The two can bob independently because each starts at a random point on a sine wave.\n\nThe player presents another little problem. One character takes one square in the plan, but the player is 0.8 squares wide and 1.5 tall. Copy the top left corner as it stands and feet sink into the platform. Move that corner up half a square. Already the player has left the neat rows on the page without taking a step.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "level plan": "Each character places something in the level. The two little o’s above the platform mark the starting places of the coins.",
+        "grid": "The text example divides the level into 22 columns and nine rows. A row and column together locate a square.",
+        "actor": "A floating coin has a position of its own. The square it leaves behind counts as empty space in the background.",
+        "initial state": "Starting over takes the game back to the original arrangement saved in the level.",
+        "display": "The display translates the game’s current state into what appears on screen."
+      }
     },
     {
       "chapterTitle": "Chapter 16 · Platform Game Project. A Steady View Through a Jump",
@@ -560,7 +728,14 @@
       ],
       "aiNarrative": "Imagine the whole scene bobbing up and down with every jump. Your eyes would soon object. The game gets a window at most 600 by 450 pixels. As long as the player’s center is in the middle region the window stays put. Get near an edge and it follows.\n\nThings take a finer eye underfoot. The gray rectangle barely clips some squares. Round the bounds outward to include both columns and all three rows. Moving down would take the player into the ground, yet there’s plenty of room ahead. Working out the two moves separately lets the player run with feet on the ground.\n\nTime can give the game a jolt too. Go to another page for a while and come back. A single move covering the whole interval could carry the player right past an obstacle. Each step here accounts for at most 100 milliseconds. Better to miss a little travel than wake up somewhere quite unexpected. The limit reduces the risk of passing through an obstacle, but it cannot guarantee that every collision is detected.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "viewport": "This window onto the level follows the player near its edges and stays still during a jump in the middle.",
+        "time step": "The game moves objects according to the time elapsed, allowing at most 100 milliseconds per step to limit sudden leaps.",
+        "velocity": "Speed and direction together determine how an object’s position changes.",
+        "overlap": "Two actors occupying some of the same space may trigger a collision.",
+        "key state": "Key presses and releases update a record the game can check every frame."
+      }
     },
     {
       "chapterTitle": "Chapter 17 · Canvas. A Missing Edge and a Stray Line",
@@ -582,7 +757,14 @@
       ],
       "aiNarrative": "The example draws two connected sides and fills the path with black, producing a triangle. Trace the outline instead and the diagonal is missing. Surely we gave both operations the same path?\n\nTo fill anything we have to decide which part is inside. For that calculation an open outline can count as joined at the ends. A stroke follows the path actually drawn. To put ink along the third side, close the path explicitly. For nine parallel lines, moveTo places the pen at each new starting point without connecting it to the previous line.\n\nIn another example we have a line to spare. A bridge has appeared between the right ends of a circle and a quarter circle. The pen was still sitting where it finished the first trip around. Adding an arc connected that point to the start of the new arc. Moving the pen between shapes without drawing removes the bridge.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "drawing context": "This object manages both drawing operations and settings such as the pen color.",
+        "path": "The same path of two connected lines can produce a black triangle or an outline with one side missing.",
+        "stroke": "Tracing the two lines leaves the diagonal blank. To draw the third side too, the program has to close the path.",
+        "fill": "To decide which area to color, the canvas treats the open ends as joined. That’s how two lines give us a solid triangle.",
+        "control point": "Moving this point changes both the direction and extent of a curve’s bend."
+      }
     },
     {
       "chapterTitle": "Chapter 17 · Canvas. Turning Around on the Spot",
@@ -604,7 +786,14 @@
       ],
       "aiNarrative": "Want the little figure to face the other way? Flip left and right. But reflect around the left edge of the canvas and a figure standing on the right disappears off the screen. The image starts at 100 and measures 24 across. We need a mirror right down the middle, at 112.\n\nBack in the game we have to measure the player again. The game allows 16 pixels across but the artist needs 24 for outstretched limbs. Give the picture an extra 4 pixels on either side. Whether the player fits through a gap still depends on the original width.\n\nLook closely at that strip of ten poses. The separate running demonstration changes pictures every 120 milliseconds. In the game a walking figure cycles through the first eight every 60 milliseconds, stands still in the ninth, and takes the tenth with any vertical velocity. After a turn, remember to give the next drawing back its usual coordinates.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "transformation": "The pen lands in different places depending on whether rotation or translation comes first.",
+        "reflection": "Flipping the image around its middle at pixel 112 lets the character turn around without moving across the screen.",
+        "save and restore": "Once the figure has turned, restoring the previous settings gives the next drawing its usual coordinates.",
+        "animation frame": "One of ten little pictures supplies each pose. The ninth shows a player standing still.",
+        "visible area": "Drawing only what the camera sees saves work on objects off screen."
+      }
     },
     {
       "chapterTitle": "Chapter 18 · HTTP and Forms. Two Question Marks in One Message",
@@ -626,7 +815,14 @@
       ],
       "aiNarrative": "All Jean has to say is “Yes?” Putting it in an address takes a little care. A question mark already follows the path to tell us where the query begins. Seeing another one at the end of the message could be confusing. The form writes the second as %3F. When we read the message back, Jean’s tone is intact.\n\nA fetch request can receive a response even when the server returns 404, so the program still needs to check the status. A network failure is a different case. Reading the body or parsing it as JSON also takes time and can fail.\n\nThere’s a lovely trick in the text field too. The pharaoh Khasekhemwy has such a taxing name that the example gives him the F2 key. Select a few letters and press it. The text on either side stays intact, the pharaoh takes the middle, and the cursor lands just after his name.\n\nWith the notebook the question becomes which page we left open. On a first visit the shopping list has carrots and raisins. To bring us back to the right note on later visits, the program saves both the notes and the choice of title as text.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "query string": "The first question mark in the address marks the start of the form data. Jean’s own question mark belongs to the message.",
+        "encoding": "Characters with special meanings need a representation that fits safely into an address.",
+        "response status": "A numeric code tells the client how the server handled the request.",
+        "selection": "Two positions tell the program which letters to replace with Khasekhemwy’s name, leaving the text on either side alone.",
+        "local storage": "The notebook saves both the notes and the selected title in the browser so the same page can open next time."
+      }
     },
     {
       "chapterTitle": "Chapter 19 · Pixel Art Project. Who Needs to Hear from the Eyedropper?",
@@ -648,7 +844,14 @@
       ],
       "aiNarrative": "The eyedropper picks up a blue-green. Who’s going to tell the little color swatch underneath the picture? If we ever want the cursor to change color too, will we have to dig out the eyedropper code and give it another errand?\n\nFirst find out where that click landed. Each original pixel fills a square 10 pixels on a side. Subtract the canvas’s top left position from the pointer’s position in the window, divide both distances by 10, and round down. Row and column both start at zero. Multiply the row by the original width and add the column to find one entry in a long array of colors.\n\nThe eyedropper reports just the chosen color. The editor updates its record and each component checks what concerns it. The swatch has work to do. The canvas gets the same picture and can take a break. Change pixels inside the old picture behind its back and that shortcut falls apart.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "editor state": "The picture, chosen tool and current color all live in one record. Picking up blue-green changes just the color.",
+        "action": "The eyedropper reports a new color and leaves the editor to decide which parts of the screen need updating.",
+        "component": "The swatch updates to show the new color. The canvas sees the same picture as before and can skip a redraw.",
+        "coordinate conversion": "Each picture pixel occupies a square ten pixels across on screen. The editor translates the click into a row and column.",
+        "picture object": "The picture stores its width, height and the color of each pixel."
+      }
     },
     {
       "chapterTitle": "Chapter 19 · Pixel Art Project. A Shrinking Rectangle and a Missing Stroke",
@@ -670,7 +873,14 @@
       ],
       "aiNarrative": "Drag out a big rectangle, decide it’s too wide, and draw your hand back a little. If every move adds another rectangle to the latest picture, the small one won’t cover the big one. Pulling your hand back won’t erase that outer rim of color.\n\nSo the tool remembers the picture from the moment you pressed down. Wherever the hand moves, draw between the two endpoints on that original. The pencil has the opposite job. Keep the pixel it just painted. For a flood fill we’re back to the mail robot’s route finding. Matching neighbors of the red starting point queue up for inspection. Two squares meeting only at a corner have no direct passage.\n\nUndo needs the right starting picture too. Here a change saves the old picture only if more than a second has passed since the last snapshot. Two quick edits may go in one undo. A leisurely stroke might leave a snapshot halfway through.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "dragging": "The brush lays down color as it moves, while a rectangle needs a constantly revised preview.",
+        "starting picture": "Drawing each preview on the picture saved at the first press lets a rectangle shrink without leaving a colored rim.",
+        "four neighbors": "Color spreads through matching squares above, below and on either side. Touching just at a corner doesn’t count.",
+        "undo history": "Undo brings back an earlier snapshot. A long stroke might take us back only to a point midway along it.",
+        "time interval": "More than a second must pass between snapshots here. Two quick edits may disappear together in a single undo."
+      }
     },
     {
       "chapterTitle": "Chapter 20 · Node.js and the Success of a Missing File",
@@ -692,7 +902,14 @@
       ],
       "aiNarrative": "Spell JavaScript backward and the terminal says tpircSavaJ. Finding the word in the first place takes a little explanation. The user supplied just one argument, but the first two places in the array are already taken. One belongs to the program running the script, the other to the script itself.\n\nReading a file with utf8 specified yields text; without an encoding, the result can be a Buffer of bytes. Node.js provides file and process interfaces, but not a browser page’s document.\n\nSend a greeting to the server in another example and it comes back in capital letters. The message can arrive in pieces and the answer can go out in pieces too. When the destination is a file, accepting data at one end is only part of the job. Writing at the other end must finish successfully.\n\nThe file in the demonstration starts out missing. Then it has contents we can read. After deletion a read gets 404 again. Ask to delete it once more and this program replies 204. The reader went away empty-handed, but the person who wanted the file gone already got their wish.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Node.js": "The book runs JavaScript in a terminal, where Node.js can print out the word JavaScript backward.",
+        "command-line arguments": "The first word the user supplies comes third in the list. The first two places already identify the runtime and the script.",
+        "bytes": "Without a specified text encoding, the file comes back as raw bytes.",
+        "stream": "Reading in chunks lets work begin before the whole file arrives.",
+        "idempotence": "Repeating an identical request has the same intended effect as making it once."
+      }
     },
     {
       "chapterTitle": "Chapter 21 · Skill Sharing Project. Who’s Organizing the Unicyclists?",
@@ -714,7 +931,14 @@
       ],
       "aiNarrative": "When the group meets in a member’s office to talk about unicycling, somebody has to sort out who’s talking about what. That somebody has moved away and nobody wants the job. A small website will have to do. Suggest a title, add a few lines, and let people ask what you intend to cover. The site uses the title as the proposal’s key. A proposal with the same title overwrites the earlier one.\n\nFatma has the page open with three comments under Jamal’s talk about customizing a cycle. In a separate example Iman proposes a talk on extreme downhill unicycling. How does Fatma see it without touching refresh? Her browser asked a question some time ago and the answer is still outstanding.\n\nSuppose she has version 4 and can wait 90 seconds. The server checks the tag. Still version 4, so it holds its tongue. Version 5 gives the old question a new answer. The browser takes the list and immediately asks again. The organizer has left, but the conversation keeps going.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "skill sharing": "The unicyclists lose their organizer. A shared site lets them propose talks and ask each other what they’ll cover.",
+        "talk proposal": "The title identifies the talk, so using the same title again replaces the existing proposal, even with a different speaker.",
+        "conditional request": "The client sends an earlier version tag to ask whether the content has changed.",
+        "entity tag": "A server gives the list a tag so clients can recognize the same version.",
+        "long polling": "When there is no news yet, the server can wait a little before replying."
+      }
     },
     {
       "chapterTitle": "Chapter 21 · Skill Sharing Project. Where Did My Half Sentence Go?",
@@ -734,9 +958,16 @@
         "How long does the browser wait before asking again after a 304 and after a failed request?",
         "Why did somebody else’s comment cost me even the cursor?"
       ],
-      "aiNarrative": "The book illustrates the problem with two windows side by side. A comment is half written in the left window when a new comment is posted to the same talk from the right. The new comment arrives on the left, but the unfinished sentence and its cursor disappear.\n\nUpdates come promptly. If nothing changes during the agreed wait, the server answers 304 and the browser asks again immediately. No need to read an unchanged list. A failed polling request earns a pause of 500 milliseconds before another try. When a new list finally arrives, most of the screen looks exactly the same.\n\n“Exactly the same” is the trouble. The program took down every talk and drew the whole lot again. However much the new box resembles the old one, it never heard that half sentence. The last exercise is about saving the one box that knows what you wrote and where you left the cursor.\n\nThe hint suggests reusing the existing node for each talk and updating its content. Keeping the comment field helps preserve unfinished text and focus during the update, though moving a node can also affect focus.",
+      "aiNarrative": "The book illustrates the problem with two windows side by side. A comment is half written in the left window when a new comment is posted to the same talk from the right. The new comment arrives on the left, but the unfinished sentence and its cursor disappear.\n\nUpdates come promptly. If nothing changes during the agreed wait, the server answers 304 and the browser asks again immediately. No need to read an unchanged list. A failed polling request earns a pause of 500 milliseconds before another try. When a new list finally arrives, most of the screen looks exactly the same.\n\n“Exactly the same” is the trouble. The program took down every talk and drew the whole lot again. However much the new box resembles the old one, it never heard that half sentence. The last exercise is about saving the one box that knows what you wrote and where you left the cursor.\n\nThe hint suggests reusing the existing node for each talk and updating its content. Even if you keep the original box, the way you move its node can still cost it focus.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "waiting requests": "The server holds requests until the list changes and then answers them together.",
+        "timeout": "Even if nothing changes, the client gets an answer once the waiting period expires.",
+        "retry": "After a connection error the client waits a little and asks for the list again.",
+        "local username": "The browser keeps the name the visitor entered for future visits.",
+        "redrawing": "Rebuilding the whole list replaces even the box where a visitor is typing. The fresh box has no memory of the unfinished comment."
+      }
     },
     {
       "chapterTitle": "Exercise Hints · Finishing a Row and Knowing When to Stop Swapping",
@@ -758,7 +989,14 @@
       ],
       "aiNarrative": "The first row of the chessboard looks convincing enough. On the second, the dark squares line up directly under the ones above. The hint stops short of handing over a finished board. The sum of the row and column numbers changes parity on the next row.\n\nThe position of the newline matters. The last square is in place, the inner loop has finished, and the outer loop is still going. Just then. An in-place reversal has its own moment to stop. The reversal swaps the ends and moves inward. Continuing past halfway undoes the earlier swaps. With an odd number of elements, the middle one can stay put.\n\nFor numbers, curiously, we need room at both ends. Both “5.” and “.5” are accepted. Making digits optional on both sides of the decimal point also admits a lone dot. The hint separates the cases. Each case requires digits on at least one side.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "nested loop": "One loop fills the squares in a row. The newline belongs just after that loop finishes, before the outer loop starts the next row.",
+        "parity": "The row and column numbers add up to either an odd or an even number. Moving down one row switches the color.",
+        "in-place reversal": "Pairs of elements trade places from both ends inward within the original array.",
+        "endpoint": "The sequence in the range exercise needs to include its last number.",
+        "decimal point": "Matching a decimal number requires distinguishing a literal dot from a wildcard."
+      }
     },
     {
       "chapterTitle": "Exercise Hints · Who Finishes First and What Should Stay Put?",
@@ -778,9 +1016,16 @@
         "If no files are pending, who will report the last one finished?",
         "Why visit the old components after checking every new talk?"
       ],
-      "aiNarrative": "One approach numbers each job and counts down whenever one finishes, reporting completion at zero. Sounds thorough. The hint raises one small question. If we handed out zero numbers at the start, who’s going to tell us to celebrate? A custom Promise.all must handle an empty list. There has to be a way to return an empty result right away. Even when a later task finishes first, its result belongs in the position of its original input.\n\nA drawing board offers another opportunity for wasted effort. With both pictures handy, why paint anything but pixels that changed color? Resetting the canvas width and height defeats that saving. That would wipe out every pixel we were counting on keeping. The Game of Life hint makes a related distinction: every cell in the next generation must be calculated from the same old board, not from cells already updated.\n\nFor the unicyclists, the program matches new titles to existing components, adds comments to reusable ones, and builds missing components. It must also examine the old components. How could a withdrawn talk possibly announce itself on the new list? The removed talk is found by checking the old components.",
+      "aiNarrative": "One approach numbers each job and counts down whenever one finishes, reporting completion at zero. Sounds thorough. The hint raises one small question. If we handed out zero numbers at the start, who’s going to tell us to celebrate? A custom Promise.all must handle an empty list. There has to be a way to return an empty result right away. Even when a later task finishes first, its result belongs in the position of its original input.\n\nA drawing board offers another opportunity for wasted effort. With both pictures handy, why paint anything but pixels that changed color? Resetting the canvas width and height defeats that saving. That would wipe out every pixel we were counting on keeping. The Game of Life hint makes a related distinction: every cell in the next generation must be calculated from the same old board, not from cells already updated.\n\nFor the unicyclists, the program matches new titles to existing components, adds comments to reusable ones, and builds missing components. How could a withdrawn talk possibly announce itself on the new list? The removed talk is found by checking the old components.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "result order": "A job can finish first and still have its result appear third if it was third on the original list.",
+        "empty array": "With no jobs to finish, nobody will signal completion. The empty list needs an immediate result of its own.",
+        "partial redraw": "Only squares that change color need repainting, except when resizing the canvas requires a full redraw.",
+        "persistence": "Saving proposals in a file makes them available again after the server restarts.",
+        "component reuse": "For a talk that’s still on the list, reusing the original comment box keeps the half-written sentence in place."
+      }
     }
   ]
 }

@@ -33,7 +33,14 @@
       ],
       "aiNarrative": "Ask the interactive prompt to do some arithmetic. Along with the answer comes a little extra information, the type of the result. Turn the calculation into a function and leave off the type annotations. The compiler is still checking your work.\n\nA list with a head and a tail gives a recursive function something to work on. An empty list has no first item. An option lets the caller tell that situation apart from finding an actual zero at the head.\n\nRecords and variants give the data names and distinct cases. References, arrays and loops let you change state. Now watch the running variance example. The compiler can tell you that both numbers in a subtraction are floats. It can’t promise you’ll have much precision left afterward.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "type inference": "Even without annotations, the compiler can tell that a subtraction expects two floats. How much precision survives is another question.",
+        "pattern matching": "A function asking for the first item has two cases to handle. The compiler can warn if one goes missing.",
+        "lists": "A nonempty list has a head and a tail. An empty list has neither, so a first item may be absent.",
+        "variants": "One type can cover several named cases. A lookup, for example, may return a value or report that none exists.",
+        "state": "A loop can change the contents of a reference or an array, so later reads can give different answers."
+      }
     },
     {
       "chapterTitle": "2. Variables and Functions",
@@ -55,7 +62,14 @@
       ],
       "aiNarrative": "The book binds x to 3, defines a function that adds x to its argument, then introduces a new binding of x to 10. Calling the original function with 1 gives 4: the new name hides the old one, but the closure retains its original binding.\n\nGiving a two-argument function only its first argument returns another function awaiting the second. A closure retains the bindings it needs, allowing that partially applied function to be used later.\n\nThe authors also cover recursion, operators, pipelines, labels and optional arguments. Inferred types reflect arguments still accepted; when a default applies depends on how the function is called.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "binding": "Binding x to 10 hides its earlier binding to 3. A function defined earlier can still use the 3.",
+        "closure": "The function remembers the x it saw when defined. Even after x gets a new binding, adding 1 gives 4.",
+        "currying": "A two-argument function can take its arguments in stages. Give it the first and you get a function awaiting the second.",
+        "labeled arguments": "Labels tell the reader what each value means at the call site, even when both arguments have the same type.",
+        "optional arguments": "A caller can leave out a labeled argument with a default. The form of the call determines when that default applies."
+      }
     },
     {
       "chapterTitle": "3. Lists and Patterns",
@@ -77,7 +91,14 @@
       ],
       "aiNarrative": "Prepending an item creates a new head whose tail points to the original list. Both lists remain usable and share the existing cells, so there is no need to copy the whole chain.\n\nNow pick out the items equal to x. A lowercase x in a pattern is happy to take whatever value comes along. You just gave it a fresh name. If you want a comparison, put the test in the branch or use a guard.\n\nThe authors put map and fold to work laying out a table. Add a few letters at a time by copying the whole row so far and the first letter gets quite a workout. Count those copies separately from the stack frames. Making a function tail-recursive can settle the second bill and leave the first untouched.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lists": "A head and a tail let a function handle one item, then work on a smaller list of exactly the same kind.",
+        "patterns": "A lowercase x can give the current item a fresh name. Comparing it with an earlier x takes an explicit test.",
+        "sharing": "Prepending costs one new list cell. Its tail points to the entire old list, which remains available to its original owner.",
+        "fold": "When laying out a table, a fold can carry the widest entry seen so far from one row to the next.",
+        "tail recursion": "A final recursive call can reuse stack space. Copying a growing row of text at each step can still be expensive."
+      }
     },
     {
       "chapterTitle": "4. Files, Modules, and Programs",
@@ -99,7 +120,14 @@
       ],
       "aiNarrative": "The frequency counter reads standard input line by line and prints the ten most common lines. With a list of counts, looking up many distinct lines becomes costly.\n\nThe authors move counting behind a module signature that exposes updates and results while hiding the representation. When the implementation changes from a list of pairs to a map, callers using the public interface do not have to change with it.\n\nThe chapter also compares bytecode and native builds and explains separate compilation, nested modules, open, include and local aliases.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "compilation unit": "The counter can live in its own source file, compiled separately and linked later with the program that reads lines.",
+        "module interface": "The signature tells callers how to update the counter and retrieve counts while leaving the storage choice to the implementer.",
+        "abstract type": "Clients can use a counter without knowing whether a list of pairs or a map holds the counts.",
+        "encapsulation": "The authors replace a list with a map inside the counter. Callers using its public operations need no corresponding rewrite.",
+        "bytecode": "One build produces instructions for a virtual machine. The chapter compares this route with compiling directly to native machine code."
+      }
     },
     {
       "chapterTitle": "5. Records",
@@ -121,7 +149,14 @@
       ],
       "aiNarrative": "A service-file entry contains a name, a port and a protocol. Named record fields make those values easier to distinguish; type annotations can resolve ambiguity when record types share field names.\n\nA record pattern intended to list every field can warn about an omitted addition. A functional update, however, keeps fields it does not mention. Adding a field can therefore leave an old update compiling even when its intent needs review.\n\nMutable fields let code change a shared record in place. Generated first-class field accessors offer a different operation: passing the ability to read or update a particular field as a value.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "records": "One service entry bundles a name, port and protocol, keeping values that belong together easy to pass around.",
+        "fields": "A field name lets the reader pick out the port without remembering where it sits in the service entry.",
+        "functional update": "A new record keeps all unmentioned fields. That includes fields someone adds long after the update code was written.",
+        "mutation": "Changing a mutable field affects the record itself. Anyone holding that same record can see the change.",
+        "field accessors": "An accessor makes reading a particular field an operation you can pass around, for example to extract ports from many entries."
+      }
     },
     {
       "chapterTitle": "6. Variants",
@@ -143,7 +178,14 @@
       ],
       "aiNarrative": "Variants distinguish basic terminal colors, grayscale and RGB. Each constructor carries the data its case needs; RGB, for example, carries three components.\n\nWhen a match lists the existing colors separately, a new constructor can trigger an exhaustiveness warning. A final catch-all can absorb the new color instead, so the warning may not appear.\n\nThe authors combine records and variants for shared and case-specific message data, and use recursive variants for Boolean expressions. Polymorphic variants let types share tags, though a broad tag range can also admit a misspelling as a new case.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "variants": "One color type covers basic terminal colors, shades of gray and RGB colors. Each case carries just the data it needs.",
+        "constructors": "The RGB constructor identifies the color system and carries three components, one each for red, green and blue.",
+        "exhaustiveness": "Adding a color can expose an incomplete match. A catch-all branch may silently accept it and hide the omission.",
+        "recursive types": "A Boolean expression can contain smaller Boolean expressions. Referring to the same type inside its definition captures that nesting.",
+        "polymorphic variants": "Several types can share a color tag. An overly permissive match can also let a misspelled tag count as another color."
+      }
     },
     {
       "chapterTitle": "7. Error Handling",
@@ -165,7 +207,14 @@
       ],
       "aiNarrative": "First find a record, then calculate something with it. Wrap both steps in the same exception handler and a failure in the calculation may come back as “record missing”. A moment ago you were doing arithmetic with that very record.\n\nDraw the boundary around the lookup alone. If an occasional miss is to be expected, Option can express it directly. To tell a caller which field was malformed, Result or Or_error can carry an explanation. Use bind to let a failed step cut the sequence short.\n\nThere’s one job you can’t cut short. As soon as you open a file, decide who will close it on the way out, however you leave. For an exception you didn’t expect, a backtrace can be more useful than a tidy explanation that hides the real fault.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Option": "A lookup can explicitly return either a record or no record, making an expected absence easy for callers to handle.",
+        "Result": "The failure case carries information. A caller reading a malformed record can learn exactly which field went wrong.",
+        "exceptions": "A handler surrounding both lookup and calculation may report a missing record even when the lookup succeeded.",
+        "cleanup": "A file still needs closing when a calculation fails midway. The owner of the file must account for both exits.",
+        "backtrace": "An exception can leave a trail of calls that takes the reader back to the operation that actually failed."
+      }
     },
     {
       "chapterTitle": "8. Imperative Programming",
@@ -187,7 +236,14 @@
       ],
       "aiNarrative": "The chapter introduces a fixed-bucket teaching dictionary and a doubly linked list. Removing a node requires both neighbors’ links to be updated; removing the same node twice or a node from another list can break the example’s invariants.\n\nEdit-distance calculations repeat subproblems. A cache wrapped only around the outer call does not help recursive calls during the first calculation. Routing those calls through the cache lets them reuse results.\n\nA table created for each call has a different lifetime from one held by a returned closure. The chapter also covers buffered I/O cleanup, evaluation order with mutation and the value restriction. Jason Hickey contributed to it.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "mutation": "Two operations on the same mutable value can give different answers depending on which runs first.",
+        "doubly linked list": "Removing a node from the middle means reconnecting its two neighbors. Each must now point to the other.",
+        "memoization": "Saving earlier answers helps the edit-distance calculation only if recursive calls can consult the cache as they work.",
+        "I/O": "With file operations, order matters. Reading from a channel can change which bytes the very next read will see.",
+        "value restriction": "OCaml limits how freely some inferred types can vary when different uses of an expression might share mutable data."
+      }
     },
     {
       "chapterTitle": "9. GADTs",
@@ -207,9 +263,16 @@
         "The condition must be Boolean. Must the whole expression return a Boolean too?",
         "Could the compiler stop you from asking for the final answer to a pending request?"
       ],
-      "aiNarrative": "The expression “if the condition then 1 else 2” returns an integer. The condition must be Boolean, while the two branches must return the same type. One passage in the book can be read as requiring the whole If to be Boolean, but the definition imposes that requirement on the condition.\n\nAn ordinary syntax tree can represent expressions that cannot be sensibly evaluated. A GADT ties a result type to each constructor, giving the evaluator type information as it examines a branch. The evaluator recursively handles a Boolean condition and then the selected branch, so the same recursive function works at different result types.\n\nTypes can also distinguish pending from completed requests, preventing a function requiring a completed request from accepting the wrong state. Packing values of different types or recovering them from a file makes such relationships harder to retain; existential packaging and decoding have boundaries that need care.",
+      "aiNarrative": "The expression “if the condition then 1 else 2” returns an integer. The condition must be Boolean, while the two branches must return the same type. One passage in the book can be read as requiring the whole If to be Boolean, but the definition imposes that requirement on the condition.\n\nAn ordinary syntax tree can represent expressions that cannot be sensibly evaluated. A GADT ties a result type to each constructor, giving the evaluator type information as it examines a branch. The evaluator recursively handles a Boolean condition and then the selected branch, so the same recursive function works at different result types.\n\nTypes can also distinguish pending from completed requests, preventing a function requiring a completed request from accepting the wrong state. Those relationships can be harder to preserve when you package values of different types using existential types or decode data from a file.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "GADTs": "Each constructor can specify a precise result type, giving the evaluator fresh information when it recognizes that case.",
+        "typed evaluator": "In a choice between 1 and 2, the test must be Boolean. The expression as a whole produces an integer.",
+        "polymorphic recursion": "The evaluator calls itself first on a Boolean test and then on a branch whose result may be an integer.",
+        "existential types": "A package can keep the exact type of its contents private while supplying operations that know how to handle them.",
+        "state": "Giving pending and completed requests different types lets the compiler catch an attempt to use a result too soon."
+      }
     },
     {
       "chapterTitle": "10. Functors",
@@ -231,7 +294,14 @@
       ],
       "aiNarrative": "The interval library combines lower and upper bounds with a comparison order. Under ordinary integer ordering, a lower bound of 8 and an upper bound of 3 form an empty interval. A constructor handles this case, while an abstract interface hides the representation. With the comparison order reversed, those same bounds may define a nonempty interval.\n\nA functor takes a module containing an endpoint type and comparison operation, then produces an interval module for that type. Sharing constraints connect input and output types; destructive substitution can remove a redundant type name from the signature.\n\nDeserialization needs the same care. A reader that rebuilds the private representation directly can bypass the constructor’s check and break the invariant.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "functors": "Supply a module describing endpoints and their comparison, and the functor builds an interval library for those endpoints.",
+        "module parameters": "Each input module brings both an endpoint type and the rule for deciding which of two endpoints comes first.",
+        "intervals": "From 8 to 3 is empty in ordinary ascending order. Reverse the comparison and the same bounds enclose values.",
+        "sharing constraints": "An explicit type equality tells callers that the resulting interval module accepts exactly the endpoint type they supplied.",
+        "invariants": "A constructor checks the order of the bounds. Reading intervals back from a file must preserve that guarantee too."
+      }
     },
     {
       "chapterTitle": "11. First-Class Modules",
@@ -253,7 +323,14 @@
       ],
       "aiNarrative": "Query handlers keep their own state, and their state types need not match. First-class modules can be stored and passed as values, allowing different handlers to share a dispatch table.\n\nThe authors package each module with its corresponding state, look up a handler by name and call its operations. Locally abstract types and type equalities express relationships that must remain valid across the module boundary.\n\nThe service can load and unload handlers while running. If clients need only one operation, a closure can carry the associated state; the choice depends on which types and operations the interface must expose.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "first-class modules": "Different query handlers can live in the same table when their modules travel as values under a common interface.",
+        "packing": "Each handler travels with its own state. The package keeps the two together even when other handlers use different state types.",
+        "unpacking": "Once a query selects a package, the dispatcher opens it and uses the handler with the state that belongs to it.",
+        "local abstract types": "A temporary type name lets the compiler track the link between a handler and its state inside a function.",
+        "dispatch": "A query’s name selects its handler at run time. The service can even load and unload handlers while running."
+      }
     },
     {
       "chapterTitle": "12. Objects",
@@ -275,7 +352,14 @@
       ],
       "aiNarrative": "An object type describes methods. Objects need not come from the same class for a function to use a method they both provide.\n\nExplicit coercion views an object through a type with fewer methods. Row polymorphism can leave room for additional methods in the function’s type. When the object is returned, the two approaches may preserve different type information.\n\nMethod inputs and outputs also affect subtyping. A mutable stack that supports both insertion and removal cannot safely be treated as covariant: otherwise a function could put a dog into a stack whose owner expects cats.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "objects": "Code that needs one method can work with objects from unrelated classes, provided they supply that method with a compatible type.",
+        "methods": "An object’s public methods tell callers which operations they can request and what arguments and results each operation expects.",
+        "row polymorphism": "A function can require one method and still preserve information about an object’s extra methods when it returns the object.",
+        "subtyping": "An explicit coercion lets code see an object through a smaller interface. Methods outside that view remain hidden.",
+        "variance": "A stack that allows both insertion and removal needs special care. Treating a stack of cats as a stack of animals would let dogs in."
+      }
     },
     {
       "chapterTitle": "13. Classes",
@@ -297,7 +381,14 @@
       ],
       "aiNarrative": "A document-tree example shows how a class can reuse traversal: a parent visits child nodes while a subclass changes how selected nodes are handled.\n\nA call through self in the parent can reach an implementation overridden by the child. This is open recursion. Virtual methods leave an implementation for a subclass; private methods remain internal to the object. Leo White and Jason Hickey contributed to the chapter.\n\nThe graphics example combines movement and display through mixins. When multiple parents provide methods with the same name, inheritance order affects which definition is used; initialization is another part of the design.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "classes": "A class describes how to build objects. The document example puts a reusable way of visiting a tree into one class.",
+        "inheritance": "A subclass can reuse the walk through a document while changing the treatment of just a few kinds of nodes.",
+        "open recursion": "A parent’s traversal calls another method on the same object. That call can reach the subclass’s replacement method.",
+        "virtual methods": "A parent class can require an operation without defining it yet. A subclass supplies the missing behavior.",
+        "mixins": "The graphics example assembles movement and display from reusable groups of methods. If names clash, inheritance order matters."
+      }
     },
     {
       "chapterTitle": "14. Maps and Hash Tables",
@@ -319,7 +410,14 @@
       ],
       "aiNarrative": "A hash table can update a value in place when only the current result is needed. Keeping several references to the same mutable table does not preserve earlier snapshots.\n\nA persistent map creates new nodes along the updated path while sharing unchanged branches with the previous version. Its keys need an ordering, and a comparator witness helps the type system track that ordering.\n\nA hash table uses hashing and equality to find keys. Equal keys must have equal hash values, and collisions affect cost. The book measures repeated updates and workloads that retain snapshots; results depend on the data and test environment.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "maps": "Updating a persistent map creates a new version. Old and new versions can share all the branches the update leaves alone.",
+        "hash tables": "The hash value narrows the search before the actual keys are compared.",
+        "comparators": "A map relies on one ordering throughout. OCaml can track the chosen comparison in the map’s type.",
+        "equality": "The test for equal keys must agree with the way hash values are assigned.",
+        "benchmarking": "A test that keeps every snapshot measures a different workload from one that needs only the latest count."
+      }
     },
     {
       "chapterTitle": "15. Command-Line Parsing",
@@ -341,7 +439,14 @@
       ],
       "aiNarrative": "Start with a command that takes a filename. Where the argument goes, what type it should have and what help to offer the user can all live together in the parameter declaration. A parser can point out a bad argument before the real work begins.\n\nThe code declares the -s flag optional, although the accompanying prose later calls it required. Under the code’s declaration, the flag may be omitted; the two descriptions disagree.\n\nSubcommands can separate several jobs as the list of flags grows. Prompts and shell completion serve the person at the terminal. A script running overnight needs a useful error. The authors use MD5 to teach command design. The example gives no grounds for choosing it where collision resistance matters.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "command line": "A filename’s position, expected type and help text can all appear together in the command’s parameter declaration.",
+        "positional argument": "A parser can recognize the filename by where it appears, saving the caller from having to introduce it with a flag.",
+        "flag": "The code makes the -s switch optional, though the accompanying prose calls it required. A reader trying the example can omit it.",
+        "validation": "A useful parser catches a bad argument before work begins and tells even an unattended script’s operator what went wrong.",
+        "subcommand": "As options multiply, giving each job a name under one command helps users find the arguments that apply to it."
+      }
     },
     {
       "chapterTitle": "16. Concurrent Programming with Async",
@@ -363,7 +468,14 @@
       ],
       "aiNarrative": "An echo server writes received data back to its client. If the client sends quickly but reads slowly, pending output can accumulate. The book’s pushback example pauses further reading until writing has made progress.\n\nA Deferred represents a result that may become available later. Map transforms that result, bind connects subsequent asynchronous work, and an Ivar can receive a value once. A monitor provides a boundary for asynchronous exceptions.\n\nWhen an HTTP request races a timer, the timer winning does not automatically stop the request. The example sends a separate interrupt to clean up the connection. The book’s multicore discussion predates OCaml 5 and is version-specific.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Deferred": "A Deferred stands for a result that may arrive later. Other work can begin before that result is available.",
+        "event loop": "Async takes turns running tasks that are ready. A slow client needn’t keep every other connection waiting.",
+        "echo server": "The server sends each client’s data back. A client that reads slowly can leave a growing pile of replies waiting.",
+        "monitor": "A monitor gives exceptions from asynchronous tasks somewhere to go, even after the code that started those tasks has returned.",
+        "cancellation": "A timer can win the race while the request keeps running. Stopping the request takes a separate signal."
+      }
     },
     {
       "chapterTitle": "17. Testing",
@@ -385,7 +497,14 @@
       ],
       "aiNarrative": "The chapter compares inline tests, expect tests and property tests. Property tests generate many inputs and can find boundary cases that hand-written examples miss.\n\nOne proposed property says negating a nonzero integer always changes it. In the fixed-width arithmetic shown, the negative range contains one extra value: negating Int.min_value wraps back to itself. A nearby comparison in the prose has a typo; the printed bounds show the intended asymmetry.\n\nThe rate-limiter and echo-server examples also expose timing problems. A running process may not yet have a listening port. Waiting for readiness needs a deadline; the retry loop in the book does not include one.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "inline tests": "A small example sits beside the function it exercises, so readers can see the expected behavior while reading the definition.",
+        "expect tests": "The saved output doubles as a readable example. When the program prints something different, the test shows what changed.",
+        "property tests": "A claim about negating integers sounds convincing until a generated example reaches the smallest integer the machine can represent.",
+        "boundary values": "Here the negative range has an extra value. In the book’s arithmetic, negating the smallest integer yields that very same integer.",
+        "fuzzing": "Trying many varied inputs can reveal unexpected behavior in the program."
+      }
     },
     {
       "chapterTitle": "18. Handling JSON Data",
@@ -407,7 +526,14 @@
       ],
       "aiNarrative": "The authors parse GitHub organization data into a Yojson tree, then use combinators to extract nested fields. A value with an unexpected type can produce a conversion error.\n\nATD describes the expected data shape and generates OCaml types and converters. This keeps the schema in one place instead of repeating the same traversal throughout the program.\n\nYojson also supports extended tuple and variant notation, which is not necessarily standard JSON. The book separately claims all output is standard JSON, in conflict with those examples. Interchange requires checking the version and output settings.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "JSON": "Yojson can write tuples and variants in an extended notation. A reader expecting standard JSON may balk at that output.",
+        "Yojson": "The library turns the response about a GitHub organization into a tree whose fields the program can inspect.",
+        "combinators": "A series of small lookups can reach a deeply nested field. A surprise along the way can cause a conversion error.",
+        "ATD": "One description lists the expected fields and their types, giving both the reader and the writer a common plan.",
+        "code generation": "The ATD description supplies enough information to produce OCaml types and conversion functions, saving repeated walks through the same data."
+      }
     },
     {
       "chapterTitle": "19. Parsing with OCamllex and Menhir",
@@ -429,7 +555,14 @@
       ],
       "aiNarrative": "OCamllex recognizes characters as tokens, and Menhir checks how those tokens fit the grammar. A second comma in an array can be recognized by the lexer yet rejected by the parser.\n\nThe lexer generally chooses the longest match. Recursive grammar rules can describe nested arrays and sequences. Content inside a quoted string has a different lexical context from structural separators; error positions help locate failures.\n\nThe parser is a teaching example, not a complete JSON implementation. Unicode handling is unfinished, and its number rules accept .5 and 3., while strict JSON requires forms such as 0.5 and 3.0.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lexing": "The lexer groups characters into tokens. It can recognize both commas in an array even when only one belongs there.",
+        "parsing": "The parser checks how the tokens fit together. Two adjacent commas leave a gap where the grammar expects another value.",
+        "OCamllex": "The tool turns character patterns into a lexer. It generally takes the longest stretch of input that matches a rule.",
+        "Menhir": "Menhir turns grammar rules into a parser. Recursive rules let the parser recognize one array nested inside another.",
+        "error position": "A line number and offset take the reader straight to the troublesome token, such as that second comma in an array."
+      }
     },
     {
       "chapterTitle": "20. Data Serialization with S-Expressions",
@@ -451,7 +584,14 @@
       ],
       "aiNarrative": "S-expressions represent data with atoms and nested lists. Records, variants and lists can be converted to this form. PPX can generate much of the code for conversion to and from OCaml values.\n\nThe interval module checks endpoints through its constructor. If a generated reader rebuilds the internal representation directly, it can bypass that check and create a value that violates the interval invariant. Deserialization needs to respect the same constraint as ordinary construction.\n\nThe authors also discuss position-aware errors, optional fields, defaults and the opaque attribute. These choices affect how older data is read and whether it can make a round trip; the details depend on the converter and attributes used.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "S-expressions": "Atoms and lists nested inside other lists give records, variants and ordinary lists a common written form.",
+        "serialization": "Writing an OCaml record as structured text lets a later run of the program read the same information back.",
+        "PPX": "A type declaration can supply enough information for a PPX rewriter to generate conversions in both directions.",
+        "deserialization": "Older files may lack a field today’s reader expects. The converter’s rules for defaults determine what happens next.",
+        "invariants": "An interval needs its bounds checked even when it comes from a file. A generated reader can miss the constructor’s check."
+      }
     },
     {
       "chapterTitle": "21. The OCaml Platform",
@@ -473,7 +613,14 @@
       ],
       "aiNarrative": "Opam manages packages, while switches isolate compiler and dependency environments. Dune organizes builds for libraries, executables and tests. Package, library and module names are distinct; opam uses the package name for installation.\n\nA language server supplies type information to an editor. Metadata, continuous integration and lock files help reproduce dependencies, but the compiler version and target platform still matter.\n\nThe release procedure reflects the tools of the book’s period. Its git clean -dxf example deletes untracked files, including ignored files, so it is not a harmless routine step.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "opam": "Opam installs the package a project needs. Its name may differ from the library or module the programmer uses.",
+        "dune": "Dune reads the project description to work out how to build the libraries and programs and run their tests.",
+        "switch": "Each opam switch keeps its own compiler and packages, so two projects can use different versions on one computer.",
+        "language server": "The editor can ask a separate process for the type of an expression or the location of a definition.",
+        "lock file": "Recording the selected dependency versions helps someone else reproduce a build. The compiler and target platform still matter."
+      }
     },
     {
       "chapterTitle": "22. Foreign Function Interface",
@@ -495,7 +642,14 @@
       ],
       "aiNarrative": "Ctypes describes C arguments, return values, pointers and structures so OCaml can call an external library. The terminal example uses ncurses; its declarations must match the actual C headers and ABI.\n\nIf C keeps a pointer or callback for later use, the corresponding OCaml value must remain valid until its last use. Matching types alone does not settle ownership, layout or responsibility for release.\n\nDynamic binding looks up functions at runtime. Generated C stubs move part of that work into the build. Jeremy Yallop contributed to this chapter; compatibility with a particular local library needs separate verification.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Ctypes": "The ncurses example uses OCaml types to describe the arguments and results of functions in a C library.",
+        "C interface": "The terminal example depends on both languages agreeing on the calling conventions and data layouts described by the C library.",
+        "pointers": "A pointer names a location. If the library saves that address, the data there must remain available for later calls.",
+        "callbacks": "The direction of a call can reverse. C code can keep an OCaml function and call it when an event occurs.",
+        "lifetime": "Matching types settles only part of the agreement. Both sides need to know how long a value lives and who releases it."
+      }
     },
     {
       "chapterTitle": "23. Memory Representation of Values",
@@ -517,7 +671,14 @@
       ],
       "aiNarrative": "Integers, tuples and variants have distinct source-level types, and their runtime representations differ too. An integer can fit in a machine word as a tagged immediate; a tuple is reached through a pointer to a heap block.\n\nA block header records its size and tag. Fields in tuples and ordinary arrays may contain pointers to other blocks, while specialized float arrays store floating-point values directly. A variant’s representation also depends on whether it carries data; string layout has to account for length and padding.\n\nBigarray brings external memory into the discussion. Understanding these layouts helps reason about allocation costs, while forcing a conversion with Obj can bypass type checking. The book describes an OCaml 4.x-era implementation; details depend on version and platform.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "tagged values": "In the runtime described here, a small tag distinguishes integers stored directly in a machine word from pointers to other values.",
+        "heap blocks": "A tuple lives in a block reached through a pointer. A header records the block’s size and tag.",
+        "variant representation": "An empty constructor can fit in a single word. A constructor carrying data may need a separate block to hold it.",
+        "float arrays": "The specialized layout stores the numbers directly, side by side, saving a trip through a pointer for each element.",
+        "Bigarray": "An explicit layout makes it possible for OCaml and an external library to work with the same array in memory."
+      }
     },
     {
       "chapterTitle": "24. Understanding the Garbage Collector",
@@ -539,7 +700,14 @@
       ],
       "aiNarrative": "In the OCaml 4.x runtime described by the book, small new objects are often allocated in the minor heap. Values surviving a minor collection are promoted to the major heap, which is managed by a separate collection process.\n\nWhen a mutable field of an older object points to a young value, the write barrier helps record that cross-generation reference. A minor collection can then find values still reachable through older objects. In-place updates have costs too.\n\nMutable and immutable record timings depend on workload, object lifetime and runtime version, so one benchmark does not guarantee the same ordering elsewhere. Finalizer timing is unpredictable and does not replace timely resource cleanup.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "garbage collection": "The OCaml 4.x collector treats young and old objects differently, reclaiming space from short-lived values in frequent small collections.",
+        "minor heap": "Many small objects start here. Those still reachable at the next minor collection move to the major heap.",
+        "major heap": "Objects that survive a minor collection enter this longer-lived population, which the runtime examines on a separate schedule.",
+        "write barrier": "When an old record comes to point at a young value, the runtime notes the link for the next minor collection.",
+        "finalizers": "A finalizer may run long after the program finishes using a file. Relying on it can leave the file open indefinitely."
+      }
     },
     {
       "chapterTitle": "25. The Compiler Frontend",
@@ -561,7 +729,14 @@
       ],
       "aiNarrative": "A misspelled polymorphic-variant tag can initially look like another possible case to type inference. An error may surface only when the value reaches a narrower requirement. A nearby annotation can help locate the mismatch sooner.\n\nThe compiler parses source into a syntax tree; PPX may transform extension nodes before type checking. Typed syntax trees retain expression positions and types, which editor tools can use.\n\nModules can be compiled separately, but callers and implementations must agree on interfaces for their types to fit together. These implementation details reflect the compiler version described in the book.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "syntax tree": "Parsing turns nested source expressions into a tree, giving later compiler stages a structure they can visit and transform.",
+        "PPX": "A rewriter can replace an extension in the parsed tree with generated OCaml code before the compiler checks its types.",
+        "type inference": "A misspelled variant tag can look like a new case until a later use narrows the set of acceptable tags.",
+        "module interface": "A compiled interface tells other files which names and types a module offers, letting the compiler check callers separately.",
+        "typed tree": "An editor can look up the expression at the cursor because the compiler records both source positions and inferred types."
+      }
     },
     {
       "chapterTitle": "26. The Compiler Backend",
@@ -583,7 +758,14 @@
       ],
       "aiNarrative": "After type checking, the compiler passes through intermediate representations such as Lambda. A pattern match may become conditional tests or a jump, depending on its constructors and compiler; generated code or assembly shows the actual result.\n\nThe runtime interprets bytecode, while the native backend generates code for a target machine. The book also uses debugging and profiling tools to examine calls and costs, and shows the OCaml runtime embedded in a C program.\n\nOne benchmark table conflicts with its accompanying prose: the text calls a small ordinary variant fastest, while the lowest table time belongs to a large ordinary variant. Measurements also depend on workload and environment, so the example does not establish a general ranking.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lambda representation": "After type checking, Lambda expresses the program in simpler operations. A pattern match may turn into several conditional tests.",
+        "bytecode": "The compiler produces instructions for the OCaml interpreter, which carries them out when the program runs.",
+        "native code": "The native backend translates the program into instructions for a particular processor. Its choices depend on the target machine.",
+        "assembly": "The assembly listing shows how the compiler handled a particular match, down to the tests and jumps it actually emitted.",
+        "profiling": "Measuring time spent in individual calls helps locate expensive work. The ranking in one benchmark needn’t carry over to another program."
+      }
     }
   ]
 }

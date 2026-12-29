@@ -31,7 +31,12 @@
       ],
       "aiNarrative": "Weaver begins with three questions: Were the symbols received accurately? Did they convey the intended meaning? What effect did that meaning have? Even an answer of “I understand” can leave room for doubt.\n\nHe then introduces the source, transmitter, channel, receiver, and noise. Information concerns the possibilities from which a message is selected, not its importance. His estimate of roughly 50 percent redundancy in English is a historical estimate tied to the language statistics studied. In Weaver’s noisy-channel discussion, the received signal can leave uncertainty about the original message. That uncertainty is not new information about the message.\n\nFinally, Weaver imagines a semantic receiver and semantic noise. These are proposals for extending the model, not proof that Shannon’s engineering theory has solved meaning or human understanding.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "three levels": "Did the words arrive intact? Did the listener understand? Did anything change as a result? Weaver gives each question a place of its own.",
+        "uncertainty": "A message that was certain to arrive settles no question about what the sender would choose. An unexpected choice can settle a great deal.",
+        "meaning": "Weaver’s listener can repeat every word accurately and still misunderstand a sentence. A measure of information alone cannot settle what the speaker meant."
+      }
     },
     {
       "chapterTitle": "2. Shannon: Introduction",
@@ -51,7 +56,12 @@
       ],
       "aiNarrative": "A telegraph system must be ready before it knows which message will arrive. Shannon frames communication as reproducing a message selected from a set of possibilities, either exactly or approximately.\n\nA logarithm makes the scale of that set easier to work with. Adding a two-state device doubles the number of possible states but adds only one to their base-two logarithm.\n\nThe model separates source, transmitter, channel, receiver, and destination, with noise affecting the signal. Shannon first studies discrete systems, then continuous and mixed ones.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "message set": "The telegraph must be ready for any of the messages a sender might choose, long before anyone knows which one will arrive.",
+        "communication system": "Shannon follows a choice at the source through a transmitter, a channel subject to noise and a receiver to its destination.",
+        "logarithms": "An extra two-state device doubles the number of possibilities. On a base-two logarithmic scale that same change adds just one unit."
+      }
     },
     {
       "chapterTitle": "3. Part I: Discrete Noiseless Systems",
@@ -71,7 +81,12 @@
       ],
       "aiNarrative": "Telegraph dots, dashes, and spaces do not all take the same time. Some spaces cannot follow one another. Shannon counts allowable sequences and uses a state graph to describe those constraints.\n\nHis approximations to English start with random letters and add letter-pair, three-letter, and word statistics. The samples increasingly resemble English, though resemblance does not establish understanding. Entropy measures uncertainty in the source’s choices.\n\nFor four symbols with probabilities one-half, one-quarter, one-eighth, and one-eighth, a prefix code averages 7/4 bits per symbol. In the noiseless theorem H is entropy per source symbol and C is capacity per second. Approaching the limit generally requires longer coding delays. For example, assign 0, 10, 110 and 111 to the four symbols in that order. Short codes for common symbols and longer ones for rare symbols reduce the average length.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "source entropy": "A familiar pair of letters can make the next letter easier to guess. Entropy describes the average uncertainty left in such choices.",
+        "coding": "An agreed sequence of signals represents a message produced by the source.",
+        "states": "A state records just enough of the recent telegraph signal to say what may follow. Some kinds of space cannot come twice in succession."
+      }
     },
     {
       "chapterTitle": "4. Part II: The Discrete Channel with Noise",
@@ -91,7 +106,12 @@
       ],
       "aiNarrative": "Suppose a source sends 1,000 equally likely binary symbols per second, each independently flipped with probability one percent. The receiver does not know where errors occurred. Shannon calculates about 919 bits per second of information, rather than simply subtracting ten symbols.\n\nEquivocation measures what remains uncertain about the message after reception. A random-coding argument establishes that suitable codes exist under the stated conditions; it does not automatically provide a practical encoder.\n\nIn the seven-symbol example, each block has either no error or exactly one, with eight equally likely possibilities. Three check symbols identify a single error under that model, at a rate of 4/7 bits per channel symbol. It is not a promise to correct arbitrary errors.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "equivocation": "A signal has arrived, yet the receiver still may not know what was sent. Equivocation measures that remaining uncertainty on average.",
+        "mutual information": "Compare uncertainty about the message before and after receiving the signal. The average reduction is what the two have in common.",
+        "error correction": "Deliberate redundancy gives the receiver a chance to recognize errors introduced in transmission."
+      }
     },
     {
       "chapterTitle": "5. Part III: Continuous Information",
@@ -111,7 +131,12 @@
       ],
       "aiNarrative": "A person’s speech is not one fixed curve. Shannon describes an ensemble of possible waveforms with probabilities, then distinguishes stationarity from ergodicity.\n\nFor a band-limited signal, the sampling interval depends on bandwidth. When discussing a finite time interval, the book uses the qualification “substantially limited.” A nonzero signal cannot simply be assumed both strictly time-limited and strictly band-limited.\n\nContinuous entropy depends on coordinates and can be negative. Entropy power offers a way to compare distributions; it is not automatically the actual power. The results on filters and sums also depend on their assumptions.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "function ensembles": "A voice can trace many possible curves over time. Shannon considers the collection together with the probabilities of those different waveforms.",
+        "sampling": "Recording a waveform at regular instants gives a sequence of values. What that sequence can represent depends on the signal’s bandwidth.",
+        "differential entropy": "For a continuous variable the measure uses a probability density. Its value can change with the units of measurement and may even be negative."
+      }
     },
     {
       "chapterTitle": "6. Part IV: The Continuous Channel",
@@ -131,7 +156,12 @@
       ],
       "aiNarrative": "A continuous channel delivers a disturbed version of the transmitted waveform. Shannon first considers the relation between input and output generally, then studies independent additive noise.\n\nWith bandwidth W, average signal power limited to P, and independent white thermal noise of power N, the book gives C = W log₂(1 + P/N). The result belongs to that model; it is not a formula for every channel.\n\nFor other noise, Shannon gives bounds. A limit on instantaneous peak power calls for different bounds and asymptotic analysis. Approaching capacity also does not promise zero errors with a finite code length.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "bandwidth": "The range of frequencies available to a signal is one of the limits Shannon must specify before giving a channel rate.",
+        "noise power": "This figure describes the average strength of the disturbance. Shannon’s familiar example also makes particular assumptions about the kind of noise.",
+        "capacity": "The limiting rate for reliable transmission belongs to a specified channel model. Changing the power constraint can change the answer."
+      }
     },
     {
       "chapterTitle": "7. Part V: The Rate for a Continuous Source",
@@ -151,7 +181,12 @@
       ],
       "aiNarrative": "A continuous waveform can be specified to ever greater precision. Practical transmission usually tolerates some difference, so the question becomes which differences matter and how much information the desired quality requires.\n\nShannon considers mean-square error, frequency-weighted error, absolute error, and speech intelligibility. His distance function need not satisfy every requirement of a mathematical metric. The application determines which criterion is useful.\n\nHe seeks the least information rate among schemes meeting a fidelity requirement, then compares it with channel capacity. In the white-noise source example, the allowed mean-square error is a distortion allowance, not the channel noise power.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "fidelity": "Reproducing speech so the listener understands every word may call for a different standard from reproducing the shape of the sound wave.",
+        "distortion": "A reproduction can differ from its source in many ways. The chosen measure decides which differences count most heavily.",
+        "rate": "A stricter limit on acceptable distortion can raise the amount of information needed each second to reproduce a continuous source."
+      }
     },
     {
       "chapterTitle": "8. Appendix 1: Growth under Finite-State Constraints",
@@ -171,7 +206,12 @@
       ],
       "aiNarrative": "In a telegraph channel, a space cannot always follow another space. The appendix counts sequences of different lengths according to their ending state and writes a set of recurrences.\n\nShannon substitutes an asymptotic growth form into those recurrences. A determinant condition identifies the relevant growth factor.\n\nThe logarithm of that growth rate gives the capacity for the constrained channel. The result relies on the finite-state model and its allowed transitions.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "finite states": "In the telegraph example only a limited number of situations matter for the next choice, however long the message has been.",
+        "recurrence": "Counts of shorter signal sequences lead to counts of longer ones.",
+        "growth rate": "More time makes room for more possible messages. The chapter asks how quickly the count rises when the rules forbid some successions."
+      }
     },
     {
       "chapterTitle": "9. Appendix 2: Deriving the Entropy Expression",
@@ -191,7 +231,12 @@
       ],
       "aiNarrative": "A choice among three outcomes can be split into two stages: choose a branch, then make another choice only on one branch. The uncertainty of that second stage is weighted by the chance of reaching it.\n\nThe appendix first handles equally likely outcomes. It then divides rational probabilities into equally likely cases and weights each branch by the chance of reaching it.\n\nProbabilities that cannot be expressed as simple fractions can be approached by rational ones. Continuity carries the result to general probability distributions and leads to the entropy expression.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "equal choices": "With equally likely alternatives, a choice among many carries more uncertainty than a choice among just a few.",
+        "continuity": "If an outcome becomes a shade more likely, the measure of uncertainty should change smoothly too.",
+        "entropy": "The uncertainty of a second choice contributes in proportion to how often we reach that branch of the first choice."
+      }
     },
     {
       "chapterTitle": "10. Appendix 3: Theorems on Ergodic Sources",
@@ -211,7 +256,12 @@
       ],
       "aiNarrative": "Imagine following a very long path through a source’s states. Under the ergodic assumption, each transition occurs with a frequency close to its statistical probability, apart from a set of small probability.\n\nMultiplying transition probabilities and taking logarithms connects a long sequence’s probability to entropy per symbol. The appendix uses that connection to discuss typical sequence counts and approximations based on longer contexts.\n\nA mixed source can first select one of several ergodic components and then remain in that component. Their entropy rates may differ, so the whole mixture should not simply be treated as one homogeneous source.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "typical sequences": "A long record from an ergodic source is likely to belong to this group, though no individual record in it need be likely.",
+        "probability": "A particular long sequence may be exceedingly rare. Many such sequences with similar statistics can together account for nearly all the probability.",
+        "entropy rate": "This is the average uncertainty per new symbol over a long run. Different components of a mixed source can have different rates."
+      }
     },
     {
       "chapterTitle": "11. Appendix 4: Maximizing the Rate under Constraints",
@@ -231,7 +281,12 @@
       ],
       "aiNarrative": "A state graph tells us which transitions are allowed; it does not say how often each is chosen. Different probabilities on the same graph can produce different information rates.\n\nShannon uses the growth factor from the constrained channel to construct transition probabilities. He checks that they are nonnegative and sum to one for each state.\n\nSubstituting them into the entropy-rate expression gives the channel capacity. The example shows why coding must match the channel statistically as well as use its permitted symbols.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "transition probabilities": "A line on the graph tells us a move is allowed. The probability tells us how often to expect that move from this state.",
+        "entropy rate": "Two sources can use the same allowed moves yet carry different amounts of information per second because their choices have different probabilities.",
+        "capacity": "The channel’s rules set an upper limit on information per unit of time. The appendix relates that limit to how often allowed moves occur."
+      }
     },
     {
       "chapterTitle": "12. Appendix 5: Time-Invariant Operations",
@@ -251,7 +306,12 @@
       ],
       "aiNarrative": "Shift every possible input waveform in time before applying a device. If the result matches applying the device first and shifting afterward, the operation is time-invariant. A filter provides an example.\n\nThe appendix uses sets and probabilities to show that a stationary input ensemble produces a stationary output under such an operation. Its overall statistics do not change with a time shift.\n\nErgodicity asks more: under suitable conditions, a sufficiently long individual realization represents the ensemble’s statistics. The appendix shows that this property is preserved as well, while keeping it distinct from stationarity.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "stationarity": "A different starting time can give quite a different stretch of sound while leaving the statistical laws governing it unchanged.",
+        "ergodicity": "Under the book’s assumptions a long enough record of one signal can represent certain averages across the whole collection of possible signals.",
+        "time shift": "Delay the input to a filter or delay its output by the same interval. A time-invariant filter gives the same result either way."
+      }
     },
     {
       "chapterTitle": "13. Appendix 6: Entropy Power of a Sum",
@@ -271,7 +331,12 @@
       ],
       "aiNarrative": "Add two independent random signals and their resulting distribution is the convolution of the two distributions. Shannon asks how large or small the entropy power of the sum can be.\n\nThe appendix studies bounds under specified constraints and examines Gaussian distributions in the extremum conditions. Entropy power is defined by an equal-entropy Gaussian reference, so it is not simply the signal’s actual power.\n\nThe relationships depend on the assumptions, including independence. They should not be transferred unchanged to correlated signals.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "convolution": "Two independent signals can produce the same total in many ways. The distribution of their sum takes all those possibilities into account.",
+        "Gaussian distribution": "Shannon uses a Gaussian of equal entropy as a reference. This explains why the resulting entropy power can differ from actual signal power.",
+        "bounds": "Upper and lower limits describe how far the entropy power of a sum can range. Independence of the signals matters here."
+      }
     },
     {
       "chapterTitle": "14. Appendix 7: A General Information Rate",
@@ -291,7 +356,12 @@
       ],
       "aiNarrative": "Discrete and continuous models use sums and integrals in different forms. This appendix places input and output in one probability framework and begins with a finite partition.\n\nRefining the partition cannot decrease the approximation. Shannon defines the rate through the least upper bound of these approximations, including cases where a difference of separate entropies takes an indeterminate form. A finer partition preserves the distinctions of the coarser one while separating cases previously grouped together.\n\nFurther processing of the received signal cannot increase the information rate about the original input. The appendix also considers a dimension rate based on the number of functions needed to cover an ensemble within an allowed error.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "partitions": "Grouping possible values makes them easier to count. Finer groups keep the old distinctions and separate cases that previously fell together.",
+        "probability measure": "The same framework can describe an event involving a particular symbol or one involving a whole range of signal values.",
+        "processing": "Changing the form of a received signal can make it more useful to a reader. It cannot supply extra information about the original input."
+      }
     }
   ]
 }

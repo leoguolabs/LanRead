@@ -30,7 +30,12 @@
       ],
       "aiNarrative": "A solver can search for an answer, but it cannot decide what problem you meant to pose. The authors begin with least squares and linear programming, then place them inside the broader family of convex optimization.\n\nSome problems are not convex, while others need a change of formulation before their structure becomes visible. The authors want readers to recognize, formulate and solve convex models. Problem size, accuracy and implementation still affect the work involved.\n\nThe intended readers are scientists and engineers who use computational mathematics, with advanced calculus and linear algebra as background. The authors select a few algorithms to explain rather than attempting a complete survey.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "modeling": "A model names the quantities you can change, the result you want and the limits you have to respect.",
+        "convexity": "Pick any two feasible points in a convex set. You can draw a straight line segment between them without ever leaving the set.",
+        "applications": "Fitting a line to scattered observations and dividing a budget among projects both give the authors examples of choices subject to limits."
+      }
     },
     {
       "chapterTitle": "Chapter 1: What do you get to choose?",
@@ -52,7 +57,14 @@
       ],
       "aiNarrative": "Suppose you have a sum to invest. Set a limit on risk and divide the money among assets for the highest expected return. On a fresh sheet, enter a minimum acceptable expected return and try to make risk as small as possible. You still fill in the same boxes, the amount for each asset.\n\nNow fit a set of observations. If the error you fear is the biggest miss, give yourself one more box. Enter a number that no absolute error can exceed and drive it down as far as it will go. With affine residuals you have a linear program.\n\nGet a convex problem and a local optimum is good everywhere. Suppose you only got there by admitting choices that used to be off limits. The new optimum can still tell you something useful. Would the particular choice that attained it pass muster under the old rules?",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "decision variables": "The boxes for amounts invested in each asset stay the same even when the goal of the exercise changes.",
+        "objective": "One version of the model rewards a higher expected return. Another asks how low the risk can go.",
+        "constraints": "A cap on risk rules out some proposed investments. A minimum expected return could rule out a different group.",
+        "local optimum": "In a convex problem, a feasible point that beats or ties every nearby feasible choice also beats or ties every distant one.",
+        "convex relaxation": "Allowing extra choices can give a useful bound even if the winning choice breaks one of the original rules."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Draw the feasible choices",
@@ -74,7 +86,14 @@
       ],
       "aiNarrative": "Draw a square region and run a pencil between any two points in it. The stroke stays inside. Lift the sheet off the desk. The square is just as convex in three dimensions, but something curious has happened to its interior. A flat disk fits around the center. Even the tiniest ball sticks out.\n\nGive each coordinate a lower and an upper limit. In ten dimensions you can specify the unit cube with twenty inequalities. Decide to list its vertices instead and you’ll need 1,024 lines.\n\nOnce you can picture feasible choices you can try slipping a line between two regions, or tracing the edge of one. Where does using a little less of one resource force you to spend more of another? Mark the efficient choices and you can see a Pareto frontier taking shape.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "convex combination": "Put equal weight on two points and you get their midpoint. Other nonnegative weights adding to one give the rest of the segment.",
+        "relative interior": "A square lifted off the desk still has an interior within its own plane, even though no solid ball fits inside it.",
+        "convex cone": "You can stretch either of two vectors in the cone by a nonnegative factor and add the results without leaving the cone.",
+        "separating hyperplane": "A line separating two regions on paper plays the part a plane can play in three dimensions.",
+        "Pareto frontier": "On that edge of the picture you can use less of one resource only by spending more of another."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Recognize convex functions",
@@ -96,7 +115,14 @@
       ],
       "aiNarrative": "Pick two points on the graph of y = x² and stretch a thread between them. The curve bows below the thread. Now lay a ruler along the tangent at one end. Apart from the point of contact, the whole curve sits above the ruler.\n\nSwitch to y = x⁴. It looks almost flat near zero. The second derivative there is exactly zero, yet you can’t find even a short straight stretch on this convex curve. It’s strictly convex. Requiring the second derivative to be positive everywhere would ask for more than you need.\n\nMark the midpoint of the thread. Its height is the average of the two function values. Average the horizontal coordinates first and then evaluate the function, and you land on the curve beneath it. Keep track of which height is greater as you bring in more points and weights. That’s Jensen’s inequality.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "epigraph": "Shade the graph and everything above it. A convex function gives you a convex region of ink.",
+        "Hessian": "The table of second partial derivatives lets you ask how sharply a surface bends in any chosen direction.",
+        "Jensen’s inequality": "On a convex curve, the middle of the stretched thread sits at least as high as the curve beneath it.",
+        "conjugate function": "For each slope, take the line through the origin, subtract the function value at each point and take the supremum of the differences.",
+        "quasiconvexity": "For every threshold, the points where the function stays at or below it form a convex set."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Turn a real problem into a convex one",
@@ -118,7 +144,14 @@
       ],
       "aiNarrative": "Someone claims to know the infimum of 1/x on the positive real line. It’s zero. Ask for the winning value of x and you’ll be waiting a long time. However large a number comes back, double it and you’ve halved the score.\n\nTo minimize the volume of a cantilever, specify which dimensions can vary and how much stress and deflection you’ll allow. With dimensions multiplying and dividing one another it’s hard to spot convexity. In the book’s geometric program a change to logarithmic coordinates lets powers in a product turn into coefficients in a linear expression.\n\nBack at the investment desk there may be a whole frontier of efficient choices. Move along it toward a higher expected return and you accept more risk. Even if you compute every point perfectly, the curve can’t pick the tradeoff you’d be willing to live with.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "linear programming": "With affine residuals the model for minimizing the largest absolute error has a linear objective and linear constraints, allowing for constant terms.",
+        "second-order cone programming": "The model can limit a vector’s length by a quantity that depends linearly on the variables, with room for a constant term.",
+        "geometric programming": "In the cantilever example, taking logarithms turns powers in a product of dimensions into coefficients you can read off a sum.",
+        "semidefinite programming": "The variables appear in a matrix. Requiring that matrix to be positive semidefinite rules out some combinations of their values.",
+        "Pareto optimality": "Along the efficient frontier in the investment example, higher expected return comes at the cost of greater risk."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Look at the optimum from the other side",
@@ -140,7 +173,14 @@
       ],
       "aiNarrative": "You come up with a plan that works for $103. Somebody else says nobody can do it for less than $100. If they can prove that claim, you know you have at most $3 left to save. Neither of you has to know what the cheapest plan looks like.\n\nThe dual problem is a way to make the case for that $100. Write the inequality constraints as functions bounded above by zero. Multiply each by a nonnegative number and add the terms to the cost. For every feasible plan the bill can only fall or stay put. Take the infimum with those constraints lifted and you have a lower bound.\n\nThere’s a multiplier you can almost see in the book. Between blocks that haven’t touched, the contact force is zero. Only on contact can a force appear. That’s complementary slackness. To read a multiplier as a rate of savings when a constraint eases, you’ll also want to know whether the optimal value is differentiable there.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Lagrangian": "Add the constraints to the objective with a separate weight for each. In the chapter’s cost example, those weights help establish a lower bound.",
+        "weak duality": "A proven $100 floor on cost tells you that even a perfect plan can save at most $3 on a $103 proposal.",
+        "strong duality": "The best lower bound from the dual problem coincides with the lowest cost in the original problem.",
+        "KKT conditions": "Along with feasibility and stationarity, the conditions include the rule illustrated by the blocks. Where there’s a gap, there’s no contact force.",
+        "sensitivity": "How much cheaper might the best plan get if you eased one constraint just a little?"
+      }
     },
     {
       "chapterTitle": "Chapter 6: Decide how to measure a bad fit",
@@ -162,7 +202,14 @@
       ],
       "aiNarrative": "Forty-two points on the page, and two off in the distance manage to pull the least-squares line askew. An error ten times as big costs a hundred times as much when you square it. Even a crowd of points packed close together may struggle to hold the line in place.\n\nFit the same data with a different loss. Keep the quadratic penalty for small errors. Beyond a threshold, let the cost follow the tangent. Under this Huber loss the distant points still count, but moving them farther away no longer steepens the penalty. In this example the line swings back toward the crowd.\n\nSignal reconstruction balances noise reduction against preserving a real abrupt jump. In the book’s example, penalizing the sum of absolute neighboring differences preserves the step better than penalizing their squared differences. Excessive smoothing can still flatten gradual changes.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "least squares": "Squaring makes an error ten times as large count a hundred times as much. Two distant points can pull the fitted line sideways.",
+        "Huber loss": "Small errors still cost their squares up to a scale factor. Past a threshold the cost rises at a steady rate.",
+        "regularization": "A good fit may need very large coefficients. Charging a penalty for their size gives the model a reason to keep them smaller.",
+        "total variation": "A penalty on the sum of absolute changes between neighbors can quiet small fluctuations while preserving a sudden step.",
+        "robust approximation": "The question is how well a proposed fit would hold up if the figures you started with were a little off."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Infer from limited data",
@@ -184,7 +231,14 @@
       ],
       "aiNarrative": "Draw ten boxes for ten days. Circle the five days the first asset lost money in red. Circle the five losing days for the second in blue. Every blue circle might sit right on top of a red one. Or the blue ones could fill all the empty boxes. Both reports say half the days. How many days did both assets lose money? Anything from zero to five.\n\nThe book asks a further question. How often will the combined portfolio lose money? Put the probability of each pair of returns in a cell. You know the row and column totals but have room to move probability between cells. Sum the entries that mean a net loss. Use linear programming to minimize that sum, then maximize it, to see the range the data allow.\n\nSome data you can choose to collect next time. Picture a long, thin confidence ellipsoid and a handful of measurements still to spend. Do you want to cut the volume or shorten the longest axis? Your shopping list may depend on the answer.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "maximum likelihood": "Of the parameter values under consideration, which give the observations already in hand the highest likelihood?",
+        "maximum a posteriori": "The estimate favors the most probable parameter value, or the peak of the density, after combining prior information with the observations.",
+        "maximum entropy": "Among distributions satisfying the known constraints, choose the one that retains the most uncertainty.",
+        "detection errors": "Raising the alarm when nothing happened may have a very different cost from missing an event altogether.",
+        "experiment design": "With only a few measurements left, trying to shrink a confidence region and trying to shorten its longest axis may suggest different choices."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Solve geometric problems",
@@ -204,9 +258,16 @@
         "How could repeating a constraint shift the analytic center without moving a single edge?",
         "How does a correctly classified point still run up a bill in a soft-margin model?"
       ],
-      "aiNarrative": "For a bounded convex region with nonempty interior, the center of a largest inscribed disk is its Chebyshev center. Allow the shape to stretch differently in different directions and seek the largest-area inscribed ellipse: its center can differ. The book illustrates this with a single polygon.\n\nThe analytic center answers another question: among interior points, maximize the product of the inequalities’ slacks. Repeat one inequality and the feasible region stays the same, but its slack enters the product twice. The analytic center can therefore move.\n\nWith two clouds of samples, try sliding a ruler between them. How wide a clear strip can you make? A soft margin lets points stray into the strip at a price. A point can be on the correct side of the dividing line and still pay for coming too close.",
+      "aiNarrative": "Take a closed, bounded convex region in the plane with nonempty interior. The center of a largest disk it contains is a Chebyshev center. Allow the shape to stretch differently in different directions and seek the largest-area inscribed ellipse: its center can differ. The book illustrates this with a single polygon.\n\nThe analytic center answers another question: among interior points, maximize the product of the inequalities’ slacks. Repeat one inequality and the feasible region stays the same, but its slack enters the product twice. The analytic center can therefore move.\n\nWith two clouds of samples, try sliding a ruler between them. How wide a clear strip can you make? A soft margin lets points stray into the strip at a price. A point can be on the correct side of the dividing line and still pay for coming too close.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "projection": "Start with a point outside the region. Where in the region can you put a second point to make the distance smallest?",
+        "separating hyperplane": "Slide a ruler between two clouds of points. Its edge gives a dividing line, the flat boundary in this two-dimensional example.",
+        "Gram matrix": "Pick a row and a column. Their entry tells you the inner product of the two corresponding vectors.",
+        "inscribed ellipsoid": "A disk has to stay round. Letting it stretch into an ellipse can change where the largest one that fits has its center.",
+        "maximum-margin classification": "With two separable clouds of points, the aim is to leave the widest possible clear strip centered on the dividing line."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Walk downhill",
@@ -228,7 +289,14 @@
       ],
       "aiNarrative": "Follow the path with your finger. Left, right, left. Each step covers plenty of ground, but look how little progress you’ve made along the long axis of the ellipse. By the usual Euclidean measure of distance the negative gradient points straight down the steepest slope. Who says we have to measure distance that way?\n\nStretch one coordinate and redraw the contours. You can make the ellipses rounder. Newton’s method goes further. It uses the local slope and curvature to fit a temporary quadratic surface underfoot. When that surface has a unique minimum, the direction to it gives the next move.\n\nClose enough to the solution and under the book’s curvature assumptions, Newton’s method can hit its stride with quadratic convergence. Iteration count is only part of the cost: each step requires solving a linear system. Exploiting sparse structure can reduce work, though fill-in during factorization and the implementation affect the actual cost.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "line search": "A direction tells you which way to head downhill. The remaining question is how far to go before taking another look.",
+        "condition number": "The long, narrow ellipses on the page hint at the trouble caused by having very different scales in different directions.",
+        "gradient descent": "The steepest way downhill here keeps sending you across the narrow valley. Look how slowly you move along its length.",
+        "Newton’s method": "A quadratic surface fitted to the local slope and curvature gives a direction toward its minimum when that minimum is unique.",
+        "self-concordance": "The second derivative limits how rapidly curvature can change through the third derivative."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Move along the constraints",
@@ -250,7 +318,14 @@
       ],
       "aiNarrative": "The budget is fixed. An extra $10 for one project has to come out of the others. Leave the last box blank if you like and fill it with the budget minus the sum of everything else. You’ve saved one variable and perhaps tied together figures you used to be able to handle separately.\n\nAnother option is to keep the equality and put it into a KKT system with the conditions for the Newton step. Which route is cheaper? Take a look at the matrix. In a network each link touches just a few nodes. That’s a useful bit of sparsity to preserve.\n\nSuppose your first attempt comes up $10 short. Starting there, inside the objective’s domain, a full Newton step will close the gap in the linear equality. Half a step will put back $5. You’re now tracking a combined residual for feasibility and gradient balance. The objective can rise along the way.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "equality constraints": "The projects have a fixed total budget. Every extra $10 for one must come out of the others.",
+        "KKT system": "The chapter puts the budget equation and the conditions for the Newton step together, solving for the step and the associated multipliers.",
+        "feasible start": "If the first allocation already spends exactly the budget, later moves have to keep the sum unchanged.",
+        "residual": "An allocation $10 short leaves a visible mismatch between the two sides of the budget equation.",
+        "sparse matrix": "Each link touches only a few nodes. A table recording those connections can have whole stretches of zeros."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Search inside the boundary",
@@ -272,7 +347,14 @@
       ],
       "aiNarrative": "The objective pulls a particle downhill. The closer the particle gets to the boundary, the harder the boundary pushes back. The forces balance and it comes to rest. Turn up the pull of the objective a little and wait for it to settle again. These resting places trace the central path.\n\nIn the equations the push comes from a logarithmic barrier. The last resting place makes a useful starting point for the next search. Increase the parameter too slowly and you’ll be stopping all the time. Turn it up too fast and it may take a good many Newton steps just to find the next balance point.\n\nWith m ordinary inequalities and parameter t, exact centering under the book’s assumptions gives an upper bound of m/t on the gap to optimality. In a primal-dual iteration, either side may still be infeasible. Even a tiny surrogate gap needs to be read alongside the primal and dual residuals.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "logarithmic barrier": "The closer the moving point gets to the edge, the steeper the extra cost becomes. The boundary seems to push back.",
+        "central path": "Turn up the pull of the objective a little at a time. The successive points of balance trace this path.",
+        "phase I": "Before pursuing the original goal, a preliminary problem asks whether there’s a place to start strictly inside the inequality constraints.",
+        "duality gap": "For feasible choices on both sides, the difference between the primal cost and dual lower bound puts a ceiling on possible savings.",
+        "primal-dual method": "The method adjusts both the original variables and the multipliers. Even a small estimated gap leaves the question of feasibility open."
+      }
     },
     {
       "chapterTitle": "Appendix A: Mathematical tools",
@@ -292,7 +374,12 @@
       ],
       "aiNarrative": "The same error can be measured by adding absolute differences or by taking the largest one. The appendix compares norms and dual norms, then explains their shared convergence behavior in finite dimensions.\n\nOpen and closed sets, function domains and gradients give the analysis a common language. The log-determinant example works on positive-definite matrices, so the domain is part of the calculation.\n\nThe matrix review moves through eigenvalues, singular values and the pseudoinverse. The latter supplies a minimum-norm least-squares solution. Schur complements help with block matrices, subject to invertibility or the conditions for singular blocks.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "norms": "Add up the absolute errors or take just the biggest one. Both give a way to measure the size of an error vector.",
+        "derivatives": "For a sufficiently small shift in the input, the derivative gives a linear approximation to the resulting change in output.",
+        "matrices": "Once we choose coordinates, a table of numbers can represent a linear transformation."
+      }
     },
     {
       "chapterTitle": "Appendix B: Two quadratic functions",
@@ -312,7 +399,12 @@
       ],
       "aiNarrative": "A quadratic objective with a quadratic constraint need not form a convex problem. For the single-inequality problem studied here, the primal and dual optimal values nevertheless agree when a strictly feasible point exists.\n\nThe S-procedure examines an implication between two quadratic inequalities. It expresses the condition through a matrix and a nonnegative multiplier. The strict-feasibility assumption matters.\n\nOne example asks whether every point of one ellipsoid lies inside another. Under the stated conditions, a matrix test answers that question. The result relies on particular structure and does not automatically carry over to arbitrary numbers of quadratic constraints.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "quadratic constraint": "A single inequality can still contain squares and products of different variables. Its shape may take us outside the convex setting.",
+        "strong duality": "For the single quadratic inequality studied here, a strictly feasible point is enough to make the primal and dual optimal values agree.",
+        "ellipsoid containment": "The test has to cover every point of the smaller-looking shape. Checking where its center lies would leave the edges in doubt."
+      }
     },
     {
       "chapterTitle": "Appendix C: Numerical linear algebra",
@@ -332,7 +424,12 @@
       ],
       "aiNarrative": "Optimization algorithms often solve linear systems repeatedly. When the matrix stays the same and the right-hand side changes, a factorization can be reused instead of computed from scratch each time.\n\nStructure matters too. The book uses Cholesky factorization for positive-definite matrices. Even a sparse matrix can produce additional nonzero entries in its factors, and the ordering of variables affects that fill.\n\nOperation counts help compare how work grows with size, but caches and implementation affect actual time. The appendix focuses on direct methods and structure, leaving a full treatment of numerical stability, parallelism and iterative methods to other sources.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "matrix structure": "Symmetry, a narrow band of entries or long stretches of zeros can change how much work a calculation takes.",
+        "factorization reuse": "When only the right-hand side changes from one problem to the next, the work of factoring the coefficient matrix can carry over.",
+        "sparse fill": "Zeros in the original matrix may give way to nonzero entries in the factors. Even the order of the variables matters."
+      }
     }
   ]
 }

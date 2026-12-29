@@ -33,7 +33,14 @@
       ],
       "aiNarrative": "Lay two handwritten 2s on top of each other. How much of the ink lines up? Bishop shows a machine some labeled images, then slips it a fresh one. Recognizing the new handwriting is a test of generalization.\n\nTen noisy observations come from a sine curve. A ninth-degree polynomial passes through every point but oscillates between them; in this example a cubic follows the underlying curve more closely. Extra data, validation and a penalty on large coefficients can help. Even Bayesian predictions can go badly astray with a poor prior.\n\nSuppose you can decline to answer. What would a mistake cost compared with asking for a second look? Weight each loss by its probability to compare the choices. Entropy measures uncertainty about the answer, while KL divergence compares distributions.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "handwriting": "Two handwritten 2s can share very little ink. A recognizer earns its keep when a fresh writer hands it a third.",
+        "overfitting": "A curve can pass through every noisy observation and still swing wildly in between. It has learned those accidents too well.",
+        "Bayes' theorem": "The rule links what we believed about a class before seeing the image to what the image lets us say now.",
+        "expected loss": "A wrong digit may cost more than a second look. Weighting each possible cost by its probability lets us compare choices.",
+        "entropy": "The uncertainty in the answer depends on how evenly the possibilities share the probability. A foregone conclusion leaves none."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Probability Distributions",
@@ -55,7 +62,14 @@
       ],
       "aiNarrative": "Three heads in a row give a maximum-likelihood estimate of 100% heads. A beta prior offers a different starting point and is updated as evidence arrives; posterior variance decreases on average, though not necessarily after every individual observation.\n\nThe wind turns from 359° to 1°. How do we tell the model it has moved just two degrees? Put the directions on a circle. For other data the elliptical contours of a bivariate Gaussian may fit well, or the heavier tails of Student’s t may soften the influence of outliers.\n\nPlot how long Old Faithful erupts against the wait until its next eruption. Two clouds appear where one Gaussian would draw a single oval. A mixture can account for both. For histograms, kernel density estimates and nearest neighbors, the question becomes how large a neighborhood to examine.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Bernoulli": "For a single coin toss one number gives the chance of heads. Whatever probability remains belongs to tails.",
+        "conjugate prior": "A beta distribution for the chance of heads is still a beta distribution after three heads, with different parameters.",
+        "Gaussian": "In two dimensions the mean locates the center of the cloud and the covariance shapes and tilts its elliptical contours.",
+        "mixture model": "Old Faithful’s eruption and waiting times form two clouds. A weighted pair of distributions can give each cloud its own shape.",
+        "kernel density": "Picture a little hill over each observation. The width of those hills determines how smooth the combined density looks."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Linear Models for Regression",
@@ -77,7 +91,14 @@
       ],
       "aiNarrative": "Linear means linear in the adjustable parameters; a model can still bend as a function of its input. Basis functions supply those shapes, while least squares finds coefficients that fit the observations.\n\nBishop fits the same model to 100 simulated data sets. Picture all the curves on one page. How far is their average from the truth? That’s bias. How widely do they scatter around the average? That’s variance. Regularization can trade one against the other, but observation noise remains.\n\nBayesian regression carries uncertainty about parameters into a predictive distribution. But uncertainty bands depend on the model: some local basis functions become falsely confident far from the data. Evidence depends on the prior, and an independent test remains useful.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "basis functions": "The curve can bend even in a linear model. Its basic shapes can be curved while the adjustable coefficients just weight their contributions.",
+        "least squares": "Each miss counts by its square, so a prediction off by two contributes four times as much as one off by one.",
+        "bias and variance": "Across a hundred fitted curves, bias describes where their average misses the truth. Variance describes how far the curves scatter around that average.",
+        "predictive distribution": "A range of plausible parameter values contributes to the uncertainty in the next observation. Its width still depends on the model’s assumptions.",
+        "model evidence": "The model gets credit for how well it explains the observations across the parameter values favored by its prior."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Linear Models for Classification",
@@ -99,7 +120,14 @@
       ],
       "aiNarrative": "Drawing a line between two classes is a natural start. With several classes, independently trained boundaries can leave ambiguous regions; Fisher's method weighs separation between class means against spread within each class.\n\nAn early perceptron used a camera, with motors adjusting resistors that represented weights. Each mistake triggers an adjustment, though that change can introduce other mistakes rather than reduce the total. If a hyperplane separates the training examples, the updates are guaranteed to stop after finitely many steps. Without separation, that guarantee is lost.\n\nGenerative models ask how each class produces data. Logistic regression and softmax estimate class probabilities directly. On those same separable data, without regularization, scaling up a binary logistic classifier’s weights can improve the likelihood indefinitely without moving the boundary. For a Bayesian treatment the book approximates the posterior near a peak. What might that local view miss?",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "discriminant": "A score for each possible class lets a classifier pick a winner. A tie can put an input right on a boundary.",
+        "perceptron": "An early machine used motors to adjust resistors after a mistake. Correcting one classification could upset another.",
+        "logistic regression": "For a two-class decision, even a score ranging far above or below zero can become a probability between zero and one.",
+        "softmax": "This function turns competing class scores into a single set of probabilities. Raising one class’s share leaves less for the others.",
+        "Laplace approximation": "A bell-shaped curve describes the neighborhood of a peak. Other peaks and the shape of distant tails may escape that view."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Neural Networks",
@@ -121,7 +149,14 @@
       ],
       "aiNarrative": "Stop training just after backpropagation. Which weight has changed? So far, none. The forward pass turns layer upon layer of adjustable features into a prediction. Running the chain rule backwards tells us how sensitive the loss is to each weight. The optimizer still has to act on those gradients.\n\nA universal approximation theorem can tell us suitable weights exist under certain conditions. How do we find ones that generalize? Weight decay discourages large weights, and early stopping watches validation error. To recognize a digit after it shifts, we might transform training images or share weights across locations in a convolutional network.\n\nBishop's robot arm can reach one position with its elbow up or down. Averaging the two joint configurations need not reach the target at all. A mixture density network preserves multiple possible answers; Bayesian approximations also consider uncertainty in the weights.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "hidden units": "These units lie between image and answer. Each layer can build new features out of what the preceding layer detected.",
+        "backpropagation": "The backward pass reports how sensitive the loss is to each weight. The weights themselves still await an update.",
+        "gradient": "Each entry says how loss responds to a small change in one parameter. Together they indicate the direction of steepest increase.",
+        "regularization": "Weight decay discourages very large weights. Early stopping watches for the point when fitting the training data better stops helping on fresh examples.",
+        "mixture density network": "A robot arm may reach the same spot elbow up or elbow down. Keeping both possibilities avoids proposing a useless average pose."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Kernel Methods",
@@ -143,7 +178,14 @@
       ],
       "aiNarrative": "Some predictors must return to training examples when a new case arrives. A kernel encodes similarity as an inner product; its Gram matrix must be positive semidefinite for every finite sample, a different requirement from having only positive entries.\n\nImagine ten observed points. To predict a height between two of them, how far away should we look for help? Radial basis functions and kernel regression give nearby observations a say. Narrow the bandwidth too far and a curve may trace every wiggle of the noise.\n\nA Gaussian process describes a distribution over functions. Its kernel specifies how values at different inputs vary together, producing a predictive mean and variance after observing data. The predictive variance depends on the chosen kernel and the assumptions about observation noise, and exact computation becomes costly as data grow.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "kernel": "The model measures similarity through an inner product in a feature space. Its choice of features affects which observations resemble one another.",
+        "Gram matrix": "This square table has one kernel value for each pair of samples. The diagonal compares each sample with itself.",
+        "radial basis": "Two points equally far from the center get the same response, even if they lie on opposite sides of it.",
+        "Gaussian process": "Think of a distribution over curves. Pick any finite set of positions, and the possible heights there have a joint Gaussian distribution.",
+        "predictive variance": "How uncertain is the height of the curve between measurements? The answer reflects assumptions about similarity between inputs and noise in observations."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Sparse Kernel Machines",
@@ -165,7 +207,14 @@
       ],
       "aiNarrative": "Imagine widening a street between two groups of points until its curbs touch the nearest ones. In the hard-margin case these points can pin down the boundary. With a soft margin a point can stand in the street, even cross the center line, for a penalty. It too can be a support vector.\n\nTraining considers every case. Only at prediction time can we get by with the support vectors. A kernel determines the feature space for the boundary. Regression draws a tube around a curve and charges no loss for errors inside it. In classification the raw score still needs calibration before we can read it as a probability.\n\nA relevance vector machine gives individual weights their own precision parameters and can prune many basis functions. Sparsity is useful, but Bishop also shows how predictions may become too confident away from the data.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "margin": "Think of a clear street between two groups of points. In the hard-margin picture its nearest neighbors determine how wide it can be.",
+        "support vectors": "These training cases still matter when a new case arrives. In the street picture they can touch the curb or stand inside it.",
+        "soft margin": "A point may fall inside the street or even cross the center line. The model counts a penalty for the intrusion.",
+        "relevance vector machine": "Under this Bayesian model each weight has its own measure of precision. Many of the corresponding basis functions can drop out.",
+        "sparsity": "Many weights end up at zero. The model may need only a few training examples for prediction even though learning involved them all."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Graphical Models",
@@ -187,7 +236,14 @@
       ],
       "aiNarrative": "Cover the fuel gauge. A flat battery tells you nothing about the fuel level in Bishop’s model. Uncover the gauge and it reads empty. That reading pushes up the probability of an empty tank. Now learn that the battery is flat and the probability drops again. One cause helps explain away the other.\n\nDraw arrows from the tank and the battery to their common effect. The missing link between the causes matters as much as the arrows. A directed acyclic graph factors the joint distribution into local conditional distributions. In an undirected graph, potentials describe which combinations go well together.\n\nOn trees, messages reuse local calculations instead of enumerating every combination. Marginal probabilities and the most probable joint configuration answer different questions. On graphs with loops, approximate message passing need not converge.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "directed graph": "Arrows run from both battery and fuel tank to the gauge. The graph records which variables enter each local probability.",
+        "conditional independence": "Knowing some variables can leave two others with nothing further to tell us about each other. Which evidence is visible matters.",
+        "explaining away": "With the gauge at empty, the chance of an empty tank is about 25.7% in the example. A flat battery can explain that reading too. Confirm it and the chance falls to 11.1%.",
+        "factor graph": "Variables and the factors relating them have different symbols. A line tells you which variable appears in which factor.",
+        "message passing": "On a tree, neighbors exchange results of local calculations so that evidence from distant branches can count in a single estimate."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Mixture Models and EM",
@@ -209,7 +265,14 @@
       ],
       "aiNarrative": "Each eruption of Old Faithful supplies a data point. K-means assigns it to the nearest center, then moves each center to the mean of its group. The starting positions, units and outliers can change the outcome. The same idea can reduce an image’s palette by replacing its colors with a few representative colors. Two pixels can be neighbors in color even at opposite ends of the picture.\n\nBack at the geyser, a point between two clusters takes on a blend of colors. In a Gaussian mixture each shade reflects a component’s posterior probability of having generated that point. The E step calculates these responsibilities. The M step uses them as weights to update means, covariances and mixing proportions.\n\nUnder the usual conditions exact EM does not decrease likelihood, yet it can stop at a local solution, and a collapsed Gaussian can create a singularity. A lower-bound argument explains the updates and connects them to missing-data models.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "K-means": "Each eruption goes with the nearest center. Moving the centers to their groups’ averages can change which eruptions belong together.",
+        "Gaussian mixture": "Several bell-shaped components can share the work of describing Old Faithful’s readings. An eruption between clusters can fit both.",
+        "latent variable": "The eruption time and the wait are visible. Which component of the model gave rise to that pair remains hidden.",
+        "responsibility": "A point between two clusters gets a blended color. The proportions show how likely each component was to have generated it.",
+        "EM": "The two steps alternate between estimating how much each point belongs to each group and revising the groups in light of those estimates."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Approximate Inference",
@@ -231,7 +294,14 @@
       ],
       "aiNarrative": "Two clouds of geyser readings, six starting components. How many will survive? Integrating the exact posterior is hard. Variational inference picks a manageable family of approximations and raises a lower bound on the log evidence. No amount of optimization will produce a shape outside that family.\n\nMean-field factors can break correlations and make a distribution look too narrow. Call the posterior p and its approximation q. Minimize KL(q‖p) and q may settle on one peak. Reverse the arguments and q may cover both peaks yet put too much probability in the valley between.\n\nAt Old Faithful, two of the six components do most of the work under one prior. Others survive a change of prior. Expectation propagation takes out one approximate factor at a time and refits it by matching moments in the presence of the others. The replacements need never settle down.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "variational inference": "A simpler family stands in for a difficult posterior distribution. Even a perfect fit within that family may miss the true shape.",
+        "evidence lower bound": "The bound gives a quantity one can improve while the log evidence itself remains hard to calculate.",
+        "KL divergence": "The order of comparison matters. A simple curve may favor one peak in one direction and stretch across two in the other.",
+        "mean field": "Treating parts of a joint distribution as independent can hide correlations and make the result look more certain than it is.",
+        "expectation propagation": "One approximate factor at a time gets reconsidered in the company of the others. Repeated replacements needn’t settle on a final answer."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Sampling Methods",
@@ -253,7 +323,14 @@
       ],
       "aiNarrative": "The same number appears several times in a Metropolis chain. A copying error? When the chain rejects a proposed move, its old position counts again. Keep those repeats when estimating an expectation by a sample average. But a stable average from ten thousand steps in one small neighborhood can be terribly misleading.\n\nRejection sampling proposes candidates and filters them; in high dimensions the acceptance rate can collapse. Importance sampling keeps weighted candidates, but can fail quietly when its proposal rarely reaches regions that matter.\n\nGibbs sampling redraws each variable from its conditional distribution given the others. Strong correlations can make progress painfully slow. Hamiltonian Monte Carlo uses gradients and auxiliary momentum for longer moves, then an acceptance step corrects for numerical integration error. Can the chain reach all the important regions, and how long does it take?",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Monte Carlo": "A sample average can stand in for an expectation. Even a steady average means little if the samples all come from one small neighborhood.",
+        "importance sampling": "Samples drawn from an easier distribution get different weights. Important regions that rarely get sampled can make the result unreliable.",
+        "Markov chain": "Given the current state, older steps add nothing to the next transition probabilities. A rejected move can leave the same state on the page twice.",
+        "Gibbs sampling": "The current values of the other variables set the distribution for the one being redrawn. Strong correlations can slow the journey.",
+        "Hamiltonian dynamics": "The analogy with moving bodies gives samples a position and momentum, letting a proposed move travel farther."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Continuous Latent Variables",
@@ -275,7 +352,14 @@
       ],
       "aiNarrative": "Move and rotate one handwritten digit on a large canvas. Each image has ten thousand pixels, yet this constructed example varies only in position and angle. It is a vivid reason to look for hidden lower-dimensional structure.\n\nKeep one axis. Which direction spreads the projected points farthest apart? Ordinary PCA’s answer also minimizes squared reconstruction error. Bishop pictures EM for probabilistic PCA as a rod attached to the points by springs. The E step slides the attachments along the rod. The M step moves the rod itself.\n\nProbabilistic PCA describes how a few latent coordinates plus noise could generate the data. Kernel PCA can reveal nonlinear structure, though a projection may have no exact counterpart in the original space. Now imagine two voices mixed on two microphones. Independent component analysis makes a stronger demand on the sources than zero correlation.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "principal components": "Picture projecting a cloud onto one line. The first principal direction gives the greatest spread of shadows along that line.",
+        "reconstruction error": "After keeping just a few coordinates, how far do the reconstructed points lie from the originals? Ordinary PCA measures those misses by their squares.",
+        "probabilistic PCA": "A few hidden coordinates plus noise can account for a large observation. Bishop pictures the fit as a rod held to points by springs.",
+        "kernel PCA": "Principal directions in the kernel’s feature space can pick out a curved pattern that a straight axis in the original space would miss.",
+        "independent components": "Two microphones each pick up both voices. Treating the sources as independent asks more of them than simply having zero correlation."
+      }
     },
     {
       "chapterTitle": "Chapter 13: Sequential Data",
@@ -297,7 +381,14 @@
       ],
       "aiNarrative": "Trace a 2 backwards from the last stroke. The finished image might look just the same to a classifier that sees only the completed picture. But the pen positions, like speech or rainfall, come in sequence. Bishop’s hidden Markov model lets an evolving hidden state generate each observation. It can tolerate variations in writing speed. Reversing the order is another matter.\n\nForward and backward messages efficiently calculate state probabilities using the sequence. The Viterbi algorithm answers a different question: which complete path is most probable? Picking the strongest state at each instant can produce a forbidden transition.\n\nAveraging noisy readings may help, but if the object keeps moving, which instant does the average describe? In a linear Gaussian model a Kalman filter predicts, then corrects with each measurement. Smoothing can use readings that had yet to arrive at the time. Particle filters use weighted samples for more general models.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Markov chain": "Each state sets the chances of the next. That makes the order of pen positions matter even when two finished digits look identical.",
+        "hidden Markov model": "The pen leaves a visible trail. An unobserved sequence of states can account for the strokes even when writers move at different speeds.",
+        "forward-backward": "To estimate the state halfway through a sequence, readings that come later can help as much as those already seen.",
+        "Kalman filter": "In a linear Gaussian model the filter predicts where a moving object will be and revises the estimate as each measurement arrives.",
+        "particle filter": "A collection of possible states moves along with the object. Their changing weights reflect how well they fit the incoming observations."
+      }
     },
     {
       "chapterTitle": "Chapter 14: Combining Models",
@@ -319,7 +410,14 @@
       ],
       "aiNarrative": "How do you get a second opinion from a single training set? Bagging draws from it with replacement. Some examples turn up several times, others never. A decision tree can change its first question after a small change in data. That instability can help here, provided the trees make different mistakes.\n\nAdaBoost gives misclassified examples more weight in the next round, then combines the votes. But suppose the answer key is wrong. Exponential loss can keep drawing attention to a mislabeled point or an outlier.\n\nWhich model should we trust for the whole data set? Which expert should we trust for this input? Bayesian model averaging addresses the first question. A mixture of experts learns a gate that varies the weights with each input. Even if some separate updates are convex problems, fitting the whole mixture can still lead to local solutions.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "model averaging": "Several models get a vote in the final prediction. In Bayesian averaging their weights reflect how the models account for the data as a whole.",
+        "bagging": "Sampling with replacement gives each tree a different training set. Combining their answers helps most when the trees make different mistakes.",
+        "boosting": "AdaBoost gives mistakes extra weight in the next round. A mislabeled example can keep directing attention to the wrong problem.",
+        "decision tree": "Every answer sends a case down another branch toward a prediction. A small change in the data can change the very first question.",
+        "mixture of experts": "The gate varies the weight of each specialist from case to case. A new input can change whose judgment counts most."
+      }
     },
     {
       "chapterTitle": "Appendix A: Data Sets",
@@ -339,7 +437,12 @@
       ],
       "aiNarrative": "Handwritten digits and synthetic oil-flow measurements provide examples for testing pattern-recognition models. Their provenance and the period in which they were collected matter when interpreting results.\n\nThe Old Faithful observations pair the duration of an eruption with the waiting time until the next one. A model can look for a relationship between these two quantities without presuming every eruption behaves identically.\n\nThe appendix also includes synthetic sine and mixture-classification examples. Their generating distributions are specified, unlike those of most observed datasets. Historical error rates in the book are not current benchmarks.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "handwritten digits": "Each labeled image pairs an array of pixels with the digit it represents. Recognition scores belong to the particular data and period tested.",
+        "Old Faithful": "Each row records how long the geyser erupted and how long people waited for the next eruption. Plotting the pair reveals two clouds.",
+        "synthetic data": "With simulated oil flows and sine curves Bishop knows how the observations arose. That gives them a check rarely available for field data."
+      }
     },
     {
       "chapterTitle": "Appendix B: Probability Distributions",
@@ -359,7 +462,12 @@
       ],
       "aiNarrative": "A Bernoulli distribution describes a binary outcome. The appendix also collects reference properties for related distributions, including the beta and binomial families.\n\nGaussian, gamma and Dirichlet distributions appear alongside the Student-t, von Mises and Wishart families. Each has parameters and an appropriate domain; a formula is meaningful only under its stated conditions.\n\nThe Student-t example illustrates why those conditions matter: the existence of its mean and variance depends on its parameters. The collection is a reference for choosing and checking models, not evidence that every dataset follows one of these distributions.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Bernoulli": "For one trial with two possible outcomes, specifying the probability of success fixes the chance of failure too.",
+        "Gaussian": "Its mean locates the center and its variance describes the spread in one dimension. In several dimensions covariance also captures how coordinates vary together.",
+        "Student-t": "Heavy tails give distant observations more room than a Gaussian does. Whether a mean or variance exists depends on the degrees of freedom."
+      }
     },
     {
       "chapterTitle": "Appendix C: Matrix Properties",
@@ -379,7 +487,12 @@
       ],
       "aiNarrative": "Matrix identities help express transformations and simplify calculations; matrix derivatives connect those expressions to optimization. The appendix collects these tools as a reference.\n\nEigendecomposition is especially useful for real symmetric matrices, whose eigenvalues can be used to characterize definiteness. Such conclusions need the stated matrix conditions; properties of symmetric matrices do not automatically apply to every square matrix.\n\nOrthogonal transformations preserve inner products. Their determinants can be +1 or −1, so reflection is possible as well as rotation. In particular, matrix rank cannot generally be read as the number of nonzero eigenvalues without further assumptions.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "matrix identities": "These equalities let one expression stand in for another. A convenient rewrite may depend on symmetry or other stated conditions.",
+        "eigenvalues": "Along an eigenvector the transformation acts by a single scale factor. For a real symmetric matrix the signs of these factors tell us about definiteness.",
+        "orthogonal matrices": "The columns have unit length and stand perpendicular to one another. The transformation preserves lengths and angles even when it includes a reflection."
+      }
     },
     {
       "chapterTitle": "Appendix D: Calculus of Variations",
@@ -399,7 +512,12 @@
       ],
       "aiNarrative": "For example, a real-valued function of one real variable takes a number as input. A functional takes an entire function and returns a number. The length of a plane curve is one example; the entropy of a probability density is another.\n\nBishop asks what happens when a curve is perturbed slightly. If its endpoints are fixed, the perturbation vanishes at the boundary. Integration by parts then gives the Euler–Lagrange condition for a stationary function.\n\nFor an integrand made from the square of a function and the square of its derivative, the book obtains a differential equation equating the function to its second derivative. Boundary conditions are still needed to solve it. Optimizing a probability density also requires normalization. A clarification: stationarity identifies candidates and alone does not guarantee a maximum or minimum.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "functional": "A whole curve goes in and one number comes out. Measuring the length of a path is a familiar example.",
+        "perturbation": "A slight change to the shape of a curve lets its length vary. Fixed endpoints must stay where they are.",
+        "stationarity": "At a stationary curve every allowed disturbance has zero first-order effect. More is needed to call the curve a minimum or maximum."
+      }
     },
     {
       "chapterTitle": "Appendix E: Lagrange Multipliers",
@@ -419,7 +537,12 @@
       ],
       "aiNarrative": "How can you maximize an objective while staying on a constraint? Bishop begins with the geometry. Under suitable regularity conditions, the gradient of the objective at a constrained stationary point relates to the normal of the constraint surface. A Lagrange multiplier brings the objective and constraint together to find candidates.\n\nThe book gives a two-variable example. Keep their sum equal to one, and maximize one minus the sum of their squares. The maximum occurs when each variable is one half. The example puts the constrained stationary point in a concrete place.\n\nAn inequality constraint is active when equality holds and inactive when it has slack. Complementarity requires an inactive constraint’s multiplier to be zero. A clarification: KKT necessity needs an appropriate constraint qualification. An active constraint can have a zero multiplier, and satisfying KKT conditions alone does not guarantee a global optimum.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "equality constraints": "In Bishop’s example the two numbers must add up to one. Every permitted pair lies on that same line.",
+        "Lagrange multiplier": "The coefficient gives the constraint a place in the objective calculation. Its value is one more unknown at a candidate solution.",
+        "KKT conditions": "Under suitable assumptions an optimum must pass these checks. Passing them alone doesn’t establish that no better solution exists."
+      }
     }
   ]
 }

@@ -28,9 +28,15 @@
         "counting blinks takes time.",
         "Morse code combines short and long signals with pauses."
       ],
-      "aiNarrative": "A friend waves a flashlight in the opposite window, tracing circles and strokes in the dark. You try to assemble them into letters. It is harder than either of you expected.\n\nCounting blinks for each letter works, but even a short greeting demands many presses. Morse code offers shorter patterns of long and short signals, with pauses to distinguish the parts. Frequently used letters tend to get the shorter patterns. For example, E takes one short signal, while Z takes two long signals followed by two short ones. Knowing the code turns those flashes into letters.\n\nPetzold then looks at speech, writing and Braille as different ways to convey information. Before the flashlight can say anything, both friends need to agree on how to read it.",
+      "aiNarrative": "A friend waves a flashlight in the opposite window, tracing circles and strokes in the dark. You try to assemble them into letters. It is harder than either of you expected.\n\nCounting blinks for each letter works, but even a short greeting demands many presses. Morse code offers shorter patterns of long and short signals, with pauses to distinguish the parts. Frequently used letters tend to get the shorter patterns. For example, E takes one short signal, while Z takes two long signals followed by two short ones.\n\nPetzold then looks at speech, writing and Braille as different ways to convey information. Before the flashlight can say anything, both friends need to agree on how to read it.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "flashlights": "The friends can barely read letters traced in the air. Turning the lights on and off gives them a simpler way to talk across the street.",
+        "Morse code": "Short and long flashes stand for dots and dashes. E takes a single short flash, while Z takes four flashes in all.",
+        "timing": "A pause can tell the friend at the other window whether to keep listening for another part of the letter or start a new one.",
+        "shared conventions": "Even the darkness has a meaning once both friends agree how much of it separates two words."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Codes and Combinations",
@@ -51,7 +57,13 @@
       ],
       "aiNarrative": "Sending is easy when you know the letter and can look up its code. Receiving reverses the problem: a sequence arrives, and the letter has to be found.\n\nPetzold rearranges the choices into a branching tree. Take one branch for a dot and the other for a dash; each new signal doubles the number of possible paths. Three positions give eight patterns, four give sixteen. Each dot or dash rules out some candidates. The tree lets the receiver follow the message as it arrives instead of searching the whole alphabet afterward.\n\nThat count concerns patterns of a fixed length. Morse letters have different lengths, so the receiver still needs the pauses to know when a letter has ended and a new walk through the tree can begin.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "decoding tree": "The friend receiving the message starts at the top and follows a branch for each dot or dash until a pause completes the letter.",
+        "binary choices": "Each signal offers just two paths through the drawing, one for a dot and the other for a dash.",
+        "combinations": "Three signals can take eight different forms. Since actual letters vary in length, the receiver also listens for pauses.",
+        "powers of two": "Each extra signal doubles the possible paths. Three positions give eight, four give sixteen."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Braille and Binary Codes",
@@ -70,9 +82,15 @@
         "symbols can take different roles in context.",
         "indicators can change how following symbols are read."
       ],
-      "aiNarrative": "Louis Braille encountered raised-dot writing and adapted the idea into a system that could be read and written by touch. Petzold asks us to examine one small cell, two positions across and three down.\n\nEach position can be raised or flat, giving sixty-four combinations. Those patterns must do a lot of work. In the English Braille system described in the book, an indicator can tell the reader to interpret following symbols as numbers; another signals a capital letter. A number sign changes how the following symbols are read, while a capital sign applies to the next letter. The preceding indicator is part of the interpretation.\n\nThe historical account and conventions belong to the system the author describes. Watch how context makes a limited set of patterns more useful without requiring a new pattern for every possible meaning.",
+      "aiNarrative": "Louis Braille encountered raised-dot writing and adapted the idea into a system that could be read and written by touch. Petzold asks us to examine one small cell, two positions across and three down.\n\nEach position can be raised or flat, giving sixty-four combinations. Those patterns must do a lot of work. In the English Braille system Petzold describes, a number sign tells you to read the following symbols as numbers. A single capital sign applies to the next letter. To read a pattern of dots, you may need to know what came before it.\n\nThe historical account and conventions belong to the system the author describes. Watch how context makes a limited set of patterns more useful without requiring a new pattern for every possible meaning.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Braille cell": "A cell has two columns of three positions. Each position can lie flat or carry a raised dot.",
+        "touch": "Fingertips recognize letters by feeling where the raised dots fall.",
+        "combinations": "Six places with two possibilities each give sixty-four patterns, including the one with no raised dots.",
+        "number indicator": "In the English Braille system Petzold describes, an earlier sign can tell the reader to take familiar patterns as numbers."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Anatomy of a Flashlight",
@@ -94,7 +112,14 @@
       ],
       "aiNarrative": "A flashlight brings together batteries, a bulb, wires and a switch. Break the path at any point and the bulb goes out. Close it and the battery's chemical reactions can drive charge around the circuit.\n\nVoltage, current and resistance have a calculable relationship: I = V / R. With resistance fixed, increasing voltage increases current; with voltage fixed, increasing resistance reduces it. A filament’s resistance changes as it heats, so a cold measurement does not describe the glowing bulb. Petzold also uses voltage and current to explain the power the bulb consumes.\n\nThe humble switch has an important role. It has two useful states, open and closed. Earlier, two kinds of signal helped friends communicate; here is an electrical device whose two states can be put to work.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "circuit": "The bulb goes out when the path breaks. A closed path lets charge flow all the way around the flashlight circuit.",
+        "battery": "It maintains a difference in electric potential between its terminals.",
+        "current": "An electric current is the directed flow of charge along a path.",
+        "resistance": "A filament’s opposition to current changes as it heats. A measurement made with the bulb cold tells only part of the story.",
+        "switch": "The switch opens or closes the path through the flashlight. Its two states give Petzold another way to picture a choice between two possibilities."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Seeing Around Corners",
@@ -116,7 +141,14 @@
       ],
       "aiNarrative": "The new best friend lives next door, but both bedroom windows face the same way. No amount of pointing a flashlight straight ahead will reach the other room. Put the switch at one end, the bulb at the other, and connect them with wire.\n\nGive each friend a circuit and both can send. The author then shows how the circuits can share part of their connection and discusses the historical use of the earth as part of a return path, including the resistance of soil and electrodes. Current still needs a complete path. Using the earth for the return does not mean the signal can travel through one wire without a return route.\n\nWire has resistance too. Stretch it far enough and the current becomes too small to light the bulb properly. Telegraph builders faced a similar problem: once a signal grows weak, who will pass it along?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "wires": "With both bedroom windows facing the same way, a wire lets one friend work a switch and the other see a light.",
+        "common connection": "Once both friends have a way to send, Petzold shows how their two circuits can share part of the return route.",
+        "ground": "Some early telegraphs used the earth for part of the route back. The current still needed a complete path.",
+        "resistance": "For wires of the same material and thickness, resistance increases with length.",
+        "distance": "As the wire grows longer, its resistance can leave too little current to light the distant bulb properly."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Telegraphs and Relays",
@@ -135,9 +167,15 @@
         "Operators distinguish Morse signals by timing.",
         "A relay uses one circuit to switch another."
       ],
-      "aiNarrative": "At a telegraph station between distant cities, an operator hears a message from the east and sends it west. With practice the two tasks can nearly overlap, but the operator’s fingers still follow every click.\n\nPetzold imagines linking the moving receiver to the sending key. In a real relay, incoming current operates an electromagnet that moves a contact in another circuit. A local supply can drive the next stretch, so the weak incoming current does not have to power it directly. At the receiving end, an electromagnetic device produces clicks whose timing lets the operator recognize the message.\n\nA relay is a switch, but electricity can operate it. Petzold puts it aside for the moment; once we can express numbers in binary, that little device will return as a building block for calculation.",
+      "aiNarrative": "At a telegraph station between distant cities, an electromagnetic receiver clicks. An operator reads the message from the east by the rhythm of the clicks and sends it west. With practice the two tasks can nearly overlap, but the operator’s fingers still follow every click.\n\nPetzold imagines linking the moving receiver to the sending key. In a real relay, incoming current operates an electromagnet that moves a contact in another circuit. A local supply can drive the next stretch, so the weak incoming current does not have to power it directly.\n\nA relay is a switch, but electricity can operate it. Petzold puts it aside for the moment; once we can express numbers in binary, that little device will return as a building block for calculation.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "telegraph": "An operator can hear a message arrive as clicks from the east and send the same pattern of dots and dashes on to the west.",
+        "electromagnet": "Current in a coil lets it pull a piece of iron towards it.",
+        "relay": "Incoming current moves a switch in another circuit. The next stretch of telegraph line can draw on a fresh local supply.",
+        "repeater": "A station along the way gives a fading message a fresh start, much as an operator passes on each click by hand."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Our Ten Digits",
@@ -158,7 +196,13 @@
       ],
       "aiNarrative": "Four ducks can be recorded with four little pictures or with a single numeral. After a look at Roman numerals, Petzold returns to the familiar decimal system and asks what makes its compact notation work.\n\nPosition matters. In 4825, the 4 counts thousands, the 8 hundreds, the 2 tens and the 5 ones. Zero keeps an empty place visible, so 25, 205 and 250 do not collapse into the same writing. For example, 0.25 is two tenths plus five hundredths. The decimal point extends the same place-value rule to quantities smaller than one.\n\nOnce place value feels comfortable, changing the base becomes much less mysterious.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "decimal": "The four places in 4825 count thousands, hundreds, tens and ones. Each group of ten moves up one place.",
+        "place value": "The 2 in 25 stands for two tens. Move the decimal point to write 0.25 and it stands for two tenths.",
+        "zero": "The empty places in 205 and 250 need marking. Without the zeros both numbers would look like 25.",
+        "number representation": "Four pictures of ducks or one numeral can record the same flock. The choice changes the writing while leaving the count alone."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Alternatives to Ten",
@@ -180,7 +224,14 @@
       ],
       "aiNarrative": "Suppose cartoon characters, with four fingers on each hand, found it natural to count in eights. After 7 they would write 10. Those two familiar marks would represent a different quantity from decimal ten.\n\nPetzold then invites dolphins to count with only two digits, 0 and 1. Binary numbers become long quickly, but the rule is consistent: from right to left, the places count ones, twos, fours, eights and onward. For example, binary 101 means one four, no twos and one one: five in decimal. Changing the base changes the weight of each position.\n\nA flashlight circuit has two switch states: open and closed, with the bulb off or on. Once the states are assigned to 0 and 1, several circuits can represent the bits of a binary number.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "number bases": "Petzold’s cartoon characters have eight fingers. For them a group of eight might naturally mean moving up one place.",
+        "octal": "In the cartoon characters’ system 7 is followed by 10. Those two marks stand for what we call eight.",
+        "binary": "With just 0 and 1 the dolphins can count as far as they please. The numbers soon take more space to write.",
+        "place value": "The places in binary 101 count fours, twos and ones. One four plus one single unit gives five.",
+        "carry": "In base eight a carry happens as soon as there’s a group of eight. In binary a pair is enough."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Bit by Bit by Bit",
@@ -202,7 +253,14 @@
       ],
       "aiNarrative": "A light in a window can be agreed to mean “come,” while darkness means “do not.” The message may matter enormously, yet choosing between two possibilities takes just one bit. Add a bit and the number of patterns doubles.\n\nThe examples move from a film canister to a soup can. Conductive and insulated patches tell a camera about its film; a barcode includes patterns for orientation and checking as well as product digits. The barcode does not contain the shelf price itself: the store uses the product identifier to look that up in its own system.\n\nA string of zeros and ones never announces its own meaning. It could represent a film speed, a product identifier or something else entirely. Sender and receiver need the same agreement before the bits become useful.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bit": "A light in a window can settle whether someone should come over. However much hangs on the answer, the choice takes one bit.",
+        "convention": "The same bits might describe film speed or identify a can of soup. Only a shared agreement tells the reader which meaning to use.",
+        "redundancy": "A few extra bits can help reveal errors when reading data.",
+        "film": "The camera reads a pattern of conducting and insulating patches on the cartridge to learn about the film inside.",
+        "barcode": "The bars on the soup can identify the product. The store looks up its own price once it knows which can it’s selling."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Logic and Switches",
@@ -222,9 +280,16 @@
         "switches in series must all close to complete the path.",
         "parallel paths conduct when at least one is closed."
       ],
-      "aiNarrative": "You enter a pet shop with a complicated list of preferences. Some cats qualify because of color and whether they are neutered; a black cat has a rule of its own. The shopkeeper could write the conditions down and check each candidate.\n\nBoolean algebra gives that decision a structure. AND asks for conditions to hold together; OR allows more than one route to an acceptable result. Petzold writes the cat preferences as an expression, then returns to batteries and bulbs. Once written as an expression, the conditions can be simplified with Boolean algebra. Fewer checks and switch connections can make the resulting circuit simpler too.\n\nTwo switches in series both have to close before the lamp lights. In parallel, either branch can complete a path. The lamp now reports a simple decision; next, relays will make it possible to pass that result to another circuit.",
+      "aiNarrative": "You enter a pet shop with a complicated list of preferences. Some cats qualify because of color and whether they are neutered; a black cat has a rule of its own. The shopkeeper could write the conditions down and check each candidate.\n\nBoolean algebra gives that decision a structure. AND asks for conditions to hold together; OR allows more than one route to an acceptable result. Petzold writes the cat preferences as an expression, then returns to batteries and bulbs. He can now use Boolean algebra to simplify that expression. Fewer checks and switch connections can make the resulting circuit simpler too.\n\nTwo switches in series both have to close before the lamp lights. In parallel, either branch can complete a path. The lamp now reports a simple decision; next, relays will make it possible to pass that result to another circuit.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Boolean algebra": "The shopkeeper can turn a customer’s complicated preferences about cats into a series of questions with yes or no answers.",
+        "AND": "A cat has to meet both conditions to qualify. Petzold pictures the rule as two switches on the same path.",
+        "OR": "Either route to a yes will do. The result stays true even when the cat meets both conditions.",
+        "series": "With both switches along a single path, one open switch keeps the lamp dark. The arrangement models AND.",
+        "parallel": "Either branch can complete the path and light the bulb. Closing both still leaves the answer yes."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Gates",
@@ -243,9 +308,15 @@
         "gates can be combined.",
         "a decoder turns an input pattern into a selected output."
       ],
-      "aiNarrative": "The cat-selection circuit needs quite a few switches, all operated by hand. A relay offers another possibility: current in one circuit can move a switch in another, allowing one result to control the next step.\n\nPetzold assembles relays into AND, OR and inverter circuits, then combines them. Two switches can encode four possible colors; a decoder produces a separate output for each choice, with only the selected one active. For inputs 00, 01, 10 and 11, each of the four output lines is selected in turn. A following circuit can use the selected line directly.\n\nThe diagrams soon become crowded, so standard gate symbols stand in for the individual relays. Inverted outputs and De Morgan's laws give us different ways to express the same logic. The pieces are ready for an adder.",
+      "aiNarrative": "The cat-selection circuit needs quite a few switches, all operated by hand. A relay offers another possibility: current in one circuit can move a switch in another, allowing one result to control the next step.\n\nPetzold assembles relays into AND, OR and inverter circuits, then combines them. Two switches give four settings, 00, 01, 10 and 11, one for each color. The decoder activates just the output line for the chosen color. A following circuit can use the selected line directly.\n\nThe diagrams soon become crowded, so standard gate symbols stand in for the individual relays. Inverted outputs and De Morgan's laws give us different ways to express the same logic. The pieces are ready for an adder.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "relay": "The cat-selection switches once needed a human hand. With relays, a result from one circuit can operate the next switch.",
+        "logic gates": "A gate applies a rule to its inputs to produce a single true or false output.",
+        "decoder": "Two switches can stand for four coat colors. The decoder gives each color its own line and selects just one at a time.",
+        "inversion": "An on input becomes off and an off input becomes on."
+      }
     },
     {
       "chapterTitle": "Chapter 12: A Binary Adding Machine",
@@ -264,9 +335,15 @@
         "AND produces their carry.",
         "a full adder also accepts a carry from the previous column."
       ],
-      "aiNarrative": "The interesting case in binary addition is 1 plus 1: write 0 and carry 1. Petzold separates those two outputs and finds that XOR gives the sum bit while AND gives the carry.\n\nTogether they make a half adder. It adds two bits but cannot accept a carry arriving from the previous column. Combining two half adders with another gate produces a full adder that handles all three inputs. For 1 plus 1, the sum bit is 0 and the carry is 1. For 1 plus 0, the sum is 1 and the carry is 0: the circuit must produce both outputs separately. An OR gate combines the carry outputs from the two half adders to produce the final carry.\n\nLine up eight full adders and pass each carry to its neighbor: an eight-bit adder takes shape. The carry has to ripple through the chain, so the author also mentions faster designs that look ahead.",
+      "aiNarrative": "The interesting case in binary addition is 1 plus 1: write 0 and carry 1. Add 1 and 0 instead and the two outputs switch places. Petzold separates those two outputs and finds that XOR gives the sum bit while AND gives the carry.\n\nTogether they make a half adder. It adds two bits but cannot accept a carry arriving from the previous column. Combining two half adders with another gate produces a full adder that handles all three inputs. An OR gate combines the carry outputs from the two half adders to produce the final carry.\n\nLine up eight full adders and pass each carry to its neighbor: an eight-bit adder takes shape. The carry has to ripple through the chain, so the author also mentions faster designs that look ahead.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "XOR": "The output is one exactly when the two inputs differ.",
+        "carry": "One plus one leaves zero in the current column and sends a one to the column on the left.",
+        "half adder": "This part reports both the sum and the carry from two bits. It has no input for a carry arriving from another column.",
+        "full adder": "The full adder accepts a carry as its third input, so several columns can pass their carries along."
+      }
     },
     {
       "chapterTitle": "Chapter 13: But What About Subtraction?",
@@ -288,7 +365,14 @@
       ],
       "aiNarrative": "Borrowing makes subtraction awkward to wire. Petzold first takes a detour through decimal complements, then applies the idea in binary: invert the number being subtracted, add it to the first number and add one.\n\nXOR gates get a new assignment. In one control state they let the input pass unchanged; in the other they flip every bit. The same adder can therefore participate in both addition and subtraction. In eight-bit two’s complement, signed integers range from −128 to 127. An out-of-range calculation still leaves eight result bits, so overflow needs attention.\n\nThe meaning of those bits depends on whether they are read as signed or unsigned.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "complement": "Within a fixed number of bits, another bit pattern represents the negative of a number.",
+        "XOR": "A control bit can leave the other bit alone or flip it.",
+        "subtraction": "Adding the negative of a number lets the same adder handle subtraction, sparing Petzold a separate circuit for borrowing.",
+        "signed numbers": "With the signed convention in this chapter, eight bits cover the integers from −128 through 127.",
+        "overflow": "An eight-bit result still appears when the true answer lies outside the available range. The bits alone can be misleading."
+      }
     },
     {
       "chapterTitle": "Chapter 14: Feedback and Flip-Flops",
@@ -310,7 +394,14 @@
       ],
       "aiNarrative": "A relay turns itself off, its contact springs back, and the circuit turns on again. Repeat the motion quickly and you have a buzzer; electrically, it is an oscillator.\n\nWire feedback differently and the lamp can remember. Press and release one switch and it stays on; press the other and it stays off. The switch positions are the same afterward, but the outcome depends on what happened before. Feed an inverted output back to a flip-flop and it can toggle on each clock edge. Connect several stages and their outputs form a count, with some delay between stages.\n\nPetzold compares level-sensitive latches with edge-triggered flip-flops, then combines stored bits into multi-bit storage.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "feedback": "The lamp’s earlier state helps determine what happens next. That’s why identical switch positions can leave the light either on or off.",
+        "oscillator": "The relay turns itself off, springs back and turns itself on again. The familiar sound of a buzzer comes from that repetition.",
+        "latch": "Release the switch and the lamp stays as it was set. The circuit has remembered a single bit.",
+        "clock": "Regular pulses set the pace for successive steps in a calculation.",
+        "counter": "Each qualifying pulse advances the count by one step."
+      }
     },
     {
       "chapterTitle": "Chapter 15: Bytes and Hex",
@@ -329,9 +420,15 @@
         "one hexadecimal digit corresponds to four bits.",
         "interpretation still determines a bit pattern's value."
       ],
-      "aiNarrative": "A long row of zeros and ones is easy to misread. Octal shortens it, but groups of three bits do not divide an eight-bit byte neatly. Hexadecimal offers a tidier grouping.\n\nAfter 0 through 9, hexadecimal uses A through F. Each digit matches four binary positions, so the byte 10110110 can be written as B6. A group of four bits is also called a nibble. Split a byte into two nibbles and each group maps to one hexadecimal digit.\n\nThe shorter notation does not remove the need for an agreement. The same byte can be read as an unsigned quantity or as a negative two's-complement value. Ask which interpretation is intended before deciding what the number means.",
+      "aiNarrative": "A long row of zeros and ones is easy to misread. Octal shortens it, but groups of three bits do not divide an eight-bit byte neatly. Hexadecimal offers a tidier grouping.\n\nAfter 0 through 9, hexadecimal uses A through F. Four bits, called a nibble, fit into one hexadecimal digit. Split the byte 10110110 down the middle. The first nibble, 1011, gives B and the second, 0110, gives 6. Together they spell B6.\n\nThe shorter notation does not remove the need for an agreement. The same byte can be read as an unsigned quantity or as a negative two's-complement value. Ask which interpretation is intended before deciding what the number means.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "byte": "Eight bits fit neatly into two groups of four. That makes a byte particularly convenient to write in hexadecimal.",
+        "nibble": "A nibble is half a byte. In the example the first four bits give B and the second four give 6.",
+        "hexadecimal": "Adding A through F to the usual ten digits lets Petzold write the whole byte 10110110 as B6.",
+        "binary grouping": "Reading binary digits in groups of four makes conversion to hexadecimal easy."
+      }
     },
     {
       "chapterTitle": "Chapter 16: An Assemblage of Memory",
@@ -353,7 +450,14 @@
       ],
       "aiNarrative": "One latch can remember one bit; eight side by side can hold a byte. Once there are many groups of data, another problem appears: how do we choose which one to read or change?\n\nThe author uses an address to control a decoder that sends the write signal to the selected location. The same address controls a selector on the way out. Each additional address bit doubles the number of distinguishable locations. For example, a 16-bit address distinguishes 65,536 locations; how many bits each location holds depends on the memory’s organization.\n\nA control panel lets a person take over and inspect or write the imagined memory. Remember what it is made of: remove the supply, and the electromagnets release their contacts. The stored contents disappear with them.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "latch": "One latch remembers a single bit. Eight working side by side give Petzold enough room for a byte.",
+        "address": "Sixteen address bits can distinguish 65,536 locations. That tells us how many places we can pick, leaving their size a separate question.",
+        "decoder": "When writing to memory the decoder directs the write signal to the one location named by the address.",
+        "selector": "On the way out of memory a selector uses the address to choose which stored value to pass along.",
+        "RAM": "Random access memory lets the machine reach any location directly by its address."
+      }
     },
     {
       "chapterTitle": "Chapter 17: Automation",
@@ -375,7 +479,14 @@
       ],
       "aiNarrative": "An adder that automatically reads a list of numbers sounds convenient, until it keeps going and eventually adds the list a second time. Petzold gives it a way to stop, then adds operations to load, add, subtract and store.\n\nOperation codes tell the hardware what to do. Addresses let later instructions return to data or reuse a result. Code and data eventually share the same memory, so what a byte means depends on how it is being used.\n\nA jump sends execution elsewhere; a conditional jump first checks a flag. The author uses repeated addition to multiply, then reveals a bug on the second run: the first run changed data the program needed again. Designing the instructions has become as important as wiring the machine.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "operation code": "A short code tells the machine which job comes next, such as loading a number or adding it to another.",
+        "instruction": "An instruction puts an operation and the information it needs into a form the machine can read.",
+        "shared memory": "The machine can keep instructions and numbers in one memory. What a byte means then depends on the job it’s doing.",
+        "conditional jump": "The outcome of an earlier calculation can send execution down a different path.",
+        "loop": "Returning to an earlier instruction can turn addition into multiplication. Forgetting when to stop can also make an adder count a list twice."
+      }
     },
     {
       "chapterTitle": "Chapter 18: From Abaci to Chips",
@@ -395,9 +506,16 @@
         "tubes and transistors can form logic circuits.",
         "integrated circuits combine components on a chip."
       ],
-      "aiNarrative": "The camera pulls back from our paper computer. Abaci, mechanical calculators, Babbage's designs and census punch cards each solved a problem and left others behind.\n\nVacuum tubes and transistors could perform switching after relays. A smaller transistor did not by itself eliminate the work of wiring everything together; integrated circuits made it possible to fabricate components and connections together. Punched cards, for example, placed information in patterns of holes that a machine could read. They addressed input and record keeping as well as the calculations that followed.\n\nThe chapter turns to chip manuals and processors from the 1970s. Their prices, capacities and speeds belong to that period. Those figures show the trade-offs among performance, power and cost at the time.",
+      "aiNarrative": "The camera pulls back from our paper computer. Abaci, mechanical calculators, Babbage's designs and census punch cards each solved a problem and left others behind. Punched cards, for example, placed information in patterns of holes that a machine could read. They addressed input and record keeping as well as the calculations that followed.\n\nVacuum tubes and transistors could perform switching after relays. A smaller transistor did not by itself eliminate the work of wiring everything together. Integrated circuits made it possible to fabricate components and connections together.\n\nThe chapter turns to chip manuals and processors from the 1970s. Their prices, capacities and speeds belong to that period. Those figures show the trade-offs among performance, power and cost at the time.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "mechanical calculation": "Visible parts such as gears carry digits from one place to the next.",
+        "punched cards": "A pattern of holes lets a machine read a record, giving census workers a way to store information before doing any calculations.",
+        "relays": "Electrically operated switches let machines put rules of logic to work.",
+        "transistors": "These switches change the flow of current without the moving contacts that Petzold’s relay circuits needed.",
+        "integrated circuits": "Making smaller switches still leaves the job of connecting them. A chip can carry the components and their connections together."
+      }
     },
     {
       "chapterTitle": "Chapter 19: Two Classic Microprocessors",
@@ -419,7 +537,14 @@
       ],
       "aiNarrative": "Petzold puts the 8080 and 6800 side by side, examining how their pins and instructions communicate with memory. Both can load, calculate and branch, but their instruction sets and register arrangements differ.\n\nRegisters hold values the processor is using. The stack behaves like a pile of folders: the last one placed on top comes off first. A subroutine can save a return address there and restore it when its work is done.\n\nByte order changes how an address is read: the 8080 puts the low-order byte first, while the 6800 puts the high-order byte first. Without an agreed order, the same bytes can point to different locations.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "8080": "Petzold uses the 8080 to show how a processor reads an address stored in two bytes. This one takes the less significant byte first.",
+        "6800": "The 6800 takes the more significant byte first. Put the same pair of bytes before the two processors and they can point to different places.",
+        "registers": "Small storage spaces inside the processor keep intermediate values close at hand.",
+        "instruction set": "Both processors can load numbers and make decisions, yet each recognizes its own list of instructions.",
+        "byte order": "Storing a number across several bytes requires an agreement about which end comes first."
+      }
     },
     {
       "chapterTitle": "Chapter 20: ASCII and a Cast of Characters",
@@ -439,9 +564,16 @@
         "control characters perform functions such as line movement.",
         "exchanging text requires an agreed encoding."
       ],
-      "aiNarrative": "The digit 2 in a sentence is a character, stored alongside letters and spaces. The numerical value 2 used in a calculation has a different job. Their appearance on screen does not guarantee the same internal representation.\n\nAn early telegraph code reused positions by shifting between letter and figure modes. If a message ended without shifting back, the next message could begin as nonsense. ASCII instead assigned codes to English letters, digits and control functions. Decoding is not always a lookup in isolation. With a shifted telegraph code, the receiver must remember the last shift; lose that state and following codes may be interpreted incorrectly.\n\nThe book also raises the difficulty of supporting many languages. Its claim that Unicode always uses two bytes is outdated: Unicode's code space is larger, and UTF-8 and UTF-16 use variable-length encodings. Sender and receiver still need to agree on an encoding, or the same bytes may be interpreted incorrectly.",
+      "aiNarrative": "The digit 2 in a sentence is a character, stored alongside letters and spaces. The numerical value 2 used in a calculation has a different job. Their appearance on screen does not guarantee the same internal representation.\n\nAn early telegraph code reused positions by shifting between letter and figure modes. To read a symbol, the receiver had to know which mode the last shift had selected. If a message ended without shifting back, the next message could begin as nonsense. ASCII instead assigned codes to English letters, digits and control functions.\n\nThe book also raises the difficulty of supporting many languages. Its claim that Unicode always uses two bytes is outdated: Unicode's code space is larger, and UTF-8 and UTF-16 use variable-length encodings. Sender and receiver still need to agree on an encoding, or the same bytes may be interpreted incorrectly.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "character encoding": "The printed digit 2 needs a place among letters and spaces. Its character number can differ from the number used to calculate two plus two.",
+        "ASCII": "Seven bits give letters, digits and control functions their own places, sparing the reader the earlier telegraph code’s shifts between letters and figures.",
+        "control characters": "Some codes trigger actions such as starting a new line without displaying a visible character.",
+        "Unicode": "Unicode assigns numbers to characters across many writing systems. The book’s claim that each takes two bytes no longer holds.",
+        "text": "Reading bytes as text requires knowing which encoding the writer used."
+      }
     },
     {
       "chapterTitle": "Chapter 21: Get on the Bus",
@@ -463,7 +595,14 @@
       ],
       "aiNarrative": "A processor needs memory, a display, a keyboard and a disk. Petzold connects them through a bus: addresses select destinations, data lines carry values and control signals say what should happen.\n\nWhen several devices share a line, they cannot all drive conflicting values at once. A tri-state output lets an unselected device effectively step aside while the selected device responds. A text display can use character codes to look up glyphs, while a graphics display can store pixel values directly. Keyboard scanning identifies the pressed key. An interrupt alerts the processor that an event needs attention.\n\nThe disk can retain information after power is removed. Even familiar input and output depend on the processor, bus and devices working together.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bus": "A shared path links processor, memory and devices. Separate lines tell the parts where to send a value and what to do with it.",
+        "memory": "Memory temporarily holds the running program and the data it uses.",
+        "display": "A text screen can look up the shape of a letter by its code. A graphics screen can work directly with the colors of individual dots.",
+        "keyboard": "A keyboard converts keystrokes into signals the machine can receive.",
+        "disk": "A disk keeps collections of files and programs even after the power goes off."
+      }
     },
     {
       "chapterTitle": "Chapter 22: The Operating System",
@@ -483,9 +622,16 @@
         "a file system tracks named data and locations.",
         "operating-system interfaces provide common services."
       ],
-      "aiNarrative": "Switch on the newly assembled computer and the display fills with random characters. Memory is not yet prepared. The author starts there, adding a bootstrap, keyboard handling and commands one step at a time.\n\nAs programs multiply, keeping a handwritten list of disk sectors becomes a chore. A file system lets people name their work and records where the pieces are stored. CP/M offers a concrete example of directories and allocation. A directory does not require every part of a file to sit together on disk. The system can record which blocks belong to a name and find them when needed. At startup, a bootstrap loader in ROM guides the machine in loading the next program to run.\n\nAn operating system also offers services to applications. A program can request a file or display text while system components handle the particular hardware. The chapter follows these ideas through DOS, Unix and multitasking.",
+      "aiNarrative": "Switch on the newly assembled computer and the display fills with random characters. Memory is not yet prepared. At startup, a bootstrap loader in ROM guides the machine in loading the next program to run. The author then adds keyboard handling and commands one step at a time.\n\nAs programs multiply, keeping a handwritten list of disk sectors becomes a chore. CP/M shows how a file system takes over the job. The pieces of a file can be scattered across the disk. The directory entries tell the system which blocks to look for under that name.\n\nAn operating system also offers services to applications. A program can request a file or display text while system components handle the particular hardware. The chapter follows these ideas through DOS, Unix and multitasking.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "booting": "When memory isn’t ready to run the operating system, a small program already in ROM gets the next stage of loading under way.",
+        "file system": "A file can occupy separate blocks on disk. The system keeps track of the pieces so the user can ask for the file by name.",
+        "CP/M": "Petzold uses this early operating system to show how a directory connects a familiar filename with its storage on disk.",
+        "interface": "The program asks to display text or open a file. The operating system takes care of the differences between particular devices.",
+        "Unix": "Small Unix programs work together through standard input and output."
+      }
     },
     {
       "chapterTitle": "Chapter 23: Fixed Point, Floating Point",
@@ -505,9 +651,16 @@
         "floating-point formats separate sign, exponent and significand.",
         "finite precision introduces rounding."
       ],
-      "aiNarrative": "Two decimal places are convenient when recording dollars and cents. A format that must also accommodate the distance to the Sun and the size of an atom faces a much wider range. Floating point borrows from scientific notation and stores an exponent alongside a significand.\n\nPetzold opens up the binary single-precision format. Its finite bits cannot distinguish every number: around some magnitudes, even neighboring integers can round to the same stored value. Small differences in money can disappear too. The book examines integers around 16,777,216 to make the precision limit visible. A wide range of magnitudes does not mean equally fine spacing between representable values everywhere.\n\nOne formula in the book gives the wrong exponent for single-precision subnormal numbers; it is −126. The broader question is worth keeping in view: how do the range and precision of a chosen format shape a calculation?",
+      "aiNarrative": "Two decimal places are convenient when recording dollars and cents. A format that must also accommodate the distance to the Sun and the size of an atom faces a much wider range. Floating point borrows from scientific notation and stores an exponent alongside a significand.\n\nPetzold opens up the binary single-precision format. Around 16,777,216, he shows, even neighboring integers can round to the same stored value. A fixed number of bits can cover a wide range without keeping the spacing equally fine throughout. Small differences in money can disappear too.\n\nOne formula in the book gives the wrong exponent for single-precision subnormal numbers; it is −126. The broader question is worth keeping in view: how do the range and precision of a chosen format shape a calculation?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "fixed point": "Dollars and cents make a familiar example. Everyone knows in advance that two decimal places stand for cents.",
+        "floating point": "Keeping the scale separate from the significant digits lets one format accommodate both an atom’s size and the distance to the Sun.",
+        "significand": "The significand holds the digits that give a number its precision.",
+        "exponent": "The exponent determines which power of the base scales the significand up or down.",
+        "rounding": "Near 16,777,216 some neighboring integers round to the same single-precision value. A wide range still leaves gaps."
+      }
     },
     {
       "chapterTitle": "Chapter 24: Languages High and Low",
@@ -527,9 +680,16 @@
         "high-level languages offer more abstract expressions.",
         "languages develop around different needs."
       ],
-      "aiNarrative": "Translating every instruction into a number by hand and setting switches soon becomes tedious. An assembler takes over that translation, leaving a programmer able to work with mnemonics and labels.\n\nA high-level language raises the view again. Petzold uses ALGOL to introduce variables, conditions and loops, then follows a sieve for finding primes. The program begins with candidates and progressively crosses out their multiples.  The program’s loops spell out that repeated work for the machine. A compiler translates a high-level program into a program for the target machine. In the sieve, keep 2 and cross out its other multiples; repeat with the next number that remains.\n\nCOBOL, BASIC, Pascal and C arrive with different histories and audiences. Each gives people a way to express an idea; running it still depends on an implementation suited to the target machine.",
+      "aiNarrative": "Translating every instruction into a number by hand and setting switches soon becomes tedious. An assembler takes over that translation, leaving a programmer able to work with mnemonics and labels.\n\nA high-level language raises the view again. Petzold uses ALGOL to introduce variables, conditions and loops, then follows a sieve for finding primes. The program begins with candidates and progressively crosses out their multiples. The program’s loops spell out that repeated work for the machine. A compiler translates a high-level program into a program for the target machine. In the sieve, keep 2 and cross out its other multiples; repeat with the next number that remains.\n\nCOBOL, BASIC, Pascal and C arrive with different histories and audiences. Each gives people a way to express an idea; running it still depends on an implementation suited to the target machine.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "assembler": "An assembler takes over the task of translating instruction names and labels into the numbers a machine needs.",
+        "compiler": "A compiler translates expressions in a higher-level language into lower-level operations.",
+        "variables": "Variables give names to values a program needs to keep.",
+        "loops": "A loop expresses a series of jumps as one block of work to repeat.",
+        "programming languages": "COBOL, BASIC, Pascal and C grew up with different audiences. Each gives programmers a way to describe work above the level of individual switches."
+      }
     },
     {
       "chapterTitle": "Chapter 25: The Graphical Revolution",
@@ -551,7 +711,14 @@
       ],
       "aiNarrative": "The screen changes from lines arriving on a teletype to windows, buttons and a mouse on machines such as the Alto and Macintosh. Petzold places that change alongside faster hardware and more affordable memory.\n\nAn image can be described with lines and curves or broken into pixels. To store sound, a system samples its value at a series of times and records the numbers. Playback reconstructs sound from those samples, whose choice affects the detail retained. Compression saves space; a lossy method discards some information.\n\nThe web connects information through links, while network protocols carry data between machines. The book ends with light traveling through optical fiber and returns us to those two friends signaling across the street. The medium has changed; the need for an agreed code remains.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "graphical interface": "On machines like the Alto and Macintosh, people could point to a button in a window where an earlier machine might expect a typed command.",
+        "pixels": "A picture can be stored as a grid of tiny colored dots. A drawing described by its lines and curves takes a different form.",
+        "compression": "Storing pictures or sounds in fewer bits saves room. A lossy method gives up some detail in the process.",
+        "digital audio": "A recording captures a series of sound measurements. What listeners can hear on playback depends partly on how those samples were taken.",
+        "networks": "By the last page, light travels through optical fiber. Like the friends at their windows, the machines still need to agree on what the signals mean."
+      }
     }
   ]
 }

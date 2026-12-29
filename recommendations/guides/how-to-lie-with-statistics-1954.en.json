@@ -31,7 +31,12 @@
       ],
       "aiNarrative": "After moving from Iowa to California, the author’s father-in-law thinks crime is unusually common. His impression comes from a newspaper that gives crime stories abundant space.\n\nHuff points out that a paper’s editorial choices do not directly measure how much crime occurs. He then discusses cold-medicine advertising: recovery after taking a treatment alone does not establish that the treatment caused it.\n\nThe author is not rejecting statistics. He argues that numbers, averages, and graphs can be exaggerated or misunderstood, and that readers need to ask where data came from and what it actually measures.",
       "structure": [],
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "newspapers": "Huff’s father-in-law sees crime everywhere after moving to California. The change he can measure most readily is the space a newspaper gives it.",
+        "samples": "The stories that reach the page have already been selected by an editor. Other events in town went unreported.",
+        "comparisons": "People may recover after taking a cold remedy. Huff wonders how quickly a similar group would have recovered without it."
+      }
     },
     {
       "chapterTitle": "Chapter 1: The sample with the built-in bias",
@@ -53,7 +58,14 @@
       ],
       "aiNarrative": "A report puts the average annual income of a Yale graduating class at $25,111, down to the final dollar. Huff first turns his attention to the mailing list.\n\nGraduates whose addresses are unknown receive no questionnaire, and some who receive one do not reply. Those who do reply may not all report honestly. Huff suggests that prosperous alumni might be easier to find and more willing to disclose their income; if so, the average could be high, but that suspicion cannot tell us how much to subtract from $25,111.\n\nIn 1936, the Literary Digest collected a mountain of replies and still predicted the presidential election incorrectly. Matching the number of respondents in each group does not guarantee that respondents within each group are representative. An interviewer can also affect answers to private questions.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sample": "The $25,111 figure comes from graduates whose replies reached the researchers. The last dollar can look much firmer than that selection warrants.",
+        "coverage bias": "Graduates missing from the mailing list never see the question. Huff suspects the easiest alumni to find may also be doing well.",
+        "nonresponse": "Even graduates with known addresses can leave the questionnaire unanswered. An income figure may be easier to share after a prosperous year.",
+        "interviewer effect": "A question about private income can bring different answers depending on who asks it, even with exactly the same wording.",
+        "representativeness": "The Literary Digest had replies in abundance in 1936. What mattered for the prediction was how closely the respondents resembled the electorate."
+      }
     },
     {
       "chapterTitle": "Chapter 2: The well-chosen average",
@@ -75,7 +87,14 @@
       ],
       "aiNarrative": "In Huff’s invented example, a real-estate seller says a neighborhood’s average annual income is $15,000 when selling a house, then calls it a mere $3,500 when opposing a tax increase. Nobody has moved or had a pay cut.\n\nThe first figure is the mean: total income divided by the number of residents, lifted by a few wealthy households. The second is the median, the middle income when the figures are ordered. The mode identifies the most frequently occurring income and requires looking at the original figures.\n\nAn owner’s pay can similarly raise a company’s average salary. Comparing weekly earnings also requires the hours worked in each year: extra money may come with extra work. Two tables labelled “family income” may also define a family differently.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "mean": "Sharing all the income equally on paper gives $15,000 per resident. A few wealthy households pull that figure well above the middle income.",
+        "median": "Order the very same incomes from lowest to highest and the middle comes to $3,500. The property seller finds a use for that number too.",
+        "mode": "Which income turns up most often? Neither $15,000 nor $3,500 answers that question without another look at the original figures.",
+        "income distribution": "A few large incomes and many small ones can support two very different descriptions of the same neighborhood without anybody moving house.",
+        "working hours": "A bigger weekly pay packet may come with a longer week. The rate for an hour of work could have stayed exactly the same."
+      }
     },
     {
       "chapterTitle": "Chapter 3: The little figures that are not there",
@@ -97,7 +116,14 @@
       ],
       "aiNarrative": "Huff invents Doakes toothpaste and an attractive claim: 23% fewer cavities. Only twelve people took part. Another dozen might yield a different result, and a comparison with ordinary brushing or another toothpaste would matter.\n\nIf a company ran repeated small trials and published only the best, every printed digit could be accurate while the other results remained hidden. An annual average temperature can likewise hide the extremes of winter and summer. In Huff’s historical example, households average 3.6 people: three- and four-person households make up 45%, one- and two-person households 35%, and households larger than four people 20%. These are not current statistics; the mean alone does not reveal the distribution or the number of one-person households.\n\nHuff incorrectly treats significance at the 1% level as a 99% chance the effect is real. As the American Statistical Association explains, assuming no additional toothpaste effect and the statistical model’s conditions hold, the p-value describes the probability of results at least as extreme as those observed. It does not directly give the probability that the toothpaste works.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sample size": "Only twelve people took part in Huff’s imaginary toothpaste trial. One or two different outcomes could do a great deal to that advertised 23%.",
+        "selective reporting": "A company could print every digit of its best trial correctly. Leaving all the other trials in a drawer would still distort the picture.",
+        "control group": "A group brushing in the usual way would give Huff a comparison for changes that might have occurred without the new toothpaste.",
+        "variation": "Two towns can have the same average temperature. Knowing how hot the summers get and how cold the winters turn might change a traveler's plans.",
+        "statistical significance": "Assuming no extra toothpaste effect and the stated model, how likely are results at least this extreme? That probability concerns the results under those assumptions."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Much ado about practically nothing",
@@ -119,7 +145,14 @@
       ],
       "aiNarrative": "Peter scores 98 and Linda 101. Ordering the figures is easy, but concluding that Linda is brighter asks a three-point difference to carry too much weight.\n\nThe two numbers alone do not show whether they came from two children or one child tested twice. Scores may vary on retesting, and a test leaves some abilities unmeasured. Huff’s estimate of intelligence-test error is a 1954 example, not clinical guidance for assessing children today.\n\nA cigarette maker advertises the lowest reading in a laboratory comparison. The brands’ measurements are nevertheless very close. Even if the ranking could be reproduced exactly, whether that small difference matters in practice is a separate question.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "measurement error": "A test gives Peter 98 and Linda 101. The three points between them may fall within the uncertainty of the measurements.",
+        "retesting": "Those two numbers might even come from the same child on separate occasions. A second test can change a score.",
+        "IQ scores": "The questions sample particular abilities. A score of 101 leaves plenty about the child outside the reach of the test.",
+        "rank": "The numbers are easy to put in order. Such a small gap gives much weaker grounds for ranking the two children.",
+        "practical significance": "One brand can come first in a laboratory comparison even when the gap is too small to matter outside the laboratory."
+      }
     },
     {
       "chapterTitle": "Chapter 5: The gee-whiz graph",
@@ -141,7 +174,14 @@
       ],
       "aiNarrative": "National income rises 10%. Huff first plots the increase as a gentle slope, then cuts off the bottom of the vertical axis so the same data climbs sharply. Narrowing the graph also makes the line between the same points look steeper.\n\nWith income starting at 100 and ending at 110, the gain occupies less than a tenth of the graph’s height when the axis starts at zero. Raising its baseline to 90 makes the same gain fill half the graph.\n\nA closer scale can help show when a recovery began, but the years and axis values are needed to judge whether income doubled. In all three drawings, the gain of 10 divided by the starting value of 100 remains 10%.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "axis": "Huff’s income line looks quite different once we check whether the bottom label says zero or ninety.",
+        "truncation": "Starting at 90 lets the rise from 100 to 110 fill half the height of the graph. The gain is still 10%.",
+        "scale": "A small vertical interval can make a recovery easier to spot. The labels tell us how much money each step represents.",
+        "turning point": "A close view can show when a decline became a recovery. Judging the size of the recovery takes a look at both axes.",
+        "aspect ratio": "Squeeze the same years into half the width and the line climbs more steeply. The underlying income figures have stayed put."
+      }
     },
     {
       "chapterTitle": "Chapter 6: The one-dimensional picture",
@@ -163,7 +203,14 @@
       ],
       "aiNarrative": "One worker earns $30 a week and another $60. Equal-width bars starting at zero make the second twice as tall. Moneybag pictures enlarged in both dimensions make the difference look much larger.\n\nDoubling both height and width gives four times the area. Doubling depth as well could make an imagined bag eight times as large, even though pay remains $30 versus $60.\n\nHuff also describes an enlarged cow used to suggest an increase in cattle numbers; the picture may instead suggest a bigger animal. Two identical small moneybags could represent $60, and equal-sized cow symbols can represent counts if their meaning is clear.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "pictograph": "A large cow might suggest a heavier animal. Several identical little cows with a key can show how many animals there are.",
+        "length": "With equal widths and a common baseline at zero, the bar for $60 stands twice as high as the bar for $30.",
+        "area": "Make the second moneybag twice as tall and twice as wide and it takes up four times the space on the page.",
+        "volume": "Imagine the enlarged moneybag twice as deep as well. It could hold eight times as much, although the wage has only doubled.",
+        "proportion": "Two identical bags for $60 and one for $30 let the increase on the page match the increase in pay."
+      }
     },
     {
       "chapterTitle": "Chapter 7: The semiattached figure",
@@ -185,7 +232,14 @@
       ],
       "aiNarrative": "A solution kills thousands of germs in a test tube. An advertisement may invite the inference that it makes a cold end sooner, but the experiment counted germs and did not report patients’ recovery times.\n\nHuff calls this a semiattached figure. A higher total of evening accidents cannot by itself establish the risk per trip. If both accidents and trips double, the accident rate per trip is unchanged; accidents per mile also requires the total distance travelled.\n\nThe same profit can be divided by sales or invested capital. One ratio measures profit per unit of sales, the other profit per unit invested. The denominator determines which question the figure answers.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "measurement": "The experiment counted germs in a test tube. The advertisement invites a conclusion about how many days a person spends with a cold.",
+        "denominator": "Divide profit by sales and the figure tells what each sale returns. Divide by invested capital and the same profit answers a different question.",
+        "trips": "Twice as many accidents on twice as many journeys leaves the rate per journey unchanged. The risk per mile needs another figure.",
+        "comparability": "Evening and daytime totals mean little beside each other until we know how much travel actually took place in each period.",
+        "proxy": "A laboratory count stands in for recovery time. Huff’s question is what evidence connects the convenient measurement with the promised result."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Post hoc rides again",
@@ -207,7 +261,14 @@
       ],
       "aiNarrative": "A survey finds lower grades among students who smoke, but association alone does not establish that smoking caused the difference. If the gap existed before smoking began, later smoking cannot explain the initial gap; timing is one clue about cause.\n\nEven if grades fell first, that would not prove poor marks caused smoking. Another factor might affect both. Family circumstances might similarly influence both college attendance and later income, but that explanation also needs evidence.\n\nHuff also compares cancer across ages. Young and old people observed in one year were born in different years. Following one generation over time and comparing it with others can help distinguish age from generational differences; agreement among different approaches gives firmer grounds for causal judgment.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "correlation": "Students who smoke have lower grades in the survey. The pattern leaves the direction of influence, if any, open.",
+        "causation": "Huff asks when the grades began to differ. A gap already present before smoking began would need another explanation.",
+        "confounding": "Family circumstances could influence both college attendance and later earnings. That possibility, like the original claim, needs evidence of its own.",
+        "reverse causation": "Perhaps falling grades came first. That would change the story worth investigating without proving that poor marks led anyone to smoke.",
+        "birth cohort": "Young and old people surveyed today grew up in different years. Some differences attributed to age may belong to their generations."
+      }
     },
     {
       "chapterTitle": "Chapter 9: How to statisticulate",
@@ -229,7 +290,14 @@
       ],
       "aiNarrative": "A federal expenditure can look enormous when a map shades sprawling, sparsely populated western states. A group of densely populated states with similar combined income covers less area. The eye sees land, while the comparison concerns money.\n\nA wage of 100 cut by 50% becomes 50. Raising 50 by 50% adds only 25, giving 75, still 25 short. Returning from 50 to 100 requires an increase of 100%.\n\nMany decimal places do not guarantee precision if the starting amount was an estimate. Another error is to place the same money in two columns and add both: each entry may be arithmetically correct while the total counts it twice.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "percentage": "A 50% cut takes 100 down to 50. A 50% raise on what remains brings it back only to 75.",
+        "percentage points": "A rise from 10% to 15% covers five points on the scale. Relative to the original 10%, the increase is half as much again.",
+        "base": "After the cut the wage is 50. Getting back to 100 requires a rise of 100% because the starting amount has halved.",
+        "map": "A few sprawling western states take up most of the color. The eye registers acreage while the caption is talking about money.",
+        "false precision": "A calculator can supply several decimal places even when the amount that went into it was only a rough estimate."
+      }
     },
     {
       "chapterTitle": "Chapter 10: How to talk back to a statistic",
@@ -251,7 +319,14 @@
       ],
       "aiNarrative": "Who says so? How do they know? What is missing? Has the subject changed? Does it make sense? Huff uses these five questions to examine the relationship between statistics and conclusions.\n\nAn advertisement can accurately cite a university’s figures while adding a conclusion the researchers did not make. Huff also considers television forecasts: extending the growth rate from the medium’s early days for decades can produce an implausible number of sets per household.\n\nHuff’s own claim also needs scrutiny: he suggests roughly half of newborns will outlive their mean life expectancy, but a mean need not split a group in half. For lifespans of 40, 60 and 90, the mean is about 63 and only one exceeds it; the median is 60. The property seller’s $15,000 mean and $3,500 median likewise give different impressions of the same incomes.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "source": "A university can supply the numbers and an advertiser the conclusion. The institution’s name on the page can obscure who said what.",
+        "method": "Huff goes back to the mailing list and the questions. Both shape whose income makes it into a survey and what gets reported.",
+        "missing data": "An average can arrive without a head count or a range. A dozen similar replies and a thousand widely scattered ones could look alike.",
+        "changed subject": "The experiment counts germs, the advertisement talks about recovery. The change of subject can slip past while the numbers stay perfectly accurate.",
+        "extrapolation": "Carrying the early growth of television forward for decades leaves each household with an implausible collection of sets."
+      }
     }
   ]
 }

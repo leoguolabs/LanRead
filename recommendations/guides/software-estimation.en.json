@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "Steve McConnell helped build software that estimates how much work it takes to build software. His welcome to the reader includes an equation with five factors tucked into an exponent and seventeen multipliers trailing behind. Right next to it sits a calculation you could do in your head. How many requirements have you got? Multiply by the effort one usually takes.\n\nSome researchers are trying to bring errors down from ten percent to five. McConnell has in mind the developer or tester who occasionally has to give someone a number and fears discovering six months later that the job is twice as big as expected.\n\nStart with something countable, then calibrate against the team’s own records. If 250 defects took an average of two hours each and 400 remain, a first estimate is 800 hours—provided the remaining defects are broadly comparable. Record the actual effort, and the next estimate has a better foundation.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Steve McConnell": "He helped build estimation software, yet his first useful calculation for the occasional estimator is one you can do in your head.",
+        "requirements": "Count the things the software must do. A record of how much similar requests usually cost gives that count a meaning in hours.",
+        "average effort": "Take the hours spent on comparable jobs and divide by the number completed. In the defect example that comes to two hours apiece.",
+        "project records": "The team has already fixed 250 defects. Their records give it something firmer than a hunch about the four hundred still waiting.",
+        "actual data": "Writing down the hours the repairs really took lets the next estimator check whether two hours per defect still holds up."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · What has to be ready for the show?",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "The executive hands over a list. The trade show is three months away. Nobody else can join the team. How long will the job take? The project lead goes away, does the arithmetic, and comes back with five months. Each leaves the conversation wondering whether the other understood a word of it.\n\nA better question follows: if we can’t finish everything, do we ship what we have for the show or ship later? That question finally gets the lead a workable assignment. Plan how much the present team can deliver in three months.\n\nA separate example puts the odds of finishing by week eighteen at ten percent. By week twenty-four they’re ninety percent. Which date you promise will make quite a difference to your life in between. It’s like packing a carry-on bag. Sometimes sitting on the lid will do the trick. Sometimes you have to decide which clothes to leave behind.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "target": "The trade show is three months away. That tells the team when the business wants the product, even before anyone calculates the work.",
+        "commitment": "A promise to deliver needs a date, an agreed set of features and a clear idea of how well they must work.",
+        "features": "Five months of work won’t fit easily into three. Which parts does the team really need on the stand at the show?",
+        "median": "Half the projected finishes fall on either side of this middle date. Promise it and there’s still a substantial chance of being late.",
+        "project control": "Once the date and team are fixed, the project lead can start planning what to leave out of the demonstration."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Ten chances to be ninety percent sure",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Ten minutes, no reference books. When was Alexander the Great born? What did Titanic take at the box office worldwide? How long is the Pacific coastline? No exact answers required. Just give a range for each item that you think has a nine in ten chance of covering the answer. Sounds like easy marks.\n\nAmong roughly six hundred participants, the average score is 2.8. Only two percent of the people got eight or more. The instructions never asked people to make their ranges narrow.\n\nAn estimator might reasonably object that measuring coastlines hardly comes up at work. True. But the next assignment might involve a new industry, unfamiliar tools, and employees nobody’s hired yet. How many old schedules could you pull out to check what your own ninety percent means?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "quiz": "Ten questions, ten minutes and no need for an exact answer. The challenge is drawing ranges broad enough to deserve your confidence.",
+        "confidence": "Someone claiming ninety percent confidence might expect about nine hits in ten tries. McConnell’s participants averaged fewer than three.",
+        "upper bound": "This is the high end of the range. If Titanic earned even more worldwide, the answer escaped through the top.",
+        "lower bound": "This is the low end of the range. Put it too high and even a generous upper limit won’t save the guess.",
+        "hit rate": "Count how many of the ten answers landed inside their ranges. That score puts a number on the gap between confidence and accuracy."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Which comes sooner, four months or five?",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "One offer is four months on average, with delivery as early as three months or as late as eight. The other is five months, give or take a week. You have to book a training room and fly in the sales force. Which do you take? Almost every executive McConnell asked took the second.\n\nAt kickoff a manager worried about delays might still squeeze a six-month forecast down to three. Perhaps the pressure will get the team home in five. Surely six is the worst that can happen. Except that now someone has to build an interim version for the show where the finished product was supposed to be on display.\n\nOne company’s jobs averaged a target of twenty-two days and an actual fifty-six. Some had zero days of work left on paper. The developers had already declared victory. Then another group tried to put the pieces together.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "predictability": "Five months give or take a week makes booking flights easier than a four-month average that might turn into eight.",
+        "underestimation": "Squeezing a six-month forecast into three can create extra work when the team has to explain delays and prepare a substitute for the show.",
+        "rework": "One group reports no work left. Then a second group tries to fit the pieces together and finds more work waiting.",
+        "interim release": "When the finished product misses the show, somebody has to build a version good enough to demonstrate and still finish the real one.",
+        "delivery risk": "Knowing how late a delivery might be gives the team time to plan smaller releases before the show is in jeopardy."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · A week for print preview",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "How long to add print preview to the website? Maybe a week. Let me check. The developer looks at the design and code, discovers five weeks of work, and hurries over to the manager’s office. Empty. Later the manager emerges from a meeting with great news. The budget committee loved the idea and wants to see it next week.\n\nFifteen minutes before giving an answer might have brought a few forgotten tasks to mind. Other uncertainties could survive a whole extra week at the calculator. Somebody has to ask the customer what the product should do and keep track of every extra the team agrees to.\n\nAn estimate can narrow as early decisions settle the product scope, requirements and interface. Placing the milestones on a calendar shows that several such decisions may happen close together. Time alone will not resolve unknowns or automatically improve an estimate.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Cone of Uncertainty": "Decisions about scope and design narrow the range of plausible estimates. Another week on the calendar can pass without settling any of them.",
+        "print preview": "A casual guess of one week becomes five after a look at the code. The budget committee has already heard the first number.",
+        "omissions": "An extra fifteen minutes might bring a forgotten task to mind. More decimal places won’t put that work back into the total.",
+        "significant digits": "The last digit should mean something. An estimate that might be off by weeks gains little from being expressed to the hour.",
+        "requirements changes": "Just when the estimate begins to settle, another customer request can reopen questions about the design and the work still to do."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · How many lines connect five people?",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Seat five people in a circle. Draw a line between every pair. Ten lines. Bring up five more chairs and suddenly you have forty-five lines. Who changed the interface? Who’s still using the old version? Keeping everybody informed takes work.\n\nIn the book’s example of a typical business system, ten thousand lines cost thirteen and a half staff months. At that rate a hundred thousand lines should cost 135 staff months. The book’s model estimates 170 instead. The further apart the two jobs are in size, the more expensive that simple multiplication can get.\n\nStick to a neighborhood of similar sizes and the old figures look more promising. One more question, though. Was the last system an internal website or a real-time system with tight response requirements? In the book’s COCOMO II example, stronger and weaker requirements-analysis capability carry effort multipliers of 0.71 and 1.42 respectively. Those are model assumptions, not guaranteed ratios for every team.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "diseconomies of scale": "In the book’s business-system example, ten times the code takes 170 staff months where simple multiplication predicts 135.",
+        "staff months": "One person working for a month contributes one staff month. The unit counts effort even when several people work at once.",
+        "communication paths": "Five people can form ten pairs. Add five chairs and forty-five pairs may now need to agree on which interface to use.",
+        "software type": "A team’s pace on an internal website tells us little about its pace on a system with strict response times.",
+        "requirements analysis": "Finding out what the customer needs takes skill. McConnell’s example gives that skill a large effect on the model’s estimate of effort."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Are there names on that staffing list?",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "Eleven senior engineers, twenty-five staff developers, eight testers. The roster looks impressively complete until you try to ask everyone to estimate next week’s assignments. There isn’t a name on it. Early in a large project you may have to work from information about the project as a whole.\n\nA team of five might already know who’s doing what on Monday morning. They can start adding up individual jobs on day one. The big team will get there too, perhaps after a spell of trying both approaches against some actual work.\n\nThe choice also depends on whether requirements are stable and whether the estimate covers one iteration or several. Consider Scrum as the book describes it. Once a thirty-day sprint starts, the requirements stay put. For estimates within that sprint, the team can think like a sequential project. Look a few sprints ahead and the features are still up for grabs.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bottom-up estimation": "When five people already know Monday’s assignments, each can estimate a piece. Adding the pieces gives the team a starting figure.",
+        "top-down estimation": "A roster with forty-four positions and no names calls for a broader view. The size of earlier projects can help estimate the whole job.",
+        "development stage": "An early staffing plan may list roles alone. Once people have actual assignments, the estimator can ask them about individual tasks.",
+        "iteration": "A completed round tells the team how much it actually delivered. That’s useful evidence when deciding what fits in the next one.",
+        "requirements": "The features for a sprint may already be settled while the list for several sprints ahead is still changing."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · First in line for dessert",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "The emcee needs a head count to order dessert. Bill has a good eye for crowds and gets 335. Karl counts eleven tables across and seven deep. At five per table that’s 385. Lucy saw the occupancy limit of 485 on her way in. The room looks seventy to eighty percent full. Call it 365.\n\nTheir tablemate steps out for a moment. The ticket taker has scanned 407 tickets and confirms that nobody has left. Their table submits 407, gets it right, and eats first.\n\nMcConnell nearly overruled a perfectly good number himself. At their first meeting to review Code Complete for a new edition, the team averaged three minutes a page. Nine hundred pages meant forty-five hours of meetings. Surely they’d get faster. How about allowing two minutes or two and a half? The project manager held out for fresh evidence. Nine hundred pages later, the average was three minutes.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "ticket scanner": "The ticket taker has counted 407 entries and nobody has left. One trip to the door wins the table first place in the dessert line.",
+        "table count": "Eleven tables across and seven deep make seventy-seven tables. Karl still has to guess how many people are sitting at each one.",
+        "occupancy": "Lucy starts from the room’s limit of 485 and estimates how full it looks. Her answer rests on that second judgment.",
+        "defects": "Counting the problems still open gives a repair estimate once the team knows how long similar fixes have taken in the past.",
+        "historical average": "McConnell hoped the reviewers would speed up. Nine hundred pages later their average was still the original three minutes a page."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Nobody will get called back to the old release this time",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "The target is twelve weeks. The estimate says sixteen. The manager has barely mentioned rating the programmers at the thirty-fifth percentile when the executive objects. Surely our people are at least average? A couple of adjustments to the ratings for programmers and requirements analysts and the model shows twenty-three percent less effort.\n\nTry a different opening. We’ve delivered between 300 and 450 lines per staff month and are allowing 400 this time. A little optimistic, perhaps. Now everyone can stop debating who ranks below average and talk about what happened last time.\n\nPeople assigned exclusively to the new release kept getting called back whenever an old customer needed help. After three projects like that, how far will a new manager’s good intentions go? And if the old rate depended on evenings of unpaid work, borrowing it may put those evenings right back on the schedule.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "calibration": "Compare a borrowed productivity rate with what your team actually delivered, including the time people spent helping customers on the previous release.",
+        "industry data": "Figures from similar projects elsewhere can fill a gap in local records. The argument over programmer rankings shows how much judgment enters the choice.",
+        "historical data": "The team’s earlier rate of 300 to 450 lines per staff month gives the proposed 400 a history everyone can discuss.",
+        "project data": "Once the new release is under way, its own pace can show whether old customer requests are still taking time away from development.",
+        "unpaid overtime": "Leave evenings off the timesheet and the old project looks remarkably productive. The next schedule may quietly count on those evenings all over again."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Even the best case gets longer",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "Put data conversion on one line of the schedule and write two weeks beside it. Start the job and two months go by. People can reel off a dozen steps for familiar work. The job nobody understands may get a whole line to itself and no further attention.\n\nMcConnell has an exercise for managers. Ask a developer for one number per feature. Hide the sheet and ask again, this time for best and worst cases. Feature four originally got half a day. Thinking through possible trouble brings to light work that has to happen anyway. Now the range runs from three quarters of a day to two days.\n\nAdd a most likely case of one day. The usual PERT calculation gives that figure four votes and each endpoint one, then divides by six. Across all ten tasks, the expected total is 13.625 days and the actual total is 16.25 days; eight results fall within their individual ranges. Comparing estimates with actuals helps reveal work that was overlooked.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "individual judgment": "When the assignments are known, the person doing the work may be the first to notice what a one-line estimate leaves out.",
+        "PERT": "In this weighted average, the most likely duration gets four votes. The best and worst cases get one each.",
+        "most likely case": "For feature four, one day looks likeliest even though the new range runs from three quarters of a day to two days.",
+        "relative error": "Compare the size of the miss with the time actually spent. Missing by a day matters far more on a short job.",
+        "checklist": "A reminder to spell out the steps in data conversion can expose two months of work hiding under a single two-week entry."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · Who won the pizza?",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Whoever makes the bigger estimating error buys pizza. You find a similar project that took eighteen staff weeks. This one looks about twenty percent bigger, so you round up to twenty-two. The team estimates ten features separately and comes back with twenty-seven. The job takes twenty-nine staff weeks. As you reach for your wallet, you want to know which expert cost you lunch.\n\nOn the whiteboard nobody looks particularly brilliant. Some estimates ran high and others low, so part of the error cancelled out. On a different sheet, everybody puts down the sunniest outcome. That total is twenty, even further off than your estimate.\n\nSuppose the ten jobs are independent, each with a one-in-four chance of meeting its optimistic figure. The odds of all ten doing it are about one in a million. Meeting an overall budget is a different question. Time saved on one job can make up for time lost on another.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "decomposition": "Estimating ten features separately brings the team closer to the eventual total. Reviews and fixes still need places on the list.",
+        "staff weeks": "The final bill of twenty-nine staff weeks counts the work of everyone involved. Several people can contribute during the same calendar week.",
+        "work breakdown structure": "Under each promised feature, list the jobs needed to finish it. Empty spaces can reveal a missing review or test.",
+        "variance": "High and low misses can cancel when tasks vary independently. A shared source of delay may push several estimates off in the same direction.",
+        "coverage": "Check how often earlier results landed inside the promised ranges. Ten optimistic endpoints tell a different story from ten typical outcomes."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · How much weight should another report carry?",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Mike needs a number for a sales planning meeting. The last system took thirty staff months. Triad, its new companion, looks a little larger. About the same interface, more reports. With clues like these, people in McConnell’s classes offered answers from thirty to 144 staff months.\n\nBack in the story, the team counts. Fourteen web pages become nineteen. Ten database tables become fourteen. The foundation classes really do stay put at fifteen. Converting five subsystems to lines of code puts the new system at about 1.45 times the old size, suggesting forty-four staff months at the old project’s productivity.\n\nThe business rules are anybody’s guess. Start with a multiplier of 1.5 and let that number swing fifty percent either way. With the other pieces held steady, total effort ranges from thirty-eight to forty-nine staff months. Spread the same doubt over the entire system and you get twenty-two to sixty-six. So much for counting all those tables.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "analogy": "Mike starts with a related system that took thirty staff months. Counting what changed gives “a little larger” a more useful meaning.",
+        "database tables": "The old system had ten tables and Triad needs fourteen. That part grew considerably faster than the foundation classes, which stayed at fifteen.",
+        "graphs and reports": "Treating a graph and a report as equal amounts of work is a provisional choice. The estimate depends on the weight each one gets.",
+        "business rules": "These are hardest to count. Varying their estimate alone shows how far that particular uncertainty can move the project total.",
+        "staff months": "At the old team’s pace, a system about 1.45 times the size of a thirty-staff-month project would take roughly forty-four staff months."
+      }
     },
     {
       "chapterTitle": "Chapter 12 · How many weeks in 180 story points?",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Sixty user stories add up to 180 points. Ask for a delivery date and the team has a problem. Everybody sized the stories together on the same scale. Nobody has yet shown what a point costs this particular team.\n\nThree weeks later the first iteration has delivered twenty-seven points using twelve staff weeks. That’s nine points per calendar week and 2.25 per staff week. Keep the same team, set holidays aside for now, and the projection for the whole job from the beginning is twenty weeks and eighty staff weeks. Another delivery will give them another chance to check.\n\nThe scale itself deserves a second look. Does a thirteen-point story actually require more than four times the effort of a three-point story? If thirteen just means extra large, adding it to three makes about as much sense as adding two T-shirt sizes.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "proxy": "Before there’s code to measure, a count of pages or reports can stand in for size if earlier work shows a useful relationship.",
+        "story points": "The sixty stories total 180 points. Their relative sizes give no delivery date until the team has measured its own pace.",
+        "velocity": "The first three weeks delivered twenty-seven points. Nine points per calendar week gives the team its first way to forecast the whole job.",
+        "standard components": "On similar systems, counting familiar pieces such as pages and reports can give a useful first idea of how much work is coming.",
+        "T-shirt sizing": "Small, medium and large put jobs in order. They don’t tell us how many small jobs would add up to a large one."
+      }
     },
     {
       "chapterTitle": "Chapter 13 · What if everyone guessed low?",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Draw a scale from zero to twenty staff months on the board. The first round leaves marks scattered across it. By round three they cluster around twelve to fourteen. What if everybody agrees right away? The coordinator should give somebody the job of picking holes in that easy agreement.\n\nNumbers come in anonymously. The work each person allowed for needs to come out in discussion. The quietest person in the room may have seen a complication everyone else missed. Keep the scale the same on the next round and you can see whether the estimates are moving together or apart.\n\nOn a hard problem McConnell set, about a fifth of the groups missed the answer with their entire initial range. No average could get them outside those endpoints. About a third of those groups eventually settled on a number beyond their original range and closer to the answer.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "group review": "Separate first estimates give a quiet reviewer a chance to spot work everyone else has overlooked before the room settles on a number.",
+        "Wideband Delphi": "Reviewers estimate privately, compare their assumptions and try again. By the third round the marks cluster around twelve to fourteen staff months.",
+        "anonymity": "Putting numbers on the board without names makes it easier to discuss what each estimate includes before anyone defers to a senior colleague.",
+        "disagreement": "A wide spread can mean two people counted different jobs. Asking which tasks each allowed for gives the next round something to work with.",
+        "consensus": "A roomful of people can all guess low. If the marks agree immediately, McConnell wants someone assigned to challenge them."
+      }
     },
     {
       "chapterTitle": "Chapter 14 · Eight dots inside the box",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "The manager requires both completion within eleven months and no more than fifty staff months. In the book’s simulation, only eight of a thousand runs meet both limits. The result depends on the model inputs; it is not an independent guarantee of the project’s success probability.\n\nEach dot came from a simulation. For every run the software sampled a productivity rate, a program size, and a rate at which people joined the team. If the boss can live without a few features, pull up a chair alongside, change the inputs, and see how crowded the rectangle gets.\n\nNow ask a question on the boss’s behalf. Whose productivity went into the calculation? Some tools can work from your own record of lines delivered, staff months spent, and calendar months elapsed. Even an expensive tool can carry a mistaken assumption into every one of those thousand dots.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Monte Carlo simulation": "Each dot represents a fresh combination of size, productivity and hiring pace. Only eight of a thousand dots fit both limits in this model.",
+        "staff months": "The manager allows fifty months of work altogether, adding up each person’s contribution even when their time on the project overlaps.",
+        "calendar months": "The team has eleven months from start to delivery. Meeting the labor budget alone doesn’t put the project inside that deadline.",
+        "productivity": "Each run makes an assumption about how much work the staff can finish in a month. Whose past performance supplied that figure?",
+        "staff buildup": "Hiring gradually leaves fewer hands available at the start. The same eventual head count can produce a very different finish date."
+      }
     },
     {
       "chapterTitle": "Chapter 15 · Was one chapter nearly a third of the book?",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "For two years Steve McConnell researched and drafted sample chapters, comfortably assuming he knew how big the first edition of Code Complete would be. Then he prepared his first proposal for the publisher. To show he could finish the job, he estimated each section of the outline and added the results. The total was far larger than he expected.\n\nSurely there was a mistake. He tried another route: use the sample chapters to estimate the average work represented by an outline point, then apply that average to the whole outline. The two estimates came out close. The number he had carried around for two years was starting to look suspect.\n\nOne sample chapter offered another clue. If his original estimate were right, completing that chapter should have meant he was much further along than he felt. In the end, the first draft came remarkably close to the estimate drawn from the outline.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Code Complete": "McConnell carried a comfortable idea of his first edition’s length around for two years. Preparing a proposal for the publisher upset it overnight.",
+        "sample chapter": "Finished chapters tell him how much writing an average point on the outline represents. The rest of the book suddenly looks much longer.",
+        "outline": "Adding up section lengths gives a total McConnell can hardly believe. The first draft ends up remarkably close to it.",
+        "cross-check": "The sum of the sections and the average from the samples agree. It’s the number in the author’s head that now looks doubtful.",
+        "estimation bias": "Two years made McConnell’s first guess feel familiar. Two separate calculations finally gave him reason to question it."
+      }
     },
     {
       "chapterTitle": "Chapter 16 · Seventeen staff months either way",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "Ten staff months at first sight. Still ten when the product definition wins approval. Thirteen as the requirements firm up, fourteen after interface design, sixteen at the first interim release. Final tally, seventeen. A customer watching the budget climb at every turn might dread the next update.\n\nA second estimation history ends at the same 17 staff months. As information improves, the range narrows from 3–40 to 5–20, 9–20, 12–18 and finally 15–18 staff months. Every range contains the final outcome.\n\nDuring the project, that final outcome is not yet known. Suppose the first milestone on a six-month plan takes six weeks instead of four. If the whole plan assumed the same optimistic pace, adding only two weeks may not be enough. Finding the deviation early leaves time to discuss scope or use contingency.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "reestimation": "As requirements settle and working versions appear, the team replaces its first guesses with what it has learned from the job.",
+        "milestone": "Product approval, interface design and the first release are occasions to revisit the numbers. Setting those dates early helps customers expect revisions.",
+        "actual progress": "The first four weeks of work took six. If the same pace underlies the whole plan, the delay could reach well beyond two weeks.",
+        "range": "Three to forty staff months eventually narrows to fifteen to eighteen. Every interval leaves room for the final tally of seventeen.",
+        "task assignment": "Once names replace job titles on the plan, the people responsible can say how long their own pieces are likely to take."
+      }
     },
     {
       "chapterTitle": "Chapter 17 · When can we give the customer a number?",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "The product definition has just won approval. Three people have estimated the job three different ways and settled on a figure. Under the first procedure, that number can’t go out alone. The range runs from half the figure to twice it. The only budget it can support yet is for completing product design.\n\nThe second procedure suits a business that already knows its annual budget and staff. How much can they deliver? Take a month at most for the first iteration. No forecast yet for the whole year. After three iterations, use the team’s actual pace to commit to ninety to a hundred percent of the projected story points. Each iteration has to leave the product ready for release.\n\nThe NASA Software Engineering Laboratory’s method starts by counting subsystems and uses them to estimate later quantities. The hard part to borrow is the decades of records behind those numbers.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "standard procedure": "A written routine tells the estimator when a number can go to a customer, what must accompany it and when to check it again.",
+        "stage review": "In the first procedure, approval of the product definition supports a budget only for the next stage, completing the design.",
+        "budget": "One procedure begins with a fixed amount to spend and asks what that will buy. The forecast still needs its own record.",
+        "iteration": "After three short rounds the team has a pace of its own to work from. Each round must leave something ready for release.",
+        "external commitment": "A customer promise depends on how much uncertainty the team can accept. The first loose estimate may support only the next piece of work."
+      }
     },
     {
       "chapterTitle": "Chapter 18 · A quick lookup or a full report?",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "Who’s the best hitter in baseball? Spread batting averages, home runs, and on-base percentages across the table and the fans will keep arguing. McConnell wonders why anyone expects a single number to settle a question as complicated as the size of a piece of software.\n\nBefore anyone writes code, there may already be a specification. Where can users change information? Where does entering an identifier simply bring back a record? Which reports combine and format information from many records? Count those operations and two kinds of files, giving weight to complexity. The example comes to 284 function points.\n\nSuppose the team will use Java. The book’s conversion table allows roughly forty to eighty lines per point, suggesting about eleven thousand to twenty-three thousand lines. Even if everyone agrees on the function points, the conversion alone leaves an upper figure twice the lower one before rounding.\n\nWhen requirements are too sketchy for a full count, the Dutch approximation starts with two file types: multiply internal logical files by 35 and external interface files by 15, then add the results. The rough indicator still needs calibration against project data.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "function points": "Count and weight the operations users need and the groups of data involved. The example reaches 284 points before anyone writes code.",
+        "external query": "Enter an identifier and get back a record already on file. The system has only to find the information requested.",
+        "external output": "A report can combine several records and calculate a fresh result. That takes the count beyond a simple lookup.",
+        "logical files": "Group information according to what belongs together in the business. Who maintains each group determines which kind of file to count.",
+        "Dutch method": "For an early approximation the book gives an internal logical file thirty-five points and an external interface file fifteen. Local results still matter."
+      }
     },
     {
       "chapterTitle": "Chapter 19 · Five old projects, two early departures",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "Project C delivered over 3,700 lines per staff month. Project E barely topped 600. Both come off the shortlist for a new Java business system. C amounted to just over 7,000 lines in all. E topped 340,000. The new job looks like 65,000 to 100,000 lines.\n\nThe three survivors delivered between 986 and 1,612 lines per staff month. Pair the smallest size with the fastest rate and the largest size with the slowest. That suggests forty to 101 staff months. Now try software and run a little experiment. Keep the description of the job fixed and change only the records used to calibrate the model.\n\nWith local history the twentieth to eightieth percentiles span sixty-five to ninety-four staff months. With industry averages the range stretches from forty-seven to 216. After comparing several approaches, McConnell would report sixty-five to a hundred staff months, with eighty his best estimate.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "productivity": "The smallest project delivered over 3,700 lines per staff month. Dropping it from the comparison leaves a slower but more relevant group.",
+        "staff months": "An effort figure only covers the jobs counted in the earlier records. If management time was missing then, it still needs a place now.",
+        "lines of code": "The new system may take 65,000 to 100,000 lines. Even before choosing a development rate, the estimate already has considerable room to move.",
+        "industry averages": "With the wider industry figures, the same job comes out at forty-seven to 216 staff months across the middle sixty percent of results.",
+        "calibration": "Only the records feeding the model change. Using local experience narrows the middle range to sixty-five through ninety-four staff months."
+      }
     },
     {
       "chapterTitle": "Chapter 20 · How many months in eighty staff months?",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "Take the cube root of eighty staff months and multiply by three. About thirteen months. Suppose exactly four people are available from today until the end. Would you promise the customer that date? The handy little formula assumes you can get the staffing level the answer implies.\n\nEven an ample supply of people has its surprises. Lawrence Putnam looked at roughly five hundred business systems averaging 57,000 lines. Moving from teams of three to five into the five-to-seven band shaved a little off the schedule. In the next band, nine to eleven people, effort and elapsed time both climbed.\n\nBack to those eighty staff months. To finish in twelve months takes six or seven people on average. The better-supported methods point to eleven and a half to fourteen months. But if actual names and start dates show you can’t muster the effort until month fifteen, believe the roster.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "calendar months": "These are the months the customer waits. Eighty staff months of work might fill about thirteen calendar months if enough people are available.",
+        "cube root": "McConnell’s quick formula takes the cube root of the effort and triples it. Duration grows more slowly than total labor in this model.",
+        "team size": "A twelve-month finish on eighty staff months needs six or seven people on average. A roster of four can’t supply that effort.",
+        "parallel work": "Extra people help only where several tasks can advance together. In Putnam’s larger teams even the elapsed time sometimes grew.",
+        "schedule compression": "Trying to keep every feature while cutting the calendar can create more meetings and redone work, eating into the time saved."
+      }
     },
     {
       "chapterTitle": "Chapter 21 · One hour on the game clock",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "American football takes sixty minutes on the game clock and two to four hours on the wall clock. A staff month has two clocks too. Calls about the old system in the morning, training in the afternoon, another project waiting. When will a whole month of concentrated effort finally accumulate?\n\nIn the business system of eighty thousand lines, architecture, construction, and system test use up all eighty staff months. Who works out the requirements? Who manages the project? The book’s example adds 5.2 and 10.4 staff months respectively. Another company might have included both in its starting figures.\n\nThen there’s the unexpected. The first risk in the table carries a five percent chance of a fifteen-week delay. Its contribution to expected delay is just three quarters of a week. All four together contribute 4.25 weeks. If that first risk comes through, the allowance covers less than a third of the damage.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "focused effort": "A month at the office can include training, support calls and another project. Only part of that time belongs to the new system.",
+        "activity allocation": "Architecture, construction and testing already use all eighty staff months. Requirements and management need their own allowance if the original count left them out.",
+        "defect removal": "Each review or test round has the defects that survived earlier rounds to work on. That changes the number it can remove.",
+        "risk exposure": "A five percent chance of a fifteen-week delay contributes three quarters of a week to the expected delay in the table.",
+        "contingency": "The four risks average 4.25 weeks of delay together. If the first one happens, fifteen weeks of trouble arrive all at once."
+      }
     },
     {
       "chapterTitle": "Chapter 22 · The budget cell takes one number",
@@ -516,7 +670,14 @@
       ],
       "aiNarrative": "An estimate of six months, with the possibility of finishing earlier or later. Upstairs that becomes six months. Before blaming the manager for selective hearing, consider the possibility that the manager has just run up against a corporate budget spreadsheet with room for exactly one number.\n\nA different six-month estimate comes with ten conditions. Three technical leads join full time on March 15. The entire development and test staff follow on April 15. One condition takes a little more faith. People are supposed to take fewer sick days this summer. Each condition that fails gives a reason to reopen the estimate.\n\nA second-quarter forecast is less likely to be reduced to May 21 as it is passed along. Once a promise is on the table, try setting several dates side by side. March 1 is the commitment. April 1 is the current forecast. That month between them deserves a conversation today.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "assumptions": "The six-month estimate depends on three leads arriving in March and the rest of the staff in April. Even sick days enter the calculation.",
+        "risk statement": "A forecast can leave room for several outcomes. The risk of missing a promise depends on which of those dates someone chose to promise.",
+        "range": "An early and a late finish tell a fuller story than six months alone. The budget spreadsheet has room for only one number.",
+        "quarter": "A second-quarter forecast makes the uncertainty harder to lose in retelling. A particular day in May would promise precision the team doesn’t have.",
+        "commitment date": "The customer was promised March 1 and the team now expects April 1. The gap is already a month, even before March arrives."
+      }
     },
     {
       "chapterTitle": "Chapter 23 · What’s so special about six months?",
@@ -538,7 +699,14 @@
       ],
       "aiNarrative": "The seller needs ten thousand dollars for the car. The buyer can go no higher than nine. Just as the deal looks dead, the reason for selling comes out. The seller wants a boat. The buyer happens to distribute boats and can knock two thousand dollars off the price of that very model. Same offer for the car, a thousand dollars ahead on the deal.\n\nGiga-Blat 4.0 has a similar gap. The finished release needs at least eight months. The executive allows six. Every feature that can go has gone. The technical lead finally asks what’s driving that particular date.\n\nThe annual trade show is coming. Missing the chance to demonstrate the software to key accounts could delay sales a whole year. How about a beta version and a tester who knows its quirks to run the demonstration? A successful demonstration on the exhibition floor suddenly looks possible while the finished release is still at least two months away.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sales cycle": "Missing the annual show could put off orders from key customers for a year. That’s why the executive keeps coming back to six months.",
+        "trade show": "The date is fixed, but what has to happen that day? A convincing demonstration suddenly looks possible before the whole release is ready.",
+        "beta release": "A tester who knows the unfinished version’s quirks might demonstrate it at six months while work continues on the final product.",
+        "shared commitment": "Once the executive explains the show and the lead explains the work, both can judge the risks of demonstrating an early version.",
+        "quarterly budget": "Finance may release money a quarter at a time. That can limit when the team can bring in the people a faster plan requires."
+      }
     },
     {
       "chapterTitle": "Appendix A · The twelfth check mark",
@@ -560,7 +728,14 @@
       ],
       "aiNarrative": "All the features of the new system are accounted for. Who builds the installer? Who converts the old records to the new format? Who works on the day the old system gives way to the new one? An estimate is incomplete if installation, conversion or cutover work is missing.\n\nSeveral of the first eleven deserve a phone call too. Did the people doing the work help estimate it? How big were the old projects that support this pace? If there was some hard bargaining, which features came off the list? Or did someone just shave a bit off the final number?\n\nMcConnell regards a score of seven to nine as broadly useful for guiding a project, though it may be optimistic. A missed cutover task requires adding the work and people involved; a missing risk allowance calls for reconsidering uncertainty.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sanity check": "A complete feature list can still omit the installer, the conversion of old records and the people needed on launch day.",
+        "twelve questions": "Each yes earns a point. McConnell thinks seven to nine may be enough to guide the work, with some optimism still in the figures.",
+        "past productivity": "Before trusting a promised pace, ask how large the projects behind it were and whether they counted the same kinds of work.",
+        "risk allowance": "A missing installation task needs hours added to the plan. Uncertain events need a separate allowance for what might go wrong.",
+        "cutover": "Someone must be there when the old system gives way to the new one. That day’s work belongs in the estimate too."
+      }
     },
     {
       "chapterTitle": "Appendix B · Bring back those ten pairs of numbers",
@@ -582,7 +757,14 @@
       ],
       "aiNarrative": "The estimation quiz scores a range by whether it contains the reference value, with matching units. The heaviest blue whale in the key weighs 170 metric tons, or 170,000 kilograms. If you wrote a hundred to two hundred, it helps to remember what you were measuring before you award yourself the point.\n\nTwo rows deal in money, and the footnote goes to some trouble to explain the billions. The answer for US currency in circulation in 2004 is $719.9 billion. Titanic’s worldwide box office stands at $1.835 billion in this old table. Looking up a fresh total today would change the question.\n\nThe key puts Shanghai at thirty-one degrees north and Alexander the Great’s birth in 356 BC. Comparing reference values with estimated ranges shows whether misses tend to fall at the same end and how well confidence is calibrated.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "answer key": "Lay the ten original ranges beside the reference figures. Look for answers that escaped at the same end again and again.",
+        "latitude": "The key places Shanghai at thirty-one degrees north. A range earns the point if it covers that location in degrees of latitude.",
+        "currency in circulation": "The table gives $719.9 billion for the United States in 2004. A figure for another year would answer a different question.",
+        "box office": "The quiz uses Titanic’s worldwide earnings as they stood in its source table, $1.835 billion. Later ticket sales don’t enter this score.",
+        "metric tons": "The whale in the answer key weighs 170 metric tons or 170,000 kilograms. A guess of one hundred to two hundred needs its unit attached."
+      }
     },
     {
       "chapterTitle": "Appendix C · Keeping estimates grounded",
@@ -604,7 +786,14 @@
       ],
       "aiNarrative": "When someone demands a schedule immediately, McConnell suggests asking for even fifteen minutes to count what can be counted and calculate from evidence. If repaired defects have taken two hours each on average, 400 comparable remaining defects suggest roughly 800 hours as a starting estimate. Do not cut the result merely because the team feels more practiced.\n\nAn estimate is not finished once announced. When tasks are clear enough, ask the people who will do them to estimate their own work. If a milestone is missed, reassess using actual progress and tell stakeholders when to expect an update. The new figure still depends on whether the remaining work resembles what has already been done.\n\nDiscussing alternative plans helps a team find tradeoffs, but a lively meeting is no substitute for an estimate and does not itself create a delivery commitment. McConnell separates the assessment of likely outcomes from the promise people are willing to make, then asks them to weigh scope, dates and risk together.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "tip numbers": "The appendix gives each recommendation a number so a reader can find the original discussion and see what conditions went with the advice.",
+        "snap estimates": "Even fifteen minutes can turn a hurried guess into a count of outstanding defects and a check on how long similar repairs took.",
+        "cross-checking": "A software tool can carry a bad assumption through every calculation. A second route to the answer may bring it to light.",
+        "reestimation": "A missed milestone tells the team something about its pace. McConnell asks for a fresh look at the work left and a date for the next update.",
+        "planning options": "If the forecast misses the target, a smaller first delivery or a different order of work may make room for a promise everyone can keep."
+      }
     }
   ]
 }

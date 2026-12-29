@@ -4,7 +4,7 @@
   "title": "Programming Collective Intelligence",
   "language": "en",
   "edition": "Toby Segaran, Programming Collective Intelligence, first edition (2007), ISBN 9780596529321",
-  "summary": "Can movie ratings help someone find a film they might enjoy? Can the words used by a group of blogs reveal which ones belong together? In his review of Toby Segaran's Programming Collective Intelligence, Doug Hellmann describes a book that uses Python to turn contributions from many people into recommendations, classifications, and predictions.\n\nA movie recommender begins by finding people with similar tastes, then compares recommendations based on users with those based on items. Blogs are grouped by their words. A search example combines page content, links, and clicks to rank results. A flight-scheduling problem introduces optimization, alongside the limits of different approaches.\n\nDocument filtering, decision trees, and price models tackle other questions. What features can a program draw from an article? How can known outcomes help build classification rules? How might nearby examples help estimate a price? Later examples explore nonlinear classification, themes in news, and programs represented as trees that can be changed and tested. The closing survey revisits the techniques with fresh examples.\n\nHellmann likes the way Segaran builds Python examples gradually and finds the exercises useful for exploring further. He describes the mathematical explanations as clear and the book as dense but enjoyable. He also finds some variable names and parts of the code presentation less clear, making certain examples harder to follow.\n\nThe review was written in 2007. Its software and website APIs belong to that period and may no longer work as described.\n\nTranslated and adapted from Doug Hellmann's review, shared under the same license: https://doughellmann.com/posts/book-review-programming-collective-intelligence/. CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "summary": "Two readers love the same three books. Should the fourth book on one shelf go straight onto the other? Segaran turns ratings into distances, groups and predictions. Change the way you measure similarity, then try a reader with only one rating. See which recommendations survive both tests.\n\nThree stops along the way\n\nMaking Recommendations\nHow can critics with similar tastes help Toby choose a film?\n\nModeling with Decision Trees\nWhich visitor details does the decision tree use to divide trial users?\n\nFinding Independent Features\nCan a news article carry more than one theme?\n\nOverview adapted and expanded by LanRead with reading questions. Background source\nWikipedia contributors\nCollaborative filtering\nhttps://en.wikipedia.org/w/index.php?oldid=1389253245\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
   "keyPoints": [
     "Turn ratings, clicks, and text into comparable observations before looking for patterns.",
     "Similarity measures, features, and cost functions shape the answers a system can produce.",
@@ -31,7 +31,12 @@
       ],
       "aiNarrative": "A bookshop does not need to write every recommendation by hand. As people browse, buy, and review, they leave connections between readers and books. Segaran begins with these ordinary actions and asks how software can make them useful to the next visitor.\n\nHe introduces a family of problems—recommendation, search, classification, and prediction—and the basic cycle of collecting observations, finding patterns, and feeding results back into an application. The examples build small systems in Python.\n\nA click or a missing rating is still only an observation. As the algorithms get more elaborate, keep asking what the system can see and what it has no way to know.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "participation": "Shoppers contribute to the bookshop’s recommendations each time they rate, browse or buy a book, often without setting out to help.",
+        "feedback": "What the shop recommends affects which books people see. Their choices then shape the next round of recommendations.",
+        "machine learning": "The shop draws on patterns in past purchases to suggest what a new visitor might enjoy reading."
+      }
     },
     {
       "chapterTitle": "Making Recommendations",
@@ -51,7 +56,12 @@
       ],
       "aiNarrative": "Toby wants a film to watch, and a handful of critics have already rated several titles. The chapter compares their shared ratings using distance and Pearson correlation, then lets the critics whose tastes resemble Toby’s contribute more to his predicted scores. This user-based example uses only critics with positive similarity. For each candidate film, it divides their weighted ratings by the sum of those critics’ similarities.\n\nTurn the table around and the question changes: which films are liked by similar people? Item similarities can be calculated ahead of time. Bookmark data and MovieLens show how a recommendation engine can be fed by larger collections of behavior.\n\nThe measures do not mean the same thing, and sparse ratings can leave little overlap to compare. The del.icio.us API is a historical example; the code and service should not be assumed to work unchanged today. The book’s distance illustration takes the square root of the squared differences, but its example code does not; the two formulas can produce different values.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "similarity": "Two critics may disagree on how many stars to award yet agree closely on which films deserve more than others.",
+        "collaborative filtering": "To find Toby a film, the example looks for critics who liked the same films he did and checks their other favourites.",
+        "weighted ratings": "A critic whose taste closely matches Toby’s gets more say in the predicted score for a film he hasn’t seen."
+      }
     },
     {
       "chapterTitle": "Discovering Groups",
@@ -71,7 +81,12 @@
       ],
       "aiNarrative": "Collect words from blog feeds and arrange their counts in a table: each row is a blog, each column a word. A tree can bring search-engine blogs together, although writing style or the day’s sample can also create misleading neighbors.\n\nHierarchical clustering builds a nested family of groups. K-means starts with a fixed number of centers and assigns each blog to its nearest center, then updates the centers from the groups’ means and repeats. A second example groups desired possessions by overlap among the people who want them.\n\nFinally, multidimensional scaling places the items on a flat page while trying to preserve their original distances. The picture makes structure easier to see, but compression loses information and the result depends on the distance measure.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "hierarchical clustering": "The tree records which blogs grouped together first and how those small groups eventually joined larger ones.",
+        "k-means": "The number of groups is fixed in advance. Which blogs belong together can change as the centre of each group moves.",
+        "projection": "Fitting a table of word counts onto a flat page makes neighbours easy to spot, at the price of distorting some distances."
+      }
     },
     {
       "chapterTitle": "Searching and Ranking",
@@ -91,7 +106,12 @@
       ],
       "aiNarrative": "Search begins with a practical problem: record which words appear on which pages, and where. A crawler follows links, an index stores locations, and a query joins those records to find candidate pages.\n\nRanking comes next. Frequency, position, and the distance between words each favor different results. PageRank adds the structure of incoming links: a link can carry more weight when its source has fewer outgoing links.\n\nThe chapter also builds a small neural network that adjusts connections after users choose results. A click is useful feedback, not a complete measure of satisfaction. The original interfaces and code belong to their time and need checking before reuse.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "index": "Like the index of a book, this one tells a reader where to look. It even records positions within a page.",
+        "PageRank": "A page with few outgoing links can pass a larger share of its importance along each one.",
+        "click feedback": "A reader’s choice among the results can influence the next ranking. The click alone says little about how useful the page proved."
+      }
     },
     {
       "chapterTitle": "Optimization",
@@ -111,7 +131,12 @@
       ],
       "aiNarrative": "The Glass family flies to New York from different cities. The cheapest tickets may leave someone waiting at the airport for hours, so the chapter builds a cost function that combines fares, waiting, and a possible extra rental-car charge.\n\nRandom search, hill climbing, simulated annealing, and genetic algorithms then try different schedules. Hill climbing can settle in a local valley; annealing sometimes accepts a worse move early on to explore beyond it.\n\nThe same machinery assigns dorm rooms and lays out a social network. A drawing with no crossing lines can still be crowded, a reminder that an optimizer follows the objective it is given. Some first-edition formulas and code contain apparent errors and need review.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "cost function": "For the Glass family, the bill includes hours spent waiting at the airport and a possible extra day’s car hire alongside the airfares.",
+        "annealing": "Occasionally accepting a worse choice early on gives the search room to change course.",
+        "genetic algorithms": "Keep stronger candidates, recombine them and make random changes to some choices."
+      }
     },
     {
       "chapterTitle": "Document Filtering",
@@ -131,7 +156,12 @@
       ],
       "aiNarrative": "A rigid spam rule can catch the wrong person: some people write in capitals, while others discuss medicines for work. Instead, the classifier learns from examples its user labels.\n\nNaive Bayes combines the evidence associated with words and categories. An assumed starting probability keeps a single encounter from producing absolute certainty. Naive Bayes assumes words are conditionally independent given the category, an assumption that real text may not satisfy.\n\nAn RSS example separates Python the snake from the language and the comedy troupe, then experiments with titles, word pairs, and publishers. Different thresholds reflect different costs of mistakes; old service interfaces and code should be checked before use.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "features": "A headline, a pair of words or the publisher’s name can help distinguish a story about snakes from one about Python programming.",
+        "naive Bayes": "Once a category is given, the model treats each word as independent evidence. Words that usually travel together complicate that assumption.",
+        "thresholds": "A message may need an especially strong lead in the spam category before a filter risks discarding a genuine letter."
+      }
     },
     {
       "chapterTitle": "Modeling with Decision Trees",
@@ -151,7 +181,12 @@
       ],
       "aiNarrative": "A site records where trial users came from, how many pages they viewed, whether they read the FAQ, and what service they chose. A decision tree tries possible questions and puts useful divisions near the top.\n\nThe branches show how the model reached its answer. Yet a tree that keeps splitting can memorize quirks in a small sample. Pruning folds weak branches back together to reduce that apparent certainty.\n\nHouse-price and website-rating examples extend the idea to numerical outcomes and missing fields. These are associations in particular data, not evidence of universal causes; the first-edition implementation also deserves scrutiny.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "information gain": "A question about the pages a visitor viewed earns its place by narrowing the range of likely choices.",
+        "pruning": "Folding two weak branches back together can keep the tree from treating a quirk of a few visitors as a dependable rule.",
+        "missing data": "If a visitor’s answer is missing, the estimate can draw on both branches the tree might have followed."
+      }
     },
     {
       "chapterTitle": "Building Price Models",
@@ -171,7 +206,12 @@
       ],
       "aiNarrative": "The wine prices in this chapter are deliberately invented from rating and age, with noise added. One nearby bottle may be an odd bargain; average too many and the peak in prices disappears.\n\nWeighting closer neighbors helps, but a large numerical range for bottle size can overwhelm other variables, while an aisle number may add only noise. Rescaling and repeated training/test splits provide a way to compare choices.\n\nNow imagine a discount channel that the dataset never recorded. A single estimated price can fall between two groups of buyers. Plotting a distribution exposes the two peaks, though the result remains an estimate based on the available samples.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "nearest neighbors": "In the invented wine market, bottles of similar age and quality give a starting point for estimating an unfamiliar bottle’s price.",
+        "scaling": "Bottle size can outweigh age and rating simply because its numbers are larger. Rescaling changes which wines look alike.",
+        "cross-validation": "Some bottles are set aside for testing. Repeating the split shows how well the estimates hold up on unfamiliar wines."
+      }
     },
     {
       "chapterTitle": "Advanced Classification: Kernel Methods and SVMs",
@@ -191,7 +231,12 @@
       ],
       "aiNarrative": "An imaginary dating dataset begins with two people’s ages. A straight line, or a long sequence of horizontal and vertical cuts, struggles with a curved boundary. The example makes a broader point: how data is represented matters as much as the algorithm chosen.\n\nSquare coordinates in a circular example and the enclosed class moves into a region that a line can separate. The kernel trick lets a classifier work with transformed relationships without explicitly listing every dimension.\n\nSupport-vector machines then seek a wide margin between classes, with cross-validation used to assess choices. The matching example simplifies gender and relationships and cannot establish rules about real people; its mapping and social APIs are historical.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "linear boundary": "In the imaginary dating example, a single straight line struggles to separate the two kinds of pairs on a plot of their ages.",
+        "kernel trick": "Similarity calculations give indirect access to features in a higher-dimensional space.",
+        "maximum margin": "Keep the boundary as far as possible from the closest examples on either side."
+      }
     },
     {
       "chapterTitle": "Finding Independent Features",
@@ -211,7 +256,12 @@
       ],
       "aiNarrative": "News articles become a matrix of word counts. Clustering can place similar reports together, but a story may cover politics, a place, and an economic event at once; assigning it to just one bucket can miss that overlap.\n\nNon-negative matrix factorization approximates the large table with two smaller ones: word weights for each feature and feature weights for each article. Election stories provide a recognizable pattern, while an isolated story may fit none of the discovered themes particularly well.\n\nThe chapter also applies the method to stock trading volumes, looking for patterns affecting one or several companies. A pattern can suggest a date to investigate; it cannot by itself prove that an event caused the change in trading volume or predict an investment return.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "non-negative matrix factorization": "Split a table of word counts into two smaller tables with no negative entries.",
+        "themes": "A single election story can share language with reports about a particular region and reports about the economy.",
+        "reconstruction": "Multiply the two tables back together and measure the difference from the original word counts."
+      }
     },
     {
       "chapterTitle": "Evolving Intelligence",
@@ -231,7 +281,12 @@
       ],
       "aiNarrative": "A small program becomes a tree: test whether x is greater than 3, then return either y+5 or y−2. Branches can be replaced or exchanged, giving randomly generated programs a way to vary across generations.\n\nThe first challenge asks them to recover a hidden formula from input-output examples. An evolved tree can fit every example yet express the answer far more awkwardly than a human would. Correctness and simplicity are separate questions. Fitting the given examples does not guarantee correct answers for unseen inputs.\n\nThe second challenge is Grid War, where pieces chase each other and repeating a direction loses the game. Programs play tournaments and successful ones reproduce, but opponents evolve too: last generation’s champion is not guaranteed to remain one.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "program trees": "A question about x sits at a fork. Follow either branch to see what the little program will do with y.",
+        "mutation and crossover": "Replace one subtree or let two programs exchange branches.",
+        "fitness": "A Grid War champion earns another generation of descendants. Its standing can slip as the opponents change too."
+      }
     },
     {
       "chapterTitle": "Algorithm Summary",
@@ -249,9 +304,14 @@
         "Methods differ in interpretability, computation, and updating.",
         "Every model is limited by its training examples and representation."
       ],
-      "aiNarrative": "The final chapter lays the methods side by side. A Bayesian classifier accumulates evidence from features, a decision tree exposes its questions, and neural networks and support-vector machines can represent more complicated relationships. A decision tree shows its path of splits, while neural-network weights are usually harder to interpret.\n\nFruit, basketball players, and camera prices bring the comparisons back to concrete cases. A tree may confidently call a huge unfamiliar object an apple; a nearest-neighbor estimate changes when the scale or number of neighbors changes.\n\nClustering, multidimensional scaling, and matrix factorization explore unlabeled data, while optimization searches for a low-cost solution. The useful starting question is what you need: an explainable decision, a numerical prediction, or a first look at hidden structure?",
+      "aiNarrative": "The final chapter lays the methods side by side. A Bayesian classifier accumulates evidence from features. Follow a decision tree from one branch to the next and you can see the question at each split. Neural networks and support-vector machines can represent more complicated relationships, though the weights in a neural network are usually harder to interpret.\n\nFruit, basketball players, and camera prices bring the comparisons back to concrete cases. A tree may confidently call a huge unfamiliar object an apple; a nearest-neighbor estimate changes when the scale or number of neighbors changes.\n\nClustering, multidimensional scaling, and matrix factorization explore unlabeled data, while optimization searches for a low-cost solution. The useful starting question is what you need: an explainable decision, a numerical prediction, or a first look at hidden structure?",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "supervised learning": "A fruit already labelled as an apple gives the model an example to learn from when it encounters unfamiliar fruit.",
+        "unsupervised learning": "A pile of articles can reveal groups of related stories before anyone has given those groups names.",
+        "method selection": "A camera buyer may want a price. Someone exploring a collection of news stories may first want to know what subjects recur."
+      }
     }
   ]
 }

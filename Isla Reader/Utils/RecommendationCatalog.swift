@@ -247,7 +247,19 @@ struct PublishedReadingGuide: Decodable {
             appendSection(chapter.structure.map { "\($0.label) — \($0.insight)" })
             appendSection(chapter.keySentences, heading: copy["keyPoints"])
             let keywords = chapter.keywords.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-            appendSection([keywords.joined(separator: " · ")], heading: copy["readerKeywords"])
+            if let explanations = chapter.keywordExplanations, !explanations.isEmpty, !keywords.isEmpty {
+                let heading = copy["readerKeywords"]
+                paragraphs.append(heading)
+                body += "<h2>\(Self.escapeHTML(heading))</h2>"
+                for term in keywords {
+                    let explanation = explanations[term]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                    let detail = explanation.isEmpty ? "" : "　" + explanation
+                    paragraphs.append(term + detail)
+                    body += "<p><strong>\(Self.escapeHTML(term))</strong>\(Self.escapeHTML(detail))</p>"
+                }
+            } else {
+                appendSection([keywords.joined(separator: " · ")], heading: copy["readerKeywords"])
+            }
             appendSection(chapter.inspectionQuestions, heading: copy["questions"])
 
             if let rightsCopy {

@@ -33,7 +33,14 @@
       ],
       "aiNarrative": "The payroll example contains a name, hourly rate and hours worked. AWK splits fields on whitespace by default: $1 is the name, and $2 multiplied by $3 gives pay. The program selects positive hours and prints aligned results.\n\nA record satisfying two independent print rules is printed twice; joining the conditions with OR runs the action once. The authors display the original record with $0 and use NF to identify missing fields.\n\nFor empty input, BEGIN and END still run even though no records arrive. The authors add a condition to avoid division by zero when calculating an average.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "patterns": "Positive hours pick out the payroll rows of interest. A row that meets two separate printing conditions can appear twice.",
+        "actions": "Once a payroll row qualifies, the action can multiply hours by the hourly rate and print the result beside the employee’s name.",
+        "fields": "Spaces divide the example row into a name, an hourly rate and hours worked. The whole original line is still available too.",
+        "validation": "A missing field can spoil a payroll calculation. AWK’s field count gives the program a chance to flag the row first.",
+        "BEGIN and END": "The first block can set up a report and the last can print the totals. Both still run when the input is empty."
+      }
     },
     {
       "chapterTitle": "2. The AWK Language",
@@ -55,7 +62,14 @@
       ],
       "aiNarrative": "The country table originally uses tabs. Assigning a field rebuilds $0 with OFS; replacing $0 splits the fields again and recalculates NF.\n\nA range pattern includes both endpoints. It can cover a single record when that record matches both conditions; if the ending pattern never appears, the range continues to the end of input.\n\nThe 1984 population example accumulates values in an associative array by continent, even across intervening records. Key iteration is not guaranteed to be alphabetical.\n\nThe authors use banana to illustrate the leftmost-longest match of (an)+: both adjacent occurrences of an match together. Numeric and string conversions, function arguments and input status also depend on context.\n\nIn the book’s 1988 context, getline returns a positive value on success, 0 at end of file and −1 on error. A simple truth test treats −1 as true, so a read loop must distinguish success from error.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "regular expressions": "The repeated pattern in “banana” takes both adjacent occurrences of “an” together. AWK chooses the longest match at the earliest possible starting point.",
+        "field separators": "Tabs divide the country table into columns. Changing a field rebuilds the line using the separator chosen for output.",
+        "type conversion": "The same characters can stand for text in a report or a number to add to a total. The operation supplies the context.",
+        "associative arrays": "A continent’s name leads to its running population total, even if rows for other continents come between its countries.",
+        "getline": "This reads another record on demand. In the book’s example a positive result means success, zero means the end and minus one means trouble."
+      }
     },
     {
       "chapterTitle": "3. Data Processing",
@@ -75,9 +89,16 @@
         "What if the first row says a column is numeric and the next one contains a word?",
         "The address sorter takes the last word as a surname and borrows a character to mark line breaks. Which addresses might fool it?"
       ],
-      "aiNarrative": "Summing each column seems easy until one row is a field short. The authors add checks for consistent field counts, then try to decide which columns contain numbers. By the time the program is spelling out amounts on checks, there are some nice problems left for the reader. What about negative amounts? When does a dollar need a plural? One numeric-column version assumes the first row represents later rows; text in a later row can defeat that assumption. The address sorter treats the last word as a surname and requires its temporary separator not to occur in the data.\n\nThe typesetting-mark checker remembers whether the previous mark opened or closed a passage. The generator writes validation code from a list of conditions and error messages, so another list entry can describe another check.\n\nAn address-book entry spans several lines; sorting the lines separately can separate a name from its street. The book combines each entry into one line, sorts those lines and then restores the original layout. A checkbook entry also spans several lines: process each line while tracking state, or read the whole entry and store named fields in an associative array. The array is cleared before the next entry so old fields do not carry over.",
+      "aiNarrative": "Summing each column seems easy until one row is a field short. The authors add checks for consistent field counts, then try to decide which columns contain numbers. One version uses the first row to pick the numeric columns. A word farther down the column can fool it. By the time the program is spelling out amounts on checks, there are some nice problems left for the reader. What about negative amounts? When does a dollar need a plural?\n\nThe typesetting-mark checker remembers whether the previous mark opened or closed a passage. The generator writes validation code from a list of conditions and error messages, so another list entry can describe another check.\n\nAn address-book entry spans several lines; sorting the lines separately can separate a name from its street. The book combines each entry into one line, sorts those lines and then restores the original layout. The address sorter treats the last word as a surname and requires its temporary separator not to occur in the data. A checkbook entry also spans several lines: process each line while tracking state, or read the whole entry and store named fields in an associative array. The array is cleared before the next entry so old fields do not carry over.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "aggregation": "A running total collects the entries in a column. Once that total is known, each row’s share can be calculated.",
+        "validation": "The program checks that rows have the same number of fields. One missing entry could put the rest of the numbers in the wrong columns.",
+        "code generation": "A list pairs conditions with error messages. From that list another program writes the checks, so a new rule can begin as another row.",
+        "multiline records": "Sort addresses line by line and a street can part company with its resident. Keeping each entry together preserves the connection.",
+        "name–value data": "Each checkbook field has a name. Clearing the array between entries keeps a missing field from inheriting the previous transaction’s value."
+      }
     },
     {
       "chapterTitle": "4. Reports and Databases",
@@ -99,7 +120,14 @@
       ],
       "aiNarrative": "A report is sorted by continent and population density. When a new continent arrives, the program prints the previous subtotal before processing the new record. END handles the final group.\n\nAnother report reads the data twice: once to find the overall total and again to print each row’s percentage of it.\n\nTo put a population next to a capital, two tables have to meet on the country name. The book’s natural join expects both inputs in order. It collects rows with matching keys and prints every possible pairing. Two rows on one side and three on the other make six.\n\nqawk reads table descriptions, selects the first table containing the requested fields and substitutes AWK field numbers. The teaching model and its data reflect the period.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "population density": "Dividing population by area gives the report a way to compare crowdedness in countries of very different sizes.",
+        "group totals": "A change of continent triggers the previous subtotal. With no new continent to finish the last group, the end block does the job.",
+        "natural join": "Two tables meet on country names. If two rows on one side match three on the other, all six pairings appear.",
+        "data dictionary": "A description of each table tells the query tool which fields it has and where to find them in a record.",
+        "qawk": "The authors’ tool takes a request written with field names, chooses the first table that fits and puts AWK field numbers in their place."
+      }
     },
     {
       "chapterTitle": "5. Processing Words",
@@ -119,9 +147,16 @@
         "When a grammar keeps expanding a phrase into another phrase of the same kind, what would allow the sentence to end?",
         "How does case-sensitive word counting differ from merging letter cases?"
       ],
-      "aiNarrative": "The first program borrows a subject from one cliché and a predicate from another. It can carry on talking forever. The grammar-based generator draws a rule each time it needs to expand part of a sentence. If the rule calls for another round of the same thing, even a single sentence can go on for quite a while.\n\nThe frequency program removes selected punctuation and counts different letter cases separately in an associative array. KWIC rotates each word to the front for sorting and restores its context.\n\nFor a book index, the authors distinguish choosing concepts from mechanical work: a person identifies likely search terms, then tools sort, collect location references and format them.\n\nThe quiz accepts alternative answers with regular expressions anchored at both ends. Cross-references retain symbolic names until figures and references have been numbered in their separate sequences. An expansion needs a nonrecursive choice to have a chance to stop; some grammars also need limits on length.",
+      "aiNarrative": "The first program borrows a subject from one cliché and a predicate from another. It can carry on talking forever. The grammar-based generator draws a rule each time it needs to expand part of a sentence. If the rule calls for another round of the same thing, even a single sentence can go on for quite a while. The generator needs a way to finish a phrase without calling itself again. Some grammars also need a limit on length.\n\nThe frequency program removes selected punctuation and counts different letter cases separately in an associative array. KWIC rotates each word to the front for sorting and restores its context.\n\nFor a book index, the authors distinguish choosing concepts from mechanical work: a person identifies likely search terms, then tools sort, collect location references and format them.\n\nThe quiz accepts alternative answers with regular expressions anchored at both ends. Cross-references retain symbolic names until figures and references have been numbered in their separate sequences.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "random generation": "Borrow a subject from one cliché and a predicate from another. The machine has found a way to talk indefinitely.",
+        "grammar": "Rules expand parts of a sentence into smaller parts or words. A rule that calls for itself can make the sentence remarkably long.",
+        "word frequency": "The program counts appearances after removing selected punctuation. A capital letter still gives the same word a separate tally.",
+        "cross-references": "A symbolic name holds the place of a figure number until the illustrations have all been put in order.",
+        "KWIC": "The letters stand for keyword in context. Sorting by the chosen word brings its appearances together with enough neighboring text to show how it’s used."
+      }
     },
     {
       "chapterTitle": "6. Little Languages",
@@ -143,7 +178,14 @@
       ],
       "aiNarrative": "The assembler handles a forward label reference by recording label addresses on its first pass and filling in the corresponding numbers on its second. The example machine has a few instructions and one accumulator.\n\nThe sort generator translates an English-like request into a command and stops for human review; it does not execute the command. The authors note that its interpretation is easy to fool.\n\nThe postfix calculator stacks numbers until an operator uses them. The infix calculator uses expression, term and factor functions to handle parentheses and precedence, placing multiplication before addition.\n\nThe character-plotting tool can infer a range from data, but equal values leave a zero range requiring further handling. The recursive-descent translator covers only part of AWK and handles malformed input incompletely.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "little languages": "The calculator needs numbers and operators. The plotting tool needs a way to describe a graph. Each gets a vocabulary suited to one job.",
+        "symbol tables": "A first reading records where each label points. A second reading can then fill in addresses even for labels mentioned before they appear.",
+        "assembler": "The book’s tiny machine understands numerical instructions. The assembler turns the names and labels a person writes into the numbers it needs.",
+        "stack": "The postfix calculator puts numbers on a pile. An operator takes the most recent ones off the top and returns the result there.",
+        "recursive descent": "One function recognizes a term, another a factor. A pair of parentheses can send the reader back to recognizing a whole expression inside."
+      }
     },
     {
       "chapterTitle": "7. Experiments with Algorithms",
@@ -163,9 +205,16 @@
         "How does this quicksort partition equal values, and what can that mean for later work?",
         "After a single source file changes, which dependencies does the miniature make follow to decide what to rebuild?"
       ],
-      "aiNarrative": "The authors test sorting on empty, single-element, random, sorted, reverse and equal-value inputs. This particular quicksort leaves equal values on one side and can take quadratic work; the result is specific to that implementation.\n\nA checker that tests order alone can miss lost or duplicated values. The profiler inserts counters at opening braces, but braces also appear in comments, strings and regular expressions.\n\nTopological sorting can reveal a dependency cycle; depth-first search follows dependencies. The teaching version of make checks dependencies before deciding whether to rebuild a target.\n\nThe profiler counts executions, not elapsed time. Nodes left after topological sorting may be in a cycle or merely depend on one. The miniature make runs build commands and is a teaching model.",
+      "aiNarrative": "The authors test sorting on empty, single-element, random, sorted, reverse and equal-value inputs. This particular quicksort leaves equal values on one side and can take quadratic work; the result is specific to that implementation.\n\nA checker that tests order alone can miss lost or duplicated values. The profiler counts executions by inserting counters at opening braces. It tells us nothing about elapsed time, and braces can turn up in comments, strings and regular expressions too.\n\nTopological sorting can reveal a cycle in the dependencies. Nodes left after topological sorting may be in a cycle or merely depend on one. Depth-first search follows the chain of dependencies.\n\nThe book’s miniature make illustrates how a build tool checks a target’s dependencies before deciding whether to run the commands to rebuild it.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "insertion sort": "Each new item slips into its proper place among those already sorted. The authors try it on both ordered and backward lists.",
+        "quicksort": "A pivot splits the list for two smaller sorts. In this particular version, equal items pile up on one side and slow it down.",
+        "heapsort": "Removing the top item settles one more place in the final order. The remaining heap then has to find a new top.",
+        "test harness": "Checking order alone can miss a lost item. The test program also checks how many times each value, including every duplicate, survived.",
+        "topological sort": "Every prerequisite should come before the job that needs it. Unfinished jobs can belong to a cycle or simply be waiting on one."
+      }
     },
     {
       "chapterTitle": "8. Epilog",
@@ -187,7 +236,14 @@
       ],
       "aiNarrative": "In 1977 the authors had in mind a line or two of AWK, typed in and used on the spot. They were astonished when they first saw someone use it for a much larger program. The book’s database and translator both grew well beyond a quick command.\n\nIn a little program the variables start out with useful values, strings turn into numbers as needed and nobody asks for a declaration. As the code grows, a spelling mistake can quietly create a new variable. The convention that saved you a few lines now costs you an afternoon of hunting.\n\nThe authors recommend measuring stages such as sorting and formatting separately before choosing a different algorithm or tool, or rewriting. Their timing figures belong to the machines of their era.\n\nThe 1985 extensions added features including functions. In this edition, extra formal parameters with no supplied arguments can serve as local variables.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "one-liners": "A line or two typed for immediate use was what AWK’s creators had in mind in 1977. Larger programs came as a surprise.",
+        "automatic initialization": "A new name can start as zero or empty text. In a long program even a spelling mistake can quietly acquire a value of its own.",
+        "local variables": "In this edition, a function can use extra parameters that callers leave empty as private working space for that call.",
+        "tool composition": "One tool can prepare records, another sort them and a third format the report. Each receives what the previous tool produced.",
+        "timing": "Measuring sorting and formatting separately can tell you which part is worth changing. The book’s timings belong to the machines of its day."
+      }
     }
   ]
 }

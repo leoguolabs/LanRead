@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "Raymond begins by acknowledging a drawback: more choices can mean more decisions for the user. He then brings in McIlroy, Pike and others to connect pipes, clear interfaces and measurement before optimization into a family of practices.\n\nTwo small programs can be connected by a pipe: one writes a simple text stream, and the next reads and transforms it. Each step can be inspected separately, and either link can be replaced. When nothing unusual happens, a program need not keep interrupting; when an error cannot be repaired, it should say so clearly and early. Silence and prompt failure are not opposites.\n\nThe principles can pull in different directions. Being forgiving of input sounds friendly, for instance, but McIlroy warns that incompatible interpretations of errors can leave a mess. The rules become interesting when they pull against one another.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Unix philosophy": "Raymond traces a family of habits back to working programmers, from connecting small tools to measuring speed before tuning code.",
+        "composition": "One tool writes a stream of text and another transforms it. Either can change as long as they agree on the stream.",
+        "clarity": "A colleague should be able to tell from the code what the program does, even after its author has left.",
+        "separation": "A program can supply a way to perform a task while leaving the choice of when to use it to its caller.",
+        "feedback": "Once a tool works well enough to try, its users can point out where the design gets in their way."
+      }
     },
     {
       "chapterTitle": "2. From a game machine to a community",
@@ -52,9 +59,16 @@
         "Patent-office word processing later justified better hardware, while rewriting Unix in C helped it leave its original machine behind.",
         "Raymond places Berkeley TCP/IP, vendor fragmentation, GNU and Linux in one story."
       ],
-      "aiNarrative": "Thompson used a PDP-7 to experiment with file systems and give Space Travel somewhere to run. Patent-office word processing later justified better hardware, while rewriting Unix in C helped it leave its original machine behind.\n\nBeyond the game, the patent department needed text processing, giving the team a practical job for the young system. An early text-formatting program grew from that work. An experiment on a research machine now had people waiting for it every day.\n\nRaymond places Berkeley TCP/IP, vendor fragmentation, GNU and Linux in one story. He also participated in the open-source movement, so his account has a point of view. Watch how he connects technical choices with organizations and economics.",
+      "aiNarrative": "Thompson used a PDP-7 to experiment with file systems and give Space Travel somewhere to run. The patent department needed word processing. Here was a practical job for the young system and a reason to buy a better machine.\n\nAn early text-formatting program grew from that work. An experiment on a research machine now had people waiting for it every day. Rewriting Unix in C later helped it move beyond the original hardware.\n\nRaymond places Berkeley TCP/IP, vendor fragmentation, GNU and Linux in one story. He also participated in the open-source movement, so his account has a point of view. Watch how he connects technical choices with organizations and economics.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Bell Labs": "Unix began as a research project here. The patent department gave it an everyday job processing documents.",
+        "PDP-7": "Thompson found room on this computer for two experiments, a file system and a game called Space Travel.",
+        "C": "A system written largely in C could move to new hardware with far less rewriting in each machine’s own instructions.",
+        "BSD": "The Berkeley Software Distribution helped spread networking software developed for Unix, including an implementation of TCP/IP.",
+        "open source": "Raymond took part in the movement he describes, where developers far apart could study and improve the same source code."
+      }
     },
     {
       "chapterTitle": "3. See Unix beside its neighbors",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "From VMS and classic MacOS to MVS and VM/CMS, the author compares multitasking, communication, files and the cost of becoming a developer. Batch systems and personal machines had different priorities, and those priorities shaped their tools.\n\nFiles make the contrast tangible. The book describes VMS as having a richer notion of record types, while Unix tools commonly pass content as byte streams for programs to interpret. One approach can put some structure in system services; the other makes it easier for general tools and pipes to take over. Each convenience leaves different work to the programmer.\n\nThis is a snapshot from 2003, not a review of current systems. Keep the underlying question: when an operation is costly or awkward, what workaround do developers choose, and what complexity comes with it?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "processes": "Each running instance of a program has its own state. How easily two such instances communicate shapes the tools people build.",
+        "interfaces": "An operating system gives programs a set of agreed ways to request services, such as reading records from a file.",
+        "security boundaries": "Access to resources depends on how the system divides up privileges.",
+        "files": "VMS recognizes several record types. A Unix program typically gets a sequence of bytes and decides where records begin and end.",
+        "comparison": "Raymond compares the costs of everyday tasks across systems, right down to the cost of getting started as a programmer."
+      }
     },
     {
       "chapterTitle": "4. Where should a module end?",
@@ -96,9 +117,16 @@
         "A parser that accepts a file handle instead of opening a fixed file can work with a disk file, a pipe or a network stream.",
         "Smaller pieces are not automatically better; their interfaces impose a cost too."
       ],
-      "aiNarrative": "A good interface draws a boundary: you can explain what a module does without inspecting its internals. A parser that accepts a file handle instead of opening a fixed file can work with a disk file, a pipe or a network stream.\n\nSuppose the parser opens a named disk file itself. Giving it input from a pipe may then require changing the parser. If the caller opens the source and passes an existing handle, the parsing rules can stay the same. Separating those decisions leaves another possibility for reuse.\n\nSmaller pieces are not automatically better; their interfaces impose a cost too. The book's defect-density graph suggests an intermediate region, but the author warns about differences in measurement. It is not a universal line-count rule.",
+      "aiNarrative": "A good interface draws a boundary: you can explain what a module does without inspecting its internals. Suppose your parser opens a disk file by name. How much of the parser will you have to change to read from a pipe?\n\nLet the caller open the source and hand the parser a handle. The input can now come from a disk file, a pipe or a network stream without changing the parsing rules. That independence is what Raymond means by orthogonality.\n\nSmaller pieces are not automatically better; their interfaces impose a cost too. The book's defect-density graph suggests an intermediate region, but the author warns about differences in measurement. It is not a universal line-count rule.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "encapsulation": "A caller needs to know what a parser accepts and returns. The parser can keep its internal bookkeeping to itself.",
+        "interfaces": "Passing an open file handle tells the parser where to read without asking it to choose or open the source.",
+        "orthogonality": "Changing the source from a disk file to a pipe should leave the rules for parsing the contents alone.",
+        "single source": "Giving one module responsibility for a fact saves its neighbors from having to keep their own copies up to date.",
+        "glue": "A few lines that pass one module’s result to another can save the author from reimplementing either operation."
+      }
     },
     {
       "chapterTitle": "5. Let data explain itself",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "Password files and newsreader records show the convenience of text: ordinary tools can inspect, search and edit them. PNG provides a counterexample. Images can be large, making binary storage useful, while chunk types and lengths leave room to extend the format.\n\nA format should fit the shape of its data: some information is naturally one record per line, while other information needs nesting. The author suggests examining established formats first, then handling escaping and extension carefully instead of inventing a new syntax merely because it looks simple.\n\nSMTP, POP3 and IMAP take the question across a network: how are requests, replies and message boundaries represented? The book's plaintext authentication examples are historical; real systems require current standards and security guidance.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "text formats": "A newsreader can keep records as lines of text, so a reader can inspect them with familiar editing and search tools.",
+        "serialization": "A program lays out an object’s contents in a sequence of bytes so another program can reconstruct it later.",
+        "PNG": "This binary image format divides a file into chunks. Each carries a type and a length that help readers navigate the file.",
+        "protocols": "Mail programs need to agree on the order of requests and replies and on what marks the end of a message.",
+        "extensibility": "A format has room to grow if older readers have a sensible way to handle fields they have never seen."
+      }
     },
     {
       "chapterTitle": "6. Leave a window for maintainers",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Audacity turns sound into waveforms a person can manipulate. Fetchmail's verbose mode exposes protocol exchanges to someone diagnosing a problem, while masking passwords. Different interfaces answer the same question: how can people understand what is happening?\n\nHe also describes a compromise: keep human-editable text as the primary data and compile it into a fast binary cache. A maintainer can return to a readable source while the program avoids repeating all the work at runtime; the relationship between the two must be maintained.\n\nFreeciv keeps rules in data files so they can change without rewriting its engine. But ignoring unknown fields can also hide spelling mistakes. The author proposes a separate validator to help balance extension with early error detection.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "transparency": "Fetchmail can show a maintainer its conversation with a mail server, making it easier to see where the exchange went wrong.",
+        "discoverability": "Audacity draws sound as a waveform. Seeing a stretch of sound on screen suggests that you can select and edit it.",
+        "logs": "A record of events in order can help reconstruct a failure. Fetchmail leaves passwords out of its account of the exchange.",
+        "data": "Freeciv stores rules in editable files. Changing the rules of a game can leave the engine that runs it untouched.",
+        "maintenance": "To an old program, a new field and a misspelling may look alike. Raymond suggests a separate tool to check the data."
+      }
     },
     {
       "chapterTitle": "7. Pipes are useful, not universal",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "Mutt delegates editing to the user's chosen editor; ordinary commands share a pager through pipes. Each piece can concentrate on its own job and be combined with tools its author never anticipated.\n\nNetwork communication adds uncertainty to separation: when a sender encounters an error, it may not know whether the other side received the data. Once a program is split, the design must cover confirmation and failure as well as each component’s job.\n\nFetchmail faces a catch: it must not delete remote mail before local delivery is acknowledged. A one-way pipeline lacks that feedback, and adding it can make the whole system more complicated. The book's sweeping judgments about threads and RPC are the author's views, to be weighed against the case at hand.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "pipes": "One command can send its output straight to a pager, which handles showing the reader a screenful at a time.",
+        "processes": "Mutt hands a message to the user’s favorite editor, then picks it up again when the editor finishes.",
+        "sockets": "Two programs can use these communication endpoints to exchange replies as well as send data, even across a network.",
+        "shared memory": "Programs can work on one copy of the data, provided they agree on when each may read or change it.",
+        "acknowledgement": "Fetchmail needs confirmation of local delivery before deleting the remote copy. A one-way pipe alone cannot send that answer back."
+      }
     },
     {
       "chapterTitle": "8. When configuration becomes a language",
@@ -184,9 +233,16 @@
         "Along a spectrum from data to declarations to programs, little languages let tools handle repeated low-level work.",
         "There is a trap: adding one feature after another can turn a configuration file into an accidental, hard-to-maintain language."
       ],
-      "aiNarrative": "Regular expressions describe searches compactly, Glade's XML describes widgets, and make declares dependencies. Along a spectrum from data to declarations to programs, little languages let tools handle repeated low-level work.\n\nThe author likes specialized notation for specialized tasks, but points out that declarative does not automatically mean simple. Once a little language carries control flow and complicated transformations, it needs the same care in design, testing and errors as any other program.\n\nThere is a trap: adding one feature after another can turn a configuration file into an accidental, hard-to-maintain language. A purpose-built language needs deliberate design of its syntax, boundaries and errors. The syntax of particular tools can change over time.",
+      "aiNarrative": "Regular expressions describe searches compactly, Glade's XML describes widgets, and make declares dependencies. Along a spectrum from data to declarations to programs, little languages let tools handle repeated low-level work.\n\nThe author likes specialized notation for specialized tasks, but points out that declarative does not automatically mean simple. Add control flow and intricate transformations and a little language can grow as complex as an ordinary program.\n\nThere is a trap: adding one feature after another can turn a configuration file into an accidental, hard-to-maintain language. A purpose-built language needs a clear syntax, well-defined limits and useful error messages. Test it as carefully as any other program. The syntax of particular tools can change over time.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "domain language": "The make utility has a small vocabulary for describing which files depend on which others, leaving the rebuilding to the tool.",
+        "regular expressions": "A single pattern can stand for a family of matching strings, saving the writer from listing each possible spelling.",
+        "Glade": "This design tool records how buttons and other controls fit inside one another in an XML description of the interface.",
+        "macros": "Give a repeated block of text a short name and a processor can expand that name wherever the block is needed.",
+        "grammar": "Even a small configuration language needs rules for how names, values and expressions fit together and which combinations count as errors."
+      }
     },
     {
       "chapterTitle": "9. Let machines write repetition",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "The ascii utility keeps character names in a table instead of a long chain of branches; even its help display is generated from text that can be edited in the shape users will see. Changes start with the understandable source.\n\nGenerating code is not finished merely because repetition is hidden. The author values identifying the one source a person maintains: when output is wrong, correct that source and regenerate, rather than allowing two versions to drift apart.\n\nFetchmailconf has a harder task: its graphical editor must understand existing configuration. Raymond lets fetchmail's own parser export the structure, avoiding a second parser that might drift, then checks that structure against the editor's object fields.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "data driven": "The ascii utility looks up character names in a table. Adding an entry takes a change to the table alone.",
+        "generators": "A tool can turn an editable description into code, so a human maintains the short description and a machine handles the repetition.",
+        "reuse": "Fetchmailconf asks fetchmail to interpret an existing settings file. Both tools then agree on what the file means.",
+        "configuration parser": "This part of fetchmail reads the settings and can describe their structure to the graphical editor, saving it from guessing.",
+        "single source": "When a generated file contains an error, correcting the original description keeps the fix in place the next time the file is built."
+      }
     },
     {
       "chapterTitle": "10. Where does configuration belong?",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "The author matches configuration to its lifetime: site-wide settings in system files, lasting personal preferences in user files, and temporary changes in the environment or command line. Later, more local settings commonly override earlier defaults.\n\nEnvironment variables can carry preferences shared across programs, such as an editor or pager; command-line options suit a particular invocation. Each additional option also creates combinations to explain and test, so convenience has a cost.\n\nHe also regrets giving fetchmail too many command-line switches. Rare options still need documentation, maintenance and tests. The book's plaintext password-file example is historical, not a current credential-management recipe.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "configuration files": "A system file can set preferences for a whole site, while a personal file keeps one user’s choices across sessions.",
+        "environment": "A user’s choice of editor can travel to several programs through a variable they inherit when they start.",
+        "command line": "A switch can change just one run. Raymond recalls how even seldom-used fetchmail switches needed documentation and tests.",
+        "defaults": "Programs can do useful work on a first run by supplying values for options the user has yet to consider.",
+        "overrides": "If a personal file and a command-line option disagree, the program needs a rule about which choice takes priority."
+      }
     },
     {
       "chapterTitle": "11. An interface for the person using it",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Xcalc's buttons are easy to recognize; a bc expression is easier to review and combine. This little calculator comparison exposes tradeoffs among ease, expressiveness and scriptability. Start with the user's task before picking a style.\n\nAnother reminder concerns powerful configuration: it needs sensible defaults and a way for beginners to get started. An interface that can do many things does not necessarily show a new user where to begin; Both first use and expert work matter.\n\nSeparating engine from interface can give a GUI, command line and scripts access to the same capability. But a long-running engine must report progress and errors clearly; a silent back end alone does not make a usable interface.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "interfaces": "Buttons and typed expressions offer two ways to ask a calculator for the same result, each suited to different tasks.",
+        "expressiveness": "A short expression in bc can capture an entire calculation for someone else to read, change or run again.",
+        "ease": "A newcomer looking at xcalc can see familiar calculator keys before learning how to write a single expression.",
+        "scripting": "A calculation saved as instructions can run again on fresh input, sparing the user a second round of button presses.",
+        "engine": "The part that performs a calculation can serve a graphical calculator, a command line and a script through separate interfaces."
+      }
     },
     {
       "chapterTitle": "12. Get out the stopwatch",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Intuition often points at the wrong bottleneck. Profiling results can also be distorted by measurement overhead, network delays and call relationships. Repeated observations under representative workloads reveal more than a single number.\n\nPerformance is not a single number. A system may process many jobs per second while an individual request waits a long time; the book discusses IMAP request tags that distinguish responses and allow multiple requests to overlap, reducing time spent waiting for round trips. The choice of measurement depends on whether throughput or latency matters.\n\nReducing round trips, batching work or caching results may help, but a cache introduces another state to keep consistent. The book's optimism about hardware costs is historical; measure on the system you actually use.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "performance": "A server can finish many jobs each second while one person waits. The speed that matters depends on whose experience you measure.",
+        "measurement": "Timing a representative run can expose an unexpected delay. Even the profiling tool can affect the times it reports.",
+        "cache": "Keeping a result for later saves repeated work, at the cost of checking whether the stored answer is still current.",
+        "latency": "Each trip to a server and back adds to the delay a user experiences before an answer arrives.",
+        "throughput": "Counting jobs completed per second describes the volume a service handles, even if individual jobs take different amounts of time."
+      }
     },
     {
       "chapterTitle": "13. Simple for whom?",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Ed, vi, Sam, Emacs and Wily act like five mirrors. Their different choices about modes, mouse selection, extensions and subprocesses help the author separate implementation complexity, interface complexity and code size.\n\nHe also distinguishes necessary, optional and accidental complexity. Removing work from a program can merely transfer the same coordination to its users. To judge simplicity, ask whose work disappeared and who must now do more.\n\nA tiny editor can leave the user carrying context among separate tools; a larger framework may earn its size by sharing that context. The book's specific assessments describe 2003 versions. The lasting question is what each design is trying to accomplish.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "complexity": "An editor can have a small set of commands and still require complicated code to make those commands work together.",
+        "editors": "Raymond compares five editors by what they let a user do with a command, a mouse selection or another program.",
+        "shared context": "When editor commands share a selection, the user can ask several tools to act on the same passage without copying it around.",
+        "features": "Adding a command to an editor may save readers from having to switch programs and find their place all over again.",
+        "tradeoffs": "An editor that remembers more for its users may ask them to learn a larger set of conventions first."
+      }
     },
     {
       "chapterTitle": "14. Languages are tools, not creeds",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Fetchmail keeps a C core tested over years, while its graphical configurator uses Python. PIL puts intensive image operations in C and orchestration in Python. These examples are about dividing work, not awarding a language a trophy.\n\nThe book uses xmlto to show another combination: a shell dispatches tasks to different tools to produce the requested format. A program can give existing tools separate jobs; whether this fits a project still depends on dependencies, maintenance and error handling.\n\nRaymond offers strong opinions about Perl, Java, C++ and GUI toolkits, alongside data from 2003. Ask the question afresh: what are this team's constraints, ecosystem and measured performance today?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "C": "Raymond’s examples include the long-tested core of fetchmail and the parts of an image library that do intensive calculations.",
+        "scripting languages": "In xmlto a shell script calls on other tools in sequence, choosing them to suit the output format the user requested.",
+        "toolchains": "Compilers, libraries and debugging tools affect how easily a team can turn a language choice into a working program.",
+        "performance": "The Python Imaging Library lets Python direct the work while C handles the expensive operations on the image itself.",
+        "maintenance": "A language choice lasts beyond the first release. Someone else may have to understand both the source and the tools it calls."
+      }
     },
     {
       "chapterTitle": "15. Give repetitive work to tools",
@@ -338,9 +436,16 @@
         "Dependency rules record steps people might forget, and can generate documents as well as programs.",
         "Lex and yacc divide tokenizing from grammar; version control records changes and reasons; debuggers expose runtime state."
       ],
-      "aiNarrative": "Make grew out of an irritating experience: source had been fixed, but an old object file had not been rebuilt. Dependency rules record steps people might forget, and can generate documents as well as programs.\n\nVersion control is more than keeping a backup. The author discusses tracing why a change happened, returning to an earlier state and reproducing an old bug. Those questions outlive the early tools compared in the book.\n\nLex and yacc divide tokenizing from grammar; version control records changes and reasons; debuggers expose runtime state. CVS and RCS are historical examples from before Git. The chapter's practical challenge is to find the tool combination that removes today's drudgery.",
+      "aiNarrative": "Make grew out of an irritating experience: source had been fixed, but an old object file had not been rebuilt. Dependency rules record steps people might forget, and can generate documents as well as programs.\n\nThe book’s version control tools, CVS and RCS, predate Git. Version control is more than keeping a backup. The author discusses tracing why a change happened, returning to an earlier state and reproducing an old bug. Those questions outlive the early tools compared in the book.\n\nLex handles tokens, yacc handles grammar, and a debugger shows you what happens as the program runs. The chapter's practical challenge is to find the tool combination that removes today's drudgery.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "builds": "One stale object file can leave a bug in the executable even after a programmer has corrected the source.",
+        "make": "Rules about which files depend on others tell make what to rebuild when a source file changes.",
+        "parsers": "In the book’s example, lex recognizes the pieces of the input and a parser built with yacc checks how they fit together.",
+        "version control": "A record of changes and their reasons lets a team reconstruct an earlier version to see when a bug appeared.",
+        "debugging": "A debugger lets the programmer pause a running program and inspect the values behind a surprising result."
+      }
     },
     {
       "chapterTitle": "16. Why reuse can be hard",
@@ -360,9 +465,16 @@
         "Every failure demands a workaround.",
         "Building a personal toolkit starts to feel easier, even though repeated reinvention can waste effort across projects."
       ],
-      "aiNarrative": "Raymond invents a newcomer working under a deadline with poorly documented, opaque components. Every failure demands a workaround. Building a personal toolkit starts to feel easier, even though repeated reinvention can waste effort across projects.\n\nEven when a library offers the right feature, inspect its documentation, maintenance and the feedback available when problems arise. The author values readable, modifiable source, but open source alone cannot replace a real quality and security review.\n\nHe argues for inspectable, modifiable source and clear documentation and maintenance information. The licensing discussion reflects the author's views and legal setting in 2003; actual use depends on the applicable license version and current requirements.",
+      "aiNarrative": "Raymond invents a newcomer working under a deadline with poorly documented, opaque components. Every failure demands a workaround. Building a personal toolkit starts to feel easier, even though repeated reinvention can waste effort across projects.\n\nEven when a library offers the right feature, inspect its documentation, maintenance and the feedback available when problems arise. The author values readable, modifiable source, but open source alone cannot replace a real quality and security review.\n\nThe licensing discussion reflects the author's views and legal setting in 2003; actual use depends on the applicable license version and current requirements.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "reuse": "In Raymond’s story a newcomer spends so long working around a library’s quirks that writing a replacement begins to look cheaper.",
+        "transparency": "When a borrowed component fails, being able to see its inner workings gives its user a way to investigate.",
+        "documentation": "A useful account of what a library accepts and where it fails can spare newcomers days of guesswork.",
+        "maintenance": "A library that fits today may need changes when its surroundings change. Raymond asks who will be there to make them.",
+        "licenses": "Raymond treats the terms for modifying and distributing a component as part of the decision to adopt it."
+      }
     },
     {
       "chapterTitle": "17. Help software travel",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "From the evolution of C and Unix standards to X's specification-driven tests, the author shows how shared agreements let independent implementations cooperate. Portability also depends on libraries, external commands, paths and versions.\n\nA specification is not necessarily correct forever once written. An example from X compatibility testing shows how implementations and tests can expose problems in the specification itself. Portability calls for checking shared agreements against real behavior.\n\nOne encoding claim in the book needs correction: UTF-8 preserves ASCII bytes, but non-ASCII Latin-1 characters do not retain the same single-byte encoding. Current specifications and tool documentation may differ from the book.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "portability": "Code can compile on a second machine and still fail there if it assumes a particular library, command or file location.",
+        "C": "A common definition of the language lets programmers rely on some behavior across machines, while hardware and library differences still matter.",
+        "POSIX": "Systems that offer these standard interfaces can run programs written against a common set of operating-system services.",
+        "standards": "Tests for X compared implementations with the written specification. Sometimes the discrepancy exposed a problem in the specification itself.",
+        "internationalization": "Handling different languages means planning for the way text is stored. In UTF-8 only the ASCII part of Latin-1 keeps its original bytes."
+      }
     },
     {
       "chapterTitle": "18. One source, many presentations",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "Dragging an image into a short brochure is intuitive. For a long manual with consistent chapters, contents and multiple outputs, structured source can make global changes easier. Troff, TeX and DocBook illustrate different ways to divide content, structure and appearance.\n\nOne structured source can produce several outputs through stylesheets and tools. But when converting an old document, a tool may not know which sentence is a heading, an example or a warning. People still have to judge that meaning.\n\nRaymond also distinguishes reference material, a guided tutorial and an evolving FAQ. His forecast about the DocBook toolchain is historical; the durable question is what a reader needs to find and whether they can find it reliably.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "documentation": "A beginner needs a path through a first task. An experienced user may just need to look up one option.",
+        "structural markup": "Marking a heading by its role lets a tool put it in the contents as well as choose how it looks.",
+        "DocBook": "Authors can label chapters, examples and warnings once and use those labels to produce several editions of a technical manual.",
+        "stylesheets": "Rules for presenting headings and other elements let the same source become a printed chapter or a web page.",
+        "tutorials": "A newcomer learning a task needs the steps in working order, which may differ greatly from the order of a reference manual."
+      }
     },
     {
       "chapterTitle": "19. Make your work easy to receive",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "The author favors small releases and quick feedback: an initial version should at least build, run and show its direction. A patch should explain its purpose and risks, and carry the relevant documentation so a maintainer can assess what changed and what remains.\n\nThe author also wants a clear entry point in a release: an archive should unpack into one directory, and a README should tell the next person how to begin. These details do not replace testing, but they reduce needless guessing on a first attempt.\n\nArchives, a README, tests and version information are part of that communication. The book's recommendation of MD5 for security is outdated; release verification requires current security methods and attention to provenance.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "open source": "People who can read and modify a program’s source can send its maintainers a proposed fix along with a bug report.",
+        "patches": "A small set of changes is easier to review when its author explains the problem, possible side effects and changes to the manual.",
+        "releases": "A first version that builds and runs lets users try the idea for themselves and report where they get stuck.",
+        "tests": "Repeatable checks give a maintainer evidence about whether a proposed fix changes something that used to work.",
+        "communication": "An archive that unpacks into one directory and a README with a clear starting point answer a newcomer’s first questions."
+      }
     },
     {
       "chapterTitle": "20. Questions Unix has not settled",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "Plan 9 explores a more uniform system of file services and per-process namespaces. Raymond uses it to question metadata, deletion, permissions and graphical interfaces, while recognizing how hard a new design finds it to displace an existing ecosystem.\n\nThe author asks readers to distinguish lasting design principles from accidental forms left by old hardware. A constraint that once helped need not bind every new design unchanged; at the same time, people who rely on the existing ecosystem cannot simply be ignored.\n\nThe final reflection is about people. Builders of reliable infrastructure also need to listen to those who do not know a command line. The technical and business predictions remain in 2003; the questions can still sharpen how we assess designs today.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Plan 9": "This research successor to Unix explored how far a system could go in presenting services through a common file interface.",
+        "file model": "Plan 9 lets programs reach many kinds of services through familiar file operations, such as opening, reading and writing.",
+        "security": "The system needs clear rules about what each process can see and change.",
+        "user experience": "Raymond asks command-line experts to listen to the people who find their tools awkward, even when the software works reliably.",
+        "future": "A new system with cleaner rules still has to win over people who depend on a large collection of existing programs."
+      }
     },
     {
       "chapterTitle": "Appendix D: Master Foo's Unix fables",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "A proud C programmer doubts that one shell command can say more about Unix than ten thousand lines of C. Nubi writes a pipeline and asks how long a C version would take to write and debug. The visitor admits it would be a waste. Another visitor wants to break into computers. Foo gives him an address. He is caught and jailed; years later Foo offers another, and the chastened visitor refuses.\n\nNubi sees a conflict between two kinds of simplicity. Omit edge cases and behavior can become erratic; anticipate every case and the implementation can grow brittle. Foo answers with a koan, not a formula. A consultant compares measuring productivity with profiling code. Foo tells of a fisherman searching his boat for a net dropped in the lake because he cannot swim. The joke questions whether convenient measurements address the real problem.\n\nA programmer mocks the command line. Foo answers with gestures, then puts him in a trash can, where a dog urinates on him. In another fable, a Unix zealot fumes when Foo criticizes the pioneers, but admits his own code has flaws too. The satire brings revered inventors back down to earth.\n\nA student asks about SCO's claims over code and the Open Group's control of the name. Foo speaks in riddles about a Unix spirit beyond either. This is a view from the book's historical setting, not an account of current rights. Finally, a user unhappy with unreliable, awkward software wants to learn Unix but is mocked for not understanding the command line. Foo asks the loudest novice about his code and designs; he falls silent. The user is a builder under whose direction many houses in town were made. Foo compares the novice to a housecat mocking a tiger, and the novice is humbled.",
       "estimatedMinutes": 5,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "composing tools": "Nubi links existing commands in a pipeline. Even the visiting C programmer balks at the time it would take to reproduce the result.",
+        "edge cases": "Nubi worries about both choices. Leaving unusual inputs out can make behavior erratic, while handling each separately can make code brittle.",
+        "measurement": "Foo’s fisherman searches his boat for a net lost in the lake. Productivity figures can be just as conveniently beside the point.",
+        "Unix culture": "A zealot who admits his own code has flaws bristles at the idea that Unix pioneers could have made mistakes too.",
+        "users": "The newcomer mocked for struggling with commands has overseen the building of houses all over town. Foo turns the joke on his pupil."
+      }
     }
   ]
 }

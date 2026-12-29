@@ -33,7 +33,14 @@
       ],
       "aiNarrative": "You can ask anything you like. Out of sight are a person and a computer, and all you get back are lines of type. After a long exchange you’re still guessing which is which. Has the machine spent any of that time wondering about you?\n\nPenrose would take a sustained success seriously. In the absence of evidence to the contrary, he’d be inclined to credit the machine with mental qualities. Give him a better physical account of consciousness, though, and the very same transcript might read differently.\n\nNow step inside Searle’s Chinese room. You know no Chinese, but the rules tell you what to do with each string of symbols and the replies make perfect sense to the people outside. Suppose the whole room understands Chinese. Which part of the computer did you have in mind when you said it could think?",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Turing test": "With only typed replies to go on, a judge tries to tell a human from a machine. Penrose asks what a convincing performance would establish.",
+        "strong AI": "In the view under discussion, running the right program would be enough for a machine to have a mind of its own.",
+        "Chinese room": "Searle imagines someone arranging unfamiliar symbols by rule. The replies make perfect sense to Chinese readers outside the room.",
+        "understanding": "Suppose the person inside understands none of the replies. Is there a sense in which the room as a whole understands Chinese?",
+        "experience": "A transcript records everything the machine said. Could it tell a reader whether the machine spent any time wondering about the questioner?"
+      }
     },
     {
       "chapterTitle": "Chapter 2: Algorithms and Turing machines",
@@ -55,7 +62,14 @@
       ],
       "aiNarrative": "Divide 3,654 by 1,365 and keep the remainder. Now divide 1,365 by that remainder. Keep going and the last nonzero remainder will be 21. Try explaining the job to a machine that can see only one symbol at a time. Which way should the head move next?\n\nIt takes Penrose a table of 22 instructions to put Euclid’s algorithm on a Turing machine. Look up the current state and symbol, write, move and change state. Write the table itself on a tape and you’ve done something remarkable. A program is now data for another machine.\n\nOne more request seems reasonable. Before running this program on this input, could you tell me if it will ever stop? For Euclid we have a good answer. Watch those positive remainders get smaller. Turing’s diagonal argument rules out the grander promise of a procedure that always gives the right answer, whatever you put on the tape.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Euclid’s algorithm": "Successive remainders lead to the greatest common divisor of two integers.",
+        "Turing machine": "This model of computation follows finite rules to read and write on an extendable tape.",
+        "universal machine": "One machine can read a description of another machine and simulate running it.",
+        "halting problem": "Could a single procedure determine whether any given program will eventually stop?",
+        "diagonal argument": "The proposed decision procedure encounters a counterexample constructed by turning it back on itself."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Mathematics and reality",
@@ -77,7 +91,14 @@
       ],
       "aiNarrative": "At first it looks like an island. Close in on the coast and a branch curls into a seahorse’s tail. Look closer still and there’s a tiny, almost familiar island. Penrose has been taking us on an imaginary voyage along the edge of the Mandelbrot set.\n\nTo draw the map, pick a point on the complex plane and keep its number handy. Start with zero. Square the result at each step and add back the number you picked. If one fixed circle, however large, can enclose all the results, the point belongs to the set.\n\n“All” is a big word. Your computer had to stop somewhere to show you the seahorse. An orbit that stayed close by until then might still wander off. Penrose is struck by how much two people making their own maps will discover in common. Whether that’s enough to win you over to his view of mathematical reality is another question.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Mandelbrot set": "These are the parameter values for which the prescribed repeated calculation produces a bounded trajectory.",
+        "complex numbers": "A real part and an imaginary part locate each number as a point in the plane.",
+        "iteration": "Each result becomes the input for another application of the same rule.",
+        "infinity": "Staying nearby through any finite number of steps can't guarantee staying there forever.",
+        "mathematical Platonism": "On this view, mathematical relationships already hold before anyone discovers them."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Truth, proof and insight",
@@ -99,7 +120,14 @@
       ],
       "aiNarrative": "Hilbert wanted mathematics on a secure footing. Spell out the rules and a machine can check a proposed proof. It can even try one candidate after another until a proof turns up. But if there’s no proof to be found, what tells it to call off the search?\n\nPenrose shows how to construct an arithmetical sentence which, in effect, says that this very system can’t prove it. He also gives us some welcome victories. In one word puzzle, counting the letters A, W and M rules out a proposed transformation. A trick that wins one round is a long way from a method that decides every case. Related limits turn up in tilings and equations in integers.\n\nPenrose thinks a mathematician can see truths beyond the reach of any fixed algorithm. His critics press him on the word “see.” Suppose someone wrote down the rules behind a mathematician’s reasoning. How could that fallible mathematician know they never licensed a falsehood? Incompleteness alone does not establish that human thought lies beyond every algorithm.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "formal systems": "Explicit symbols, axioms and rules determine how conclusions can be drawn.",
+        "Gödel’s incompleteness theorem": "Any sufficiently powerful, consistent, effectively axiomatized arithmetic system leaves some statements undecided.",
+        "recursively enumerable sets": "A program can list the members one by one, though no particular order is required.",
+        "undecidability": "No general algorithm can always supply the correct answer in finite time.",
+        "mathematical insight": "Penrose values our ability to step outside a system and examine the grounds of its reasoning."
+      }
     },
     {
       "chapterTitle": "Chapter 5: The classical world",
@@ -121,7 +149,14 @@
       ],
       "aiNarrative": "Inside Galileo’s cabin, could any local mechanical experiment tell steady motion in a straight line from rest? Moving from Newton to Hamilton, Penrose offers another view of motion. Put all the positions and momenta together and a single point in phase space stands for the whole system.\n\nUnsure of the starting point? Draw a little blob around the possibilities. Under Hamiltonian motion it can stretch and fold like a drop of ink yet keep its volume. Faraday and Maxwell bring fields into play. Relativity brings a surprise even for a pair of twins. Reunited after taking different paths through spacetime, they can disagree about how much time has passed, with both clocks in perfect order.\n\nThen comes a wave equation with computable initial data that fixes a later value no algorithm can compute. The initial conditions are very special, and reading the value would take extraordinary, ultimately infinite, precision. That leaves us a long way from a usable physical device, let alone an explanation of free will.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "determinism": "A starting state and the laws of motion may fix what follows even when an observer can’t predict the outcome.",
+        "phase space": "Positions and momenta together locate one point representing the whole system. A little patch around it represents uncertainty about where to start.",
+        "electromagnetic field": "Faraday and Maxwell bring a new actor into the account of motion. A field can carry energy across apparently empty space.",
+        "relativity": "Two twins following different paths through spacetime can reunite with different amounts of time on their clocks. Both clocks can be right.",
+        "free fall": "Astronauts feel weightless inside the cabin because they fall along with their spacecraft."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Quantum magic and quantum mystery",
@@ -143,7 +178,14 @@
       ],
       "aiNarrative": "Send photons one at a time. Each leaves one spot. With enough spots you can make out stripes, bright ones next to dark ones. Adding two ordinary probabilities could never make a patch darker than it was with either slit alone. Amplitudes, though, can point in opposite directions and cancel.\n\nPenrose gives us two letters to keep track of. Under U an isolated quantum state evolves, carrying a superposition along with it. With R, measurement picks out a definite result. In Schrödinger’s thought experiment, put the apparatus into the quantum description. Put the cat in too. At what point do we switch letters?\n\nPenrose takes the state seriously as something physical and thinks its reduction happens out in the world. He’s particularly reluctant to give a conscious observer the job of making it happen. Other interpretations tell different stories. The stripes are a fact all of them must explain. Can you read a choice among them off the screen?",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "double-slit experiment": "Each photon leaves one spot. Only after many arrivals do the bright and dark bands of the interference pattern become visible.",
+        "probability amplitude": "These complex numbers add together, and the squared magnitude of an amplitude gives the corresponding probability.",
+        "superposition": "Penrose asks how far we can carry a description that keeps several outcomes in play. Does it extend to Schrödinger’s cat?",
+        "entanglement": "The quantum correlations of the whole resist description as two independent states.",
+        "measurement problem": "Penrose uses U for the evolution of an isolated state and R for reduction to a definite outcome. When do we switch descriptions?"
+      }
     },
     {
       "chapterTitle": "Chapter 7: Cosmology and the arrow of time",
@@ -165,7 +207,14 @@
       ],
       "aiNarrative": "A glass falls, breaks and spills. Run the film backwards and the fragments assemble before leaping onto the table. The idealized microscopic laws permit a reversed trajectory, but it needs an extraordinary coordination of the particles. That contrast opens Penrose’s discussion of entropy.\n\nThere are vastly more ways for gas to fill a box than to huddle in one corner. But pick out one instant of unusually low entropy and the statistical argument works in both directions. You’d expect higher entropy on either side of that instant. Why is it our past in particular that was so special?\n\nGravity changes the reckoning. The early universe was hot and remarkably smooth. Matter had yet to clump into stars or collapse into black holes. Penrose sees low gravitational entropy in that smoothness and proposes his Weyl curvature hypothesis to account for the start. His cosmological estimates date from the original book. A more recent figure for the age of the universe is about 13.8 billion years.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "arrow of time": "A glass shatters on the floor. Run the film backwards and the pieces leap onto the table, neatly reassembled.",
+        "entropy": "There are far more ways for a gas to fill a box than to crowd into one corner. That difference matters for entropy.",
+        "low-entropy past": "Penrose sees something special in the early universe’s smoothness. Gravity had yet to gather matter into stars and black holes.",
+        "black holes": "Inside the event horizon of a black hole, even light cannot escape gravity.",
+        "Weyl curvature": "Penrose invokes this part of spacetime curvature to explain what he considers unusual about the universe’s starting conditions."
+      }
     },
     {
       "chapterTitle": "Chapter 8: In search of quantum gravity",
@@ -187,7 +236,14 @@
       ],
       "aiNarrative": "Put a half-silvered mirror between a lamp and a detector. Given a photon from the lamp, the detector has an even chance of registering it. Now start with a click. Rule out other sources and you can be almost certain where the photon came from. Penrose is intrigued by the different roles the past and future play in a measurement.\n\nHawking’s box takes some imagining. Even gravity can’t get through its walls. Inside are a black hole and radiation. If black holes lose information, might that somehow balance the effects of quantum state reduction? The box can’t be built, and Penrose has misgivings of his own about mixing classical phase space with quantum processes in the argument.\n\nIn a cloud chamber, a trail of droplets makes a microscopic event visible and raises the question of when a measurement outcome becomes definite. In the original book Penrose ventured a rough criterion involving one graviton, but he later moved away from it. It was a provisional idea he explored, not an established mechanism of quantum measurement.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "quantum gravity": "Penrose looks for a physical account that could bring together the laws governing a photon and those governing a black hole.",
+        "objective reduction": "Penrose wonders whether a measurement could acquire a definite outcome through a physical change requiring no conscious observer. He offers a conjecture.",
+        "Weyl curvature hypothesis": "The author proposes a special restriction on spacetime curvature at the beginning of the universe.",
+        "Hawking’s box": "Imagine walls even gravity can’t penetrate. Inside, a black hole and radiation let Penrose pose a question about lost information.",
+        "time asymmetry": "A photon from the lamp may or may not register. Given a click and no other source, the story looks much less uncertain."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Real brains and model brains",
@@ -209,7 +265,14 @@
       ],
       "aiNarrative": "Even when parts of an outline are missing, a person may perceive a complete triangle: vision organizes incomplete cues into a shape. Blindsight presents a different phenomenon. Some people report little or no visual experience in part of the field yet perform above chance on certain forced-choice tasks. Results vary by person and task.\n\nPenrose builds logic circuits from idealized neurons to show how models can process signals using AND and NOT gates. A further question for him is how such processing relates to subjective visual experience. The illusion and blindsight make that question concrete, but neither establishes a particular theory of consciousness.\n\nConnections change as we learn. Penrose wonders if quantum effects have a part to play. For interference to do useful work he’d have to explain how coherence could survive the bustle of the brain, a difficulty he raises himself. His maps and comparisons with computers also give us a glimpse of what brain science looked like in 1989.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "blindsight": "Penrose discusses people who report seeing little or nothing in part of their visual field yet sometimes choose correctly more often than chance predicts.",
+        "illusory triangle": "A complete shape seems plainly visible. Look for the lines making up its sides and you’ll find gaps.",
+        "synapse": "At this junction a neuron passes a signal on to another cell.",
+        "plasticity": "Penrose’s comparison with a computer has to allow for connections between neurons changing as someone learns.",
+        "quantum coherence": "Penrose himself raises the difficulty of preserving the relationships needed for interference in a busy brain. Their proposed role remains speculative."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Where lies the physics of mind?",
@@ -232,7 +295,14 @@
       ],
       "aiNarrative": "Penrose was unusually pleased about something. What on earth was it? Retracing the day, he recalled a lull in conversation as he and a colleague crossed the street. In that pause he’d had an idea about gravitational collapse, a trapped surface. The delight had outlasted the thought. Once he had recovered it he could see a route to a theorem. The rigorous proof still lay ahead.\n\nHe suspects that recognizing an idea worth pursuing takes something beyond an algorithm. His argument faces a fundamental objection. To use Gödel’s theorem to see past a given formal system, how does a mathematician establish that the system is sound? Human beings get things wrong too. The theorem leaves that dispute about the mind open.\n\nAt an imaginary launch, Adam wants to know what it feels like to have an experience. Ultronic can’t make sense of the question. The people who designed it laugh. The boy’s question remains unanswered.",
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "consciousness": "At an imaginary launch Adam asks what an experience feels like. The machine can’t make sense of the question.",
+        "mathematical insight": "The pleasure of an idea comes back to Penrose before the idea itself. A proof is still some way off.",
+        "creativity": "A pause in conversation while crossing the street gives Penrose an unexpected glimpse of a new way to think about collapse.",
+        "Platonism": "Mathematical discovery here means recognizing a structure that was there all along.",
+        "non-algorithmic thought": "Penrose suspects that recognising a promising idea takes more than following fixed steps. The chapter leaves that claim open to challenge."
+      }
     }
   ]
 }

@@ -31,7 +31,12 @@
       ],
       "aiNarrative": "As a young programmer, Crockford liked to use every feature a language offered. Later he found that some clever constructions were hard to read, difficult to change, or unreliable across environments. He began choosing the parts he trusted.\n\nHe values functions as values, dynamic objects, concise object literals, and prototypal inheritance. Shared global names, on the other hand, can cause unrelated programs to collide. A smaller set of conventions is his way to reduce such surprises.\n\nThese choices carry a strong personal point of view and reflect browsers and ECMAScript in 2008. Today, the useful question remains what a feature gives us and what it asks maintainers to manage.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "language subset": "Crockford once tried every feature he could find. Here he picks the ones he trusts himself to read and change later.",
+        "functions": "A function can travel as a value. One function may receive another as an argument and return a third as its result.",
+        "global variables": "Two scripts can give the same name different jobs. If they share that name globally, a change in one can surprise the other."
+      }
     },
     {
       "chapterTitle": "2. Grammar: Follow the tracks",
@@ -51,7 +56,12 @@
       ],
       "aiNarrative": "The author draws grammar as railway tracks. Start at the left and follow the branches and loops to the right to see one permitted form. Whitespace, names, numbers, strings, and statements gradually become a program.\n\nMultiplication binds more tightly than addition, while parentheses can change the grouping. Conditions depend on truthiness: zero and an empty string are falsy, but the string “false” is truthy. Logical operators can return an operand and skip the remaining expression. If a line break immediately follows return, automatic semicolon insertion ends the return statement, so the function returns undefined rather than the expression on the next line.\n\nThe discussion describes the older world of var. Modern JavaScript also has let, const, and block scope, while string length counts UTF-16 code units. Keep those changes in view as you read.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "statements": "A statement directs the program’s next step. A line break after return can end that instruction earlier than the writer intended.",
+        "expressions": "An expression supplies a value. Multiplication groups more tightly than addition, so moving a pair of parentheses can change the answer.",
+        "truthy values": "A condition treats an empty string as false. Spell out the word “false” inside the string and the condition succeeds."
+      }
     },
     {
       "chapterTitle": "3. Objects: Start with a flight record",
@@ -71,7 +81,12 @@
       ],
       "aiNarrative": "A flight record contains an airline and flight number, with departure and arrival objects holding their own airports and cities. Object literals put related pieces together without a long construction ritual.\n\nAssigning the same object to another variable does not copy it. Change a nickname through one reference and the other sees the change. A missing property reads as undefined, although that value alone does not tell you whether a property exists.\n\nWhen an object lacks a property, lookup can continue along its prototype chain. Assigning on the child does not rewrite the prototype. Delete the child’s nickname and the inherited nickname may become visible again. Enumeration also calls for attention to inherited properties.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "properties": "The flight record gives the airline and flight number names of their own. Its departure property holds another whole object.",
+        "references": "Two variables may lead to the very same object. Edit a nickname through one and the other shows the new spelling.",
+        "prototype chain": "A child can hide an inherited nickname under its own. Delete the child’s nickname and the inherited one comes back into view."
+      }
     },
     {
       "chapterTitle": "4. Functions: Carry behavior and state",
@@ -91,7 +106,12 @@
       ],
       "aiNarrative": "A JavaScript function can be stored in a variable, passed to another function, or returned as a result. The author compares method, ordinary, constructor, and apply calls to show how invocation affects this.\n\nA counter hides its value inside an outer function and exposes methods to read and increment it. Those methods can still access the variable after the outer call returns. A timed fade uses the same relationship to change a color in steps.\n\nClosures retain access to variables, not automatically frozen snapshots. In an old-style var loop, several click handlers can therefore see the same final value. Memoization offers another use: save Fibonacci results instead of repeatedly calculating them. Modern strict mode and function forms affect the details of this.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "invocation": "Calling a function as a method gives it a particular receiver. Calling the same function another way can change what “this” means.",
+        "closures": "A counter’s methods keep access to the same hidden variable long after the function that created them has finished.",
+        "memoization": "The Fibonacci example keeps earlier answers. When another calculation asks for one of those numbers, the function can return it immediately."
+      }
     },
     {
       "chapterTitle": "5. Inheritance: Grow from an existing object",
@@ -111,7 +131,12 @@
       ],
       "aiNarrative": "The author first builds a mammal and a cat with constructor functions and prototypes. Then he changes perspective: start with an existing object, inherit what is shared, and add the new name, sound, and behavior.\n\nA factory function offers another route. It creates internal state and returns only the methods a caller needs. A wrapper can keep a reference to an earlier method, allowing a replacement to extend its behavior.\n\nThe event example adds registration and firing to an object as a reusable part, without first building a deep inheritance tree. The author’s objections to constructors and new are design preferences; modern classes, private fields, and strict mode offer more choices.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "prototypes": "A cat can borrow behavior from a mammal object while keeping a name and a sound all its own.",
+        "factory functions": "A call creates a new object and can leave its internal state accessible only through the methods the caller receives.",
+        "composition": "The event example adds the ability to register listeners and fire events to an object that already has other jobs."
+      }
     },
     {
       "chapterTitle": "6. Arrays: Length is not a count",
@@ -131,7 +156,12 @@
       ],
       "aiNarrative": "Set one large index in an empty array and its length grows, even though the intervening positions do not become the same number of actual elements. Length describes an index boundary, not a count of all present properties.\n\nDelete an element and a hole remains; later elements do not automatically move. Splice can remove a range and shift what follows. Iteration also raises questions about inherited properties and order.\n\nA two-dimensional array has another trap: if every row refers to the same inner array, a change in one row appears in the others. The book’s array tests and prototype extensions belong to an older environment and should be checked against current built-in methods.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "sparse arrays": "Set an item far down an empty array and its length jumps. The intervening positions can still be empty.",
+        "deletion": "Deleting one entry leaves a hole at its index. Splice can close the gap by shifting the later entries.",
+        "shared references": "If every row points to the same inner array, changing what looks like one cell changes that column in every row."
+      }
     },
     {
       "chapterTitle": "7. Regular expressions: Compact symbols, careful boundaries",
@@ -151,7 +181,12 @@
       ],
       "aiNarrative": "The author takes apart a URL expression into scheme, host, port, path, query, and fragment. Capture groups turn a successful match into pieces that a program can inspect.\n\nAnchors, character classes, optional groups, and quantifiers each do part of the work. A number example combines an optional minus sign, fraction, and exponent. A literal and a string passed to the constructor also require different layers of escaping.\n\nThe author admits the URL example’s path class is too broad and can admit control characters. It teaches grouping, but it is not a complete security validator. Claims about old engines’ compatibility or speed need a fresh check in the environment where the pattern will run.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "capture groups": "Parentheses let a program retrieve parts of a match separately, such as the host or the port in a web address.",
+        "character classes": "A class describes the alternatives for one character position, such as a digit in the fractional part of a number.",
+        "quantifiers": "The count applies to the preceding piece. In the number example, a minus sign can appear once or be absent altogether."
+      }
     },
     {
       "chapterTitle": "8. Methods: See what changes and what returns",
@@ -171,7 +206,12 @@
       ],
       "aiNarrative": "Array methods can look similar while making different changes. Concat returns a new array, whereas push appends to the original. Slice copies a portion; splice can remove or insert elements in place. Track where the change occurs before relying on later state.\n\nThe default array sort compares string representations, so 15 can appear before 4. A comparator can express the ordering appropriate to the data. The book’s warning about unstable sorting reflects older engines; the modern standard has different requirements.\n\nString searches, replacements, and splits have their own boundaries. A regular expression with the global flag uses and updates lastIndex during repeated execution. A replacement callback can build new text from captured pieces. Check exact behavior in the current environment.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "array methods": "Push adds to the array already in hand. Concat builds a new one, leaving anyone holding the original with its old contents.",
+        "string methods": "A replacement can use captured pieces to build fresh text. The original string keeps every character it had before.",
+        "comparators": "The default order can put 15 before 4 by comparing their text. A comparison function can ask for numerical order."
+      }
     },
     {
       "chapterTitle": "9. Style: Write for the next maintainer",
@@ -191,7 +231,12 @@
       ],
       "aiNarrative": "Add a second line after an if without braces and the indentation may suggest that both lines are conditional. In fact, only the first belongs to the branch. The author favors explicit blocks so the visible structure better matches execution.\n\nHe also recommends consistent indentation, one statement per line, and avoiding assignments that resemble comparisons. An accidental switch fall-through once caught him immediately after he had defended the feature. That experience made him rethink constructs that are useful yet easy to misuse.\n\nA useful comment carries a reason forward to a future reader. An outdated comment instead creates another incorrect account. Specific formatting choices are the author’s preferences, and advice about where to declare var belongs to the scope rules of its time.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "consistency": "When similar statements line up and follow the same conventions, the one that behaves differently is easier to spot.",
+        "braces": "Indenting a second line under an if can fool the eye. Braces tell the program exactly which statements belong together.",
+        "comments": "A note about why a surprising branch exists can help the next reader. An outdated note gives them another puzzle."
+      }
     },
     {
       "chapterTitle": "10. Beautiful features: How much can a small core express?",
@@ -211,7 +256,12 @@
       ],
       "aiNarrative": "The author wanted to write a top-down operator precedence parser in JavaScript to show that the language could handle an abstract, substantial task. With limited space, he selected the small set of features needed to build it.\n\nFunctions as values, lexical scope, dynamic objects, prototypes, and literals formed that core. He also added pi and block scope to his example language, so Simplified JavaScript was not strictly a subset of the original language.\n\nOnce a feature enters a product, someone must design, learn, document, and test it. It can also interact unexpectedly with other features. The author points to a microwave whose many buttons he rarely uses and asks readers to weigh feature count against comprehensibility.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "language subset": "Crockford builds a parser with a small selection of features. His example language also borrows liberties, including block scope.",
+        "parser": "The parser decides which operators belong together, turning a flat line of symbols into a tree of expressions.",
+        "feature costs": "The microwave full of little-used buttons is Crockford’s example. Someone still has to design, document and test every option."
+      }
     },
     {
       "chapterTitle": "Appendix A: The awkward parts",
@@ -231,7 +281,12 @@
       ],
       "aiNarrative": "Two scripts can choose the same global name; a later assignment can disrupt code that seemed unrelated. Crockford treats that hidden coupling as a serious problem and discusses var in its historical function-scope setting.\n\nA line break immediately after return triggers automatic semicolon insertion, so the function returns undefined. String length counts UTF-16 code units, and typeof null produces a result that can mislead.\n\nHe also discusses parseInt, NaN and floating-point numbers. Integer calculations are not exact at every magnitude. Some claims about leading zeros, undefined and scope describe an older environment, not a current rulebook.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "globals": "A name visible to both scripts links them even when their authors have never met. Either script can change the shared value.",
+        "automatic semicolons": "A newline immediately after return ends the statement. The expression below it never supplies the result the writer had in mind.",
+        "numeric limits": "With sufficiently large JavaScript numbers, two consecutive integers can share one representation. Adding one can appear to do nothing."
+      }
     },
     {
       "chapterTitle": "Appendix B: The easily misused parts",
@@ -251,7 +306,12 @@
       ],
       "aiNarrative": "Two values that look different may be converted before loose equality compares them. The author prefers strict equality and asks readers to pay attention to the types they actually have.\n\nHe also points to with, evaluating strings, omitting new from a constructor call, and accidental switch fall-through. He recalls defending fall-through and then being caught by his own mistake.\n\nNot every recommendation is a language prohibition. Avoiding increment operators or continue reflects his preferences; strict mode and modern modules also change the conditions behind some older examples.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "equality": "Strict equality asks whether the types agree too. The number 3 and the string containing that digit compare unequal.",
+        "coercion": "Loose equality can turn a string of digits into a number during comparison, letting values of different types compare equal.",
+        "style": "Crockford favors visible conversions so the next reader can tell when a string is supposed to become a number."
+      }
     },
     {
       "chapterTitle": "Appendix C: JSLint",
@@ -271,7 +331,12 @@
       ],
       "aiNarrative": "JSLint acts like a demanding code reader, flagging declarations, punctuation and constructs the author considers risky. A warning gives a developer a place to investigate, not an automatic diagnosis.\n\nIts reports can list global names, closures and unused variables; the version in the book also handles supported HTML and JSON. Its options and rules reflect that historical tool, not every current linter.\n\nThe author says the tool cannot prove correctness. This version does not perform complete whole-program or variable-assignment flow analysis, so testing and human judgment still matter.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "static checks": "JSLint reads the text without running it. A suspicious declaration or punctuation mark gives the programmer a place to look.",
+        "global names": "A list of names the program expects from outside helps the checker distinguish a deliberate reference from a possible typo.",
+        "tool limits": "A clean report leaves the most important question open. Does the program do what the people using it actually need?"
+      }
     },
     {
       "chapterTitle": "Appendix D: Syntax diagrams",
@@ -291,7 +356,12 @@
       ],
       "aiNarrative": "Enter at one side and follow a line to the other. A branch shows an alternative; a loop shows where a structure may repeat. The diagrams turn punctuation into routes you can trace.\n\nBlocks, conditions, functions, loops and regular-expression groups, classes and quantifiers all have diagrams. They help identify how symbols fit together, but they do not decide whether a program solves the right problem.\n\nThe diagrams describe the author’s selected ES3 subset. Modern JavaScript has gained many forms since then; the diagrams remain useful for fundamentals but are not a complete current grammar.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "railroad diagrams": "Trace a route from left to right to read one form of a statement in the author’s chosen JavaScript grammar.",
+        "branches": "At a fork, each path gives one permitted choice. A path around a symbol means the reader may leave it out.",
+        "repetition": "A track that doubles back lets a piece of grammar appear again, as when a block contains several statements."
+      }
     },
     {
       "chapterTitle": "Appendix E: JSON",
@@ -311,7 +381,12 @@
       ],
       "aiNarrative": "JSON combines objects and arrays with strings, numbers, true, false and null. Strings use double quotes and defined escapes. The format describes data; it is not an invitation to execute arbitrary statements.\n\nThe author warns that eval can execute untrusted text and recommends JSON.parse. A successful parse only establishes valid JSON syntax. Applications still need to validate the expected data and handle output safely.\n\nThe recursive-descent example walks through strings, numbers, arrays and objects, with a reviver discussed as well. It reveals the layers of parsing; check examples against their environment and corrections before using them in production.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "JSON values": "Objects and arrays nest inside one another. Their simplest contents are strings, numbers, the Boolean values true and false, and null.",
+        "parsing": "A parser turns written JSON into values. The chapter follows that work through the layers of a nested array or object.",
+        "input boundaries": "A document can be perfectly good JSON and still lack the field the application expects, or supply it in the wrong form."
+      }
     }
   ]
 }

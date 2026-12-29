@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "On a good day Zed Shaw might play guitar for eight hours. Sounds like fun. Then he tells you where at least one hour goes every day. Scales, chords, arpeggios. Even a passage his fingers know very well gets another turn.\n\nHe has much the same plans for an hour or two of your evening. Many exercises show what should appear on the screen. Type the example, see what happens and then do the job your eyes are most inclined to skip. Find the tiny difference between two lines that seem identical.\n\nThere’s room in this schedule for putting a puzzle aside. Give it another try a few lessons later. Comparing your first evening with the work of somebody who’s been programming for over twenty years seems a little unfair. Even Shaw’s black belt only qualifies you to tackle another book.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "third edition": "Shaw’s examples use Python 2. Even the way a program prints a sentence gives this edition away.",
+        "preface": "Shaw puts in an hour a day on guitar scales and chords. He has much the same kind of practice in mind for programmers.",
+        "typing practice": "Entering each character yourself gives you a chance to catch the missing space your eyes slide over when reading.",
+        "expected output": "Compare the lines on your screen with Shaw’s example. Where do two apparently identical lines first differ?",
+        "study drills": "After matching the example, change one detail and see whether the result matches your prediction."
+      }
     },
     {
       "chapterTitle": "Exercise 0 · Where Did That File Go?",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "Hands off the mouse for a minute. Shaw wants you to switch windows with the keyboard and find the little file you just saved in your editor. In the first Mac listing of mystuff there’s nothing to see. In the second, there’s test.txt. The Windows listing even gives you a size. Six bytes.\n\nWatch the shape of the prompt. Two conversations take place inside the same terminal window. At first the shell is waiting to hear what you want to do. Once Python has announced its version and put up three angle brackets, you have someone else’s attention. Plenty of questions later in the book come from talking to the wrong party.\n\nThe Mac session says 2.5.1, the other two say 2.6.5. Treat the software choices as period details. For a little test, cover the window titles. Can you still tell where the file lives and which window would let you change its contents?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Python 2": "The version numbers in Shaw’s terminal sessions vary, but all three examples belong to the Python 2 era.",
+        "text editor": "This is the window where you can change the contents of test.txt and save it as plain text.",
+        "terminal": "The same window can host a conversation with the shell or with Python. The prompt tells you which one is listening.",
+        "working directory": "A relative filename starts here. A listing of mystuff lets you check whether test.txt landed where you expected.",
+        "interactive prompt": "Three angle brackets mean Python is waiting for a line of Python code. A shell command belongs at a different prompt."
+      }
     },
     {
       "chapterTitle": "Exercise 1 · The Missing Quote on Line Three",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "The Python 2 example uses seven print statements to produce seven lines. An editor may color strings and display line numbers, but those interface markings are not part of the output.\n\nA sentence enclosed in double quotes can contain a single quote as text, and the reverse works too. In the deliberately broken example, line three lacks its closing double quote, so the program encounters a syntax error before it runs.\n\nThe error message identifies the file and line and shows a caret at the line’s end. EOL means the interpreter reached the end of that line while it was still waiting for the quote that closes the string.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "print statement": "Seven statements in Shaw’s Python 2 example send seven lines to the screen. The editor’s line numbers stay behind.",
+        "string": "The text inside the outer pair of quotes supplies the words to print. Those enclosing marks stay off the screen.",
+        "single quotes": "Use these around a sentence containing double quotes and the inner marks appear as part of the text.",
+        "double quotes": "With these at both ends, the apostrophe in a word like don’t can sit safely inside the string.",
+        "SyntaxError": "Line three ends before Python finds the closing quote. The caret points to the spot where it ran out of line."
+      }
     },
     {
       "chapterTitle": "Exercise 2 · Which Side of the Quotes?",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "Shaw has a wonderfully long word for that little crosshatch, octothorpe. He shows very little interest in settling what everyone should call it. He has a better puzzle for you. Count the occurrences of print on the page. Now count the sentences that come out below.\n\nLine four has finished saying its piece by the time the hash turns up. Line seven begins with one, so even a perfectly serviceable print statement after it gets no say. That leaves lines four and nine. Inside a pair of quotes, though, a hash can be as much a part of a greeting as any letter.\n\nNow read the program aloud, giving the punctuation its due. Reading forward makes it tempting to hear a familiar sentence and assume the whole line is fine. Start at the bottom and work upward, checking one mark at a time. A missing quote could change the answer to that little puzzle.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "comments": "A note for human readers can share a line with a statement. Only the statement contributes to the output.",
+        "hash sign": "On line seven the hash comes first, turning even the print statement that follows it into a comment.",
+        "quotation marks": "Move a hash inside the quotes and it can appear in the greeting just like any other character.",
+        "end of line": "On line four the hash comes after the closing quote, so only the rest of that line becomes a comment.",
+        "backward reading": "Work upward from the last line, saying each mark aloud. It’s harder for a familiar sentence to disguise a missing quote."
+      }
     },
     {
       "chapterTitle": "Exercise 3 · How Many Roosters Are Left?",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "The hens are easy. Thirty divided by six makes five, added to twenty-five. The roosters get a percent sign. Imagine putting seventy-five things into groups of four and counting the stragglers. Three are left over. Take those three off a hundred and the yard still holds ninety-seven roosters.\n\nIn the egg count, keep an eye on one divided by four. Both numbers are integers, so under the Python 2 rules in use here that little term contributes zero. Make the one a floating point number and the quarter comes back. With negative numbers, remember that rounding down can take you farther from zero.\n\nBelow the eggs comes a question about three plus two being less than five minus seven. The first time around you see a question. Next time you get False. Check where the quotes end, then look at the two answers Shaw prints separately. Five and negative two settle the matter pretty quickly.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "operator precedence": "In the hen count, Python divides thirty by six before adding the result to twenty-five.",
+        "remainder": "Put seventy-five things in groups of four and three are left over. The percent sign picks out those three.",
+        "integer division": "With two integers, Python 2 rounds the quotient down. One divided by four contributes zero to the egg count.",
+        "floating point": "Write the one as 1.0 and division by four contributes a quarter to the egg count again.",
+        "comparison": "Three plus two gives 5, and five minus seven gives −2. Is 5 smaller than −2? Python prints False."
+      }
     },
     {
       "chapterTitle": "Exercise 4 · A Decimal Point in the Car Park",
@@ -140,9 +175,16 @@
         "Which answer would lose a decimal point if 4.0 became 4?",
         "With seventy cars parked, how many cars go into the average?"
       ],
-      "aiNarrative": "Line up a hundred cars and let each of thirty drivers claim one. Seventy stay put. Now distribute ninety passengers among the cars going out. Shaw has allowed 4.0 places per car. Nobody needs a fraction of a seat. What are those last two characters doing there?\n\nFollow the name for space per car. Multiply by thirty and the capacity comes out as 120.0. Use the integer four and the cars hold just as many people, though the fractional part disappears from the display. The book’s average formula divides capacity by passengers, giving about 1.33 rather than average passengers per car. Divide ninety passengers by thirty cars and the average is three.\n\nNow try reading Shaw’s own error message to somebody in the next seat. Ask them to write down the troublesome name as you speak it. Will they spell carpool the same way? A pause between words costs nothing in conversation. An extra mark in a variable name can leave Python looking for something you never defined.",
+      "aiNarrative": "Line up a hundred cars and let each of thirty drivers claim one. Seventy stay put. Now distribute ninety passengers among the cars going out. Shaw has allowed 4.0 places per car. Nobody needs a fraction of a seat. What are those last two characters doing there?\n\nThirty cars at 4.0 seats apiece give a capacity of 120.0. Make that an integer four and the cars hold just as many people, though the decimal point disappears. The first program divides ninety passengers by thirty cars, an average of three per car. On the next page, even after you fix the names in the line that raises an error, it divides seats by passengers. That gives you about 1.33 seats per person.\n\nNow try reading Shaw’s own error message to somebody in the next seat. Ask them to write down the troublesome name as you speak it. Will they spell carpool the same way? A pause between words costs nothing in conversation. An extra mark in a variable name can leave Python looking for something you never defined.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "variable names": "Calling the counts cars, drivers and passengers makes it easier to see which numbers belong in the division.",
+        "assignment": "Assign 30 to drivers and the program can use that name to work out how many cars stay behind.",
+        "underscores": "An extra mark turns carpool into car_pool. Two names that sound alike can leave Python looking for a value you never supplied.",
+        "capacity": "Only thirty cars have drivers. At 4.0 places apiece they can carry 120.0 passengers, even though only ninety turn up.",
+        "average": "The working example gives 90 passengers divided by 30 cars, or 3 per car. The faulty line on the next page instead gives about 1.33 seats per passenger once you fix the spelling."
+      }
     },
     {
       "chapterTitle": "Exercise 5 · Age Plus Height Plus Weight",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "Shaw gives you his name, mentions his blue eyes and brown hair, then makes the color of his teeth depend on how much coffee he drinks. Suppose you wanted to borrow this introduction for somebody else. Which words could stay put? Which ones have little gaps ready for new occupants?\n\nThe last sentence takes an odd turn. Thirty-five years, seventy-four inches and a hundred and eighty pounds make a plausible set of personal details. Where did 289 come from? Find the four occurrences of %d. Three have numbers waiting for them. The fourth gets the sum of the first three.\n\nYou’d have trouble measuring anyone with that total. It makes a good test of order, though. Trade the first two values and the sum will still look perfectly respectable. For another check on your eye for detail, consider Shaw’s challenge to drop my_ from the names. How far down the page would those edits have to travel?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "format strings": "The words of Shaw’s introduction can stay put while placeholders make room for another person’s name, age and height.",
+        "%s": "This slot displays its value as text, so one introduction can accommodate any number of different names.",
+        "%d": "This slot displays a decimal integer. The fourth one in the last sentence gets the unlikely total of 289.",
+        "argument order": "Swap age and height and the first two slots get the wrong numbers, even though the sum still looks right.",
+        "unit conversion": "To introduce Shaw in centimeters, change both the label and the number that used to count inches."
+      }
     },
     {
       "chapterTitle": "Exercise 6 · Ten Kinds of People, or Two?",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "There are 10 kinds of people. Some understand binary, some don’t. You can wait a long time for Shaw to name the third group. Instead he asks whether that was funny and supplies his own answer, False. Go back and read the number in a different base. That’s the whole joke.\n\nThe program has a second telling ready. One sentence lives in x, the other in y, and now both come out with quotes around them. Give all the credit to the format codes and the second template might object. That one uses %s. The marks are already sitting there on either side.\n\nTry counting how many times a string goes inside another string. Watch out for the number ten and the Boolean value False. Then look at the last two halves Shaw joins with a plus sign. To see where the seam falls, you’ll need to inspect what each name held before the join.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "binary numbers": "Read 10 in base two and it means two. That’s why the joke runs out of people after the second group.",
+        "string substitution": "Once the first sentence is complete, its name can supply the words for a slot in the second telling.",
+        "%r": "This format displays a representation of the string, complete with the quotation marks around the sentence.",
+        "%s": "This code supplies ordinary text. The visible quotes around the second sentence are already in Shaw’s template.",
+        "concatenation": "A plus sign joins the last two strings. Look at the original halves to see where the seam falls."
+      }
     },
     {
       "chapterTitle": "Exercise 7 · A Burger in Two Halves",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "Mary has a lamb, with fleece as white as snow. So far it sounds very much like a nursery rhyme. Ten dots later Shaw is handing out names to twelve letters, one at a time. They all have end in their names. There seems to be no end to them.\n\nRead the first six letters together and you get Cheese. The other six give you Burger. Two statements on paper, one line on the screen, with a space nobody seems to have packed. A little comma at the tail of the first print statement lets the second one join in.\n\nCover that comma and picture the menu again. How many lines now? Go back for a look at the row of dots too. One dot and a multiplier did the job. From here on Shaw would like a written record of your mistakes. Next time a comma goes missing you may find an old acquaintance in the notebook.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "string repetition": "One dot multiplied by ten gives the whole row between the nursery rhyme and the burger.",
+        "letter variables": "Shaw gives twelve letters twelve separate names. Read the first six values in order and you get Cheese.",
+        "addition": "Applied to these strings, plus joins the letters in order. Six more letters spell Burger.",
+        "trailing comma": "The comma at the end of the first Python 2 print statement lets Burger join Cheese on the same line.",
+        "spacing": "A space appears between Cheese and Burger on the screen even though none of the twelve letter variables holds one."
+      }
     },
     {
       "chapterTitle": "Exercise 8 · Four Copies of a Template",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "Shaw has set out four seats in a row. The first visitors are numbers. Next come four numbers spelled out in English, this time wearing quotation marks. Then four truth values take their turn. By now you could probably predict the spaces between them.\n\nThe fourth set of visitors looks suspiciously familiar. Shaw has taken the very string with four %r slots in it and handed it over four times. If every new percent sign called for another round of substitutions, you could be here till breakfast. This time the pattern itself is a guest. Each of four strings arrives carrying four little codes. Count to sixteen and stop.\n\nFour short phrases close the show. Scan their outer quotes and you’ll see three pairs of single quotes and one pair of double quotes. Find the apostrophe in didn’t and consider the trouble that change saves. And if the words run out of room on the printed page, resist counting the wrap as another line of output.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "%r": "With this format you can tell 1 from the string spelling out one. Only the string appears in quotes.",
+        "format template": "Shaw fills the same four slots with numbers, words and even four copies of the template itself.",
+        "Boolean values": "True and False take their turn in the four slots. Their lack of quotes distinguishes them from strings spelling the same words.",
+        "quote selection": "The phrase containing an apostrophe comes out in double quotes, letting the apostrophe inside stand on its own.",
+        "line wrapping": "A long result may spill onto the next line of the page. That wrap tells you about the page width."
+      }
     },
     {
       "chapterTitle": "Exercise 9 · Why January Stays Put",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Monday through Sunday squeeze onto a single line in their abbreviated forms. Then come the months. February and March get a line apiece, and so it goes through August. If the months deserve a column of their own, how did January end up next to the introduction?\n\nRead the string from left to right. A backslash teams up with a small n for the first time between January and February. It can only help after January has gone by. Where would you put another break to give January its own line as well?\n\nNow Shaw encloses a passage in triple quotes. The lines really do break on the page this time. Look closely just before the first sentence and after the last one. When it’s hard to tell where all that white space came from, borrow %r from the previous exercise. The characters that usually send the next word downstairs finally get to show their faces.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "newline": "The first break comes after January, so February is the first month to start its own line.",
+        "multiline string": "One string can hold a whole passage, including the breaks before its first sentence and after its last.",
+        "triple quotes": "Three marks at each end let Shaw break lines on the page exactly where he wants breaks in the string.",
+        "%r": "This format makes the hidden line breaks visible, helping you track down an unexpected stretch of white space.",
+        "month names": "The days fit on a single line. The separators between the months send each new name down a line."
+      }
     },
     {
       "chapterTitle": "Exercise 10 · The Fat Cat’s Shopping List",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "The first cat starts a little way in from the margin. The second breaks off halfway through a sentence and comes back on another line. The third has two backslashes for company: four in the program work in pairs, each pair producing one on the screen.\n\nThe fat one wants cat food, fish, catnip and grass. Three lines of groceries hold all four items. Look right after the catnip. There’s a newline tucked away there, followed by a tab. The grass starts on another line, neatly lined up under everything else. Where would it land without the tab?\n\nA height of six feet two inches uses a single quote for feet and a double quote for inches. The two string forms use different delimiters. When a quote inside matches the delimiter, a backslash escapes it so it is not mistaken for the end of the string.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "escape sequences": "A backslash paired with a lowercase n stands for a single line break, like the one after catnip.",
+        "backslash": "Four backslashes keep the third cat company in the program. They work in pairs, leaving two on the screen.",
+        "tab": "After the break following catnip, a tab moves grass across to line up with the other groceries.",
+        "newline": "One cat gets a line break right in the middle of its own sentence. The same invisible character gives the last item on the shopping list its own line.",
+        "string delimiters": "A quote meant to indicate inches can look like the end of a string. A backslash tells Python it belongs to the measurement."
+      }
     },
     {
       "chapterTitle": "Exercise 11 · Ask a Question and Wait",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "It’s the program’s turn to wait. Shaw asks for an age and nothing else happens until somebody answers 38. Height and weight take another wait apiece. The comma that helped put a burger together comes back to keep each answer beside its question.\n\nNow the program tells the person what it heard. There are quotation marks around the age. Look at the height and somebody seems to have slipped a backslash into that little string of feet and inches. Where did all the extra punctuation come from?\n\nLay the conversation beside its last line. The listener, raw_input, treated even the first answer as a string. The storyteller, %r, has to show you which quotes were part of the measurement all along. If you want to know how old this person will be next year, hold off adding one for a moment. Which answer could you turn straight into an integer? Which one still carries an abbreviation for pounds?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "raw_input": "This Python 2 function waits for an answer and returns text, even when the person types only the digits 38.",
+        "standard input": "In Shaw’s conversation the keyboard supplies three lines of input, one each for age, height and weight.",
+        "trailing comma": "The same comma that kept Cheese beside Burger now keeps each typed reply beside its question.",
+        "string representation": "The extra punctuation in the last line helps distinguish the quotes in a height measurement from the marks enclosing the string.",
+        "numeric conversion": "The age contains only digits, so it can become an integer directly. The weight still carries an abbreviation for pounds."
+      }
     },
     {
       "chapterTitle": "Exercise 12 · Six Lines Become Three",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Same person, same age, height and weight. Looking at the conversation you’d have a hard time guessing that Shaw just saved three lines of code. Last time he had to print each question and wait for the answer on a separate line of the program. Now each question travels inside the parentheses after raw_input.\n\nCover the left side of the assignment with a piece of paper. You can see what the person will read, right down to the little space after the question mark. Lift the paper to find out where the reply will go. In another small example asking for a name, the answer goes to a variable called y.\n\nShaw would also like you to read what the input function has to say for itself. In the book’s pydoc session, a short entry may fit on one screen. If you get an immediate complaint instead, check who’s listening. Three angle brackets mean Python is expecting some Python.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "prompt": "The question on screen tells you which measurement to enter. Even the space after the question mark belongs to it.",
+        "raw_input": "Putting the question inside the call lets Shaw ask and wait on one line, cutting six lines of code to three.",
+        "function argument": "The text inside the parentheses is what Python will show before it pauses for a reply.",
+        "assignment": "Look to the left of the equals sign to see where the answer goes. In the shorter example, y gets the name.",
+        "pydoc": "Shaw uses this tool at the shell prompt to read a function’s description. Three angle brackets mean Python is listening instead."
+      }
     },
     {
       "chapterTitle": "Exercise 13 · Three Fruits for Four Names",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "Apples, oranges, grapefruit. Count to three and you’re done. Yet a line near the top of the program has four names standing by, each expecting a share. Look down the page and all the fruit is accounted for. The name at the front of the line has claimed the filename of the script itself.\n\nThe newcomer argv comes from the sys module. All those words are available as the program starts. Imagine leaving the grapefruit behind. Even with the script name there are only three things to go around. Four places are waiting on line three. That’s the source of the ValueError.\n\nWhat if you supplied two things before setting out and asked for another once you arrived? Shaw leaves you that combination to try on paper. Draw two rows of spaces. Decide which names need their values at the outset and which can wait. The unpacking on line three won’t leave a vacancy open for a later conversation.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sys module": "This module supplies argv, the list that already holds the script name and the three fruits when the program starts.",
+        "argv": "The script name gets the first place in this list. That’s why three fruits can fill four names.",
+        "command line arguments": "Apples, oranges and grapefruit arrive in that order after the script name, before the program asks any questions.",
+        "sequence unpacking": "The four names on the left each claim one item in order. None can stay empty while waiting for a later reply.",
+        "ValueError": "Leave out the grapefruit and only three items arrive for four names. Python reports the mismatch on line three."
+      }
     },
     {
       "chapterTitle": "Exercise 14 · That Old Computer Really Was His",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "The program knows zed as soon as it opens its mouth. Look back through the conversation. Nobody asked for a name. It arrived with the script name before the conversation began. Shaw remembers text adventures that seemed to have somebody sitting across from you, talking for a while and then quietly waiting for your next move.\n\nA greater-than sign and a little space offer you the floor. First Shaw asks if you like him, then where you live, then what computer you have. The same small sign comes to collect each reply. If it seems a little chilly, find where prompt first gets its value. One change there reaches all three questions.\n\nIn the final paragraph San Francisco has a Tandy 1000 for company. One reader really wanted to know if Shaw had ever used such a thing. He had one as a kid. The most personal exchange on the page comes after the program has stopped.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "argv": "The program can greet zed immediately because that name arrived alongside the script name before the conversation began.",
+        "prompt": "A greater-than sign and a space offer you the floor. Change that marker in one place and all three questions follow suit.",
+        "raw_input": "At each turn this function waits for a line of text before the conversation can continue.",
+        "multiline string": "The closing paragraph gathers the replies into a single string, putting San Francisco in the company of a Tandy 1000.",
+        "text adventure": "Question, pause, reply. Shaw remembers games where that rhythm made it feel as though somebody were waiting for your next move."
+      }
     },
     {
       "chapterTitle": "Exercise 15 · Reading the Same Note Twice",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "Keep an eye on two names. The instructions live in ex15.py. The three lines intended for the audience live in ex15_sample.txt. Suppose the author had planted that second name inside the instructions. Changing the note would mean editing the reader too.\n\nFirst the filename comes along for the ride when the program starts. What does opening it give you? Shaw hauls out an old tape player and a DVD player by way of explanation. Having a machine capable of playing something still leaves the business of getting it to play. Here the read method delivers the words that finally appear on screen.\n\nThe second time somebody asks for the filename in person. In the transcript the answer is the same name again, so the paragraph makes a second appearance. Would another sample give you the same two readings? There’s a final accounting job in the drills. After hearing one note twice, how many open objects are waiting for your attention?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "filename": "The instructions live in ex15.py. The name ex15_sample.txt points to the three lines the program will read.",
+        "file object": "Shaw compares this object to a player ready to play a recording. Getting the words still takes another step.",
+        "open": "Give this function the sample’s name and it returns an object ready for reading. The words themselves come later.",
+        "read": "Called here without a size, this method brings in everything from the current position to the end of the file.",
+        "closing files": "The same note gets opened twice. Both file objects need attention when it’s time to release the resources they hold."
+      }
     },
     {
       "chapterTitle": "Exercise 16 · Three Lines of Rhyme, Six Writes",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "Mary’s lamb is back. Its fleece still gets compared to snow, but the third line takes a sudden interest in how it tastes. Shaw tries his tiny editor on these three sentences. Warnings and questions crowd the screen. Only a few of the words have business in the file.\n\nRule a line down a sheet of paper. On the left, put what the program and its visitor say. On the right, record what the editor intends to keep. Once you’ve copied the three replies across, there are three invisible things to add. Each line gets a newline. Even the last one counts if you combine the writes.\n\nLook back at that thoughtful pause near the start. You might imagine the program waiting for a word of consent. Does it check what the person actually says? Since the example can discard existing work, this is a good one to trace on paper. Shaw suggests tackling just the first eight lines for a start.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "write mode": "Opening an existing file in this mode clears its previous contents. Shaw’s little editor is a good one to trace on paper.",
+        "prompt": "The program pauses after a warning. Does it actually check what the person types before it goes ahead?",
+        "text lines": "Only the three replies about Mary’s lamb belong in the file. All the questions and warnings can stay on the screen.",
+        "newlines": "Each of the three replies needs its own line break, including the last. That accounts for three of the six writes.",
+        "file contents": "Compare the finished file with the conversation on screen. Which words and invisible breaks did the editor keep?"
+      }
     },
     {
       "chapterTitle": "Exercise 17 · Twenty Characters, Twenty-One Bytes",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "Shaw reports a very small number, twenty-one bytes. Go back and count the characters in the little English sentence. Give every space and the final period their due and you still get twenty. Remember the last newline from the previous exercise? In this example it would account nicely for the extra byte.\n\nA piece of text is going from one place to another. Meanwhile the program has plenty to say about its progress. Keep that False out of the copy. It answers a question about whether the destination existed at the time. Whether every word eventually arrived is a separate question.\n\nShaw now challenges you to shorten the program. He even makes a joke about cramming a whole series of statements onto one line. To judge how readable the result might be, start at the end and work backward. Once an intermediate name goes missing, can you still point to the source of the text and both files that need closing?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "source file": "The first name identifies the file supplying the sentence. The program’s progress messages come from elsewhere.",
+        "destination file": "The second name tells the program where the copy goes, even if a file already has that name.",
+        "byte count": "The sentence has twenty characters including spaces and the period. Shaw reports twenty-one bytes in the sample file.",
+        "newline": "A line break after the final period would account for the extra byte in this particular example.",
+        "existence check": "False answers a question about whether the destination already existed. Whether the copy succeeded is a separate question."
+      }
     },
     {
       "chapterTitle": "Exercise 18 · Little Programs with Names",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "Four little programs share the page. The first can say Zed and Shaw. So can the second. The third gets a single word. The last arrives empty-handed and still has something to say. To find where these voices actually start up, you have to go all the way down to line nineteen.\n\nThe indented passages above describe what to do when each name gets called. The first function accepts a bundle of arguments and unpacks it into two names inside. The second sets out two places in advance. Give them the same pair of words and you can’t tell them apart by ear. Leave out a word and the trouble starts in different places.\n\nShaw has a new use for a card. Put definitions on one side and calls on the other. On the first side let your eye follow the indentation until it comes back out. Turn the card over. Right name? Right number of arguments? Even the last function needs its parentheses.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "function definition": "Each indented group of instructions gets a name. The four voices stay quiet until somebody calls those names below.",
+        "function call": "On line nineteen the names finally go to work. Even the function that takes no arguments needs its parentheses.",
+        "positional arguments": "In the second function, Zed fills the first named place and Shaw fills the second. Reverse them and the greeting changes.",
+        "*args": "The first function takes its arguments as a tuple, then tries to divide that bundle between two names inside.",
+        "indentation": "Follow the lines set farther to the right. When the text returns to the outer margin, the function’s body has ended."
+      }
     },
     {
       "chapterTitle": "Exercise 19 · Four Parties and a Lot of Crackers",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "Four parties and every time Shaw remembers to tell somebody to bring a blanket. The quantities of cheese and crackers vary considerably. First he specifies twenty cheeses and thirty boxes of crackers. Next he borrows two names from outside the function and the table holds ten and fifty.\n\nThe third invitation comes with arithmetic inside the parentheses. By the time the function opens its mouth, thirty and eleven are ready to announce. Draw an arrow from each side of the comma. Which arrow points to the cheese? Inside the function the same two local names take delivery every time.\n\nFor the last party Shaw starts with the supplies from the second one. An extra hundred cheeses and a thousand boxes bring the totals to 110 and 1,050. Look outside again after everyone goes home. Ten and fifty are still sitting there. Can you find anything in that final call that gives the original names new values?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "arguments": "The first call supplies twenty cheeses and thirty boxes of crackers. Those two quantities are the arguments for that party.",
+        "parameters": "The definition gives the cheese count and the cracker count a name apiece, ready to receive fresh numbers at each call.",
+        "local variables": "Inside the last call the names hold 110 and 1,050. Outside, the original supplies still stand at ten and fifty.",
+        "expression evaluation": "At the third party, the sums inside the parentheses are finished before the function announces thirty and eleven.",
+        "function reuse": "Four different sets of supplies go through one set of instructions. Every party still gets the reminder to bring a blanket."
+      }
     },
     {
       "chapterTitle": "Exercise 20 · Who Rewinds the Line Number?",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "Shaw asks for a short piece of writing to be read aloud in full. Now he wants the same three lines one by one, with numbers attached. What would you get if you reached straight back in for another line? Think of that old tape player. The tape has run to the end.\n\nThe job of winding back goes to rewind. Zero is a position in the file. Somebody else supplies the one beside the first line. Outside, the number goes by current_line. Inside the function, it answers to line_count. Try holding that number still on paper. Will the three sentences stand still with it?\n\nSome readers find an extra blank line between sentences. Inspect the string that readline hands back. It may already end in a newline, and the Python 2 print statement can supply another. The words have been read just once. The cursor has taken two steps down.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "file position": "Reading all three lines leaves the file at the end. Another read from there won’t start the story over.",
+        "seek": "Shaw’s rewind function uses this method to move back to position zero. The number beside the first line comes from somewhere else.",
+        "readline": "Each call picks up where the previous one stopped, even if the printed line number stays the same.",
+        "line counter": "The number called current_line outside becomes line_count inside. It supplies the label beside the sentence, independently of the file’s position.",
+        "line endings": "A line may arrive with its own newline. The Python 2 print statement adds another, leaving a blank line between sentences."
+      }
     },
     {
       "chapterTitle": "Exercise 21 · The First Addition Speaks Last",
@@ -516,7 +670,14 @@
       ],
       "aiNarrative": "Each of the four operators gets a rehearsal. Thirty plus five for age, seventy-eight less four for height, ninety times two for weight and a hundred divided by two for a spare fifty. Everybody insists on announcing the calculation. That makes it easy to hear who gets going first in the big performance.\n\nJudging by the first name, you’d expect addition. It has thirty-five in one hand, but the other is waiting for subtraction. Subtraction needs multiplication. Multiplication, in turn, needs fifty divided by two. The first voice you actually hear belongs to division.\n\nWrite the twenty-five it returns above the innermost parentheses. One layer out, a hundred and eighty times twenty-five gives 4,500. Subtract that from seventy-four, then add thirty-five to reach negative 4,391. Suppose all four performers simply called out the questions and never handed back an answer. What would the next one have to work with?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "return": "Printing a calculation lets the audience hear the question. This statement hands the answer back to the code that asked it.",
+        "return value": "Division hands back twenty-five, the number multiplication needs to produce 4,500.",
+        "nested calls": "Here one call sits inside another’s parentheses. Multiplication takes the answer from division as one of its inputs.",
+        "evaluation order": "Addition appears first on the page but speaks last. It needs the result of subtraction, which is still waiting on multiplication.",
+        "arithmetic expressions": "Replace each call with its arithmetic operation and keep the grouping. The final sum should still come to negative 4,391."
+      }
     },
     {
       "chapterTitle": "Exercise 22 · Make Your Own Alphabet",
@@ -538,7 +699,14 @@
       ],
       "aiNarrative": "Shaw gathers words and symbols from earlier exercises. The percent sign is a useful reminder that a mark’s job depends on the expression around it.\n\nIn arithmetic, 75 % 4 gives the remainder 3. In old-style string formatting, \"%s\" % \"binary\" inserts the text on the right into a placeholder. The joke also uses %r to display a value’s representation, which may include quotation marks.\n\nThese examples come from the Python 2 era. The same symbol can do different jobs depending on its operands and their types; connecting its name to a concrete use makes an unfamiliar program easier to read.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "symbol table": "Shaw wants a personal reference sheet that pairs each mark from the earlier exercises with its name and a use.",
+        "names": "Knowing what to call the percent sign gives you a way to ask about it even before you know its job.",
+        "usage": "The percent sign finds the remainder in the rooster count and fills a slot in the binary joke.",
+        "recall": "Cover the examples and try to supply both jobs of the percent sign from memory.",
+        "short practice sessions": "A few minutes with the table today and another pass later can expose a use you thought you knew."
+      }
     },
     {
       "chapterTitle": "Exercise 23 · An Anthropologist Reads Code",
@@ -560,7 +728,14 @@
       ],
       "aiNarrative": "Shaw sends you off to a strange country with a few words of the local language you learned last week. You’re an anthropologist now. Somebody else’s program has landed in your hands. How much do you need to understand? Start by finding a sentence you can follow.\n\nAt the entrance to a project the most conspicuous Python file might be setup.py. It has its hands full getting the software settled in. Shaw points you past it to the other files ending in .py. Pick one and skim it. When a few familiar faces appear together, slow down for a closer look.\n\nHere a name gets a value. A few lines later it turns up between parentheses. Note the marks you recognize along the way and guess what the value is doing there. Judgment on the quality of local workmanship can wait. Finding one piece of evidence in the next paragraph that makes you revise your guess would be a fine day’s work.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "source code": "This time somebody else wrote the program. Shaw invites you to read it like a visitor learning the local language.",
+        "project directory": "A quick look at the files helps separate setup.py, which handles installation, from the code you came to read.",
+        "module files": "Look past setup.py for another file ending in .py. A few familiar lines are a good place to begin.",
+        "skimming": "On the first pass, let your eye find clusters of familiar names and marks before slowing down to interpret them.",
+        "line notes": "Write your guess beside the assignment. When the name reappears inside parentheses, does the guess still fit?"
+      }
     },
     {
       "chapterTitle": "Exercise 24 · Line Breaks and Jelly Beans",
@@ -582,7 +757,14 @@
       ],
       "aiNarrative": "Shaw has written a poem about logic, love and intuition. Count the lines by looking at the printed margins and you’re in for a surprise. There’s a break tucked inside a line. At the end you have a blank line and two tabs to account for as well.\n\nThen the jelly bean factory opens. Ten thousand times five hundred gives five million beans. A thousand to a jar makes five thousand jars, enough for fifty crates. The beans have a longer name inside the function. Outside they answer to beans. Link the three results to the three names that receive them. A few letters lost, every sweet accounted for.\n\nA moment later the same factory turns out just five crates. Before inspecting the warehouse, check the number that went in. The ten thousand had already been divided by ten. Watch the three results on their way to the screen too. This time they go straight to a sentence with three empty spaces.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "escape sequences": "One hidden break splits a line of Shaw’s poem. Two tabs help account for the space near the end.",
+        "multiline verse": "Counting lines on the printed page can mislead you. A break inside a line of text changes the shape of the poem.",
+        "arithmetic": "Five million jelly beans fill five thousand jars and fifty crates. Where did the second batch shrink to a tenth of that size?",
+        "multiple return values": "A single call to the factory hands back three counts together, one each for beans, jars and crates.",
+        "tuple unpacking": "The three outside names take those counts in the order they arrive. The beans can change names without changing number."
+      }
     },
     {
       "chapterTitle": "Exercise 25 · Where Did the First Word Go?",
@@ -604,7 +786,14 @@
       ],
       "aiNarrative": "Eight words promise good things to people who wait. Shaw lines them up and the period stays with wait. Sort a second line into alphabetical order and All is still at the head. To see which line is which, try the other end. Somebody has moved who into last place.\n\nThis time seven functions sit in a file that Shaw brings into the interpreter as a module. Take the first word, take the last. It sounds almost like calling a roll. When he counts again, only six words remain in the original list, from good to who.\n\nHe even manages to type wrods for words. That slip earns a NameError. Fix the spelling and you can see the list again, but All and the punctuated wait are still missing. Look inside the two functions. By the time they print, they’ve already taken something away. Fortunately the original sentence is still available for a fresh start.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "module import": "Import ex25, the file saved in this exercise, to try out your seven functions one at a time at the prompt.",
+        "split": "Dividing the sentence at its spaces gives eight words. The period stays attached to wait.",
+        "sorted": "The alphabetized copy ends with who. The original list still ends with the punctuated wait until somebody takes it out.",
+        "pop": "By the time the functions print the first and last words, both are gone from the list, leaving six.",
+        "docstrings": "The descriptions at the start of Shaw’s functions become the instructions you see when you ask for help."
+      }
     },
     {
       "chapterTitle": "Exercise 26 · Permission to Copy the Mistakes",
@@ -626,7 +815,14 @@
       ],
       "aiNarrative": "For once Shaw is happy to let you copy and paste somebody else’s work. It’s a considerate exception. Typing by hand normally offers plenty of opportunities to make mistakes. This time somebody has gone to the trouble of preparing a whole paper full of them. Miss one and you might lose a question.\n\nTake a red pencil to the separate test as if you were marking a term paper. Unfinished sentences and lonely parentheses stand out. A quietly altered sum deserves a mark too. Ten minus two plus three, then take away six in the original. Take away five instead and the name says five while your fingers count six.\n\nBack at the factory, check the units on the inventory. Jeans have turned up among the beans, and the crates have sprouted crabapples. A genuine English word can be spectacularly wrong. Keep the two earlier exercises alongside the paper. Give the calculations one reading and the words that reach the screen another.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "correction exercise": "Shaw invites you to copy this test intact. The deliberate mistakes are part of what you’re supposed to find.",
+        "syntax errors": "An unfinished string or a lonely parenthesis can stop Python before any of the calculations get a turn.",
+        "variable names": "Compare each name with its earlier spelling. One missing letter can leave Python searching for a value under an unfamiliar name.",
+        "arithmetic check": "Change the last subtraction from six to five and the answer becomes six, even though the name still says five.",
+        "output text": "Jeans among the beans and crabapples among the crates are perfectly good words that make a mess of the inventory."
+      }
     },
     {
       "chapterTitle": "Exercise 27 · Seven Tables to Learn by Heart",
@@ -648,7 +844,14 @@
       ],
       "aiNarrative": "Right up front Shaw says there’s memorizing to do. He’s even set aside the time. Give it a week and leave it at that. Nine familiar words and marks, seven tables. The smallest table has just two rows. Ask not about true and then about false. Each gives you the other.\n\nThe four-row tables have a useful peculiarity. Hunt for the lone false in the or table. As long as either side says true you won’t find it. Over in the and table, hunt for the lone true instead. Now put not around the entire question and watch all four answers change sides.\n\nThe equality and inequality tables compare two values: 0 equals 0, while 0 does not equal 1. Switching from equality to inequality reverses those answers. These basic relationships can form longer expressions, but short-circuit evaluation means later parts are not necessarily executed.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "truth tables": "Each row matches a combination of inputs to its result. The single-input table needs two rows, the two-input tables four.",
+        "and": "Look for the one True in the four rows. It appears only where both inputs are True.",
+        "or": "Either input can make the result True. The only False in the table comes when both inputs are False.",
+        "not": "Given one truth value, this operator returns the other. Apply it to a whole comparison and its result flips.",
+        "equality": "Zero equals zero and differs from one. Switch to the inequality table and the same pairs give opposite answers."
+      }
     },
     {
       "chapterTitle": "Exercise 28 · Two Comparisons and One Last Reversal",
@@ -670,7 +873,14 @@
       ],
       "aiNarrative": "Twenty questions with just two possible answers apiece. Guessing looks quite attractive. Shaw wants an answer on paper before you check, and a record of the hits and misses. The first few look easy enough. Put test next to testing, though, and a quick eye can rub out the last three letters.\n\nIn number seventeen both sides really do say testing. The next comparison pits Zed against Cool Guy. Joined by and, one true and one false give false. There’s a not outside, so the answer turns true again. In the variation on the last question remember the operation still waiting outside the parentheses.\n\nThe questions from readers include a delightful exception to the two-answer game. Give and the values False and 1. The first settles things. Change the first to True and you actually get the number 1 back. On paper it’s worth working through every small comparison. Python can sometimes stop as soon as it knows which value to return.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "comparison": "The first four letters of testing spell test. A comparison of the whole strings still finds three extra letters.",
+        "Boolean operations": "In question seventeen, and combines a true comparison with a false one. The final not reverses the result once more.",
+        "parentheses": "The marks around the two comparisons tell you what the final not applies to. Keep that last reversal for the whole group.",
+        "short circuit evaluation": "False on the left of and settles the answer immediately. With True there instead, Python goes on to the second value.",
+        "operands": "In Shaw’s example the two values given to and are True and 1. The answer is the number 1 itself."
+      }
     },
     {
       "chapterTitle": "Exercise 29 · Twenty People Equal Twenty Dogs",
@@ -692,7 +902,14 @@
       ],
       "aiNarrative": "Thirty cats and twenty people. Shaw takes a moment to worry about the fate of the world. Only fifteen dogs, though, so the world seems comfortably dry. Four messages stand ready on the page and only two make it out. Cover the transcript. Can you pick them by the direction the comparison signs point?\n\nNow Shaw adds five dogs. The people and the dogs are tied. If you expect a single announcement of the draw, look closely at the little equal signs attached to the first two comparisons. Each leaves room for a tie.\n\nAll three messages duly arrive. Shaw even gets a joke out of people being dogs. The program simply counted twenty on either side. Each if controls the statements indented beneath it. When its condition is true, those statements run.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "if statement": "Each question about cats or dogs gets its own test. Only two of the first four conditions let a message through.",
+        "indentation": "The space at the left connects each prediction about the world with the comparison that governs it.",
+        "code block": "The indented lines beneath one condition run as a group whenever that condition holds.",
+        "augmented assignment": "Five new dogs join the original fifteen. The same name that held fifteen now holds twenty.",
+        "equality": "Once both counts reach twenty, all three tests allow the tie. Shaw gets three announcements out of one draw."
+      }
     },
     {
       "chapterTitle": "Exercise 30 · So Are We Taking the Bus?",
@@ -714,7 +931,14 @@
       ],
       "aiNarrative": "Thirty people, forty cars and fifteen buses. Cars outnumber people, so let’s take the cars. A moment later somebody suggests the buses might be worth a look. By the end of the third discussion everybody seems ready to take the buses. What an indecisive bunch of passengers.\n\nTrace each announcement back to its question. The first group compares cars with people. The second deals with buses and cars. The last brings people and buses together. Each group opens with a fresh if at the left margin. The outcome of one discussion has no power to silence the next.\n\nHere’s the explanation Shaw owed you from the last exercise. When a condition matches, the program runs the indented statements that belong to it. An elif in the same chain waits for the earlier choices to miss. Make one long chain of these three groups and the debate gets considerably shorter.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "elif": "This test gets a turn only if the earlier choices in its chain have all missed.",
+        "else": "The final fallback covers whatever cases are still open after the earlier comparisons in that group.",
+        "conditional chain": "Each fresh if at the left margin opens another discussion. Picking the cars in the first one leaves the bus question open.",
+        "code block": "Each comparison has its own indented reply. Follow the indentation to see which test led to an announcement.",
+        "branch order": "Within one chain the first match settles the matter. Turn the three discussions into a single chain and the debate gets much shorter."
+      }
     },
     {
       "chapterTitle": "Exercise 31 · What Was the Second Answer For?",
@@ -736,7 +960,14 @@
       ],
       "aiNarrative": "Two doors face you. The player in the transcript answers 1, then a little later 2. If you’re drawing a map, resist putting a check on each door. The first reply has already put the player in front of a bear eating cheesecake.\n\nTwo now answers a question about taking the cake or yelling at the bear. Shaw’s example trip goes rather badly. Curiously, there’s some hope in going off the menu. Give another answer and the next sentence repeats what you just said. The bear goes away. Look back and you’ll see the little %s holding a place for your words.\n\nStart again outside the doors, this time with 2 as the opening move. Three options appear, but an or brings the first two together. Try drawing a line from each else to the question it belongs to. Losing your way inside a room lands you somewhere quite different from choosing neither door.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "nested decisions": "The first answer puts you in the room with the bear. The next 2 concerns the cheesecake encounter, even though there’s a second door.",
+        "string comparison": "The player’s reply arrives as text, so the program looks for the digit 1 inside quotes.",
+        "or": "Behind the second door, either of the first two answers sends the player down the same path.",
+        "default branch": "Go off the menu in front of the bear and it leaves. Choosing neither door outside has an entirely different outcome.",
+        "echoed input": "A little %s in the bear’s reply saves a place for whatever unexpected words the player typed."
+      }
     },
     {
       "chapterTitle": "Exercise 32 · Six Places with No Six",
@@ -758,7 +989,14 @@
       ],
       "aiNarrative": "Five numbers line up for inspection, followed by apples, oranges, pears and apricots. Two nice orderly lists. In the third, the names of three kinds of loose change take turns with numbers. Count the entries and you get six. With a little help from %r you can pick out the strings by their quotation marks.\n\nNext Shaw hands you an empty list. On every pass he announces the new arrival before adding it to the end. Zero, one, two, three, four, five. Where did he stop? The six at the right end of the range marks the very place to leave off.\n\nOnly on a second trip through the list do all six members answer to their names in order. In the Python 2 of this book you could get the whole list straight from range. Going the long way lets you see it grow. For a range from one up to three, how many places would you pencil in?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lists": "The third list keeps numbers and names of coins in one sequence. The quotes in the display help tell them apart.",
+        "for loop": "Each pass gives one item its turn. The second trip through the new list calls out all six numbers in order.",
+        "range": "The six at the far end marks where to stop, so this sequence starts at zero and ends at five.",
+        "append": "After announcing each new number, Shaw adds it to the end of the same list. Watch it grow from empty to six items.",
+        "element order": "The final pass finds zero first and five last, just as the numbers arrived."
+      }
     },
     {
       "chapterTitle": "Exercise 33 · Where Is Six at the End of Round Six?",
@@ -780,7 +1018,14 @@
       ],
       "aiNarrative": "Shaw calls out a number twice. First he says zero. At the bottom of the loop he’s already up to one. Yet he spreads the list out for inspection and all it contains is a solitary zero. One round down and the two numbers already disagree.\n\nPut the events between those announcements in order. Zero joins the list. Then the number in hand goes up by one. Back at the top, one is still less than six, so it gets a place on the next pass. Every number you hear at the bottom has to wait its turn, assuming another turn comes around.\n\nSix gets no such luck. Is six less than six? That question bars the door. Shaw invites you to make the stopping point and the size of each step arguments to a function. Try steps of two on paper, then arrange the numbers using the range from the previous exercise. Where do the two lists end?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "while loop": "Every trip back to the top asks the question again. The next number joins the list only if the answer is yes.",
+        "loop condition": "The test asks whether the number is strictly below six. Five passes, and six has to stay outside.",
+        "counter": "After the first round the number in hand is already one, while the list still contains only zero.",
+        "step size": "The example advances by one each round. In steps of two, only zero, two and four would enter the list.",
+        "termination": "Six gets announced at the bottom of the loop. Back at the top it fails the test, ending the loop before it can join the list."
+      }
     },
     {
       "chapterTitle": "Exercise 34 · Third Place at Index Two",
@@ -802,7 +1047,14 @@
       ],
       "aiNarrative": "A bear, a tiger, a penguin and a zebra stand in line. Call for third place and the penguin takes a step forward. Ask for index two and here comes the penguin again. Write the places above their heads and the indices below their feet. Give the bear a one above and a zero below and the mystery soon clears up.\n\nNow Shaw quietly changes the lineup. The bear still leads, followed by a python, a peacock, a kangaroo, a whale and a platypus. Several of his eight questions call on the same animal. Cover the indices, answer by place and then work backward.\n\nThird place and index two both get the peacock. Ask for the fourth animal and the kangaroo just ahead of the whale comes forward. To get the whale’s attention you want fifth place or index four. Try the two rows of numbers again with six names of your own.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "list index": "In the first lineup, putting two in the square brackets picks out the penguin, third in line.",
+        "zero-based counting": "The bear leads both lines. Its index is zero because you take no steps from the start to reach it.",
+        "ordinal numbers": "First, second and third describe ordinary places in line. The first place belongs to the bear, whose index is zero.",
+        "position": "Third place and index two point to the penguin in the first lineup and the peacock in the second.",
+        "reverse lookup": "Start from index four and count back to the bear. Four steps put the whale in fifth place."
+      }
     },
     {
       "chapterTitle": "Exercise 35 · Why Ten Fares Better than Forty-Nine",
@@ -824,7 +1076,14 @@
       ],
       "aiNarrative": "Reading the story straight down the page can lead you astray before the first decision. Look at the bottom for the call to start. To the left you’ll find honey and a bear blocking a door. Tease it once and it moves. The value recording that bit of news changes from false to true.\n\nCome around again and the question on paper is exactly the same. Try the same tease and the response changes. A map of doors and destinations needs an extra space in the margin for a small fact. Has the bear moved yet?\n\nThe gold room has another peculiarity. Less than fifty counts as modest. Ten gets through to the comparison, but forty-nine never does. The program first looks for a zero or a one in the reply. Only then does it try to turn that text into a number. The thousand in Shaw’s example rather neatly conceals the trouble a small amount can cause.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "function calls": "The call to start at the bottom opens the game. The earlier descriptions of rooms can wait until the player reaches them.",
+        "game state": "A single truth value remembers whether the bear has moved. Teasing it again brings a different answer to the same prompt.",
+        "loops": "The bear room can ask the same question again, even though the first reply has changed what happens next.",
+        "string membership": "In the gold room the program looks for a zero or one anywhere in the reply before trying to read a number.",
+        "numeric comparison": "Ten reaches the test for amounts below fifty. Forty-nine would qualify too, but the earlier check on the digits keeps it out."
+      }
     },
     {
       "chapterTitle": "Exercise 36 · What If the Map Is Wrong?",
@@ -846,7 +1105,14 @@
       ],
       "aiNarrative": "Last time you finished reading a program and drew a map. This time Shaw hands you the paper first. Think of a starting room and sketch a few exits. What if somebody gives an answer you left off the menu? Shaw likes to leave a branch for surprises so the story doesn’t suddenly run out of words.\n\nOne condition already stretches across the page. Give the result a short name and ask about it by name. The question begins to sound like a sentence again. If another whole set of choices lurks inside, perhaps a separate function could take it on. For a known list of things to visit, Shaw favors a for loop.\n\nWhat if the map is wrong? Change it. Shaw allows a week and admits he puts things off too. Start with a short list. When the story takes a wrong turn, compare a few values from just before the turn with your drawing. Perhaps you drew the door backward.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "flowchart": "This time draw the rooms and connect their exits before writing the program. A wrong turn may start with a backward arrow.",
+        "branch design": "Leave a route for answers you didn’t think to list, so an unexpected reply won’t bring the story to a halt.",
+        "local variables": "A name inside one room’s function can hold a long condition’s result and make the next question easier to read.",
+        "loop selection": "Visiting each item in a known list suits a for loop. Asking again until the player leaves takes a different kind of test.",
+        "debugging": "Compare the values just before the wrong turn with the map. Sometimes the drawing is what needs changing."
+      }
     },
     {
       "chapterTitle": "Exercise 37 · Two Copies of Somebody Else’s Program",
@@ -868,7 +1134,14 @@
       ],
       "aiNarrative": "The alphabet you made earlier now has a reference copy. Keywords, kinds of data, escapes, formats and operators line up in columns. Cover the right side and guess. Both %d and %i can give you a decimal integer. What would a pair of percent signs next to each other put on the screen?\n\nThere are old friends here and some complete strangers. Give a wrong guess a correction card of its own. Keep a separate record of things you’ve never seen. Watch for print and the two outward-facing angle brackets for inequality. These are useful clues to the Python 2 vintage of the book.\n\nShaw sets aside about a week and calls for two printouts of somebody else’s program. On the first circle functions, first assignments, repeated names and suspicious loops. On the clean copy use the margins to record the values each name holds as you go by. Next time around the numbers in the margin may have changed.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "keywords": "Words such as print already have a job in this edition’s Python. The list itself helps date the examples.",
+        "data types": "A number and a string of digits can look alike on paper. Try adding two of each and the difference becomes clear.",
+        "format codes": "Both %d and %i can display a decimal integer. A pair of percent signs puts one literal percent sign on screen.",
+        "operators": "Shaw’s table puts arithmetic signs alongside comparison marks, including an older Python 2 spelling of inequality.",
+        "tracing variables": "Circle names on the first printout. On the clean copy, record each value in the margin and watch which ones change on the next pass."
+      }
     },
     {
       "chapterTitle": "Exercise 38 · Why the Corn Gets Two Mentions",
@@ -890,7 +1163,14 @@
       ],
       "aiNarrative": "The name promises ten things. Count from apples to sugar and you get six. Shaw borrows from another list, first Boy, then Girl, Banana and finally Corn. To find that procession in the spare list you have to read from the tail end backward.\n\nWith ten things assembled, somebody asks for index one. Oranges. Who’s last? Corn. A moment later you hear Corn again. If you suspect Shaw slipped in a second ear, count the items he strings together with spaces. Why are there only nine?\n\nThe first mention came from looking at the end. The second announced the item in the act of taking it away. Finally Shaw singles out the items at indices three and four and puts a hash between Telephone and Light. The five at the far end of the slice gets no share. Here’s another detail easy to read backward. The little separator itself stands to the left of the dot, doing the joining.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "list methods": "The spare list gives up its last item while the growing list adds one at the end. Each operation belongs to its list.",
+        "negative indexing": "Minus one asks for the last item. It gives you a look at Corn while leaving all ten things in place.",
+        "pop": "Each call removes and returns the last item. That second mention of Corn is the moment the list shrinks to nine.",
+        "slicing": "Starting at index three and stopping short of five gives just two items, Telephone and Light.",
+        "join": "The separator stands to the left of the dot. A space connects the nine remaining items, while a hash connects Telephone and Light."
+      }
     },
     {
       "chapterTitle": "Exercise 39 · Two Dictionaries on the Way to Detroit",
@@ -912,7 +1192,14 @@
       ],
       "aiNarrative": "Shaw connects state names to cities through two dictionaries: the first maps Michigan to MI, and the second maps MI to Detroit. Florida follows the same route through FL to Jacksonville.\n\nThe tables begin with five states and just three cities. New York and Portland join the cities later. Texas never arrives. Ask the first table for the full name with get and you get None. Take TX straight to the other table and this time there’s a message waiting in case no city turns up.\n\nA dictionary literal encloses key–value pairs in braces. Once the dictionary exists, square brackets look up an individual key; get can also supply a default response when a key is absent.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "dictionary": "Shaw keeps two lookup tables, one for state abbreviations and the other for cities. Getting from Michigan to Detroit takes both.",
+        "key and value": "Michigan is the key that yields MI in the first table. That value becomes the key to Detroit in the second.",
+        "state abbreviation": "Follow Florida through FL to Jacksonville. The two letters are what lets one table pick up where the other leaves off.",
+        "get": "With no entry for Texas and no alternative supplied, this lookup returns None. A second lookup has a message ready instead.",
+        "default value": "The message for a missing city waits in reserve. Look up MI and Detroit comes back, but TX gets the message."
+      }
     },
     {
       "chapterTitle": "Exercise 40 · How Far Can a Birthday Song Go?",
@@ -934,7 +1221,14 @@
       ],
       "aiNarrative": "Start with an apple. It might be a key you look up in a dictionary. Put it after a module name and it might be a function waiting for a call. Make an object from a class and the apple becomes something that object can do. Watch the later recap. An earlier apple has picked up an extra s and become apples.\n\nShaw admits his comparison with modules is beginning to wear thin. One class definition can keep turning out fresh objects. Consider the two songs below it. One way to sing will do, provided somebody supplies the words for each song separately.\n\nThe first song barely gets a birthday greeting out before Shaw starts worrying about lawsuits and improvises two lines of his own. Three lines altogether. The other song lasts two. Give the lists names before handing them over. Would adding a verse to the second song call for a change in how the singer sings?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "module": "Once a module is imported, its name followed by a dot can lead to the apple function inside it.",
+        "class": "Shaw defines how to sing once. The same definition can produce two songs with entirely different words.",
+        "instance": "The three-line birthday greeting and the two-line song are separate objects made from the same class.",
+        "attribute": "A dot after the song’s name leads to something that particular song holds or can do, such as singing its own words.",
+        "initialization": "When each song is created, it receives its own list of lyrics. A new verse belongs with those words."
+      }
     },
     {
       "chapterTitle": "Exercise 41 · A Class Called Cork",
@@ -956,7 +1250,14 @@
       ],
       "aiNarrative": "Suddenly there’s a Cork. Look up all the uses of cork and you could be a long way from home before you finish the line. Shaw deliberately gives strange words a turn. Cover Cork with a capital X. Who follows class? Who goes inside the parentheses?\n\nA little quiz program draws these names from a word list. Three percent signs reserve a place for a class name with a capital letter. Three asterisks take an ordinary name, and three at signs can summon one to three parameter names. Both sides of a card get the same replacements. Turn it over and you can still tell who’s who.\n\nThe order gets shuffled. You can even start with an explanation and try to supply the code. The program waits politely for your answer, then reveals the other side. Score it yourself. With a real project, try listing classes, their bases and the things methods put on self. The unfamiliar nouns can wait.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "class definition": "Look right after class to find the new kind of object. Even a puzzling name like Cork occupies a familiar place.",
+        "base class": "The name in parentheses identifies the class whose behavior the new one can inherit.",
+        "instance attribute": "A method can store a value on self. Two objects can then keep different values under the same name.",
+        "placeholders": "Three percent signs invite a capitalized class name. The quiz puts the same replacement on both sides of the card.",
+        "flash cards": "Read the code aloud in everyday language, then reverse the challenge and try to supply the code from the explanation."
+      }
     },
     {
       "chapterTitle": "Exercise 42 · Mary Was a Fish a Minute Ago",
@@ -978,7 +1279,14 @@
       ],
       "aiNarrative": "Shaw has helpfully named some salmon in a bucket. Frank, Joe, Mary. Say that salmon are fish and you can draw a circle around the entire group. Point at Mary and you’re talking about one individual swimming around inside it.\n\nTurn to the program and somebody named Mary owns a cat called Satan. You can put the bucket away. This Mary is a person, and the cat is her pet. Try reading both relationships aloud with the same verb and things soon get rather funny for Mary.\n\nFrank is an employee. He starts with the arrangements common to people, a name and an empty space for a pet. He gets a salary of 120,000 too. Rover comes along later. There are question marks in the comments waiting for you to fill in the relationships. Suppose Frank adopted another dog. Would the space originally left for a single pet still do the job?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "instance": "Salmon names a whole kind of fish. Point to Mary in the bucket and you’ve picked out one individual.",
+        "inheritance": "Every salmon is a fish, so a salmon can use behavior already defined for fish.",
+        "ownership": "The Mary in the program has a cat called Satan. Her pet belongs in a record of what she has.",
+        "parent initialization": "Frank starts with a person’s name and space for a pet. The employee class adds his salary of 120,000.",
+        "one-to-many relationship": "If Frank takes in a second dog, the program needs a way to attach both pets to the same owner."
+      }
     },
     {
       "chapterTitle": "Exercise 43 · Is Defeat a Room?",
@@ -1000,7 +1308,14 @@
       ],
       "aiNarrative": "There are rooms in the story. Shaw could give each room a class. A few lines later that choice starts looking awkward. Defeat makes a perfectly good scene. How does a room called Defeat sound? Scenes it is. As for the map and the maze, perhaps one guide will do.\n\nLook at the two trees. Read the names first and then the jobs. The engine asks the map where to begin. In the corridor, an answer nobody understands sends back the corridor’s own name. Tell a joke and the story moves on. The current scene can introduce its successor without ever meeting the actual object.\n\nFollow the arrows one step farther. The final scene returns finished, yet the five names on the map don’t include it. Who will take that last call? This edition also prints square brackets around what should be a dictionary literal. Circle the problems separately. One needs different punctuation. The other needs a decision about how to bring down the curtain.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "object-oriented design": "Looking for jobs to assign, Shaw combines map and maze and finds a broader name for the rooms.",
+        "scene": "Defeat makes a perfectly good scene even when it sounds like an odd room. Each scene handles one situation in the story.",
+        "map": "A scene can name its successor and leave it to the map to find the corresponding object.",
+        "game engine": "The engine asks the map where to start, runs that scene and uses its answer to find the next one.",
+        "state transition": "A joke moves the player forward. An answer the corridor can’t understand sends the player right back to the corridor."
+      }
     },
     {
       "chapterTitle": "Exercise 44 · Whose Voice Is That?",
@@ -1022,7 +1337,14 @@
       ],
       "aiNarrative": "Shaw opens in a fairy-tale forest ruled by a particularly difficult queen, multiple inheritance. Having advised you to go around the forest, he promptly takes you in. Meet a father and son. The son’s class contains only pass. Put the same question to both and you hear the father twice.\n\nGive the son a method of his own with the same name and the second answer changes. The third arrangement is more interesting. The son speaks, invites his father to say something by way of super, then gets the last word himself. Combine the demonstrations and three calls apiece produce eight lines.\n\nFor the final trick Child acquires a helper called Other. Three calls to Child alone still get five lines of conversation. There’s a small price. The answer that once came straight from the father without a word of instruction now needs an explicit referral. To borrow a few abilities, do you really need to join the family?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "implicit inheritance": "Even when the son’s class contains only pass, the father’s method can answer a question put to the son.",
+        "method override": "Give the son his own method under the same name and the second voice finally sounds different.",
+        "super": "In Shaw’s family example, this call lets the father speak between the son’s opening words and his reply.",
+        "method resolution order": "When several related classes offer a method under one name, Python follows an established order to decide whose version speaks.",
+        "composition": "Child keeps a helper called Other and explicitly asks it to handle part of the work. No family connection is required."
+      }
     },
     {
       "chapterTitle": "Exercise 45 · A Week to Write, a Week with a Red Pen",
@@ -1044,7 +1366,14 @@
       ],
       "aiNarrative": "See you in a week, says Shaw. And please bring a different game this time. Give each room a class with a suitable name, perhaps for a gold room or a koi pond. Appoint somebody to run the show. A room might hand back its successor or leave a record of the choice in a variable.\n\nHe’s back already, this time with a way to judge your work. Say pop to a list and it sounds like a perfectly reasonable instruction. How do your method names sound aloud? Whenever a user, a dog and a cat appear together, do they keep changing places in line?\n\nThere goes another week. Put on a stern face and take a red pen to your own printout. Read it again after the corrections, looking for comments that have fallen behind. Try a piece of somebody else’s work too. Can you improve the reading and leave everything that worked before in working order?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "multiple files": "A room and the code running the game can live in different files. Importing brings the pieces together when needed.",
+        "room classes": "A gold room and a koi pond each get a name and a place to describe what happens there.",
+        "runner": "Somebody has to keep the story moving, whether a room returns its successor directly or records the choice for later.",
+        "argument order": "If a call supplies a user, a dog and a cat, their places should match the names waiting in the definition.",
+        "code review": "After the first pass with a red pen, read again for comments that still describe the game before your changes."
+      }
     },
     {
       "chapterTitle": "Exercise 46 · An OK with Zero Tests",
@@ -1066,7 +1395,14 @@
       ],
       "aiNarrative": "All you wanted was to write an interesting program. First you need a project layout. That calls for packages, which call for something to install packages with. Shaw calls this procession of preliminary chores yak shaving. Once you’ve shaved the yak, at least you can borrow the skeleton for the next project.\n\nHold off celebrating the first OK. Both attempts on the page get those two letters. On the first, somebody is standing inside tests and the runner reports finding precisely zero tests. Back at the level where the package, tests and setup.py are visible together, a dot appears and the count rises to one.\n\nCompare the listings. Which two places each have an initialization file? When the skeleton gets another life under a new name, the test file needs to recognize the new package too. Its one little test barely does more than answer the roll. Without that answer, OK has very little to tell you.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "project skeleton": "The package, tests and installation script have places in a reusable layout. Next time even the test file needs to learn the new name.",
+        "package directory": "At the top level this folder sits alongside tests and setup.py. Its initialization file helps identify the code as a package.",
+        "test discovery": "Names and starting location both matter. The same project reports zero tests from one directory and one from another.",
+        "nose": "This edition’s test runner reports OK twice. Only the second run has a dot to show that a test actually ran.",
+        "setup.py": "In Shaw’s project layout this installation script sits alongside the package and the tests, a useful landmark in the directory listing."
+      }
     },
     {
       "chapterTitle": "Exercise 47 · There’s a Door in the Description",
@@ -1088,7 +1424,14 @@
       ],
       "aiNarrative": "Imagine playing the whole game again every time you change one detail. Shaw hands the familiar moves over to three small tests. The first builds a gold room whose description mentions a northern door. Look at what the test expects when it checks the exits. Nothing there.\n\nA sentence about a door won’t connect two rooms. The next case sets up a center and rooms to the north and south, pairing each direction with a destination. Mind the punctuation in this edition. Several places calling for dictionaries show square brackets. The operations for looking up directions and adding routes tell you what kind of structure the paths need.\n\nOn the third outing there are trees to the west and a dungeon below. Go west and then east. Go down and then up. Both trips should bring you back to the very same room. Even a correct first leg leaves room for a mistake on the way home. That gives you three good reasons for the three little dots at the end.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "automated tests": "Shaw gives three familiar moves to small tests that can repeat the checks after every change to the game.",
+        "Room class": "The gold room has a name and a description that mentions a door. Its list of available routes is still empty.",
+        "path mapping": "Pair the direction north with an actual destination and the player can finally use the door described in the room.",
+        "equality assertion": "A test compares the result of following a direction with the room it expects to find at the other end.",
+        "round trip": "Going west to the trees and east again should return you to the starting room. The dungeon trip checks another way back."
+      }
     },
     {
       "chapterTitle": "Exercise 48 · IAS Between a Bear and a Princess",
@@ -1110,7 +1453,14 @@
       ],
       "aiNarrative": "Say “open door” in two words or put “the” in the middle. Ideally the game should understand both. Shaw’s ambitions are considerable. His tiny starter vocabulary doesn’t even contain open yet. For the moment, split the input on whitespace and identify what you can.\n\nA test puts bear, IAS and princess in that order. The scanner preserves all three: the two known words are labeled as nouns, while IAS receives an error label and keeps its original uppercase spelling. That makes the unrecognized word visible.\n\nThe tokens 3 and 91234 become integers. An otherwise unrecognized token is labeled as an error when number conversion fails; Shaw discusses catching ValueError and supplies tests describing the scanner’s expected behavior.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lexical scanning": "The scanner divides a command into words and gives each a label, even when the only label it can offer is error.",
+        "stop words": "The scanner can recognize the in a command like open the door so the next stage can pass over it.",
+        "tuples": "Each pair keeps a label beside the item it describes, such as a noun label beside bear.",
+        "integer conversion": "The digits in 91234 arrive as text. Once recognized as a quantity, they become a number in the scanner’s output.",
+        "error tokens": "Between bear and princess, IAS keeps its capital letters and its place in line. An error label records that the scanner didn’t recognize it."
+      }
     },
     {
       "chapterTitle": "Exercise 49 · Go North. Who Goes?",
@@ -1132,7 +1482,14 @@
       ],
       "aiNarrative": "You’ve learned to stick labels on words. Now put a sentence back together. Go is a verb, north a direction. Three chairs stand ready for subject, verb and object, and only two guests have arrived. Shaw looks at the first guest. If it’s a verb, the player gets the empty chair.\n\nOne helper in the parser has very quick hands. The peek function looks at the category at the front. The match function takes the first item away before asking if it’s the right kind. Even a wrong guess leaves the line one shorter. Watch how skip deals with several little words in succession and you’ll see the advantage of looking first.\n\nLast time Shaw supplied the tests. This time he supplies the parser and you get to examine it. Try a lonely go or follow it with a number the scanner just learned to recognize. Every word can be familiar and the sentence still break a rule. Getting the expected ParserError is a passing grade.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "parsing": "The scanner has already identified go and north. Now the parser has to decide who is going where.",
+        "lookahead": "A peek reveals the first word’s category while leaving the word in line for the next step.",
+        "matching": "In this example match removes the first word before checking its type. Even a mismatch leaves the list one word shorter.",
+        "implied subject": "Go north starts with a verb, so the parser fills the missing subject’s place with the player.",
+        "exception assertion": "Give the parser a lonely go. If the expected ParserError appears, this test has passed."
+      }
     },
     {
       "chapterTitle": "Exercise 50 · A Greeting and a 404",
@@ -1154,7 +1511,14 @@
       ],
       "aiNarrative": "Hello World is right there in the browser. Back in the terminal, something couldn’t be found. Read leftward along the two entries stamped with the same second. The trip for the home page got a 200. Another request went looking for a little icon called favicon.ico. There’s your 404.\n\nShaw asks you to draw the first trip. The browser asks, the framework finds the class for the path and its GET method takes over. In the first version a greeting can go straight back. Where would trouble begin if the local greeting variable had never received a value? A missing icon would have little to do with it.\n\nNext the greeting puts on green and grows in size. Same words, this time with a detour through a template. You’ll find two occurrences of greeting side by side. One names the parameter, the other supplies the value at hand. Find where the green comes from to complete the drawing.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "HTTP request": "Asking for the home page and asking for its little icon are separate trips, even when they happen in the same second.",
+        "access log": "The two entries in the terminal give the home page a 200 and the missing icon a 404. The greeting arrived just fine.",
+        "routing": "The framework uses the requested path to find the class that will handle the visit.",
+        "GET": "The browser asks for the home page. The matching method in Shaw’s example takes over and sends back a greeting.",
+        "page template": "The greeting stays the same while its letters grow larger and turn green. Look here for the decisions about its appearance."
+      }
     },
     {
       "chapterTitle": "Exercise 51 · Saying Hello to Nobody",
@@ -1176,7 +1540,14 @@
       ],
       "aiNarrative": "Follow the four links marked A through D from the browser to the application. Then make the whole journey back again. All that travel to deliver a greeting to Nobody. Once Frank comes through in the name field, the program changes its tune.\n\nAt first the name travels in the address. A Spanish Hola can go along too. If the program expects a greeting and has no default for it, leaving that piece out causes trouble. Later a form with two boxes takes over. The address stays at /hello. Collecting the form and submitting it bring two different methods into play.\n\nThe test near the end asks four questions in quick succession. Even a 404 at the root path is an expected answer in this version. The last request carries Zed and Hola, but the check only asks whether the response contains Zed. Suppose someone substituted Hello for Hola. Which of those checks would catch it?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "query parameters": "In the first version a name and even a Spanish greeting can ride along at the end of the address.",
+        "form fields": "The two boxes collect a greeting and a name. Their separate labels let the program tell Frank from Hola.",
+        "POST": "Submitting the answers uses this method. Fetching the blank form uses another, even though the address still reads /hello.",
+        "default values": "Leave out the name and the program greets Nobody. A missing greeting needs a fallback of its own.",
+        "response assertions": "The last test looks for Zed in the reply. Changing Hola to Hello would slip past that particular check."
+      }
     },
     {
       "chapterTitle": "Exercise 52 · Who Remembers the Last Room?",
@@ -1198,7 +1569,14 @@
       ],
       "aiNarrative": "Set the game aside and watch Shaw’s little counter. It starts at zero and adds one before answering. Ask again and the answer goes up again. Each request has a life of its own. A session keeps the number for next time. Give it a room to remember and a story can continue.\n\nThe opening page puts the player in a corridor. The game page displays the room. A reply comes in, the engine asks the map for the next room, records the result and circles back to the display. Trace the trip on paper with an unfamiliar word for an answer.\n\nThere’s a star on the map. Shaw wants it to catch all the other replies. Yet the room only looks for an exact match and hands back None when it finds nothing. The star is still waiting for work. Shaw really has given you a beginning. Even the possibility of choosing between several maps belongs to the final exam.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "refactoring": "Shaw separates the story’s routes into a map so individual moves can be checked apart from the web pages.",
+        "session": "First it remembers the rising count between visits. Give it a room instead and the game can continue where the player left off.",
+        "game engine": "A page displays the room, the player answers, and the engine asks the map where to go before the next display.",
+        "map tests": "When two endings share a name, checking the name alone can’t tell you which scene the player actually reached.",
+        "fallback path": "The map reserves an asterisk for unexpected moves. The lookup only tests for an exact match, so an unlisted move can still return None."
+      }
     },
     {
       "chapterTitle": "Afterwords · Who Sets the Exercises in the Next Book?",
@@ -1220,7 +1598,14 @@
       ],
       "aiNarrative": "To give a game sound and pictures, Shaw lists PyGame. If you’re still attached to the branching story you’ve just written, there’s Ren’Py too. Faced with a whole page of possibilities, he asks you to pick one, work through its material and make something, even something somebody else has already made.\n\nWhat about a book with no exercises? Skim it for substantial examples and set yourself work chapter by chapter. Then dig out a couple of little programs you’ve written before and see how the locals would express them. Shaw has a laugh at tourists who go abroad and complain about the lack of a decent hamburger.\n\nBy the time the old programmer offers his advice, enthusiasm for learning languages has given way to boredom. Shaw reckons he knew about twenty by then. What interests him now is what to do with them. Write something for somebody to play with, for instance. When the other person makes a move, the work can answer.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "independent study": "If the next book has no exercises, Shaw suggests picking substantial examples and setting yourself a task for each chapter.",
+        "documentation": "Choose one of Shaw’s suggested tools and work through its own instructions with a small project in mind.",
+        "practice projects": "Rebuilding a little program you know leaves you free to notice how another language handles familiar tasks.",
+        "language conventions": "Shaw’s tourist keeps asking for a hamburger abroad. How would programmers at home in the new language express your idea?",
+        "interactive work": "After learning about twenty languages, Shaw has a different interest. Can he make something that answers when another person plays?"
+      }
     },
     {
       "chapterTitle": "Command Line Appendix 1–5 · Which Line Is the Answer?",
@@ -1242,7 +1627,14 @@
       ],
       "aiNarrative": "Start a notebook. Write down the questions and leave a little room for tomorrow’s answers. Shaw also has a deck of cards in mind, each with a short name on one side and its job on the other. Fifteen to thirty minutes during the day, five minutes on the misses before bed. First question, where am I?\n\nThe screen has several lines to say about that. A dollar sign or a greater-than sign invites you to speak. The little word pwd asks the question. The next line gives your position. Shaw wants you to say what those three letters mean twenty times and find the same place in a window.\n\nStarting from home you pass temp, stuff and things, followed by four people’s names. Two levels up from the innermost john take you through alex to joe. Can you get back to temp in one trip without going too far? Follow the folders in a window and see where the two routes meet.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "working directory": "The line after pwd tells you where you are. Find that same folder in a window to check your bearings.",
+        "home directory": "This is the starting point for Shaw’s journey through temp, stuff, things and the folders named after people.",
+        "prompt": "A dollar sign or greater-than sign invites you to type. The answer to your command comes on the next line.",
+        "relative path": "The route to a folder depends on where you start. Count the steps back to temp from john, then try from joe.",
+        "parent directory": "From john, one step up gets you to alex. Another gets you to joe."
+      }
     },
     {
       "chapterTitle": "Command Line Appendix 6–8 · Two Ways Back from Ice Cream",
@@ -1264,7 +1656,14 @@
       ],
       "aiNarrative": "In the Windows example, a listing inside joe shows alex; a listing inside alex shows john; inside john, no further entries appear. A directory listing shows entries within the current directory, not the current directory’s own name.\n\nShaw adds a small complication. A place that looks quite empty can have a file tucked away out of sight. His Mac example mentions .DS_Store. What appeared in a particular listing and what’s actually there can be two different questions.\n\nThe next three directory names read like a declaration of love for ice cream. On the first trip from temp straight to i/like/icecream, the only departure point you save is temp. On the second journey you save another position along the way. Start turning back from icecream. The top card now says like. Only the next one takes you back to temp.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "directory listing": "Inside joe the listing says alex. It names what’s in the folder, which is why joe itself doesn’t appear there.",
+        "hidden files": "An apparently empty folder can still hold something like .DS_Store, the file Shaw mentions in his Mac example.",
+        "directory stack": "Think of the saved places as cards. The last one laid down is the first one you pick up on the return trip.",
+        "pushd": "Going straight from temp to icecream saves one departure point. Stopping to save like along the way gives you another.",
+        "popd": "On the second trip the first return takes you to like. That card comes off, leaving temp ready for the next return."
+      }
     },
     {
       "chapterTitle": "Command Line Appendix 9–15 · Another Copy Still Has the Old Name",
@@ -1286,7 +1685,14 @@
       ],
       "aiNarrative": "Look down the Windows listing. Four names, each with a length of zero. It started with iamcool.txt. A few copies later the names alone take up four lines. Farther along, the outer awesome.txt has become uncool.txt. How can you still meet the old name in newplace?\n\nPut the directory before each name and the case solves itself. The one inside has been a separate copy for some time. Even the folder that holds it went by oldplace for a while before getting its name back. The name inside stayed put.\n\nAn empty file won’t do much to demonstrate paging. Shaw offers a four-line poem and jokes about his prospects for a Nobel. Stretch a sample to fifty or a hundred lines and a screenful at a time starts to feel quite different from a continuous stream. Before leaving, he has two more sets of four unfamiliar terms for the help system and those cards you started with.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "empty files": "Four names take up four lines of the Windows listing. The length beside each one is still zero.",
+        "copying": "The file in newplace already has a life of its own. Renaming the outer file leaves this copy untouched.",
+        "renaming": "The outer awesome.txt becomes uncool.txt, while a separate file inside newplace keeps the old name.",
+        "paging": "A four-line poem hardly needs a pause. With a hundred lines, stopping at each screenful gives the reader time to catch up.",
+        "continuous output": "A long file can run straight past the reader when the display keeps going without a pause between screens."
+      }
     },
     {
       "chapterTitle": "Index and End Matter · What Does % Mean Here?",
@@ -1308,7 +1714,14 @@
       ],
       "aiNarrative": "Punctuation gets first service in this index. The percent sign can lead back to remainders, while a signpost under strings takes you to its role in formatting the joke. The familiar %r has a place close by too.\n\nWork backward through the tests as a quiz. assert_response checks a web application’s reply. assert_raises expects an exception. Earlier still, assert_equal accompanied trips to the trees and the dungeon. Three assertions, three kinds of evidence.\n\nNow open a terminal and ask pwd where you are. Change to another directory and ask again. A small command gives you a reliable landmark before you start opening files.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "symbol index": "Looking up the percent sign among the punctuation marks sends you back to the remainder in the rooster count.",
+        "cross-reference": "Follow the signpost under strings and the same percent sign turns up filling a slot in the binary joke.",
+        "index entries": "A mark with several jobs may have several routes through the index. Try looking up percent both as punctuation and under strings.",
+        "assertions": "One test expects a room, another an exception, another words on a web page. Each spells out what counts as success.",
+        "pwd": "Ask where you are before and after changing directories. The two answers give you a quick check on the move."
+      }
     }
   ]
 }

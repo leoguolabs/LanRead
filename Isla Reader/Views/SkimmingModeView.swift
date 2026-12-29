@@ -1066,7 +1066,19 @@ private struct SkimmingChapterPage: View {
             }
             if !summary.keywords.isEmpty {
                 section(copy["readerKeywords"], icon: "highlighter") {
-                    Text(summary.keywords.joined(separator: " · "))
+                    if let explanations = summary.keywordExplanations, !explanations.isEmpty {
+                        ForEach(Array(summary.keywords.enumerated()), id: \.offset) { _, term in
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(term).bold()
+                                if let explanation = explanations[term] {
+                                    Text(explanation).lineSpacing(4)
+                                }
+                            }
+                            .accessibilityElement(children: .combine)
+                        }
+                    } else {
+                        Text(summary.keywords.joined(separator: " · "))
+                    }
                 }
             }
             if !summary.inspectionQuestions.isEmpty {

@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "Leave out the jokers. In each suit the cards run from two through ace. Ramalho makes a deck of fifty-two and gives it two modest skills. It knows its length and can hand over the card at a given position. A standard library function can already pick one at random.\n\nThe first ace sits at index twelve because counting starts at zero. Take every thirteenth card from there and the aces arrive together. Supply a rule for ranking cards and Python can sort the deck with the ace of spades on top. Shuffling will have to wait. It involves writing cards back.\n\nIn another example two arrows meet on a grid. Adding (2, 4) to (2, 1) gives (4, 5). Whenever a name bristling with underscores turns up, look for the familiar sign a reader gets to use instead.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Data model": "Python’s conventions for objects let a deck of cards use familiar operations such as indexing, iteration and sorting.",
+        "Special methods": "Python calls methods with names like __len__ behind the scenes. Giving a deck that method lets anyone ask for its length.",
+        "Deck": "A deck holds 52 cards in order. It passes requests for a particular card straight to the list inside.",
+        "Slicing": "Each suit ends in an ace. Start the slice at index 12 and use a step of 13 to pick out all four.",
+        "Vector": "Adding two arrows combines their coordinates. Ramalho’s (2, 4) plus (2, 1) gives another vector, (4, 5)."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · One move puts three marks on the board",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "Two colors, three sizes. Swap the loops in a comprehension and six shirts line up by size or by color. With a tic-tac-toe board, two ways of building the rows look identical at first. Put one O on the board and a whole column fills up.\n\nThe shortcut made a row once and repeated the reference three times. Wherever you put your finger, you reach the same row. Have the comprehension make a fresh row on every pass and the moves stay put.\n\nAt a conference in Brazil, even Ramalho fell for the next puzzle. A tuple contains a list. Use augmented assignment to add 50 and 60 to that list. There’s an error, yet both numbers turn up inside. Compare the drawing with the bytecode. The list grows first. Only then does Python attempt to put the result back into a slot the tuple won’t let it change.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "List comprehension": "Two colors and three sizes give six shirts. The order of the loops decides which combinations appear together in the list.",
+        "Unpacking": "Python assigns successive items to separate names. A card’s two fields, for instance, can become rank and suit.",
+        "Shared references": "All three rows point to one list. Put a circle at the top left and it fills the whole left column.",
+        "Augmented assignment": "Adding 50 and 60 to the list succeeds before Python even tries to put it back in the unchangeable tuple.",
+        "Deque": "A double-ended queue lets items join or leave at either end, useful when the oldest item goes as a new one arrives."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · When a word turns up again",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Make an index to the Zen of Python. Each time a word comes along, jot down the line and column. Familiar words are easy. Find the list you started earlier and add a pair of numbers. A new word can leave you holding a perfectly good list the dictionary knows nothing about.\n\nRamalho uses setdefault to store an empty list when a word is missing, then adds the position to that list. With defaultdict(list), bracket lookup can create a missing list too, but get does not trigger that behavior.\n\nDifferent keys can land in the same hash-table position. Lookup compares the keys and continues searching after a collision. The integer 1 and floating-point 1.0 compare equal and have the same hash, so they share one dictionary entry.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Inverted index": "Under each word in the Zen of Python, Ramalho collects the line and column of every occurrence.",
+        "setdefault": "The first time a word appears, this method puts an empty list in the dictionary. Later occurrences get the same list back.",
+        "defaultdict": "With list as the factory, looking up a missing word in brackets creates its list. Calling get leaves the dictionary alone.",
+        "Set intersection": "Intersect two sets of words and the result contains just the words that occur in both, each appearing once.",
+        "Hash collision": "Different dictionary keys can happen to produce the same hash value."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · How long is a café?",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "Write café with a ready-made é. Python counts four code points. Encode the word in UTF-8 and you get five bytes. Now spell the last letter with an e followed by a combining accent. The two words look alike on the page and fail a plain equality test.\n\nResist the urge to strip the accents. Ramalho takes you past a Portuguese fruit stall where cajá belongs before caju, then shows what happens to Montréal under the wrong decoding. Once you’ve got the two cafés to agree, a more aggressive form of normalization can turn four squared into forty-two.\n\nEven the making of this book ran into trouble. Whether a regular expression recognizes 1729 in Tamil digits depends on whether it sees text or bytes. Whether readers can recognize the digits depends on the font. For a few tricky examples Ramalho resorted to pictures.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Code point": "A code point is a numbered place in Unicode. The é in café can occupy one place or use two for letter and accent.",
+        "UTF-8": "When café ends with a single é, the first three letters take one byte apiece and the last takes two.",
+        "Decoding": "The encoding tells Python how to read bytes as text. Guess wrong and Montréal can come out mangled without raising an error.",
+        "Normalization": "Converting both forms of café to a common spelling makes comparison easier. A more aggressive conversion can flatten 4² into 42.",
+        "Collation": "Alphabetical order depends on the language. A Portuguese shopper expects to find cajá before caju, whatever order the character numbers suggest."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · A rhyming dictionary of fruit",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "Suppose you’re compiling a rhyming dictionary. Try it on some fruit first. Reverse each word and the interesting end comes to the front. Give the sorting routine a function that does just that. When you get your list back, every name is still spelled the right way around.\n\nThe trick is to hand over the means of reversing a word. A factorial function still works under a borrowed name. Multiplication with a 3 already supplied becomes a tripler. Even a bingo cage can answer to a pair of parentheses, and next time you call, it has one fewer ball.\n\nThere’s a guest appearance by Bobo, the framework Ramalho used on his first Python web project. Leave out the name of the person to greet and the framework can complain before the greeting runs. How much could you learn just by examining a function’s signature?",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "First-class function": "Python can give a function another name, store it in a container or pass it to a sorting routine.",
+        "Sort key": "The rhyming dictionary compares fruit names in reverse so like endings come together. Each name keeps its original spelling in the result.",
+        "Callable object": "Calling the bingo cage draws a ball. The same cage remembers which balls are left the next time you call.",
+        "Signature": "A function’s parameter list tells Bobo whether the caller supplied a name before the greeting function even runs.",
+        "partial": "Supply one argument to multiplication in advance and the resulting function needs only one number. Supply 3 and you get a tripler."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · The discount that never wins",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "John has no loyalty points. Ann has 1,100. At the checkout that saves her two dollars and ten cents on the same basket. Someone buying thirty bananas can get a quantity discount. A shopper with enough different products gets a break on the whole order. Nobody gets to combine offers.\n\nGive each calculation a class and the result looks straight out of a design patterns textbook. Ramalho looks the classes over. None needs to remember the last customer. A handful of functions, each taking an order, can compete for the job just as well.\n\nThen the store adds a promotion. Try it on its own and the arithmetic is perfect. Ask for the best deal and it never wins. Somebody forgot to add it to the list. Search by the ending of each function name instead? Be careful to leave the search function itself out of the running.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Strategy pattern": "Each discount rule takes an order and returns an amount. The store can swap one rule for another without changing checkout.",
+        "Shopping cart": "Thirty bananas can qualify for one deal, a wide variety of products for another. Quantities and variety both matter at checkout.",
+        "Best offer": "The store allows one discount per order. Even a perfect promotion can never win if the comparison leaves it out.",
+        "Registration": "Recording each promotion when Python defines it keeps the list of candidates up to date as new offers arrive.",
+        "Command pattern": "A program can store actions for later. A macro collects several in order, though undoing them may require more information."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · What an average remembers",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "A forgotten discount has a remedy. Put a registration decorator above each promotion. By the time the module finishes loading, the names are on the list, though nobody has asked for a discount yet. The registration decorator runs during import; the promotion function runs when called.\n\nAnother function takes 10, 11 and 12 in turn. Out come 10, 10.5 and 11. The outer function finished long ago, yet the inner one can still reach the list of old numbers. Ramalho trades that growing list for a total and a count. Suddenly Python complains about an uninitialized local variable.\n\nAdding an item left the name of the list alone. Updating a total binds a name to a new number. With nonlocal the author can say which binding to change. With the cache outside the timer, repeated results return without entering the timer; in the book’s Fibonacci example, arguments 0 through 6 are timed once each.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Decorator": "The registration decorator adds a promotion to the list as the module loads. Calculating a customer’s discount can wait.",
+        "Closure": "The outer function has finished, yet the running average still has access to earlier inputs. After 10 and 11 it returns 10.5.",
+        "Free variable": "The inner function can append numbers to a list whose name belongs to the surrounding function and still find it next time.",
+        "nonlocal": "Updating a running total binds its name to a new number. This declaration tells Python to update the enclosing function’s total.",
+        "Cache": "With the cache outside the timer, each Fibonacci argument from 0 through 6 gets timed once. Repeat requests use the saved result."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · How getting off a bus cost two players their spots",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "A basketball team hands over its roster for a bus trip. Tina and Pat get off. Back on the team, somebody finds both names missing. The passenger list and the team roster had different names in the program. There was only ever one list.\n\nAn earlier bus is spookier. Carrie gets on the second bus, and there she is when the third is built. Neither bus came with an initial roster. Both got the empty list prepared when the function was defined. Making a list at each call cures that problem. To protect the basketball team you also need a copy of the roster it supplied.\n\nThink of names as sticky notes. Peel one away and others may still be attached. After the cheese catalog goes, a weak inventory still contains Parmesan. Look just outside the loop. The name used to visit each cheese is still holding the last one.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Identity": "Two lists can have identical contents. Removing Tina from one affects the other only if they’re actually the same list.",
+        "Aliasing": "The team roster and bus passenger list have different names for one list. When Tina and Pat get off, the team loses them too.",
+        "Shallow copy": "Copying a bus can create a separate vehicle while both buses still refer to the very same list of passengers.",
+        "Mutable default": "The empty passenger list dates from the function definition. Carrie boards one bus and turns up on the next one too.",
+        "Weak reference": "The weak inventory can’t keep Parmesan alive on its own. The name left over from the loop still holds the last cheese."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Several ways to describe an arrow",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "Type a vector’s name at the prompt and the answer looks like an instruction for building another one. Print it and you see a pair of coordinates. Ask the arrow pointing up and right at (1, 1) to speak in polar coordinates by adding a p to the format. It reports a length and an angle in radians.\n\nIn the binary version, the first byte tells the reader how much space each number needs. Change the type code and seventeen bytes can shrink to nine. On the journey back, a class method knows which class called it, so a subclass can get its own kind of vector back.\n\nTo put vectors in a set, Ramalho makes the coordinates read-only. Anyone reading x and y carries on as before. To settle a question about memory, he makes ten million vectors. Check what freedom he gives up in exchange for the space saved.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Vector2d": "The two numbers give an arrow’s horizontal and vertical components. At (1, 1) it points up and to the right.",
+        "repr": "At the prompt, the vector looks like a call that could build it again. Printing it gives just the coordinates.",
+        "Class method": "The method rebuilding a vector from bytes receives the calling class, so even a subclass can get back its own kind of vector.",
+        "Polar coordinates": "Add p to the format and the same arrow reports its length and its angle in radians instead of x and y.",
+        "__slots__": "Reserving room for specified attributes can save space across ten million vectors, at the cost of some freedom to add fields."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · The difference one colon makes",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "Give every word a dimension and you can represent a document as a vector. It’s a good time to stop asking callers for individual coordinates. Ramalho accepts anything that can supply the numbers one after another. Even the display gets a trim so one object won’t fill the screen.\n\nAsk for the last item and you get 6.0. Ask for a slice from the last item to the end and you ought to get a vector, however short. A little object that echoes its index reveals what Python makes of a colon. Pass the slice straight to the array inside and the vector loses its type.\n\nA sneakier problem arises with two names for a coordinate. Reading v.x can fetch the first item on demand. Writing v.x can create a new attribute that answers first next time. It says 10 while the array still says 0.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Multidimensional vector": "The constructor takes a sequence of numbers from any iterable. A document can have as many coordinates as there are words to track.",
+        "slice": "A colon asks for a range of positions. Even a slice containing only the final coordinate should come back as a vector.",
+        "Dynamic attributes": "Reading v.x can fetch the first coordinate on demand. Assigning to that name risks hiding the original value under another one.",
+        "zip": "Python pairs corresponding coordinates for comparison. Ordinary zip stops at the shorter vector, so a separate length check matters.",
+        "Hyperspherical coordinates": "One length and several angles extend the idea of polar coordinates to vectors with more than two components."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · At last, a shuffle",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Ramalho remembers once writing his own shuffle. At the prompt he teaches the card-deck class one new trick. Give it a card and a position and it can put the card there. Even the old deck works with the standard library shuffle.\n\nGuest writer Alex Martelli has a warning about names. A painter and a lottery operator can both draw. You’d hesitate to send one to fill in for the other. How much should a family of lottery devices have to promise?\n\nTombola leaves just loading and picking to its concrete subclasses. Its stocktaking method is wonderfully clumsy. Empty the cage one draw at a time, then put everything back. A list registered as a virtual subclass passes the type check but has to arrange its own inventory. Ramalho gives the devices the same tests, right down to what happens on an empty draw.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Duck typing": "Once the deck can put a card in a given position, the standard shuffle can use even a deck built earlier.",
+        "Abstract base class": "Tombola spells out what every lottery device must do. Each concrete version has to provide a way to load and pick items.",
+        "Mutable sequence": "A shuffle needs a way to put cards back in different places as well as a way to read them.",
+        "Virtual subclass": "A registered list can pass a Tombola type check. Registration alone won’t give it the methods for taking inventory.",
+        "Tombola": "This model of a lottery drum can take inventory by drawing everything out, then loading the whole collection back in."
+      }
     },
     {
       "chapterTitle": "Chapter 12 · Who would paste into a button?",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Imagine a dictionary that stores two copies of every number. Put in 1 at construction, 2 through brackets and 3 with a bulk update. Only 2 comes back in duplicate. Start again with UserDict and all three routes finally agree.\n\nWith several parents, even a game of ping-pong can surprise you. Follow the path from D through B, C and A. Whether D calls pong on itself or uses super, B answers in lowercase. To get the uppercase reply this time, the caller has to ask C by name.\n\nThe arithmetic gets harder with graphical widgets. A single line of text might scroll sideways. Several lines need vertical scrolling too. Sharing those abilities sounds sensible. Then Ramalho counts 214 attributes on a button and wonders who would ever paste into it. Carry that question into Django’s almost empty ListView class.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "UserDict": "The wrapper sends insertions through a consistent route. Now construction, bracket assignment and bulk updates all produce the expected duplicate values.",
+        "Diamond inheritance": "D inherits through both B and C, each a descendant of A. Follow both paths and the four classes form a diamond.",
+        "Method resolution order": "Python follows D, B, C and A in this example. B gets the first chance to answer pong, in lowercase.",
+        "Mixin": "A small class can lend horizontal scrolling to several kinds of widget. Collect enough such abilities and even a button gets complicated.",
+        "Composition": "One object holds another that does part of the work. UserDict, for instance, keeps an actual dictionary inside."
+      }
     },
     {
       "chapterTitle": "Chapter 13 · The other side of a plus sign",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Surely a plus sign in front of a number does nothing? Work out one third to forty digits, lower the precision to twenty-eight and apply unary plus. The number changes. Try the same sign on a counter and the entries with zero or negative counts disappear.\n\nFor vector addition, Ramalho lets the shorter side supply zeros. He’ll even accept a tuple of numbers. A tuple on the left has no idea how to add a vector. An exception would end the discussion. Returning NotImplemented leaves room for a reflected operation.\n\nThe bingo cage is back. Draw one of five vowels, then add a cage containing XYZ. You get a third cage with seven balls. Add those three balls to the original in place, then feed in a list containing M and N. Anyone watching the old cage now counts nine. Ordinary addition with that very list would fail.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Operator overloading": "The same plus sign can combine vectors or merge the contents of two bingo cages. Each class defines what addition means.",
+        "Reflected addition": "If the tuple on the left can’t add a vector, Python can ask the vector on the right to handle the pair.",
+        "NotImplemented": "Returning this special value tells Python the method can’t handle these operands. Another method may still be able to help.",
+        "Equality": "A class designer decides which kinds of objects invite comparison. Supporting addition with a tuple needn’t make vectors equal to tuples.",
+        "In-place addition": "Adding M and N this way changes the original cage. Anyone still holding that cage now counts nine balls."
+      }
     },
     {
       "chapterTitle": "Chapter 14 · Can you read a sentence twice?",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Pig, and, Pepper. Ask for a fourth word and there’s nothing left. Make a list out of that iterator and it’s empty. Go back to the sentence for a new iterator and all three words are there. Two readers need two bookmarks.\n\nRamalho gives the bookmark a class of its own, then lets yield take over. The program is shorter, but findall still locates every word up front. What if the reader needs just the first two? With finditer even the search for a word can wait until somebody wants it.\n\nThat distinction mattered at a digital library in São Paulo. The bibliographic data far exceeded available memory and a second input format had arrived. Two different readers could each supply a dictionary at a time. The complicated JSON writer carried on as before, one record in and one record out.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Iterable": "Go back to the sentence for a fresh reader and all three words are available again, starting with Pig.",
+        "Iterator": "Each reader has its own bookmark. Once it has passed Pepper, asking that reader for a list gives an empty one.",
+        "Generator": "A function can yield a word and pause. On the next request it picks up where it left off.",
+        "Lazy evaluation": "Yielding words one by one can still mean finding them all up front. A lazy search waits until each word is needed.",
+        "finditer": "This regular expression operation looks for the next match on demand. A reader who stops after two words saves the remaining search."
+      }
     },
     {
       "chapterTitle": "Chapter 15 · When you step out of the mirror",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "Ramalho admits he had nowhere else to put else. Go down a list looking for banana flavor and break when you find it. Only a search that runs to the end gets to complain in the else clause. He wishes the keyword read more like then.\n\nThrough the looking glass, the names of Alice and her two cats come out backward. Even True turns into eurT. Outside the with block, the word JABBERWOCKY in your hand is perfectly legible. The mirror changed the act of writing. The word itself was fine all along.\n\nA generator can run the mirror with a single pause between setting up and putting things back. The first draft has a nasty flaw. An exception could leave the mirror in place. Move the restoration into finally and even the warning about dividing by zero comes out the right way around.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Loop else": "The search for banana flavor reaches else only if it runs to the end. Finding the flavor triggers a break.",
+        "with": "The block sets a boundary around the mirror’s effect. Inside it, even True prints backward. Outside it, writing works normally.",
+        "Context manager": "The mirror changes how text gets written on entry and restores normal writing on exit. The words themselves never change.",
+        "yield": "The mirror generator pauses here after setting up reversed writing. While it waits, the code inside the with block runs.",
+        "finally": "Putting the restoration here gets the mirror out of the way even when somebody tries to divide by zero."
+      }
     },
     {
       "chapterTitle": "Chapter 16 · Who took the one-minute taxi ride?",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "On its first run, the coroutine yields 14 and pauses before the assignment to b completes. A subsequent send supplies 28 as the value of the suspended expression, so b becomes 28. Execution continues and the next yield returns 14 + 28, or 42. Sending 99 assigns it to c, after which the function ends.\n\nA running average can also use a coroutine. A suspended function can keep the total and count in local variables. Another version delivers just one result per group. Forget the closing None and the inner calculation keeps waiting for numbers. The line that fills in the report never gets past the equals sign.\n\nSend times instead of numbers to average and you can run three taxis. While cab 1 is still on its first fare, cab 2 has already finished two trips. Each car reports an event and gives way. Cab 2’s last passenger rides for just a minute. Ramalho claims that fare in a footnote. He forgot his wallet.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Generator-based coroutine": "The coroutine pauses after giving out 14. When it resumes with 28, it can add the two and yield 42.",
+        "send": "Sending 28 completes the assignment left hanging at the first pause. The local variable b now holds that number.",
+        "yield from": "The inner calculation handles incoming numbers. Until it receives the closing None, the outer generator is still waiting for a group result.",
+        "Priority queue": "The taxi simulation takes the earliest scheduled event first. One driver can finish two trips while another is still on the first.",
+        "Discrete event": "The clock skips straight to the next pickup or drop-off. Cab 2’s final passenger spends just one simulated minute aboard."
+      }
     },
     {
       "chapterTitle": "Chapter 17 · Which flag comes in first?",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "Twenty flags. The first line of country codes runs neatly from BD to VN. Further down, one line starts with DE, another with EG. Ramalho warms the cache and times three runs of each program. Sequential downloads average just over seven seconds. Both concurrent versions take a little over one.\n\nSet the stopwatch aside. With five flags and three threads, China goes in second and comes back first in the sample run. What workers print and what the main program collects are separate stories. Collect through map and one slow early job can hold up all the results behind it.\n\nFor a progress bar that moves every time a job finishes, Ramalho turns to as_completed. One loose end remains. If the request fails, the result can’t tell you which flag is missing. That little dictionary he made when he submitted the jobs finally earns its keep.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Thread pool": "Three workers can share five flag downloads. While one waits for a response, another can keep working on a different flag.",
+        "Process pool": "Separate processes take jobs from a common workload. Unlike threads in one process, each worker has its own memory space.",
+        "Future": "The caller gets a stand-in for a pending result. A dictionary links it to a country even if that flag download fails.",
+        "as_completed": "This iterator hands over finished jobs as they become available. In the sample, China goes in second and comes back first.",
+        "Progress bar": "Counting finished downloads lets the bar advance when a flag arrives, even while the first country on the list is still waiting."
+      }
     },
     {
       "chapterTitle": "Chapter 18 · What stopped the spinner?",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "If you’re on the subway and can’t run the program, Ramalho asks you to imagine the slash in the screenshot spinning. Three seconds later the answer is 42. One version gives the spinner a thread of its own. In the other, let the main thread sleep through those seconds and the spinner freezes too.\n\nFollow the first edition’s yield from through a flag download. Waiting for a response, reading the image and fetching a country name all offer chances to do other work. The image stays handy in a local variable. Even an ordinary write to disk can stall the whole loop.\n\nThe character finder makes the cost visible. Search for cat face and the screenshot shows ten cats. Search for cjk in the book’s database and one table runs to 75,821 rows. The local request took two seconds. Ramalho leaves a challenge. Serve two hundred rows first and wait for somebody to want more.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Event loop": "A waiting task can give another a turn. Put the whole thread to sleep and even the little spinner stops moving.",
+        "asyncio": "The library lets a download pause for a response while another runs. The first can keep its flag image in a local variable.",
+        "Task": "Wrapping the spinner’s coroutine in a task gives the event loop a piece of work to run alongside the main calculation.",
+        "Semaphore": "A limited number of permits caps simultaneous downloads. As one request finishes, another can take the permit it frees.",
+        "Pagination": "One search produces 75,821 rows. Ramalho suggests serving 200 first so other readers needn’t wait for the whole table."
+      }
     },
     {
       "chapterTitle": "Chapter 19 · Put a name to those speaker numbers",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "Pick out a talk about bugs in the 2014 OSCON schedule. The title reads nicely enough. Look for the speakers and you get 3471 and 5199. The whole conference lists 357 speakers. You’re going to run out of people long before you reach either number.\n\nFile the records by kind and serial number. Let the event do the lookup and you finally meet Anna Martelli Ravenscroft and Alex Martelli. Even the room has a name, Portland 251. One delicate move makes it work. To read the old numbers, the speakers property reaches straight into the instance dictionary. Asking for speakers again would just call itself.\n\nA dot can also keep a grocer out of trouble. Ten units of golden raisins come to 69.50. Change the weight to minus twenty and the store owes you 139. Turn weight into a validating property and the same familiar assignment can refuse the sale.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Dynamic attributes": "A name after a dot can lead to a lookup. In the conference schedule this lets a program explore nested records.",
+        "FrozenJSON": "The wrapper lets readers follow a chain of names through nested dictionaries. A field sharing a method’s name can cause trouble.",
+        "shelve": "A shelf stores records on disk under keys. Combining kind and serial number gives each conference record a place to look it up.",
+        "property": "The speakers property takes 3471 and 5199 from the event’s stored data and looks up Anna Martelli Ravenscroft and Alex Martelli.",
+        "Validation": "A negative weight turns a sale into money owed to the shopper. A property can reject that value at assignment."
+      }
     },
     {
       "chapterTitle": "Chapter 20 · Two red gadgets for a thousand invoice lines",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "Ramalho decides a conventional class diagram won’t do. Out come two machines. The red one makes a pair of gadgets with magnifying glasses and claws, one for weight and one for price. The blue one produces invoice lines with little boxes. A thousand lines can share those two red gadgets.\n\nPut the number back in the right blue box. If the red gadget keeps the price itself, all the groceries share one price. Later the store receives an order with a blank description. Keep the storage machinery and add a check. Trim the ends and see if any text survives.\n\nDescriptors also turn up in an old friend, the ordinary method. Get the reversing function from the class and it will flip even a tuple or turn stressed into desserts. Get the method from a particular word and it already has the word with it.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Descriptor": "A pair of objects on the class can supervise weight and price for a thousand invoice lines, checking each new assignment.",
+        "Storage attribute": "Each line needs a place of its own for the price. Store it on the shared descriptor and every item costs the same.",
+        "Validation": "A field can check numbers for positive values. A description needs a different test. Does any text survive trimming the spaces?",
+        "Shadowing": "An instance can hide a class attribute by using the same name. The result depends on what kind of descriptor the class supplies.",
+        "Bound method": "Fetching the reversing method from a particular word gives it the word to reverse. The caller needn’t supply that argument again."
+      }
     },
     {
       "chapterTitle": "Chapter 21 · Does the subclass get a turn?",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "Rex has gone from thirty kilos to thirty-two. A pet shop needs a record it can change. Ramalho would also like to stop typing the three field names over and over. He supplies type with a specification and gets back the entire Dog class.\n\nThe print-order exercises reveal when classes are created. Importing a module already runs a nested class body while the methods wait. A class decorator sees the names the fields have just received. Finally the storage name for weight can say weight where a number used to be. A metaclass can do the job again for each new subclass.\n\nRamalho is quite happy for most readers to leave that job to framework authors. His own obstacle in the afterword was spotting coroutines in the documentation. He suggested adding labels. Less than twelve hours later the whole online set had them.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Class factory": "A pet shop supplies a class name and three fields. The factory builds a Dog class whose records can track Rex’s changing weight.",
+        "Import time": "Loading the module already runs the nested class body. The messages printed by its methods have to wait for actual calls.",
+        "Class decorator": "The decorator can see the names the fields received, so it can give the storage for weight a recognizable name too.",
+        "Metaclass": "The metaclass helps build each new class. The same rules for naming storage can therefore apply again when a subclass appears.",
+        "__prepare__": "Before the class body runs, this method supplies a mapping to collect the names and values that the body defines."
+      }
     },
     {
       "chapterTitle": "Appendix A · What the stopwatch and tests reveal",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "The lookup benchmark uses a thousand targets: five hundred from the target set and five hundred outside it. The author repeats the measurement five times and takes the shortest; he reports that extra detailed output nearly doubled the observed time. Preparation and timed work do not fully coincide, so the difference cannot simply be attributed to one print statement.\n\nIn the taxi simulation with random seed 3, all three drivers report events at minute sixty-five. The conference tests check two speaker names and also verify that event 36848 has an empty speaker list, covering a case with no speakers.\n\nThe glossary even coaches you on saying PyPI and PyPy aloud. Compare two running-average examples and you’ll meet a closure and a suspended coroutine doing much the same job.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Timing": "Ramalho repeats the lookup measurement five times and keeps the shortest time. Preparation and detailed reporting deserve separate attention.",
+        "Test data": "Of the thousand targets, 500 are present and 500 absent. The benchmark gives successful and unsuccessful searches equal weight.",
+        "Random seed": "With seed 3 the taxi simulation can replay the same sequence, including all three drivers reporting events at minute 65.",
+        "Schedule tests": "One conference event has two named speakers. Event 36848 has none, and the tests check that its speaker list comes back empty.",
+        "Index": "The back matter helps disentangle two similar names. PyPI is a package index and PyPy is a Python implementation."
+      }
     }
   ]
 }

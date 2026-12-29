@@ -30,7 +30,12 @@
       ],
       "aiNarrative": "When a supplier controls what users can inspect or change, who controls the technology? In the foreword, Bob Young argues that access to source gives users more choice. He also expects companies offering open-source tools to develop workable business models.\n\nEric Raymond’s preface introduces another idea: an open development process can invite distributed participants to find problems and propose improvements. He argues that this can reduce costs and improve quality. The outcome is not guaranteed for every project.\n\nThe essays first appeared online and changed through comments and corrections. The 2001 revision added discussion of forks, deadlines, developer motivation and growth in the fetchmail project. Its business claims and forecasts belong to that historical moment.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "user control": "In Bob Young’s foreword, access to the source gives customers a choice. If the supplier won’t make a change, they can ask someone else.",
+        "open development": "Outsiders can offer suggestions while the work is still taking shape. Raymond’s own essays grew through comments on the online drafts.",
+        "peer review": "A second reader brings experience the first author may lack. The foreword asks what happens when many people can examine the same work."
+      }
     },
     {
       "chapterTitle": "A Brief History of Hackerdom",
@@ -52,7 +57,14 @@
         "Once the program gets there, how do the two groups stay in touch about the next version?"
       ],
       "aiNarrative": "Suppose you’ve written something handy on a PDP at MIT. Somebody else can sit down at the same machine and try it. Now try getting it into the hands of a friend at another university. Even if you can send a copy, what kind of computer is waiting at the other end?\n\nUnix and C made it easier to carry programs between machines. ARPAnet, UUCP and Usenet gave distant programmers ways to exchange code and discuss improvements. The jargon and habits of a small circle of people get to travel too.\n\nITS fades, GNU gets under way and commercial Unix splinters. By the time Linux starts turning out releases in quick succession, more people have computers of their own and a way to get online. Raymond was there. What might somebody who worked for a commercial Unix vendor want to add to his account?",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "PDP computers": "At MIT a colleague could try a program by sitting down at the same PDP. A friend at another university might have a different machine altogether.",
+        "ARPAnet": "ARPAnet carried programs and conversations between distant groups. The habits and jargon of one small circle could travel with them.",
+        "Unix and C": "The operating system and its programming language helped a useful program travel beyond the particular machine its author had at hand.",
+        "Usenet": "Discussion groups organized by subject let distant programmers trade messages about their work and pass programs along.",
+        "Linux": "Frequent releases of the Linux kernel gave people working far apart a common project. Raymond credits the experience with changing his ideas about development."
+      }
     },
     {
       "chapterTitle": "The Cathedral and the Bazaar",
@@ -74,7 +86,14 @@
         "If nobody else can get the first version running, who can help find its bugs on opening day?"
       ],
       "aiNarrative": "Raymond wanted to collect his mail. He took over a program called popclient and built up a list of people willing to try his changes and write back. With releases going out so often, somebody who’d just complained about a problem could try the fix while the details were still fresh.\n\nOne of the best suggestions concerned what happened after pickup. Why not forward the messages over SMTP to a server that already knew how to deliver them? It sounds like one more thing for fetchmail to do. It let Raymond drop several awkward ways of handling delivery inside fetchmail.\n\nMozilla’s early difficulties show another side of the story. A newcomer spends the afternoon struggling to build a working copy. Another gets it running but has no idea what the project needs next. Who’s going to make the first useful suggestion?",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "popclient": "Raymond takes over an existing mail program to solve a problem of his own. The changes he makes eventually give the project a new name.",
+        "fetchmail": "What begins as Raymond’s effort to collect his own mail becomes a collaboration with users who try new versions and suggest improvements.",
+        "Test list": "The volunteers try Raymond’s changes on their own machines and write back. They can catch problems he never sees on his.",
+        "SMTP forwarding": "An existing mail service takes over the job of delivering the messages.",
+        "Frequent releases": "Someone who has just reported a problem gets to try the proposed fix while the details are still fresh."
+      }
     },
     {
       "chapterTitle": "Homesteading the Noosphere",
@@ -96,7 +115,14 @@
         "Your change makes it into the next release. Your name disappears. How keen are you to send the next one?"
       ],
       "aiNarrative": "An old program hasn’t had an update in years. You’ve fixed several bugs and the license lets you distribute your version. Put the old project’s name on it and announce that you’ll be doing the releases from now on. What’s the first question you’d expect from a longtime user?\n\nRaymond is interested in the part the license leaves out. A personal invitation from the previous maintainer is one thing. A string of unanswered messages leaves you with a little more explaining to do. Now imagine leaving somebody else’s name out of the credits. Who speaks up?\n\nIn Raymond’s account of a gift culture, people give away work and gain the respect of their peers. What about the night you stayed up fixing an ugly bit of code because you couldn’t bear to leave it that way? He has room for the pleasure of craftsmanship too. Guessing the proportions in somebody else’s case is a trickier business.",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "Project handover": "An invitation from the departing maintainer answers a question the license leaves open. Who speaks for the project now?",
+        "Forking": "A fork gives the same code two independent futures. The right to distribute a changed copy still leaves the question of which project keeps the familiar name.",
+        "Credit": "A contributor whose name vanishes from the credits loses a public record of the work. Raymond wonders who will speak up.",
+        "Peer reputation": "Other programmers can judge the quality of a contribution for themselves. Their respect gives the contributor something to gain from work shared freely.",
+        "Gift culture": "Raymond suggests that giving work away can earn standing in a community. He also makes room for the sheer pleasure of a job well done."
+      }
     },
     {
       "chapterTitle": "The Magic Cauldron",
@@ -118,7 +144,14 @@
         "Which parts of a game are worth keeping secret on launch day? What about a few years later?"
       ],
       "aiNarrative": "Imagine your employer pays you to fix a bug. A new release arrives. You have to go over your local changes again. Next year, same job. Getting the original project to accept your patch might be worth a few extra emails today just to save yourself that annual chore.\n\nThat saving belongs on the use side of Raymond’s ledger. Even a program that never sells a copy can be worth funding to the businesses that depend on it. His Apache example concerns shared maintenance costs; the Cisco example considers the risk of losing maintenance support.\n\nDoom brings time into the calculation: technology that offers a competitive advantage at launch may be less valuable to keep secret years later. Raymond’s assessment belongs to the business debates of 1999–2001.",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "Use value": "Getting a fix accepted by the original project may spare an employer the same repair every year. The saving counts even if nobody buys the software.",
+        "Sale value": "This is what a buyer will pay for a copy. Raymond asks why a company might still fund a program with little prospect of selling one.",
+        "Apache": "Several users share the expense of maintaining the web server software.",
+        "Maintenance risk": "If the supplier stops supporting a program, a business that depends on it has to find someone else able to keep it working.",
+        "Doom": "Years after a game goes on sale, keeping its technology secret may offer fewer benefits."
+      }
     },
     {
       "chapterTitle": "Revenge of the Hackers",
@@ -140,7 +173,14 @@
         "To test a forecast about the desktop, would you look at sales figures or sit down beside a first-time user?"
       ],
       "aiNarrative": "The narrator of the earlier essays walks onstage. First Linux changes Raymond’s ideas about how to write software. Then, as he remembers it, his articles and talks work their way into discussions at Netscape about releasing source code.\n\nIn 1998 Raymond and his colleagues adopted the name “open source” to reach business leaders, the media and developers. Defining the term and exploring a certification mark were part of that effort.\n\nReporters and vendors took notice, but Mozilla still struggled to bring outsiders into the work. Raymond’s optimistic predictions about Linux and Windows on ordinary desktops reflect his outlook around 2001.",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "Netscape": "Raymond recalls his articles and talks reaching people at Netscape as the company debated whether to release its browser’s source code.",
+        "Mozilla": "Mozilla inherits the browser code and a practical problem. How does a newcomer find a useful job and get started?",
+        "The name “open source”": "Raymond and his colleagues choose the term in 1998 with business leaders, reporters and developers in mind. They also set about defining it.",
+        "Business decisions": "Making code available is a company decision with costs and hoped-for returns. Mozilla’s difficulty attracting contributors shows how much work can remain.",
+        "Desktop software": "Raymond’s predictions for Linux and Windows concern the computers ordinary people used at home and work. He was writing around 2001."
+      }
     },
     {
       "chapterTitle": "Afterword: Beyond Software?",
@@ -162,7 +202,14 @@
         "If there will never be another edition, what would a permanent team of proofreaders be able to do?"
       ],
       "aiNarrative": "A reader writes tonight to tell you there’s a typo in your book. Easy enough to change the file. What about the copies packed in boxes and shipped to the bookshops? And the one that went home in a schoolbag yesterday?\n\nRaymond considers music, books, hardware and even politics. A fetchmail user can report a problem and later receive a fix; continued maintenance allows that exchange to recur.\n\nChange the work and the answers change. Who can revise it? How will the revision get to people? Will anybody still be working on it in two years? The afterword is short. For now, the case Raymond is prepared to make in public concerns the trade he knows firsthand.",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "Reader mail": "A reader who spots a typo can tell Raymond tonight. The message reaches him long before a corrected copy could reach the reader.",
+        "New editions": "A fresh edition can carry months of corrections into bookshops. It can do little for the copy already in a child’s schoolbag.",
+        "Corrections": "Pointing out the exact misprint and suggesting a replacement gives the author a change that can go straight into the file.",
+        "Upkeep": "Somebody still has to read the letters and revise the work after publication. Raymond asks who will be doing that two years from now.",
+        "Printing costs": "Changing a file takes moments. Correcting the books already boxed and shipped would mean producing and distributing another batch."
+      }
     },
     {
       "chapterTitle": "Appendix A: How to Become a Hacker",
@@ -184,7 +231,14 @@
         "Which exercises can you still do once you put away the shopping list from 2001?"
       ],
       "aiNarrative": "A newcomer spends an afternoon stuck on one page of the manual. Eventually the missing condition dawns on them. Add it to the instructions and the next hundred people may sail straight through. Has the newcomer contributed to the project? Raymond has no trouble answering that one.\n\nRaymond recommends reading other people’s programs, writing your own and learning more than one language. He also values testing, documentation and maintaining shared infrastructure.\n\nSome people get the tests running. Others keep the machinery the whole group depends on in working order. Count those jobs and there are quite a few ways in. The specific equipment and operating-system recommendations date from 2001.",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "Reading code": "Reading another programmer’s work lets a newcomer follow the choices behind a working program, much as a reader might study a writer’s prose.",
+        "Practice": "Writing a small program of your own can expose gaps that stayed hidden while you followed someone else’s example.",
+        "A second language": "Raymond recommends learning more than one programming language. A familiar task can look quite different when another language offers different ways to express it.",
+        "Testing": "Someone has to run the tests and compare the results with what the program was meant to do. Raymond counts that as a contribution.",
+        "Documentation": "A beginner spends an afternoon discovering a condition the manual left out. Adding it to the page can save the next hundred readers that afternoon."
+      }
     },
     {
       "chapterTitle": "Appendix B: Statistical Trends in the Fetchmail Project’s Growth",
@@ -206,7 +260,14 @@
         "If stale addresses are removed only every six months, how might recorded departure dates differ from when the addresses actually stopped working?"
       ],
       "aiNarrative": "It takes seconds to add an address to a mailing list. Does this person want to work on fetchmail or just hear about the next release? Before the split, you can stare at the total all day and be none the wiser.\n\nRaymond’s recorded total subscriptions rise roughly linearly. After the lists split and version 4.3.0, the developer list is broadly stable while the announcement list keeps growing; code size also grows more slowly. More subscribers do not necessarily mean contributors are increasing at the same rate.\n\nRaymond cautions that an early peak may reflect delayed removal of stale addresses: an address can stop working well before the cleanup reduces the recorded count. His estimate of departures is approximate. These figures add context to his account of public collaboration, but subscriber counts and lines of code alone cannot prove that open development caused the project’s success.",
-      "estimatedMinutes": 4
+      "estimatedMinutes": 4,
+      "keywordExplanations": {
+        "Announcement list": "Separating out subscribers who just want release news reveals a growing audience even after the list for developers levels off.",
+        "Developer list": "This list is for discussion of changes to fetchmail. Its size gives a closer indication of interest in development, though subscribers needn’t all be contributors.",
+        "Release 4.3.0": "After this version the developer list stays roughly the same size. The continuing rise in subscriptions comes largely from people signing up for announcements.",
+        "Lines of code": "The number of lines grows more slowly as fetchmail matures. A count of lines can describe size without explaining why the collaboration worked.",
+        "Stale addresses": "An address may stop receiving mail long before anyone removes it. Raymond thinks a delayed cleanup could explain an early peak in subscriptions."
+      }
     }
   ]
 }

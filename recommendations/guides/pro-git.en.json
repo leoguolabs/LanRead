@@ -4,7 +4,7 @@
   "title": "Pro Git",
   "edition": "Pro Git, second edition (2014), Scott Chacon and Ben Straub, Apress; official community EPUB release 2.1.450",
   "language": "en",
-  "summary": "Pro Git, second edition, begins with the purpose of version control, Git’s background and its initial setup. It then moves into everyday work: obtaining a repository, inspecting its history, changing files and contributing changes. A separate discussion of branching shows how Git supports work on parallel lines of development.\n\nThe middle of the book turns to collaboration. It covers Git on a server, hosted services and distributed workflows for exchanging changes. The GitHub section introduces accounts, repositories, contributing to projects, accepting contributions and its programmatic interface. Later, advanced tools address tasks such as finding problems, adjusting history and selecting revisions.\n\nThe authors then explain how to configure a Git environment, use hook scripts and work with or migrate from other version control systems. The last chapter introduces internal topics including object storage and protocols. Three appendices cover Git in different development environments, tools for extending or embedding Git, and a reference to the major commands.\n\nExcerpted, translated and adapted from the Pro Git second edition 2.1.450 introduction by Scott Chacon, Ben Straub and contributors: https://github.com/progit/progit2/blob/2.1.450/book/introduction.asc. CC BY-NC-SA 3.0 Unported; use is non-commercial and adaptations must be shared under the same license: https://creativecommons.org/licenses/by-nc-sa/3.0/. This is a historical version; service interfaces and tools may have changed.",
+  "summary": "Edit one line, stage it, then edit it again. Git now has three answers to the question “What does this file contain?” Follow those versions from your working tree through the index to a commit. Once the differences are clear, a branch name becomes a pointer you can draw and move on paper.\n\nThree stops along the way\n\n1. How Git remembers\nWhy does a local clone have its own history?\n\n3. A branch is a movable pointer\nHow do two lines of work come back together?\n\n9. Arriving from another system\nBesides files, which parts of a project's history need to travel?\n\nOverview adapted and expanded by LanRead with reading questions. Background source\nWikipedia contributors\nGit\nhttps://en.wikipedia.org/w/index.php?oldid=1392482925\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
   "keyPoints": [
     "Follow a change from the working tree through staging to a commit.",
     "See how branches, merges and rebases bring parallel work together.",
@@ -30,7 +30,12 @@
       ],
       "aiNarrative": "Scott Chacon looks back at the years after the first edition. Git’s core ideas have endured, but its community has changed: support for Windows, graphical interfaces and development tools has grown. The revision makes room for those developments.\n\nHe also names an awkward connection. He was writing a resource for the wider community while working at GitHub. He decided to discuss the service in more depth because of its role in that community; both that judgment and the scale figures he gives belong to the time of writing.\n\nBen Straub recalls that the first edition introduced him to Git. He went on to contribute to an implementation and teach Git, then readily accepted Scott’s invitation to help write the second edition.",
       "estimatedMinutes": 5,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "community changes": "Chacon recalls Windows support, graphical interfaces and development tools growing as Git reached people working in more environments.",
+        "second edition": "The authors give GitHub more room this time. Chacon also tells readers he worked for the service he was describing.",
+        "authors’ experience": "Straub met Git as a reader of the first edition, then worked on an implementation and taught the subject before becoming a coauthor."
+      }
     },
     {
       "chapterTitle": "1. How Git remembers",
@@ -50,9 +55,16 @@
         "Git models a commit as a snapshot of a project, reusing unchanged content rather than maintaining endless copies of a folder.",
         "A clone usually contains repository history, so much of your work can happen locally."
       ],
-      "aiNarrative": "The authors trace the path from local and centralized systems to distributed version control. Git models a commit as a snapshot of a project, reusing unchanged content rather than maintaining endless copies of a folder. A clone usually contains repository history, so much of your work can happen locally.\n\nYour configured name and email become part of later commits. Settings can come from system, user or repository configuration; the book shows how to ask Git where a particular setting originated.\n\nDistributed does not mean everybody automatically has everybody else's newest work. People still exchange commits with remotes. Before starting, set an identity, learn where configuration comes from, and discover how to ask Git for help.",
+      "aiNarrative": "The authors trace the path from local and centralized systems to distributed version control. Git models a commit as a snapshot of a project, reusing unchanged content rather than maintaining endless copies of a folder. A clone usually contains repository history, so much of your work can happen locally.\n\nDistributed does not mean everybody automatically has everybody else's newest work. People still exchange commits with remotes.\n\nYour configured name and email become part of later commits. Settings can come from system, user or repository configuration. The book shows how to ask Git where a particular setting originated and how to find help for a command.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "version control": "A recorded history makes it possible to compare today’s file with an earlier version and see which change introduced a particular line.",
+        "snapshots": "A commit describes the project as it looked at one moment. Git can reuse content that stayed the same since the previous snapshot.",
+        "distributed work": "With a full clone, a developer can read history and make commits offline. Colleagues see that work once the repositories exchange updates.",
+        "repository": "The project’s stored objects and history live here. A full local copy gives each developer much of that record on their own machine.",
+        "configuration": "A name and email identify the author of a commit. Git can also report which settings file supplied those values."
+      }
     },
     {
       "chapterTitle": "2. From an edit to a commit",
@@ -74,7 +86,14 @@
       ],
       "aiNarrative": "Imagine fixing a bug and tidying documentation in the same afternoon. Both changes live in your working tree, but you choose what goes into the staging area before committing. Status shows the state of files and diff shows the changes; editing a file again after staging it does not automatically add the new edit to that commit. Ordinary `diff` compares the working tree with the index; `diff --staged` compares the index with HEAD.\n\nThere is a common surprise with ignored files: adding a path to .gitignore does not make Git stop tracking a file it already knows. Check whether the file is tracked before deciding what to do; that distinction explains many seemingly ineffective ignore rules.\n\nThe chapter also covers history, remotes, tags and undoing changes. Fetch obtains remote updates; pull normally goes on to integrate them according to your configuration. Before overwriting working files or changing existing commits, check what you might lose.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "working tree": "The bug fix and the documentation cleanup can sit side by side in the files you edit before you decide how to record them.",
+        "staging area": "This holds the proposed next snapshot. Editing a file again after staging it leaves the newly typed changes outside that snapshot.",
+        "commit": "Git records the prepared snapshot and its history, with a message explaining why this set of changes belongs together.",
+        "remote": "A name like origin gives a local repository a convenient way to refer to another repository when exchanging updates.",
+        "tag": "A release name can mark a specific point in history so people can return to the version users received."
+      }
     },
     {
       "chapterTitle": "3. A branch is a movable pointer",
@@ -96,7 +115,14 @@
       ],
       "aiNarrative": "A branch is a lightweight pointer to a commit, not another full copy of the project. Start a feature, switch to an urgent fix when necessary, and return to the feature afterward—provided local changes are in a state that allows the switch.\n\nA remote-tracking branch is a note from the last exchange, not a live window. Another person can push without moving your local reference. Fetch an update before comparing the two lines of work.\n\nGit can often merge diverging work automatically, but conflicting edits need a person's judgment. Rebase reapplies commits on a different base and creates new history. Coordinate before rewriting commits others already use, or their work may no longer fit neatly with yours. If the current branch is an ancestor of the target, a fast-forward merge can simply advance the branch pointer. When histories have diverged, a three-way merge compares both sides and their common ancestor, normally producing a commit with two parents.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "branches": "A branch name points to a commit. Adding a commit moves the current branch forward while other branches can stay where they are.",
+        "HEAD": "This name usually points to the branch you are working on. Switching from a feature to an urgent fix changes what HEAD refers to.",
+        "merge": "Git brings two lines of work together. Sometimes advancing a branch is enough, while diverging histories may need a new commit with two parents.",
+        "conflict": "If both sides changed the same passage in incompatible ways, Git needs a person to decide how the combined text should read.",
+        "rebase": "Git reapplies the changes on a different starting point. The resulting commits have a new history, which matters to colleagues using the old one."
+      }
     },
     {
       "chapterTitle": "4. A place to exchange work",
@@ -118,7 +144,14 @@
       ],
       "aiNarrative": "A local repository is useful for one person; a team also needs a place to exchange commits. The authors explain bare repositories, local paths, SSH and HTTP, and introduce self-hosted services. Each choice brings different access, maintenance and network considerations.\n\nA shared repository is often bare: it holds Git history and references without an ordinary working directory for editing. Distinguishing that exchange point from each developer’s working repository makes the server’s role easier to see. The shared repository typically needs to receive and serve history, while developers edit in their own working trees, so the server does not need one for that role.\n\nKeep the principle separate from old configuration examples. The unauthenticated, unencrypted Git protocol is not a ready-made secure deployment. For a real service, choose suitable encryption, authentication and authorization, and consult current documentation.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bare repository": "The server can hold commits and branch names for the team to exchange while each developer edits files in a separate working tree.",
+        "SSH": "A team can use this secure connection to reach a remote repository.",
+        "HTTP": "The same protocol family that carries web pages can carry repository data between a team’s development machines and its shared server.",
+        "authentication": "The server checks the identity of the person making the request.",
+        "hosting": "Running a shared service gives the team a place to exchange work and responsibility for access, maintenance and backups."
+      }
     },
     {
       "chapterTitle": "5. Contributing and maintaining",
@@ -140,7 +173,14 @@
       ],
       "aiNarrative": "John and Jessica work in parallel, then discover that the shared history has moved before a push. The lesson is to fetch and understand the other person's work, integrate it with your own, and test the result. Teams can share a repository, rely on an integrator, or use layers of maintainers.\n\nA maintainer can compare a topic branch with the common ancestor to review what it introduces. That focuses attention on the work proposed for integration; after reading the changes, the maintainer can decide how to bring them in.\n\nThe book also follows patches sent by email and the maintainer's work of comparing branches, testing and preparing releases. A patch applying cleanly is only the beginning of review. Some historical mail and authentication examples use unsafe settings and should not be copied.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "workflow": "John and Jessica need a way to exchange updates when both have been working at once. Other teams may put a maintainer in charge.",
+        "patches": "A contributor can send a change by email in a form the maintainer can inspect and apply to a local copy.",
+        "review": "Comparing a topic branch with its common ancestor lets a maintainer see what the proposed change introduces and ask which problem it solves.",
+        "integration": "John’s and Jessica’s changes may work separately. Bringing them together includes checking that the combined version still behaves as expected.",
+        "release": "The maintainer selects a tested point in the project’s history and prepares that version for people outside the development team."
+      }
     },
     {
       "chapterTitle": "6. Collaboration on GitHub",
@@ -162,7 +202,14 @@
       ],
       "aiNarrative": "A small blinking-light example follows a contributor who forks a project, opens a pull request, receives a comment on a specific change and updates the branch. The request is a place for an evolving conversation, not simply a frozen patch.\n\nAfter a contributor forks a project, the original can keep moving. The book introduces upstream to distinguish the original repository from the contributor’s copy. Before starting new work, check that relationship so you know which history your changes build on.\n\nOrganizations, teams, notifications, project instructions and automation support larger collaborations. Git is the version-control system; GitHub provides hosting and collaboration around it. Screens and authentication methods change, so treat the old screenshots as illustrations of a workflow, not a current set of instructions.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "fork": "The contributor gets a copy under a separate account. Work on the original project can continue while the blinking-light example takes shape.",
+        "pull request": "The request opens a conversation about a branch. A contributor can revise the proposal as the maintainers respond.",
+        "review": "A comment beside a particular line of code gives the contributor a place to explain a choice or change it in the next update.",
+        "organization": "A shared account can group related projects and let different teams take responsibility for different repositories.",
+        "automation": "Each update to the proposed branch can start the same checks again, giving reviewers a fresh result for the latest code."
+      }
     },
     {
       "chapterTitle": "7. A bigger toolbox",
@@ -182,9 +229,16 @@
         "For commit-form reset with HEAD on a branch, soft moves the branch, mixed also updates the index, and hard additionally updates the working tree.",
         "A path-form reset does not move HEAD; hard can overwrite working-tree changes."
       ],
-      "aiNarrative": "This chapter opens a crowded toolbox: selecting revisions, staging individual hunks, setting work aside, searching history and rearranging commits. For reset, picture three distinct places: HEAD, the index and the working tree. Soft, mixed and hard affect different combinations; hard can overwrite working-tree changes. HEAD normally refers to the current branch and its commit, the index holds the proposed next snapshot, and the working tree contains files being edited. For a common commit-form reset with HEAD on a branch, soft moves that branch; mixed also updates the index; hard additionally updates the working tree and can overwrite changes. A path-form reset does not move HEAD.\n\nStashing has details worth noticing. A plain stash normally handles changes to tracked files; untracked files need separate consideration. apply keeps the stash entry, while a successful pop removes it. Inspect what is there before choosing how to restore it.\n\nThe authors also explore conflict resolution, reverting merges, rerere, blame, bisect and submodules. Bisect narrows down a regression with repeatable good and bad checks. Blame identifies a last change to a line, but does not by itself establish responsibility for a bug. Check the consequences before cleaning untracked files or rewriting history.",
+      "aiNarrative": "This chapter opens a crowded toolbox: selecting revisions, staging individual hunks, setting work aside, searching history and rearranging commits. For reset, picture three distinct places: HEAD, the index and the working tree. HEAD normally refers to the current branch and its commit, the index holds the proposed next snapshot, and the working tree contains files being edited. For a common commit-form reset with HEAD on a branch, soft moves that branch; mixed also updates the index; hard additionally updates the working tree and can overwrite changes. A path-form reset does not move HEAD.\n\nStashing has details worth noticing. A plain stash normally handles changes to tracked files; untracked files need separate consideration. apply keeps the stash entry, while a successful pop removes it. Inspect what is there before choosing how to restore it.\n\nThe authors also explore conflict resolution, reverting merges, rerere, blame, bisect and submodules. Bisect narrows down a regression with repeatable good and bad checks. Blame identifies a last change to a line, but does not by itself establish responsibility for a bug. Check the consequences before cleaning untracked files or rewriting history.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "revisions": "A branch name can pick out a single point in history. A range narrows attention to the commits between two lines of work.",
+        "partial staging": "A file can contain two unrelated edits. Selecting just the section that fixes a bug leaves the cleanup for a later commit.",
+        "stash": "This temporary record lets someone put unfinished edits aside and return to them later. A plain stash normally covers changes to tracked files.",
+        "reset": "In the commit form on a branch, the mode determines whether moving the branch also updates the proposed snapshot or overwrites working files.",
+        "bisect": "A repeatable check at a point between a working and a broken version narrows the search for the first bad commit."
+      }
     },
     {
       "chapterTitle": "8. Rules for a project",
@@ -206,7 +260,14 @@
       ],
       "aiNarrative": "Configuration adjusts things such as editors and line endings. Attributes can specify path-dependent behavior for differences, filters and merges; a text conversion, for instance, may make some binary formats easier to inspect.\n\nServer hooks run at different moments. Some inspect a batch before updates are accepted, some check each reference, and others notify systems afterward. The right place depends on whether a rule must block an update or merely report it.\n\nHooks run scripts around particular events. A client hook can offer useful feedback, but it is not automatically copied on clone and some checks can be bypassed. Enforce mandatory rules at an appropriate server boundary. The book's sample access-control script is explanatory, not a security-reviewed production system.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "configuration": "A developer may prefer one editor across all projects while a particular repository needs a setting of its own.",
+        "attributes": "Rules attached to file paths let one project treat different kinds of files differently when showing changes or handling line endings.",
+        "filters": "A project can specify a transformation for content moving between the files people edit and the version Git stores.",
+        "hooks": "A script can respond to a repository event. One might check a proposed change, while another sends a notification afterward.",
+        "server checks": "The shared repository can apply one project rule to incoming work from every contributor, regardless of how they set up their own editors."
+      }
     },
     {
       "chapterTitle": "9. Arriving from another system",
@@ -226,9 +287,16 @@
         "The authors discuss working with or migrating from Subversion, Mercurial and Perforce, including the need to map authors and examine branches, tags and commits.",
         "They also show how fast-import describes history."
       ],
-      "aiNarrative": "Git may be a new home for an old project. The authors discuss working with or migrating from Subversion, Mercurial and Perforce, including the need to map authors and examine branches, tags and commits.\n\nOther systems do not necessarily define branches in the same way. Similar names do not guarantee equivalent history after migration. Alongside the current files, sample important branch relationships, tag targets and author mappings.\n\nThey also show how fast-import describes history. A migration is not verified merely because a command finished: compare important revisions, identities and branch relationships. Some bridge tools in the book are historical, so check their present support before relying on them.",
+      "aiNarrative": "Git may be a new home for an old project. The authors discuss working with or migrating from Subversion, Mercurial and Perforce, including the need to map authors and examine branches, tags and commits.\n\nOther systems do not necessarily define branches in the same way. Similar names do not guarantee equivalent history after migration.\n\nThey also show how fast-import describes history. Finishing a migration command is only the beginning of verification. Check the current files and a sample of key revisions, including author mappings, branch relationships and tag targets. Some bridge tools in the book are historical, so check their present support before relying on them.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "migration": "Moving a project includes bringing across the story behind today’s files. Comparing old releases and their authors helps reveal what survived the move.",
+        "Subversion": "A directory in the old central repository may represent a separate line of development that needs a branch in Git.",
+        "Mercurial": "Both tools distribute history among developers, yet their branches can mean different things. The migration needs to preserve the intended relationships.",
+        "Perforce": "The old system groups changes under numbers. A Git history can represent those groups as commits whose contents can be compared with the originals.",
+        "authors": "A short username in the old history needs a matching name and email so readers can still tell who made each contribution."
+      }
     },
     {
       "chapterTitle": "10. Inside the repository",
@@ -250,7 +318,14 @@
       ],
       "aiNarrative": "Inside Git, objects connect to one another. A blob holds content; a tree associates names and modes with objects; a commit points to a tree and records parents and other information. A branch reference points to a commit, from which the corresponding snapshot can be found.\n\nA logical snapshot and its storage on disk are different layers. Git can pack objects and use differences between their contents for compression; that does not change how commits and trees describe a project state.\n\nThe authors also explain packed objects, references, network transfer and ways to find some unreachable objects. The model makes everyday commands less mysterious, but recovery is not guaranteed: garbage collection and changes never committed can make data impossible to retrieve.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "objects": "Git stores file contents, directory listings and commits separately. Following the links among them reconstructs a particular version of the project.",
+        "blob": "A blob holds the contents of a file. Two paths with identical contents can point to the same blob under different names.",
+        "tree": "This directory record connects each name and file mode to another object, such as the contents of a file or a subdirectory.",
+        "commit": "A commit connects a snapshot to its history through a tree and any parent commits, alongside information about who made it and why.",
+        "reference": "A branch name gives readers a familiar starting point. Following it to a commit leads to the snapshot that commit records."
+      }
     },
     {
       "chapterTitle": "Appendix A. Another view of Git",
@@ -272,7 +347,14 @@
       ],
       "aiNarrative": "A branch has split and rejoined, and the terminal log is beginning to feel like a long list of names. A history graph can make the parent links visible at a glance. In the book’s examples, gitk is built for looking backward: choose a commit and inspect what changed. Git GUI has a different job, helping you assemble a commit from changes in your working tree.\n\nThe same Git work can also appear inside an editor, an IDE or a shell prompt. Completion saves typing; a prompt can put the current branch where you can see it. None of these views makes the repository a different kind of object. Before clicking a button, it helps to know whether it stages a change, creates a commit or moves a branch.\n\nThe book presents tools for particular workflows, not a single winner. Their screens and integrations can change. Choose a view that helps with the task in front of you, and keep the underlying operation in mind when you switch tools.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "graphical tools": "A graph in gitk shows where development split and rejoined. Git GUI helps with a different job, assembling the next commit.",
+        "IDE": "An integrated development environment can show changes and prepare commits alongside the files a programmer is already editing.",
+        "terminal": "A command typed at a shell makes the requested operation visible and gives the user a sequence they can repeat later.",
+        "completion": "Typing the first part of a branch name can bring up matching choices, useful when several names begin alike.",
+        "prompts": "A shell can display the current branch and signs of unfinished edits beside the place where the next command will go."
+      }
     },
     {
       "chapterTitle": "Appendix B. Git in your application",
@@ -294,7 +376,14 @@
       ],
       "aiNarrative": "Your application needs to inspect a repository. One option is to start the Git command as a separate process and read what it returns. That makes a familiar tool available quickly, but the program must handle its exit status and output rather than assume every run succeeded.\n\nThe appendix also explores libraries such as libgit2, JGit, go-git and Dulwich. A library can expose repository objects directly to a host language; it also brings an API, dependencies and error-handling choices of its own. The examples make the tradeoff concrete instead of promising one route is always simpler.\n\nTry naming the job before choosing the tool. Does the application need a quick command, or will it manipulate repository data repeatedly? Keep the book’s examples as illustrations, then check the library and security settings in the environment where the code will actually run.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "subprocess": "A program can launch Git as a separate process. It needs to read both the output and the status that says how the run ended.",
+        "libgit2": "This C library exposes repository objects directly to applications, giving them a way to inspect history without interpreting command output.",
+        "JGit": "A Java application can use this implementation to read and write Git repositories inside the same running program.",
+        "go-git": "An application written in Go can use this library’s own functions and error handling when it needs to work repeatedly with a repository.",
+        "Dulwich": "Python programs can use this implementation to work with repository data directly, including the objects behind files and commits."
+      }
     },
     {
       "chapterTitle": "Appendix C. A command index",
@@ -316,7 +405,14 @@
       ],
       "aiNarrative": "You remember that Git can show what changed, but not which command to reach for. The command appendix groups tools by the work you are trying to do: configure a repository, record a snapshot, work with branches, share changes, inspect history or investigate a bug.\n\nThese tools work together. `status` reports the working tree and staging area; `diff` shows changes; `log` lists recorded commits. For a reproducible bug, `bisect` narrows the range of commits, while `blame` identifies the most recent change to a line.\n\nCommands have different consequences: `reset --hard` updates the index and overwrites the working tree, while path-based `checkout` can overwrite files. A line’s most recent editor is not necessarily responsible for a bug. A commit-form `reset --hard` also moves the current branch when HEAD points to it; a path-form reset does not move HEAD.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "command reference": "The index groups commands by the job at hand. Looking up how to inspect changes leads to different tools from looking up recorded history.",
+        "configuration": "These entries help trace where a choice such as the author’s email came from and which projects it affects.",
+        "snapshots": "One operation selects material for the next snapshot. Another records it, and a status report can show what still awaits a decision.",
+        "branches": "Creating a name for a line of work, switching to it and bringing it back into another branch are three distinct jobs.",
+        "collaboration": "Fetching brings news of other people’s commits into a local repository. Pushing offers local updates to a repository the team shares."
+      }
     }
   ]
 }

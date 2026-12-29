@@ -33,7 +33,14 @@
       ],
       "aiNarrative": "In fifth grade Robert Nystrom and his friends got the run of a spare classroom with a couple of battered TRS-80s. A teacher brought in a stack of BASIC listings. Both cassette drives were broken. To run a program again you had to type it all over again. The short ones were popular.\n\nThe one they couldn’t resist ran to several dense pages. Tunnels and Trolls sounded like a game. They never got it to run. Years later, working in games, Nystrom found that even a running program could be quite a puzzle to change with a team.\n\nA command object, for example, can make controls easier to remap, but undo needs enough state to restore the previous position. The pared-down, old-fashioned C++ leaves the relationships between objects in view. How much of the idea would you keep in your favorite language?",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "design patterns": "A name like Command gives a team a familiar way to discuss separating a button press from what the character does.",
+        "game development": "Typing a listing all over again taught Nystrom early how expensive it can be to give a game one more try.",
+        "architecture": "Count the places a programmer must visit to change one move. The answer reveals how much of the game is tied together.",
+        "iteration": "Trying a move, playing it and adjusting it again is part of finding out what feels right to a player.",
+        "C++": "Nystrom keeps the sample code plain enough for readers of other languages to follow the relationships among objects."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Architecture, Performance, and Games",
@@ -55,7 +62,14 @@
       ],
       "aiNarrative": "Today’s change takes one line. It takes all morning to find it. Nystrom draws a circle around a programmer’s day. Pick up a problem, read the code, make the change, tidy up. The next person will be coming round to the reading part soon enough.\n\nBreak a dependency and that person might get to skip a file. Put three new layers in the way and they may spend the time finding their bearings instead. Count how often the game itself has to take that detour in a frame, too.\n\nThen there’s the rough prototype. Throw it away tomorrow and you can afford a few shortcuts to let people try it tonight. Just imagine the sinking feeling when everybody loves it and someone suggests shipping this very version.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "decoupling": "A useful break between two parts of a game can spare the next programmer a whole file of reading.",
+        "abstraction": "A simple interface can hide several implementations. Extra layers can also turn the search for one line into a morning’s work.",
+        "prototype": "The rough version lets people play tonight. Its shortcuts become a problem when the team decides to ship that version.",
+        "performance": "An extra step that costs little once may run thousands of times while the game draws a single frame.",
+        "maintainability": "A one-line fix that takes hours to locate is expensive for everyone who will have to work on the game again."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Command",
@@ -77,7 +91,14 @@
       ],
       "aiNarrative": "Press X and the character jumps. One line stands between a finger and a pair of feet. A player wants Y instead. Nystrom slips a jump command in between. Now the button can change without touching the jump. Soon even the choice of who jumps can wait.\n\nA command can accept the actor that will carry it out. Player input and enemy AI can both produce actions for different characters. A level editor can remember a unit’s previous position inside a move command, then restore it on undo. A sequence of commands supports undo and redo history.\n\nSave the commands with their times and a replay seems within reach. On the second run a monster turns the other way. Check where the random sequence picked up, then compare the clocks. Two identical input logs can still tell different stories.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "command": "Nystrom turns a jump into an object the game can hand to a character, save or assign to another button.",
+        "input mapping": "A player can move the jump from X to Y without changing how the character gets off the ground.",
+        "actor": "A command can wait to learn who will carry it out. A player or the game’s AI can supply the action.",
+        "undo": "A move in the level editor remembers where the unit stood before it moved, so one click can put it back.",
+        "replay": "The game can play recorded commands again at their original times. A different random choice can still send a monster another way."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Flyweight",
@@ -99,7 +120,14 @@
       ],
       "aiNarrative": "A forest may contain thousands of trees. Copying the same mesh and bark textures into every tree wastes space. The author extracts a shared model and keeps each tree’s position, scale and color with its own instance.\n\nTerrain can be shared too: many grass tiles refer to one grass object holding texture and movement cost. To make one tile muddy, point that tile to a mud object. Editing the shared grass object instead affects every tile that refers to it, which is why shared state is often kept immutable.\n\nSharing saves memory, but the extra indirection can affect cache behavior and processing speed. Measure both memory use and frame time in the actual game; trees next to each other on the map need not be adjacent in memory.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "flyweight": "Thousands of trees can share one detailed model while each keeps its own place in the forest.",
+        "shared state": "Every grass tile refers to the same description. Changing its movement cost changes the cost for all those tiles.",
+        "instance state": "Each tree keeps its own position, size and colour, so a shared model can still produce a varied forest.",
+        "textures": "The image of bark that covers a trunk can take up memory just once, however many trunks appear on screen.",
+        "terrain": "To make one patch muddy, the game can give that tile the mud description and leave the shared grass alone."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Observer",
@@ -121,7 +149,14 @@
       ],
       "aiNarrative": "When a character falls from a bridge, the physics system can announce that a fall began. An achievement system listens and decides whether the falling character was the hero on a bridge. Changing achievement rules no longer requires putting those rules inside the physics calculation.\n\nThe moment it sends the news, physics stops. In this example it calls each listener in turn and waits for the last to finish. Removing a listener during its callback can invalidate traversal or skip another listener, so changes to the list and object lifetimes need explicit handling.\n\nOne listener has long since vanished from the player’s screen. The character still has a reference to the old window. Next time somebody falls it gets the news all over again, and the window may still be tying up memory.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "observer": "The achievement system listens for falls and decides for itself whether the hero earned anything by falling from this bridge.",
+        "notification": "Physics announces that a character has started falling. Each listener decides what that news means for its own work.",
+        "subscription": "A window that signs up to hear about falls may keep getting the news long after it disappears from view.",
+        "synchronous callback": "Physics calls the listeners in turn. A slow listener can hold up everybody else, including the system that reported the fall.",
+        "unregistration": "Removing a listener stops future notices. Doing it halfway through a round of calls can accidentally cost another listener its turn."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Prototype",
@@ -143,7 +178,14 @@
       ],
       "aiNarrative": "A monster spawner can keep a prototype ghost and clone it when it needs another. One spawner class can then produce different kinds and initial states by receiving different prototypes.\n\nNow copy a demon. Polish one pitchfork and see if the other one shines. A shallow copy might have given both demons the same address. Should the game have one pitchfork or two? Nystrom gives factory functions and templates a fair hearing here, too.\n\nA goblin wizard has an answer ready if you ask what spells it knows. Ask about an attribute it lacks and it can consult the ordinary goblin. Edit the original later and you’ll see the difference between looking it up on demand and taking a full copy at birth.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "cloning": "A spawner keeps an example ghost and makes copies of it. A different prototype lets the same spawner produce different monsters.",
+        "deep copy": "If each demon needs a pitchfork of its own, copying the demon must also produce a second pitchfork.",
+        "shallow copy": "Both copies may still point to the same pitchfork. Polish one demon’s weapon and the other demon sees it shine.",
+        "delegation": "A goblin wizard knows its own spells and can turn to an ordinary goblin for an attribute it lacks.",
+        "data reuse": "The wizard’s description can concentrate on spells. Looking up common traits as needed lets later changes to the ordinary goblin show through."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Singleton",
@@ -165,7 +207,14 @@
       ],
       "aiNarrative": "One log today. Anybody with something to say knows exactly where to go. Tomorrow the audio, interface and networking teams each want a log. Before you can open two more files, you have to find every place in the program that assumed there could only ever be one.\n\nTwo decisions slipped in together. Make just one logger. Let everyone get at it from anywhere. Could you keep the first and relax the second? Pass the logger to the few people who need it and their parameter lists tell you who they are. A locator could also limit the search to a smaller scope.\n\nSound adds a wrinkle. Save setup for the first request and the player may spend that time waiting for the opening note. Even if setup runs safely once, threads using the service later still have to coordinate.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "singleton": "One logger serves the whole game until three teams want separate files. The assumption that only one can exist now matters.",
+        "global state": "When any object can reach the logger, finding all the code that depends on it can take a long search.",
+        "initialization": "Waiting until the first sound request to set up audio makes the player wait for that first note.",
+        "dependency injection": "Handing the logger directly to its users makes the list of objects that need it visible in their parameters.",
+        "scope": "The team can keep one logger while limiting which parts of the game are allowed to reach it."
+      }
     },
     {
       "chapterTitle": "Chapter 8: State",
@@ -187,7 +236,14 @@
       ],
       "aiNarrative": "There she is, standing bolt upright on thin air. When all the heroine could do was jump, one flag seemed plenty. Now she can duck and dive. Every fix for one peculiar pose seems to leave another impossible combination of switches. Nystrom clears some room for a pen and paper.\n\nThe author draws transitions among standing, jumping, ducking and diving, then implements them with an enum or state objects. Entry actions give each state one place to choose its image. A charge timer used only while ducking can live with that state.\n\nMovement and equipment can use separate state machines to avoid duplicating every combination, though interactions still need coordination. A stack can remember a previous state while a short firing action runs.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "finite state machine": "Standing, jumping, ducking and diving become distinct choices, leaving less room for a heroine who stands upright in midair.",
+        "transition": "A jump request can take the heroine from standing to jumping. What it does depends on her current state.",
+        "entry action": "Choosing the right picture when ducking begins puts that decision in one place, however the heroine got there.",
+        "concurrent states": "Tracking movement and equipment separately avoids inventing a new state for every possible pairing of a pose and a weapon.",
+        "state stack": "A brief firing action can sit on top of the previous state. When it ends, the game remembers where to resume."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Double Buffer",
@@ -209,7 +265,14 @@
       ],
       "aiNarrative": "Imagine one stage showing the current scene while a second stage is prepared in the dark. When the second scene is ready, the lights switch. Double buffering uses a similar arrangement: readers see the current state while writers prepare the next one.\n\nHarry slaps Baldy. Baldy, once slapped, passes it on to Chump. If each comedian reads the latest reaction as soon as it’s their turn, the slap can go a long way in a single frame. Reverse the order and the comic timing changes. Let everyone read the previous frame and save reactions for the next. Now it travels one step per frame.\n\nA second stage takes room. Switching the lights takes timing. If a thread starts moving the scenery while the display is still reading the frame, the audience can still catch half the old act. Swapping pointers alone won’t settle when it’s safe.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "current buffer": "Like the stage under the lights, this buffer holds a finished scene for the audience to see.",
+        "next buffer": "A second stage in the dark gives the game a place to work while the previous picture stays on display.",
+        "swap": "Once the new scene is ready, the two stages trade roles. The timing matters as much as the switch itself.",
+        "tearing": "If the screen changes halfway through a refresh, a moving object may appear split across two positions.",
+        "update order": "If each comedian reacts to the previous frame, a slap travels one step per frame whichever actor gets a turn first."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Game Loop",
@@ -231,7 +294,14 @@
       ],
       "aiNarrative": "When the player puts the controller down, a monster does not politely stop and wait. A game loop keeps processing input, advancing the world and drawing it. It also has to keep game time from speeding up simply because the computer is faster.\n\nA fast computer can wait after each fixed step. What can a slow one do? Bank the elapsed time, take as many little steps as it covers, then draw once. If each step takes longer than the time it buys back, the debt keeps growing. One big variable step risks upsetting the physics.\n\nA render may fall between updates. The game can interpolate between known states or, as in the book’s example, estimate forward from the current state. An estimate can be wrong when a collision occurs. Fixed steps help consistency but do not guarantee identical simulations by themselves.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "game loop": "The game keeps checking input, advancing the world and drawing the result. A monster can approach even with the controller untouched.",
+        "fixed timestep": "Every update advances the world by the same slice of game time, even when several updates fall between two pictures.",
+        "variable timestep": "Basing the next step on the time the last frame took can give the physics an unusually large jump after a delay.",
+        "accumulated time": "Elapsed time collects like credit. Each complete simulation step spends some of it, leaving the remainder for the next frame.",
+        "rendering": "The picture may fall between updates. Estimating where an object will be can put it beyond a collision the game hasn’t calculated yet."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Update Method",
@@ -253,7 +323,14 @@
       ],
       "aiNarrative": "The heroine walks into a crypt, pockets the treasure and leaves. Nobody even tries to stop her. Fine, give the door a skeleton to patrol it. Put that patrol in an endless loop and the lightning statue next door will never get a turn. The skeleton has to take one step and give the game back.\n\nOnce behavior is sliced this way, the object must remember state such as which direction it is patrolling. The objects appear to act together, but their code may run in sequence. A later update can see a change that an earlier one just made.\n\nNow let one actor leave. The next name slides into the empty place just as the finger running down the list moves on. Who missed a turn? Mark departures in pencil and clean up after the roll call and you can avoid that skip.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "per-frame update": "The skeleton takes one step on patrol and gives the lightning statue a turn. Both seem to act together.",
+        "object collection": "A list of active objects lets the game visit the skeleton, the statue and everyone else due for a turn.",
+        "behavior state": "The skeleton must remember which way it was walking so the next call can continue the patrol.",
+        "ordering": "An actor taking a later turn may see the result of a move made earlier in the same frame.",
+        "deferred removal": "Marking departures and removing them after the round keeps the next name from sliding past the game’s place in the list."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Bytecode",
@@ -275,7 +352,14 @@
       ],
       "aiNarrative": "Would the spell feel right if it healed just a little more? A designer has to wait for a programmer, a build and a return trip through the game to the same fight to find out. For a quicker second try Nystrom puts a tiny virtual machine inside the game and gives it a spell written in instructions it can read.\n\nThe example uses a stack to pass values. It pushes a character identifier and health amount, then executes an instruction that sets health. More instructions can read attributes and combine them. An editor or compiler is still needed to turn a human-friendly rule into that instruction stream.\n\nA language also needs debugging and error handling. The sample VM is for teaching. Running untrusted data requires real checks on instructions, stack bounds, resource use and the host operations exposed to it.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bytecode": "A spell becomes a sequence of small instructions that the game can read, making another trial easier for the designer.",
+        "virtual machine": "A small interpreter inside the game reads the spell and carries out its instructions one by one.",
+        "instruction": "Setting a character’s health is one basic operation. A more elaborate spell can combine several such operations.",
+        "stack": "The spell leaves a character identifier and a health value here. The last value put down is the first taken back.",
+        "authoring tool": "An editor lets a designer adjust how much a spell heals and turns the change into instructions the game understands."
+      }
     },
     {
       "chapterTitle": "Chapter 13: Subclass Sandbox",
@@ -297,7 +381,14 @@
       ],
       "aiNarrative": "A new power sends the hero skyward in a puff of dust with a sound to match. Imagine every power talking to the audio system on its own. How many flying, leaping characters would you have to track down to rename a sound call?\n\nThe author provides operations in a base class. Each power combines them in its own activation method. Shared behavior has one place to live, but the base class can grow into a difficult dependency of its own.\n\nWho gives the base class its audio service? Hand it over in the constructor, connect it later or ask a locator. With a second setup stage, somebody might try the power before it’s ready. The sandbox here is a division of labor among trusted classes.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "base class": "Several powers draw on the same basic moves and sounds. Their common class gives those operations a single home.",
+        "subclass": "One power combines an upward leap with a puff of dust and a sound, choosing how the shared operations fit together.",
+        "protected methods": "The class defining the powers offers these operations to its descendants while keeping them out of the general public interface.",
+        "dependency": "Giving all powers a common sound operation still leaves the base class needing access to the audio system.",
+        "initialization": "If audio is connected in a separate setup step, the hero might try to use a power before its sound is ready."
+      }
     },
     {
       "chapterTitle": "Chapter 14: Type Object",
@@ -319,7 +410,14 @@
       ],
       "aiNarrative": "A designer only wants to change a troll’s health from 48 to 52, yet an engineer must edit a class and rebuild. The author makes a breed into an object. A monster keeps its current health and refers to the breed for starting health and attack text.\n\nNew breeds can then come from data. A troll archer can reuse common troll attributes. The program takes on responsibility for keeping breed objects alive and making sure every monster refers to a valid one.\n\nThe example uses zero to mean borrowing the parent’s value, so it cannot also express an explicit zero override. If the parent changes later, a child that copied the value when it was created and one that looks it up afresh may now give you different answers.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "type object": "The description of a troll becomes an object designers can edit, so changing starting health needn’t mean rebuilding the game.",
+        "breed": "A monster looks to its breed for starting health and attack text, while keeping track of its own injuries.",
+        "shared attributes": "One change from 48 to 52 can give every new troll more health without storing another description for each one.",
+        "factory": "A breed can produce a monster with the right starting values and a lasting link to the description it came from.",
+        "data inheritance": "A troll archer can borrow traits from an ordinary troll. When it looks them up determines whether later changes reach it."
+      }
     },
     {
       "chapterTitle": "Chapter 15: Component",
@@ -341,7 +439,14 @@
       ],
       "aiNarrative": "Bjørn the baker needs controller input, collision and animation. Put all of them in one enormous class and even a small change can run into another team’s work. Components separate those responsibilities into parts that can be combined.\n\nA decoration can use a graphics component, an invisible zone a collision component, and a box both. The author swaps player input for automated demo input while leaving physics and rendering in place.\n\nSend Bjørn toward a wall. Input changes his speed and physics stops him. Let graphics read too early and his nose might be through the plaster. Shared positions, direct calls and messages all need an order of events. On separate threads the parts still need a way to coordinate.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "component": "Bjørn’s controls, collisions and animation each have a separate part, so a change to one needn’t disturb the other teams.",
+        "composition": "A decoration needs graphics, an invisible zone needs collisions and a box can use both. The same parts serve different objects.",
+        "input": "Replacing player controls with recorded or automatic actions lets the game demonstrate Bjørn’s moves while keeping his physics and appearance.",
+        "physics": "The controls send Bjørn towards a wall. The collision calculation is what actually brings him to a stop.",
+        "communication": "Graphics needs the position after physics has checked the wall. Reading it too early puts the baker’s nose through the plaster."
+      }
     },
     {
       "chapterTitle": "Chapter 16: Event Queue",
@@ -363,7 +468,14 @@
       ],
       "aiNarrative": "Two enemies take damage in the same frame and request the same cry. Playing both immediately can make the result jarringly loud. The author queues sound requests so the audio system can handle them later and combine duplicates.\n\nMoving a whole row of messages to take one off the front would be a chore. The book wraps both ends around the array, leaving one slot empty to tell full from empty. Now consider news of an enemy’s death. By the time someone asks where it happened, there may be nobody left to ask. Save the position when you send the news.\n\nA design must decide what happens when the queue fills, how threads coordinate and whether an item goes to every listener or one worker. The sample queue itself is not thread-safe.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "event queue": "Sound requests wait together until the audio system can look at what happened across the whole frame.",
+        "ring buffer": "The ends of the queue wrap around the array. One unused slot lets this example distinguish a full queue from an empty one.",
+        "deferred processing": "An enemy can request a cry and carry on. The audio system decides when to play the sound.",
+        "aggregation": "Two enemies hurt at once can request the same cry. Combining those requests saves the player a sudden blast of volume.",
+        "lifetime": "The defeated enemy may be gone by the time anyone reads the message. Recording the position preserves where the death occurred."
+      }
     },
     {
       "chapterTitle": "Chapter 17: Service Locator",
@@ -385,7 +497,14 @@
       ],
       "aiNarrative": "Mute the game. Can you still find out if pressing a menu button asked for a sound? Nystrom has the menu ask a locator for the audio interface. Registration decides who answers. Physics and AI can use the same arrangement.\n\nRegister a provider that does nothing. Now wrap it in another that logs every request. Even in silence you can count the calls from the menu. The catch comes on the day you meant to hear something and forgot to register a real player.\n\nA locator can still be a global entry point, so dependencies are less visible than constructor parameters. Registration order, provider lifetime and replacement need rules. When global access is unnecessary, passing the dependency directly can be easier to follow.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "service interface": "The menu needs to know how to request a sound. The same request works with a real player or a silent substitute.",
+        "provider": "Whichever audio object the locator supplies takes responsibility for the menu’s request, even if its job is to stay silent.",
+        "registration": "Registering an audio object tells the locator who should answer when another part of the game asks for sound.",
+        "null object": "A silent substitute can accept every request. That convenience can also conceal a missing audio player when the team expects sound.",
+        "decorator": "A wrapper records each request before passing it along. Even a muted game can reveal how often a menu asks for sound."
+      }
     },
     {
       "chapterTitle": "Chapter 18: Data Locality",
@@ -407,7 +526,14 @@
       ],
       "aiNarrative": "You can get through a box a minute. Trouble is, the warehouse is in another building. Every box means another wait for the forklift, and the next box is often sitting beside the one you just ordered. Why not bring the whole pallet? A processor often brings neighboring data into cache. It pays off if you need the next box.\n\nFollowing pointers to scattered components can produce an unfriendly access pattern. Contiguous arrays, packing active particles and separating rarely used loot data from per-frame state are options worth measuring.\n\nThese changes have costs. Moving objects in an array can invalidate pointers. Multiple threads writing nearby data can encounter false sharing. The book’s reported speedup belongs to one experiment, so measure the target workload and hardware.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "cache line": "A processor brings in nearby data together, like a forklift fetching a whole pallet for someone who asked for one box.",
+        "contiguous array": "Putting active particles side by side can make the next particle available before the game even asks for it.",
+        "data layout": "Components may be close on screen yet scattered in memory. Their arrangement affects how often the processor has to wait.",
+        "hot/cold splitting": "Keeping rarely needed loot information apart leaves more room together for the values the game reads every frame.",
+        "profiling": "Timing the actual game on its intended hardware tells the team whether rearranging the data paid for the extra work."
+      }
     },
     {
       "chapterTitle": "Chapter 19: Dirty Flag",
@@ -429,7 +555,14 @@
       ],
       "aiNarrative": "A ship rolls. The crow’s nest moves with it. The pirate in the nest shifts a shoulder and the parrot moves too. You’ve just finished working out the bird’s position when the pirate stirs again. How many of those answers will you actually use to draw this frame?\n\nA dirty flag records that the cached result is out of date. The renderer recalculates after the changes, while unchanged nodes reuse their cached transforms. An unsaved-changes indicator similarly tells a user that memory and disk no longer match.\n\nEvery relevant write must mark the result dirty. Deferring computation can create a pause just when the result is needed. Deferring a save can lose changes after a crash, so choose the processing time to fit the task.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "dirty flag": "When the ship rolls, a mark warns the game that the parrot’s saved position may be out of date.",
+        "cache invalidation": "Even if the bird sits still, a shift of the pirate’s shoulder can make the old position wrong.",
+        "scene graph": "The parrot sits on a pirate in a crow’s nest on a ship. Movement passes down that chain of relationships.",
+        "deferred computation": "The pirate may move several times before the next picture. Waiting until drawing time can spare the game several unused calculations.",
+        "synchronization": "A document’s unsaved mark records a difference between memory and disk. Every edit must keep that warning accurate."
+      }
     },
     {
       "chapterTitle": "Chapter 20: Object Pool",
@@ -451,7 +584,14 @@
       ],
       "aiNarrative": "The last shower of sparks has gone out. The next spell needs places for hundreds more particles. Keep the vacated slots and hand them out again. That can save repeated trips to the allocator and reduce fragmentation. The last tenant may have left a few things behind.\n\nCapacity needs a policy. A full particle pool might discard a small new effect, replace an existing object or grow. An important gameplay object may require reserved capacity. A free list can find a slot quickly but adds implementation detail.\n\nReuse does not erase old state automatically. A stale reference can point to a slot now serving a different particle. In a garbage-collected system, references left in idle pooled objects can also keep other objects alive.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "object pool": "The next shower of sparks can use the slots left by the last one, saving repeated requests for fresh memory.",
+        "particles": "Hundreds of sparks can spring up for a single spell and vanish almost together, leaving their places free for reuse.",
+        "free list": "Vacant slots point to one another so the next spark can find a home without a search through every occupied place.",
+        "fragmentation": "Repeated requests and releases can leave many small gaps in memory, with no single gap large enough for the next object.",
+        "reset": "The slot may still contain the last spark’s properties or references. Reuse alone won’t clear them away."
+      }
     },
     {
       "chapterTitle": "Chapter 21: Spatial Partition",
@@ -473,7 +613,14 @@
       ],
       "aiNarrative": "Draw a line on paper and put a character on either side, almost nose to nose. A grid ought to save work. With hundreds of characters, even counting all the pairs takes a while. Yet if each searches only its own square, these two can’t see each other.\n\nLook next door as well. For a symmetric test each pair counts once, so you can agree on a few directions to check. If the search reaches farther than one cell, look farther afield. Every time a character steps over the line, update the address in the index.\n\nA grid is simple but can still degenerate into many comparisons when units cluster. Hierarchical structures such as quadtrees adapt to some distributions, but bring subdivision and update costs. Start with object counts, positions and query needs.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "spatial index": "A record of who stands where lets a character look for nearby companions without comparing every pair on the map.",
+        "grid": "Each square keeps track of its occupants. A character crossing the line needs a new address in the index.",
+        "neighbor cells": "Two characters can stand nose to nose across a boundary. A search confined to one square misses that pair.",
+        "quadtree": "A crowded square can split into four smaller squares, with further divisions where the crowd is still dense.",
+        "range query": "The grid supplies likely neighbours. A distance check settles which of them actually lie within reach."
+      }
     }
   ]
 }

@@ -33,7 +33,14 @@
         "How could you tell whether a missing library function dates the book or your compiler setup?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "city tour": "A first afternoon in a new city can reveal where the station is and which neighbourhood deserves a second visit. Stroustrup offers programmers that orientation.",
+        "C++11": "The language and library of this edition travel together. Following Vector from chapter to chapter shows how much work a standard container already does.",
+        "prior experience": "Stroustrup assumes readers have written programs in another language. That lets him move quickly from syntax to questions about design.",
+        "edition": "This first tour reflects the tools of 2013. A reader comparing examples with a later compiler has to ask which standard each uses.",
+        "standard library": "The evolving Vector example brings usually invisible work into view. A library container manages its elements and takes care of releasing their storage."
+      }
     },
     {
       "chapterTitle": "Chapter 1: The Basics",
@@ -55,7 +62,14 @@
         "At the final zero character of a C string, which is zero, the pointer or the character?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "compiling and linking": "The compiler can translate each source file separately. Linking brings the pieces together so a call in one file reaches a definition in another.",
+        "initialization": "Braces give the compiler a chance to reject narrowing conversions, such as squeezing a fractional value into an integer when an object is created.",
+        "references": "In the loop, changing a copy leaves the array alone. A writable reference gives the loop a way to change the element itself.",
+        "lifetime": "A second name for an object gives no extra time to use it. A reference depends on the original object remaining alive.",
+        "string terminator": "The zero character marks the end of a C string. The pointer reaching that character can still hold a perfectly ordinary address."
+      }
     },
     {
       "chapterTitle": "Chapter 2: User-Defined Types",
@@ -77,7 +91,14 @@
         "If you copy this early Vector, who will eventually free the array?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "struct": "The first Vector groups a length and a pointer under one type name, so code can pass those related pieces together.",
+        "class interface": "A caller can construct a Vector and ask for one element by index while leaving all knowledge of the storage inside the class.",
+        "union": "Several possible members occupy the same space. Code using a union needs to keep track of which member currently holds a value.",
+        "enumeration": "Giving traffic signals and colours separate scoped names helps keep a red in one collection distinct from a red in the other.",
+        "constructor": "A new Vector needs a sensible length and a place for its elements. The constructor establishes that starting state for each object."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Modularity",
@@ -99,7 +120,14 @@
         "Could a `static_assert` check an index supplied while the program is running?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "declarations": "A caller can learn a function’s name, parameters and result from a header. The body that carries out the work may live elsewhere.",
+        "namespaces": "Two libraries may choose the same short name. Putting each in a named scope gives callers a way to distinguish them.",
+        "invariants": "Vector must keep a nonnegative size throughout its ordinary use. A particular index being in range concerns just that individual access.",
+        "exceptions": "Vector can recognise an index outside its bounds. An exception lets a caller several steps away decide how to respond.",
+        "static assertions": "A condition the compiler already knows can be checked while building the program, before anyone has a chance to run it."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Classes",
@@ -121,7 +149,14 @@
         "Does a function that only draws a shape need to take responsibility for destroying it?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "RAII": "Vector acquires its array at construction and releases it at destruction. A fully constructed local object gets that cleanup even during stack unwinding.",
+        "copy and move": "A copy can have an array of its own. A move lets the new Vector take over storage the old one already acquired.",
+        "virtual functions": "A caller can ask a shape to draw itself through a common interface. The actual kind of shape determines which implementation answers.",
+        "exclusive ownership": "Several callers may use a resource while one object remains responsible for releasing it. A unique_ptr expresses that arrangement directly.",
+        "polymorphism": "A single operation on the abstract Container interface can work with several kinds of container, each supplying its own implementation."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Templates",
@@ -143,7 +178,14 @@
         "If a lambda runs after the enclosing function returns, what becomes of a local variable captured by reference?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "templates": "Turning Vector’s element type into a parameter lets the same definition describe containers of characters, strings or numbers.",
+        "generic algorithms": "A summing function can work across different containers as long as their elements support the operations its loop performs.",
+        "lambda capture": "A lambda can take its own copy of a local value or refer to the original. A reference leaves the original lifetime unchanged.",
+        "concepts": "This edition describes many requirements on template arguments in words. The language gained a way to state such requirements directly in C++20.",
+        "variadic templates": "A parameter pack gives one template room for a varying number of arguments, which can even have different types."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Library Overview",
@@ -165,7 +207,14 @@
         "How far could you get with the standard library before needing a database interface for the phone book?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "headers": "Including the vector header makes declarations for that container available. A printed fragment may leave out this step to focus on one line.",
+        "std namespace": "The standard library gathers most names here. The prefix in std::vector tells the reader exactly which family of names to search.",
+        "containers": "One object holds the lines of text. Iterators give a sorting operation positions through which it can reach those lines.",
+        "library choice": "Reading and sorting lines needs little beyond the standard library. A graphical interface raises further questions about platform support and maintenance.",
+        "qualified names": "Writing std::vector identifies a particular name. The program still needs the header that tells the compiler what that name denotes."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Strings and Regular Expressions",
@@ -187,7 +236,14 @@
         "Can your pattern succeed on an empty input without consuming a character?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "string": "A string manages its characters as pieces are joined or replaced. How an implementation stores short texts can vary.",
+        "raw literal": "A raw string keeps the backslashes of a regular expression visible as written. The pattern language still gives those characters their meaning.",
+        "regex_match": "A correct pattern surrounded by extra text can fail this test because the match must cover the whole input.",
+        "regex_search": "Here the same surrounding text can stay in place. One matching stretch anywhere in the input is enough for success.",
+        "capture groups": "Parentheses let a program save just the interesting portion of a larger match and inspect it separately afterward."
+      }
     },
     {
       "chapterTitle": "Chapter 8: I/O Streams",
@@ -209,7 +265,14 @@
         "Suppose the name parses but the number doesn’t. How will the caller know the entry is incomplete?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "streams": "An output stream renders values as characters. An input stream reads characters back according to the type the caller expects.",
+        "stream state": "A final valid entry may end with the file. The result of the read tells us more than the end flag alone.",
+        "formatting": "A change of number base or precision can affect a later value too, long after the line that selected it.",
+        "files": "A file stream uses the familiar reading and writing operations while adding another possible difficulty, opening the file in the first place.",
+        "phone-book entry": "A custom input operation reads a name and number together. If the record breaks off midway, the caller needs to hear about the failure."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Containers",
@@ -231,11 +294,18 @@
         "If a search returns `end()`, what element would a single-element `erase` be deleting?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "vector": "Ordinary entries sit side by side, so the program can go straight to an index. Stroustrup starts here for most sequences.",
+        "list": "Each node links to its neighbours. Inserting a phone entry at a known position is straightforward, though finding the position can take a walk.",
+        "map": "The phone book keeps names in order. Looking up an absent name with a subscript can create a surprise entry with number zero.",
+        "iterator invalidation": "An insertion can leave an old position unusable. The particular container and the change being made determine whether that position survives.",
+        "unordered_map": "Hashing supports lookup by key without promising to visit the keys in sorted order."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Algorithms",
-      "aiNarrative": "The first and last records are identical. A scan comparing neighbors could keep both. Stroustrup sorts the entries, then copies one record from each run of duplicates. The algorithm takes a pair of iterators delimiting `[begin, end)`. It starts at `begin` and stops as soon as it reaches `end`.\n\nWhere does the first result go? Even after reserving storage, an empty destination `vector` has no element at `begin()`. With a back inserter, each assignment appends a new element.\n\nA predicate tells `find_if` what to look for. Other searches depend on ordering, and sorting itself requires suitable iterators. The ranges interfaces came later, in C++20. In this edition, a pair of iterators identifies the range passed to an algorithm.",
+      "aiNarrative": "The first and last records are identical. A scan comparing neighbors could keep both. Stroustrup sorts the entries, then copies one record from each run of duplicates. The algorithm takes a pair of iterators delimiting `[begin, end)`. It starts at `begin` and stops as soon as it reaches `end`.\n\nWhere does the first result go? Even after reserving storage, an empty destination `vector` has no element at `begin()`. With a back inserter, each assignment appends a new element.\n\nA predicate tells `find_if` what to look for. Other searches depend on ordering, and sorting itself requires suitable iterators. The ranges interfaces came later, in C++20.",
       "keySentences": [
         "When the two ends of `[begin, end)` coincide, the range is empty.",
         "Sorting must bring equivalent records together for adjacent deduplication to catch them all.",
@@ -253,7 +323,14 @@
         "An empty `vector` has reserved storage. Does its `begin()` point to an element you can assign to?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "half-open range": "The first position belongs to the range and the stopping position lies just beyond it. If they coincide, there is nothing to visit.",
+        "iterators": "A pair of positions tells an algorithm where to start reading and when to stop, even when the underlying containers differ.",
+        "predicates": "A predicate answers one question about an entry. A search can use that answer to stop at the first suitable record.",
+        "insert iterator": "An empty vector may have spare storage and still contain no entries. A back inserter creates each new entry as the algorithm writes it.",
+        "adjacent duplicates": "A scan of neighbours can miss matching entries at opposite ends of a phone book. Sorting first brings equal records together."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Utilities",
@@ -275,7 +352,14 @@
         "You read a clock before and after an operation. Why would the elapsed time have a different type from either clock reading?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "unique_ptr": "Several functions can use the object, but only one pointer owns it. Moving that pointer transfers responsibility for the object’s lifetime.",
+        "shared_ptr": "The object lives until its last shared owner lets go. Coordinating changes to the contents remains a separate job.",
+        "chrono": "A point on a clock and a length of time have different types. Subtract two time points to get the duration between them.",
+        "type traits": "A template can ask about an argument’s type while the compiler builds the program and choose suitable behaviour from the answer.",
+        "make_unique": "This helper puts a new object straight into exclusive ownership. Readers looking for it in the C++11 library are one revision too early."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Numerics",
@@ -297,7 +381,14 @@
         "When summing fractional values, what might be lost along the way if you start at `0` instead of `0.0`?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "numerical algorithms": "Adding a range of numbers involves storing each partial sum. The accumulator’s type can affect the answer well before the last addition.",
+        "random engine": "Starting from a given state, the engine produces a repeatable sequence of pseudorandom numbers.",
+        "distribution": "A distribution turns engine output into values that follow a specified probability law.",
+        "numeric limits": "A program can ask what values a particular numeric type can represent, including its upper bound on the target system.",
+        "iota": "The first position gets the starting value. Each later position gets the next value, making a consecutive sequence in an existing range."
+      }
     },
     {
       "chapterTitle": "Chapter 13: Concurrency",
@@ -319,7 +410,14 @@
         "Once a `future` has delivered a result, can the corresponding explicit `std::thread` object always be destroyed?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "threads": "A worker can be finished while its thread object still needs attention from the caller. The chapter separates doing work from managing its lifetime.",
+        "mutex": "Only one thread can hold the lock at a time. In the queue example that gives a worker a turn to examine the shared contents.",
+        "condition variable": "A worker can wake to an empty queue. While holding the lock again, it still has to check whether there is work.",
+        "future": "A caller can collect an answer later, or learn that the task raised an exception. Managing an explicit thread is a separate responsibility.",
+        "join": "Joining waits for the chosen worker to finish. Even if the work has already ended, the thread object may still be waiting for this step."
+      }
     },
     {
       "chapterTitle": "Chapter 14: History and Compatibility",
@@ -341,7 +439,14 @@
         "When a C function compiles as C++, which early return would you check first for a missing cleanup?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "language history": "The story begins in 1979. The wish to combine Simula’s tools for organising programs with C’s reach explains many later design choices.",
+        "C++11": "Move operations and lambdas counted among the major additions when Stroustrup wrote this tour. Later library examples belong to a different moment.",
+        "C compatibility": "Shared history explains much of the familiar syntax. Even when a function compiles in both languages, someone must consider cleanup on an early return.",
+        "standards": "A feature’s place on a list of additions depends on the revision. For example, make_unique entered the standard library with C++14.",
+        "C with Classes": "The early project joined class-based organisation to C systems programming, setting up the design problem Stroustrup follows through the rest of the history."
+      }
     }
   ]
 }

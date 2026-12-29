@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "Imagine being handed a steel rod and a price list. Where would you cut to earn the most? The authors suggest that a reader drawn to dynamic programming can start there. You do not have to eat this book from beginning to end; choose a question that makes you want to pick up a pencil.\n\nThe exercises and chapter problems offer plenty of chances to try. Some develop a technique; others ask you to carry it somewhere less familiar. A chapter on sorting networks disappeared in this edition, yet its 0-1 principle found another home in a problem. The idea matters more than the shelf it sits on.\n\nBefore following the pseudocode, notice a small difference: one equals sign assigns a value; two ask whether values match. A star signals a section that may need extra mathematics. Once a technique feels comfortable, try a problem without looking at its chapter heading. Outside class, the problem rarely announces which tool will solve it.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "third edition": "A new chapter covers multithreaded algorithms. Readers looking for matrix basics will now find them in an appendix.",
+        "pseudocode": "These instructions let readers follow an algorithm without knowing a particular programming language. A single equals sign assigns a value, and two test for equality.",
+        "starred sections": "A star warns that the mathematics may get harder here. Readers can often pick up the main thread again in the next section.",
+        "exercises": "The short questions after each section give you a chance to try the idea while the example is still fresh.",
+        "problems": "A problem at the end of a chapter can take several connected steps. One even keeps an idea alive from a chapter the authors dropped."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · Where Did the Second 41 Go?",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "Sort 31, 41, 59, 26, 41, 58. Someone hands back 26, 31, 41, 58, 59. Each number is bigger than the one before it. What could be wrong? Cross off the entries on the original list as you read the answer. One lonely 41 is left over.\n\nA careful specification allows neighbors to be equal and accounts for every item on the way in. Once two algorithms can deliver the same perfectly good list, the person waiting for it has a second question.\n\nOn ten million numbers, machine A can execute ten billion instructions a second. At the authors' assumed cost for insertion sort, the wait is 20,000 seconds. B manages only ten million instructions a second and comes in at about 1,163 seconds with merge sort. Multiply the job by ten and it's over 23 days against less than four hours. For the six numbers on the slip of paper, do the arithmetic again.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "input": "The sorting routine receives six numbers on a slip of paper. Both copies of 41 count as part of the input.",
+        "output": "A correct answer puts the numbers in order and hands back every one of them. A perfectly tidy list of five still fails.",
+        "permutation": "You can move a number to a new position as often as you like. Lose one of the two 41s and the result no longer qualifies.",
+        "correctness": "A sorting algorithm must finish with a valid result for every allowed list, including one with repeated numbers.",
+        "growth rate": "What happens to the work when the list grows tenfold? In the book's timing example, the choice of sorting method matters more than processor speed."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Which 2 Comes First?",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Four cards in the left hand, 2, 4, 5, 6, and up comes a 1. Shift all four to the right to make room at the front. The inner loop tests its condition five times. It takes that last check to find out you've run out of cards on the left.\n\nNow put down two sorted piles, 2, 4, 5, 7 and 1, 2, 3, 6. Take the 1 from the right. Both 2s are showing. The book takes the left one first. Put names on the backs of the cards and the people with the same score keep their places in line.\n\nA sentinel bigger than any real card goes under each pile. Let a real card tie it and a sentinel might end up in the answer. This merge takes eight writes. Merge into pairs, then fours, then eights: each level takes eight writes in total.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "insertion sort": "Imagine slipping a 1 into a hand already holding 2, 4, 5 and 6. All four cards have to move over.",
+        "loop invariant": "Each time insertion sort picks up another card, the cards already in hand must be in order. The argument depends on keeping that promise.",
+        "merging": "Take the smaller card showing on two sorted piles. When both show 2, taking the left card first preserves the original order of ties.",
+        "sentinel": "An extra card worth more than any real card sits under each pile. Seeing it means the other pile wins every remaining comparison.",
+        "inversion": "A pair is out of order when the earlier number is larger. A 1 arriving after 2, 4, 5 and 6 creates four such pairs."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Can the Curve Cross Back?",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "To show the asymptotically tight bound f(n)=Θ(g(n)), find positive constants c₁ and c₂ and a threshold n₀ such that c₁g(n)≤f(n)≤c₂g(n) for every n≥n₀. The curves may cross before the threshold; a violation after it invalidates that particular choice of constants and threshold.\n\nTry trapping n²/2−3n between n²/14 and n²/2. At 6 the expression is zero, already below the floor. At 7 it just touches the lower curve. Divide through by n² and watch 1/2−3/n rise toward a half. Now you can stop testing numbers.\n\nA few examples are especially deceptive when growth is slow. Take the base-two logarithm of 65536 and keep going. You get 16, 4, 2, 1. Raise 2 to the power 65536 and start there instead. All that extra height buys just one more step. Slow as this count grows, it eventually exceeds any fixed number.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "asymptotic upper bound": "Beyond a certain input size, the cost must stay at or below a fixed positive multiple of the comparison function.",
+        "asymptotic lower bound": "After some point the cost must never dip below the chosen floor, a fixed positive multiple of the comparison function.",
+        "tight bound": "Trap the cost between two positive multiples of the same function for all sufficiently large inputs and you know its order of growth.",
+        "threshold": "A curve can cross the proposed bounds earlier. From this size onward, even one point outside them would spoil the chosen bound.",
+        "iterated logarithm": "How many times can you take a logarithm before the result drops to one or less? Starting at 65,536 takes four rounds in base two."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · Four Days Across the Divide",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "Take a finished price chart and pick two dates to maximize the later price minus the earlier one. Start with the little counterexample, 10, 11, 7, 10, 6. Circle the low of 6 first and you're stuck. There isn't a later date.\n\nRewrite prices as daily changes and the question becomes finding a contiguous subarray with maximum sum. In the book’s longer example, changes 8 through 11 are 18, 20, −7 and 12, summing to 43: day 11’s price of 106 minus day 7’s 63. The −7 cannot simply be dropped because the chosen period must remain contiguous. For a segment crossing the midpoint, join the maximum left suffix to the maximum right prefix.\n\nQuarter two square matrices and ordinary multiplication still needs eight smaller products. Strassen spends extra additions and subtractions on blocks so that unwanted terms cancel out. Seven products do the job. The saving repeats at every level.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "maximum subarray": "Look for the consecutive run with the greatest sum. The winning four days include a loss of 7 because skipping it would break the run.",
+        "crossing subarray": "A run that straddles the midpoint has to include the last entry on the left and the first on the right.",
+        "prefix": "Start just to the right of the divide. Each possible stopping point gives a different stretch that begins at that first entry.",
+        "suffix": "The left half of a crossing run must end at the divide. Work backward to find the starting point that gives the largest sum.",
+        "Strassen's algorithm": "Cutting each matrix into four blocks usually leaves eight smaller products to compute. Strassen trades extra additions and subtractions for one fewer product at every level."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · One Unit Over Budget",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Split a job in half, giving one side the odd item, and spend one unit putting the results together. Guess that the total cost is at most cn. Substitute that guess for both halves and out comes cn+1. Call it all O(n) and you've quietly allowed yourself to change the constant at each step.\n\nTry a more demanding target, cn−1. Each side now saves one unit. Spend one on the finishing touch and there's still one to spare. Pick c large enough for the small cases and the proof works.\n\nNow spend n lg n outside those two calls. Compared with n there's an extra logarithm, too little to supply any fixed positive power of n. The three cases in this edition miss it. Start with a power of two and fill in the tree. Before the leaves, each level costs n less than the last. Summing those levels gives a second logarithmic factor.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "substitution method": "Guess a limit on the cost, put that limit into the recurrence for smaller jobs and check that the total stays within your original guess.",
+        "inductive hypothesis": "The proof borrows its claim for the two smaller halves. It must then make good on the same claim for the whole job.",
+        "recursion tree": "Put the original call at the root and draw its smaller calls below it. Adding the work across each row reveals what repeated splitting costs.",
+        "master theorem": "For equal-sized recursive subproblems, the theorem compares the work of dividing and combining with the growth implied by the branching pattern.",
+        "regularity condition": "In the third case, the combined work outside recursion one level down must shrink by a fixed fraction once problems are large enough."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · Who Sets the Interview Order?",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "Candidate 5 arrives first and gets the job. Candidates 2 and 1 follow, neither quite good enough to dislodge the incumbent. Then 8 walks in. By the end of ten interviews, only 5, 8 and 10 have filled out the paperwork. Higher numbers mean stronger candidates here.\n\nHave them arrive in order from weakest to strongest and you'll pay ten hiring fees. With no ties and all orders equally likely, the chance that candidate number i in line is the best so far is 1/i. Add those fractions to get the expected number of appointments.\n\nIf you doubt the agency's impartiality, take the list and shuffle it yourself. Would it do to move everyone forward a random number of places in a circle? Each of four people gets a fair shot at first place. Your neighbor still follows you around the circle, though. Only four of the 24 orders ever come up.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "hiring problem": "Interview everyone, then replace the current hire whenever someone better arrives. A steady improvement from first candidate to last makes this policy expensive.",
+        "indicator random variable": "Give each interview a score of one if it leads to a hire and zero otherwise. The sum counts the appointments.",
+        "linearity of expectation": "Add the individual chances of hiring each candidate to get the expected total. The appointments needn't be independent for this step to work.",
+        "harmonic number": "The first interview always ends in a hire. Adding one half, one third and so on to that first one gives the expected count under a uniform shuffle.",
+        "random permutation": "Every ordering must be equally likely. Rotating a circle of four candidates lets anyone go first, yet reaches only four of the twenty-four possible lineups."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · Shared Birthdays, Two Different Crowds",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "Three people in the room share a birthday. If the question is whether anyone shares a birthday, one raised hand will do. Ask each matching pair to pose together and the photographer has to click three times. That difference accounts for two seemingly conflicting crowd sizes.\n\nAssume independent birthdays distributed evenly over 365 days. The second person misses the first birthday with probability 364/365. Given that, the next must miss two dates. Subtract the chance that everybody misses from one. With 23 people the result passes a half. Count photographs instead. Each pair has one chance in 365 of posing, and it takes 28 people before the expected count exceeds one.\n\nImagine the days as bins and the birthdays as balls thrown independently and uniformly into them. Collisions come quickly. Filling every bin takes patience. Even with just one vacancy left, each throw has only one chance in 365 of finding it. Expect another 365 throws.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "birthday paradox": "With birthdays spread independently and evenly across 365 days, a group of just 23 already has a better than even chance of a shared date.",
+        "complement": "It's easier to count the cases in which nobody shares a birthday. Subtracting that probability from one gives the chance of a match.",
+        "matching pairs": "Three people born on the same day pose for three different two-person photographs. Counting pairs gives a different answer from asking whether anyone matches.",
+        "coupon collector": "Imagine trying to collect every birthday on the calendar. Near the end, almost every new arrival brings a date you've already seen.",
+        "online selection": "A candidate needs an answer before the next one arrives. Waiting for someone better means giving up any chance of going back."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · How an Array Grows into a Heap",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "A max-heap requires every parent to be at least as large as its children. In the book’s example, 4 occupies array position 2 with children 14 and 7, violating that condition. Swap 4 with the larger child, 14, then with 8 on the next level. It settles at position 9 and the max-heap condition is restored along the path.\n\nA trip like that can run the full height of the tree. Should all ten numbers pay full fare when you build a heap? Positions 6 through 10 have no children. Each is already a little heap. Work backward from position 5. Only the root can sink three levels. Add up the distances the nodes could travel and construction takes linear time.\n\nNow 16 sits at the front. Swap it with the last item and leave it alone. Sift the newcomer down and 14 takes the lead. After its turn the array ends in 14, 16, with a working priority queue still out front.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "max-heap": "Every parent must be at least as large as each of its children. A 4 above a 14 gives away the problem immediately.",
+        "sifting down": "Swap a small parent with its larger child and check again one level down. In this example 4 trades places with 14, then 8.",
+        "heap construction": "The last five entries of the ten-item array have no children to check. Starting at position 5, work backward to the root.",
+        "heapsort": "Swap the largest item at the root to the far end and shorten the heap. After two rounds the sorted tail reads 14, 16.",
+        "priority queue": "The item with the highest priority comes out first. In a max-heap you can find that item at the root."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · Will 2 Ever Meet 9?",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "A partition moves pivot 4 from the end of the array to fourth place. Ahead of it stand 2, 1, 3. Why is 1 still behind 2? This pass only gathers everything at most 4 on the left. The 4 is home for good. Once the two sides are sorted there's no merging left to do.\n\nTake the numbers 1 through 10 in any order. Choose a pivot uniformly from the current stretch each time. Draw 7 first and 2 and 9 part company forever. Draw 10 and both stay together to await another turn.\n\nKeep an eye on the eight numbers from 2 through 9. For the endpoints to meet, one of them must be the first of those eight picked as a pivot. Two chances in eight. A pair can meet only once, so adding these probabilities over all pairs gives the expected comparison count. The farther apart two keys rank, the more chances someone else has to separate them.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "quicksort": "Put the pivot in its final place and sort the two sides separately. Once both sides are ready, the whole array is in order.",
+        "pivot": "A pivot of 4 divides the example into values no larger than 4 on the left and larger values on the right.",
+        "partition": "Grouping 2, 1 and 3 to the left of 4 finishes this pass. Those three numbers can wait until the next call to sort themselves.",
+        "recursion depth": "A succession of uneven splits can leave one call waiting on another almost all the way down the array.",
+        "expected comparisons": "Two keys can meet at most once. Adding the chances of each pair meeting gives the average number of comparisons across random pivot choices."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Three Cards Marked 3",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Counting sort’s stability can be seen with the input 2, 5, 3, 0, 2, 3, 0, 3. Label the three records with key 3 A, B and C in their original order. Seven records have keys at most 3. Placing input records from right to left puts C, B and A in output positions 7, 6 and 5, preserving A–B–C order among equal keys.\n\nSort punched cards by units first. The 720 comes back before 329. Both go into bin 2 on the tens pass. Why insist they come back out in the same order? The hundreds will separate them anyway. Now try 320 in place of 720. A reversal in that bin would survive the final pass.\n\nCounting sort can use the keys as array indices and escape the comparison bound. There's a price. For eight cards numbered anywhere up to a hundred million, a slot for every possible number seems extravagant.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "decision tree": "Each comparison sends the sort down a branch. At a leaf, the answers so far must be enough to put the records in order.",
+        "counting sort": "Seven cards have values of 3 or less. A running count like that tells the sorter where to place the last card marked 3.",
+        "stability": "Label the three cards marked 3 with A, B and C. A stable sort leaves them in that order, even after moving all three.",
+        "radix sort": "Sort by units, then tens, then hundreds. Each pass must preserve the work of earlier passes when the current digits match.",
+        "bucket sort": "Send similar values into the same range, sort within each range and empty the buckets in order to get the whole list."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Just the One in the Middle",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "An east-west pipeline will pass near a collection of wells. Each well gets a north-south connection. To minimize their combined length, line up the north-south coordinates and take a median. Do we really need to put every other coordinate in its proper place just to pick one?\n\nPartition as in quicksort. If you want seventh place and the pivot lands fourth, look only for third place on the right. Bad luck can still be expensive. Look for the smallest and keep picking the largest as pivot, and each round eliminates just one candidate.\n\nThe algorithm groups the numbers in fives, finds each group’s median and selects a median of those medians as the pivot. A full group whose median is smaller than the pivot contributes two smaller companions as well. Discounting the short group and the pivot’s group still guarantees at least 3n/10−6 entries on each side. That bound supports linear worst-case running time.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "order statistic": "The seventh smallest number is one example. Identifying the value in that position doesn't require sorting the entire list.",
+        "lower median": "With an even number of wells there are two middle coordinates. The lower median is the smaller of those two.",
+        "randomized selection": "Pick a random pivot. If it lands fourth and you want seventh place, the search continues for third place on the right.",
+        "groups of five": "Sort each little group and let its middle entry represent it. Two smaller and two larger companions come with each full group's representative.",
+        "median of medians": "Choosing the middle representative as pivot rules out a long run of disastrous splits. Even the worst input leaves a useful fraction to discard."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · The 3 That Stayed Put",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Start with 15, 6, 2, 9 on the stack and push 17 and 3. After popping 3, slot 6 still contains the old value, but the top is back at slot 5. Pop again and you get 17.\n\nA twelve-slot queue is even easier to misread. Five entries run from slot 7 through slot 11. Three more arrivals, 17, 3 and 5, wrap around into slots 12, 1 and 2. The tail points to slot 3, waiting for the next arrival. Use every last slot and the tail would catch the head, exactly how this queue signals empty.\n\nAn empty circular doubly linked list can have a node in it. Both links of the sentinel point back to itself. Insert the first item and the sentinel serves as both neighbors. Even deleting that last item needs no special rule.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "stack top": "The top moves back one slot when you pop 3. The old 3 is still visible in memory, but 17 now comes out next.",
+        "circular queue": "The queue fills slots 12, 1 and 2 in that order. Wrapping around lets it reuse space left by earlier departures.",
+        "doubly linked list": "Each item carries directions both to its predecessor and to its successor. Deleting it means reconnecting those neighbors.",
+        "sentinel": "An empty circular list has a dummy node whose two links point to itself. That node gives even a lone item two neighbors.",
+        "free list": "Spare slots can hold links to one another. The next request for storage takes a slot from the front of that chain."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · Delete 79 and Lose 14",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Thirteen slots, and 14 tries slot 1 first. Taken by 79. Advance four places to slot 5, already home to 98. Slot 9 finally has room. The next day someone deletes 79. Ask for 14 again and the table may report that there's no such key.\n\nThe search starts at slot 1 too. A space that's never been occupied is good evidence that 14 never came this way. Wipe away every trace of 79 and you erase the reason to keep looking. Leave a deletion marker and the search carries on through slot 5 to slot 9.\n\nWhen the key set is fixed in advance, two levels of hash functions can be chosen during construction. In the book’s example, 60, 72 and 75 all land in first-level slot 2. Its second-level table gives the three keys nine slots and uses a separately chosen function to place them without collisions. Once built, looking up 75 visits first-level slot 2 and then slot 7 of its secondary table.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "load factor": "Divide the number of records by the number of table slots. With chaining, the result also describes the average number of records per chain.",
+        "chaining": "Several records can share a slot by linking them together. A lookup follows that chain until it finds the requested key or runs out of entries.",
+        "open addressing": "Each record lives in a table slot. If the first choice is occupied, the search follows a predictable route through other slots.",
+        "double hashing": "A second function determines the spacing between probes. In the example the search for 14 moves four places at a time.",
+        "perfect hashing": "When the set of keys is known in advance, the table can be arranged so each key ends up with its own place."
+      }
     },
     {
       "chapterTitle": "Chapter 12 · Deleting a Node or Its Number?",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "From 15 go left to 6, then right to 7 and right again to 13. No right child. Who comes next? Climb back past 7 and 6, both already visited. Only when you approach 15 from its left do you reach the next unread node. After 15 it's easier. Take the right subtree and keep left until you reach 17.\n\nTo delete a node with two children, its inorder successor makes a convenient replacement. The first two editions copied the successor's data into the old node and deleted the successor. Read out the remaining numbers and every one checks out.\n\nThe trouble lies elsewhere. What if somebody kept the successor's address? Go looking and the resident is gone. The third edition moves the successor itself. If it was deep in the right subtree, its own right child, if any, fills the vacancy. Only the node named for deletion disappears.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "binary search tree": "At every node, keys to the left are no larger and keys to the right are no smaller. A search can rule out a whole side at once.",
+        "inorder walk": "Visit the left subtree, then the node itself, then its right subtree. Repeating that pattern reads the keys from smallest to largest.",
+        "successor": "The next key after 13 is 15. With no right child to visit, the walk climbs back up until it enters a parent from the left.",
+        "transplant": "The parent points to a replacement subtree. When the successor itself moves into the vacancy, anyone who kept its address can still find it.",
+        "tree height": "Count the edges on the longest route from root to leaf. A search that goes all the way down may need to visit every node on that route."
+      }
     },
     {
       "chapterTitle": "Chapter 13 · A New Root, the Same Order",
@@ -360,9 +465,16 @@
         "In a red-black tree, one path from node 26 to a NIL leaf has three black nodes excluding 26. How many must another such path contain?",
         "On a left rotation at 11, where does 14 go from the left of 18?"
       ],
-      "aiNarrative": "A red-black tree requires every path from a node to a descendant empty leaf to contain the same number of black nodes, and a red node cannot have a red child. In the book’s tree rooted at 26, one route reaches an empty leaf through 17, 14, 10, 7 and 3; another goes through 41 and 47. Excluding the start and including the black empty leaf, each route has three black nodes.\n\nInserting red node 4 beneath red parent 5 creates a violation; its uncle 8 is also red. Recolor 5 and 8 black and grandfather 7 red. The lower conflict is fixed, but red 7 now has red parent 2.\n\nThe new uncle, 14, is black. Rotate left at 2, change colors, and rotate right at 11; 7 becomes the black root. Rotations change the tree’s shape but preserve the in-order ordering of the existing keys, with the new 4 inserted in its proper place.",
+      "aiNarrative": "A red-black tree requires every path from a node to a descendant empty leaf to contain the same number of black nodes, and a red node cannot have a red child. In the book’s tree rooted at 26, one route reaches an empty leaf through 17, 14, 10, 7 and 3; another goes through 41 and 47. Excluding the start and including the black empty leaf, each route has three black nodes.\n\nInserting red node 4 beneath red parent 5 creates a violation; its uncle 8 is also red. Recolor 5 and 8 black and grandfather 7 red. The lower conflict is fixed, but red 7 now has red parent 2.\n\nThe new uncle, 14, is black. Rotate left at 2, change colors, and rotate right at 11; 7 becomes the black root. Rotations change the tree’s shape. An in-order walk still visits the keys in sorted order, with 4 between 3 and 5.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "red-black tree": "Color rules prevent a search tree from growing too lopsided. In particular, a red node can never have a red child.",
+        "black-height": "Count black nodes from just below the starting node through the final empty leaf. Both routes from 26 give three, despite their different lengths.",
+        "NIL leaf": "Wherever a child is missing, imagine a black leaf. That invisible last step still counts when measuring black-height.",
+        "recoloring": "Give 5 and 8 black coats and turn 7 red. That fixes the red pair below 5 and creates a new one higher up.",
+        "rotation": "A parent and child trade places, shifting a subtree between them. The root can change from 11 to 7 without disturbing the sorted order."
+      }
     },
     {
       "chapterTitle": "Chapter 13 · Will Deleting 4 Bring Back the Old Root?",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "Inserting 4 just cost 11 its job as root and put 7 in charge. Change your mind and delete 4 immediately. Will 11 come back? In the drawing, 4 is still red with just two empty leaves below. Remove it and no path loses a black node. Repairs never even start. The 7 stays put.\n\nWhen the deleted node has two children, the algorithm moves its successor into its place and gives the successor the deleted node’s former color. Whether repair is needed depends on the successor’s original color at the position it left. If that color was black, paths through the old position lost a black node, so the algorithm accounts for an extra black at the child replacing it, even if that child is the empty-leaf sentinel.\n\nSuppose that child's sibling is black with two black children. Color the sibling red. Now both sides are short one black and the parent can take over the debt. A red node can settle it by turning black. At the root every route can afford to lose one together.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "deletion": "Take out the red leaf 4 and every path still has its required black nodes. The new root 7 gets to stay.",
+        "inorder successor": "When a node has two children, its next neighbor in sorted order can take its place. Any repairs depend on that neighbor's original color.",
+        "double black": "Imagine an extra unit of black attached to the replacement node. It accounts for the black lost along one set of paths until repairs finish.",
+        "sibling": "Look across to the other child of the same parent. Its color and those of its children determine which repair works.",
+        "shared sentinel": "A single black dummy node represents every missing child. Even that stand-in can carry an extra unit of black during deletion."
+      }
     },
     {
       "chapterTitle": "Chapter 14 · Where Does 38 Rank?",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "Look for the seventeenth smallest key. The root, 26, has twelve entries to its left, putting it in thirteenth place. Go right to find number four. At 41 turn left, then at 30 turn right, this time looking for number two. You've landed on 38.\n\nTurn the question around. With 38 in hand, where does it rank? It starts out second in its own subtree. Back at 30 you've come from the right, so count 30 and its left subtree too. Now you're fourth. You approach 41 from the left and add nothing. Add thirteen back at 26 and you're seventeenth after all.\n\nFor closed intervals, counts alone won't help. Seeking a match for [22,25], you just miss at the root, [16,21]. Someone on the left reaches 23, worth investigating. At [8,9] the left side reaches only 10. Turn right and there's [15,23].",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "order-statistic tree": "Add a count to every node of a balanced search tree. Now you can look up the seventeenth smallest key directly, without listing the first sixteen.",
+        "subtree size": "A node's count includes itself and all its descendants. Twelve nodes on the left put the root 26 in thirteenth place.",
+        "rank": "Where does 38 fall in sorted order? Each climb from a right child adds the parent and its entire left subtree to the count.",
+        "interval tree": "Organizing ranges by their starting points helps find one that overlaps a query. The range [15,23] meets [22,25] even though neither contains the other.",
+        "maximum endpoint": "If the farthest any interval on a branch reaches is 10, a search for something touching [22,25] can skip that branch."
+      }
     },
     {
       "chapterTitle": "Chapter 15 · Sixteen Calls, How Many Questions?",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "A four-inch rod has three possible cut positions, each cut or uncut, giving eight cutting patterns. In the book’s price example the whole rod sells for 9, while two two-inch pieces sell for 5+5=10. Naive recursion makes 16 calls to find the best revenue, eight of them base cases with zero length remaining.\n\nMany calls ask about the same remaining length. Combining identical subproblems leaves just five answers for lengths zero through four; compute and memoize them on demand, or fill a table from short lengths upward. Trying every possible first piece for each length up to n takes Θ(n²) time.\n\nMatrix chains call for a different table. Take three matrices measuring 10×100, 100×5 and 5×50. Ordinary multiplication takes 7,500 scalar multiplications altogether if you start with the first pair. Start at the other end and it takes 75,000. To place parentheses in a long chain, track where each stretch begins and ends. Keeping only stretches starting with the first matrix won't do.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "dynamic programming": "A four-inch rod has eight cutting patterns. Storing the best returns for just five lengths, including zero, is enough to find the most profitable one.",
+        "overlapping subproblems": "Start with one two-inch cut or two one-inch cuts. Either way, the same question comes back about the two inches still to sell.",
+        "optimal substructure": "Once you've chosen the first piece, the rest of the rod must earn as much as it can. Otherwise you could improve the whole deal.",
+        "memoization": "Save the best price the first time a particular length comes up. Later calls for that length can read the answer right out of the table.",
+        "matrix chain": "The order of the matrices stays fixed. In the three-matrix example, changing which pair goes first cuts the multiplication count from 75,000 to 7,500."
+      }
     },
     {
       "chapterTitle": "Chapter 15 · Two Ways to Spell Four Letters",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "You can read BCA out of both ABCBDAB and BDCABA. Look again and you might squeeze in an extra B to make BCBA. Your neighbor hands in BDAB. Can you both get full marks?\n\nTake a prefix of each string and compare their last letters. If they match, add one to the entry diagonally above and to the left. Otherwise take the larger neighbor above or to the left. The corner of the completed table says four. Follow the arrows backward, going up on ties and collecting a letter only on diagonal steps. Reverse your handful and out comes BCBA. The arrows chose just one route for you.\n\nNow consider five dictionary entries. The fifth gets the most requests, with probability 0.20. Put it at the root and even the best arrangement costs 2.85 visits on average, counting the six gaps for misses. Put the second at the root and you can get 2.75.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "longest common subsequence": "You may skip letters but must keep their order in both strings. BCBA and BDAB tie for the longest match at four letters.",
+        "prefix": "Stop each string at a chosen letter and keep everything up to that point. One table entry records the best match between those two beginnings.",
+        "backtracking": "Follow the table arrows back from the last cell. Collect letters on diagonal moves and reverse the result to recover one longest match.",
+        "optimal binary search tree": "The goal is the lowest average search cost. Putting the most requested word at the root can still make other searches expensive enough to lose.",
+        "unsuccessful search": "Even a missing word costs time to look up. Five dictionary entries leave six gaps where a search might finish empty-handed."
+      }
     },
     {
       "chapterTitle": "Chapter 16 · Free Up the Hall Early",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "Eleven events compete for one hall. Events 3, 9 and 11 fit nicely, but you could squeeze in four by choosing 1, 4, 8 and 11. Another schedule takes 2, 4, 9 and 11. Event 9 ends at twelve, just when 11 begins.\n\nTake any schedule with as many bookings as possible. Swap its first booking for the earliest finisher on the whole list. The hall becomes available at least as early as before. Everybody else keeps their reservation. That settles the first choice, and you can do the same with what remains.\n\nHow about a fifty-pound bag? Three items weigh 10, 20 and 30 pounds and fetch 60, 100 and 120. Start with the best price per pound and take ten pounds. With divisible goods, add the second item and two thirds of the third for 240. With whole items that first choice has already cost you. Leave it behind and the others fit exactly, worth 220.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "activity selection": "Eleven bookings compete for a single hall. The goal is to fit in as many as possible, letting one begin the instant another ends.",
+        "greedy choice": "Take the available event with the earliest finish. That one local decision leaves the longest possible stretch of time for the remaining bookings.",
+        "exchange argument": "Swap the first event in a best possible schedule for the earliest finisher. Every later reservation still fits, so the swap costs no bookings.",
+        "fractional knapsack": "If the goods can be split, first take those worth most per pound. Two thirds of the last item fills the bag exactly.",
+        "Huffman coding": "Join the two least frequent symbols into a single group and add their frequencies. Repeating this builds a tree that gives common symbols short codes."
+      }
     },
     {
       "chapterTitle": "Chapter 16 · First to Protect, Later to Start",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "All seven jobs have to be done, each in one time slot. Job 1 costs 70 if late, job 2 costs 60 and so on down to 10. Start immediately on the most expensive one and you've confused two different lists.\n\nFirst decide which jobs to protect, in decreasing order of penalties. The first four can all finish on time. Job 5 is due by the end of slot one. Add it and five jobs fall due in four slots. Job 6 won't fit either. Job 7 can wait until slot six, so keep it.\n\nNow order the protected jobs by deadline. Do 2 and 4, then 1, 3 and 7. Finish 5 and 6 late and pay 50. Behind this choice lies an exchange property. Of two feasible lists, the shorter can always borrow a job from the longer and stay feasible. Two forests on the same vertices allow a similar exchange of edges without a cycle.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "matroid": "The scheduling problem has a special structure. Feasible lists survive deletions and allow an exchange that makes it safe to consider expensive penalties first.",
+        "independent set": "A set of jobs is independent here if all can finish on time. Take any jobs away and the remaining ones still fit.",
+        "exchange property": "Given two feasible lists of different lengths, at least one job from the longer list can join the shorter without spoiling its deadlines.",
+        "deadline": "Count how many jobs fall due by each slot. Adding job 5 would leave five promises to keep in just four slots.",
+        "late penalty": "Each missed deadline has a price. Protecting the expensive jobs first decides which ones must finish on time, even if cheaper jobs start earlier."
+      }
     },
     {
       "chapterTitle": "Chapter 17 · Which Plate Has Paid Its Way?",
@@ -516,7 +670,14 @@
       ],
       "aiNarrative": "Charge two dollars for stacking a cafeteria plate. One pays for the work and the other stays on the plate. When someone carries off a whole pile, every plate has the money for its own removal. Ask for seven and find only two left, and the books still balance if the rack started empty.\n\nA binary counter going from zero to 16 changes from 1111 to 10000 on the last step. Five flips at once. Count by columns across all sixteen steps. The lowest bit changes sixteen times, then the others eight, four, two and once. That's 31 flips, with no guesses about which inputs are common.\n\nDouble a full array and the old entries exactly half fill it. Shrink as soon as it drops below half and the movers may have to turn right around. The book waits until occupancy falls below a quarter, leaving plenty of small payments between big moves.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "amortized analysis": "One costly operation can look much cheaper as part of a long sequence. The analysis bounds the total without assuming which inputs are likely.",
+        "aggregate analysis": "Count every bit change in sixteen increments, then divide by sixteen. The total of 31 includes the five flips needed for the last step.",
+        "accounting method": "Charge two dollars for stacking a plate. One pays for putting it down and the other waits on the plate until someone removes it.",
+        "potential method": "Instead of attaching a dollar to each plate, use the height of the stack to measure how much prepaid work it holds.",
+        "dynamic table": "Doubling a full array makes one insertion expensive. The extra room lets many more insertions go through before anything has to move again."
+      }
     },
     {
       "chapterTitle": "Chapter 18 · A Billion Keys, Two More Pages",
@@ -538,7 +699,14 @@
       ],
       "aiNarrative": "To find R in a B-tree, compare it with M at the root and go right. The next node contains Q, T and X; R falls between Q and T, leading to a leaf containing R and S. One node can support several comparisons, so key comparisons and disk reads are counted separately.\n\nIn a separate scale example, each internal node has a thousand keys and 1,001 children. Two levels below the root yield over a million leaves, with room for over a billion keys in the leaves alone. If the root stays in memory, a search needs at most two more node reads. This is a different tree from the letter example.\n\nWhen inserting Q, the target node containing R, S, T, U and V is full. Promote the middle key T to the parent, leaving R and S on one side and U and V on the other; Q can then enter the left node. A 2-3-4 tree is a B-tree of minimum degree two, with two, three or four children per internal node. Splits and merges preserve its structural rules.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "B-tree": "A node holds several ordered keys and can have many children. Every path from the root to a leaf takes the same number of steps.",
+        "disk page": "Reading one page brings several keys into memory together. The search can compare R with Q and T before asking for another page.",
+        "branching factor": "Give each internal node 1,001 children and two steps below the root take you to over a million possible leaves.",
+        "minimum degree": "This lower limit on the children of a nonroot internal node also sets its capacity. A minimum of two allows up to four children.",
+        "node split": "Before Q can enter the full node, T moves up to the parent. R and S stay together on one side, U and V on the other."
+      }
     },
     {
       "chapterTitle": "Chapter 19 · When a Second Child Leaves",
@@ -560,7 +728,14 @@
       ],
       "aiNarrative": "In the Fibonacci-heap decrease-key example, lowering node 46 to 15 makes it smaller than its parent, 24, violating min-heap order. The algorithm cuts the subtree rooted at 15 and adds it to the root list. Because 24 has lost its first child since becoming a child itself, it is marked but remains in place.\n\nNext, lowering node 35 to 5 cuts it from its parent. Parent 26 was already marked, so it too is cut to the root list. Losing 26 costs the already marked 24 another child, so 24 is cut as well. The cascade stops at root 7, and the minimum pointer is updated to 5.\n\nWhy allow just one loss? Line up a node's current children by arrival. Child i matched its parent's degree when it joined, so it already had at least i−1 children. Staying put lets it lose at most one. Count downward and a tree whose root has k children needs at least F(k+2) nodes. Height can still surprise you. Degree is under control.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Fibonacci heap": "Each tree keeps small keys above larger ones. The heap can put off much of the work of combining its trees until the minimum comes out.",
+        "root list": "The roots of the separate trees form a linked list. When 15 leaves its parent it can join this list with its whole subtree intact.",
+        "decrease-key": "Lower 46 to 15 and the key is now smaller than its parent, 24. Cutting the link gives 15 a tree of its own.",
+        "cascading cuts": "A marked node has already lost one child. Losing a second sends it to the root list and may cost its own parent a child too.",
+        "degree bound": "A node with many children must have a large subtree underneath it. This limits how wide a node can grow even in a surprisingly tall heap."
+      }
     },
     {
       "chapterTitle": "Chapter 20 · The Jump from 7 to 14",
@@ -582,7 +757,14 @@
       ],
       "aiNarrative": "Sixteen positions and only seven occupied, by 2, 3, 4, 5, 7, 14 and 15. Is 6 present? A bit vector answers at position 6. Who comes just after 7? Walking along the bits means inspecting every empty place in between.\n\nGroup four slots into each cluster. The 7 lives in cluster 1 and is its largest key. Ask the summary which occupied cluster follows 1. The answer is 3. It starts at 12 and its smallest local index is 2. Put those together to get 14, without once visiting the empty cluster.\n\nNow ask for the predecessor of 3. Cluster 0 contains only 3 and there are no earlier clusters. Almost missed it! The 2 lives upstairs on its own. Keeping extremes handy often saves a second recursive trip. Cut the key length roughly in half each time and a successor query takes O(lg lg u) time.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "integer universe": "The example allows sixteen possible keys, from 0 to 15. Those positions make up the universe even when only seven are occupied.",
+        "van Emde Boas tree": "Split a key into a cluster number and a position inside that cluster. Repeating this in smaller trees lets searches jump past whole empty ranges.",
+        "cluster": "In the sixteen-position example, each cluster covers four consecutive numbers. Keys 4, 5 and 7 all belong to cluster 1.",
+        "summary": "This smaller index records which clusters have entries. It sends the search straight from cluster 1 to cluster 3, skipping the empty one.",
+        "successor": "The next stored key strictly larger than 7 is 14. The gap in the numbering makes no difference to which value comes next."
+      }
     },
     {
       "chapterTitle": "Chapter 21 · On the Way Back from the Representative",
@@ -604,7 +786,14 @@
       ],
       "aiNarrative": "Ten vertices start out on their own. By the time edge (a,b) arrives, a has teamed up with c and b with d. One edge brings all four together. At the last edge, (b,c), both endpoints already give the same representative. Seven edges leave four groups, with j still alone.\n\nSuppose each group forms a list. Put the whole old list behind each newcomer and everyone already there has to change a pointer. Reverse the rule and attach the short list to the long one. Anyone changing pointers has at least doubled their group size. How many doublings can one member possibly manage?\n\nIn a forest, a union just links roots. Finding a representative takes a climb along parent pointers. The drawing goes from a up to f. On the way back, point a through e directly at f. Untouched branches still join the same nodes, yet even their next journey may be shorter.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "disjoint sets": "Each vertex belongs to exactly one group. Joining the groups of a and b puts all four of a, b, c and d together.",
+        "representative": "A single member speaks for a group. When b and c give the same representative, the new edge between them needs no merger.",
+        "weighted union": "Append the shorter list to the longer. Each member that needs a new pointer now belongs to a group at least twice as large.",
+        "union by rank": "Put the lower-ranked root under the higher-ranked one. If the ranks tie, the root that stays on top gains one rank.",
+        "path compression": "A search that climbs from a through e to f can point every node it visited straight to f on the way back."
+      }
     },
     {
       "chapterTitle": "Chapter 22 · Who Discovered u First?",
@@ -626,7 +815,14 @@
       ],
       "aiNarrative": "Breadth-first search starts at s and enqueues the newly discovered w and r. Processing w adds t and x to the back: r at the front is distance 1 from s, while t and x are distance 2. The first-in, first-out queue contains vertices from at most two adjacent distance levels at any time.\n\nFrom t it's one step to u. The route through x works too. By the time x comes looking, though, t has already put u in line. Give x an earlier turn and it might become the parent of u in the tree. Either way, getting from s to u takes three steps at best.\n\nHow long does the search take? Five vertices and seven undirected edges give fourteen adjacency-list entries. Read a list as its owner leaves the queue and total time is linear in vertices plus edges. A matrix answers a particular edge question in one glance, but listing a vertex's neighbors may take a whole row.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "adjacency list": "Give each vertex a list of the vertices it leads to. Every undirected edge turns up twice, once at each end.",
+        "adjacency matrix": "A row and a column pick out one possible edge. To list all the neighbors of a vertex, you may have to scan its whole row.",
+        "breadth-first search": "New arrivals go to the back of the queue. That keeps r, one step from the start, ahead of t and x, two steps away.",
+        "distance": "Count the fewest edges on any route from the start. Reaching u takes three steps whether t or x discovers it first.",
+        "predecessor": "A vertex remembers who first put it in the queue. Follow those links backward from u and you can retrace a shortest path to s."
+      }
     },
     {
       "chapterTitle": "Chapter 22 · Does the Professor Put On the Jacket First?",
@@ -648,7 +844,14 @@
       ],
       "aiNarrative": "The shirt carries the numbers 1 and 8, the tie 2 and 5, the jacket 3 and 4. Get dressed as the search finishes each item and the professor starts with the jacket. The arrows say the tie goes on first. Read the finishing times backward and all three come out right.\n\nRecord one time when you reach an item and another when you've explored its branches. In a directed graph without cycles every arrow leads to something that finishes earlier. The watch has no arrows at all. Wear it whenever you like.\n\nEven when a directed graph has cycles, two depth-first searches can find its strongly connected components. Record finishing times in the original graph, reverse every edge, then start searches in decreasing order of the first finishing times. The book’s example yields {a,b,e}, {c,d}, {f,g} and {h}. Within each group every pair is mutually reachable, and no additional vertex can be included while preserving that property. At each start of the second pass, reversed edges to other components lead only to ones already visited.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "depth-first search": "Follow one path until there is no unvisited neighbor left. Then back up to the most recent vertex with a branch still to explore.",
+        "finishing time": "A vertex gets its second time stamp after all its descendants finish. The jacket finishes before the tie, even though the tie goes on first.",
+        "back edge": "An arrow back to an ancestor still on the current search path closes a directed cycle. That cycle rules out a topological order.",
+        "topological order": "Arrange the items so every arrow points forward. The shirt has to precede the tie, while the watch can go almost anywhere.",
+        "strongly connected component": "Follow arrows from any member to any other and back again. The group is as large as it can be while keeping that property."
+      }
     },
     {
       "chapterTitle": "Chapter 23 · Two Trees with the Same Bill",
@@ -670,7 +873,14 @@
       ],
       "aiNarrative": "Nine points, eight lengths of wire and a bill for 37. Take out the wire between b and c and connect a to h instead. Both cost 8. Everything else stays put. The two wiring diagrams look different and neither costs a penny more.\n\nKruskal starts with the cheapest wire anywhere. The connection from i to g costs only 6, but by then there's a route between them. Add it and you get a cycle. Prim grows one tree outward. Start at a, connect b and two wires costing 8 tie for attention. The drawing takes the one to c.\n\nHere's a check on both methods. Put the points on two banks with no chosen wire crossing. Take a cheapest crossing and a minimum tree containing the choices so far. If the crossing is new, adding it makes a loop that must cross back somewhere. Remove that return crossing. All earlier choices survive and the price stays at the minimum.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "minimum spanning tree": "Eight wires connect all nine points without a loop. The lowest bill is 37, and two different wiring diagrams can achieve it.",
+        "cut": "Imagine putting the points on opposite banks of a river. The cut separates the banks, and a crossing edge joins a point on each.",
+        "light edge": "A wire is light for a particular cut if no cheaper wire crosses it. Two wires can tie for that distinction.",
+        "Kruskal's algorithm": "Consider the cheapest remaining wire anywhere in the diagram. If its endpoints already have a connection, skip it to avoid paying for a loop.",
+        "Prim's algorithm": "Grow a single tree by choosing a cheapest wire to a point still outside. Starting at a brings b into the tree first."
+      }
     },
     {
       "chapterTitle": "Chapter 24 · Two Infinities on the Same Map",
@@ -692,7 +902,14 @@
       ],
       "aiNarrative": "Spend 3 on the first leg and take an edge worth −4 to reach b. The total is −1, a perfectly respectable shortest distance. Trouble starts between e and f. Going out costs 3, coming back costs −6. Once you can enter this loop from the source, every extra lap saves another 3.\n\nEven g shares the trouble. Whatever price you offer for getting there, take another lap before leaving the loop and you can beat it. The distances to e, f and g get recorded as negative infinity. On the other side of the picture h, i and j have a negative cycle too. The source can't reach them. All three distances are positive infinity.\n\nIn a directed acyclic graph, shortest paths can be computed in topological order: maintain distance estimates from the source and relax each vertex’s outgoing edges in turn. Negative-weight edges are allowed because there are no cycles. In the book’s example, the shortest path to z has edge weights 6, −1 and −2, for a total distance of 3.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "single-source shortest paths": "From one fixed starting point, ask for the cheapest way to each destination. An unreachable point gets a distance of positive infinity.",
+        "relaxation": "Try extending a known route by one edge. If it beats the price currently penciled in at the destination, write down the lower figure.",
+        "negative cycle": "Each lap from e to f and back saves another 3. Even a destination beyond the loop may have no lowest possible fare.",
+        "Bellman–Ford algorithm": "Repeated passes over the edges allow negative fares. One final check can reveal a negative cycle the traveler can actually reach from the start.",
+        "Dijkstra's algorithm": "With nonnegative fares, the nearest unsettled stop can keep its current price. No later detour through a more expensive stop will lower it."
+      }
     },
     {
       "chapterTitle": "Chapter 24 · What Time Is Minus Five?",
@@ -714,7 +931,14 @@
       ],
       "aiNarrative": "Apply glue and allow at least two hours before fitting the parts together. Call the first time x₁ and the second x₂. As an upper bound that reads x₁−x₂≤−2. The arrow runs from assembly back to gluing. Treat the arrows as instructions for the shop floor and you've already reversed the first step.\n\nIn a separate example with five variables, give each one a vertex and add a new starting point with free travel to all five. The shortest distances come out −5, −3, 0, −1, −4. How would you schedule anyone for minus five o'clock? Add five throughout to get 0, 2, 5, 4, 1. All eight conditions concern differences. Every one survives.\n\nWhy use shortest distances for scheduling? Getting to the beginning of an edge and following it can't cost less than the cheapest trip to its far end. Subtract the distance to the beginning and there's the precise inequality the schedule needs.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "difference constraints": "Assembly must follow gluing by at least two hours. Subtract assembly time from gluing time and the result must be at most minus two.",
+        "feasible solution": "All the time differences have to work at once. Shift every clock forward five hours and a schedule that worked before still works.",
+        "constraint graph": "Each arrow records a limit on a difference. The arrow from assembly to gluing can point backward in time even though the work proceeds forward.",
+        "extra source": "A new starting point has a free route to every variable. Now one search can reach even the parts of the schedule that were separate.",
+        "triangle inequality": "The cheapest route to the end of an edge costs no more than getting to its beginning and then following the edge."
+      }
     },
     {
       "chapterTitle": "Chapter 25 · New Fares, Same Route",
@@ -736,7 +960,14 @@
       ],
       "aiNarrative": "A direct trip from 1 to 3 costs 8. Take the long way through 5 and 4 and the three legs cost −4, 6 and −5. Total fare, −3. A mileage chart needs the cheapest such route for every cell.\n\nOne approach gradually raises the number of edges a trip can use. Another lets intermediate stops open for business in numerical order. Watch the third entry in the first row. It falls to −1 when 4 opens. Only after 5 opens does the fare reach −3.\n\nFor a sparse graph Johnson has a lovely trick. Give each vertex a number. Add the starting number to each edge fare and subtract the ending number. Every intermediate stop gives back exactly what it takes, so trips with the same endpoints change by the same amount. The three new fares are 0, 2 and 0. Dijkstra can work with these nonnegative prices. Undo the adjustment at the ends and 2 becomes −3 again.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "all-pairs shortest paths": "Imagine a fare chart with a row for every starting point and a column for every destination. Each cell needs the cheapest trip between them.",
+        "repeated squaring": "Combine two routes of up to two edges each and you can now consider routes of up to four. The allowance doubles with each pass.",
+        "Floyd–Warshall algorithm": "Open one more stop to through traffic at each round. Only when stop 5 opens does the fare from 1 to 3 fall to minus 3.",
+        "reweighting": "Each intermediate stop gives back exactly what it takes. The adjustment changes every fare between a given pair of endpoints by the same amount.",
+        "Johnson's algorithm": "First adjust the fares so none are negative. Run Dijkstra's search from each starting point, then undo the endpoint adjustments to recover the original prices."
+      }
     },
     {
       "chapterTitle": "Chapter 26 · Ship Four Fewer Boxes, Deliver Four More",
@@ -758,7 +989,14 @@
       ],
       "aiNarrative": "A hockey puck factory in Vancouver sends out nineteen boxes a day. The warehouse in Winnipeg receives nineteen. To increase deliveries, the revised plan begins by canceling an existing shipment. Cancel all four boxes that Saskatoon used to send to Calgary.\n\nCalgary now takes four more boxes straight from the factory, keeping its outgoing shipments intact. What about the four boxes freed up in Saskatoon? There's room to send them straight to the warehouse. A reverse edge in the residual network represents that correction to the schedule. Nobody needs to drive hockey pucks back across the country. Daily deliveries rise from nineteen to twenty-three.\n\nCan we squeeze in one more? A separate plan built from zero also reaches twenty-three. Group the factory with several intermediate cities. Just three routes leave that circle, with capacities of twelve, seven and four. Any box reaching the warehouse has to leave the circle somewhere. Twenty-three spaces, every one taken.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "maximum flow": "How many boxes can Winnipeg receive each day without overloading a route? A change of plan raises deliveries from nineteen to twenty-three.",
+        "residual network": "The remaining options include adding boxes to a route or canceling an earlier shipment. A reverse edge represents room to cancel.",
+        "augmenting path": "Trace a route from factory to warehouse through the remaining options. Even a step that cancels an old shipment can help deliver more boxes.",
+        "bottleneck": "The smallest spare capacity on the chosen route sets the limit. Room for ten extra boxes elsewhere cannot get a fifth box through a four-box gap.",
+        "minimum cut": "Draw a boundary separating factory and warehouse and add the capacities leading out. The tightest such boundary leaves just twenty-three spaces, all filled."
+      }
     },
     {
       "chapterTitle": "Chapter 26 · Six of the Nineteen Have to Go Back",
@@ -780,7 +1018,14 @@
       ],
       "aiNarrative": "Fill every outgoing edge of the source at once. What if the intermediate vertices can't keep up? Give each one a water tank you can raise and let water collect there for a while. In the example, vertex y has taken in fourteen units from one side and five from another. Nineteen need somewhere to go.\n\nAt height zero there's no downhill route. Raise y to one and eight units can go to z, filling the available capacity. At height two it can return the five units that came from x. Six left. Raise the tank all the way to six, one above the source, and those six can go back home.\n\nOnly three of fifteen checks actually move water. Saturating the source edges had already eliminated any residual route to the sink. With nineteen units sitting at y, though, who'd count them as delivered? Only once every intermediate tank has emptied do we have a maximum flow.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "preflow": "A temporary shipping plan can leave more coming into a stop than going out. Think of water collecting in a tank before it moves on.",
+        "excess flow": "Subtract what has gone out from what has arrived. At y the fourteen units from one side and five from another initially leave nineteen waiting.",
+        "push": "With y one level above z, eight units of collected water can move down that route before its capacity runs out.",
+        "relabel": "If no downhill route has room, raise the tank just enough to create one. Eventually even the way back to the source may open up.",
+        "relabel-to-front": "A tank whose height has risen goes back to the front of the list. Its change may have opened up work for a neighbor already checked."
+      }
     },
     {
       "chapterTitle": "Chapter 27 · The Chess Speedup They Took Back",
@@ -802,7 +1047,14 @@
       ],
       "aiNarrative": "On 32 processors the revised chess program could finish a 65-second job in 40 seconds. The team did some arithmetic and took the improvement back. They had their eyes on the much larger machine for the competition.\n\nIn the book’s parallel calculation of the fourth Fibonacci number, the work consists of 17 one-step strands. Branches can run together, but an addition waits for both results, and the longest dependency chain takes 8 steps. With P processors the completion time is therefore at least the larger of 17/P and 8.\n\nIn the authors' simplified figures, the change cut total work from 2,048 seconds to 1,024 and stretched the longest chain from one second to eight. Estimate the time on 512 processors by adding the span to the evenly shared work. The original comes to about five seconds, the revision to ten. With that much help, those extra seven seconds really hurt.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "multithreading": "Separate threads can work on independent parts of a computation at the same time. The final addition still has to wait for both results.",
+        "work": "Add up everything a single processor would have to do. The small Fibonacci example contains seventeen individual steps, even though some can overlap.",
+        "span": "Follow the longest chain in which each step needs the result of the previous one. Even unlimited processors need eight steps for this example.",
+        "parallelism": "Divide total work by the length of the longest dependency chain. The ratio indicates how much work can run alongside other work on average.",
+        "determinacy race": "Two threads can read the same counter before either writes back. Both try to add one, yet together they may increase it only once."
+      }
     },
     {
       "chapterTitle": "Chapter 27 · Sharing the Merge Itself",
@@ -824,7 +1076,14 @@
       ],
       "aiNarrative": "Two people sort half a deck each and hand the results to a third person to merge one card at a time. However many hands you enlist for sorting, that last person still touches every card. Could two people agree on a boundary and share the merge too?\n\nThe algorithm chooses the middle card x from the longer sorted pile, then uses binary search in the other pile to find the first card at least as large as x, or the end if there is none. Counts before the two cuts determine x’s output position, leaving separate left and right merges.\n\nA card at the second cut has not yet been placed, so it belongs to the right half. Repeating the split gives Θ(n) total merge work and Θ(log² n) span; swapping the piles by length does not guarantee the original order of equal elements.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "parallel merge": "Choose a middle card, find where to split the other pile and let two people merge opposite sides of the split at once.",
+        "binary search": "Halve the stretch still under consideration until you find the first card in the other pile at least as large as the chosen card.",
+        "output position": "Count how many cards precede the two cuts. Their combined count tells you exactly how many spaces to leave before the chosen card.",
+        "temporary array": "Give the two smaller merges separate stretches of the destination array. Each can write its cards without disturbing the other.",
+        "span": "Sort the piles with as many helpers as you like. If one person merges them, every card still has to pass through that person's hands."
+      }
     },
     {
       "chapterTitle": "Chapter 28 · When the Equations Change Places",
@@ -846,7 +1105,14 @@
       ],
       "aiNarrative": "Three equations have 1, 3 and 5 in the first column and 3, 7 and 8 on the right. Elimination rearranges the equations to bring suitable pivots to the front. Copy the right side in its old order and you're solving a different problem.\n\nRecord the rearrangement in P and factor PA as LU. The right side becomes Pb, putting the numbers in the order 8, 3, 7. Work down the lower triangle to get 8, 1.4, 1.5. Coming back up the upper triangle gives the last component, 0.6, then the middle one, 2.2, then the first, −1.4.\n\nFive data points, (−1, 2), (1, 1), (2, 1), (3, 0), and (5, 3), must share a quadratic with only three coefficients, so the curve need not pass through every point. Least squares chooses the coefficients that minimize the sum of the squared differences between each observed y value and the prediction at the same x. Here the approximate fit is y = 1.200 − 0.757x + 0.214x². Those differences are vertical: minimizing the shortest slanting distance to the curve would be a different problem.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "matrix factorization": "After rearranging the equations, write the coefficient matrix as a product of two triangular matrices. The original problem becomes two easier solves in succession.",
+        "row permutation": "Whenever an equation changes places, the number on its right must travel with it. Here the order 3, 7, 8 becomes 8, 3, 7.",
+        "forward substitution": "Start with the top row of a lower triangular system. Each answer you find leaves just one new unknown in the next row.",
+        "back substitution": "In the upper triangle, start at the bottom. Finding the last component, 0.6, lets you move upward to 2.2 and finally to minus 1.4.",
+        "least squares": "For each observation, measure the vertical gap from the fitted curve. Choose the curve that gives the smallest sum of squared gaps."
+      }
     },
     {
       "chapterTitle": "Chapter 29 · Maximizing Your Way to the Shortest Route",
@@ -868,7 +1134,14 @@
       ],
       "aiNarrative": "In the book’s linear-programming example, three linear inequalities restrict a feasible region in the nonnegative quadrant, and the objective is to maximize x₁ + x₂. Each objective value gives a line of slope −1. Move it outward from totals of 0 and 4: at 8 it touches the feasible region only at (2,6). Any larger total misses the region.\n\nCuriously, finding a shortest route can also mean pushing a number upward. Assume every vertex is reachable from the source and there are no negative cycles. Give the source label zero. Make one rule for every edge. The next stop's label can be no larger than the previous label plus the fare.\n\nAdd the rules along any route and all the intermediate labels cancel. The destination label can't exceed the total fare, whichever route you take. Try putting the actual shortest distances on all the vertices. They obey every rule. The highest label you can give the destination turns out to be the shortest distance.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "linear programming": "Choose the best score allowed by a set of linear constraints. Here three inequalities restrict how large the sum of two variables can get.",
+        "feasible region": "Shade the points that obey every restriction at once. The line for a total of eight touches that region only at (2,6).",
+        "objective function": "This is the quantity to maximize or minimize. Giving both variables equal weight here means that only their sum matters to the score.",
+        "standard form": "The book adopts a common format for the problems it compares, maximizing a linear score with nonnegative variables and upper bounds on linear expressions.",
+        "slack variable": "Replace an upper bound by an equation that includes the unused amount. A value of zero means the constraint leaves no room to spare."
+      }
     },
     {
       "chapterTitle": "Chapter 29 · How Do We Know 28 Is the Limit?",
@@ -890,7 +1163,14 @@
       ],
       "aiNarrative": "Let x₁ grow while the other nonbasic variables stay at zero. Three constraints would let it reach 30, 12 and 9 respectively. The third calls a halt first. In comes x₁, out goes x₆, and the objective is already 27. Let x₃ and then x₂ enter. The objective reaches 111/4 and finally 28.\n\nHand someone the triple (8,4,0). They can check that it's feasible. In fact there's still 18 to spare on the first constraint. A fair question follows. With room left over, how do you know you can't do better?\n\nHand over a second triple, 0, 1/6 and 2/3. Use those weights to add the three inequalities, ignoring the first one altogether. The coefficients on the left are high enough to cover the objective, and the variables are nonnegative. The right sides add up to exactly 28. No cleverer choice can beat that. The original and dual problems have met in the middle.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "simplex method": "Start at a feasible corner and look for a neighboring one with a better score. The example reaches 27 after its first move and eventually 28.",
+        "pivot": "The third constraint stops the first variable at 9. Rewriting the equations makes that variable basic and lets the sixth one leave the basis.",
+        "degeneracy": "A basic variable can already be zero. Then the roles of two variables may change while the solution stays at exactly the same point.",
+        "duality": "A second problem asks for the tightest upper bound on the first. Here one solution earns 28 and the other proves nobody can earn more.",
+        "auxiliary problem": "Before trying to improve the score, the method needs somewhere legal to start. A preliminary optimization can find such a point or show none exists."
+      }
     },
     {
       "chapterTitle": "Chapter 30 · Eight Points Square Down to Four",
@@ -912,7 +1192,14 @@
       ],
       "aiNarrative": "Multiply the two cubics at the start of the chapter and the coefficient of x⁴ is 44. The contributions are concrete: The 6x³ meets 4x to contribute 24, and −10x meets −2x³ to add 20. Even for one coefficient you have to track down the pairs of exponents that add to four.\n\nChange the description. Pick enough points and record the values of both polynomials at each one. Multiplication takes a single product per point. The work shifts to the ends. How quickly can you turn coefficients into values and recover coefficients from the result?\n\nThe eight eighth roots of unity lie evenly spaced around the unit circle. Opposite points x and −x land together when squared. Separate the even and odd coefficients. Each smaller polynomial needs evaluation at only four points. Multiply the odd result by x once, then add for one end of the diameter and subtract for the other. Eight points become four, and four can become two.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "coefficient form": "Begin with the constant term, then list the multiplier of each increasing power. A zero holds the place of a missing power.",
+        "point-value form": "A polynomial can also be described by its values at enough distinct points. At each point the product needs just one multiplication.",
+        "convolution": "To find the coefficient of the fourth power, gather products whose exponents add to four. The two contributions in the example are 24 and 20.",
+        "roots of unity": "The eight points in the example lie evenly spaced around a circle. Raising any one of them to the eighth power gives one.",
+        "fast Fourier transform": "Splitting the polynomial into even and odd powers lets opposite points share most of the evaluation work. Eight points become four smaller cases to consider."
+      }
     },
     {
       "chapterTitle": "Chapter 31 · Why Can't We Divide by 14?",
@@ -934,7 +1221,14 @@
       ],
       "aiNarrative": "Apply Euclid's algorithm to 99 and 78 until you hit remainder zero. The last positive remainder is 3. Keep the quotients along the way and run the arithmetic backward for a little extra evidence. Multiply 99 by −11, add 78 times 14, and there's your 3.\n\nNow find an x that leaves remainder 30 when 14x is divided by 100. Start by looking for a number that makes 14 times it leave remainder 1 and you'll be there all night. The greatest common divisor of 14 and 100 is 2. Every remainder you can make is even.\n\nLuckily 30 is even too. Multiply 14 by −7 and add 100 to get 2. Multiply through by 15 for a solution of −105, or 95 in the range zero through 99. Who's missing? Subtract 50 from 95. The product drops by exactly seven hundreds. So 45 works too. Canceling the factor 2 also halved the modulus.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "greatest common divisor": "This is the largest positive integer that divides both numbers exactly.",
+        "Bézout identity": "The greatest common divisor of two integers is an integer linear combination of them.",
+        "congruence": "Two integers leave the same remainder when divided by the same positive number.",
+        "multiplicative inverse": "Multiplying a number by its inverse leaves remainder one under the chosen modulus.",
+        "Chinese remainder theorem": "The theorem explains how remainders for different moduli can jointly specify a number."
+      }
     },
     {
       "chapterTitle": "Chapter 31 · How 561 Slipped Through",
@@ -956,7 +1250,14 @@
       ],
       "aiNarrative": "Raise 7 to the power 560 and divide by 561. Remainder 1, exactly what you'd expect if 561 were prime. Yet 561 is 3 times 11 times 17. Change to any other base relatively prime to 561 and it still slips through this test.\n\nThe modular exponentiation ends with 67 followed by 1. Its square is 4,489, exactly eight times 561 plus one. Yet 67 is neither 1 nor 560. If the modulus were prime and divided the product of 67−1 and 67+1, it would have to divide at least one of those factors. Neither qualifies.\n\nNow fix an odd composite greater than 2. With independent uniform choices of base, the book bounds the chance that s rounds of the stronger Miller–Rabin test all miss it by 2⁻ˢ. Turn the question around. How likely is a number that passed to be prime? First tell us how the number was chosen.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "modular powers": "The quantity in question is the remainder when an integer power is divided by a given modulus.",
+        "Fermat's little theorem": "The book uses it to illustrate a pattern of remainders for primes.",
+        "pseudoprime": "A composite number can behave like a prime under a particular test.",
+        "Carmichael number": "These special composite numbers exhibit a property of primes across many different bases.",
+        "witness to compositeness": "Such evidence is enough to establish that the candidate is composite."
+      }
     },
     {
       "chapterTitle": "Chapter 32 · How Many Letters Survive a Mismatch?",
@@ -978,7 +1279,14 @@
       ],
       "aiNarrative": "Look for 31415 in a long string of digits. Divide each five-digit window by 13 and watch for remainder 7. A window starting at the seventh digit gives 7. Check the digits and there it is. The thirteenth position gives 7 again, this time for 67399. The remainder nearly fooled us.\n\nNow look for ababaca. You've matched ababa and are waiting for c when b arrives. Start from scratch and you throw away the aba at the end. It's the beginning of the pattern too. Keep those three letters and the incoming b fits nicely. Four letters still count.\n\nSuppose an a arrives instead. Fall back from five letters to three and you're expecting b. Back to one and you're still expecting b. Fall all the way to zero and that same a starts a fresh match. Only the position in the pattern backed up. You never turned back a page in the text.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "string matching": "Find every place where the complete pattern appears in a longer text. A promising start only counts if the last letter matches too.",
+        "shift": "This counts how many text characters come before the pattern's current position. A pattern starting at the seventh digit has shifted six places.",
+        "spurious hit": "A quick comparison says the two stretches might match. Reading the digits themselves reveals that one begins with 3 and the other with 6.",
+        "prefix function": "How much of the beginning can also be read at the end of the matched part? After ababa, the shorter string aba still fits.",
+        "KMP algorithm": "Earlier matches tell the search how much progress it can keep after a wrong letter. The reader's place in the text never moves backward."
+      }
     },
     {
       "chapterTitle": "Chapter 33 · An Intersection Before We Get There",
@@ -1000,7 +1308,14 @@
       ],
       "aiNarrative": "A vertical line sweeps from left to right. In one example, segment c sits between d and b. Remove it at its right endpoint. The new neighbors d and b get a quick check, and sure enough they intersect somewhere ahead. The sweep can go home early.\n\nWhy trust a test of neighbors? Assume no vertical segments and no three segments meeting at one point. If the sweep hasn't already found an intersection, just before the leftmost crossing there can be nothing between the two segments about to meet. They had a chance to be checked when they became neighbors.\n\nFinding the closest two points brings another saving in comparisons. Solve each half and call the shorter distance δ. If it's positive, any improvement lies in a strip extending δ to each side of the divide. Order the points by height and look just seven places ahead per point. Pack them any tighter into the relevant rectangle and one side would already have yielded a closer pair.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "cross product": "The sign records which way two directed line segments turn in the plane. A zero puts their directions along parallel lines or the same line.",
+        "sweep line": "Slide a vertical line across the drawing. When segment c ends, two former strangers become neighbors and get checked for an intersection.",
+        "convex hull": "Stretch a rubber band around all the points and let it tighten. The band traces the boundary of the smallest convex region containing them.",
+        "closest pair": "Find two points with no shorter distance anywhere in the collection. A winning pair may lie on opposite sides of the dividing line.",
+        "divide and conquer": "Find the best distance in each half, then check the narrow strip where a pair straddling the divide could beat both answers."
+      }
     },
     {
       "chapterTitle": "Chapter 34 · Fifteen Pegs Left on a Dodecahedron",
@@ -1022,7 +1337,14 @@
       ],
       "aiNarrative": "Hamilton wrote to a friend about a game on the twenty vertices of a dodecahedron. One player puts in five pegs along successive edges. The other has to fit in the remaining fifteen, visiting each vertex once and ending next door to the first peg.\n\nIf someone has drawn a bold circuit for you, as in Figure 34.2, checking it is quick. Cross off the vertices, check each successive edge and remember the edge from the last vertex back to the first. The other drawing has five vertices on one bank and six on the other. Every step switches banks. A closed circuit visiting each vertex once would need equal numbers on both banks. No need to try.\n\nMost graphs won't be so obliging. You can point out exactly where a proposed circuit goes wrong and someone else may still find a good one. Membership in NP promises a short, efficiently checkable certificate whenever the answer is yes. How fast can you find one?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "decision problem": "Can the second player complete the circuit with the fifteen remaining pegs? The question calls for a yes or a no.",
+        "input length": "The size of a problem depends on how much space it takes to write down. Even a single number may need many bits.",
+        "certificate": "A proposed circuit gives the checker something concrete to inspect, including the often forgotten edge back to the first peg.",
+        "polynomial time": "The time allowed grows no faster than some fixed power of the input length, up to a constant factor.",
+        "NP-completeness": "These decision problems belong to NP and capture the difficulty of the whole class."
+      }
     },
     {
       "chapterTitle": "Chapter 34 · Four Conditions Hidden in a Sum",
@@ -1044,7 +1366,14 @@
       ],
       "aiNarrative": "Three clauses with three literals each become nine vertices in the reduction. One triangle consists of ¬x₂, x₃ and x₃. The last two vertices share a name but belong to different clauses; setting x₂ false and x₃ true makes all three selected literals true.\n\nThe drawing leaves out edges within a clause and between contradictory literals. Find a triangle and you've picked one compatible literal per clause. In the other direction, if all three clauses can hold together, pick a true literal from each and all three edges will be there.\n\nAnother reduction assigns four clause columns to the final four digits of the base-seven target 1114444. One truth assignment gives column totals 1, 2, 3 and 1; optional entries of 1 and 2 let each reach 4. A zero column cannot reach 4 using both. Even all candidate rows together sum to at most 6 per column, so no base-seven carry can rescue it.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "polynomial-time reduction": "Transform the problem within a polynomial time bound while preserving its yes or no answer.",
+        "three-literal clause": "Three statements about variables are joined by OR. The condition holds when at least one of them is true.",
+        "clique": "Every member of the group has a direct edge to every other member. Three mutually connected vertices form a triangle.",
+        "vertex cover": "A collection of vertices covers the graph if every edge touches at least one of them. An edge with neither end chosen spoils the cover.",
+        "subset sum": "The task is to pick numbers from a given list so their total hits a target exactly. Even being one short counts as a miss."
+      }
     },
     {
       "chapterTitle": "Chapter 35 · Twice Around the Tree, Then a Few Shortcuts",
@@ -1066,7 +1395,14 @@
       ],
       "aiNarrative": "Nobody tells you the cost of the best tour. Remove one edge from that tour, though, and what remains is a tree connecting every stop. With nonnegative fares a minimum spanning tree can cost no more than the whole tour.\n\nIn the book’s complete-graph example, a walk from a traverses every edge of a minimum spanning tree twice. Keeping the first-visit order yields a, b, c, h, d, e, f, g and back to a. The triangle inequality ensures that shortcutting repeated stops does not increase cost. The resulting tour costs about 19.074, compared with the example’s optimum of about 14.715.\n\nAnother example covers twelve skills with as few sets as possible. Greedily choosing the set that adds the most uncovered skills each time takes four sets; sets 3, 4 and 5 alone cover everything. The largest immediate gain does not guarantee the fewest sets overall.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "approximation ratio": "This factor measures how far the result could fall short of the best one. The tour in the drawing costs about 19 against an optimum near 15.",
+        "vertex cover": "A cover has to touch every edge. The book builds one by taking both endpoints of each of several edges that have no vertices in common.",
+        "minimum spanning tree": "Removing a link from any tour leaves a tree connecting all stops. With nonnegative fares the cheapest such tree sets a floor on the tour price.",
+        "triangle inequality": "Skipping a stop cannot make a trip costlier when the direct fare never exceeds the price of going by way of that stop.",
+        "set cover": "Cover all twelve skills with as few sets as possible. Chasing the biggest immediate gain takes four sets here, though three would do."
+      }
     },
     {
       "chapterTitle": "Chapter 35 · A Limit of 308 and a Load of 302",
@@ -1088,7 +1424,14 @@
       ],
       "aiNarrative": "Four boxes weigh 104, 102, 201 and 101 in that order. The truck holds 308. Take the first two and the last for a total of 307. The book's algorithm finishes with 302. Where did the missing five go?\n\nAfter the first two boxes, 206 is on the list of possible loads. The third box supplies 201 all by itself. The example sets the error parameter to 0.40, giving a trimming threshold of 0.05 per round. This time 206 sits too close to 201 and gets cut. When 101 arrives, the biggest surviving load it can join is 201.\n\nWhy keep the smaller sum? Anything that would still fit with 206 will fit with 201 too. Allow a little loss each round and bound the accumulated gap. This truck falls less than two percent short of the optimum. For another positive integer load list, the same parameter guarantees at least the optimum divided by 1.40.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "random assignment": "Imagine a separate fair coin toss for each variable. One face means true and the other false, with no toss influencing another.",
+        "linear programming relaxation": "Let a choice that normally has to be zero or one take values in between. The fractional version allows a wider range of solutions.",
+        "rounding": "A fractional answer can describe half a choice. Rounding turns it back into a set of decisions the original problem allows.",
+        "subset sum": "Which boxes fill the truck most nearly without going over 308? A load of 302 is legal even though a better one exists.",
+        "fully polynomial-time approximation scheme": "Running time grows at most polynomially in both input length and the reciprocal of the error tolerance."
+      }
     },
     {
       "chapterTitle": "Appendix A · The Growing Constant Inside Big O",
@@ -1110,7 +1453,14 @@
       ],
       "aiNarrative": "Suppose the sum from 1 through n−1 is O(n). Add n and the answer is certainly still O(n). Keep arguing this way from the beginning and have we proved that adding up the numbers to n gives a linear total? Bring out the hidden constant. Each step lets the multiplier in the proposed bound creep up.\n\nYou don't even need the sum formula. Take an even n and count only the last half. There are n/2 terms worth at least n/2 each. That half alone contributes n²/4, enough to overtake any fixed multiple of n eventually.\n\nNow add 1, 1/2, 1/3 all the way to 1/n. Draw each term as a rectangle one unit wide. Slide the row one place along the curve 1/x and the rectangles switch from below to above or vice versa. For the upper bound set aside the first 1 so the integral avoids zero. The sum lies between ln(n+1) and 1+ln n.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "summation": "Add the work done on every pass through a loop. If each pass costs one more than the last, the total grows faster than the number of passes.",
+        "asymptotic upper bound": "The multiplier behind a big O claim must stay fixed. Letting it grow with each new term makes even a false estimate look plausible.",
+        "induction": "Check the first case, then show how a valid claim for the previous case carries over. The same constants have to survive the step.",
+        "harmonic number": "The first term is one, followed by a half, a third and so on. These shrinking terms add up surprisingly slowly.",
+        "integral estimate": "Draw each term as a rectangle of width one. The area under a nearby curve can bound their combined area from above or below."
+      }
     },
     {
       "chapterTitle": "Appendix B · Which Side for an Only Child?",
@@ -1132,7 +1482,14 @@
       ],
       "aiNarrative": "Arrange a tableful of boxes by which can fit inside which, agreeing to count each box as fitting itself. One box is long and narrow, another short and wide. Neither can go inside anything else on the table. Both qualify as maximal. Neither is the greatest, since neither can hold all the rest.\n\nDraw relations with dots and lines and more fine distinctions turn up. In Figure B.6 the children of 3 are 8 and 12. Swap their places and every child still has the same parent. If the order of the children matters, you've made a different tree.\n\nIn Figure B.7 the only child of 7 is 5. Move it from left to right. Read the ordered list of children and there's still just 5, both first and last. In a binary tree a vacant left slot differs from a vacant right one. Put a square leaf in every empty position and the difference leaps off the page.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "set": "Membership is a yes or no question. Writing the same box on an inventory twice cannot give it two places in a set.",
+        "partial order": "Ordering boxes by which fits inside which leaves some pairs incomparable. A narrow, long box might neither fit inside nor hold a short, wide one.",
+        "maximal element": "A box is maximal if no other box on the table can hold it. Several can qualify even when none holds all the rest.",
+        "rooted tree": "Choosing a root gives every other node a unique parent. Swapping the drawing positions of two siblings leaves that relationship intact.",
+        "binary tree": "Left and right are distinct positions. Move 7's only child from one side to the other and you have a different binary tree."
+      }
     },
     {
       "chapterTitle": "Appendix C · Someone Saw a Head",
@@ -1154,7 +1511,14 @@
       ],
       "aiNarrative": "Toss two fair coins independently. Someone tells you only that at least one came up heads. Cross out TT and the remaining HH, HT and TH are equally likely. Both heads? One chance in three. Had you heard that the first coin came up heads, it would be one in two.\n\nGive the problem a twist. One coin on the table is fair and the other has heads on both sides. Pick one with equal chances, toss it twice and see two heads. How confident are you that you picked the coin guaranteed to oblige?\n\nImagine each coin getting four turns at the experiment. The double-headed coin produces two heads all four times. The fair one does it once on average. Given two heads, the double-headed coin has probability four fifths. If you knew which coin you held, the tosses would be independent. While its identity is in doubt, the first toss tells you something about the second. In the three-door problem, the host knows where the prize is and opens a door without it. How the host chooses that door is part of the probability model when assessing a switch.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "conditional probability": "The chance of two heads depends on just what the witness saw. Hearing that the first coin shows heads tells you more than hearing that at least one does.",
+        "pairwise independence": "Looking at one event may tell you nothing about either of two others separately. Together those two events can still give it away.",
+        "Bayes' theorem": "Starting with two equally likely coins, seeing two heads shifts the odds toward the double-headed coin. Bayes' theorem tells us how far.",
+        "geometric distribution": "Keep repeating an independent trial with the same chance of success. The count ends on the first success, including that last attempt.",
+        "binomial distribution": "Fix the number of independent tosses in advance and count the heads. The chance of heads must stay the same on each toss."
+      }
     },
     {
       "chapterTitle": "Appendix D · Where Did the Second Number Go?",
@@ -1176,7 +1540,14 @@
       ],
       "aiNarrative": "Two square matrices of size two have a single 1 apiece and zeros everywhere else. A wears its 1 at the upper right, B at the lower left. Form AB and the lone 1 moves to the upper left. Form BA and it's at the lower right. Shift parentheses in a chain of matrices freely. Swap neighbors and you may change the answer.\n\nWrite a third matrix with both rows equal to (1,0). Send in a column of two numbers and you get two copies of the first. Nothing at the other end tells you what the second number was. How could there be an inverse? Even zero above one produces two zeros.\n\nThe last proof about positive definiteness turns on exactly this disappearance. If the columns of a real matrix A are linearly independent, no nonzero x can make Ax vanish. Read xᵀAᵀAx as the squared length of Ax and you can see why it's strictly positive.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "matrix multiplication": "Multiply corresponding entries in a row and a column, then add. Reverse the two matrices here and the lone 1 moves to a different corner.",
+        "inverse matrix": "An inverse undoes the original transformation. The matrix that discards the second number can have no inverse because the missing number could have been anything.",
+        "rank": "Count how many columns you can keep without any being a combination of the others. A matrix that copies one input twice has rank one.",
+        "null space": "Gather all the inputs that turn into the zero vector. In the example any pair starting with zero belongs, whatever the second number is.",
+        "positive definite matrix": "A real symmetric matrix passes this test when its quadratic form is positive for every nonzero input. The chapter uses a squared length to illustrate why."
+      }
     },
     {
       "chapterTitle": "Bibliography · Which Quicksort Paper?",
@@ -1198,7 +1569,14 @@
       ],
       "aiNarrative": "Quicksort has more than one partition method. The book presents Lomuto’s approach and Hoare’s two-ended scan. Both divide an array, but their recursive boundaries need not match; borrowing the wrong boundary can skip elements or repeat work.\n\nThe methods have a history. Hoare published work on partitioning and finding in 1961, followed by a paper titled Quicksort the next year. Sedgewick later investigated how to implement the algorithm.\n\nIn 1999 McIlroy considered adversarial inputs that can make quicksort struggle. A performance claim needs its implementation and input assumptions; an author-sorted bibliography does not itself show the order of discovery.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "quicksort": "Hoare's sorting method now has several variations. Before comparing timings, check how each version divides the data and which pieces it sorts next.",
+        "partition": "In one version the result identifies a pivot in its final position. In another it marks a boundary between two stretches that still need sorting.",
+        "recursive boundaries": "Each recursive call needs the right stretch of the array. A dividing position that belongs in one version's next call may already be settled in another.",
+        "adversarial inputs": "These inputs repeatedly make a particular implementation split the data into badly unequal parts.",
+        "algorithm history": "A bibliography arranged by author can hide the order of discovery. Following quicksort through the papers reveals changing questions about how implementations behave."
+      }
     }
   ]
 }

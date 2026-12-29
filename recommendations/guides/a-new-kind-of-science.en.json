@@ -30,7 +30,12 @@
         "Enumerating rules can expose unexpected phenomena."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "simple rules": "A square need only look at a few neighbors to choose its next color. The picture that grows row by row can still be astonishingly intricate.",
+        "computer experiments": "Wolfram lets small programs run and studies the pictures they produce. What catches his eye is often something he hadn't thought to look for.",
+        "discovery": "A surprising picture suggests a question about nature. Wolfram wants to know whether comparably simple rules might explain patterns people see outside the computer."
+      }
     },
     {
       "chapterTitle": "2 · A row of squares learns to surprise",
@@ -50,7 +55,12 @@
         "Finite observations do not prove an infinite sequence random."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "rule 30": "From one black cell a pattern develops on one side that grows hard to predict by eye.",
+        "rule 90": "Row after row the same neighboring squares decide the next color. The result is a perforated triangle made up of smaller triangles.",
+        "rule 110": "Small shapes cross a repeating background. When two meet, they can change course or leave a new shape behind."
+      }
     },
     {
       "chapterTitle": "3 · Lining up the programs",
@@ -70,7 +80,12 @@
         "Rule 1599 illustrates why a longer run can matter."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "rule space": "Lay out all the elementary rules side by side and a striking example has company. The selection process can hide surprises too.",
+        "Turing machines": "A moving head reads a symbol on a tape, writes and moves according to a short list of instructions. Even that spare setup can produce elaborate behavior.",
+        "substitution": "A rule replaces one string of symbols with another. Repeating that local edit gives Wolfram a new way to watch a pattern grow."
+      }
     },
     {
       "chapterTitle": "4 · Patterns hiding in numbers",
@@ -90,7 +105,12 @@
         "Numerical approximations can affect images of continuous systems."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "digit sequences": "Written in binary, repeated doubling makes a picture the eye can follow. Change the multiplier to three and the rows look quite different.",
+        "apparent randomness": "An apparently nonrepeating pattern can still arise from a fixed rule.",
+        "continuous systems": "Even a model whose values vary smoothly can produce intricate behavior. Wolfram asks how much of the picture comes from the numerical approximation."
+      }
     },
     {
       "chapterTitle": "5 · Beyond a single row",
@@ -110,7 +130,12 @@
         "Simple local constraints can be hard to satisfy globally."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "two-dimensional automata": "Cells now spread across a plane. A small change to the starting line can turn an almost round outline into a jagged one.",
+        "networks": "A link decides which two points are neighbors. Moving them farther apart in a drawing needn't change their relationship at all.",
+        "constraints": "Name the arrangements allowed in each small patch. Whether those restrictions can be satisfied across a whole plane is a much harder question."
+      }
     },
     {
       "chapterTitle": "6 · Starting with a mess",
@@ -130,7 +155,12 @@
         "Moving structures in rule 110 can collide and interact."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "initial conditions": "Begin with a jumbled row and watch what happens to one small change. A rule may erase it quickly or carry it far away.",
+        "four classes": "Wolfram groups patterns by what persists, from uniform rows and repetitions to apparent disorder and traveling structures. A short run can be misleading.",
+        "moving structures": "In rule 110, recognizable shapes travel like little waves. A meeting can erase them, turn them aside or leave a new combination."
+      }
     },
     {
       "chapterTitle": "7 · Where does complexity come from?",
@@ -150,7 +180,12 @@
         "Local improvement does not guarantee a global optimum."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "outside input": "A shifting environment can feed a system fresh disturbances throughout its life. The resulting disorder may owe much to what comes in from outside.",
+        "sensitive initial conditions": "A tiny difference present from the beginning can grow until two runs look completely different. The environment needn't keep supplying new disturbances.",
+        "intrinsic generation": "Wolfram's third possibility starts with a simple arrangement and a fixed rule. Much of the visible detail can emerge as the rule repeats."
+      }
     },
     {
       "chapterTitle": "8 · Snowflakes, shells and prices",
@@ -170,7 +205,12 @@
         "A visual match requires independent biological evidence."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "growth models": "A snowflake's outline can emerge as a model changes one small part of a growing edge at a time.",
+        "pigmentation": "A shell keeps the colors of its growing edge after that edge moves on. A pattern in space can record a sequence in time.",
+        "model and evidence": "A simulated shell can look remarkably familiar. What further observation would tell us whether the living shell acquired its stripes the same way?"
+      }
     },
     {
       "chapterTitle": "9 · Could space grow from rules?",
@@ -190,7 +230,12 @@
         "These proposals are not a complete experimentally validated physical theory."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "reversibility": "A pattern can look increasingly disorderly even when each complete state still gives enough information to retrace the previous step.",
+        "entropy": "Many different microscopic arrangements can look the same from a distance. Wolfram asks what gets lost when an observer sees only that coarser picture.",
+        "networks": "Wolfram asks whether changing links might give rise to distance and dimension themselves. He leaves the idea as a proposal to test."
+      }
     },
     {
       "chapterTitle": "10 · Seeing a pattern, finding a rule",
@@ -210,7 +255,12 @@
         "Passing statistical tests does not establish security or randomness."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "perception": "Our eyes readily recognize certain repetitions while overlooking other regularities.",
+        "compression": "The challenge is finding a shorter description from which the original data can be recovered.",
+        "analysis": "Failure to spot a simple pattern so far doesn't establish that none exists."
+      }
     },
     {
       "chapterTitle": "11 · How much can one machine imitate?",
@@ -230,7 +280,12 @@
         "The book presents rule 30 universality as a conjecture."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "universal computation": "Keep the machine fixed and vary what you give it. With suitable inputs one system can reproduce many other programs, though their speeds may differ.",
+        "encoding": "To follow one machine inside another, you need an agreed way to read the second machine's patterns as the first machine's states.",
+        "rule 110": "The construction uses specially arranged moving structures against repeating backgrounds extending in both directions. An arbitrary starting row needn't do anything comparable."
+      }
     },
     {
       "chapterTitle": "12 · If you know the rule, do you know the result?",
@@ -250,7 +305,12 @@
         "The principle of computational equivalence is broader than the rule 110 proof."
       ],
       "structure": [],
-      "estimatedMinutes": 12
+      "estimatedMinutes": 12,
+      "keywordExplanations": {
+        "computational equivalence": "Wolfram proposes that many processes with very different appearances have similar computational powers. That conjecture reaches well beyond the example of rule 110.",
+        "irreducibility": "Knowing the rule and the starting row may still leave you waiting through nearly every step. Wolfram suspects some predictions offer little room for shortcuts.",
+        "decidability": "For a whole family of questions, can one procedure always finish with the right answer? A single slow calculation can't settle that."
+      }
     }
   ]
 }

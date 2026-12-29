@@ -99,7 +99,10 @@ def test_public_catalog_and_native_api_use_the_same_work_and_guides():
                 assert (published["workID"], published["language"]) == (work, language)
                 chapter = min(2, len(published["chapters"]))
                 html = client.get("/", params={"book": work, "lang": language, "read": chapter})
-                assert escape(published["chapters"][chapter - 1]["chapterTitle"]) in html.text
+                unit = published["chapters"][chapter - 1]
+                assert escape(unit["chapterTitle"]) in html.text
+                for term, meaning in unit.get("keywordExplanations", {}).items():
+                    assert f"<dt>{escape(term)}</dt><dd>{escape(meaning)}</dd>" in html.text
         for filename in ["feed.xml", "sitemap.xml", "sw.js", "manifest.webmanifest"]:
             assert client.get("/" + filename).status_code == 200
         assert client.get("/?book=missing").status_code == 404
@@ -183,6 +186,8 @@ def test_multiple_publications_preserve_other_languages_and_reject_partial_guide
 @pytest.mark.parametrize(("field", "value"), [
     ("keywords", []),
     ("keywords", ["only one"]),
+    ("keywordExplanations", {}),
+    ("keywordExplanations", {"other": "Unrelated term"}),
     ("inspectionQuestions", []),
     ("inspectionQuestions", ["same", " SAME "]),
     ("keySentences", []),
@@ -195,9 +200,10 @@ def test_new_publication_rejects_incomplete_chapters_but_legacy_data_remains_rea
     (tmp_path / "data/books.json").write_text('[{"id":"OL88800W"}]')
     source = TOOLS.parent / "guides/the-machine-stops.en.json"
     legacy = deepcopy(json.loads(source.read_bytes()))
+    legacy["chapters"][0].pop("keywordExplanations", None)
     legacy["chapters"][0][field] = value
     # Blank text was never valid, even for a previously saved guide.
-    if not isinstance(value, list) or all(item.strip() for item in value):
+    if field != "keywordExplanations" and (not isinstance(value, list) or all(item.strip() for item in value)):
         assert guide.validate(legacy) is legacy
     with pytest.raises(ValueError):
         guide.publish(legacy, tmp_path)
@@ -306,7 +312,10 @@ def test_book_profile_keeps_first_publication_separate_from_the_catalog_edition(
         assert "About the book" in html
 
 
-@pytest.mark.parametrize("material", ["epub", "json", "toc", "title", "unknown"])
+@pytest.mark.parametrize("material", [
+    "epub", "json", "toc", "title", "unknown", "missing_explanations", "wrong_term",
+    "repeated_term", "repeated_explanation", "self_definition",
+])
 def test_generate_through_local_model_then_read_published_chapters(tmp_path, material):
     source = tmp_path / "edition.epub"
     with ZipFile(source, "w") as z:
@@ -315,7 +324,27 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
         z.writestr("OPS/nav.xhtml", '<html><body><nav role="doc-toc"><ol><li><a href="s.xhtml#a">Morning</a></li><li><a href="s.xhtml#b">Evening</a></li></ol></nav></body></html>')
         z.writestr("OPS/s.xhtml", '<html><body><section id="a"><p>Sunrise</p></section><section id="b"><p>Sunset</p></section></body></html>')
 
-    sample = json.loads((TOOLS.parent / "guides/the-machine-stops.en.json").read_bytes())
+    if material in {"json", "toc", "title"}:
+        source = tmp_path / "edition.json"
+        entries = [
+            {"title": "Morning", "text": "Sunrise"},
+            {"title": "Evening", "text": "Sunset"},
+        ]
+        if material == "toc":
+            entries = [{"title": entry["title"], "text": ""} for entry in entries]
+        elif material == "title":
+            entries = []
+        source.write_text(json.dumps({"chapters": entries}))
+    overview = tmp_path / "overview.json"
+    overview.write_text(json.dumps({
+        "summary": "A quick guide.", "keyPoints": ["First light, then night."],
+        "sourceURL": "https://example.org/guide", "attribution": "Test author",
+    }))
+    meanings = {
+        "dawn": "The day begins when the first light appears.",
+        "horizon": "The sun first appears along this line.",
+        "dusk": "The last light fades before night falls.",
+    }
     calls = []
 
     class Model(BaseHTTPRequestHandler):
@@ -324,14 +353,26 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
             req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             prompt = req["messages"][1]["content"]
             calls.append(prompt)
-            assert prompt.startswith("Return aiNarrative")
-            reply = dict(sample["chapters"][0], aiNarrative=(
-                f"Draft {len(calls)} opens the chapter.\n\n"
-                "The next paragraph develops its central idea.\n\n"
-                "The final paragraph considers what follows."
-            ))
+            reply = {
+                "aiNarrative": "The sun appears.\n\nBirds wake up.\n\nThe day ends.",
+                "keySentences": ["First light.", "The sun rises.", "The sun sets."],
+                "keywords": list(meanings), "keywordExplanations": meanings.copy(),
+                "inspectionQuestions": ["Who wakes up?", "Where is the sun?"],
+                "estimatedMinutes": 3,
+            }
             if material == "unknown":
                 reply = {"unavailable": True}
+            elif material == "missing_explanations":
+                reply.pop("keywordExplanations")
+            elif material == "wrong_term":
+                explanations = reply["keywordExplanations"]
+                explanations["noon"] = explanations.pop("dusk")
+            elif material == "repeated_term":
+                reply["keywords"].append("dawn")
+            elif material == "repeated_explanation":
+                reply["keywordExplanations"]["dusk"] = meanings["dawn"].upper()
+            elif material == "self_definition":
+                reply["keywordExplanations"]["dawn"] = " DAWN "
             body = json.dumps({"choices": [{"message": {"content": json.dumps(reply)}}]}).encode()
             self.send_response(200)
             self.end_headers()
@@ -344,23 +385,17 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     draft = tmp_path / "draft.json"
-    overview = tmp_path / "overview.json"
-    overview.write_text(json.dumps({
-        "summary": "A quick guide.", "keyPoints": ["First light, then night."],
-        "attribution": "Test edition", "sourceURL": "https://example.org/guide"
-    }))
-    if material != "epub":
-        source = tmp_path / "chapters.json"
-        entries = [{"title": "Morning", "text": "Sunrise"}, {"title": "Evening", "text": "Sunset"}]
-        if material == "toc":
-            entries = [{"title": entry["title"], "text": ""} for entry in entries]
-        elif material == "title":
-            entries = []
-        source.write_text(json.dumps({"chapters": entries}))
     args = SimpleNamespace(endpoint=f"http://127.0.0.1:{server.server_port}/v1", language="en",
-        model="contract-test", chunk_chars=10000, source=source,
-        overview=overview, title=None, work="OL88800W",
+        model="contract-test", chunk_chars=10000, source=source, overview=overview, title=None, work="OL88800W",
         edition="Test edition", output=draft, timeout=5)
+    errors = {
+        "unknown": "could not identify",
+        "missing_explanations": "omitted keyword",
+        "wrong_term": "each keyword",
+        "repeated_term": "appear twice",
+        "repeated_explanation": "distinct explanation",
+        "self_definition": "explain itself",
+    }
     try:
         if material in {"title", "toc"}:
             # A title or table of contents alone is no longer a valid source.
@@ -368,8 +403,8 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
                 guide.generate(args)
             assert calls == [] and not draft.exists()
             return
-        if material == "unknown":
-            with pytest.raises(ValueError, match="could not identify"):
+        if material in errors:
+            with pytest.raises(ValueError, match=errors[material]):
                 guide.generate(args)
         else:
             guide.generate(args)
@@ -377,10 +412,11 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
         server.shutdown()
         thread.join()
         server.server_close()
-    if material == "unknown":
-        assert len(calls) == 1 and not draft.exists()
+    if material in errors:
+        assert calls and not draft.exists()
         return
     assert len(calls) == 2
+    assert all("keywordExplanations" in prompt for prompt in calls)
     assert "Sunrise" in calls[0] and "Sunset" not in calls[0]
     assert "Sunset" in calls[1] and "Sunrise" not in calls[1]
     root = tmp_path / "site"
@@ -389,8 +425,9 @@ def test_generate_through_local_model_then_read_published_chapters(tmp_path, mat
     digest = run([sys.executable, str(TOOLS / "guide.py"), "publish", str(draft), "--site", str(root)],
                  text=True, capture_output=True, check=True).stdout.strip()
     published = json.loads((root / "data/guides" / (digest + ".json")).read_bytes())
-    assert published["summary"] == "A quick guide.\n\nTest edition https://example.org/guide"
+    assert published["summary"] == "A quick guide.\n\nTest author https://example.org/guide"
     assert published["keyPoints"] == ["First light, then night."]
+    assert all(chapter["keywordExplanations"] == meanings for chapter in published["chapters"])
     assert [c["chapterTitle"] for c in published["chapters"]] == ["Morning", "Evening"]
     assert not any(s in json.dumps(published) for s in ("Sunrise", "Sunset"))
     assert json.loads((root / "data/guides.json").read_bytes())["OL88800W"]["en"] == digest

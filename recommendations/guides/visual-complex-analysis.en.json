@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "Imagine a town where all the children learn to read music and nobody ever hears a note. Needham dreamed up this place for his first preface. You might recognize the town if you’ve ever got full marks for a calculation without the faintest idea what the answer looks like.\n\nBoth prefaces use a picture to find the derivative of the tangent function. The newer one comes with a magnifying glass. As the turn gets smaller, the little triangle comes to look more and more like the big one. Two lengths all but disappear, yet their ratio has a perfectly good limit. The symbol ≍ is Needham’s shorthand for an idea he found in Newton.\n\nThe first edition had 501 illustrations without a single caption. All 503 now have one. Penrose welcomed the change: the captions help the pictures tell their mathematical story.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Roger Penrose": "Penrose welcomes a change readers can spot under every picture. The captions now let the illustrations carry a mathematical story of their own.",
+        "Newton": "Needham borrows an idea from Newton to compare two lengths as both dwindle almost to nothing in the tangent diagram.",
+        "limiting ratios": "Needham’s symbol ≍ says a ratio tends to one. The two lengths need never be equal in any triangle you actually draw.",
+        "magnification": "Look through the magnifying glass as the turn gets smaller. The little triangle begins to look like a copy of the large one.",
+        "captions": "The first edition left all 501 pictures to speak for themselves. The new edition gives each of its 503 illustrations a few words of guidance."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · A Quarter-Turn Called i",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "How did that 4 in the cubic equation ever find its way home? Cube 2+i and 2−i separately. Out come the two strange numbers the formula turned up, 2+11i and 2−11i. Bombelli recognized the pair of roots. Add them and the i disappears.\n\nThe same i also helps explain rotation. Pick any nonzero arrow z. Walk four copies of it, turn left through a right angle and walk three more lengths. That second leg is 3iz. The arrow joining start to finish is five times as long as z. You can read its turn straight off the triangle.\n\nNow let the tip move under its own steam. It starts at 1, with velocity always equal to i times its position. All its motion is sideways, so its radius stays one and so does its speed. After time t, its coordinates are cos t and sin t. There are the two ingredients of Euler’s formula.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "complex plane": "The point 2+i sits two steps to the right and one up. Its partner 2−i lies just as far below the horizontal axis.",
+        "argument": "Measure the turn from the positive real axis to a nonzero arrow. One extra full turn brings you back to the same direction.",
+        "multiplication": "Multiply the lengths and add the angles. In particular, multiplying by i turns an arrow a quarter-turn left without stretching it.",
+        "Euler’s formula": "Follow the point that starts at 1 and circles at unit speed. Its two coordinates give the cosine and sine in the complex exponential.",
+        "unit circle": "Every arrow from the origin to this circle has length one. Multiplying by such an arrow turns a figure without resizing it."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · Footprints in the Snow",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Trace a left footprint on a transparent sheet. How much sliding and turning will it take to cover the next right footprint exactly? The footprints are mirror images; sliding and turning on the table cannot match them without flipping the sheet.\n\nSuppose you know exactly where two pinholes in the sheet should go. You even know the distances from a third hole to the first two. Draw a circle for each distance. You’ll generally have two intersections to choose from. Which one you pick tells you which side of the sheet faces up. Pin down three holes off a common line and the position of the entire sheet is fixed.\n\nNow reflect the sheet successively across two lines. Intersecting creases give a rotation through twice the angle between them. Parallel creases give a slide through twice their separation. Imagine snowy tracks with the line of reflection rubbed out. Once you’ve flipped the print, how far along that line do you still have to go?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "rigid motion": "Slide, turn or flip the transparent sheet. The distance between any pair of pinholes stays the same.",
+        "orientation": "Mark three noncollinear holes in counterclockwise order. Flipping the sheet reverses that order, which explains the trouble with matching left and right footprints.",
+        "similarity": "A larger copy can still have the shape of the original. Every pair of corresponding lengths has to share the same scale factor.",
+        "reflection axis": "Join a point off the mirror to its reflection. The mirror line crosses that segment halfway along and at right angles.",
+        "glide reflection": "Flip the left footprint across the line of the tracks, then slide it along that line to reach the next right print."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Two Volcanoes Invisible from the Real Axis",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "Along the real axis, 1/(1+x²) looks like a smooth hill. Yet its power series about zero does not converge everywhere. Put in 2 and the first terms are 1, −4, 16, −64. What blocks its way?\n\nPut a complex z into the same expression and use the modulus as height. Two volcanoes rise on the imaginary axis at i and −i. Both are singularities one unit from zero, so the series centred at zero converges inside the circle of radius 1.\n\nMove the centre to 1 and the distance to the nearest singularity becomes √2, changing the radius of convergence. The exponential shows another piece of complex geometry: increase the imaginary part of the input by 2π and the output makes one circuit around zero. Its modulus alone cannot show that journey.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "modular surface": "The height above each input gives the size of the output. A trip around zero can go completely unnoticed if the height stays constant.",
+        "pole": "The two volcanoes mark i and −i. Near either one the height grows without bound, though the hill along the real axis looks quite smooth.",
+        "circle of convergence": "Move the centre of this expansion from 0 to 1 and the nearest volcano is now √2 units away. The circle grows with that distance.",
+        "power series": "The terms add up powers of the displacement from a chosen centre. Too far from it, even a smooth-looking hill can defeat the expansion.",
+        "exponential": "Add 2π to the imaginary part of the input. The output makes a full turn and comes back to the same point."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · One Lap, Another Cube Root",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "Follow a cube root continuously along a closed path. To predict where it finishes, count the path’s net turns around zero. If those turns add to zero, the root returns to a, however tortuous the road.\n\nMake one positive turn instead. Divide the accumulated angle by three and the root has travelled through 120 degrees, landing on its neighbour. Cutting a slit in the map makes it easy to name the three branches. To keep moving smoothly across the slit, you may have to change names.\n\nHere’s another place your eyes can fool you. Send the vertices of a regular hexagon on the unit circle through the exponential. The six images balance almost exactly at 1. The chain of arrows appears closed, but a small gap remains. Sample the original circle ever more finely. The mean over the entire circle really is the value at its centre, exactly 1.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "cube root": "The three roots of a nonzero number form an equilateral triangle. Following one around a circuit can take you to its neighbour.",
+        "branch point": "A single lap around zero turns the cube root through 120 degrees. The input is home again while the root is one place over.",
+        "branch cut": "A slit keeps a path in the remaining region from circling zero. That makes it possible to keep a continuous name for each root.",
+        "complex logarithm": "You can add a whole turn to the angle without changing the point. The logarithm, however, moves up by 2πi.",
+        "centroid": "Give the three cube roots equal weight. Their triangle balances at the origin, however large it is or which way it faces."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · A Row of Circles Between Two Straight Lines",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "A chain of dwindling circles squeezes into the corner where two circular arcs touch. The question is how high their centres sit above the baseline. Before labelling every radius, put the centre of inversion right where the chain runs out of room.\n\nAfter inversion both big circles have straightened out. Their only common point has gone to infinity, leaving two parallel lines. The little circles caught between them are now all the same size. Needham chose his circle of inversion to meet the third circle at right angles, so that one goes back onto itself. Counting from C₀, the centre of Cₙ lies at a height of 2nrₙ, where rₙ is its radius.\n\nPick up an orange to stand in for the Riemann sphere. Inversion in the unit circle swaps the two halves by reflection across the equator. Reflect once more in the vertical plane through the real axis. The orange has made a half-turn about that axis. Now you have the map 1/z.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "inversion": "Points on the same ray trade places at distances whose product is the squared radius. Points on the circle stay put.",
+        "tangency": "The two large circles touch at a single point. Sending that point to infinity leaves two parallel lines with the little circles between them.",
+        "generalized circle": "Count straight lines as circles through infinity and inversion can straighten a circle without taking it outside the family.",
+        "stereographic projection": "Think of an orange lit from a single point on the peel. Rays through the other points carry their picture onto a plane.",
+        "Riemann sphere": "One extra point at infinity closes up the complex plane. On Needham’s orange, inversion in the unit circle exchanges the two hemispheres."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Home in Six Moves",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "A shaded region changes shape at each step of a transformation, then returns after six steps. Another turns while shrinking. Complex multiplication lies behind both motions.\n\nFor a Möbius transformation with two distinct fixed points, change coordinates so the points become 0 and ∞. The transformation then amounts to multiplying by a nonzero constant. The first example turns 60 degrees each time; the second changes scale too. If a pure rotation is an irrational fraction of a full turn, a finite nonzero point never returns exactly to its start.\n\nA nonidentity transformation with just one fixed point behaves differently. Send that point to ∞ and circles tangent there become parallel lines; the transformation becomes a translation. Each step moves a point the same distance in the same direction.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Möbius transformation": "Say where three distinct points of the sphere go, with three distinct destinations, and you’ve specified the whole fractional linear map.",
+        "fixed point": "The transformed picture can shrink and turn while two points stay where they are. Needham moves those points to zero and infinity for a clearer view.",
+        "cross-ratio": "Four marked points can look quite different after the transformation. This combination of their differences keeps exactly the same value.",
+        "multiplier": "At a fixed point the derivative tells us how a tiny nearby arrow turns and how much its length changes.",
+        "disc automorphism": "This map sends the disc one-to-one onto itself and is analytic in both directions."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · Where the Point Goes and How the Hand Turns",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "A black T has travelled through the squaring map. Mark a point z at its foot. Seen from the origin, a point that used to lie at 30 degrees now lies at 60. If the T wore a watch, would the minute hand turn through a whole 60 degrees?\n\nAttach a tiny step h at z for the hand. Expand (z+h)² and take away z². That leaves 2zh+h². Halve the hand’s length and the last term shrinks to a quarter of its former size. The effect on the hand looks more and more like multiplication by 2z. Its turn is just 30 degrees. Its length is scaled by twice the distance of z from zero.\n\nTwo families of hyperbolas produced by squaring meet at right angles. So do the edges of a long thin rectangle. To recognize an approximate square, compare adjacent sides. Our multiplier gives them the same scale.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "complex derivative": "Where the derivative is nonzero, it records both the turn and the change of scale of a tiny hand on the travelling T.",
+        "local scale": "Under squaring, a tiny hand at z grows by a factor of twice the distance from z to the origin, to first order.",
+        "twist": "The point’s bearing doubles from 30 to 60 degrees. The tiny hand turns by only 30 degrees, the angle of the derivative.",
+        "squaring": "For a tiny step h from z, the change is 2zh plus h². Halving the step quarters the second term.",
+        "Jacobian matrix": "This two-by-two table of real partial derivatives describes the first-order motion of a tiny figure under a differentiable plane map."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · Turn Up the Microscope",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "Draw a circle of radius ε around zero. Squaring sends it to a circle of radius ε². Enlarge both pictures by 1/ε. One circle comes up beautifully, while the other looks more and more like a dot. The squaring map has a perfectly good derivative here. It happens to be zero.\n\nGive the image a microscope of its own with magnification 1/ε². There’s the missing circle. Walk once around the original and the image makes two trips. Zero is a critical point of the squaring map. Coming back the other way brings you up against two branches of the square root.\n\nExercise 12 has a different surprise. Divide xy by the conjugate of z and put in zero at the origin. Come in along either axis and the value stays obligingly at zero. Along y=x, it’s of the same order as your step. Four partial derivatives can satisfy two equations and still miss what’s happening between the axes.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "critical point": "Squaring has a derivative at zero. Its value is zero, which explains why the image circle disappears under the first microscope.",
+        "branch point": "Walk once around zero following a square root continuously. You come back with the other root at the very place you started.",
+        "conjugation": "Reflection across the real axis keeps right angles intact while turning a counterclockwise trip into a clockwise one.",
+        "Cauchy–Riemann equations": "For a real differentiable map, these relations make the linear approximation act like complex multiplication. Checking the axes alone can miss trouble.",
+        "real differentiability": "A plane map can have a perfectly good real linear approximation that reverses orientation. Reflection gives the simplest warning."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · The Upstairs Neighbours Move in Step",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "The complex logarithm is multivalued: for one nonzero point z, its logarithm values differ vertically by multiples of 2πi. Choosing a locally continuous branch lets us study how a small movement of z changes the corresponding logarithm value.\n\nLet z turn counterclockwise through a small angle δ on a circle of radius r. You’ve travelled an arc of length rδ. Upstairs everybody has moved straight up by δ. The turn that takes the tangent to the upward vertical cancels the argument of z. Combine that turn with the scale factor 1/r and you have the derivative 1/z.\n\nThe calculation avoids zero and follows a continuous branch. Logarithm branches differ only by constants, so each has derivative 1/z. That does not make derivatives of all multivalued functions single-valued: different cube-root branches differ by rotations, and their derivatives differ with the chosen branch too.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "complex logarithm": "The possible readings above a nonzero point are spaced 2πi apart. A continuous local choice lets the reader follow one of them.",
+        "polar coordinates": "Specify the radius and angle. On a circle of radius r, a small turn of δ radians covers an arc of length rδ.",
+        "chain rule": "When one map follows another, multiply the derivative at the starting point by the next derivative at the point you’ve reached.",
+        "termwise differentiation": "Strictly inside the circle of convergence you can take the derivative of each term of the power series and add the results.",
+        "exponential": "The derivative of the complex exponential is the same exponential. One turn of the output brings it back to its starting value."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · How Far Can an Eyelash Reach?",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "An eyelash falls on a street in San Francisco. Imagine California as one connected open region. Two mathematicians hand you functions analytic throughout the state. If their answers agree all along the fallen lash, can they disagree in Los Angeles?\n\nNeedham can afford to bet the whole state. Even that tiny arc supplies infinitely many points of agreement crowding towards a point inside the region. The tip alone wouldn’t do. A fresh expansion of the geometric series about −1 overlaps the old disc in more than enough places to identify our old friend 1/(1−z).\n\nTry the bet on a travelling logarithm and see what changes. Start with the value zero at 1. Reach −1 by a semicircle above zero and you arrive at iπ. Take the lower route and you get −iπ. Every new chart agrees with its immediate predecessor. No single-valued logarithm on a neighbourhood of both routes can accommodate both arrivals.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "complex curvature": "Needham packages the bending of several curves in one arrow. Its projection along a directed line gives the signed curvature of the line’s image at a regular point.",
+        "analytic continuation": "Each new chart agrees with its neighbour. The logarithm shows why going all the way around a point may still change the answer.",
+        "identity theorem": "Agreement along one eyelash in San Francisco settles the question in Los Angeles if both functions are analytic across the same connected region.",
+        "Schwarz reflection": "An analytic function taking real values continuously along a straight real boundary can extend across it by reflecting both input and output.",
+        "natural boundary": "A single obstacle might leave room to go around. On a natural boundary every point bars the way to further analytic continuation across it."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Can an Ant Tell the Paper Has Bent?",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Invite an ant to walk out a triangle on paper and measure its three angles. While it isn’t looking, roll the paper into a tube without stretching or squeezing it. Have the ant check again. Still 180 degrees. You can see the bend from outside, but the ant’s measurements give nothing away.\n\nNow put it on the crooked neck of a squash. Draw little triangles whose sides follow geodesics along the skin. On the bulging belly the angles can add up to a little extra. In the saddle of the neck they can come up short. Measure in radians and subtract π. The signed remainder is the angular excess.\n\nOn a sphere the extra angle measures land. Extend the sides into great circles and form three lunes. Together they cover half a sphere plus two copies of the triangle. Each lune’s share depends only on its angle. Out comes the excess, the triangle’s area divided by the radius squared.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "geodesic": "A short piece of taut thread against the skin gives the ant a locally shortest route. Longer stretches can lose that property.",
+        "Gaussian curvature": "Rolling paper into a tube leaves this curvature at zero. The squash has a positive patch on its belly and a negative one on its neck.",
+        "angular excess": "Subtract π from the three angles of a geodesic triangle measured together in radians. On a saddle even the excess can be negative.",
+        "great circle": "Slice the sphere through its centre. The circle around the cut gives a route that follows a geodesic along the surface.",
+        "spherical geometry": "A geodesic triangle on a sphere has extra angle to spare. In radians that excess equals its area divided by the squared radius."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · A Horizon Forever Out of Reach",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Tie a string to a paperweight and drag the free end along the edge of a desk. With the string taut, the weight traces a tractrix. Spin that curve about its asymptote to make a pseudosphere. Unfortunately this surface has an edge. Beltrami found a way to carry its rules for measuring length onto a bigger map.\n\nIn the upper half-plane, a traveller heads towards the real axis at constant hyperbolic speed. It takes just as long to go from height 1 to 1/2 as it did from 2 to 1. Next comes 1/4. The steps on paper shrink, and so does the ruler underfoot. Give the traveller forever and the axis is still out of reach.\n\nNow consider the Poincaré disc. Its centre looks wonderfully privileged. Yet move another place to the middle and, for all the changes in the drawn arcs, the inhabitants’ rulers and protractors register nothing amiss. Whose centre is it?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "hyperbolic plane": "The curvature is the same negative number everywhere. The shrinking steps on Beltrami’s map disguise how far a traveller can go.",
+        "pseudosphere": "Spin the curve traced by a dragged weight and you get a surface with an edge. It models only part of the hyperbolic plane.",
+        "upper half-plane": "Dropping from height 2 to 1 takes just as long as going from 1 to a half at the same hyperbolic speed.",
+        "disc model": "The picture fits inside a circle, yet the inhabitants can travel forever towards its rim. Even the apparent privilege of the centre is an illusion.",
+        "ideal boundary": "Each step towards the real axis looks smaller on the map. The traveller’s ruler shrinks too, leaving the horizon forever out of reach."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · Two Roots Inside a Tangle",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Draw a tangled loop and fix the tail of an arrow at a point off the line. Run the tip around the loop. Forget how many changes of mind the arrow makes. Count the turns left over after subtracting clockwise turns from counterclockwise ones. A point can appear enclosed while clockwise and counterclockwise turns cancel, giving net winding zero.\n\nNow take three arrows. Each starts at a root of a cubic and points to z travelling counterclockwise around a simple loop. The two inside arrows each make one full turn. The outside one merely swings back and forth. Multiplication adds the angles, so the image winds twice about zero.\n\nMerge two roots and a double root still counts twice. Counting sheets of paper under a general continuous map takes more care. Fold the paper over. A point above the crease has two layers, one face up and one face down. Their contributions of +1 and −1 cancel.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "winding number": "Follow the arrow from a fixed point off the loop. A clockwise turn cancels a counterclockwise one, however tangled the drawing looks.",
+        "crossing rule": "Draw a ray from your point that the path crosses cleanly. Give opposite crossings opposite signs and add them up.",
+        "argument principle": "For a function analytic except for poles inside a simple positive loop, the image counts zeros minus poles with multiplicity. The loop itself must avoid both.",
+        "multiplicity": "Bring two roots together in the picture. The arrows now lie on top of one another, yet a double root still contributes two turns.",
+        "local degree": "Trace a tiny positive loop around an isolated zero. The net turns of the image around zero give its local contribution."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · How Short a Leash?",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "You and your dog go round a tree and each return to your respective starting points. Let the dog wander all it likes, provided the leash stays shorter than your distance to the tree at every instant. Reel the dog in gradually. The leash can never touch the tree, so the two loops have the same winding number.\n\nPut the tree at zero. You follow f and the dog follows f+g. Suppose f and g are analytic on and inside a simple closed contour. If the modulus of g stays below that of f all along the boundary, the two functions f and f+g have equally many zeros inside, counting multiplicities.\n\nNext time you measure a distance, check the ruler. Square 1/2 and 3/4. Their ordinary separation grows from 1/4 to 5/16. Using hyperbolic distance on the unit disc, however, the separation shrinks from about 0.85 to 0.76. Squaring maps the disc into itself, illustrating the Schwarz–Pick result that such analytic maps do not increase hyperbolic distance.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Rouché’s theorem": "The leash stays shorter than the distance to the tree. Likewise an analytic perturbation smaller than the function all along the boundary preserves the total interior zero count.",
+        "maximum modulus principle": "Inside a connected region, the magnitude of a nonconstant analytic function can’t have a local peak, even a flat-topped one.",
+        "Schwarz–Pick lemma": "Squaring moves the two sample points farther apart on paper. Like every analytic map of the disc into itself, it cannot increase their hyperbolic distance.",
+        "hyperbolic distance": "Near the rim of the disc a short stroke can stand for a long journey. The page and the traveller are using different rulers.",
+        "pole": "At a pole the function’s magnitude grows beyond every bound as you approach. The zero-counting argument here requires analyticity throughout the enclosed region."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Walk a Circle, Draw a Straight Line",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "Chop a winding path into small pieces and draw an arrow across each piece from start to finish. Multiply each arrow by a function value sampled on its piece, then join the results head to tail. As you refine the cuts, the displacement from the first tail to the last tip approaches the complex integral.\n\nWalk counterclockwise around zero on a circle. At angle θ the tangent has turned θ past the upward vertical. Multiplying by 1/z undoes exactly that turn. Every little step points up. A larger radius gives a longer walk through the same small angle and a smaller multiplier to match. One circuit takes you straight up to 2πi.\n\nTry the conjugate of z. Same direction, but now you multiply lengths by the radius. Double the radius and the displacement quadruples. For a path with two lobes travelled in opposite directions, the area hidden in this integral comes with signs.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "contour integral": "Multiply each little step by the function value and join the new arrows head to tail. Their limiting displacement is the integral.",
+        "Riemann sum": "One choice of short pieces and sample values gives an approximation. Refine the cuts to see where the last arrowhead settles.",
+        "directed path": "Run the same path backwards. Every displacement changes sign, and the final arrow points the opposite way.",
+        "winding number": "With the factor 1/z each counterclockwise circuit of a circle about zero adds 2πi. A clockwise trip takes that much away.",
+        "signed area": "A loop with two lobes can surround plenty of space and still give zero signed area if equal lobes are traced in opposite directions."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Every Shared Edge Gets Two Trips",
@@ -382,9 +494,16 @@
         "Why do the interior edges disappear when you circle each square counterclockwise?",
         "A closed path has winding number 1 in one region and 2 in another. How many times should residues in each region be counted?"
       ],
-      "aiNarrative": "Lay squared paper inside a loop and walk round every square counterclockwise. Stand on a shared vertical edge. The square to your left sends you up and the one to your right sends you down. The two integrals cancel exactly. Accounting for the whole outer boundary has become a job for individual squares.\n\nBut why should each square give zero? An analytic map takes a tiny square, to first order, to a square of the same orientation or to a point. Pair up opposite edges and the leading contributions cancel. Conjugation gives a square too, but flips it over. Each cell now contributes 2i times its area.\n\nIf there are spots the paper must avoid, leave a little circle round each. For example, a closed path may wind once around each of three singularities and twice around each of two others. Weight the residues by those winding numbers, add up and multiply by 2πi. Different winding numbers weight the residues differently.",
+      "aiNarrative": "Lay squared paper inside a loop and walk round every square counterclockwise. Stand on a shared vertical edge. The square to your left sends you up and the one to your right sends you down. The two integrals cancel exactly. Accounting for the whole outer boundary has become a job for individual squares.\n\nBut why should each square give zero? An analytic map takes a tiny square, to first order, to a square of the same orientation or to a point. Pair up opposite edges and the leading contributions cancel. Conjugation gives a square too, but flips it over. Each cell now contributes 2i times its area.\n\nIf there are spots the paper must avoid, leave a little circle round each. For example, a closed path may wind once around each of three singularities and twice around each of two others. Weight the residues by those winding numbers, add up and multiply by 2πi.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Cauchy’s theorem": "Both trips along a shared edge cancel. For a function analytic throughout a simply connected region, every closed path there gives zero integral.",
+        "antiderivative": "When the function has a primitive throughout the region, the path integral is its final value minus its initial one.",
+        "deformation": "A loop can change shape without changing the integral, provided the whole continuous movement stays where the function is analytic.",
+        "residue": "In the local series the coefficient of the inverse first power determines the integral around a small positive circle enclosing that singularity alone.",
+        "winding number": "A loop might go once around three singularities and twice around two more. Each turn adds another copy of that point’s contribution."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · The Centre Is Written on the Rim",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "String equal masses at equal intervals round a circle. Let an analytic function carry the beads to another sheet of paper. Some end up shoulder to shoulder and others miles apart. The problem asks for their centre of mass. Resist the urge to tidy up the spacing. You’d be answering a different question.\n\nIntegrate f(z)/(z−a) counterclockwise around a simple closed curve enclosing a. With f analytic on and inside the loop you can shrink the path to a little circle about a. Writing the circle as z=a+re^(iθ) gives dz/(z−a)=i dθ. Divide the integral by 2πi and you have a circular mean. Keep shrinking. The beads crowd towards f(a) while the mean stays put.\n\nThere’s more to those beads. Now move the point of interest off centre. As long as it remains inside the circle, a geometric series takes care of the denominator. Collect the terms and you can read off every derivative at the centre from the rim.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Cauchy’s formula": "Values on a simple closed curve tell us every value inside when the function is analytic on and throughout the region it encloses.",
+        "circular mean": "Average the images of points spaced evenly on the original circle. With finer sampling the mean tends to the analytic function’s value at the centre.",
+        "centroid": "Some beads land close together. Resist the temptation to space them out again before finding where the transformed necklace balances.",
+        "Taylor series": "Each successive derivative at the centre supplies another coefficient once divided by the corresponding factorial. Needham reads those derivatives from the rim.",
+        "geometric series": "Keeping the point of interest inside the circle lets the reciprocal in the integral unfold into powers, one coefficient at a time."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Halfway Between Integers",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "Who would reach for a big square to add up 1+1/4+1/9+…? The square encloses the poles of cot(πz)/z² inside it. Each nonzero integer n supplies a residue of 1/(πn²). Collect from both ends of the number line and you’ve picked up the sum twice over, with a factor of 1/π.\n\nZero needs its own calculation. It’s a third-order pole with residue −π/3. Draw the sides at half-integers to keep the cotangent uniformly bounded there. The perimeter grows linearly while the denominator grows quadratically. As the square expands the integral tends to zero. The origin’s contribution balances the others, giving π²/6 for the sum over positive integers.\n\nIn another example, the fraction 1/[(1−z)(2−z)] runs into trouble at 1 and 2. Between the two circles, both 1/z and z/2 have modulus less than one. A series running towards negative powers and another running towards positive powers can meet here.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "residue": "The term with exponent minus one supplies the residue. Even the third-order pole at zero has just one such coefficient.",
+        "cotangent": "The poles of cot(πz) sit at the integers. Drawing the sides of the square halfway between them keeps the path clear.",
+        "reciprocal squares": "The square collects contributions from positive and negative integers. That’s why the sum beginning with one, a quarter and a ninth appears twice.",
+        "Laurent series": "Between the two circles one expansion contributes negative powers of z and another contributes nonnegative powers. Together they describe the same fraction.",
+        "annulus": "The singularities at 1 and 2 mark two circles about zero. The open ring between them is where the two expansions meet."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · Move the Tails and the Water Flows",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "Usually you draw f(z) from the origin and see where it points. Slide that very arrow over to z. Give every point an arrow and suddenly you have a wind map. Start with z/2 pointing straight outwards. Multiply each arrow by i and the wind blows round in circles.\n\nA family of arcs can carry electric current through a thin copper plate or water from a source to a drain. Take one symmetric point source in steady incompressible flow. Draw two circles around it, the outer one twice as long. The same amount crosses each per second. The outer speed must be half as great.\n\nWalk counterclockwise round a small circle holding a pencil aligned with the arrows. Round a source your pencil makes one positive turn. Reverse the flow and you start with the pencil pointing the other way, yet it still makes one positive turn. Try a simple saddle. Your wrist turns the other way.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "vector field": "Slide each arrow from the origin to the point where you evaluated the function. A page of separate values becomes a wind map.",
+        "streamline": "Trace a curve whose tangent follows the arrows. When the outward arrows all turn a quarter-turn, the new paths are circles.",
+        "source": "Water spreads from a single point. In the symmetric example the same amount crosses every circle each second, so speed falls as the circles grow.",
+        "sink": "Reverse the arrows and the water heads inwards. Following their directions around a little circle still turns your pencil once in the positive direction.",
+        "index": "Hold a pencil parallel to the arrows on a small counterclockwise circuit. A source and a sink each give one positive turn, a simple saddle one negative."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · Honey Meets Three Holes",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "Pour a little honey onto the highest spot of a surface with three holes. A source at the top and a sink at the bottom contribute +1 each. The flow encounters those three holes on its way down. At each one the honey has to divide and then come together again. Each hole has a splitting point and a meeting point, both saddles of index −1. By the bottom the tally is 2−6, or −4.\n\nWould a different pour undo all that counting? Needham divides the surface into patches. On each patch he measures the turns of two fields against the same reference arrows. Subtraction removes the reference. When the patches come together, shared edges cancel. Change the whole pattern of flow and the index sum survives.\n\nExercise 12 changes the picture again. Use orange peel for a sphere. Put a source in every face of a polyhedron, a sink at every vertex and a saddle on every edge. There’s another way to count faces plus vertices minus edges and get two.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "tangent field": "An arrow showing which way the honey flows lies in the plane tangent to the surface at its tail.",
+        "saddle": "At a saddle the honey approaches from some directions and heads away in others. Each such turn in the story contributes minus one.",
+        "genus": "Count the handles of a closed connected orientable surface. A sphere has none, a torus one and the honey-covered example three.",
+        "Euler characteristic": "For a closed connected orientable surface, subtract twice the number of handles from two. The three-handled example comes out at minus four.",
+        "Poincaré–Hopf theorem": "Pour the honey differently and the zeros may move. On a closed surface their indices still add up to the Euler characteristic when the zeros are isolated."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · A Puck Takes the Bend, Water Crosses It",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "A puck slides along a curved groove. Ignore friction. A force along the groove speeds the puck up or slows it down. A sideways force does no work on that displacement. Now draw the groove’s course across running water and ask how much crosses it per second. Suddenly the sideways direction is the one you want.\n\nBoth questions fit into one calculation. At z take the arrow representing the function value and reverse its vertical component. Project along your route for work and to your right for flux. Multiply each by a tiny length of path and add along the way. You have the real and imaginary parts of one complex integral.\n\nIn the Pólya field of 1/z water runs out from zero at speed 1/r. Walk a concentric circle counterclockwise. No water follows you, yet 2π crosses your path. A path that winds twice around the source gives 4π. On the little loop clear of the source, water comes in one side and leaves the other.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "work": "Only the force along the groove speeds the puck up or slows it down. A sideways push contributes nothing to the work on that step.",
+        "flux": "Now lay the groove across running water. The sideways component counts, with flow towards the walker’s right taken as positive.",
+        "circulation": "Follow a closed route and add up the field’s contribution along each step. Water crossing straight through the route contributes nothing to this total.",
+        "Pólya vector field": "At z reverse the vertical component of the arrow for the function value. The resulting field lets one integral track work and flux together.",
+        "residue": "On one small positive circuit around an isolated singularity, its residue determines both the work along the path and the flux across it."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · How Much Energy in a Square of Water?",
@@ -516,7 +670,14 @@
       ],
       "aiNarrative": "There’s a cheap way to make water look fast. Draw extra streamlines wherever you like. Start with an agreement. The same amount must pass between each neighbouring pair every second. Now, in sufficiently narrow channels, half the width really does mean roughly twice the speed.\n\nAdd equipotentials. Use the same numerical increment for work and flux. Away from zero speed the finer cells look increasingly square. For unit mass per unit area, double the speed and the cell area drops to a quarter. Each little cell contains about the same kinetic energy. Maxwell’s trick gives you a way to estimate energy by counting squares.\n\nFollow two paths from 1, one to 1+i and another to 2+2i; the latter makes an extra circuit around zero. Both destinations have the same bearing from zero. Yet the readings are π/4 and 9π/4. That extra lap has counted the whole output of the source once more.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "stream function": "A streamline keeps one value throughout. Draw its neighbours at equal increments and the gaps begin to tell you something about speed.",
+        "equipotential": "The potential stays constant along this curve. Where the speed is nonzero, the streamlines cross it at right angles.",
+        "complex potential": "The real and imaginary parts of a single analytic function give two readings, the velocity potential and the stream function.",
+        "stagnation point": "Here the velocity arrow has shrunk to zero. The usual picture of two families of curves crossing neatly at right angles needs another look.",
+        "simply connected domain": "Every loop can shrink to a point without leaving the region. A missing source inside a loop can spoil that freedom."
+      }
     },
     {
       "chapterTitle": "Chapter 12 · Same Circles, Different Labels",
@@ -538,7 +699,14 @@
       ],
       "aiNarrative": "Draw concentric circles and label each with its radius. Choose labels in equal steps. You get equally wide gaps. Cut one thin ring into near squares with rays from the centre. Extend the rays and the cells become increasingly squat farther out.\n\nTry again away from the centre. Label each circle with the natural logarithm of its radius. Equal steps in the new labels give wider rings farther out, just enough to compensate for the rays spreading apart. Make the cuts sufficiently fine and the cells look square throughout. Radius and log radius have identical families of level curves. Only the latter satisfies Laplace’s equation here.\n\nThe starred section raises the stakes. Replace the circles with similarly shaped, similarly aligned concentric ellipses, genuinely oval this time. Can any labelling work? At one spot signed curvature decreases along both orthogonal curves. The two rates can’t add up to zero. Relabelling won’t rescue this grid.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "harmonic function": "Average the values around any small circle lying with its interior in the domain. A harmonic function gives the centre value back.",
+        "harmonic conjugate": "A suitable partner lets one harmonic function become the real part of an analytic function and the other its imaginary part.",
+        "equipotentials": "Radius and log radius label exactly the same circles. Only the logarithmic labels satisfy the harmonic condition away from the centre.",
+        "Laplacian": "Add the second partial derivatives in the horizontal and vertical directions. For a harmonic function their sum is zero.",
+        "complex curvature": "On the oval grid the signed curvatures along two crossing curves both decrease at one spot. Their rates can’t cancel as required here."
+      }
     },
     {
       "chapterTitle": "Chapter 12 · Half Ice, Half Steam",
@@ -560,7 +728,14 @@
       ],
       "aiNarrative": "Draw a circle. Water arriving from the left must skirt the edge of the disc. Give every velocity arrow a quarter-turn and the circumference becomes an equipotential. Needham uses pictures like these to carry streamlines and boundary values from one map to another. In another example the circle encloses a metal plate insulated on both faces.\n\nIn 1890, Schwarz gave a geometric method for transferring boundary temperatures along chords. Ice holds half the rim at zero degrees and steam keeps the other half at 100. Once things settle, the centre reads 50. What about a point a near the ice? Draw chords through a and transfer each boundary reading to the opposite end. The distant hot half squeezes into a short arc. Average the new readings by arc length for the temperature at a.\n\nOr stand at a and turn your head in equal tiny steps. Follow ordinary straight lines and the limiting average lies halfway between your temperature and the centre’s. Follow the hyperbolic lines and the average approaches the temperature underfoot.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "flow past obstacles": "Even with a uniform current far away, water can carry different amounts of circulation around the disc. The picture needs that extra information.",
+        "Green’s function": "The response to one point source, with the boundary taken into account, helps tell us how the rest of the region behaves.",
+        "Dirichlet problem": "Hold half the rim at zero and half at 100. The problem asks for the steady temperature everywhere inside the plate.",
+        "Poisson kernel": "A point near the ice gives the cold rim more weight than the distant hot half. At the centre the two halves balance.",
+        "hyperbolic lines": "Follow diameters or arcs meeting the rim at right angles. Looking along these routes gives the temperature underfoot when the readings are averaged over direction."
+      }
     }
   ]
 }

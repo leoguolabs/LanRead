@@ -512,6 +512,12 @@ def book_page(book, params, interface, copy, books, origin):
             is_chapter_view = True
             chapter_obj = guide["chapters"][int(number) - 1]
             intro += f'<h2 lang="{lang}">{escape(chapter_obj["chapterTitle"])}</h2><p lang="{lang}">{escape(chapter_obj["aiNarrative"])}</p>'
+            explanations = chapter_obj.get("keywordExplanations")
+            if explanations:
+                intro += f'<h3>{escape(copy["readerKeywords"])}</h3><dl lang="{lang}">'
+                for term in chapter_obj["keywords"]:
+                    intro += f'<dt>{escape(term)}</dt><dd>{escape(explanations[term])}</dd>'
+                intro += "</dl>"
 
         read = number if is_chapter_view else ("overview" if "read" in params else None)
         page = absolute_discover_url(origin, interface, book=work, lang=language, read=read)

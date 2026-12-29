@@ -33,7 +33,14 @@
         "What conditions determine whether an optimization is safe?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Second edition": "The authors extend the discussion of optimization to machines that can run several instructions at once.",
+        "Front end": "The compiler turns a stream of characters into a structure, checks names and types, then passes on an intermediate version of the computation.",
+        "Optimization": "Two calculations may look alike. The compiler has to check what might have changed between them before it can safely drop one.",
+        "Course plans": "Readers can move from basic translation to different depths of study in optimization.",
+        "Appendix A": "The small working compiler in Appendix A lets readers follow an assignment all the way from characters to intermediate code."
+      }
     },
     {
       "chapterTitle": "Chapter 1: Introduction",
@@ -55,7 +62,14 @@
         "Once macro a expands to x+1, which declaration supplies x in b() and in c()?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Lexical analysis": "The scanner picks out position, initial and rate as names, along with the operators and the number 60.",
+        "Syntax tree": "The plus sign comes first on the page. The tree puts multiplication underneath it so the product supplies the right side of the addition.",
+        "Symbol table": "Looking up rate tells the compiler what type its declaration gave it and helps settle what to do with 60.",
+        "Type conversion": "If rate has a different type from 60, the compiler may need to convert the constant before multiplying.",
+        "Lexical scope": "In the C example, finding the declaration of x that applies at each use explains why the calls print different numbers."
+      }
     },
     {
       "chapterTitle": "Chapter 2: A Simple Syntax-Directed Translator",
@@ -77,7 +91,14 @@
         "Can you accept the input if the postfix expression is complete but a stray right parenthesis remains?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Postfix notation": "Write the operators after their operands and the product comes out first. The expression a+b*c becomes a b c * +.",
+        "Semantic actions": "Putting the instruction to print the plus sign at the end of the rule makes it wait for the whole product.",
+        "Recursive descent": "Each part of the grammar gets a procedure. The one reading a sum can call another to handle a product.",
+        "Left recursion": "A procedure that immediately calls itself to read the same expression can keep calling forever without getting past the first character.",
+        "Empty production": "An empty alternative lets a part of the grammar finish while leaving the next character for the surrounding rule."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Lexical Analysis",
@@ -99,7 +120,14 @@
         "Why must the scanner give back a space read immediately after >?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Lexeme": "The three characters ifx are the exact spelling the scanner reads. Together they make up one lexeme.",
+        "Token": "The token tells the parser what kind of thing it has found. The spelling ifx belongs to the identifier category.",
+        "Longest match": "The scanner could stop at the keyword if. One more look reveals an x, so it takes the longer identifier ifx.",
+        "NFA and DFA": "Several possible states of a nondeterministic recognizer can become one state of a deterministic one, with a definite move for each input.",
+        "Lex": "Give Lex rules for recognizing keywords and identifiers, along with what to do on a match, and it generates the scanner."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Syntax Analysis",
@@ -121,7 +149,14 @@
         "With productions S → a and S → b, how many entries belong in each of the two cells?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Ambiguity": "A single else could belong to either of two nested tests. The choice of tree can change what the program does.",
+        "Left factoring": "If two alternatives start the same way, the parser can read their common opening before deciding which one to follow.",
+        "FIRST and FOLLOW": "FIRST tells which symbols can start an alternative. If that alternative can be empty, FOLLOW tells which symbols may come afterward.",
+        "Shift and reduce": "Shifting puts another input symbol on the stack. Reducing replaces a recognized sequence at the top with the unit it forms.",
+        "LR items": "A dot divides the part of a grammar rule already recognized from the part the parser still expects."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Syntax-Directed Translation",
@@ -143,7 +178,14 @@
         "Can two actions trade places if one looks up a name and the other enters it?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Synthesized attributes": "A subtree that finishes multiplying three by five sends the result, fifteen, up to its parent.",
+        "Inherited attributes": "A subtree given only the instruction to multiply by five needs the three from its left. It inherits that partial result.",
+        "Dependency graph": "An arrow points from the value already needed to the calculation that uses it, showing which step has to come first.",
+        "S-attributed definitions": "If every value comes from below, the evaluator can work from the leaves of the syntax tree up to its root.",
+        "L-attributed definitions": "A node can draw on certain information from its parent and siblings to its left, so the evaluator can work from left to right."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Intermediate Code Generation",
@@ -165,7 +207,14 @@
         "Why do 1+2+\"3\" and \"1\"+2+3 give different strings in Java?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Three-address code": "A calculation breaks into small instructions. Each can use two inputs and give the result a temporary name for the next step.",
+        "Array layout": "To find an element, the compiler needs to know how the rows are stored and how many bytes each element takes.",
+        "Type conversion": "Converting an integer to a floating-point value can make two operands compatible and still lose some precision.",
+        "Short-circuit evaluation": "If the first test in an AND expression fails, the second need never run. In the example that saves an extra tick of a counter.",
+        "Backpatching": "A jump can go into the code before its destination is known. The translator saves its location and returns later to fill in the target."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Run-Time Environments",
@@ -187,7 +236,14 @@
         "Can simple reference counting reclaim two objects whose only references are to each other?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Activation record": "A function call gets its own frame for arguments, temporary values and the address where execution should resume when the function returns.",
+        "Access link": "A nested procedure can follow this link to find a variable declared in an enclosing scope.",
+        "Heap fragmentation": "Free space may add up to plenty of room yet leave no single gap large enough for the next object.",
+        "Reachability": "A heap object can outlive a function call if the caller still has a way to reach it.",
+        "Garbage collection": "A collector can reclaim space when no reference leads to an object from the running program. A forgotten reference can keep it alive."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Code Generation",
@@ -209,7 +265,14 @@
         "Can you color a square with two colors so neighboring vertices differ, even though each vertex has degree two?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Basic block": "A program starts this stretch of instructions at the beginning and runs straight through to the end without an intervening branch.",
+        "Next use": "When every register is occupied, looking ahead for a value the block won't need again can free up a place.",
+        "Register descriptor": "The compiler keeps a running account of the values each register holds, so it knows what reusing one could displace.",
+        "Tree matching": "The compiler matches parts of an expression tree to operations the target machine can perform.",
+        "Graph coloring": "Each color represents a register. Around a square, alternating red and blue works even when the book's shortcut can't establish that two colors suffice."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Machine-Independent Optimizations",
@@ -231,7 +294,14 @@
         "What could happen if you moved a division out of a loop that never runs?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Reaching definitions": "An earlier assignment can still supply a variable's value here if some route to this point leaves it untouched.",
+        "Available expressions": "To reuse an earlier result, the compiler checks that every route here evaluated the expression and left its inputs unchanged.",
+        "Fixed point": "A pass over the flow graph can change what the next pass discovers. At a fixed point another pass leaves the answers unchanged.",
+        "Constant propagation": "At the join, x could be two or three. Keeping just one value per variable loses the clue that x and y always add to five.",
+        "Loop invariants": "Even an unchanged division may be unsafe to move ahead of a loop. What if the loop never runs and the divisor is zero?"
+      }
     },
     {
       "chapterTitle": "Chapter 10: Instruction-Level Parallelism",
@@ -253,7 +323,14 @@
         "In a summation loop, why must the value added be A[i] rather than the multiplier b?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "List scheduling": "The scheduler picks from instructions ready to run and gives priority to work that could hold up the rest.",
+        "Data dependence": "The addition needs the result of the multiplication. Reading the next pair of inputs may be able to start sooner.",
+        "Register pressure": "Overlapping loop iterations can save time while tying up more registers with values the machine still needs.",
+        "Software pipelining": "While one iteration multiplies its inputs, another can start fetching the next pair, provided the two don't interfere.",
+        "Speculation": "Starting a calculation before a branch is settled can save time. What happens if it raises an exception on a path the program never takes?"
+      }
     },
     {
       "chapterTitle": "Chapter 11: Optimizing for Parallelism and Locality",
@@ -275,7 +352,14 @@
         "If you double the block size, will the data still be in cache when you need it again?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Iteration space": "Picture the three loops of matrix multiplication as a grid. One set of three index values marks one point in that space.",
+        "Affine access": "An array subscript such as twice the row number plus one tells the compiler which element each trip through the loop touches.",
+        "Blocking": "Working on a small patch of a matrix at a time lets the machine revisit values while they're still in the cache.",
+        "Wavefront scheduling": "Iterations whose inputs are ready can advance together in a wave. Other iterations have to wait for that wave's results.",
+        "Integer feasibility": "Twice the index must equal one. One half solves the equation, but a loop that takes whole steps will never land there."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Interprocedural Analysis",
@@ -297,7 +381,14 @@
         "Can a Java variable declared as Object call length() directly when it happens to hold a string?"
       ],
       "estimatedMinutes": 18,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Call graph": "Each arrow leads from a caller to a possible destination. For a virtual call, the destination can depend on the object involved.",
+        "Context sensitivity": "Keeping the two callers separate makes it clear that each gets back the same object it sent in.",
+        "Points-to analysis": "The compiler estimates which objects a reference might point to, a clue to which method a call might run.",
+        "Datalog": "The authors express relationships as facts and rules and draw further conclusions until no new facts appear.",
+        "Binary decision diagrams": "Shared branches give these diagrams a compact way to represent many combinations of truth values."
+      }
     },
     {
       "chapterTitle": "Appendix A: A Complete Front End",
@@ -319,7 +410,14 @@
         "Which label should a break inside the inner of two loops jump to?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Java front end": "A small compiler written in Java lets readers follow an array name from the scanner through the search for its declaration.",
+        "Symbol environment": "Each new block gets a table linked to the enclosing one, so the search for a declaration can work outward.",
+        "Syntax tree nodes": "A node for an expression can check the types of its operands and help turn the expression into intermediate code.",
+        "Array offset": "The indices locate the element. Its width tells the translator how to express that distance from the start of the array in bytes.",
+        "Short-circuit jumps": "Once the left operand settles the result, a jump can take the program straight past the right operand."
+      }
     },
     {
       "chapterTitle": "Appendix B: Finding Linearly Independent Solutions",
@@ -341,7 +439,14 @@
         "After a column operation, how would you check a solution against the original inequalities?"
       ],
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Linear inequalities": "The inequalities spell out which schedules keep calculations in the order their inputs require.",
+        "Linear independence": "Doubling a row may give another solution, yet it points in exactly the same direction. The schedule needs a genuinely new direction.",
+        "Pivot": "The pivot is the entry chosen to eliminate coefficients in other positions.",
+        "Row and column operations": "Changing the matrix through these operations gradually reveals usable independent directions.",
+        "Time partition": "A schedule gives each iteration a time to run, late enough for earlier iterations to supply every value it needs."
+      }
     }
   ]
 }

@@ -31,7 +31,12 @@
       ],
       "aiNarrative": "Before any installation instructions, a black cat introduces elves, a giraffe and a crowd of wizards. The book opens like a show whose cast has wandered onto the wrong stage.\n\nA mock television advertisement claims even babies can learn Ruby. The joke makes the promise deliberately ridiculous and lets the reader relax about not knowing everything yet.\n\nThen a tiny character announces that it has adventures too. The little announcement gives the peculiar welcome a sense of anticipation.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "comics": "The television ad promises Ruby lessons so easy even a baby can manage. The more outrageous the sales pitch gets, the less there is to fear.",
+        "cat": "Before anyone tells us how to install Ruby, a black cat introduces elves, a giraffe and enough wizards to fill a stage.",
+        "adventure": "A tiny character pipes up about its own adventures. Suddenly even a beginner has company for the strange trip into programming."
+      }
     },
     {
       "chapterTitle": "2. Onions, balloons and meeting Ruby",
@@ -51,7 +56,12 @@
       ],
       "aiNarrative": "There is an onion tucked into a book. That odd detail sets the tone for a chapter that takes the scenic route through imagination, everyday life and a dog named Bigelow.\n\nThe author recalls first encountering Ruby. He was not instantly convinced; affection grew as he discovered a language that encouraged him to experiment and make things.\n\nThis is a conversation more than a syntax lesson. His enthusiasm for language and open tools is infectious, while his remarks about the software world belong to their own time.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "onion": "An onion tucked inside a book gives fair warning that the route to Ruby will take a few detours.",
+        "Bigelow": "The dog walks off with the balloons on his collar after five minutes. Five minutes is also how long the author gives Ruby on his first try.",
+        "curiosity": "The author’s first encounter with Ruby was brief. Wondering what he could make with it gave him a reason to come back."
+      }
     },
     {
       "chapterTitle": "3. Foxes interrupt the syntax lesson",
@@ -71,7 +81,12 @@
       ],
       "aiNarrative": "Two foxes discover that they are stuck in comic panels without legs. They interrupt constantly, hoping the author will put them into an example, while a Ruby lesson unfolds around them.\n\nThe author treats code like a sentence and introduces objects, methods, arguments and blocks. Strings, arrays, hashes, symbols and variables gradually acquire places in that sentence.\n\nA network example shows a request and its response working together. It comes from an older Ruby environment: follow the idea, then check the current library and service before trying it.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "objects": "Even a number or a piece of text can take the starring role in a Ruby sentence. It receives a request and responds.",
+        "methods": "The object receives a request. A method supplies the behavior that answers it, sometimes with extra information passed as arguments.",
+        "blocks": "A method can take along a little stretch of code and run it when the occasion arises, perhaps once for every item in a collection."
+      }
     },
     {
       "chapterTitle": "4. Elves, money and moving data",
@@ -91,7 +106,12 @@
       ],
       "aiNarrative": "In an underground cavern, elves trade leaves and blue crystals while a black cat refuses to stay quiet. Their peculiar economy gives the author a way to talk about values, variables and return values.\n\nAn empty cup helps introduce nil, and conditions decide where a program goes next. File operations and string replacement then show data travelling from one operation to another.\n\nA collection of cat toys brings arrays, hashes, sorting and iteration together. The substitution example illustrates a string operation; it should not be mistaken for secure encryption.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "conditions": "A test gives the program a choice of paths. Which expression it evaluates next can depend on what it finds in the cup.",
+        "files": "A program can leave text on disk for another operation to read and change. The data outlasts the step that produced it.",
+        "iteration": "Give the program a collection of cat toys and one piece of work to do. It can visit each toy in turn."
+      }
     },
     {
       "chapterTitle": "5. Dr Cham, classes and a lottery",
@@ -111,7 +131,12 @@
       ],
       "aiNarrative": "Dr Cham travels through space in a homemade vessel, visits a castle and meets a goat with an appetite. The adventure repeatedly pauses while the author introduces the programming tools needed for the next turn.\n\nMethods and scope lead into classes, initialization and instance variables, followed by modules, inheritance and exception handling. Watch where an object stores its data and where its behaviour comes from.\n\nA lottery program gathers these ideas in one place. Some printed arguments and outputs appear inconsistent, so trace the intent and verify the code before expecting it to run.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "classes": "Two objects can follow the same rules and still keep their own data. The class describes the behavior its instances share.",
+        "methods": "Giving a stretch of behavior a name lets the lottery program ask for it again while supplying different information each time.",
+        "modules": "Related methods can live together in a module. Several classes can then draw on the same behavior without copying its definition."
+      }
     },
     {
       "chapterTitle": "6. A rabbit fights monsters; foxes seek a truck",
@@ -131,7 +156,12 @@
       ],
       "aiNarrative": "The foxes chase a missing truck into a strange city. Elsewhere, a rabbit faces a queue of monsters; its battles make inheritance, operator methods and method_missing easier to picture.\n\nFrogs reserving bus seats stand in for formatting placeholders, gorilla currency introduces global variables, and smoky deer speech leads to regular expressions. Under the jokes are practical problems of finding, replacing and combining text.\n\nNear the end, the author remembers living with his sister and reflects on their distance. He steps away from the book, leaving its characters suspended and ready to take up the pen.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "inheritance": "A new monster can take most of its behavior from an existing class. Only the habits that make this opponent different need fresh attention.",
+        "strings": "A line of dialogue is a sequence of characters. The frogs saving seats on a bus picture spaces waiting for values to fill them.",
+        "regular expressions": "The deer’s smoky speech gives the reader a reason to spot recurring patterns in words and change the stretches of text that fit."
+      }
     },
     {
       "chapterTitle": "7. The cat takes the pen",
@@ -151,7 +181,12 @@
       ],
       "aiNarrative": "After the author steps away, Blix the cat takes over. He draws the tale of a trapped Frenchman, while the foxes insist it needs a talking croissant. They cannot agree on how the story should go.\n\nA rabbit interrupts with send, character transformations and array grouping. The disappearance of a magical beard becomes a letter-grid cipher puzzle: an illustration of code, not a modern security method.\n\nThe characters eventually find the author and talk about a following chapter. The published site stops here; their anticipation does not mean that the promised continuation was written.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "comics": "Blix picks up the pen to draw a trapped Frenchman. The foxes are sure they know what the story lacks, a talking croissant.",
+        "send": "The name of an operation can travel as an argument. A Ruby object can take that name and respond to the corresponding request.",
+        "cipher puzzle": "A missing beard ties the earlier word games together."
+      }
     }
   ]
 }

@@ -4,7 +4,7 @@
   "title": "Thinking Forth",
   "edition": "Leo Brodie. 2004 electronic reprint, version 1.1, ISBN 0-9764587-0-5.",
   "language": "en",
-  "summary": "Thinking Forth is a 1984 book by Leo Brodie about programming thought and software design. Its subtitle is A Language and Philosophy for Solving Problems. Forth, in the title, is a programming language, an operating system, a set of tools, and a way of working. In the 1984 preface Brodie says programming happens in the mind. A watchmaker can watch cogs turn. A seamstress can watch seams come together. Programmers build and repair invisible mechanisms inside their imagination. Debuggers, decompilers, and disassemblers help, but the most important tools are mental. The book offers a steady, practical method for analyzing a problem, designing its parts, and writing a program that works and remains readable. Brodie patterns the book after the software development cycle. Chapter 1 sets out the philosophy of Forth, moving from machine code and assembly through macros and high-level languages to abstraction, modularity, and naming. The following chapters cover analysis, preliminary design, detailed design, implementation style, factoring, data handling, and control structures. The analysis part discusses requirements, interfaces, rules, data structures, and the conceptual model. It also weighs the value and limits of planning. Preliminary design covers decomposition by component and by sequential complexity, using a tiny editor as an example. Detailed design covers problem-solving techniques, Forth syntax, algorithms, and data structures, with a full example that computes Roman numerals. Implementation covers listing layout, comments, naming, readability, and how to break a large word into smaller words. Data handling covers the stack, the return stack, variables, state tables, and vectored execution. The control structure chapter explains why Brodie prefers fewer control structures and shows ways to remove conditionals and loops. The final chapter returns to how Forth shapes thinking.\n\nThe book includes interviews with Forth practitioners, including Forth inventor Charles H. Moore. Brodie notes that these people do not all agree with one another or with him. He calls the book's suggestions tips, to be used only when they fit the situation. Forth thinking accepts no inviolable rules. To keep the code examples compatible with many Forth systems, the book follows the Forth-83 Standard. Appendix A introduces Forth to newcomers. Appendices B and C give code for utilities described in the book. Appendix D answers the Further Thinking problems. Appendix E summarizes style conventions. Brodie also wrote Starting Forth, which teaches the language. Thinking Forth focuses on design and method.\n\nThe book has a longer publishing history. In 1994 the Forth Interest Group reprinted the original with minor typographical corrections. In the 1994 preface Brodie says ten years had made some opinions obsolete or archaic. He most regrets his criticism of object-oriented programming. He had since written an application in an object-oriented Forth from Digalog Corp. and saw that the methodology had much to offer. In 2004 a group of Forth users brought out an electronic reprint. John R. Hogerhuis contacted Brodie, got permission, cut the binding off a 1984 copy, and scanned it. Volunteers proofread, ran OCR, typeset in LaTeX, redrew figures, and rebuilt the index. Bernd Paysan set up the project infrastructure. The project site says the book is published under a Creative Commons license that requires attribution, forbids commercial use, and requires share-alike distribution. In the 2004 preface Brodie returns to object-oriented programming and responds to comparisons between Thinking Forth and Extreme Programming. He sees shared ground in iterative development, incremental work, and avoiding over-solving. He thinks Extreme Programming misses the design of the conceptual model. He defines that model as the representation of how the software appears to work. It is more than a restatement of requirements. It comes from analyzing top-level needs and finding a design that makes sense to users. A shopping basket in a commerce application is one example. That conceptual design drives a second tier of requirements and use cases, which then drive technical design and implementation. With five or more developers, he says this step is crucial.\n\nThis guide and all chapters are always free and ad-free.\nLanRead selected, condensed and adapted material from this source for the overview.\n© Leo Brodie\nThinking Forth: A Language and Philosophy for Solving Problems (2004, v1.1) · Prefaces (1984, 1994, 2004) & contents\nhttps://thinking-forth.sourceforge.net/tf-kindle.pdf\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-NC-SA 2.0\nhttps://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "summary": "A shop changes its discount rule. How many words in your Forth program must change with it? Brodie builds a vocabulary around the work a program does. Try explaining one task aloud, then test the words separately. Two identical lines may deserve different names if tomorrow they will change for different reasons.\n\nThree stops along the way\n\nChapter 1: The Philosophy of Forth\nIf a company changes its blue form to green, how many instructions must change with it?\n\nChapter 6: Factoring\nIf two fragments look identical, what must be true before combining them?\n\nChapter 8: Minimizing Control Structures\nWhen error checks surround every step of an ATM transaction, how can the normal path become visible again?\n\nThis edition replaces the earlier overview. Older app versions may also show the previous edition’s credit.\n\nThis guide and all chapters are always free and ad-free.\nOverview adapted and expanded by LanRead with reading questions. Background source\nWikipedia contributors\nForth (programming language)\nhttps://en.wikipedia.org/w/index.php?oldid=1362576711\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
   "keyPoints": [
     "See information hiding through forms and inventory",
     "Follow telephone-rate and Roman-numeral designs",
@@ -30,7 +30,12 @@
       ],
       "aiNarrative": "A programmer builds something that cannot be held in the hand. In the original preface, Brodie stresses analysis, clear components and readable code. His tips come from experience and need to fit the situation.\n\nTen years later, he acknowledged that he had dismissed object-oriented programming too broadly. Working with an object-oriented Forth showed him how encapsulation could make calling code simpler.\n\nThe 2004 preface offers the online shopping basket as a conceptual model a user can understand. Behind it lies an implementation with different concerns. Brodie argues that a team should design that model together, drawing on his own project experience.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "conceptual model": "A shopper understands putting a purchase in a basket. That shared picture of the task can guide the team before it chooses how to store anything.",
+        "iteration": "An early working piece lets a team try its picture of the task and change the design while the evidence is still fresh.",
+        "changed views": "An object-oriented Forth showed Brodie how hiding details could simplify a call. A later preface revisits an earlier sweeping criticism."
+      }
     },
     {
       "chapterTitle": "Chapter 1: The Philosophy of Forth",
@@ -51,7 +56,13 @@
       ],
       "aiNarrative": "A company manual keeps telling clerks to pick up the blue form. Then the form turns green, and the instructions need edits everywhere. Brodie uses the story to make a design problem tangible: details likely to change together should have a home of their own. A name can describe what people need without making every caller remember the form’s color.\n\nForth programs grow by naming small operations and combining them into a vocabulary. When an inventory must count two kinds of apples instead of one, the existing operations can keep using the same name while an internal choice determines which count it addresses.\n\nThe author values trying a small definition, seeing what happens, and revising it. His comparisons of memory, speed, and hardware reflect the machines of his time; the lasting question is how design choices make change and feedback easier.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "information hiding": "Give clerks the name of the form they need. If every instruction calls it the blue one, a change to green means rewriting the manual.",
+        "component vocabulary": "Named operations tell a caller what it can ask of the inventory. The same words can survive a change from one apple count to two.",
+        "interactive development": "Trying a new definition at once gives the programmer a chance to see whether the result fits the next word in the sequence.",
+        "stack": "One word leaves a value where the next can pick it up. That makes a short exchange possible without naming every intermediate result."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Analysis",
@@ -72,7 +83,13 @@
       ],
       "aiNarrative": "A plotting prototype looked useful until a customer tried it. Changing data ranges made automatic scaling and zooming far more valuable than either party had first realized. A working model does more than demonstrate progress: it gives people something concrete to question. One contributor describes throwing a prototype away after it has served its purpose, then building the product afresh.\n\nBrodie invents a telephone tariff with different times of day, first and later minutes, distance charges, and an operator fee. He separates those rules and arranges the rates in a table. The numbers are fictional; the point is to see which conditions exclude each other and which charges combine.\n\nHe also recommends breaking estimates into pieces, admitting uncertainty, and asking customers to review the model. A prototype can teach a team what to build without necessarily becoming the final product.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "conceptual model": "A plotting tool begins with a picture of what customers expect to see when the range of their data changes.",
+        "requirements": "The customer trying a plot discovers a need for zooming and automatic scaling. Watching actual work brings out details neither side thought to specify.",
+        "prototypes": "The trial plot teaches the team which tools a user will need. One contributor is quite willing to discard the code once it’s taught that lesson.",
+        "decision tables": "Set the time of a call beside its duration and distance. A table makes it easier to spot rates that combine and cases nobody has covered."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Preliminary Design and Decomposition",
@@ -93,7 +110,13 @@
       ],
       "aiNarrative": "At first the tiny editor redraws a whole field after every keypress. On a fast local display that seems harmless. Over a slow terminal link it becomes irritating: overwriting changes one character, while insertion and deletion affect the text to the right of the cursor.\n\nBrodie separates key interpretation, editing, data, and display, then examines how the operations that change data can refresh the affected display. In a formatter, another boundary proves important: using an internal right-margin variable, WALL, as the output length cuts words off. The shared interface needs a count of valid characters instead.\n\nWhere should design begin? Moore might start by drawing boxes because visible feedback helps him enter the problem; for a customer demonstration he might choose the most visible feature. Brodie later qualified his earlier blanket criticism of object orientation, emphasizing the need for a user-facing conceptual model between requirements and implementation.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "components": "The editor assigns reading keys, changing text and updating the screen to different parts. Each can be tested on its own terms.",
+        "interface": "A formatter needs to tell the output routine how many characters are ready. Passing its private margin setting instead can cut words short.",
+        "tiny editor": "Over a slow connection every unnecessary redraw shows. Overwriting one character and inserting a new one make very different demands on the display.",
+        "information hiding": "The editor’s caller can ask for a change to the text without sharing the details of where the editor keeps its characters."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Detailed Design and Problem Solving",
@@ -114,7 +137,13 @@
       ],
       "aiNarrative": "How do you measure six gallons with unmarked nine- and four-gallon containers? Brodie starts at the desired result and asks what could have happened immediately before it. Once a route emerges, he checks it in the forward direction to see whether each step really works. The point is not to guess faster, but to expose a useful intermediate state that was hard to see from the start.\n\nThe longer example builds a Roman-numeral converter. Patterns recur across ones and tens, so a lookup table is one possibility. The author then tries a smaller set of symbols and a general rule. Four and nine need special treatment before the ordinary repetition can safely proceed.\n\nThe same outcome can often be calculated, looked up, or selected through conditions. Choose a solution that is simple enough for its actual constraints. Brodie later admits his converter prints directly, making it awkward to save the result for another use.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "working backward": "To measure six gallons in unmarked containers, Brodie pictures the desired finish and asks what the vessels could have held one step earlier.",
+        "algorithms": "Brodie checks a proposed solution by following the steps forward. A clever idea still has to work at every pour.",
+        "data structures": "A table of symbols can turn a chain of decisions into a lookup. What gets stored affects how much work the converter must do.",
+        "Roman numerals": "Ones and tens follow similar patterns. Four and nine test whether a general rule for repeating symbols is enough on its own."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Elements of Forth Style",
@@ -135,7 +164,13 @@
       ],
       "aiNarrative": "Forth gives programmers freedom; it can also produce code that looks as though it has been through a trash compactor. Brodie looks at source organization, indentation, comments, and names from the perspective of the next person who has to find and change something.\n\nA stack-effect comment tells that reader what goes in and what comes out. The conventions also distinguish what happens when a defining word is compiled from what its new words do later. Line-by-line comments can help a new team, but outdated explanations become traps. The reason behind an algorithm may need fuller documentation than a margin beside each instruction.\n\nNames shape the design itself. Instead of a separate long command for each direction and motor action, try combinations such as LEFT MOTOR ON. The fixed-size source blocks in the book belong to its historical setting; the familiar question is how to find, test, and revise a small piece confidently.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "source organization": "Grouping related definitions lets the next programmer find both a word and the smaller operations it depends on.",
+        "stack comments": "A short note records what a word expects on the stack and what the next word can find there afterward.",
+        "naming": "LEFT MOTOR ON shows how three reusable words can express an intention without a separate long command for every motor and direction.",
+        "readability": "A sequence of well-chosen names can tell a reader what happens. The reason for choosing that method may still deserve a longer explanation."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Factoring",
@@ -156,7 +191,13 @@
       ],
       "aiNarrative": "When two fragments differ only by a number, the number might become an argument. When the same useful operation appears in several places, it may deserve a name. Factoring is the work of finding those pieces and arranging them so they can be understood and reused.\n\nIdentical lines are not enough by themselves. One example finds a character and fetches it; when the program later needs to write there, the reusable part turns out to be finding the address. Brodie also revisits his Roman-numeral example: calculation tied to printing is awkward when a caller wants to store the answer.\n\nFor a box-drawing routine, he first makes drawing work, then introduces a changeable character so the same code can erase. Resist inventing a universal tool before the real variations are visible; change one aspect, test it, and let the next need inform the next refinement.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "reuse": "Reading and writing a character share more than first appears. Both need to find the right address, and that step deserves a name.",
+        "single purpose": "A converter that prints as it calculates leaves a caller stuck when the result must go into storage. Those jobs can have separate words.",
+        "compile-time calculation": "A value fixed when a definition is built can be worked out then, saving repeated calculation every time the word runs.",
+        "incremental change": "Brodie gets a box to appear first. Only then does he make the drawing character changeable so the same operation can erase it."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Stacks and States",
@@ -177,7 +218,13 @@
       ],
       "aiNarrative": "Brodie compares stack values to pronouns: a few make a sentence flow, but too many instances of “it” leave you guessing. A rectangle routine that repeatedly needs four coordinates might use local variables while the design is clarified, or adopt horizontal and vertical lines with a current origin.\n\nState can hide a subtler surprise. A formatter suppresses output during preview; it also suppresses output while generating a table of contents. If preview turns output back on unconditionally, nesting it inside the second operation produces unwanted text. Saving the previous state, using separate flags, or counting nested suppressions are possible responses.\n\nState tables group related values for saving or switching. DOER/MAKE offers a different kind of indirection: the same name can point to a new behavior. That flexibility is useful, but each mutable setting must be initialized and restored where necessary.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "data stack": "Brodie compares stack values to pronouns. One or two make a sentence flow, but after a while a reader loses track of what “it” means.",
+        "variables": "Four coordinates needed repeatedly in a drawing routine may be easier to follow if each has a name and a place of its own.",
+        "state tables": "Related settings can travel together in a table. The program can save a whole set or switch from one set to another.",
+        "vectored execution": "With DOER and MAKE a word can keep its familiar name while the operation it calls changes to suit the current job."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Minimizing Control Structures",
@@ -198,7 +245,13 @@
       ],
       "aiNarrative": "An ATM's main path is easy to say: read the card, check the owner and code, then handle the transaction. Nest every failure inside the next condition, however, and that path becomes hard to see. Brodie compares versions using named operations, error exits, and button dispatch. Each approach handles the same situation, but the placement of decisions changes how easily a maintainer can follow it.\n\nThe tiny editor returns with another kind of choice. A key can do one thing in normal mode and another in insert mode. A two-dimensional table puts key, mode, and action together, making the set of possibilities easier to inspect.\n\nFinally, compare two color phrases. LIGHT BLUE sets a flag that the color word must read and clear. BLUE LIGHT leaves a color on the stack for a modifier to transform, eliminating that temporary state. These techniques depend on the Forth system and historical context; input validation at security boundaries remains essential.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "conditionals": "Each test chooses a path. Nest too many tests inside one another and the ordinary path through a cash machine becomes hard to see.",
+        "decision tables": "In the tiny editor the same key has different effects in normal and insert modes. A table lets the reader compare both at a glance.",
+        "early exits": "Once an exceptional case is finished, leaving the operation can spare the rest of the code another enclosing condition.",
+        "redesign": "LIGHT BLUE needs a temporary setting that the color word must clear. Reversing the words lets the modifier work on a value already at hand."
+      }
     },
     {
       "chapterTitle": "Epilogue: Building little boxes",
@@ -218,7 +271,12 @@
       ],
       "aiNarrative": "The requirements for a laser spectrometer kept changing. Bernstein’s large interface accumulated boards, connectors and assembly code that became harder to maintain.\n\nForth’s practice of factoring useful words suggested another approach. He designed small hardware boxes with fixed interfaces and single jobs, so they could be connected and understood separately.\n\nOther interviewees describe taking ideas elsewhere. Dessy used his Forth knowledge to help understand C, while Boutelle carried decomposition into subroutines in other languages. These are individual experiences, not guarantees for every project.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "interfaces": "The spectrometer kept acquiring new requirements. Fixing how each small controller connected to its neighbors limited how far each change had to travel.",
+        "modules": "Bernstein divided an increasingly unwieldy device into small hardware boxes. Each had a single job and connections the others could count on.",
+        "transfer": "The habits outlasted the language. Dessy used Forth to make sense of C, while Boutelle carried the practice of splitting work into subroutines elsewhere."
+      }
     },
     {
       "chapterTitle": "Appendix A: A Forth overview",
@@ -238,7 +296,12 @@
       ],
       "aiNarrative": "A sequence of actions for lifting an object can be given a new name. That word then expresses the whole sequence. System words and user definitions live together in the dictionary.\n\nNumbers go onto the data stack, and words take the inputs they need. Since the stack is last in, first out, combining words requires attention to what each consumes and leaves behind.\n\nThe appendix also introduces conditionals and loops. It is a short guide for newcomers, using conventions from the Forth-83 era. Details can differ between implementations.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "dictionary": "Give a sequence of actions for lifting an object a name. The system can now find it alongside words it knew from the start.",
+        "data stack": "The last value put on the stack is the first available. Each word needs to know what its predecessor left on top.",
+        "control flow": "A choice can send execution down one branch. A loop can bring the program back to the same group of words several times."
+      }
     },
     {
       "chapterTitle": "Appendices B–C: Replaceable behavior and utilities",
@@ -258,7 +321,12 @@
       ],
       "aiNarrative": "A program can keep a familiar name while changing what it does. The DOER and MAKE example illustrates replaceable behavior and explains how execution can continue afterward.\n\nThe details rely on the dictionary and return stack. The book presents several historical implementations because these internals vary. None should be assumed portable without checking.\n\nThe companion utilities cover characters, comments, Boolean values and range checks. They use Forth-83 conventions. Check old examples against the system in use, especially where the book’s code or layout needs closer inspection.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "vectored execution": "DOER and MAKE let a program name a job before settling which definition will carry it out at any given moment.",
+        "system differences": "The examples rely on how a Forth system organizes its dictionary and return stack. Different implementations give the same idea different machinery.",
+        "utility words": "The appendices collect small reusable operations for jobs such as checking a range, handling characters and working with true and false values."
+      }
     },
     {
       "chapterTitle": "Appendices D–E: Exercises and style",
@@ -278,7 +346,12 @@
       ],
       "aiNarrative": "The exercise answers begin with interfaces. Does another component need to know a key’s numeric code? Can allocating memory and returning its address be one operation? The aim is to expose fewer unnecessary details and reduce dependence on call order.\n\nOther examples include shuffling and identifying a number’s sign. The shuffle illustrates an implementation, but this appendix does not establish that all permutations are equally likely. Its algorithm and environment need separate checks.\n\nThe style appendix gathers indentation, stack comments and naming symbols. It presents more than one formatting choice and asks for consistency so that other people can read and maintain the code.",
       "structure": [],
-      "estimatedMinutes": 5
+      "estimatedMinutes": 5,
+      "keywordExplanations": {
+        "interface design": "A caller with one operation to obtain storage and its address has one fewer sequence of calls to remember.",
+        "exercise answers": "Comparing solutions can uncover an unnecessary assumption. Does the caller really have to know the number assigned to a particular key?",
+        "naming and comments": "A name tells the reader why a word is there. A stack comment adds which values have to be waiting and which will remain."
+      }
     }
   ]
 }

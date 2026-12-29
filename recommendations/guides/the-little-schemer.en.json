@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "In 1967 Gerald Jay Sussman went to study photography with Edward Weston’s pictures in mind. His first darkroom lesson left him remembering the slippery developer and the smell of fixer. Learning a craft often begins with such concrete details.\n\nThe contents are arranged in parentheses: each entry forms a group, while one outer pair encloses the whole list. Matching the last closing parenthesis reveals a list nested inside another list.\n\nThe authors teach through questions and answers and suggest several sittings. Think through a question and try writing the small function yourself. Like a piano exercise, an answer can look easy until your own hands have to play it.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Gerald Jay Sussman": "Sussman opens the foreword by recalling what his hands and nose told him about photography in 1967.",
+        "darkroom": "Slippery developer and the smell of fixer made a more lasting impression than any rule about taking pictures.",
+        "dialogue": "The reader gets a turn in each exchange. Cover the answer on the right before trying the question on the left.",
+        "Scheme": "A few small functions in this programming language give your hands a chance to practice recursion.",
+        "typefaces": "A change in the shape of the letters helps you tell a program from the data it works on."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · A place for the jelly",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "Six words in a friendly inquiry about how you're doing. Put them between parentheses and you have six items. The authors slip in a few more parentheses, rub out nothing and get three. Reach for the first item now and you get both how and are. Even the little pair of parentheses around how comes along.\n\nUse car for the first item and cdr for the list left over. A lone hamburger on the list leaves you an empty list. And the first item of that? Under the rules of this chapter you can't ask. Resist the urge to put “false” in the space.\n\nWith cons you start putting things back together. Peanut goes in front of butter and jelly. A group of words can go in front, too, without losing its shape. Getting hungry? The authors send you off to make a sandwich and joke about a spot of jelly landing in a little box.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "atom": "A word such as peanut counts as one indivisible item, however many letters it contains.",
+        "empty list": "A pair of parentheses with nothing inside still counts as a list. There's no first item to take.",
+        "car": "Take the first item of a nonempty list. If that item has parentheses of its own, they come along too.",
+        "cdr": "Take away the first item and keep the rest as a list. A lone hamburger leaves an empty list.",
+        "cons": "Put peanut in front of butter and jelly. A whole group can also go in front as a single item."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · Somebody put the eggs in a bowl",
@@ -74,9 +88,16 @@
         "How can the empty list pass a test for a list of atoms when it isn't an atom itself?",
         "On the second pass, what saves you the trouble of inspecting the eggs?"
       ],
-      "aiNarrative": "Three words on the breakfast order. Bacon, and, eggs. The bacon passes for an atom. Take the rest of the list and the first word is now and. That's an atom, too. Eggs? Certainly. At this point you're ready to sign off. The right column asks one more question, this time with nothing left in its hands.\n\nThe job of lat? is to check whether every item is an atom. Once the list runs out, there's no item left to spoil its record. The empty list itself is not an atom, but `lat?` asks about its items. With no item that fails the test, the answer is true.\n\nSame breakfast again. Only this time the cook puts parentheses around and and eggs together. The first round goes beautifully. On the second you reach for the next item and come up with a whole bowl. The answer is false. The program never even gets a look at the word eggs.",
+      "aiNarrative": "Three words on the breakfast order. Bacon, and, eggs. The bacon passes for an atom. Take the rest of the list and the first word is now and. That's an atom, too. Eggs? Certainly. At this point you're ready to sign off. The right column asks one more question, this time with nothing left in its hands.\n\nThe empty list itself isn't an atom. But `lat?` is checking the items in the list. There's nobody left to spoil the record, so the answer is true.\n\nSame breakfast again. Only this time the cook puts parentheses around “and” and “eggs” together. The first round goes beautifully. On the second you reach for the next item and come up with a whole bowl. The answer is false. The program never even gets a look at the word eggs.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lat?": "This question about a list has a yes answer only if every item in it is an atom.",
+        "list of atoms": "Bacon, and, eggs all qualify separately. Put the last two in a group and the second item becomes a list.",
+        "empty list": "The empty list itself is a list. With no items to fail the test, it also qualifies as a list of atoms.",
+        "cond": "Check each condition in order. The first one that holds decides which answer to give.",
+        "else": "This last branch gets its turn only if all the earlier tests have failed."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · What happened to the gravy?",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "Mashed potatoes take up two words. Then comes and. Meat is fourth. Just when you've found it, the book gets awfully chatty, asking for the answer over and over again about lists of various lengths. Surely by now somebody's checked the gravy at least twice.\n\nNobody has. The first part of an or has just reported that the word in hand is meat. That lets the second part off the hook. Each longer list has been waiting for an answer from a shorter one. The yes at the fourth word has several people to tell on its way back.\n\nTry finding liver on an order of bagels and lox. Every word disappoints. Even after the last bite there's an empty order to ask. The very same empty list that satisfied lat? now gets a firm no from member?. Ask yourself what each one wanted to know.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "member?": "Is meat anywhere on the order? One match answers the question for the entire list.",
+        "or": "Either a match here or a match farther down the list will do. The first yes settles it.",
+        "short circuit": "Once the program finds meat, it can give an answer without ever checking the gravy.",
+        "rest of a list": "Each missed match leaves a shorter list to search. After mashed comes the same question about potatoes and everything beyond.",
+        "stopping condition": "If the last word fails to match, one test remains. An empty order can't contain liver."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · All I got for lunch was a tomato",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "Start with bacon, lettuce and tomato. Please take out the bacon. Back come lettuce and tomato, with the and right where it belongs. If your first attempt at a program worked that well, would you run a second test?\n\nThe authors do. This time they'd like to lose the word and. The program works its way along, finds the word and hands over everything after it. Tomato. Period. The first two comparisons were right. The program spared the bacon and the lettuce but made no arrangements to bring them home.\n\nThe repair leaves a job waiting at the bacon. When an answer comes back, put the bacon in front. The lettuce leaves a similar request. That solitary tomato comes back to the lettuce first, then the bacon. A footnote wonders if this might be lunch. One more test before you go. Try taking sauce out of soy sauce and tomato sauce. Which sauce survives?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "rember": "Take out just the first occurrence. Removing sauce from soy sauce and tomato sauce leaves the second sauce in place.",
+        "first match": "At the first match, skip that item and take everything after it exactly as it stands.",
+        "cons": "As each shorter list comes back, put the item you saved in front. Lettuce goes on before bacon.",
+        "saved items": "Bacon and lettuce passed the test. They still need a way back onto the sandwich after the search ends.",
+        "counterexample": "Removing bacon worked. Removing a later word leaves a lone tomato and exposes the missing step."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · The first letter has to wait",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Write a and b in one row, c and d in the next, e and f in the last. Cover the right column. There's your answer to firsts. Now replace a with a little list containing the words five and plums. Leave the paper where it is. You'll want the plums and their number together.\n\nThe book has filled in the tricky part of the function, the bit that picks out one item. An a waits, then a c, then an e. One row farther down and you've run out of rows. What comes back? There's a conspicuous hole in the answer column.\n\nPut true in the hole. A satisfying finish, perhaps, but where will you put the e? Try an empty list. Now e has somewhere to go. Put c in front and finally give a its turn. The authors lay out three ways of writing those steps and invite you to pick a favorite. You really do get to choose.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "firsts": "Take the first item from each row and gather those items into a new list in the same order.",
+        "nonempty sublist": "Each row needs something in it. Even an empty list can serve as that something if it's the first item.",
+        "first element": "The head of a row can be a whole group. Five and plums come out together, parentheses and all.",
+        "natural recursion": "The rows tell you how to proceed. Save the first item of one row and ask the same question about the remaining rows.",
+        "empty list": "When the rows run out, an empty list gives the last letter a place to go."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · Stuck on the first fish",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "There is fudge on the ice cream, and topping should go immediately after it. The first attempt removes fudge; the second adds topping but still replaces fudge. That mistake happens to be useful for subst, whose job is to replace one word with another.\n\nNext comes a function that puts fried before every fish. A plausible recursive answer finds the first fish and prepares to put fried and fish together. The trouble lies in the task it gives itself next.\n\nIf the next call receives a list beginning with that same fish, it processes the same spot forever. The recursive call must move on to the rest of the list after fish, so the unprocessed input gets shorter. Adding two words to the output does not by itself mean the remaining work has shrunk.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "insertR": "Put topping just after the first fudge, keeping the fudge on the ice cream.",
+        "subst": "Here the first fudge actually gives way to topping. The mistake in the insertion exercise makes a useful replacement function.",
+        "multirember": "After dropping one match, search the rest of the list too. Every occurrence has to go.",
+        "multiinsertL": "Put fried before every fish, then continue with the items after that fish.",
+        "termination": "To reach the empty list, each call must leave one more item behind. Counting the same fish twice stalls the recipe."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · A bill with nothing on it",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "One more than 67 is 68. One less than zero? The answer has a footnote. The authors know about negative one. They've agreed to work with whole numbers starting at zero for now. Even eighteen minus twenty-five will have to wait.\n\nTry 46 plus 12. Leave 46 alone. Count down from twelve to zero, leaving an instruction to add one at each step. When the second number hits zero, hand back 46. Now all twelve additions get their turn. That business of taking a list apart and building it back up feels surprisingly familiar here.\n\nNext comes a slip of paper with 3, 5, 2 and 8 on it. You want a total of 18. Ask if the slip is empty, then add the first entry to the total of the rest. At the bottom you have a blank slip in your hand. Say zero. Imagine handing the slip itself to somebody waiting to do an addition.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "nonnegative integer": "The chapter allows zero and all the whole numbers above it. Subtracting one from zero will have to wait.",
+        "zero?": "When the second number reaches zero in the addition exercise, this test tells the program to hand back the first number.",
+        "sub1": "Take one away at each step. A countdown from twelve gives twelve chances to add one on the way back.",
+        "tuple": "A slip listing 3, 5, 2 and 8 qualifies because all its entries are numbers.",
+        "addtup": "Add each entry to the total of the entries below it. The blank slip at the bottom contributes zero."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · Eight and one have no partners",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "Twelve times three. The second number goes down to two, one, zero. Finished? There are three twelves waiting on the table. Start at zero and add them back one at a time. For a string of multiplications you might want to rethink that zero. Try it with any number you like.\n\nAdding two columns in pairs feels like a game. In the first example all five pairs make eleven. Try a shorter slip of paper with 3 and 7 on the left and 4 and 6 on the right. So far, so good. Seven and thirteen.\n\nNow the authors add 8 and 1 to the right column. The left runs out. Keep those two unpaired numbers just as they are. Add a rule for that. Of course the authors promptly move the extras over to the left. One more rule. Now put a finger over the original line about both columns being empty. Can the other two handle it?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "multiplication": "To multiply twelve by three, count down from three, then add twelve back three times.",
+        "starting value": "Start a sum at zero and a product at one. Starting a product at zero would wipe out every factor.",
+        "tup+": "Add numbers occupying the same position in two lists. Any extras keep their places at the end.",
+        "pairwise addition": "The first pair, three and four, gives seven. Move along both columns together to add seven and six.",
+        "unpaired tail": "Eight and one have no partners. Copy them as they stand, whichever column happens to be longer."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · Three comes out greater than three",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "Is three greater than three? The new program on the right says it is. Take one off both sides. Two and two, one and one, zero and zero. The first question asks whether the right side is zero. It is. Out comes a triumphant yes before the left side can get a word in.\n\nTwice the authors ask if order matters. First they suggest thinking about it, then trying it out. Does the order of those two suggestions matter? Give the left zero the first chance to say no and run the threes through again.\n\nAnother function has three question marks for a name. Give it 15 and 4. Down goes 15 to 11, 7 and 3. There isn't enough left for another four. You add one three times on the way back. Can you name it now? Picking the fourth item off a pasta menu calls for yet another stopping rule. At one, take the macaroni.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "greater than": "Count both numbers down together. The left wins only if the right reaches zero while the left is still positive.",
+        "equality": "Three and three reach zero together. The order of the tests determines whether the program recognizes the tie.",
+        "integer division": "Fifteen has room for three whole fours. The three left over won't buy another round.",
+        "pick": "Count the menu items from one to find the requested position. The fourth pick here is macaroni.",
+        "one?": "As the menu gets shorter, the position count drops. A count of one means the item in front is yours."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · One order of chips will do",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "The cups from Chapter 3 are back. Coffee and tea have parentheses of their own now. Even the words in the joke about a hiccup come in little groups. You want every cup gone. As your finger slides along the line, stop each time you pass a group. Could there be a cup in there?\n\nThe later bananas are harder to count. There's one in the ice, another with the cream, one before brandy. Count inside a group and along the rest of the list, then add. Five altogether. Trade each banana for an orange and the two answers you have to put together are lists. Mind the parentheses.\n\nOnly the first chips get an underline. For member* a single order will do. And poor leftmost only ever follows the first item. Give it an empty list down that side and all the food on the right can't help it.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "rember*": "Look inside every group as well as along the line. A cup tucked into the coffee order has to go too.",
+        "occur*": "Count the bananas inside each group and add the count from the rest of the list.",
+        "member*": "One order of chips settles the question, however many pairs of parentheses you have to pass to find it.",
+        "sublist": "A single item can open into a whole list. A group containing coffee and tea gets its own search.",
+        "leftmost": "Follow the first item at every fork. An empty list on that path stops you even if there's food farther right."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · A pair of banana splits",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Reverse the last two words of strawberry ice cream and you can hear the difference. Try the banana splits. Banana first, split second, both times. Read them aloud and they sound identical. Put a pencil just inside the first opening parenthesis. Does the point touch banana or another parenthesis?\n\nEach list could be empty, start with an atom or start with a list. Nine combinations, and the authors really do put nine lines in the box. Circle the cases where both lists are empty or just one is. Once you've dealt with those, it's safe to look at the first items.\n\nThe first items go to equal?. If both are lists, it asks eqlist? to compare those sublists. Once that comparison returns, the original eqlist? still compares the remaining tails. Both nesting and word order therefore matter.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "and": "Both comparisons have to succeed. Once the first items disagree, there's no need to compare the remaining items.",
+        "eqlist?": "Two empty lists agree. For two nonempty lists, compare the first items and then the two remaining lists.",
+        "equal?": "Compare atoms directly. If both items are lists, pass them to the function that compares lists.",
+        "structural equality": "Two orders of banana split can sound identical and still differ on paper. The parentheses have to match too.",
+        "mutual recursion": "The list comparison calls the item comparison, which calls the list comparison again whenever the items are themselves lists."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · The plus sign moves house",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "An elephant walks by a wall casting a suspiciously unelephantlike shadow. Then the authors ask: does cookie qualify as an arithmetic expression? Yes. What's it worth? No answer. Even a single word qualifies under the local rules. Getting a number out of it takes a little more.\n\nWrite one plus three as a list with the plus sign first. Old habits die hard. Pull off the first item and give the rest to the evaluator. Wait. You've just given it a list containing a 1 and a 3. When did two numbers with nothing between them become a sum?\n\nHire a helper to get each subexpression and a third to get the operator. When the plus moves back to the middle, only two helpers have to change jobs. The authors even give the numbers a makeover. Three empty lists side by side inside a list can stand for three. Addition copes beautifully. Our old friend lat? spots the change at once.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "representation": "A sum can put the plus sign first or in the middle. The evaluator needs to know which arrangement to expect.",
+        "numbered?": "The word cookie qualifies as an expression here. This extra test checks whether the values to be combined are numbers.",
+        "value": "Find the number each smaller expression stands for, then combine the two numbers using the indicated operation.",
+        "subexpression": "Either part of a sum can have an operation of its own. The same rules work inside that smaller expression.",
+        "helper function": "One helper finds the operator and two find its arguments. Moving the plus sign changes only the helpers whose positions move."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · Big chickens or big wings?",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Six large chickens with wings. Six chickens with large wings. If you were taking delivery you might make a quick phone call. The program that compares sets is perfectly happy. Both orders contain the word large. What gets to be large is somebody else's problem.\n\nA fruit list behaves oddly when duplicates are removed. An apple was first in line. After the duplicates came out, a pear was in front. Every time the program found an apple it looked ahead. Another one coming? Let this one go. The pear outlasted all but the final apple.\n\nThe second method keeps the first apple and sends somebody down the line to take out the others. Different order, same selection. To check, work through each list looking for anything missing from the other. Now try finding what the tomatoes with macaroni have in common with the macaroni and cheese. Both dish names also contain the word and, so it belongs in their intersection.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "set": "The book uses a list with no repeated members. Changing the word order can change a dinner order while leaving the set intact.",
+        "makeset": "One method keeps the last apple, another the first. Both leave exactly one of each fruit.",
+        "subset": "Every item on the left must turn up somewhere on the right. Checking both directions tests whether the sets agree.",
+        "intersection": "Keep the words the two dishes share. Even the little word and makes the cut alongside macaroni.",
+        "union": "Gather the words from both orders, keeping just one copy of each word the two have in common."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · Two ways to get a prune",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "On one slip of paper write plum on the left and prune on the right. On another put stewed on the left and prune on the right. Reading from left to right, each word gets a single answer. Turn the slips around. Ask who's there for prune and two people speak up at once.\n\nThat function firsts you worked so hard on in Chapter 3 will take attendance for you. Pick out one column. Let set? check the roll for duplicate names. Give it the earlier example with numbers. The 4 that's paired once with 3 and once with 2 fails the test.\n\nOnce a function has passed that first check, you can inspect the second column or reverse every pair and check the first column again. A chocolate chip turns up near the end. Expecting the usual invitation to go find a snack? Instead, they have written a whole recipe for cookies with walnuts and chocolate chips in parentheses.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "ordered pair": "The two positions have different jobs. On the fruit slip, the word on the left leads to the answer on the right.",
+        "relation": "Collect the slips into a set of pairs and you have a record of which words go together.",
+        "firsts": "Read just the left column. A repeated four on two different slips tells you that four gets two answers.",
+        "inverse relation": "Turn every slip around. Prune now stands on the left twice, once for plum and once for stewed.",
+        "one-to-one function": "Each input has just one answer, and no two inputs share an answer. The two routes to prune break that second rule."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Give it the salad first",
@@ -362,7 +467,14 @@
       ],
       "aiNarrative": "Take the first 5 out of a row of numbers, jelly out of jelly beans, and a whole serving of popcorn out from between lemonade and cake. Much the same job three times, except for how you recognize your quarry. A number needs one comparison, a whole list another. Tell rember-f which test to use along with the other particulars.\n\nSo far so good. Now you're asked to hand a function the word salad. What comes back? If you're about to say true, what has it compared the salad with?\n\nYou get back a function with a taste for salad. Offer it tuna and it says no. Offer salad and it says yes. Give it a name and you can call it back any time. Try the same trick with removal. Supply a comparison first and get back a function that knows how to recognize a match. What to take out and where to look can wait.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lambda": "This way of writing a function lets you hand it to another function without naming it first.",
+        "rember-f": "Pass in a test for recognizing a match. The same removal routine can then handle a number, a word or a whole list.",
+        "currying": "Supply the salad now and get back a function ready to compare it with whatever you offer next.",
+        "predicate": "This test answers a yes-or-no question. The one made for salad says no to tuna and yes to salad.",
+        "returning a function": "Give the removal routine a comparison alone. What comes back knows how to compare and waits to hear what to remove and where."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Who gets the tuna?",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "Insert on the left, insert on the right. Put the programs side by side and two words trade places on a single line. Hand that bit of arranging to a separate function and you can even use the insertion program to remove sausage. When you find some, leave both the old and new words out and pass along the rest.\n\nWhat becomes of the things you take out? Here come strawberries, tuna and swordfish. Pick out the tuna, but put it on a second plate for once. A friend comes to collect the plates. Without so much as glancing at the first, the friend asks if the second is empty. There's the tuna. False.\n\nAnother friend receives the same two plates and counts only what remains: strawberries, and, swordfish, three elements in all. Even “and” counts. These friends are collectors: the recursive process passes them the kept and removed lists, and the collector decides what to return, which need not be the two lists themselves.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "insert-g": "The search stays the same. Another function decides how the new word, the old word and the remaining list fit together.",
+        "seqL": "At the match, put the new item first, then the old item, then everything that followed it.",
+        "substitution": "Replacing a word changes just one part of the recipe. Keep the new item and leave the old one out.",
+        "multirember&co": "The tuna goes onto a second plate. The function saves both what it keeps and what it takes away.",
+        "collector": "Both plates go to the same friend. One friend checks for discarded tuna, another counts the items on the first plate."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Both nines go, the parentheses stay",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "Put salty before each fish and after each chips. A salty mouthful indeed. The new order goes out with two 2s attached. One counts insertions on the left and one counts insertions on the right. The authors suggest something sweet for dessert. Out comes a list of numbers.\n\nKeep the even ones. Deep inside, two nines share a pair of parentheses. Both have to go. Leave the parentheses in place. When you see an empty list tucked in beside a 6 in the answer, you'll know who lived there.\n\nThe odd numbers have a job, too. The two nines and the one near the beginning, along with 1, 3 and 7, add up to 38. The even numbers multiply to 1,920. Each layer hands along a list, a product and a sum. The last friend puts the sum first, the product second and then the contents of that carefully tended list.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "inserting on both sides": "Put salty before every fish and after every chips. Separate counts tell you how often each rule was used.",
+        "evens-only*": "Drop the odd numbers wherever they turn up. Even when both nines go, the parentheses around them stay.",
+        "nested lists": "A group can contain another group. The empty list beside the six marks the former home of two nines.",
+        "sum of odds": "The odd numbers disappear from the list yet contribute to a separate total of 38.",
+        "product of evens": "Multiply the numbers that stay to get 1,920. An empty group contributes a factor of one."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Three letters just got lighter",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "Put three letters on the scales. Seven. Slip a pair of parentheses from the left over to the right and try again. Five. Who on earth would want a scale like that? Well, you might have liked one on your third trip through the groceries.\n\nIn the caviar search, each number names the next position. One list follows 6→7→3→4 to the target; another ends at grits and returns false. A third follows 1→7→3→2→1 and repeats the same route forever under the same rule.\n\nThe scale offers a way to reason about termination: it counts the left side twice at each level, and moving parentheses can reduce a structure’s weight from seven to five. That decrease can show progress for a particular rearrangement. Simply swapping the two halves need not: when both are pairs, two swaps restore the starting structure and the process can run forever.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "looking": "Follow each number to the position it names. The first word you reach may be the caviar you wanted or an unwelcome helping of grits.",
+        "partial function": "Some lists lead to an answer, others send the search round in circles. Even a false answer counts as finishing.",
+        "eternity": "This function hands itself exactly the same job again. No input brings it any closer to an answer.",
+        "weight*": "Count the left side twice at each level. Moving parentheses can lower the score from seven to five without losing a letter.",
+        "shuffle": "When both halves are pairs, swapping them twice puts you back at the start. The next swap just repeats the journey."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · Just an empty list, then?",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "After all that going round in circles, think of the time we'd save if someone could tell us in advance whether a program would ever finish. Let's make the job easier. Whatever function we bring in, just tell us whether it stops on the empty list. Length? Yes, with an answer of zero. Eternity? No. Two out of two.\n\nThe third contestant is last-try. Its first move is to ask what the judge predicts about last-try itself. Suppose the judge says it runs forever. The and hears a no and returns false at once. Look at that. It stopped.\n\nQuick, change the prediction. It stops. Now the and has a yes, so it has to go on to the next part. Who's waiting there but eternity? Cross off both answers on your paper. The authors have even fixed the input in the judge's favor, one empty list every single time, and there's still no way to get every prediction right.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "halting problem": "Could one procedure always tell whether any given program will finish? The book tries asking about just one input, the empty list.",
+        "will-stop?": "This imaginary judge correctly predicts that length will stop on an empty list and eternity will run forever.",
+        "last-try": "Ask the judge about this very function. A prediction of endless running lets it finish at once, while a prediction of stopping keeps it busy forever.",
+        "short circuit": "The first false answer settles the whole and expression. The call to eternity never gets a turn.",
+        "contradiction": "Each answer the judge gives about last-try makes the opposite happen. Even fixing the input can't save the judge."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · The apples are still waiting",
@@ -472,7 +612,14 @@
       ],
       "aiNarrative": "A long nest of parentheses just to count one word, apples. The answer should be one, yet the construction keeps growing and the apples are still outside waiting.\n\nThe trouble began when the authors took away define. The length function could no longer call itself by name. Put eternity in the vacancy. On an empty list you get zero, safely clear of eternity. Wrap another layer around that and you can count one item. How many layers should you prepare? Well, how long is the list? That's what we came to find out.\n\nSo the function that makes another layer takes itself along. Timing nearly spoils the trick. Pull out the boxed bit and evaluate it as an argument right away and you'll go on making layers forever. Hand over a function that waits for an actual tail instead. Now the apples get a turn. Separate out the part concerned with counting and what's left is what the authors call the applicative-order Y combinator.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "length": "Counting starts at zero for an empty list. One word, apples, should need just one more step.",
+        "mk-length": "Each layer handles one item and hands the remaining list to the function supplied for the next step.",
+        "self-application": "The function that builds another layer takes itself as an argument, so there's no need to guess the list's length in advance.",
+        "delayed evaluation": "Wait for the actual tail before making the next layer. Otherwise the layers keep growing while the apples wait outside.",
+        "applicative-order Y combinator": "This is the part left after you take out the counting. It lets an unnamed function recur even when arguments are evaluated before a call."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · I'll have the verb",
@@ -494,7 +641,14 @@
       ],
       "aiNarrative": "Across the top of a menu are three headings for the appetizer, the entrée and the beverage. Underneath, in order, are the words food, tastes and good. Order the entrée and the waiter brings you a verb. Well, you did ask for the second item.\n\nA fresh menu goes on top. Spaghetti for the entrée and spumoni for dessert. Try again and at last there's pasta. The old slip is still underneath. Order a drink and only when the new slip has run out of names does a waiting helper take the word beverage to the next slip.\n\nAfter all these pages the authors suddenly insist you pay attention to the type. Sometimes a word is something to hand over. Sometimes it's a name whose value you want. Quote nothing and you get the word nothing. Ask an empty table what nothing stands for and you're out of luck. A few lines later it has a perfectly respectable job as a parameter.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "environment": "The stack of menus holds the names and their values. Start with the newest slip and work down as needed.",
+        "binding": "The first menu pairs entrée with tastes. On the new menu the very same name gets spaghetti.",
+        "fallback function": "If beverage is missing from the top menu, a waiting helper looks for it on the next slip.",
+        "quote": "Quote the word nothing and you get the word itself, even at a table with no entry for it.",
+        "action": "The interpreter chooses a job to match the expression. It might hand over a quoted word or look up a name."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · Where did the six come from?",
@@ -516,7 +670,14 @@
       ],
       "aiNarrative": "Almost at the end of the book, two little lists arrive. One holds a, b and c. The other holds d, e and f. Give them to a function and a 6 appears at the front of the answer. Turn the lists inside out. There's not a number in either of them.\n\nLook in the ledger the function brought along. An old entry has 4, 5 and 6 against x, y and z. Today's entry pairs x with the first little list and y with the second. The body of the function wants z and x. No z in the fresh entry, so off you go to look it up farther back. For x your finger barely moves before you find the first little list.\n\nLine up the two values. A 6, then an entire list. Now cons puts the 6 at the head of that list. Count again. Four items. After a book's worth of work, the last move is one you knew in Chapter 1.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "closure": "The function brings along the table it knew when it was made. That older table supplies the missing six.",
+        "formal parameter": "The names in the function's definition get fresh values at each call. Here x and y each get a list.",
+        "cond": "Try the conditions in order and evaluate the answer on the first line that qualifies. The other answers can wait.",
+        "evlis": "Before the call, work out the value of each argument in the current environment and collect the results in order.",
+        "apply": "Once the arguments have values, this step hands them to a built-in operation or runs a function with its saved table."
+      }
     }
   ]
 }

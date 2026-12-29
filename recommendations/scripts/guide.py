@@ -59,14 +59,29 @@ def validate(guide):
     if not isinstance(guide["chapters"], list) or not guide["chapters"]:
         raise ValueError("The guide needs at least one chapter")
     for chapter in guide["chapters"]:
-        optional_goal = ("readingGoal",) if "readingGoal" in chapter else ()
-        check_keys(chapter, TEXT_FIELDS + LIST_FIELDS + ("structure", "estimatedMinutes") + optional_goal)
+        optional = tuple(field for field in ("readingGoal", "keywordExplanations") if field in chapter)
+        check_keys(chapter, TEXT_FIELDS + LIST_FIELDS + ("structure", "estimatedMinutes") + optional)
         for field in TEXT_FIELDS:
             text(chapter.get(field))
-        if optional_goal:
+        if "readingGoal" in chapter:
             text(chapter["readingGoal"])
         for field in LIST_FIELDS:
             strings(chapter[field])
+        if "keywordExplanations" in chapter:
+            keywords = chapter["keywords"]
+            explanations = chapter["keywordExplanations"]
+            if not isinstance(explanations, dict) or explanations.keys() != set(keywords):
+                raise ValueError("Expected one explanation for each keyword in this chapter")
+            if len(explanations) != len(keywords):
+                raise ValueError("A keyword cannot appear twice in the same chapter")
+            meanings = set()
+            for keyword, explanation in explanations.items():
+                meaning = text(explanation).casefold()
+                if meaning == keyword.strip().casefold():
+                    raise ValueError("A keyword cannot explain itself")
+                if meaning in meanings:
+                    raise ValueError("Use a distinct explanation for each keyword in this chapter")
+                meanings.add(meaning)
         if not isinstance(chapter["structure"], list):
             raise ValueError("Expected a chapter structure list")
         for point in chapter["structure"]:
@@ -350,9 +365,12 @@ def generate(args):
             material["source"] = condense(body)
         chapter = ask('Return aiNarrative as at least three substantive paragraphs separated by blank lines, '
                       'structure as an empty array, keySentences as at least three distinct substantive paraphrases, '
-                      'keywords as at least three distinct strings, and inspectionQuestions as at least two distinct strings, '
+                      'keywords as three to five distinct short strings, keywordExplanations as an object keyed by '
+                      'those exact keywords, and inspectionQuestions as at least two distinct strings, '
                       'estimatedMinutes as a positive integer. Explain the chapter directly in natural, lively language, '
                       'including the important events, outcomes, examples and causal details needed to understand it. '
+                      'Give each keyword one short, plain sentence in the guide language explaining its meaning '
+                      'through a specific action, consequence or example from this chapter. '
                       'For fiction, summarize what happens in the chapter, including major plot developments and '
                       'outcomes. For nonfiction, explain the main points, relevant examples and their connections. '
                       'Add brief analysis grounded in the chapter. '
@@ -362,6 +380,8 @@ def generate(args):
                       'to turn to a chapter, section, page or note; do not include readingGoal, page counts or PDF '
                       'references. Preserve this chapter boundary.', material)
         chapter.pop("readingGoal", None)
+        if "keywordExplanations" not in chapter:
+            raise ValueError(f"Chapter {number}: the model omitted keyword explanations")
         chapter["structure"] = []
         chapter["chapterTitle"] = chapter_title
         chapters.append(chapter)

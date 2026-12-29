@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "workID": "OL43888192W",
+  "language": "en",
+  "title": "Ray Tracing in One Weekend",
+  "edition": "Peter Shirley, Trevor David Black & Steve Hollasch, Ray Tracing in One Weekend · v4.0.2 · 2025-04-25 · English web edition",
+  "summary": "By the end there's a carpet of little colored spheres. Look underneath a glass one. Why is it bright down there, as if the ball were floating? To answer you have to trace the light arriving at that patch of ground all the way back to the sky.\n\nPeter Shirley, Trevor David Black and Steve Hollasch fit that journey into a small C++ program. Each addition lets the image answer another question. There isn't even a ray in the first picture. Just check whether the bottom right corner is yellow.\n\nLanRead adapted this overview and added details and reading questions from the edition covered here. Background source\nWikipedia contributors\nRay tracing (graphics)\nhttps://en.wikipedia.org/w/index.php?oldid=1385868351\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+  "keyPoints": [
+    "Get a readable picture out of the program before firing a ray.",
+    "A change of material lets the same shape mirror, transmit or scatter light.",
+    "Jagged edges, dark specks and a distant blur have different stories."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Overview and output · Look for yellow",
+      "keySentences": [
+        "Pixels go left to right, top to bottom.",
+        "Components become integers from 0 to 255.",
+        "Red and green light make yellow at bottom right."
+      ],
+      "keywords": [
+        "PPM",
+        "Channel",
+        "Log stream"
+      ],
+      "keywordExplanations": {
+        "PPM": "The text variant P3 puts dimensions and a maximum value before the pixel data.",
+        "Channel": "Each pixel’s color comes from three numbers, one for red, one for green and one for blue.",
+        "Log stream": "Progress goes to std::clog so standard output stays clean for the image."
+      },
+      "inspectionQuestions": [
+        "Where would yellow go if you reversed the outer loop?",
+        "Which faults could you rule out from the opening lines?"
+      ],
+      "aiNarrative": "Before there's a camera, predict a picture. Walk right and red increases. Walk down and green increases. Blue stays zero. What color do you reach at the end of both walks?\n\nOpen the file. P3 comes first, then the width and height, then 255. You can troubleshoot this first 256-pixel square in a text editor.\n\nWant to announce how many rows remain? Keep the progress report out of the picture. Reserve standard output for the image and send the count to a separate stream.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "The vec3 class · Three numbers, three jobs",
+      "keySentences": [
+        "Subtracting two points gives a displacement.",
+        "A unit vector has length one.",
+        "Points and colors share a type."
+      ],
+      "keywords": [
+        "Alias",
+        "Dot product",
+        "Componentwise product"
+      ],
+      "keywordExplanations": {
+        "Alias": "In this program point3 and color are both names for vec3. They tell the reader what the three numbers mean, even when the compiler treats them alike.",
+        "Dot product": "Add the component products for a single number that will help test orientation.",
+        "Componentwise product": "Keep the three products separate to attenuate red, green and blue independently."
+      },
+      "inspectionQuestions": [
+        "Which multiplication of triples yields one number and which yields three?",
+        "What code needn't worry about conversion anymore?"
+      ],
+      "aiNarrative": "Write three numbers on a slip. At a sphere's center they're an address. On a ray they might say which way to go. On a pixel they're red, green and blue. Same slip.\n\nThe book packs all three jobs into vec3, with special names for points and colors. Easier to read, though the compiler may let you add a color to a location.\n\nLook for write_color. The main loop can hand it three fractions and let it convert them to whole numbers between 0 and 255. Remember who gets the slip last when brightness comes up later.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Rays and camera · Half a step in",
+      "keySentences": [
+        "A point on a ray is origin plus parameter times direction.",
+        "The viewport is measured in scene units, the output image in pixels.",
+        "White and light blue make the sky."
+      ],
+      "keywords": [
+        "Viewport",
+        "Pixel delta",
+        "Linear interpolation"
+      ],
+      "keywordExplanations": {
+        "Viewport": "A virtual rectangle in the scene gives each pixel a place to look.",
+        "Pixel delta": "Move from the center of one pixel to the center of its neighbor. The camera uses that step to aim the next ray.",
+        "Linear interpolation": "In the sky example, the higher a ray points, the more blue goes into the mix of white and blue."
+      },
+      "inspectionQuestions": [
+        "How would aiming at the corner shift every sample?",
+        "Should doubling a direction's length change the sky?"
+      ],
+      "aiNarrative": "Stand an imaginary rectangle in front of the camera. Why aim the first ray half a step right and down from the top left? Try graph paper. You're looking at the corner of a cell.\n\nThe camera sits at the origin looking down negative z. Image rows increase downward. World y increases upward. Watch this awkward pair.\n\nRays hit nothing yet, so color depends on how far up they look. Give the direction unit length and its vertical component tells how much blue to mix in.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Adding a sphere · Put it behind you",
+      "keySentences": [
+        "Surface points are equidistant from the center.",
+        "A tangent gives a repeated root.",
+        "The first hit function returns a boolean."
+      ],
+      "keywords": [
+        "Discriminant",
+        "Parameter t",
+        "Red disk"
+      ],
+      "keywordExplanations": {
+        "Discriminant": "This part of the quadratic tells how many real intersections the line has with the sphere.",
+        "Parameter t": "A negative value of t puts the intersection behind the ray’s starting point. Counting it can leave a red disk on screen even after the sphere moves behind the camera.",
+        "Red disk": "Uniform red shows the outline but hides changes in surface orientation."
+      },
+      "inspectionQuestions": [
+        "Why was the bug hard to spot in the original scene?",
+        "With a camera at the center what do the two signs mean?"
+      ],
+      "aiNarrative": "Blue sky. A red sphere in front. Before celebrating, follow the authors' hint and move its center from z of minus one to plus one. You should see sky alone. The red disk stays put.\n\nSubstitute a point on the ray into the sphere equation and get a quadratic in t. The first program asks only whether real roots exist. Both ends of the entire line count.\n\nRecover the sign of t to tell front from back. A perfectly plausible picture hid a bug remarkably well.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Surface normals · Paint the directions",
+      "keySentences": [
+        "The test starts with a sphere in front of an outside camera.",
+        "Radius supplies a scale for normalization.",
+        "Halving the middle coefficient simplifies the quadratic calculation."
+      ],
+      "keywords": [
+        "Normal",
+        "Normalization",
+        "Normal shading"
+      ],
+      "keywordExplanations": {
+        "Normal": "The perpendicular at a hit helps determine where light goes next.",
+        "Normalization": "Scaling an arrow to length one keeps its direction and makes it easier to compare with other arrows.",
+        "Normal shading": "Encoding direction as color reveals curvature before there's any lamp."
+      },
+      "inspectionQuestions": [
+        "If the green runs the wrong way which axis would you check?",
+        "What happens to the bluest spot if you reverse the arrows?"
+      ],
+      "aiNarrative": "Should both sides of the ball be equally red? If color means orientation, red grows toward the right. Green favors the top. Blue stands out where the surface faces the camera.\n\nFind the near intersection. Draw a little arrow from the center through it. At that spot the arrow is perpendicular to the surface.\n\nEven at unit length its components can be negative. Add one to each and halve the result. A normal aimed straight back along positive z gives full blue and half red and green. This paint job doubles as a diagnostic.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Multiple objects · The ground is a sphere",
+      "keySentences": [
+        "A list answers the same question as one object.",
+        "A lower bound can rule out hits behind the camera.",
+        "The stored normal faces the incoming ray."
+      ],
+      "keywords": [
+        "Hittable",
+        "Hit record",
+        "Closest hit"
+      ],
+      "keywordExplanations": {
+        "Hittable": "Every object in the scene can answer the same question. Where does this ray first meet you within the allowed range?",
+        "Hit record": "After a hit, the program saves the point, the value of t, the surface normal and which side the ray struck.",
+        "Closest hit": "The smallest acceptable parameter wins, hiding more distant surfaces."
+      },
+      "inspectionQuestions": [
+        "Should reversing the order of these two balls change the result?",
+        "What is lost if you flip a normal and forget the side?"
+      ],
+      "aiNarrative": "A sphere of radius one hundred hides below the horizon. Its very top does nicely as ground. Both balls claim the ray hit them. Which gets a hearing?\n\nAsk every object the same question. Within these bounds, where do you first meet me? Each closer hit pulls the limit back for the next search.\n\nDid the ray arrive from outside or is it on the way out? Take the dot product of its direction with the outward normal. A negative result sets front_face to true. When glass arrives, entry and exit matter.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Camera and antialiasing · Two things in one cell",
+      "keySentences": [
+        "Rendering begins with camera setup.",
+        "The code takes 100 random samples per pixel around the old center.",
+        "The average gives one output pixel."
+      ],
+      "keywords": [
+        "Camera class",
+        "Aliasing",
+        "Multisampling"
+      ],
+      "keywordExplanations": {
+        "Camera class": "The main program sets up the scene and the frame. The camera sends out rays and combines the colors they bring back.",
+        "Aliasing": "One position per cell turns a continuous curve into visible steps.",
+        "Multisampling": "Several estimates within the same pixel area contribute to its average color."
+      },
+      "inspectionQuestions": [
+        "Are three hits guaranteed in ten trials?",
+        "How does this differ from writing ten times as many pixels?"
+      ],
+      "aiNarrative": "Zoom in on the circle. A staircase. The lower left of one cell catches a bit of sphere, but the center hits sky. Sky wins the whole cell.\n\nLet the camera pick several places in the cell. Say three rays in ten hit the sphere and seven reach sky. Add the ten colors and divide by ten. Both survive.\n\nWho does this? The camera just moved out of the main program. Main sets out two spheres, specifies the frame and sample count and waits for a picture.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Diffuse paths · Back where you started",
+      "keySentences": [
+        "The first model samples the hemisphere uniformly.",
+        "The example multiplies returning color by 0.5.",
+        "A lower bound of 0.001 on t skips very near false hits."
+      ],
+      "keywords": [
+        "Recursion",
+        "Depth limit",
+        "Shadow acne"
+      ],
+      "keywordExplanations": {
+        "Recursion": "Finding one ray's color calls the same procedure for another.",
+        "Depth limit": "Each bounce uses up one of the 50 steps allowed in this example. If a new call starts with none left, it returns black.",
+        "Shadow acne": "A rounding error can start a new ray just below the surface it has left. It hits the same surface again, leaving dark specks in the picture."
+      },
+      "inspectionQuestions": [
+        "At depth one what colors remain on ball and sky?",
+        "Would that cutoff still suit a scene a thousand times smaller?"
+      ],
+      "aiNarrative": "A ray hits a matte ball. Pick a direction in the outward hemisphere and ask what the next ray sees. Halve the color it brings back. Another ball? Ask again.\n\nSomeone has to stop. The camera starts with a depth of 50, and each new call spends one unit. If nothing is left when the next call begins, that path returns black.\n\nThose black specks may have a different story. Round the last digit of an intersection slightly wrong and the next ray can start just under the skin, immediately hitting its own surface again.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Lambert and gamma · Why so dark?",
+      "keySentences": [
+        "Adding a random unit vector to the normal gives the desired scattering pattern.",
+        "Linear 0.25 becomes 0.5.",
+        "Correction belongs at output."
+      ],
+      "keywords": [
+        "Lambertian scattering",
+        "Linear color",
+        "Gamma correction"
+      ],
+      "keywordExplanations": {
+        "Lambertian scattering": "The closer a direction lies to the surface normal, the more likely the ray is to bounce that way. The weighting follows the cosine of the angle.",
+        "Linear color": "Values proportional to light can be added across samples.",
+        "Gamma correction": "After averaging the light samples, this edition takes the square root of each positive color value for display. Midtones that looked too dark now appear lighter."
+      },
+      "inspectionQuestions": [
+        "Is averaging square roots the same as taking the square root of the average?",
+        "Which change alters paths and which alters only the final numbers?"
+      ],
+      "aiNarrative": "Raise the fraction of light returned at each bounce from 10 to 30, 50, 70 and finally 90 percent. A surface reflecting half the light should look light gray, say the authors. Why does it look so dark?\n\nSeparate two changes here. First change where rays bounce. Favor directions near the normal over ones skimming the surface.\n\nThen change how color is written. Still sum and average light in linear space. Just before output this edition takes the square root of positive components.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Metal · A picture in the mirror",
+      "keySentences": [
+        "Smooth metal starts with mirror reflection.",
+        "Normalize before adding the perturbation.",
+        "A material can end the path."
+      ],
+      "keywords": [
+        "Mirror reflection",
+        "Attenuation",
+        "Fuzz"
+      ],
+      "keywordExplanations": {
+        "Mirror reflection": "Keep the component along the surface and reverse the perpendicular one.",
+        "Attenuation": "The material specifies how much red, green and blue survive a bounce.",
+        "Fuzz": "This controls how far the direction can stray, with zero preserving a sharp reflection."
+      },
+      "inspectionQuestions": [
+        "How can one patch of sky appear twice?",
+        "What would a fixed nudge do to arrows of different lengths?"
+      ],
+      "aiNarrative": "Sky that filled the background now curves in a bright band across a metal sphere. Bounce a ray off the surface and it asks the sky again, in a new direction.\n\nThe sphere reports where it was struck. Its material decides whether to continue, which way to go and how much of each color to keep.\n\nNudge the reflected arrow off course. Over many samples the reflection softens. Nudge it back into the ball and this model counts it as absorbed.",
+      "estimatedMinutes": 2,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Dielectrics · An air ball in glass",
+      "keySentences": [
+        "The face flag distinguishes entering from leaving.",
+        "Refraction follows Snell's law.",
+        "The inner sphere gets 1.00 divided by 1.50."
+      ],
+      "keywords": [
+        "Refraction",
+        "Total internal reflection",
+        "Schlick approximation"
+      ],
+      "keywordExplanations": {
+        "Refraction": "At an oblique crossing the bend depends on the ratio of the two refractive indices.",
+        "Total internal reflection": "A ray inside water can meet the air at such a shallow angle to the surface that it reflects entirely back into the water.",
+        "Schlick approximation": "A simpler expression estimates the fraction reflected at different angles."
+      },
+      "inspectionQuestions": [
+        "Why not just enter one for the air inside?",
+        "Which reflection needs no lottery?"
+      ],
+      "aiNarrative": "Add the test for total internal reflection and render the solid glass sphere again. Nothing changes. Rays entering it from air bend toward the normal. Thanks to the geometry of a sphere, they can still refract out the far side.\n\nTry a bubble of air in water. Head-on rays can get through, but glancing rays can bounce right back into the water. Even when refraction is possible, a ray may reflect. Schlick’s approximation supplies odds for a random choice.\n\nBack to glass. To hollow the sphere, add a smaller concentric one. Air inside, glass around it. Turn the index ratio upside down.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Camera position and blur · Tilt your head",
+      "keySentences": [
+        "Field of view controls how much fits.",
+        "The up reference can't be parallel to the view.",
+        "The model puts its pixel grid on the focus plane."
+      ],
+      "keywords": [
+        "Camera frame",
+        "Focus distance",
+        "Defocus angle"
+      ],
+      "keywordExplanations": {
+        "Camera frame": "Three perpendicular axes set camera right, up and backward.",
+        "Focus distance": "The distance from camera center to focus plane equals the model’s focal length because the pixel grid sits on that plane.",
+        "Defocus angle": "Together with the focus distance, this angle sets the size of the disk the camera samples when picking where rays begin."
+      },
+      "inspectionQuestions": [
+        "How could you slant the horizon without moving the camera center?",
+        "Which blur disappears if the disk shrinks to a point?"
+      ],
+      "aiNarrative": "Point your nose at the same ball. You can still tilt your head toward a shoulder. Camera position and aim leave the top of the picture undecided. Supply an approximate up direction too.\n\nNow replace the pinhole with a disk. Aim at a point on the focus plane and pick a different starting point. The rays meet right on target.\n\nObjects closer or farther away are seen from slightly different positions. Combine samples and a sharp subject emerges against a blurred background.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Final render and beyond · Five hundred or ten?",
+      "keySentences": [
+        "The final image is 1,200 pixels wide.",
+        "The depth limit is 50.",
+        "The large balls show glass, diffuse and metal."
+      ],
+      "keywords": [
+        "Random scene",
+        "Samples per pixel",
+        "Transmission"
+      ],
+      "keywordExplanations": {
+        "Random scene": "Small sphere locations and materials vary around three fixed reference balls.",
+        "Samples per pixel": "The book uses 500 rays per pixel for the final scene. The companion project uses 10 for quicker previews at the cost of a noisier image.",
+        "Transmission": "Glass redirects some skylight to the ground, leaving a lighter shadow than an opaque object."
+      },
+      "inspectionQuestions": [
+        "By what factor do primary rays grow from ten samples to five hundred?",
+        "Which patch of ground would you compare first if the glass turned matte?"
+      ],
+      "aiNarrative": "Little spheres settle into the cover scene. Roll for material. Most are diffuse, fewer metal, fewest glass. Three large spheres put the personalities side by side.\n\nThe book's final listing uses five hundred samples per pixel. The companion project has ten. The authors explain that during development you want to see the results soon.\n\nLook again at the floating glass ball. It rearranges the sky and quite a bit of light still gets underneath. Motion blur and faster intersection searches await in the next volume.",
+      "estimatedMinutes": 3,
+      "structure": []
+    }
+  ]
+}

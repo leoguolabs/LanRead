@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "A week at Stanford in the summer, and the students spent the first two days in a fog. Their teachers took it for granted that they knew C and launched straight into defining classes. Once the students could write a useful program, they learned fast. By then two precious days were gone.\n\nThen the teachers got their hands on an implementation with enough of the new standard library to turn the course around. In the book that grew out of it, string turns up in Chapter 1. Pointers and arrays can wait until Chapter 10. In class, programs that used to take most of the week were running by the end of day one.\n\nUsing a standard-library type lets a beginner focus on the operations it promises without first mastering its implementation. Designing a tool reverses the responsibility: its creator must make the interface clear and handle the details for its users.",
       "estimatedMinutes": 5,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Stanford summer course": "The teachers had a week and lost two days explaining classes. After a change of approach students had useful programs running on day one.",
+        "standard library": "A beginner can greet a visitor using string in the first chapter. Pointers and arrays wait until Chapter 10.",
+        "abstraction": "A student can work with the operations a string offers long before learning how its characters are kept in memory.",
+        "three-inch mirror": "A small mirror gives an apprentice room to practice a difficult craft. The authors take the same approach to a first useful program.",
+        "interface design": "When students start making tools of their own, they must decide which operations to offer and which details to handle for the caller."
+      }
     },
     {
       "chapterTitle": "Chapter 0: Getting started",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "The program worked. You saw a greeting, but the zero at the end never showed up. It had another recipient. It went back to the environment that launched the program to report success. Watch only the screen and it’s easy to mix up those two deliveries.\n\nThe greeting program chains two output operations together. The first writes a greeting to the output stream and hands the very same stream back. The second picks it up and ends the line. The one thing you were waiting to see on the screen turns out to be what the authors call a side effect.\n\nAn exercise at the end asks you to do nothing more than add 3 and 4. Seven comes and goes. Nobody kept it and nobody asked the program to print it. The greeting expression’s returned stream reference was not saved either. Fortunately, the side effect you wanted had already happened.",
       "estimatedMinutes": 6,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "standard output stream": "The greeting travels through this stream to the screen. The zero at the end of the program goes somewhere else entirely.",
+        "scope": "A declaration makes a name available in a particular part of the program. Step outside that region and the same name may mean something else.",
+        "left associativity": "The first output operation hands back the stream that just received the greeting. The second takes that stream and ends the line.",
+        "side effects": "Writing the greeting puts words on the screen as well as producing a value. Simply adding three and four leaves no visible trace.",
+        "return value": "The zero from main reports success to the environment that launched the program. The reader never sees it alongside the greeting."
+      }
     },
     {
       "chapterTitle": "Chapter 1: Working with strings",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Your turn to give your name. Type Samuel Beckett and hit Return. The program greets Samuel, turns to the next person and asks their name. Before you can touch the keyboard it’s busy making Beckett feel welcome.\n\nWhen the stream extraction operator reads a string, it skips leading whitespace and stops at the next whitespace. The first read therefore returns Samuel; Beckett remains in the input stream for the next read.\n\nFor Estragon’s star-framed greeting, the program first creates a blank row as long as the greeting, adding one space and one star at each end. That row is four characters longer than the greeting, so its length determines the number of stars across the top. The example uses narrow English characters; string length should not be assumed to equal display width for arbitrary text.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "empty string": "A string with no characters is ready to use. Even before Samuel types his name there can be a string waiting to hold it.",
+        "output buffer": "Text can wait here briefly between the program asking to print a greeting and the reader seeing it on the screen.",
+        "whitespace": "The space between Samuel and Beckett ends the first read. Before anyone else can speak, the program welcomes Beckett too.",
+        "concatenation": "The program joins a salutation, Estragon’s name and punctuation into a single string whose length it can measure.",
+        "asterisk frame": "Two stars and two spaces make each row four characters wider than Estragon’s greeting. That also settles how many stars go across the top."
+      }
     },
     {
       "chapterTitle": "Chapter 2: Looping and counting",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "Suppose the right edge of your card bulges out by a dozen spaces. Before you start counting stars, watch what happens when the program writes the greeting. If a single operation prints a whole sentence and the counter ticks up by one, the program thinks it still has acres of white space to fill.\n\nThe column counter has a very particular meaning. Every time the program stops to ask whether it has finished the row, the count should match the number of characters already written. For a moment, just after the words come out, it can be wrong. Settle the account before the next check. There’s your loop invariant.\n\nThe authors then tidy up the code. They test first for the one spot where the whole greeting goes. That leaves two possibilities, a star or a space. Either takes up a single column. Two bits of bookkeeping have just turned into one.",
       "estimatedMinutes": 8,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "adjustable padding": "The gap between Estragon’s greeting and the border comes from one setting. Changing it lets the whole frame grow or shrink together.",
+        "loop invariant": "At each check the column count should match the number of characters already written, even when a whole sentence went out at once.",
+        "short-circuit evaluation": "Once a test has established that a position belongs on the border, there may be no need to ask about the other edges.",
+        "half-open range": "Starting at column zero and stopping before the column count gives exactly the required number of positions.",
+        "row and column counts": "Together these counters locate the next character. The greeting takes several columns at once, while a star or a space takes one."
+      }
     },
     {
       "chapterTitle": "Chapter 3: Working with batches of data",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "Say three assignments add up to 210. That’s an average of 70. A teacher worries that one bad day could sink a student’s grade and switches to the median. Can you still do the job with that scrap of paper bearing just the numbers 210 and 3?\n\nTry reconstructing two possible records. One 30 and two 90s. Or three 70s. Both sets balance the books, yet the middle grades are twenty points apart. With homework worth forty percent of the course, that’s eight points on the final grade. Time to dig out the old program.\n\nThis time each grade goes on the end of a vector. Nobody knows how many assignments are coming, so the container grows as needed. The first proof exercise still won’t let you get away with losing a single grade. Throw one out and, as long as you don’t know what’s coming, someone can arrange the rest of the input to put that very grade in the middle.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "running total": "Three scores adding up to 210 give an average of 70. Keeping just the sum and count loses the information needed for a median.",
+        "input stream state": "The program waits to see whether it has actually read another grade before counting it or adding it to the total.",
+        "vector": "Each new grade goes on the end. The teacher can keep all the original scores without knowing how many assignments will arrive.",
+        "median": "Three seventies and a thirty with two nineties yield the same average. Their middle scores differ by twenty points.",
+        "empty container": "One zero is a grade the program can use. With no grades at all there’s no middle score to report."
+      }
     },
     {
       "chapterTitle": "Chapter 4: Organizing programs and data",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Carpenter has a zero on one assignment and still beats Smith by a point on the homework median. Cover the two exam scores in each row and sort the six numbers left over. The middle pair for Carpenter is 87 and 92. For Smith it’s 87 and 90. There’s the extra point.\n\nAfter all that sorting, could you tell which assignment earned the zero? You can, because median sorts its own copy. The grade function can read the original scores through a reference to const. The function that needs permission to write to that original vector is read_hw, which fills it in.\n\nCarpenter came in second but appears first on the printed list. The comparison looks at the name alone. The sort moves the whole Student_info record. Now cross out all six of Carpenter’s homework scores. A zero was a perfectly usable number, but an empty list has no median. Where 86.8 used to be, the reader deserves an explanation.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Student_info": "Sorting on Carpenter’s name moves the exam and homework marks along with it. One whole record changes position.",
+        "median homework score": "Carpenter’s middle pair is 87 and 92, Smith’s 87 and 90. Averaging each pair gives Carpenter a one-point advantage despite a zero.",
+        "reference to const": "The grade function can read the original scores without copying or changing them. The median calculation sorts a copy of its own.",
+        "function overloading": "Several functions can answer to grade. The arguments tell the compiler whether the caller has supplied a whole record or separate scores.",
+        "exception handling": "When the homework list is empty the program can pass the problem to the caller, who owes the reader an explanation in place of a grade."
+      }
     },
     {
       "chapterTitle": "Chapter 5: Using sequential containers and analyzing strings",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "With 735 records, vector and list each took 0.1 seconds. With 73,500, the vector took 597.1 seconds and the list took 8.8. You’d never guess how far apart those two would finish from the first row of the authors’ timing table.\n\nWrite two failing students next to each other on paper. Follow the version that erases one entry at a time from a vector. Rub out the first name and slide the whole line behind it forward. The second student has just moved into the empty spot. Increment the index and you’ll miss that student. With iterators, you can pick up the search exactly where erase tells you to.\n\nOnce the position is known, a list can unlink an entry without shifting later records. A vector offers another approach: scan in order, move passing records forward, then erase the surplus tail in one operation. Each retained record moves at most once, avoiding the repeated shifts caused by individual middle erasures; actual performance still depends on the data and implementation.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "sequential containers": "A vector and a list both keep students in order. Erasing one entry can take quite different amounts of work in the two containers.",
+        "iterators": "The search can step from student to student using the same idea of a position whether the records live in a vector or a list.",
+        "return value of erase": "Two failing students sit together. The position returned after removing the first already leads to the second, so another step would skip someone.",
+        "word boundaries": "A run of spaces ends where a word begins. Following those changes lets the program separate a sentence into words.",
+        "character pictures": "Each line supplies one row of a picture. The same rows can be framed or joined to another picture."
+      }
     },
     {
       "chapterTitle": "Chapter 6: Using library algorithms",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "One class the authors taught did the math. With enough good assignments in the bag, some students could skip a few more without budging their median. They did just that, quite openly. The teachers split the grade sheets into two piles to see who came out ahead, the students who did all the work or those who skipped some.\n\nHow do you spot a missing assignment? In this class, turning in anything earned partial credit. One zero gives the game away. Now run through each pile three times. Take the median homework score, then try the average with zeros included, then throw out the zeros and take the median of just the work submitted. The authors call that last one the optimistic median.\n\nHere’s where the report can trip you up. Even the row labeled “average” compares the two groups’ median final grades. Trace transform with a finger. Each time you pass a student, you get one more final grade. Only when you reach the bottom of the pile do you take the median for the group. remove_if moves retained passing records to the front and returns a new logical end. It does not create a separate list of failures, and the values left in the tail cannot be relied on. Save the failing records separately before erasing the surplus tail.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "transform": "One trip down the pile of students produces a final grade for each. Only then can the program find the group’s median.",
+        "optimistic median": "Here a zero means missing work. Ignoring the zeros lets the teachers see the middle score for just the assignments submitted.",
+        "accumulate": "The sum for the homework average begins with an initial value. Each score in the chosen range contributes in turn.",
+        "remove_if": "The retained records move to the front. The returned position marks their end, but the tail can’t serve as a report of failures.",
+        "stable partitioning": "Students can be separated into two groups while keeping the original order of names within each group."
+      }
     },
     {
       "chapterTitle": "Chapter 7: Using associative containers",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "A table goes jumping wherever it pleases. The vocabulary lists table alongside cat and dog as nouns; the program does not ask whether a table can jump before choosing a verb.\n\nHow did a map that was counting words a minute ago learn to write sentences? Look up a word in the counter and you get a number. In the index, the same word gets you a list of line numbers. Here, looking up “noun phrase” gives you a choice of rules. Pick one of them and you put down an adjective, only to find yourself looking up “noun phrase” all over again.\n\nTry leaving a category out of the grammar. In the word counter, a subscript quietly creates an entry for an unfamiliar word and starts the count at zero. Perfect. In the grammar, quietly adding an empty entry would hide the mistake. The authors give the generator a read-only map. It uses find and reports an error if the category is missing.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "associative containers": "The same kind of lookup that finds a count for a word can find a whole list of rules for a grammatical category.",
+        "key–value pairs": "In the word counter a spelling goes with a number. In the index the very same spelling goes with a list of lines.",
+        "cross-reference table": "Ask where a word appears and the table can point you back to the lines that contain it.",
+        "recursive expansion": "One rule for a noun phrase can supply an adjective and ask for another noun phrase. Eventually the choices leave just ordinary words.",
+        "equal-sized buckets": "Using intervals of equal size avoids the bias that taking remainders can introduce."
+      }
     },
     {
       "chapterTitle": "Chapter 8: Writing generic functions",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "Some homework scores have fractional parts. Give find an ordinary 0 to look for a zero score and it can compare the integer with those scores just fine. Give accumulate the very same 0 to start the sum. The program compiles, but some of the marks may quietly disappear.\n\nAllow one line on paper for each addition. Start with 0 and the running total is an integer. Every time you write the subtotal back, the fraction goes. Putting a decimal point on the final answer won’t bring it back. Now start with 0.0 and try again.\n\nWith split the caller gets to choose where the words go. Hand it a back inserter and each word goes onto the end of a list. Hand it an output stream iterator with a newline and the word can go straight to the page. The splitting loop writes through the output iterator without needing to know which container the caller uses.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "template argument deduction": "Give accumulate an initial 0 and the compiler chooses an integer for the running total. Starting with 0.0 changes that choice.",
+        "accumulator": "With an integer subtotal the fraction can disappear at every addition. A decimal point on the final answer won’t bring the lost marks back.",
+        "half-open range": "Two positions tell a generic function where to begin and where to stop. The second sits just beyond the final element to process.",
+        "random-access iterator": "For a sequence such as a vector, this kind of position can jump straight to a distant element or step along one at a time.",
+        "stream iterator": "The same word-splitting loop can send each word straight to the page with a newline where another caller would add it to a list."
+      }
     },
     {
       "chapterTitle": "Chapter 9: Defining new types",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "The grade report has to be in alphabetical order. In the old Student_info anyone could reach straight in for a name. Changing the final exam score was just as easy. Hide the data and the first casualty is innocent enough. How is compare supposed to sort the names now?\n\nLet compare call the name function. The caller gets a copy of the name and can do anything to that copy without touching the original. Try covering up the const at the end of the declaration. Since compare gets two records by reference to const, it can’t even ask for a name without that promise. The call won’t compile.\n\nTo check a newly created record, callers can ask valid instead of inspecting the homework container themselves. The rule must fit the student type: in the pass/fail exercise, a student who submits no homework is assessed using the average of the two exams, with a score strictly greater than 60 required to pass.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Student_info": "The student record now knows how to read its scores, report a name and calculate a grade. Callers can ask whether it’s valid.",
+        "access control": "The old record let anyone reaching for a name change a final exam mark just as easily. Now separate operations govern access.",
+        "const member function": "The comparison receives two records it must leave alone. The promise on the name function lets it ask each record for a name.",
+        "constructor": "When a record first comes into existence this operation gives its members their starting values. Having homework to report is a separate question.",
+        "grade report": "The caller can sort on a copy of each name and ask for a grade without reaching into the original homework scores."
+      }
     },
     {
       "chapterTitle": "Chapter 10: Managing memory and low-level data structures",
@@ -272,9 +349,16 @@
         "In the say example, the arguments include the program name, Hello, and world. Why is argc 3 when the output contains only two words?",
         "A function hands you the address of a local array and returns. What would give you confidence that the letters are still there?"
       ],
-      "aiNarrative": "Write Hello on paper, one letter to a box. At five boxes strlen is done counting. Draw one more for the null character, whose value is zero. Copy just the first five boxes into fresh storage and hand someone the address. How will they know where to stop?\n\nIn the book’s say example, three string pointers lead to the program name, Hello, with its comma, and world. The space between the two words is not in those strings: the program prints it when another word follows.\n\nTry giving a function the copying job. It remembers the null character but puts the copy in an automatic local array. That array’s lifetime ends as the function returns. In the book, dynamic allocation lets the copy outlive the call. That leaves the caller responsible for releasing the storage for the whole array.",
+      "aiNarrative": "Write Hello on paper, one letter to a box. Draw a sixth box for the null character, whose value is zero. That sixth box tells strlen where to stop. Only the first five count toward the length. Copy just the first five boxes into fresh storage and hand someone the address. How will they know where to stop?\n\nIn the book’s say example, three string pointers lead to the program name, the word “Hello” with its trailing comma, and the word “world”. The space between the two words is not in those strings: the program prints it when another word follows.\n\nTry giving a function the copying job. It remembers the null character but puts the copy in an automatic local array. That array’s lifetime ends as the function returns. In the book, dynamic allocation lets the copy outlive the call. That leaves the caller responsible for releasing the storage for the whole array.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "pointer": "The program can reach each word of the greeting through its address. One pointer leads to Hello and another to world.",
+        "one past the end": "A pointer just beyond the last element marks a boundary and cannot be dereferenced.",
+        "null character": "The five visible letters of Hello need a sixth slot for the zero that tells a reader where the text stops.",
+        "command-line arguments": "The program receives its own name and two words when it starts. The space between Hello and world comes from the program itself.",
+        "dynamic array": "The program can wait to learn the text’s length before obtaining space for a copy that will outlast the function call."
+      }
     },
     {
       "chapterTitle": "Chapter 11: Defining abstract data types",
@@ -296,7 +380,14 @@
       ],
       "aiNarrative": "Finding the median starts by sorting grades. A function receiving Vec by value should change only its copy, but copying pointers alone makes both objects refer to the same storage. Sorting the copy would rearrange the original grades too.\n\nThe book’s remedy is to allocate separate storage for the copy and copy the elements into it. Sorting can then leave the original alone. Reallocating and copying every old grade on each addition, however, would make repeated appends expensive.\n\nIn the book’s Vec, adding one item to a full capacity of 100 grows the capacity to 200. There are now 101 constructed elements and 99 unused slots: avail points to the first unused slot, and limit just past the capacity. Cleanup destroys the constructed elements before freeing the entire block. This is the example’s strategy, not a requirement that standard vector always doubles.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Vec": "Building their own version of a vector makes the authors account for both the grades already stored and the spare room for new ones.",
+        "copy constructor": "The median function needs a copy it can sort without changing the original grades. Copying just the addresses would leave the two lists linked.",
+        "self-assignment": "If the source and destination are the very same object, the original grades still have to be there when the copying is done.",
+        "rule of three": "A class that manages its own storage needs consistent answers to three questions. How does it make a copy, replace a value and clean up?",
+        "uninitialized storage": "In the book’s example 101 grades occupy space for 200. The other ninety-nine positions are available for future grades."
+      }
     },
     {
       "chapterTitle": "Chapter 12: Making class objects act like values",
@@ -318,7 +409,14 @@
       ],
       "aiNarrative": "Remember the greeting at the start of the book? We read in a name, but the Hello and comma at the front and the exclamation point at the end are written right into the program. Make the plus operator a member of Str and the name can take an exclamation point just fine. It’s the first addition that stalls. The literal on the left of that plus sign isn’t a Str yet.\n\nThe authors move the operator outside the class. Now either side can be converted to a Str. To join the two, make a copy of the left operand and append to that copy. Print the greeting, then print the name on its own. The name hasn’t grown an exclamation point.\n\nNow suppose we use Vec for the lines of a picture and rub out explicit on the constructor that takes a size. Someone asks for a frame around 42. The compiler can oblige. It has a perfectly good use for 42 as a line count. While you’re waiting for those two digits, it’s framed forty-two immaculate blank lines.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Str": "The homemade string puts its characters in the authors’ Vec. Now they can turn to what a caller expects a string to do.",
+        "implicit conversion": "The greeting starts with a literal. Under the right conditions the compiler can supply the Str object needed for addition.",
+        "nonmember operator": "Moving the plus operation outside Str lets the greeting start with a literal on the left or end with punctuation on the right.",
+        "friend": "A class can give one named outside function permission to work directly with the details it keeps private from other callers.",
+        "explicit": "Without this word the number 42 can quietly turn into a picture of forty-two blank lines. Framing it produces quite a surprise."
+      }
     },
     {
       "chapterTitle": "Chapter 13: Using inheritance and dynamic binding",
@@ -340,7 +438,14 @@
       ],
       "aiNarrative": "A graduate student’s Grad record has an extra thesis mark. Suppose exams and homework produce 80, while the thesis is 50. The course takes the lower mark, so the result should be 50. Put that Grad by value into a container of Core objects, though, and the compiler accepts it; the grade calculated from the copy can rise to 80.\n\nThis is object slicing. The container creates a Core object and copies only the Core part of Grad. The thesis mark remains in the original and never reaches the copy. Making grade virtual cannot bring it back: the new object really is a Core, not a Grad.\n\nA base-class reference or pointer can still address the original object, retain its actual type and dispatch to the appropriate grade function. The book wraps a pointer in Student_info, creates the right type for U or G input, and uses virtual clone to copy the actual object. The report can then handle different students through one interface.\n\nWithout Core::, the call inside Grad::grade resolves to Grad::grade again, causing unbounded recursion rather than computing the base grade.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Core and Grad": "Both records carry the usual coursework and exams. The graduate version adds a thesis mark that can bring the final grade down.",
+        "virtual functions": "When the report reaches the original record through a base reference, the student’s actual type decides whether the thesis mark counts.",
+        "object slicing": "Copying a graduate record into a plain Core leaves the thesis mark behind. The printed grade can jump from 50 to 80.",
+        "Student_info handle": "The report asks every student for a grade in the same way. Inside, the handle keeps track of which kind of record it has.",
+        "virtual destructor": "Destroying an object through a base pointer also cleans up its derived part."
+      }
     },
     {
       "chapterTitle": "Chapter 14: Managing memory (almost) automatically",
@@ -360,9 +465,16 @@
         "A handle with a count of one is assigned to itself. What goes wrong if you subtract before you add?",
         "If two strings share their characters, which subscript operation might copy the lot just to let you peek at the first letter?"
       ],
-      "aiNarrative": "Copy the student record s1 to s2 and change the final exam mark through s2; the mark seen through s1 changes too. Both Ref_handle objects still point to the same record and share a reference counter holding 2, so an in-place change through either handle is visible through the other.\n\nThe original Handle made a fresh record with every copy. Reassuring, but a waste if the very next step was to read a different student into s2. With Ptr, s1 and s2 can share one record for now. Reading new data replaces the object s2 points to. Editing a grade in place calls for the interface to call the book’s Ptr member make_unique first to separate any shared data.\n\nA string has to decide even sooner. Once the subscript operator hands out a writable reference to a character, the caller can do as it pleases. If two strings still share their characters, you may already have paid for a copy by the time you get that reference, even if all you do is look.\n\nOn self-assignment, decrementing the sole reference first reaches zero and destroys the object. Increment the right-hand count before releasing the left.",
+      "aiNarrative": "Copy the student record s1 to s2 and change the final exam mark through s2; the mark seen through s1 changes too. The two Ref_handle objects still point to the same record. They share a reference counter that reads 2.\n\nThe original Handle made a fresh record with every copy. Reassuring, but a waste if the very next step was to read a different student into s2. With Ptr, s1 and s2 can share one record for now. Reading new data replaces the object s2 points to. Editing a grade in place calls for the interface to call the book’s Ptr member make_unique first to separate any shared data.\n\nA string has to decide even sooner. Once the subscript operator hands out a writable reference to a character, the caller can do as it pleases. If two strings still share their characters, you may already have paid for a copy by the time you get that reference, even if all you do is look.\n\nOn self-assignment, decrementing the sole reference first reaches zero and destroys the object. Increment the right-hand count before releasing the left.",
       "estimatedMinutes": 10,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Handle": "The first wrapper copies the student whenever it’s copied itself. That work goes to waste if the next step replaces the student.",
+        "Ref_handle": "Two handles can point to the same record. Edit an exam score through one and the other sees the change too.",
+        "reference counting": "The shared count is two while both handles own the student record. Only the last departure ends that ownership.",
+        "Ptr’s make_unique": "Before an edit this operation can give the writer a separate copy, leaving the grade seen through the other handle intact.",
+        "template specialization": "A separate version accommodates a type that lacks the operation the general template expects."
+      }
     },
     {
       "chapterTitle": "Chapter 15: Revisiting character pictures",
@@ -384,7 +496,14 @@
       ],
       "aiNarrative": "A character picture contains an asterisk. Did the user type it or did it come with a frame? The old program stored the finished rows. By then the stars looked exactly alike. Try changing just the ones in the frame.\n\nIn the book’s composite picture, the framed original sits above the unframed original. The frame holds a Ptr to its inner picture, and the vertical composition holds Ptr objects for both parts. Both paths reach the same String_Pic holding the original lines.\n\nSide-by-side pictures are printed one row at a time. If the left picture runs out while the right has two rows left, spaces must still fill the left picture’s width; otherwise those last right-hand rows shift to the left.\n\nTo center two rows alongside four, leave the first and fourth rows blank on the shorter side.",
       "estimatedMinutes": 11,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "String_Pic": "The framed and unframed pictures can share these original lines. A star the user typed still belongs to the picture inside the frame.",
+        "abstract base class": "Every kind of picture must report a width and height and display a row. A concrete picture supplies the details.",
+        "joining pictures": "Stack a framed picture above its original or put two different pictures side by side. Each part still knows how to display itself.",
+        "row-by-row display": "On each line the larger picture asks its parts what they have to contribute. The shorter part can run out first.",
+        "padding": "When the picture on the left runs out of rows, spaces still reserve its width. Otherwise the picture on the right slips sideways."
+      }
     },
     {
       "chapterTitle": "Chapter 16: Where do we go from here?",
@@ -406,7 +525,14 @@
       ],
       "aiNarrative": "A visitor lost in New York, ticket to a piano recital in hand, asks the way to Carnegie Hall. The passerby recommends practice. The authors follow that old joke with a chart. Eight names, rows of equals signs, and one bar beside Pat short enough to make you look twice.\n\nThe program combines character pictures with grade calculations. Stack the names one below another. Build a second picture in the same order, turning each grade into a string of equals signs. Join the two side by side and the widest line on the left reserves room for everyone. Now put a frame of stars around the lot.\n\nThe authors had been using character pictures for years. They wrote the student classes from scratch for this book. It only occurred to them to put the two together as they were wondering how to end it.\n\nThe chart discards the fractional remainder when it divides a nonnegative grade by five, so twelve signs do not prove Pat scored exactly 60.",
       "estimatedMinutes": 5,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Carnegie Hall": "A lost visitor asks how to get to a piano recital. The answer doubles as the authors’ advice for a new programmer. Practice.",
+        "Student_info": "Each name has to travel with the right marks if the report is to give Pat the right bar after sorting.",
+        "character pictures": "One picture holds names and another holds rows of equals signs. Putting them side by side turns two earlier projects into a single report.",
+        "grade bar chart": "A short row beside Pat catches the eye. Twelve equals signs still leave several possibilities for the exact grade.",
+        "printing one’s own source": "One last puzzle asks a program to reproduce the entire text it was written in without taking anything in as input."
+      }
     },
     {
       "chapterTitle": "Appendix A: Language details",
@@ -428,7 +554,14 @@
       ],
       "aiNarrative": "The declaration of get_analysis_ptr has many parentheses, but its first call takes no arguments and returns a function pointer.\n\nThe returned function accepts a const reference to the container of student records and returns a double. A typedef can give that function-pointer type a shorter name.\n\nOperator precedence determines how an expression groups; it does not by itself determine evaluation order. Built-in logical AND skips its right operand when the left is false.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "declarators": "The positions of stars and parentheses distinguish a function returning a pointer from a pointer to a function. Both ideas appear in this declaration.",
+        "function pointers": "A first call can return the address of a function. A later call uses that choice to calculate a result for the student records.",
+        "get_analysis_ptr": "This function takes no arguments. What comes back can accept a collection of student records and return a number.",
+        "typedef": "A short name for the function-pointer type saves readers from working through the same cluster of parentheses every time.",
+        "short-circuit evaluation": "When the left operand of a logical AND is false, the right operand never runs."
+      }
     },
     {
       "chapterTitle": "Appendix B: Library summary",
@@ -450,7 +583,14 @@
       ],
       "aiNarrative": "Searching an empty map with find returns end without adding an entry. Subscripting the missing word inserts it with a value-initialized count of zero.\n\nA subsequent insert of the same word with count one succeeds in the first map but does not overwrite the existing zero in the second. Its return value identifies the entry and whether insertion happened.\n\nunique compacts consecutive equal elements and returns a new logical end without shortening the container. Erasing the remaining tail changes its size.",
       "estimatedMinutes": 9,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "map subscripting": "The first lookup of a missing word gives it an entry with a count of zero. A later insertion finds the spot already taken.",
+        "find": "An unsuccessful search comes back with the end position. The map is still empty, so the next insertion can succeed.",
+        "the return value of insert": "The position tells you where the entry is. The accompanying flag tells you whether this call put it there.",
+        "unique": "Consecutive duplicates collapse into a shorter run of useful values. The returned position marks where that run ends, while the container keeps its size.",
+        "erase": "Removing the tail left behind by unique finally changes the size of the container."
+      }
     }
   ]
 }

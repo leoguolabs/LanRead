@@ -32,7 +32,14 @@
       ],
       "aiNarrative": "Late at night the police in Los Alamos kept seeing a little red light on the move. Somebody was out walking with a cigarette. His day ran to twenty-six hours, a schedule that occasionally brought him to the laboratory just as the director was leaving for the evening.\n\nAt twenty-nine Mitchell Feigenbaum had another habit his colleagues found peculiar. On a mountain road or in a window seat on a plane, he could spend an extraordinary amount of time looking at clouds. Try tracing the edge of one. You recognize that curl. There’s a whole row of them. Now see if you can draw the next one with your eyes shut.\n\nGleick has a little exercise of his own. Pick two flecks of foam close together at the foot of a waterfall. Imagine the water running backward. How far apart might those two have been at the top? It’ll take a surprising assortment of people to give that question the time it deserves.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Los Alamos": "Police here keep seeing a moving red light after dark. It’s a physicist out walking with a cigarette on his twenty-six-hour day.",
+        "Mitchell Feigenbaum": "The physicist who spends flights staring at clouds wants to know how much regularity can hide inside something so unruly.",
+        "cloud edges": "One curl looks familiar, then a whole row of them. Could you draw the next one with your eyes shut?",
+        "waterfall": "Gleick picks two specks of foam almost touching at the bottom. Run the water backward in your imagination. How far apart were they above?",
+        "initial conditions": "Even a small difference in where two specks start can matter enormously to where they end up."
+      }
     },
     {
       "chapterTitle": "Chapter 1 · The digits the printer left out",
@@ -54,7 +61,14 @@
       ],
       "aiNarrative": "The computer broke down practically every week. When Edward Lorenz came back from coffee one winter day in 1961 and found it getting the weather wrong, he had a pretty good suspect. Another vacuum tube.\n\nLay one plot over the other, though. For a while there’s practically one line. A little daylight shows through. A few months of machine weather later even the peaks are in the wrong places. Where the machine had kept a number like 0.506127, the printout said 0.506. Lorenz had copied it back in perfectly.\n\nThe later butterfly-shaped portrait comes from a different set of equations. Look first at the waterwheel with its leaky buckets. How fast it turns helps determine how much water the buckets catch, and the weight of the water helps determine how fast it turns. Follow three changing numbers as a single moving dot. Around and around it goes on one wing. Over it goes to the other. The wheel has reversed.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Edward Lorenz": "Back from coffee, the weather researcher suspects another faulty vacuum tube. Then he notices how closely the forecasts agree at first.",
+        "rounding": "The machine kept 0.506127 and printed 0.506. Lorenz copied the printout perfectly and still started his second run in a slightly different place.",
+        "sensitivity to initial conditions": "At first one weather plot almost covers the other. A few months into the simulated forecasts even the peaks turn up in different places.",
+        "waterwheel": "The speed of the wheel affects how much water its leaky buckets catch. That weight in turn changes how fast the wheel goes.",
+        "phase space": "Follow three changing measurements as one moving dot. A switch from one wing of the butterfly to the other corresponds to a reversal."
+      }
     },
     {
       "chapterTitle": "Chapter 2 · A little noise in the headphones",
@@ -76,7 +90,14 @@
       ],
       "aiNarrative": "Quick, what card was that? Six red pips. Six of hearts. Wait a minute. Since when have hearts had those little stems? Somebody has slipped a red six of spades into the deck. Given a very brief look, people can be remarkably confident. Given longer, some begin to wonder what a spade looks like.\n\nNow try it by ear. Balthasar van der Pol was listening to a circuit change pitch. Just before it jumped, he heard a bit of noise. He mentioned it in passing. Years later that was precisely the stretch other people would have liked to hear again.\n\nSteve Smale once thought peculiar motion would disappear at the slightest change in the setup. A letter put him right. Take a square of taffy, stretch it out, squeeze it thin and fold it back. Repeat. Good luck keeping track of two specks that started side by side. Yet a little variation in the way you fold can leave the whole unruly business going strong.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "anomalous cards": "Six red marks look like hearts until someone notices the stems. A red six of spades upsets a whole deck of expectations.",
+        "driven pendulum": "Repeated nudges from outside join the pendulum’s own swing. Regular pushes can leave a surprisingly difficult motion to describe.",
+        "structural stability": "Smale learns that even very unruly motion can survive a small change in the rules that produce it.",
+        "horseshoe map": "Gleick offers a piece of taffy. After repeated stretching and folding, where will two specks that started side by side end up?",
+        "Great Red Spot": "Jupiter’s enormous oval storm keeps its recognizable shape even as the smaller swirls around it change."
+      }
     },
     {
       "chapterTitle": "Chapter 3 · How many dots for one pond?",
@@ -98,7 +119,14 @@
       ],
       "aiNarrative": "Robert May once put a problem on a hallway blackboard in Sydney for his graduate students. It kept bothering him. Suppose fish do well with room to spare and start to suffer as the pond fills up. Use the same rule year after year. How many fish do you end up with?\n\nFor a fixed parameter, the model may settle to one population after its initial fluctuations, or cycle among several values. At 3.5, the population repeats on a four-year cycle: those are successive values of one model, not four separate ponds.\n\nOther parameter ranges contain a three-year periodic window amid irregular behavior; further changes can produce six- and twelve-year cycles. These outcomes belong to particular model conditions and cannot all be inferred from a few years of observations at one pond.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Robert May": "The ecologist leaves a pond problem on a hallway blackboard for his students. The question keeps occupying him too.",
+        "logistic map": "The rule for May’s imaginary pond lets fish thrive with room to spare and makes crowding a check on further growth.",
+        "feedback": "This year’s fish population becomes the starting figure for next year. The pond can change dramatically while the rule stays the same.",
+        "period doubling": "A pattern that repeated every year may need two years to come around again, then four. The dots belong to one pond.",
+        "periodic windows": "Amid irregular stretches in the model a regular three-year rhythm reappears for a narrow range of settings."
+      }
     },
     {
       "chapterTitle": "Chapter 4 · A snail takes the coast road",
@@ -120,7 +148,14 @@
       ],
       "aiNarrative": "Benoit Mandelbrot arrived at Harvard to speak about the distribution of incomes and found somebody had already drawn his graph on the blackboard. He took it up with his host. Hendrik Houthakker was puzzled. His graph showed what had happened to the price of cotton over eight years.\n\nMandelbrot left with a box of punched cards. In the cotton figures he found another pair of near twins. Adjust the scales a little and you could almost pass off a chart of the distribution of daily price changes as a chart of monthly changes.\n\nNow head down to the British coast. Set your dividers a meter apart and step smartly across a little inlet. Halve the span. Your first step lands you well inside the inlet and in two steps you’re still shy of the far bank. A snail has to go up and over every pebble along the way. Keep a record of both numbers, the span and the length of the walk. Together they can tell you how rough a coast you’ve got.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Benoit Mandelbrot": "He comes to Harvard prepared to discuss incomes and recognizes his graph on the board. His host has been studying cotton.",
+        "cotton prices": "Adjust the scales and a chart of daily price changes can look remarkably like one showing monthly changes.",
+        "scale": "A long stride skips a little inlet entirely. Halve the span of the dividers and the measured walk gets longer.",
+        "Koch snowflake": "Each new row of pointed bumps gives a walker more boundary to cover, even as the individual bumps get smaller.",
+        "fractal dimension": "Keep track of how much longer the coast gets as the measuring span shrinks. The relationship gives a way to describe roughness."
+      }
     },
     {
       "chapterTitle": "Chapter 5 · Two pictures of a pendulum",
@@ -142,7 +177,14 @@
       ],
       "aiNarrative": "Snap a picture just as the bob of a pendulum goes through the bottom of its swing. Catch it at the same spot on the way back. Shuffle the prints. Now which one goes first?\n\nPut position along the horizontal axis of a graph. Up the side put velocity, with a plus sign for one direction and a minus for the other. The two pictures land on opposite sides of the axis. Take away friction for a moment and watch the moving point trace a closed loop. Put friction back and the loop winds in on itself. A clock has a little help to keep its pendulum going. Nudge it and it can settle back into its old swing.\n\nConsider Lorenz’s tangle of loops. Surely two of the lines cross? Turn the picture a little. Better still, slip a piece of paper through the tangle. Let the line make a dot each time it passes through one way. Suddenly there’s room to see between the layers.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "phase space": "Two photographs catch the pendulum at the same spot. Add velocity to the picture and the two directions of travel become easy to distinguish.",
+        "fixed point": "As friction slows the pendulum, its winding path approaches a single dot. A pendulum already resting there stays put.",
+        "limit cycle": "A running clock can settle back into its familiar swing after a nudge. The repeating motion traces an isolated loop.",
+        "strange attractor": "Lorenz’s loops keep drawing the eye back to the same region without settling into one endlessly repeated circuit.",
+        "Poincaré section": "Imagine sliding paper through a tangle of loops. A dot at each crossing in one direction suddenly reveals space between layers."
+      }
     },
     {
       "chapterTitle": "Chapter 6 · Waiting for the next number",
@@ -164,7 +206,14 @@
       ],
       "aiNarrative": "It took the HP-65 several minutes to come up with a number. The next one would cost Mitchell Feigenbaum even more time. He had a pencil handy. If he could guess roughly where to look next, he might save himself an awful lot of keystrokes.\n\nOn paper the values at which the period doubled were beginning to look like telephone poles seen down a long road. Each gap was narrower than the last. Divide one gap by the next and the answers crept up on 4.669. He tried fitting together old friends like pi. No luck.\n\nThat fall he traded the parabola for a sine curve. His old shortcuts failed him and the calculator took even longer. At last he had enough numbers to work out a ratio. There it was again. He called Paul Stein, who wanted more decimal places. He called his parents to say he might be famous. First he’d need a colleague to teach him enough Fortran to get those extra digits.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "HP-65": "Each answer costs Feigenbaum minutes of waiting at this calculator. A rough guess with a pencil might spare an awful lot of keystrokes.",
+        "bifurcation points": "Feigenbaum marks the settings where a repeating pattern starts taking twice as long to come round again.",
+        "parameter intervals": "The gaps between consecutive doublings shrink like the spaces between telephone poles seen down a long road.",
+        "universality": "A sine curve replaces a parabola and the same ratio turns up again. Feigenbaum wonders which other systems share it.",
+        "renormalization": "Changing the scale lets Feigenbaum compare patterns at successive stages even as the intervals between them keep shrinking."
+      }
     },
     {
       "chapterTitle": "Chapter 7 · Every two seconds or every four?",
@@ -186,7 +235,14 @@
       ],
       "aiNarrative": "Was Albert getting old? In Paris a few people had begun to wonder. Here was a distinguished low-temperature physicist spending a great deal of time with an engineer, Jean Maurer, on a contraption small enough to fit in a matchbox. Libchaber had misgivings himself. He hated to risk a student’s career on it.\n\nThere was a point to keeping it tiny. Liquid helium rose in the middle, split and came down the sides. Room for two rolls, just. With the rolls turning steadily, the pen recording the temperature drew a straight line. That left the two men free to watch for changes in time.\n\nHills appeared on the paper about two seconds apart. Look again. One’s a little taller, the next a little shorter, the next tall again. How long between tall ones? On the graph that sorts the signal by frequency, the old peak has company. A new one has come up at half the frequency. Counting hills alone, you’d have missed a beat.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Albert Libchaber": "He spends months with Jean Maurer on an apparatus small enough for a matchbox. He’s reluctant to risk a student’s career on it.",
+        "liquid helium": "In the tiny container the cold liquid rises in the middle, splits in two and descends along the sides.",
+        "convection rolls": "There’s room for just two circulating rolls. Keeping the spatial pattern simple helps the experimenters notice small changes over time.",
+        "frequency spectrum": "A graph sorting the temperature record by frequency reveals a second peak at half the frequency of the first.",
+        "period doubling": "Hills still appear every two seconds. Once tall and short hills alternate, four seconds pass between two tall ones."
+      }
     },
     {
       "chapterTitle": "Chapter 8 · Who invited green?",
@@ -208,7 +264,14 @@
       ],
       "aiNarrative": "John Hubbard was teaching first-year students how to improve a guess at the solution of an equation. Somebody had a perfectly reasonable question. If there’s more than one answer, which one do you get? With a cubic on his hands, Hubbard promised to get back to the class next week.\n\nTake the three cube roots of one. Imagine them sitting at three, seven and eleven on a clock face. Give one blue paint, one red, one green. Start wherever you like. If your guesses home in on a root, go back and paint the place you started in its color. Three patches. How hard could the map be to draw?\n\nRight where red and blue seem about to meet, a string of green beads turns up. Look between blue and green. Here comes red. The black-and-white printing in this edition has its advantages. Pick a spot on the boundary. Now look for that spot on each of the three maps in turn. Who owns the neighborhood?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Newton’s method": "A student interrupts Hubbard’s lesson on improving a guess with an awkward question. When several answers are possible, which one do you get?",
+        "complex plane": "Hubbard’s color map needs two directions for the real and imaginary parts of each starting number. The three answers sit like hours on a clock.",
+        "basin of attraction": "Give each destination a color. All the starting points that approach it belong to the same colored region.",
+        "Julia set": "For one fixed rule, the boundary can be so intricate that a string of green beads appears just where blue and red seem to meet.",
+        "Mandelbrot set": "Here the picture records how behavior changes as the rule varies. Each point represents a choice of parameter."
+      }
     },
     {
       "chapterTitle": "Chapter 9 · After the footsteps die away",
@@ -230,7 +293,14 @@
       ],
       "aiNarrative": "Upstairs Rob Shaw was a few months away from a doctorate in superconductivity. Downstairs sat an analog computer nobody wanted. It took him hours to get the connections right. A few minutes watching a luminous green dot trace the face of an owl were enough to put an end to the dissertation upstairs.\n\nHis next great enthusiasm came with a tap. Each falling drop of water cut a beam of light. A computer kept time. The faucet could pick up the footsteps of somebody passing in the hall, so Shaw often worked at night.\n\nSay the first wait is 150 milliseconds and the next is 80. Go across to 150 and up to 80. Make a dot. Move along one place in the record and now 80 goes on the bottom axis. Exactly alternating long and short waits give two points; measurement noise can spread them into small clouds. The fun starts when the ear loses the beat. You’d expect the dots to go everywhere. Look how choosy they are about their company.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Santa Cruz": "A group of young researchers here finds questions about chaos in ordinary sights and sounds, right down to a dripping tap.",
+        "Rob Shaw": "A green dot tracing an owl’s face on a neglected computer downstairs draws Shaw away from the dissertation he’s almost finished upstairs.",
+        "information": "Before the next drop falls, how much uncertainty is left about its timing? Shaw wants a way to measure the surprise.",
+        "dripping faucet": "Even footsteps in the hall can disturb the record of time between drops. Shaw often waits for the building to quiet down at night.",
+        "delay coordinates": "One dot records two consecutive waits. The second wait gets another turn as the first coordinate of the next dot."
+      }
     },
     {
       "chapterTitle": "Chapter 10 · A street map with every pedestrian on it",
@@ -252,7 +322,14 @@
       ],
       "aiNarrative": "Lunch was getting close and a man in the audience still had the microphone. Bernardo Huberman had been talking about the way an eye follows a target swinging from side to side. Did he know how many muscles had to cooperate to pull that off? What about the fluid inside the eye that lagged behind a quick turn?\n\nThere wasn’t a muscle to be found in Huberman’s equations. Your eye slips off target, makes a correction, slips again. Could that business of correcting an error all by itself produce a string of irregular jumps? As he pointed out, you could ask much the same question of a radar system tracking a plane.\n\nIt took a psychiatrist, Arnold Mandell, to help translate. Gleick offers us a map so faithful to a city that every pedestrian is on it. Try finding your way across town. Now imagine your errand is to find out what happened to one particular pedestrian. Which details would you like back?",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "eye tracking": "Huberman watches an eye following a swinging target. The interesting movement is the changing gap between where the eye looks and where the target is.",
+        "error correction": "Each time the eye slips off target it adjusts. Huberman wonders whether the effort to stay on course could itself produce irregular jumps.",
+        "simplification": "A street map crowded with every pedestrian might be useless for crossing town. What if your errand concerns one particular pedestrian?",
+        "rhythms": "A body keeps several kinds of time at once. Gleick asks what happens when one recurring beat begins to influence another.",
+        "frequency locking": "One beat of a slow rhythm can come to match a particular number of faster beats. What stays steady is the ratio."
+      }
     },
     {
       "chapterTitle": "Chapter 11 · Six branches go through the same weather",
@@ -274,7 +351,14 @@
       ],
       "aiNarrative": "Snowflakes melt quickly in the palm of a hand, but imagine the six arms of one crystal. A little fork here. Turn the picture sixty degrees. Another fork much like it. Did one tip get a message across to the other?\n\nIce has six favorite directions. A bit of the edge that sticks out can catch more water molecules and pull farther ahead. Surface tension tends to smooth things over. Much depends on the weather along the way. All six tips, mere millimeters apart, take the same ride.\n\nA second flake might have come miles out of its way to land beside the first. The moment it found damp air, the turn into a cold draft, all written into its branches. On a hillside, Schaffer counts bees and confronts the ants missing from his model. Above him, clouds present another changing pattern.",
       "estimatedMinutes": 7,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "snow crystals": "Two flakes landing side by side may have traveled through quite different air. Their branches carry traces of those journeys.",
+        "growing edge": "A tip sticking out into the air can catch more water molecules and pull still farther ahead of its neighbors.",
+        "surface tension": "As a little projection pulls ahead on the growing crystal, this tendency to smooth the surface works in the other direction.",
+        "sixfold symmetry": "Turn a flake sixty degrees and a familiar fork appears again. Ice gives the branches six favored directions to grow.",
+        "weather history": "The six tips of one flake are only millimetres apart. They share much the same ride through damp air and cold drafts."
+      }
     }
   ]
 }

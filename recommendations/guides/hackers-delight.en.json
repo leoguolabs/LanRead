@@ -33,7 +33,14 @@
       ],
       "aiNarrative": "Ask two people to read 11111111 aloud. One says 255. The other insists it’s minus one. Give the first an eight-bit unsigned word and the second an eight-bit two’s complement word and they’re both right. Warren builds an imaginary computer so we can agree on what we’re calculating before things get any trickier.\n\nThe basic and fuller RISC models make it possible to compare algorithms by counting instructions. That comparison is useful for understanding a tradeoff, but a real processor has parallel execution, memory costs, and a compiler of its own. The winner must be measured in its actual setting.\n\nA machine’s bit pattern and the rules of a C expression are not automatically the same. For eight-bit two’s-complement 10110101 (−75), a logical right shift fills with zero and gives 01011010 (90); an arithmetic shift fills with the sign bit and gives 11011010 (−38). Which operation applies depends on types, language rules and implementation. In particular, signed overflow is not a portable promise of wraparound in C.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "word size": "Warren fixes the number of bits available for each word. A value that fits in a larger word can run out of room in a smaller one.",
+        "two’s complement": "Eight ones can stand for 255 in an unsigned word. Under this convention the same eight places together represent minus one.",
+        "RISC": "Warren imagines two computers with different sets of instructions to give his comparisons a common starting point.",
+        "instruction cost": "Two expressions can look equally short and demand quite different amounts of work. An instruction count still leaves real execution time to measure.",
+        "language semantics": "A machine can have a familiar way of handling a bit pattern while the language used to write the expression makes no such promise."
+      }
     },
     {
       "chapterTitle": "2a. Catch the rightmost lit bit",
@@ -55,7 +62,14 @@
       ],
       "aiNarrative": "Write 00101100 on paper and subtract one. The rightmost 1 goes dark and the zeros to its right light up. AND the old and new patterns together and that one original light disappears. Later, the book turns this little move into a counting algorithm: remove one set bit per pass.\n\nTo find the smallest larger number with the same number of set bits, move the rightmost movable 1 into a higher zero position, then pack the remaining lower ones as far right as possible. For 00101100, move one bit from the right-hand run into the zero immediately to its left, then put the remaining lower one at the far right: 00110001. Zero input and the last representable arrangement need separate handling.\n\nInstead of memorizing a row of formulas, trace a few four- or eight-bit examples. The chapter’s right-to-left computability discussion then asks a deeper question: which operations can determine a given output bit without seeing bits farther to its left?",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "lowest set bit": "Picture a line of lights representing the bits in a word. This is the rightmost light still on.",
+        "mask": "Like a stencil over the row of lights, a pattern marks which positions matter to the task.",
+        "two’s complement": "This convention represents negative numbers within a fixed number of bits.",
+        "bit pattern": "The zeros and ones can stay put while their meaning changes. Whether the reader expects a signed value matters.",
+        "right-to-left computability": "A result in a higher position can depend on bits farther down."
+      }
     },
     {
       "chapterTitle": "2b. Averages, overflow, and unusual swaps",
@@ -77,7 +91,14 @@
       ],
       "aiNarrative": "An eight-bit unsigned box goes up to 255. Ask it for the average of 250 and 254. The answer, 252, fits comfortably. The sum, 504, doesn’t. Keep just the bottom eight bits of the sum and halve what’s left and you get 124. Warren pulls out the bits the two numbers have in common before they get a chance to cause trouble.\n\nThe chapter moves through comparisons, sign extension, overflow tests, and arithmetic spanning more than one word. For the same bit pattern, always ask both what operation the machine performed and whether the result is being read as signed or unsigned. A carry out is not automatically signed overflow.\n\nTry the three moves of an XOR swap, then play them again with two names for the same box. After the first move, where’s the original number gone? Packing several fields into a word calls for similar care. The neighbor on the left may have no use for the carry from next door.",
       "estimatedMinutes": 16,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "average": "The average of 250 and 254 is only 252. The difficulty in the example is finding room for the intermediate sum of 504.",
+        "carry": "The familiar extra digit carried into the next column has a counterpart in a machine word, where the next position may belong to something else.",
+        "signed overflow": "The mathematical result can lie beyond the range reserved for signed values. A carry alone tells a different story.",
+        "branching": "A test can send the program down one path or another, changing which instructions run on a particular input.",
+        "field swap": "Two regions of one word exchange contents. Warren’s examples make the reader keep track of where each original piece went."
+      }
     },
     {
       "chapterTitle": "3. Landing on a power-of-two boundary",
@@ -99,7 +120,14 @@
       ],
       "aiNarrative": "Picture memory as a row of lockers, each eight bytes wide. An address’s lowest three bits tell you where it sits inside a locker. Clear those bits and you are back at the start. When rounding upward, account for the remaining space and possible overflow near the largest address.\n\nWarren also defines the greatest power of two no larger than x and the least power no smaller than x. His table includes zero, exact powers of two, and values beyond the range of a 32-bit answer. The definition of each edge case is part of the algorithm.\n\nNumber the bytes from zero. Three bytes starting at 13 occupy 13, 14 and 15. One more and you have to open the next locker. Count the spaces left first and you avoid a nasty surprise near the top of memory, where adding a length to a perfectly good address can wrap you back to the bottom.",
       "estimatedMinutes": 12,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "alignment": "Warren pictures eight-byte lockers along a wall. An aligned item starts exactly at the beginning of a locker.",
+        "power of two": "With eight bytes in each locker, the three lowest bits mark a position within it. At the start those places are all zero.",
+        "rounding": "The next suitable starting address may be the current one. A value that already lies on the boundary can stay where it is.",
+        "block boundary": "Three bytes beginning at address 13 fit in the same eight-byte locker. A fourth byte belongs to the next one.",
+        "overflow": "The next ideal starting point can lie beyond the largest address the machine can hold, even when the original address fits."
+      }
     },
     {
       "chapterTitle": "4. When a range wraps around",
@@ -121,7 +149,14 @@
       ],
       "aiNarrative": "An array index must stay between two limits. That sounds like two checks, but under ordered bounds and suitable unsigned arithmetic Warren transforms the test into one comparison. The proof works because a value below the lower bound wraps to the far side of the unsigned range.\n\nRanges then become information that travels through a program. Add two bounded values and their mathematical endpoints give a natural answer, but a fixed-width result may wrap. A compiler performing range analysis has to know when that happens before it discards a check.\n\nHere’s a trap you can set with two bits. Choose the first number from 1 through 3 and the second from 2 through 3. Use only endpoints and every possible OR gives 3. Let the first player pick a number in the middle and 2 OR 2 gives 2. So much for an easy minimum.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bounds check": "The question is whether a value falls between two stated limits. What happens at the endpoints depends on whether they count as inside.",
+        "unsigned comparison": "Every bit carries a nonnegative weight when the two values are compared.",
+        "wraparound": "In a fixed unsigned range, counting one past the largest value brings the display back to zero, like a full odometer rolling over.",
+        "range propagation": "Following the operations in turn lets us estimate the range of possible results.",
+        "bitwise extrema": "Constraints on individual bits affect the largest and smallest values a result can reach."
+      }
     },
     {
       "chapterTitle": "5. Counting lights and folding parity",
@@ -143,7 +178,14 @@
       ],
       "aiNarrative": "How many 1s are in a word? One answer is a roll call: count adjacent pairs, combine neighboring groups, and repeat until a single total remains. Masks keep one group’s arithmetic from spilling into the next. The diagram makes divide and conquer feel almost physical.\n\nWith only two lights on, two flicks of that switch from the opening puzzle will do. Now write 00101100 over 00101001. Circle the places where they disagree. You’ve just found a Hamming distance by hand. On the machine, XOR the rows first and count the lights that come on.\n\nParity folds bits with XOR, while leading and trailing zeros describe where the first light appears from either end. The trailing-zero ‘ruler function’ unexpectedly shows up in Gray-code generation and cycle detection. Implementations disagree about what zero should produce, so look for that convention first.",
       "estimatedMinutes": 16,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "population count": "Treat the ones as lit lamps. Two very different patterns can have exactly the same number of lights on.",
+        "parity": "Whether the number of one bits is even or odd can help detect errors.",
+        "Hamming distance": "Count the positions where two bit strings of equal length differ.",
+        "leading zeros": "Read from the most significant end. The opening stretch of dark lamps runs up to the first light.",
+        "trailing zeros": "At the opposite end of the row, the zeros after the final one make another uninterrupted stretch of dark lamps."
+      }
     },
     {
       "chapterTitle": "6. Searching inside a machine word",
@@ -165,7 +207,14 @@
       ],
       "aiNarrative": "A zero byte is the full stop at the end of a C string. Searching byte by byte is easy to picture. The chapter asks whether one check can find a zero byte in a machine word, then locate it. It compares straightforward tests with masks and lookup tables.\n\n‘First’ needs a viewpoint. The leftmost byte in a register is not necessarily the first byte in increasing memory order on every machine. A real word-at-a-time reader must also keep the load within accessible memory. A clever bit test cannot make an invalid read safe.\n\nFor a different search, write 011110 above its left shift, 111100. Keep the places lit in both rows. You’re down to 011100. A run of four has shrunk to three. Repeat with the new row and watch the last light vanish. The time it stays on tells you something about the length of the run you started with.",
       "estimatedMinutes": 13,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "zero byte": "This eight-bit slot contains no lit positions. In the string example, that empty-looking slot still carries a message about where the text ends.",
+        "string": "The chapter treats text as a sequence of characters whose end is marked by a byte containing all zeros.",
+        "byte order": "The bytes of a number occupy successive addresses. The convention in use decides whether the largest or smallest place value comes first.",
+        "bit run": "Consecutive bits that satisfy the same condition make up a run.",
+        "memory boundary": "Reading several bytes at a time requires keeping the entire read within available memory."
+      }
     },
     {
       "chapterTitle": "7a. Rearranging the bits",
@@ -187,7 +236,14 @@
       ],
       "aiNarrative": "Seat 32 people in four rows of eight, one person per bit and one row per byte. Take the far left seat in the front row. Reverse the byte order and your whole row moves to the back. You’re still on the left. Reverse all 32 bits instead and you end up on the far right of the back row.\n\nOne staged reversal swaps neighboring bits, then two-bit groups, then four-bit groups, expanding the exchanges until all 32 bits are reversed. A bit-matrix transpose also uses staged block swaps, but its goal differs: a bit at row 1, column 3 moves to row 3, column 1, exchanging the matrix’s rows and columns.\n\nWarren also discusses interleaved shuffles, lookup tables and rotate instructions. Each rearranges bits, but its cost depends on available instructions, the number of bits a machine can handle at once and table space. The book’s timings for particular machines belong to its historical context.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "bit reversal": "The bit at the far left goes to the far right, its neighbor goes next to it, and the entire row changes direction.",
+        "byte order": "Whole bytes can trade places while the eight bits inside each byte stay in their original order.",
+        "masks": "Masks pick out groups of positions before those groups exchange places.",
+        "shuffle": "Two rows interleave like the halves of a deck, with cards from one side slipping between cards from the other.",
+        "matrix transpose": "Picture the bits on a grid. After the change, reading down a column gives what used to run across a row."
+      }
     },
     {
       "chapterTitle": "7b. Pick, pack, and put back",
@@ -209,7 +265,14 @@
       ],
       "aiNarrative": "Suppose only some drawers in a row carry labels. Compression gathers the contents of the labeled drawers into adjacent positions, keeping their original order. Expansion uses the mask to place bits back into their selected positions. The remaining positions follow the operation’s definition.\n\nWarren moves from a simple bit-by-bit loop to staged methods that shift groups in parallel. His ‘sheep and goats’ operation divides bits into two stable groups. Repeated divisions can help construct more elaborate permutations.\n\nThe next table keeps score between pairs of cache lines. Which did we use more recently? Visit A, B, C and then A again. B now loses to everyone. Its row of zeros marks the least recently used line. It’s easy to read the answer off the square, but double the number of contestants and you have four times as many boxes to fill.",
       "estimatedMinutes": 13,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "mask": "The mask specifies which bits to pick from the original sequence.",
+        "compression": "The selected bits pack together in order at one end of the word.",
+        "expansion": "A closely packed sequence spreads back into the designated positions.",
+        "stable permutation": "The selected bits keep their original order relative to one another.",
+        "least recently used": "The item that has waited longest since its last use may be quite different from the one that arrived first."
+      }
     },
     {
       "chapterTitle": "8. More than one way to multiply",
@@ -231,7 +294,14 @@
       ],
       "aiNarrative": "The multiplication you learned on paper returns here with larger digits. Split each operand into pieces, multiply those pieces, and add the partial products into place. The machine has limited room for carries, so the algorithm must show that each intermediate value fits.\n\nTry 1111 times 0010 with four-bit inputs. Unsigned, that’s 15 times 2, or 00011110 in eight bits. In two’s complement it’s minus one times 2, or 11111110. Cover the left half of each answer. They’re identical. Lift your hand and you can see exactly where the sign made a difference.\n\nTo multiply by a constant, one plan adds shifted copies of the input. Another factors the constant or replaces a run of additions with a subtraction. For 45, thinking in terms of 5 times 9 can produce a different sequence from adding 32, 8, 4, and 1. Register use and parallelism help decide which plan suits a machine.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "partial product": "Each row in long multiplication gives one intermediate contribution to the result.",
+        "multiword arithmetic": "Split the multiplier into parts and line up the partial products before adding them.",
+        "high product": "When a full product exceeds one word, this is the portion at the more significant end.",
+        "constant multiplication": "Knowing the multiplier in advance lets us plan the sequence of operations ahead of time.",
+        "parallel execution": "Steps that do not depend on one another may be able to run simultaneously."
+      }
     },
     {
       "chapterTitle": "9. Before dividing, choose the rounding rule",
@@ -253,7 +323,14 @@
       ],
       "aiNarrative": "Two people divide −7 by 3. One gets −2 with −1 left over. The other gets −3 with 2 left over. Multiply each quotient by 3 and put back the remainder. Both recover −7. One question sorts out the papers. Did you agree to round down or to stop at the integer closer to zero?\n\nFor operands larger than a machine word, Warren returns to long division. The algorithm normalizes the divisor, estimates a quotient digit and corrects an estimate that is too large. Restoring and nonrestoring methods differ in how they handle a negative intermediate remainder.\n\nWhat if an estimate is too small? In one example it can fall short by at most one. Multiply the estimate by the divisor and subtract the product from the dividend. If the remainder still contains a whole divisor, add one to the quotient. The book’s prose and code disagree on the sign here; addition follows from the stated bound and calculation.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "truncating division": "Dropping the fractional part of the quotient rounds toward zero.",
+        "floor division": "The result is the greatest integer less than or equal to the exact quotient.",
+        "remainder": "Subtract the divisor times the integer quotient from the dividend to find what remains.",
+        "multiword division": "When the numbers span several machine words, the quotient is found a piece at a time.",
+        "quotient correction": "An initial guess at a quotient digit needs checking in case it was too large."
+      }
     },
     {
       "chapterTitle": "10a. The multiplier behind division by a constant",
@@ -275,7 +352,14 @@
       ],
       "aiNarrative": "Pack tickets three to a bag. Eight tickets fill two bags and nine fill three. Now try multiplying by 0.333 and dropping the fraction. It works for eight and cheats you out of a bag at nine. The magic number Warren goes looking for has to get even those treacherous exact multiples right.\n\nDivision by three, five, and seven reveals why one recipe is not enough. Some divisors need a larger multiplier or another correction. Signed inputs also require attention to truncation toward zero. Warren then derives a search for the multiplier and shift that a compiler might use.\n\nA constant from the tables only makes sense with its divisor, word size, signedness, input range, and product interpretation. The publisher identified a boundary-divisor problem in one unsigned algorithm. Modern compilers often make this transformation themselves, so measure on the target system before replacing their output.",
       "estimatedMinutes": 17,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "constant division": "A fixed divisor lets the machine do part of the calculation in advance.",
+        "reciprocal approximation": "A number of limited precision stands in for the reciprocal of the divisor.",
+        "magic multiplier": "This integer multiplier is chosen ahead of time for a particular divisor.",
+        "high product": "The upper half of the full product helps determine the quotient.",
+        "error bound": "The approximation error must stay small enough to keep the integer quotient from being off by one."
+      }
     },
     {
       "chapterTitle": "10b. A different route when division is exact",
@@ -297,7 +381,14 @@
       ],
       "aiNarrative": "Play on a machine that keeps just the bottom four bits. Three times eleven gives 33, which leaves 0001. Multiply by three and then by eleven and you’ve made a round trip, wherever you started among those sixteen numbers. Given that twelve is a multiple of three, multiply it by eleven. The low four bits give the quotient, four.\n\nThe chapter shows how the extended Euclidean algorithm finds the inverse. A Newton-style iteration offers another method: once some bits are correct, another step can increase the number of correct bits. An even divisor has a power-of-two factor that must be handled separately.\n\nNow look down the column for two. Every product ends in zero, so there’s no way back to one. Warren puts inverses to work testing divisibility as well. Before following the range check there, find out whether the inputs are signed.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "exact division": "The question is how to obtain the quotient when the remainder is known to be zero.",
+        "modular inverse": "Multiplying a number by its inverse leaves a remainder of one under the chosen modulus.",
+        "odd divisor": "What matters here is that an odd number shares no factor greater than one with a power of two.",
+        "Euclidean algorithm": "Repeated remainders give the greatest common divisor of two integers.",
+        "divisibility": "A question about whether there's a remainder may not require the full quotient."
+      }
     },
     {
       "chapterTitle": "10c. Remainders and an old timing experiment",
@@ -319,7 +410,14 @@
       ],
       "aiNarrative": "Pack 29 sweets five to a bag. A guess of five bags leaves four sweets in your palm. Fair enough. A guess of four leaves nine, enough for another bag. On a machine with no handy way of multiplying for the high half, Warren uses shifts and adds for an estimate and lets the leftovers tell him how far off he is.\n\nCongruences can shrink some remainder problems. Because 4 leaves remainder 1 when divided by 3, a nonnegative integer and the sum of its base-four digits have the same remainder modulo 3. For example, 29 is 131 in base four; its digits sum to 5, so the remainder is 2. Other divisors, input ranges and signed values require their own conditions.\n\nWarren also compares implementations using a logic circuit and timings on an older machine, illustrating why instruction cost matters. Pentium III results cannot establish the fastest choice for a different processor, compiler and workload; that choice needs measurement in the target environment.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "quotient estimate": "A simpler calculation first brings us close to the exact quotient.",
+        "remainder correction": "The amount left over tells us how far the estimated quotient missed.",
+        "congruence": "Two numbers are congruent when division by the same modulus leaves the same remainder.",
+        "shifts and adds": "The calculation adds together several numbers scaled by powers of two.",
+        "benchmark": "Warren’s old timing comparison belongs to a particular computer. A different processor or compiler can change the result even when the numbers agree."
+      }
     },
     {
       "chapterTitle": "11. Start by guessing a square root",
@@ -341,7 +439,14 @@
       ],
       "aiNarrative": "Take the integer square root of 15, starting with a guess of 4. Divide 15 by 4, dropping the fraction, and you get 3. Average 3 and 4, rounding down, and you still have 3. One more round gives 5 from the division and 4 from the average. You’re back where you started. Warren stops when the guesses stop falling and handles zero separately.\n\nBinary search and a shift-and-subtract method reach the same result by different routes. The cube-root routine presents another lesson: widening the input to 64 bits can make an intermediate calculation overflow even when the final root fits. The exercise answers discuss that edge case.\n\nThe chapter goes on to powers and logarithms. Saving an intermediate power for later can beat a routine plan of repeated squaring and multiplying. To see why the decimal digit count needs a little correction table, consider 999 and 1000. They take exactly the same number of bits.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "integer square root": "This is the largest nonnegative integer whose square does not exceed the original number.",
+        "Newton iteration": "Start with a guess and refine it in successive steps toward a root.",
+        "binary search": "Each comparison rules out half the remaining range of candidates.",
+        "exponentiation": "Repeated squaring reduces the number of multiplications needed to compute a power.",
+        "integer logarithm": "Rounding a logarithm down can help tell how many digits a number has."
+      }
     },
     {
       "chapterTitle": "12. Negative and complex bases",
@@ -363,7 +468,14 @@
       ],
       "aiNarrative": "In ordinary binary the place values are 1, 2, 4, and 8. Change the base to −2 and they become 1, −2, 4, and −8. The digits 1101 now add up to −8 + 4 + 1, or −3. A negative sign is no longer needed to represent negative integers.\n\nIn base −2 the two digits 11 give you −1. Add one and you’re back at zero. If you were expecting 100, you’ve quietly switched back to ordinary binary. Warren even picks a base, −1+i, in which a string of zeros and ones can stand for a complex number with integer real and imaginary parts.\n\nThe final discussion asks which radix is cheapest under a particular theoretical cost model. Treat it as a question about assumptions. Change the model for storage or device cost and the preferred answer can change too.",
       "estimatedMinutes": 13,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "negabinary": "Base minus two gives neighboring place values opposite signs.",
+        "complex radix": "A number system can use a complex number as its base.",
+        "place value": "The same digit carries a different weight when it moves to a different position.",
+        "carry": "Changing the base can change both the direction and the value of a carry.",
+        "cost model": "Comparing representations means counting the work of conversion as well as the arithmetic."
+      }
     },
     {
       "chapterTitle": "13. Gray code changes one light at a time",
@@ -385,7 +497,14 @@
       ],
       "aiNarrative": "Ordinary binary changes three bits when it moves from 011 to 100. If switches change at slightly different times, a sensor can briefly observe an unintended intermediate pattern. Gray code changes the ordering so neighboring positions differ in only one bit.\n\nLay out the cards 00, 01, 11, 10. Put a mirror to their right and copy the four cards in the order you see in the glass. Prefix the originals with 0 and the copies with 1. The two cards at the join read 010 and 110. Just one switch to flip. Now bring the ends of the row together.\n\nA rotary position sensor gives the abstract sequence a physical shape. Conducting regions on a disk and fixed contacts encode the position. At the boundary between adjacent positions, only one contact’s interpretation is in question. The single-track variant saves tracks at a cost that includes resolution.",
       "estimatedMinutes": 13,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Gray code": "The sequence arranges neighboring positions so only one light changes at a boundary, useful when several switches cannot move at precisely the same instant.",
+        "reflection": "The row of cards comes back in mirror order. A new first digit distinguishes the original row from its reflection.",
+        "XOR": "The result at a position is one only when the corresponding input bits differ.",
+        "cyclic code": "Bring the two ends of the row together. In Warren’s example, crossing that last join still changes just one light.",
+        "position sensor": "On a rotating disk the contacts indicate position. A single change between neighboring marks leaves less room for a misleading intermediate reading."
+      }
     },
     {
       "chapterTitle": "14. How a CRC spots transmission errors",
@@ -407,7 +526,14 @@
       ],
       "aiNarrative": "Send three bytes. The middle one is all zeros. One program includes all three in its checksum while the other takes the second byte as its cue to stop. The results may disagree before a single bit has gone astray on the wire. First ask how long each side thinks the message is.\n\nRepresent the bits as coefficients of a polynomial over GF(2), where coefficients are zero or one. Addition and subtraction both use XOR. Divide by an agreed generator polynomial and the remainder becomes the basis for the check. A shift-register diagram turns the paper division into a circuit that handles bits as they arrive.\n\nA working implementation must agree on more than the polynomial. Initialization, bit order, and final complement matter too. The book’s sample routines use zero-terminated strings, so they do not process arbitrary embedded zero bytes as general binary data. CRC detects certain errors. It does not establish authenticity or repair them.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "CRC": "A short check value helps reveal accidental errors during transmission.",
+        "GF(2)": "This finite field has just zero and one, and adding one to itself gives zero.",
+        "generator polynomial": "Both ends use the agreed polynomial as the divisor in the error check.",
+        "remainder": "The part left over from polynomial division supplies a check on the data.",
+        "error detection": "Once a check suggests something is wrong, a separate step must deal with it."
+      }
     },
     {
       "chapterTitle": "15. Extra bits give information a way to recover",
@@ -429,7 +555,14 @@
       ],
       "aiNarrative": "Give seven positions badges numbered 1 through 7 in three-bit binary. Put everyone whose badge ends in 1 in the first group. The middle bit picks the second group and the left bit the third. Suppose only one bit flips. If the first and third groups report trouble and the second is quiet, look for badge 101.\n\nAn overall parity bit extends the scheme to SEC-DED. Under the chapter’s assumption of at most two errors, it can correct a single error and detect a double error. It cannot generally repair two errors. Larger error patterns may be misclassified, so the assumption belongs beside the claim.\n\nWarren then asks how far apart valid code words must be. Hamming distance connects redundancy with the number of errors a code can guarantee to detect or correct. Sphere-packing arguments provide bounds. Publisher errata correct one check-bit example, so verify the relevant edition before using the code.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Hamming code": "Additional check bits make it possible to locate a single bit in error.",
+        "syndrome": "The results of several checks combine into a clue about the error.",
+        "SEC-DED": "This scheme corrects a single bit error and detects a two-bit error.",
+        "Hamming distance": "Valid codewords need to differ in enough positions to keep them distinguishable.",
+        "redundancy": "Extra bits give the receiver room to spot mistakes in the message."
+      }
     },
     {
       "chapterTitle": "16. A line visits a grid",
@@ -451,7 +584,14 @@
       ],
       "aiNarrative": "Draw a path through a square grid, visiting every grid point while moving only to a neighbor. A simple U shape becomes the building block for a larger path. At each refinement, smaller copies turn and join according to a rule. The figure becomes intricate while the recursive idea stays recognizable.\n\nSign your name at the upper left corner of the grid. Somebody following the path wants to know at which step they’ll see it. Now reverse the challenge. Given a step number, point to the spot. As each pair of bits comes in you need to remember which way up you’re holding the little map of the current square.\n\nA finite-order Hilbert traversal visits a finite grid; filling a continuous region is a mathematical limit. Warren compares spatial locality in a particular experiment, which cannot guarantee a speedup for every workload. One C example reads uninitialized variables, so an actual implementation needs proper initialization and independent verification.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "Hilbert curve": "At a finite stage the path visits every point of a square grid in neighboring steps. Filling a continuous square belongs to the limit.",
+        "recursion": "A little U-shaped journey appears again inside a larger one. Each new level joins copies of the earlier path.",
+        "orientation": "The same small route can face different ways in different corners. A traveler needs to know which way up to hold each little map.",
+        "coordinate mapping": "One traveler gives a step number and asks for a spot on the grid. Another points to the spot and asks when the path reaches it.",
+        "spatial locality": "Nearby steps on the path reach nearby places on the grid. Warren’s timing comparison leaves open how much that helps other workloads."
+      }
     },
     {
       "chapterTitle": "17. The exceptions inside floating point",
@@ -473,7 +613,14 @@
       ],
       "aiNarrative": "Ask +0 and −0 which is bigger and you get a tie. Hold the two answers up to the light and the sign bits don’t line up. Warren opens up the format to show where the exponent and significand live and which combinations are reserved for infinities and NaNs. Look closely near zero and you’ll find the subnormals too.\n\nWarren takes apart a fast approximate reciprocal square root. The encoding supplies an initial guess, then a Newton step improves it. Follow the stated error range and check zero, negative values, infinities, and subnormals separately. The code’s type assumptions and historical performance discussion also matter.\n\nThe chapter ends with leading-digit distributions. Under a scale-invariance assumption, the derivation gives smaller leading digits a greater share. It does not say that every real dataset follows the distribution. Keep the assumption next to the result.",
       "estimatedMinutes": 15,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "IEEE floating point": "The sign, exponent and significand share the available space. Even two zeros that compare equal can carry different signs.",
+        "subnormal": "Close to zero, this part of the format lets values get smaller at the cost of fewer significant bits.",
+        "NaN": "Some bit patterns are reserved for results that cannot be represented as a number. Warren distinguishes these from the patterns for infinity.",
+        "reciprocal square root": "Take the square root first, then divide one by that result.",
+        "leading digits": "In the distribution Warren describes, smaller initial digits appear more often. Whether a particular set of measurements fits it depends on the assumptions."
+      }
     },
     {
       "chapterTitle": "18. Does a formula solve the problem?",
@@ -495,7 +642,14 @@
       ],
       "aiNarrative": "Put 0, 1 and 2 into n²+n+41. Out come 41, 43 and 47, all prime. The run lasts a glorious forty turns. Now try 40. Before you start trial division, write 40²+40 as 40 times 41. Look at the 41 still waiting to be added. Any chance of another prime?\n\nThe Willans and Wormell constructions combine primality tests, counts, and bounded sums or products. The derivations build small functions that answer yes-or-no questions, then assemble them to identify a prime. The result is surprising even before anyone tries to compute a large example.\n\nAsk a programmer’s question about the hundredth prime. How many operations are hiding under those summation signs? Open them up and compare the work with looking for the number directly. Warren wants to know just what his class of formulas can express. By now you can make your own judgment about which of them you’d run.",
       "estimatedMinutes": 14,
-      "structure": []
+      "structure": [],
+      "keywordExplanations": {
+        "prime numbers": "These integers have exactly two positive divisors, one and the number itself.",
+        "Wilson’s theorem": "The remainder of a factorial gives a criterion for primality.",
+        "bounded sum": "A finite collection of test results goes into the sum one item at a time.",
+        "formula function": "Tests and counts combine in an expression that represents prime numbers.",
+        "computation cost": "A single short line on paper can call for a great many operations."
+      }
     }
   ]
 }
