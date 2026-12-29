@@ -150,6 +150,9 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         } else if message.name == "interaction" {
             if let dict = message.body as? [String: Any],
                let active = dict["active"] as? Bool {
+                if active {
+                    parent.onContentTouchStart?(dict["targetsAction"] as? Bool ?? false)
+                }
                 handleInteractionChange(isActive: active)
             } else if let active = message.body as? Bool {
                 handleInteractionChange(isActive: active)
@@ -1074,6 +1077,7 @@ struct ReaderWebView: UIViewRepresentable {
     var isSelectionInputFocused: Bool = false
     
     var onToolbarToggle: (() -> Void)?
+    var onContentTouchStart: ((_ targetsAction: Bool) -> Void)?
     var onTextSelection: ((SelectedTextInfo) -> Void)?
     var onHighlightTap: ((HighlightTapInfo) -> Void)?
     var onContentLinkTap: ((ReaderLinkTapInfo) -> Void)?
@@ -2063,10 +2067,14 @@ struct ReaderWebView: UIViewRepresentable {
             }
         }
 
-        function notifyInteraction(active) {
+        function notifyInteraction(active, target) {
             if (lastInteractionState === active) { return; }
             lastInteractionState = active;
-            try { window.webkit.messageHandlers.interaction.postMessage({ active: !!active }); } catch (e) {}
+            var targetsAction = !!(target && target.closest &&
+                target.closest('mark.reader-highlight[data-highlight-id], a[href]'));
+            try {
+                window.webkit.messageHandlers.interaction.postMessage({ active: !!active, targetsAction: targetsAction });
+            } catch (e) {}
         }
 
         function measureOffset(container, offset) {
@@ -3041,7 +3049,7 @@ struct ReaderWebView: UIViewRepresentable {
         // 文本选择处理
         document.addEventListener('selectionchange', notifySelectionChange);
         document.addEventListener('touchstart', function(event){
-            notifyInteraction(true);
+            notifyInteraction(true, event.target);
             if (event.touches && event.touches.length > 0) {
                 touchPanStartX = event.touches[0].clientX;
                 touchPanStartY = event.touches[0].clientY;

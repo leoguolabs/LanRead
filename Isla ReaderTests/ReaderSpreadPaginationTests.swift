@@ -5,6 +5,43 @@ import XCTest
 
 @MainActor
 final class ReaderSpreadPaginationTests: XCTestCase {
+    func testHighlightsAndLinksClaimTapsBeforeWebKitClicksButPlainTextDoesNot() async throws {
+        let ready = expectation(description: "The reader has loaded")
+        ready.assertForOverFulfill = false
+        let touches = expectation(description: "Three independent touches")
+        touches.expectedFulfillmentCount = 3
+        var actions: [Bool] = []
+        let reader = ReaderWebView(
+            contentID: "touch-targets", htmlContent: "<p>Text</p>",
+            appSettings: .shared, isDarkMode: false,
+            currentPageIndex: .constant(0),
+            totalPages: Binding(get: { 1 }, set: { _ in ready.fulfill() }),
+            selectionAction: .constant(nil), highlights: [],
+            onContentTouchStart: { targetsAction in
+                actions.append(targetsAction)
+                touches.fulfill()
+            }
+        )
+        let (window, web) = try host(reader, width: 375, height: 680)
+        defer { window.isHidden = true }
+        await fulfillment(of: [ready], timeout: 10)
+
+        // Edge navigation runs on touchend, before WebKit dispatches a click.
+        _ = try await web.evaluateJavaScript("""
+            (() => {
+                const root = getReaderBookRoot();
+                root.innerHTML = '<mark class="reader-highlight" data-highlight-id="1"><b>註記</b></mark>' +
+                    '<a href="#chapter"><i>章節</i></a><p>正文</p>';
+                for (const node of root.querySelectorAll('b, i, p')) {
+                    node.dispatchEvent(new Event('touchstart', { bubbles: true }));
+                    node.dispatchEvent(new Event('touchend', { bubbles: true }));
+                }
+            })()
+            """)
+        await fulfillment(of: [touches], timeout: 5)
+        XCTAssertEqual(actions, [true, true, false])
+    }
+
     func testSinglePageDragTracksPastHalfwayAndCanReturnWithoutCommitting() async throws {
         let ready = expectation(description: "Both columns are ready")
         ready.assertForOverFulfill = false

@@ -63,9 +63,7 @@ struct ReaderView: View {
     @State private var aiInsertionTarget: AIInsertionTarget?
     @State private var isLoadingAIResponse = false
     @State private var aiErrorMessage: String?
-    @State private var activeHighlight: Highlight?
-    @State private var activeHighlightText: String = ""
-    @State private var showingHighlightActions = false
+    @State private var activeHighlight: TappedHighlight?
     @State private var showingHighlightNoteEditor = false
     @State private var highlightNoteDraft = ""
     @State private var noteDraftHighlightObjectID: NSManagedObjectID?
@@ -97,6 +95,7 @@ struct ReaderView: View {
     @State private var pendingTapWorkItem: DispatchWorkItem?
     @State private var lastNavigationTapTime: Date?
     @State private var lastWebContentTapTime: Date?
+    @State private var touchStartedOnWebAction = false
     @State private var lastSelectionInteractionTime: Date?
     @State private var lastSpreadTurnTime: Date?
     @State private var keyboardHeight: CGFloat = 0
@@ -120,6 +119,12 @@ struct ReaderView: View {
     private enum AIInsertionTarget {
         case selection
         case highlight(Highlight)
+    }
+
+    private struct TappedHighlight: Identifiable {
+        let id: UUID
+        let highlight: Highlight
+        let text: String
     }
 
     private struct HighlightSharePreviewPayload: Identifiable {
@@ -187,8 +192,8 @@ struct ReaderView: View {
         .sheet(isPresented: $showingSelectionAskComposer) {
             selectionAskComposerSheet
         }
-        .sheet(isPresented: $showingHighlightActions) {
-            highlightActionSheet
+        .sheet(item: $activeHighlight) { selection in
+            highlightActionSheet(for: selection)
         }
         .fullScreenCover(isPresented: $showingHighlightsList) {
             HighlightListSheet(book: book) { location in
@@ -260,22 +265,6 @@ struct ReaderView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { notification in
             handleKeyboardFrameChange(notification)
-        }
-        .confirmationDialog(
-            deletingNoteOnly ? NSLocalizedString("highlight.action.delete_note_confirm", comment: "") : NSLocalizedString("highlight.action.delete_highlight_confirm", comment: ""),
-            isPresented: $showingDeleteConfirmation,
-            titleVisibility: .visible
-        ) {
-            Button(
-                deletingNoteOnly ? NSLocalizedString("highlight.action.delete_note", comment: "") : NSLocalizedString("highlight.action.delete_highlight", comment: ""),
-                role: .destructive
-            ) {
-                handleHighlightDeletion()
-            }
-            Button(NSLocalizedString("common.cancel", comment: ""), role: .cancel) {
-                pendingDeleteHighlight = nil
-                deletingNoteOnly = false
-            }
         }
         .sheet(item: $activeLinkPreview) { preview in
             LinkTargetPreviewSheet(
@@ -481,6 +470,9 @@ struct ReaderView: View {
             onToolbarToggle: {
                 handleTap()
             },
+            onContentTouchStart: { targetsAction in
+                touchStartedOnWebAction = targetsAction
+            },
             onTextSelection: { info in
                 guard !isSelectionInputSessionActive else { return }
                 let cleaned = sanitizedSelectionText(info.text)
@@ -667,6 +659,7 @@ struct ReaderView: View {
     private func handleContentLinkTap(_ info: ReaderLinkTapInfo, sourceChapterIndex: Int) {
         let href = info.href.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !href.isEmpty else { return }
+        suppressNavigationForWebContentTap()
 
         if let target = resolveLinkNavigationTarget(href: href, sourceChapterIndex: sourceChapterIndex, isExternalHint: info.isExternal) {
             selectedTextInfo = nil
@@ -1460,11 +1453,9 @@ struct ReaderView: View {
             DebugLogger.error("ReaderView: 未找到点击的高亮，id=\(info.id)")
             return
         }
-        activeHighlight = target
         let tappedText = info.text.trimmingCharacters(in: .whitespacesAndNewlines)
         let storedText = target.selectedText.trimmingCharacters(in: .whitespacesAndNewlines)
-        activeHighlightText = tappedText.isEmpty ? storedText : tappedText
-        showingHighlightActions = true
+        activeHighlight = TappedHighlight(id: info.id, highlight: target, text: tappedText.isEmpty ? storedText : tappedText)
         selectedTextInfo = nil
     }
 
@@ -1535,10 +1526,7 @@ struct ReaderView: View {
         showHint(NSLocalizedString("reader.copy.success", comment: ""))
     }
 
-    private func handleCopyHighlightText(_ highlight: Highlight) {
-        let resolvedText = activeHighlightText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? highlight.selectedText.trimmingCharacters(in: .whitespacesAndNewlines)
-            : activeHighlightText.trimmingCharacters(in: .whitespacesAndNewlines)
+    private func handleCopyHighlightText(_ resolvedText: String) {
         guard !resolvedText.isEmpty else {
             showHint(NSLocalizedString("reader.copy.selection_required", comment: ""))
             return
@@ -1549,19 +1537,15 @@ struct ReaderView: View {
         showHint(NSLocalizedString("reader.copy.success", comment: ""))
     }
 
-    private func syncHighlightNoteDraftIfNeeded(force: Bool = false) {
-        guard let highlight = activeHighlight else {
-            noteDraftHighlightObjectID = nil
-            highlightNoteDraft = ""
-            return
-        }
+    private func syncHighlightNoteDraftIfNeeded(for highlight: Highlight, force: Bool = false) {
         guard force || noteDraftHighlightObjectID != highlight.objectID else { return }
         noteDraftHighlightObjectID = highlight.objectID
         highlightNoteDraft = highlight.note ?? ""
     }
 
-    private func saveHighlightNoteDraftIfNeeded() {
-        guard let highlight = activeHighlight else { return }
+    private func saveHighlightNoteDraftIfNeeded(for highlight: Highlight) {
+        guard noteDraftHighlightObjectID == highlight.objectID,
+              !highlight.isDeleted, highlight.managedObjectContext != nil else { return }
         let trimmedDraft = highlightNoteDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         let trimmedStored = highlight.note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard trimmedDraft != trimmedStored else { return }
@@ -1576,8 +1560,8 @@ struct ReaderView: View {
         }
     }
 
-    private func openHighlightNoteEditor() {
-        syncHighlightNoteDraftIfNeeded(force: true)
+    private func openHighlightNoteEditor(for highlight: Highlight) {
+        syncHighlightNoteDraftIfNeeded(for: highlight, force: true)
         showingHighlightNoteEditor = true
     }
 
@@ -1591,8 +1575,8 @@ struct ReaderView: View {
         showingHighlightAskComposer = false
         isHighlightQuestionFieldFocused = false
         isHighlightNoteEditorFocused = false
-        saveHighlightNoteDraftIfNeeded()
-        showingHighlightActions = false
+        saveHighlightNoteDraftIfNeeded(for: highlight)
+        activeHighlight = nil
         startAIRequest(.custom(question: question), sourceText: highlight.selectedText, targetHighlight: highlight)
     }
 
@@ -1934,15 +1918,16 @@ struct ReaderView: View {
         }
     }
 
-    private var highlightActionSheet: some View {
-        NavigationStack {
+    private func highlightActionSheet(for selection: TappedHighlight) -> some View {
+        let highlight = selection.highlight
+        return NavigationStack {
             ZStack {
-                highlightActionSheetContent
+                highlightActionSheetContent(for: selection)
                     .blur(radius: showingHighlightAskComposer ? 10 : 0)
                     .allowsHitTesting(!showingHighlightAskComposer)
                     .animation(.easeInOut(duration: 0.2), value: showingHighlightAskComposer)
 
-                if showingHighlightAskComposer, let highlight = activeHighlight {
+                if showingHighlightAskComposer {
                     Color.black.opacity(0.001)
                         .ignoresSafeArea()
                         .contentShape(Rectangle())
@@ -1951,7 +1936,7 @@ struct ReaderView: View {
                         }
 
                     GeometryReader { geometry in
-                        highlightAskComposer(for: highlight, in: geometry)
+                        highlightAskComposer(for: selection, in: geometry)
                     }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
@@ -1967,33 +1952,41 @@ struct ReaderView: View {
                         Button(NSLocalizedString("common.close", comment: "")) {
                             dismissHighlightAskComposer(clearDraft: true)
                             isHighlightNoteEditorFocused = false
-                            saveHighlightNoteDraftIfNeeded()
-                            showingHighlightActions = false
+                            saveHighlightNoteDraftIfNeeded(for: highlight)
                             activeHighlight = nil
                         }
                     }
                 }
             }
             .navigationDestination(isPresented: $showingHighlightNoteEditor) {
-                highlightNoteEditorSheet
+                highlightNoteEditorSheet(for: highlight)
+            }
+        }
+        .alert(
+            deletingNoteOnly ? NSLocalizedString("highlight.action.delete_note_confirm", comment: "") : NSLocalizedString("highlight.action.delete_highlight_confirm", comment: ""),
+            isPresented: $showingDeleteConfirmation
+        ) {
+            Button(
+                deletingNoteOnly ? NSLocalizedString("highlight.action.delete_note", comment: "") : NSLocalizedString("highlight.action.delete_highlight", comment: ""),
+                role: .destructive
+            ) {
+                handleHighlightDeletion()
+            }
+            Button(NSLocalizedString("common.cancel", comment: ""), role: .cancel) {
+                pendingDeleteHighlight = nil
+                deletingNoteOnly = false
             }
         }
         .sheet(item: $sharePreviewPayload) { payload in
             HighlightSharePreviewSheet(initialImage: payload.image, cardPayload: payload.cardPayload)
         }
         .onAppear {
-            syncHighlightNoteDraftIfNeeded()
-        }
-        .onChange(of: activeHighlight?.objectID) { _ in
-            syncHighlightNoteDraftIfNeeded()
-            if activeHighlight == nil {
-                dismissHighlightAskComposer(clearDraft: true)
-            }
+            syncHighlightNoteDraftIfNeeded(for: highlight)
         }
         .onDisappear {
             dismissHighlightAskComposer(clearDraft: true)
             isHighlightNoteEditorFocused = false
-            saveHighlightNoteDraftIfNeeded()
+            saveHighlightNoteDraftIfNeeded(for: highlight)
             noteDraftHighlightObjectID = nil
         }
         .onChange(of: showingHighlightAskComposer) { isShowing in
@@ -2003,161 +1996,153 @@ struct ReaderView: View {
         }
     }
 
-    private var highlightActionSheetContent: some View {
-        Group {
-            if let highlight = activeHighlight {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(NSLocalizedString("highlight.action.content", comment: ""))
-                                .font(.footnote)
-                                .foregroundColor(LanReadColors.secondary)
-                            Text(activeHighlightText.isEmpty ? highlight.selectedText : activeHighlightText)
-                                .font(.system(size: 16, design: .serif))
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(12)
-                                .background(LanReadColors.surface)
-                                .cornerRadius(12)
-                        }
-
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text(NSLocalizedString("highlight.action.note", comment: ""))
-                                .font(.footnote)
-                                .foregroundColor(LanReadColors.secondary)
-                            Button {
-                                openHighlightNoteEditor()
-                            } label: {
-                                HStack(alignment: .center, spacing: 10) {
-                                    let note = highlight.note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                                    Text(note.isEmpty ? NSLocalizedString("highlight.action.note_edit_placeholder", comment: "") : note)
-                                        .font(.body)
-                                        .foregroundColor(note.isEmpty ? LanReadColors.secondary : LanReadColors.ink)
-                                        .multilineTextAlignment(.leading)
-                                        .lineLimit(1)
-                                        .truncationMode(.tail)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                                    Image(systemName: "square.and.pencil")
-                                        .font(.system(size: 15, weight: .semibold))
-                                        .foregroundColor(LanReadColors.secondary)
-                                        .padding(.top, 2)
-                                }
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 10)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(LanReadColors.surface)
-                                .cornerRadius(12)
-                                .overlay(
-                                    RoundedRectangle(cornerRadius: 12)
-                                        .stroke(LanReadColors.ink.opacity(0.08))
-                                )
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 16)
-                    .padding(.bottom, 24)
+    private func highlightActionSheetContent(for selection: TappedHighlight) -> some View {
+        let highlight = selection.highlight
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(NSLocalizedString("highlight.action.content", comment: ""))
+                        .font(.footnote)
+                        .foregroundColor(LanReadColors.secondary)
+                    Text(selection.text)
+                        .font(.system(size: 16, design: .serif))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(12)
+                        .background(LanReadColors.surface)
+                        .cornerRadius(12)
                 }
-                .safeAreaInset(edge: .bottom) {
-                    VStack(spacing: 12) {
-                        let columns = [
-                            GridItem(.flexible(minimum: 120), spacing: 10),
-                            GridItem(.flexible(minimum: 120), spacing: 10)
-                        ]
-                        LazyVGrid(columns: columns, spacing: 10) {
-                            Button {
-                                saveHighlightNoteDraftIfNeeded()
-                                showingHighlightActions = false
-                                startAIRequest(.explain, sourceText: highlight.selectedText, targetHighlight: highlight)
-                            } label: {
-                                Label(NSLocalizedString("reader.ai.explain", comment: ""), systemImage: "brain.head.profile")
-                                    .font(.system(size: 15, weight: .semibold))
-                                    .frame(maxWidth: .infinity, minHeight: 40)
-                            }
-                            .buttonStyle(.bordered)
 
-                            Button {
-                                saveHighlightNoteDraftIfNeeded()
-                                showingHighlightActions = false
-                                startAIRequest(.translate, sourceText: highlight.selectedText, targetHighlight: highlight)
-                            } label: {
-                                Label(NSLocalizedString("reader.ai.translate", comment: ""), systemImage: "globe")
-                                    .font(.system(size: 15, weight: .semibold))
-                                    .frame(maxWidth: .infinity, minHeight: 40)
-                            }
-                            .buttonStyle(.bordered)
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(NSLocalizedString("highlight.action.note", comment: ""))
+                        .font(.footnote)
+                        .foregroundColor(LanReadColors.secondary)
+                    Button {
+                        openHighlightNoteEditor(for: highlight)
+                    } label: {
+                        HStack(alignment: .center, spacing: 10) {
+                            let note = highlight.note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                            Text(note.isEmpty ? NSLocalizedString("highlight.action.note_edit_placeholder", comment: "") : note)
+                                .font(.body)
+                                .foregroundColor(note.isEmpty ? LanReadColors.secondary : LanReadColors.ink)
+                                .multilineTextAlignment(.leading)
+                                .lineLimit(1)
+                                .truncationMode(.tail)
+                                .frame(maxWidth: .infinity, alignment: .leading)
 
-                            Button {
-                                handleCopyHighlightText(highlight)
-                            } label: {
-                                Label(NSLocalizedString("highlight.action.copy_highlight", comment: ""), systemImage: "doc.on.doc")
-                                    .font(.system(size: 15, weight: .semibold))
-                                    .frame(maxWidth: .infinity, minHeight: 40)
-                            }
-                            .buttonStyle(.bordered)
-
-                            Button {
-                                openHighlightAskComposer()
-                            } label: {
-                                Label(NSLocalizedString("reader.ai.ask", comment: ""), systemImage: "sparkles")
-                                    .font(.system(size: 15, weight: .semibold))
-                                    .frame(maxWidth: .infinity, minHeight: 40)
-                            }
-                            .buttonStyle(.bordered)
-
-                            Button {
-                                isHighlightNoteEditorFocused = false
-                                saveHighlightNoteDraftIfNeeded()
-                                generateSharePreview(for: highlight)
-                            } label: {
-                                if isGeneratingShare(for: highlight) {
-                                    ProgressView()
-                                        .frame(maxWidth: .infinity, minHeight: 40)
-                                } else {
-                                    Label(NSLocalizedString("highlight.list.share_note", comment: ""), systemImage: "square.and.arrow.up")
-                                        .font(.system(size: 15, weight: .semibold))
-                                        .frame(maxWidth: .infinity, minHeight: 40)
-                                }
-                            }
-                            .disabled(generatingShareHighlightObjectID != nil)
-                            .buttonStyle(.bordered)
-
-                            Button(role: .destructive) {
-                                isHighlightNoteEditorFocused = false
-                                saveHighlightNoteDraftIfNeeded()
-                                requestHighlightDeletion(highlight, noteOnly: false)
-                            } label: {
-                                Label(NSLocalizedString("highlight.action.delete_highlight", comment: ""), systemImage: "trash.slash")
-                                    .font(.system(size: 15, weight: .semibold))
-                                    .frame(maxWidth: .infinity, minHeight: 40)
-                            }
-                            .buttonStyle(.bordered)
-                            .tint(.red)
+                            Image(systemName: "square.and.pencil")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundColor(LanReadColors.secondary)
+                                .padding(.top, 2)
                         }
-
-                        adBannerSection
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(LanReadColors.surface)
+                        .cornerRadius(12)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(LanReadColors.ink.opacity(0.08))
+                        )
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 12)
-                    .padding(.bottom, 8)
-                    .background(LanReadColors.surface)
-                    .overlay(alignment: .top) {
-                        Divider()
-                            .opacity(0.55)
-                    }
+                    .buttonStyle(.plain)
                 }
-            } else {
-                Text(NSLocalizedString("common.no_content", comment: ""))
-                    .font(.subheadline)
-                    .foregroundColor(LanReadColors.secondary)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.top, 40)
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 16)
+            .padding(.bottom, 24)
+        }
+        .safeAreaInset(edge: .bottom) {
+            VStack(spacing: 12) {
+                let columns = [
+                    GridItem(.flexible(minimum: 120), spacing: 10),
+                    GridItem(.flexible(minimum: 120), spacing: 10)
+                ]
+                LazyVGrid(columns: columns, spacing: 10) {
+                    Button {
+                        saveHighlightNoteDraftIfNeeded(for: highlight)
+                        activeHighlight = nil
+                        startAIRequest(.explain, sourceText: highlight.selectedText, targetHighlight: highlight)
+                    } label: {
+                        Label(NSLocalizedString("reader.ai.explain", comment: ""), systemImage: "brain.head.profile")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button {
+                        saveHighlightNoteDraftIfNeeded(for: highlight)
+                        activeHighlight = nil
+                        startAIRequest(.translate, sourceText: highlight.selectedText, targetHighlight: highlight)
+                    } label: {
+                        Label(NSLocalizedString("reader.ai.translate", comment: ""), systemImage: "globe")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button {
+                        handleCopyHighlightText(selection.text)
+                    } label: {
+                        Label(NSLocalizedString("highlight.action.copy_highlight", comment: ""), systemImage: "doc.on.doc")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button {
+                        openHighlightAskComposer()
+                    } label: {
+                        Label(NSLocalizedString("reader.ai.ask", comment: ""), systemImage: "sparkles")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button {
+                        isHighlightNoteEditorFocused = false
+                        saveHighlightNoteDraftIfNeeded(for: highlight)
+                        generateSharePreview(for: highlight)
+                    } label: {
+                        if isGeneratingShare(for: highlight) {
+                            ProgressView()
+                                .frame(maxWidth: .infinity, minHeight: 40)
+                        } else {
+                            Label(NSLocalizedString("highlight.list.share_note", comment: ""), systemImage: "square.and.arrow.up")
+                                .font(.system(size: 15, weight: .semibold))
+                                .frame(maxWidth: .infinity, minHeight: 40)
+                        }
+                    }
+                    .disabled(generatingShareHighlightObjectID != nil)
+                    .buttonStyle(.bordered)
+
+                    Button(role: .destructive) {
+                        isHighlightNoteEditorFocused = false
+                        saveHighlightNoteDraftIfNeeded(for: highlight)
+                        requestHighlightDeletion(highlight, noteOnly: false)
+                    } label: {
+                        Label(NSLocalizedString("highlight.action.delete_highlight", comment: ""), systemImage: "trash.slash")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(maxWidth: .infinity, minHeight: 40)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(.red)
+                }
+
+                adBannerSection
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 12)
+            .padding(.bottom, 8)
+            .background(LanReadColors.surface)
+            .overlay(alignment: .top) {
+                Divider()
+                    .opacity(0.55)
             }
         }
     }
 
-    private func highlightAskComposer(for highlight: Highlight, in geometry: GeometryProxy) -> some View {
+    private func highlightAskComposer(for selection: TappedHighlight, in geometry: GeometryProxy) -> some View {
+        let highlight = selection.highlight
         let composerWidth = min(max(geometry.size.width - 16, 320), 820)
         let trimmedQuestion = highlightAIQuestionDraft.trimmingCharacters(in: .whitespacesAndNewlines)
         let canSubmitQuestion = !trimmedQuestion.isEmpty && !isLoadingAIResponse
@@ -2166,9 +2151,7 @@ struct ReaderView: View {
         let keyboardAdditionalInset = max(0, keyboardHeight - containerConsumedHeight)
         let defaultBottomPadding = geometry.safeAreaInsets.bottom + 12
         let keyboardPinnedBottomPadding = max(defaultBottomPadding, keyboardAdditionalInset + 6)
-        let resolvedText = activeHighlightText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? highlight.selectedText.trimmingCharacters(in: .whitespacesAndNewlines)
-            : activeHighlightText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let resolvedText = selection.text
         let panelChromeHeight: CGFloat = 124
         let availablePreviewSpace = max(
             96,
@@ -2278,16 +2261,14 @@ struct ReaderView: View {
         }
     }
 
-    private var highlightNoteEditorSheet: some View {
+    private func highlightNoteEditorSheet(for highlight: Highlight) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            if let highlight = activeHighlight {
-                Text(highlight.selectedText)
-                    .font(.system(size: 15, design: .serif))
-                    .padding(10)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(LanReadColors.surface)
-                    .cornerRadius(10)
-            }
+            Text(highlight.selectedText)
+                .font(.system(size: 15, design: .serif))
+                .padding(10)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(LanReadColors.surface)
+                .cornerRadius(10)
 
             TextEditor(text: $highlightNoteDraft)
                 .scrollContentBackground(.hidden)
@@ -2313,7 +2294,7 @@ struct ReaderView: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button(NSLocalizedString("common.cancel", comment: "")) {
                     isHighlightNoteEditorFocused = false
-                    syncHighlightNoteDraftIfNeeded(force: true)
+                    syncHighlightNoteDraftIfNeeded(for: highlight, force: true)
                     showingHighlightNoteEditor = false
                 }
             }
@@ -2321,13 +2302,13 @@ struct ReaderView: View {
             ToolbarItem(placement: .confirmationAction) {
                 Button(NSLocalizedString("common.save", comment: "")) {
                     isHighlightNoteEditorFocused = false
-                    saveHighlightNoteDraftIfNeeded()
+                    saveHighlightNoteDraftIfNeeded(for: highlight)
                     showingHighlightNoteEditor = false
                 }
             }
         }
         .onAppear {
-            syncHighlightNoteDraftIfNeeded(force: true)
+            syncHighlightNoteDraftIfNeeded(for: highlight, force: true)
             DispatchQueue.main.async {
                 isHighlightNoteEditorFocused = true
             }
@@ -2479,7 +2460,6 @@ struct ReaderView: View {
             } else {
                 showHint(NSLocalizedString("highlight.action.delete_highlight_success", comment: ""))
                 activeHighlight = nil
-                showingHighlightActions = false
             }
         } catch {
             DebugLogger.error("ReaderView: 删除高亮/笔记失败", error: error)
@@ -3352,14 +3332,18 @@ struct ReaderView: View {
     }
 
     private func shouldIgnoreNavigationTap() -> Bool {
-        if showingHighlightActions {
+        if let lastWebTap = lastWebContentTapTime, Date().timeIntervalSince(lastWebTap) < 0.5 {
+            return true
+        }
+        return shouldIgnoreNavigationGesture()
+    }
+
+    private func shouldIgnoreNavigationGesture() -> Bool {
+        if activeHighlight != nil {
             return true
         }
         if let lastSelectionInteractionTime,
            Date().timeIntervalSince(lastSelectionInteractionTime) < 0.45 {
-            return true
-        }
-        if let lastWebTap = lastWebContentTapTime, Date().timeIntervalSince(lastWebTap) < 0.5 {
             return true
         }
         return false
@@ -3394,15 +3378,16 @@ struct ReaderView: View {
                 guard selectedTextInfo == nil, !isSelectionInputSessionActive else { return }
                 pendingTapWorkItem?.cancel()
                 let drag = readingDrag ?? ReadingDrag(translation: value.translation)
-                if drag == .horizontal && !isAnimatingSpreadTurn && !singleTurn.isAnimating && !shouldIgnoreNavigationTap() {
+                if drag == .horizontal && !isAnimatingSpreadTurn && !singleTurn.isAnimating && !shouldIgnoreNavigationGesture() {
                     updatePageDrag(value.translation.width, pageWidth: geometry.size.width)
                 }
             }
             .onEnded { value in
+                defer { touchStartedOnWebAction = false }
                 let translation = value.translation
                 let drag = readingDrag ?? ReadingDrag(translation: translation)
                 guard selectedTextInfo == nil, !isSelectionInputSessionActive,
-                      !shouldIgnoreNavigationTap() else {
+                      !shouldIgnoreNavigationGesture() else {
                     animateBackToOriginalPosition()
                     return
                 }
@@ -3419,7 +3404,8 @@ struct ReaderView: View {
                         showingToolbar = true
                     }
                 case nil:
-                    if abs(translation.width) < 10 && abs(translation.height) < 10 {
+                    // WebKit delivers the click after touchend. Only reserve taps, never swipes.
+                    if !touchStartedOnWebAction && abs(translation.width) < 10 && abs(translation.height) < 10 {
                         handleNavigationTap(at: value.startLocation, geometry: geometry)
                     }
                 case .selection:
