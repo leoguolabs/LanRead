@@ -37,7 +37,7 @@ struct RecommendationDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 identity
-                if !book.isGuideHidden { guide }
+                if !book.isGuideHidden && (book.hasGuideMetadata || details != nil) { guide }
                 statistics
                 if let synopsis = bibliography?.synopsis(in: language), !synopsis.isEmpty {
                     introduction(synopsis)

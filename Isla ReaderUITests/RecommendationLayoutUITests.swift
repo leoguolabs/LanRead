@@ -375,10 +375,12 @@ final class RecommendationLayoutUITests: XCTestCase {
         let title = app.staticTexts["recommendations.detail.title"]
         XCTAssertTrue(title.waitForExistence(timeout: 8))
         XCTAssertEqual(title.label, "自私的基因")
-        XCTAssertTrue(app.descendants(matching: .any)["recommendations.detail.pending"].firstMatch.exists)
         let explicitlyRecommended = app.descendants(matching: .any)["recommendations.detail.explicitlyRecommended"].firstMatch
         XCTAssertNotNil(explicitlyRecommended.label.rangeOfCharacter(from: .decimalDigits))
-        XCTAssertTrue(app.staticTexts["recommendations.detail.synopsis"].waitForExistence(timeout: 8))
+        // A local title can be opened before the server confirms whether it has a guide.
+        XCTAssertTrue(app.staticTexts["recommendations.detail.synopsis"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.descendants(matching: .any)["recommendations.detail.pending"].firstMatch.exists)
+        XCTAssertFalse(app.buttons["recommendations.detail.overview"].exists)
         screenshot("Booklist-catalog-detail")
 
         let post = app.descendants(matching: .any)["recommendations.detail.post.48986093"].firstMatch

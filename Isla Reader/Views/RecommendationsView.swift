@@ -70,6 +70,8 @@ struct RecommendationsView: View {
         let search: String
         let readyOnly: Bool
         let ranked: Bool
+
+        var allowsPreview: Bool { !readyOnly && !search.isEmpty }
     }
 
     private var filtersForRequest: Filters {
@@ -107,7 +109,7 @@ struct RecommendationsView: View {
             .navigationDestination(for: Destination.self) { destination in
                 switch destination {
                 case let .detail(item, source):
-                    RecommendationDetailView(item: item, language: settings.language, period: source,
+                    RecommendationDetailView(item: updatedBook(item), language: settings.language, period: source,
                         periodPosts: source.flatMap { rankings?[$0].commentsByBook[item.id] } ?? [],
                         openingOverview: openRequest?.book.id == item.id ? openRequest?.showOverview : nil,
                         openGuide: { book, language, overview in
@@ -331,11 +333,11 @@ struct RecommendationsView: View {
                     ForEach(books) { bookButton($0, style: .list) }
                 }
             }
-            if loading {
-                ProgressView().frame(maxWidth: .infinity).padding(.vertical, 22)
-            } else if let nextOffset {
+            if let nextOffset, !loading || filtersForRequest.allowsPreview {
                 Button("recommendations.more") { Task { await refresh(offset: nextOffset) } }
                     .frame(maxWidth: .infinity, minHeight: 48).padding(.top, 12)
+            } else if loading {
+                ProgressView().frame(maxWidth: .infinity).padding(.vertical, 22)
             } else if books.isEmpty && !offline {
                 Text("recommendations.empty").foregroundStyle(LanReadColors.secondary)
                     .frame(maxWidth: .infinity).padding(.vertical, 30)
@@ -378,6 +380,16 @@ struct RecommendationsView: View {
                 Link(destination: artwork.page) { Text(verbatim: artwork.credit).font(.caption2) }
             }
         }
+    }
+
+    // A book may be opened from the bundled index while its guide list is still loading.
+    private func updatedBook(_ item: RecommendedBook) -> RecommendedBook {
+        guard !item.hasGuideMetadata else { return item }
+        if let current = catalogBooks.first(where: { $0.id == item.id && $0.hasGuideMetadata }) {
+            return current
+        }
+        if let map, let index = map.indices[item.id] { return map.books[index] }
+        return item
     }
 
     private func showDetails(_ item: RecommendedBook) {
@@ -465,22 +477,39 @@ struct RecommendationsView: View {
                 offline = false
                 return
             }
-            let page = try await RecommendationAPI.live.page(search: filter.search, readyOnly: filter.readyOnly, offset: offset)
-            guard !Task.isCancelled, requestID == token, filtersForRequest == filter else { return }
-            if offset == 0 {
-                catalogBooks = page.books
-                featured = page.featured
-            } else {
-                let existing = Set(books.map(\.id))
-                catalogBooks.append(contentsOf: page.books.filter { !existing.contains($0.id) })
+
+            // Refresh every visible search result together so that paging during a
+            // slow request never mixes bundled titles with a different live order.
+            let api = RecommendationAPI.live
+            let start = filter.allowsPreview ? 0 : offset
+            let limit = filter.allowsPreview ? offset + RecommendationAPI.searchPageSize : RecommendationAPI.searchPageSize
+            if filter.allowsPreview {
+                nextOffset = nil
+                if let preview = try await api.searchPreview(filter.search, limit: limit) {
+                    guard !Task.isCancelled, requestID == token, filtersForRequest == filter else { return }
+                    display(preview, offset: 0)
+                }
             }
-            total = page.total
-            nextOffset = page.nextOffset
-            offline = false
+            let page = try await api.page(search: filter.search, readyOnly: filter.readyOnly, offset: start, searchLimit: limit)
+            guard !Task.isCancelled, requestID == token, filtersForRequest == filter else { return }
+            display(page, offset: start)
         } catch {
             guard !Task.isCancelled, requestID == token, filtersForRequest == filter else { return }
             offline = true
             DebugLogger.warning("Discover catalog unavailable, code \((error as NSError).code)")
         }
+    }
+
+    @MainActor private func display(_ page: RecommendationPage, offset: Int) {
+        if offset == 0 {
+            catalogBooks = page.books
+            featured = page.featured
+        } else {
+            let existing = Set(catalogBooks.map(\.id))
+            catalogBooks.append(contentsOf: page.books.filter { !existing.contains($0.id) })
+        }
+        total = page.total
+        nextOffset = page.nextOffset
+        offline = false
     }
 }

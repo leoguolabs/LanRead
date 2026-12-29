@@ -17,6 +17,7 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     private var guideVersions: [String: String]?
     private var siteCover: Bool?
     var isGuideHidden: Bool { GuideRestrictions.hiddenWorkIDs.contains(id) }
+    var hasGuideMetadata: Bool { guideVersions != nil }
     var guides: [String: String] { isGuideHidden ? [:] : (guideVersions ?? [:]) }
     var hasSiteCover: Bool { siteCover == true }
     let cover: Int?
@@ -37,7 +38,7 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
 
     // Static Discover datasets publish guide and cover availability separately.
     mutating func apply(_ assets: DiscoveryAssets) {
-        guideVersions = assets.guides[id]
+        guideVersions = assets.guides[id] ?? [:]
         siteCover = assets.covers.contains(id)
     }
 
@@ -100,8 +101,23 @@ private actor CatalogSearch {
     private var refreshed = Date.distantPast
     private var loading: Task<[Row], Error>?
 
+    private var isCurrent: Bool { Date().timeIntervalSince(refreshed) < 300 }
+
+    // The bundled titles are searchable before the first online refresh. They
+    // carry no guide availability, so never use them for the ready-only filter.
+    func preview(search: String, limit: Int) throws -> RecommendationPage? {
+        guard !isCurrent, !search.isEmpty, limit > 0 else { return nil }
+        try Task.checkCancellation()
+        if rows.isEmpty || refreshed != .distantPast {
+            rows = RecommendationAPI.bundledBooks.map { Row(book: $0, text: $0.searchText) }
+            refreshed = .distantPast
+        }
+        guard !rows.isEmpty else { return nil }
+        return try filter(rows, search: search, readyOnly: false, offset: 0, limit: limit)
+    }
+
     private func index(using api: RecommendationAPI) async throws -> [Row] {
-        if Date().timeIntervalSince(refreshed) < 300 { return rows }
+        if isCurrent { return rows }
         if let loading { return try await loading.value }
         let task = Task {
             try await api.searchBooks().map { Row(book: $0, text: $0.searchText) }
@@ -113,8 +129,12 @@ private actor CatalogSearch {
         return rows
     }
 
-    func page(using api: RecommendationAPI, search: String, readyOnly: Bool, offset: Int) async throws -> RecommendationPage {
+    func page(using api: RecommendationAPI, search: String, readyOnly: Bool, offset: Int, limit: Int) async throws -> RecommendationPage {
         let catalog = try await index(using: api)
+        return try filter(catalog, search: search, readyOnly: readyOnly, offset: offset, limit: limit)
+    }
+
+    private func filter(_ catalog: [Row], search: String, readyOnly: Bool, offset: Int, limit: Int) throws -> RecommendationPage {
         try Task.checkCancellation()
         let terms = Set(BookMap.normalized(search).split(whereSeparator: \.isWhitespace).map(String.init))
         var books = [RecommendedBook]()
@@ -122,7 +142,7 @@ private actor CatalogSearch {
         for row in catalog {
             if readyOnly && row.book.guides.isEmpty { continue }
             guard terms.allSatisfy({ row.text.contains($0) }) else { continue }
-            if total >= offset && books.count < 60 { books.append(row.book) }
+            if total >= offset && books.count < limit { books.append(row.book) }
             total += 1
         }
         let next = offset + books.count
@@ -131,6 +151,7 @@ private actor CatalogSearch {
 }
 
 struct RecommendationAPI {
+    static let searchPageSize = 60
     private let searchCatalog = CatalogSearch()
 
     static let live: Self = {
@@ -170,13 +191,18 @@ struct RecommendationAPI {
         site.appendingPathComponent("api/v1/" + path)
     }
 
-    func page(search: String, readyOnly: Bool, offset: Int) async throws -> RecommendationPage {
-        guard offset >= 0 else { throw URLError(.badURL) }
+    func searchPreview(_ query: String, limit: Int = searchPageSize) async throws -> RecommendationPage? {
+        try await searchCatalog.preview(search: query.trimmingCharacters(in: .whitespacesAndNewlines), limit: limit)
+    }
+
+    func page(search: String, readyOnly: Bool, offset: Int, searchLimit: Int = searchPageSize) async throws -> RecommendationPage {
+        guard offset >= 0, searchLimit > 0 else { throw URLError(.badURL) }
         let query = search.trimmingCharacters(in: .whitespacesAndNewlines)
         // Filter the complete public index before counting or paginating. The
         // website's ready-only results include works unavailable in the app.
         if readyOnly || !query.isEmpty {
-            return try await searchCatalog.page(using: self, search: query, readyOnly: readyOnly, offset: offset)
+            return try await searchCatalog.page(using: self, search: query, readyOnly: readyOnly,
+                                                offset: offset, limit: searchLimit)
         }
         var parts = URLComponents(url: endpoint("books"), resolvingAgainstBaseURL: false)
         parts?.queryItems = [URLQueryItem(name: "ready", value: "false"),

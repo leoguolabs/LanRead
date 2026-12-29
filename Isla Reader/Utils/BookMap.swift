@@ -162,14 +162,25 @@ extension RecommendationAPI {
         let books: [RecommendedBook]
     }
 
-    private func currentBundledIndex() async throws -> MapIndex? {
+    private static let bundledIndex: MapIndex? = {
         guard let file = Bundle.main.url(forResource: "BookMapIndex", withExtension: "json"),
-              let manifest = try? await data(from: site.appendingPathComponent("data/catalog.json"))
-        else { return nil }
+              let data = try? Data(contentsOf: file) else { return nil }
+        return try? JSONDecoder().decode(MapIndex.self, from: data)
+    }()
+
+    static var bundledBooks: [RecommendedBook] { bundledIndex?.books ?? [] }
+
+    static func bundledBookMap() async throws -> BookMap? {
+        guard let index = bundledIndex else { return nil }
+        try Task.checkCancellation()
+        return try BookMap(layout: index.layout, catalog: index.books)
+    }
+
+    private func currentBundledIndex() async throws -> MapIndex? {
+        guard let manifest = try? await data(from: site.appendingPathComponent("data/catalog.json")) else { return nil }
         try Task.checkCancellation()
         let digest = SHA256.hash(data: manifest).map { String(format: "%02x", $0) }.joined()
-        guard let index = try? JSONDecoder().decode(MapIndex.self, from: Data(contentsOf: file)),
-              digest == index.catalogDigest else { return nil }
+        guard let index = Self.bundledIndex, digest == index.catalogDigest else { return nil }
         return index
     }
 

@@ -83,6 +83,34 @@ struct RecommendationReadingTests {
     }
 
     @Test
+    func bundledResultsAreAvailableBeforeTheNetworkAndNeverClaimGuideAvailability() async throws {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [DiscoverFixture.self]
+        let api = RecommendationAPI(site: URL(string: "https://example.test/discover/")!,
+                                    session: URLSession(configuration: configuration))
+        defer { api.session.invalidateAndCancel() }
+
+        let preview = try await api.searchPreview("原子習慣")
+        let book = try #require(preview?.books.first { $0.id == "OL17930368W" })
+        #expect(!book.hasGuideMetadata && book.guides.isEmpty)
+        let first = try await api.searchPreview("the")
+        #expect(first?.nextOffset == 60)
+        let more = try await api.searchPreview("the", limit: 120)
+        #expect(more?.books.count == 120)
+        #expect(more?.books.prefix(60).map(\.id) == first?.books.map(\.id))
+        let map = try await RecommendationAPI.bundledBookMap()
+        let results = await map?.search("傲慢與偏見")
+        #expect(results?.first?.id == "OL66554W")
+
+        // A successful refresh must replace the preview, even for the same query.
+        let updated = try await api.page(search: "原子習慣", readyOnly: false, offset: 0)
+        #expect(updated.total == 0)
+        let ready = try await api.page(search: "", readyOnly: true, offset: 0)
+        #expect(ready.books.map(\.id) == ["OL1W"])
+        #expect(try await api.searchPreview("原子習慣") == nil)
+    }
+
+    @Test
     func adFreeGuideCreditsFollowTheDownloadedEdition() throws {
         let previous = try #require(FreeGuidePolicy.shared)
         for (workID, oldSource) in previous.works {

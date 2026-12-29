@@ -1,13 +1,14 @@
 import SwiftUI
 
 struct BookMapView: View {
-    @Binding var map: BookMap?
+    @Binding private var onlineMap: BookMap?
     let language: AppLanguage
     let showBook: (RecommendedBook) -> Void
 
     @State private var selection: RecommendedBook?
     @State private var topic: BookMap.Topic?
-    @State private var visible: BookMap?
+    @State private var bundledMap: BookMap?
+    @State private var archivedMap: BookMap?
     @State private var query = ""
     @State private var matches: [RecommendedBook]?
     @State private var region: BookMap.Region?
@@ -17,10 +18,15 @@ struct BookMapView: View {
     @State private var attempt = 0
     @FocusState private var searching: Bool
     private var copy: BooklistCopy { BooklistCopy(language: language) }
+    private var map: BookMap? { onlineMap ?? bundledMap }
+    private var visible: BookMap? {
+        if let selection, map?.indices[selection.id] == nil { return archivedMap }
+        return map
+    }
 
     init(map: Binding<BookMap?>, initialFocus: RecommendedBook?, language: AppLanguage,
          showBook: @escaping (RecommendedBook) -> Void) {
-        _map = map
+        _onlineMap = map
         _selection = State(initialValue: initialFocus)
         self.language = language
         self.showBook = showBook
@@ -29,6 +35,7 @@ struct BookMapView: View {
     private struct Request: Equatable {
         let focus: String?
         let attempt: Int
+        let online: Bool
     }
 
     var body: some View {
@@ -76,22 +83,39 @@ struct BookMapView: View {
             query = ""
             matches = nil
         }
-        .task(id: Request(focus: selection?.id, attempt: attempt)) {
+        .task(id: attempt) {
+            guard onlineMap == nil else { return }
             failed = false
-            guard visible == nil else { return }
+            async let latest = RecommendationAPI.live.bookMap()
+            if bundledMap == nil {
+                let preview = try? await RecommendationAPI.bundledBookMap()
+                guard !Task.isCancelled else { return }
+                bundledMap = preview
+            }
             do {
-                if map == nil {
-                    let graph = try await RecommendationAPI.live.bookMap()
-                    try Task.checkCancellation()
-                    map = graph
+                let graph = try await latest
+                try Task.checkCancellation()
+                if let id = selection?.id, let updated = graph.indices[id] {
+                    if let previous = bundledMap?.indices[id],
+                       bundledMap?.stars[previous].point != graph.stars[updated].point {
+                        focusRevision += 1
+                    }
+                    selection = graph.books[updated]
                 }
-                if let selection, map?.indices[selection.id] == nil {
-                    let local = try await BookMap.localMap(for: selection)
-                    try Task.checkCancellation()
-                    visible = local
-                } else {
-                    visible = map
-                }
+                onlineMap = graph
+                bundledMap = nil
+                region = topic.map(graph.region)
+            } catch {
+                if !Task.isCancelled && visible == nil { failed = true }
+            }
+        }
+        .task(id: Request(focus: selection?.id, attempt: attempt, online: onlineMap != nil)) {
+            guard let selection, let onlineMap, onlineMap.indices[selection.id] == nil else { return }
+            failed = false
+            do {
+                let local = try await BookMap.localMap(for: selection)
+                try Task.checkCancellation()
+                archivedMap = local
             } catch {
                 if !Task.isCancelled {
                     failed = true
@@ -99,7 +123,7 @@ struct BookMapView: View {
                 }
             }
         }
-        .task(id: map == nil ? "" : query) {
+        .task(id: Request(focus: map == nil ? nil : query, attempt: attempt, online: onlineMap != nil)) {
             matches = nil
             guard let map, !query.isEmpty else { return }
             let result = await map.search(query)
@@ -240,16 +264,13 @@ struct BookMapView: View {
     }
 
     private func select(_ book: RecommendedBook?) {
+        failed = false
         searching = false
         query = ""
         topic = nil
         region = nil
         selection = book
-        if let book, map?.indices[book.id] == nil {
-            visible = nil
-        } else {
-            visible = map
-        }
+        archivedMap = nil
         focusRevision += 1
     }
 }
