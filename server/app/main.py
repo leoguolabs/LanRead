@@ -84,6 +84,7 @@ class DiscoverRequestLimit:
             return self.pages
         if path in {
             "/discover/sitemap-guides.xml",
+            "/discover/sitemap-guides-2.xml",
             "/discover/sitemap-books.xml",
             "/discover/sitemap-hubs.xml",
         }:

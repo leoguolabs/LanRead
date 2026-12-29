@@ -2,13 +2,14 @@ import asyncio
 import json
 import re
 import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.config import get_settings
 from app.main import DiscoverRequestLimit, app
-from app.seo_analytics import SEOAnalyticsStore
+from app.seo_analytics import SEOAnalyticsStore, SEOEvent, get_seo_analytics_store
 
 
 @pytest.fixture(autouse=True)
@@ -77,7 +78,8 @@ def test_sitemap_xml_contains_all_localized_canonical_urls():
     assert "https://lanread.top/tools/" in locs
     assert "https://lanread.top/ja/tools/epub-word-count" in locs
     assert "https://lanread.top/hi/tools/epub-word-count" in locs
-    assert len(locs) == 90
+    assert len(locs) == 108
+    assert sum(url.startswith("https://lanread.top/zh-hant/") for url in locs) == 18
     assert sum(url.startswith("https://lanread.top/hi/") for url in locs) == 18
     assert 'hreflang="hi"' in resp.text
     assert 'hreflang="x-default"' in resp.text
@@ -88,6 +90,10 @@ def test_sitemap_xml_contains_all_localized_canonical_urls():
     [
         ("/", "en", "AI EPUB Reader for iPhone &amp; iPad", "https://lanread.top/"),
         ("/zh/", "zh-Hans", "读得更深", "https://lanread.top/zh/"),
+        ("/zh-hant/", "zh-Hant", "讀得更深", "https://lanread.top/zh-hant/"),
+        ("/?lang=zh-TW", "zh-Hant", "讀得更深", "https://lanread.top/zh-hant/"),
+        ("/?lang=zh_HK", "zh-Hant", "讀得更深", "https://lanread.top/zh-hant/"),
+        ("/?lang=zh-Hans-TW", "zh-Hans", "读得更深", "https://lanread.top/zh/"),
         ("/ja/", "ja", "深く読む", "https://lanread.top/ja/"),
         ("/ko/", "ko", "더 깊이 읽고", "https://lanread.top/ko/"),
         ("/hi/", "hi", "गहराई से पढ़ें", "https://lanread.top/hi/"),
@@ -115,7 +121,7 @@ def test_ssr_multilingual_homepages_include_seo_tags_and_schema(
 
 
 @pytest.mark.parametrize(("home", "interface"), [
-    ("/", "en"), ("/zh/", "zh-Hans"), ("/ja/", "ja"), ("/ko/", "ko"), ("/hi/", "hi"),
+    ("/", "en"), ("/zh/", "zh-Hans"), ("/zh-hant/", "zh-Hant"), ("/ja/", "ja"), ("/ko/", "ko"), ("/hi/", "hi"),
 ])
 def test_official_site_and_booklists_link_to_each_other_in_the_current_language(home, interface):
     with TestClient(app) as client:
@@ -160,7 +166,7 @@ def test_china_app_store_availability_note_only_renders_in_chinese(home, interfa
             assert "暂未在中国大陆 App Store 上架" not in home_html
 
 
-@pytest.mark.parametrize("lang", ["zh", "ja", "ko", "hi"])
+@pytest.mark.parametrize("lang", ["zh", "zh-hant", "ja", "ko", "hi"])
 def test_non_trailing_slash_language_home_redirects_301(lang):
     with TestClient(app) as client:
         resp = client.get(f"/{lang}", follow_redirects=False)
@@ -171,7 +177,7 @@ def test_non_trailing_slash_language_home_redirects_301(lang):
 
 @pytest.mark.parametrize(
     ("lang", "expected_header"),
-    [("en", "en"), ("zh", "zh-Hans"), ("ja", "ja"), ("ko", "ko"), ("hi", "hi")],
+    [("en", "en"), ("zh", "zh-Hans"), ("zh-hant", "zh-Hant"), ("ja", "ja"), ("ko", "ko"), ("hi", "hi")],
 )
 @pytest.mark.parametrize("path", ["/changelog.html", "/support.html", "/privacy", "/terms"])
 def test_information_pages_render_localized_sections_and_seo_meta(path, lang, expected_header):
@@ -262,7 +268,46 @@ def test_seo_first_party_analytics_tracks_organic_bots_and_cta_clicks():
         assert dash.headers["X-Robots-Tag"] == "noindex, nofollow"
 
 
-@pytest.mark.parametrize("lang", ["en", "zh", "ja", "ko", "hi"])
+def test_seo_dashboard_localizes_authenticated_report_without_changing_days_or_page_names():
+    with TestClient(app) as client:
+        path = "/metrics/seo?lang=zh-TW&days=7"
+        assert client.get(path).status_code == 401
+        login = client.post("/admin/metrics/login", json={"username": "admin", "password": "secret"})
+        assert login.status_code == 200
+        assert "尚無資料" in client.get(path).text
+
+        store = get_seo_analytics_store(get_settings().seo_analytics_file)
+        store.record(
+            SEOEvent(
+                timestamp=datetime.now(timezone.utc).isoformat(),
+                event_type="pageview",
+                path="/discover/author/林 & 李 <編者>",
+                lang="zh-hant",
+                source_channel="google_organic",
+            )
+        )
+        report = client.get(path)
+        english = client.get("/metrics/seo?days=7")
+
+    assert report.status_code == 200
+    assert report.headers["Content-Language"] == "zh-Hant"
+    assert report.headers["Cache-Control"] == "no-store"
+    assert report.headers["X-Robots-Tag"] == "noindex, nofollow"
+    assert '<html lang="zh-Hant">' in report.text
+    assert 'href="?lang=en&amp;days=7"' in report.text
+    assert "瀾閱 SEO 統計（過去 7 天）" in report.text
+    assert "<small>網頁瀏覽次數</small><strong>1</strong>" in report.text
+    assert "<td>瀾閱書單</td>" in report.text
+    assert "<td>Google 自然搜尋</td>" in report.text
+    assert "<td>繁體中文</td>" in report.text
+    assert "<td>/discover/author/林 &amp; 李 &lt;編者&gt;</td>" in report.text
+    assert english.headers["Content-Language"] == "en"
+    assert "LanRead SEO Baseline (7d)" in english.text
+    assert 'href="?lang=zh-hant&amp;days=7"' in english.text
+    assert "<td>google_organic</td>" in english.text
+
+
+@pytest.mark.parametrize("lang", ["en", "zh", "zh-hant", "ja", "ko", "hi"])
 @pytest.mark.parametrize(
     "slug",
     ["ai-epub-summary", "notion-sync", "inline-ai-translation", "local-first-privacy"],
@@ -282,7 +327,7 @@ def test_phase1_feature_pages_render_multilingual_ssr_and_schema(lang, slug):
     assert f"ct=seo_features_{slug}_{lang}" in resp.text
 
 
-@pytest.mark.parametrize("lang", ["en", "zh", "ja", "ko", "hi"])
+@pytest.mark.parametrize("lang", ["en", "zh", "zh-hant", "ja", "ko", "hi"])
 @pytest.mark.parametrize(
     "slug",
     [
@@ -303,7 +348,7 @@ def test_phase1_compare_pages_render_comparison_table_and_schema(lang, slug):
     assert '"@type": "FAQPage"' in resp.text
 
 
-@pytest.mark.parametrize("lang", ["en", "zh", "ja", "ko", "hi"])
+@pytest.mark.parametrize("lang", ["en", "zh", "zh-hant", "ja", "ko", "hi"])
 def test_phase2_tools_hub_and_individual_tools_render_locally(lang):
     hub_path = "/tools/" if lang == "en" else f"/{lang}/tools/"
     redirect_src = "/tools" if lang == "en" else f"/{lang}/tools"
@@ -365,6 +410,7 @@ def test_unified_sitemap_index_and_discover_tiered_sitemaps():
         assert children == {
             "https://lanread.top/sitemap.xml",
             "https://lanread.top/discover/sitemap-guides.xml",
+            "https://lanread.top/discover/sitemap-guides-2.xml",
             "https://lanread.top/discover/sitemap-hubs.xml",
             "https://lanread.top/discover/sitemap-books.xml",
         }
@@ -375,6 +421,13 @@ def test_unified_sitemap_index_and_discover_tiered_sitemaps():
         assert any("book=OL3267304W" in loc and "read=1" in loc for loc in guide_locs)
         assert any("ui=en" in loc and "book=OL3267304W" in loc for loc in guide_locs)
 
+        assert any("ui=zh-Hant" in loc and "read=1" in loc for loc in guide_locs)
+        other_sm = client.get("/discover/sitemap-guides-2.xml")
+        other_locs = [el.text for el in ET.fromstring(other_sm.text).findall("sm:url/sm:loc", ns)]
+        assert any("ui=hi" in loc and "read=1" in loc for loc in other_locs)
+        assert max(len(guide_locs), len(other_locs)) <= 50_000
+        assert set(guide_locs).isdisjoint(other_locs)
+
         hubs_sm = client.get("/discover/sitemap-hubs.xml")
         assert hubs_sm.status_code == 200
         hub_locs = [el.text for el in ET.fromstring(hubs_sm.text).findall("sm:url/sm:loc", ns)]
@@ -383,7 +436,7 @@ def test_unified_sitemap_index_and_discover_tiered_sitemaps():
         books_sm = client.get("/discover/sitemap-books.xml")
         assert books_sm.status_code == 200
         book_locs = [el.text for el in ET.fromstring(books_sm.text).findall("sm:url/sm:loc", ns)]
-        assert 100 <= len(book_locs) <= 4000
+        assert 100 <= len(book_locs) <= 6000
 
 
 def test_discover_book_and_listing_pages_render_full_ssr_seo_signals_and_tiered_robots():

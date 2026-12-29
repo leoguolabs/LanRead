@@ -143,7 +143,7 @@ struct ReleasePrivacyTests {
         #expect(Bundle.main.object(forInfoDictionaryKey: "GADDelayAppMeasurementInit") as? Bool == true)
         let purpose = Bundle.main.object(forInfoDictionaryKey: "NSUserTrackingUsageDescription") as? String
         #expect(purpose?.contains("Google AdMob") == true)
-        for language in ["en", "zh-Hans", "ja", "ko", "hi"] {
+        for language in ["en", "zh-Hans", "zh-Hant", "ja", "ko", "hi"] {
             let localized = Bundle.main.url(forResource: "InfoPlist", withExtension: "strings",
                                             subdirectory: nil, localization: language)
                 .flatMap { try? Data(contentsOf: $0) }

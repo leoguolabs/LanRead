@@ -23,6 +23,7 @@ struct BooklistCopy {
 struct BooklistBibliography: Decodable {
     let summary: String?
     let summaryZh: String?
+    let summaryHant: String?
     let subtitle: String?
     let publisher: String?
     let editionYear: Int?
@@ -31,7 +32,11 @@ struct BooklistBibliography: Decodable {
     let source: URL?
 
     func synopsis(in language: AppLanguage) -> String? {
-        language.resolved() == .zhHans ? summaryZh ?? summary : summary ?? summaryZh
+        switch language.resolved() {
+        case .zhHans: return summaryZh ?? summary
+        case .zhHant: return summaryHant ?? summary ?? summaryZh
+        default: return summary ?? summaryZh
+        }
     }
 }
 

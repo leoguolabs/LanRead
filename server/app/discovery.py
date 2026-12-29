@@ -44,6 +44,7 @@ DIGEST = re.compile(r"[0-9a-f]{64}")
 OG_LOCALES: Dict[str, str] = {
     "en": "en_US",
     "zh-Hans": "zh_CN",
+    "zh-Hant": "zh_TW",
     "ja": "ja_JP",
     "ko": "ko_KR",
     "hi": "hi_IN",
@@ -72,8 +73,8 @@ SEO_COPY: Dict[str, Dict[str, str]] = {
         "desc_book": "{title} by {authors}: recommended by {recommendations:,} Hacker News readers ({mentions:,} mentions). {snippet}",
         "desc_topic": "{topic} books recommended on Hacker News. Browse {count:,} titles with reader comments and guides.",
         "desc_author": "{count} books by {author} discussed on Hacker News, with reader comments and guides.",
-        "desc_view": "{heading} · {count:,} books from {mentions:,} Hacker News discussions, with rankings, reader comments, and guides in 5 languages.",
-        "all_books_intro": "Compiled from {mentions:,} Hacker News discussions covering {count:,} books, with {guides} reading guides in 5 languages.",
+        "desc_view": "{heading} · {count:,} books from {mentions:,} Hacker News discussions, with rankings, reader comments, and guides in 6 languages.",
+        "all_books_intro": "Compiled from {mentions:,} Hacker News discussions covering {count:,} books, with {guides} reading guides in 6 languages.",
     },
     "zh-Hans": {
         "guide_title_suffix": "全书导读、章节概览与 HN 书评",
@@ -100,6 +101,31 @@ SEO_COPY: Dict[str, Dict[str, str]] = {
         "desc_view": "{heading} · 收录 {count:,} 本书、{mentions:,} 次 Hacker News 讨论，按推荐人数、话题和口碑挑书。",
         "all_books_intro": "整理自 {mentions:,} 次 Hacker News 讨论，共收录 {count:,} 本书，其中 {guides} 本已有导读。",
     },
+    "zh-Hant": {
+        "guide_title_suffix": "全書導讀、章節概覽與 HN 書評",
+        "book_title_suffix": "HN 書評與推薦資料",
+        "discussions_heading": "Hacker News 讀者評論摘錄",
+        "related_heading": "常被一起提到的書",
+        "keypoints_heading": "閱讀要點",
+        "guides_heading": "已有導讀的書",
+        "topics_heading": "按主題找書",
+        "cta_heading": "用 LanRead 讀這本書",
+        "cta_body": "在 iPhone 和 iPad 上用 LanRead 離線看這份導讀和 EPUB 原書，支援選取文字翻譯和同步筆記到 Notion。",
+        "cta_app": "去 App Store 下載 LanRead",
+        "faq_q1": "Hacker News 讀者怎麼評價《{title}》？",
+        "faq_a1": "在 Hacker News 討論裡，{authors}的《{title}》一共被提到 {mentions:,} 次，來自 {readers:,} 位讀者，其中 {recommendations:,} 人推薦讀這本書。",
+        "faq_q2": "《{title}》有導讀和章節概覽嗎？",
+        "faq_a2_yes": "有。瀾閱書單提供《{title}》的全書導讀和 {chapters} 章概覽，可以直接在網頁看，也能在 LanRead App 裡離線閱讀。",
+        "faq_a2_no": "這一頁整理了《{title}》的社群評論摘錄、版本資訊和相關書目。如果你有這本書的 EPUB，也可以匯入 LanRead App 產生導讀和章節概覽。",
+        "faq_q3": "和《{title}》常被一起提到的書有哪些？",
+        "faq_a3": "聊到《{title}》的讀者，常會一起提到：{related}。",
+        "desc_guide": "《{title}》（{authors}）全書導讀與 {chapters} 章概覽，有 {recommendations:,} 位 Hacker News 讀者推薦。{snippet}",
+        "desc_book": "《{title}》（{authors}）有 {recommendations:,} 位 Hacker News 讀者推薦，共被提到 {mentions:,} 次。{snippet}",
+        "desc_topic": "Hacker News 讀者討論的「{topic}」書單，收錄 {count:,} 本書，附讀者評論摘錄與導讀。",
+        "desc_author": "{author} 在 Hacker News 被提到的 {count} 本書，可檢視推薦人數、評論摘錄和導讀。",
+        "desc_view": "{heading} · 收錄 {count:,} 本書、{mentions:,} 次 Hacker News 討論，按推薦人數、主題和口碑挑書。",
+        "all_books_intro": "整理自 {mentions:,} 次 Hacker News 討論，共收錄 {count:,} 本書，其中 {guides} 本已有導讀。",
+    },
     "ja": {
         "guide_title_suffix": "要約・章別ガイド・Hacker News 書評",
         "book_title_suffix": "Hacker News 書評・推薦データ",
@@ -122,7 +148,7 @@ SEO_COPY: Dict[str, Dict[str, str]] = {
         "desc_book": "『{title}』（{authors}）の Hacker News 書評・推薦 {recommendations:,} 件（言及 {mentions:,} 回）。{snippet}",
         "desc_topic": "Hacker News で話題の「{topic}」書籍 {count:,} 冊。読者のコメント抜粋と読書ガイドをまとめています。",
         "desc_author": "{author} の Hacker News 言及書籍（{count} 冊）。コメント抜粋と読書ガイドを掲載。",
-        "desc_view": "{heading} · {mentions:,} 件の Hacker News 議論から集めた {count:,} 冊と 5 言語の読書ガイド。",
+        "desc_view": "{heading} · {mentions:,} 件の Hacker News 議論から集めた {count:,} 冊と 6 言語の読書ガイド。",
         "all_books_intro": "{mentions:,} 件の Hacker News 議論から {count:,} 冊を収録し、{guides} 冊の読書ガイドを公開しています。",
     },
     "ko": {
@@ -147,7 +173,7 @@ SEO_COPY: Dict[str, Dict[str, str]] = {
         "desc_book": "『{title}』({authors}) Hacker News 독자 추천 {recommendations:,}건(언급 {mentions:,}회). {snippet}",
         "desc_topic": "Hacker News 독자들이 추천한 '{topic}' 분야 책 {count:,}권과 댓글 발췌, 독서 가이드.",
         "desc_author": "{author}의 Hacker News 언급 도서 {count}권 목록과 독자 리뷰, 가이드.",
-        "desc_view": "{heading} · {mentions:,}건의 Hacker News 토론에서 모은 {count:,}권의 책과 5개 언어 독서 가이드.",
+        "desc_view": "{heading} · {mentions:,}건의 Hacker News 토론에서 모은 {count:,}권의 책과 6개 언어 독서 가이드.",
         "all_books_intro": "{mentions:,}건의 Hacker News 토론에서 {count:,}권을 정리했고, {guides}권의 독서 가이드를 제공합니다.",
     },
     "hi": {
@@ -172,7 +198,7 @@ SEO_COPY: Dict[str, Dict[str, str]] = {
         "desc_book": "{title} ({authors}): {recommendations:,} Hacker News पाठकों की सिफ़ारिश ({mentions:,} बार ज़िक्र)। {snippet}",
         "desc_topic": "Hacker News पाठकों की सुझाई {topic} की {count:,} किताबें, टिप्पणियाँ और पठन गाइड।",
         "desc_author": "{author} की Hacker News पर चर्चित {count} किताबें, पाठक टिप्पणियाँ और गाइड।",
-        "desc_view": "{heading} · {mentions:,} Hacker News चर्चाओं से ली गई {count:,} किताबें और 5 भाषाओं में पठन गाइड।",
+        "desc_view": "{heading} · {mentions:,} Hacker News चर्चाओं से ली गई {count:,} किताबें और 6 भाषाओं में पठन गाइड।",
         "all_books_intro": "{mentions:,} Hacker News चर्चाओं से {count:,} किताबें संकलित हैं, जिनमें {guides} किताबों की पठन गाइड उपलब्ध हैं।",
     },
 }
@@ -300,8 +326,25 @@ def absolute_discover_url(origin: str, interface: str, /, **params) -> str:
     return base + "?" + urlencode({"ui": interface, **clean})
 
 
+def chinese_script(language):
+    parts = (language or "").lower().replace("_", "-").split("-")
+    if parts[0] != "zh":
+        return language
+    if "hans" in parts:
+        return DEFAULT_LANGUAGE
+    if "hant" in parts or any(region in parts for region in ("tw", "hk", "mo")):
+        return "zh-Hant"
+    return DEFAULT_LANGUAGE
+
+
 def book_title(book, interface):
-    return (book.get("zh") if interface == DEFAULT_LANGUAGE else None) or book["title"]
+    key = {"zh-Hans": "zh", "zh-Hant": "zhHant"}.get(interface, "title")
+    return book.get(key) or book["title"]
+
+
+def book_summary(bibliography, interface):
+    key = {"zh-Hans": "summaryZh", "zh-Hant": "summaryHant"}.get(interface, "summary")
+    return bibliography.get(key) or bibliography.get("summary") or bibliography.get("summaryZh")
 
 
 def _guides_manifest() -> Dict[str, Dict[str, str]]:
@@ -359,7 +402,8 @@ def _guide_edition(digest: str) -> dict:
 def edition_for(book_id, requested, interface):
     manifest = _guides_manifest()
     versions = manifest.get(book_id, {})
-    for language in dict.fromkeys([requested, interface, "en", DEFAULT_LANGUAGE, *versions]):
+    fallback = [DEFAULT_LANGUAGE, "en"] if interface == "zh-Hant" else ["en", DEFAULT_LANGUAGE]
+    for language in dict.fromkeys([chinese_script(requested), interface, *fallback, *versions]):
         digest = versions.get(language)
         if isinstance(digest, str) and DIGEST.fullmatch(digest):
             try:
@@ -405,7 +449,8 @@ def book_profile(book, name, interface, copy, bibliography, note=None):
                   f'{escape(artwork["credit"])}</a>')
     jacket = (f'<div class="book-jacket"><div class="card-art" role="img" aria-label="{cover_label}"><span class="type-cover">'
               f'<strong>{escape(name)}</strong><small>{escape(authors)}</small></span>{image}</div>{credit}</div>')
-    subtitle = (book.get("subtitle") if interface == DEFAULT_LANGUAGE else "") or bibliography.get("subtitle")
+    subtitle_key = {"zh-Hans": "subtitle", "zh-Hant": "subtitleHant"}.get(interface)
+    subtitle = book.get(subtitle_key) or bibliography.get("subtitle")
     edition = " · ".join(str(part) for part in (
         bibliography.get("publisher"), bibliography.get("editionYear"),
         copy["pageCount"].format(count=bibliography["pages"]) if bibliography.get("pages") else "",
@@ -417,7 +462,7 @@ def book_profile(book, name, interface, copy, bibliography, note=None):
     original = f'<p class="catalog-title">{escape(book["title"])}</p>' if name != book["title"] else ""
     intro = (f'<header class="book-head">{jacket}<div class="book-identity"><div class="book-titles"><h1>{escape(name)}</h1>{original}'
              f'<p class="book-subtitle">{escape(subtitle or "")}</p></div><dl class="book-facts">{rows}</dl></div></header>')
-    summary = (bibliography.get("summaryZh") if interface == DEFAULT_LANGUAGE else "") or bibliography.get("summary") or bibliography.get("summaryZh")
+    summary = book_summary(bibliography, interface)
     if note:
         intro += (
             f'<section class="synopsis"><h2>{escape(note["heading"])}</h2>'
@@ -482,7 +527,7 @@ def book_page(book, params, interface, copy, books, origin):
     chapter_obj = None
     if "read" in params:
         intro = f'<h1>{escape(name)}</h1><p>{escape(" · ".join(subtitle))}</p>'
-        summary_text = (bibliography.get("summaryZh") if interface == DEFAULT_LANGUAGE else "") or bibliography.get("summary") or bibliography.get("summaryZh") or ""
+        summary_text = book_summary(bibliography, interface) or ""
     else:
         intro, summary_text = book_profile(book, name, interface, copy, bibliography, note)
     intro += f'<p>{escape(counts)}</p>'
@@ -898,6 +943,7 @@ def shell(
     page = localize_markup((ROOT / "index.html").read_text(encoding="utf-8"), copy, official_base)
     page = page.replace('<html lang="zh-Hans">', f'<html lang="{language}">')
     page = page.replace(f'data-official-base="{OFFICIAL_ORIGIN}"', f'data-official-base="{official_base}"')
+    page = page.replace('class="brand" href="./"', f'class="brand" href="{escape(page_link(language), quote=True)}"')
     page = VIEW_LINK.sub(
         lambda m: f'href="{escape(page_link(language, view=m[1]), quote=True)}" data-view="{m[1]}"',
         page,
@@ -998,7 +1044,7 @@ def localized_discover_urls(origin, params):
 def index(request: Request):
     params = request.query_params
     available = locales()
-    interface = params.get("ui")
+    interface = chinese_script(params.get("ui"))
     if interface not in available:
         interface = DEFAULT_LANGUAGE
     copy = available[interface]
@@ -1130,6 +1176,7 @@ def sitemap_index(request: Request) -> Response:
     origin = _site_origin()
     children = (
         f"{origin}/discover/sitemap-guides.xml",
+        f"{origin}/discover/sitemap-guides-2.xml",
         f"{origin}/discover/sitemap-hubs.xml",
         f"{origin}/discover/sitemap-books.xml",
     )
@@ -1149,7 +1196,7 @@ def sitemap_index(request: Request) -> Response:
 _sitemap_lock = Lock()
 
 
-@lru_cache(maxsize=3)
+@lru_cache(maxsize=4)
 def _sitemap_body(build, origin, revision, interval) -> bytes:
     return build(origin).encode("utf-8")
 
@@ -1166,15 +1213,22 @@ def _cached_sitemap(request: Request, build, *sources: str) -> Response:
 
 
 def sitemap_guides(request: Request) -> Response:
-    return _cached_sitemap(request, _guide_xml, "guides.json")
+    build = _other_guide_xml if request.url.path.endswith("-2.xml") else _guide_xml
+    return _cached_sitemap(request, build, "guides.json")
 
 
-def _guide_xml(origin: str) -> str:
-    """High-priority sitemap for all published 5-language reading guides and chapters."""
+def _other_guide_xml(origin: str) -> str:
+    return _guide_xml(origin, second=True)
+
+
+def _guide_xml(origin: str, second: bool = False) -> str:
+    """Split the six editions across two files to stay below 50,000 URLs per sitemap."""
     manifest = _guides_manifest()
     blocks: List[str] = []
     for work, versions in sorted(manifest.items()):
         for lang, digest in sorted(versions.items()):
+            if (lang in {"ja", "ko", "hi"}) != second:
+                continue
             count = published_chapters(digest)
             if lang not in locales() or not count:
                 continue
@@ -1222,7 +1276,7 @@ def _hub_xml(origin: str) -> str:
     for author, count in author_counts.most_common(300):
         if count < 2:
             break
-        for lang in ("en", DEFAULT_LANGUAGE):
+        for lang in ("en", DEFAULT_LANGUAGE, "zh-Hant"):
             urls.append((absolute_discover_url(origin, lang, author=author), "0.65"))
 
     blocks = [
@@ -1265,7 +1319,7 @@ def _book_xml(origin: str) -> str:
     selected_ids = islice((work for work in books if work in indexable_works), TIER1_BOOK_SITEMAP_LIMIT)
     blocks: List[str] = []
     for work in selected_ids:
-        for lang in ("en", DEFAULT_LANGUAGE):
+        for lang in ("en", DEFAULT_LANGUAGE, "zh-Hant"):
             loc = absolute_discover_url(origin, lang, book=work)
             blocks.append(
                 f"  <url>\n    <loc>{escape(loc)}</loc>\n    <priority>0.7</priority>\n  </url>"
@@ -1299,6 +1353,7 @@ site = Starlette(lifespan=weekly_lifespan, middleware=[Middleware(GZipMiddleware
     Route("/data/weekly.json", weekly_snapshot, methods=["GET", "HEAD"]),
     Route("/sitemap.xml", sitemap_index, methods=["GET", "HEAD"]),
     Route("/sitemap-guides.xml", sitemap_guides, methods=["GET", "HEAD"]),
+    Route("/sitemap-guides-2.xml", sitemap_guides, methods=["GET", "HEAD"]),
     Route("/sitemap-hubs.xml", sitemap_hubs, methods=["GET", "HEAD"]),
     Route("/sitemap-books.xml", sitemap_books, methods=["GET", "HEAD"]),
     Route("/", index, methods=["GET", "HEAD"]),

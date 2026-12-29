@@ -198,5 +198,45 @@
         ]
       }
     }
+  },
+  "zh-hant": {
+    "title": "LanRead · 版本紀錄",
+    "description": "LanRead 版本紀錄與版本說明。",
+    "heading": "版本說明",
+    "lead": "在這裡檢視 LanRead App與後端相關的功能更新、修復和行為變化。",
+    "updated": "更新日期：2026-12-08",
+    "sections": {
+      "latest": {
+        "title": "近期專案更新",
+        "items": [
+          "畫線和筆記支援匯出為 Markdown，也可以選好邊框，把摘錄儲存為圖片。",
+          "EPUB 匯入失敗時，App 會用目前介面語言說明原因。",
+          "官方網站的資訊頁面統一了導航和語言切換，跨頁閱讀時會保留所選語言。"
+        ]
+      },
+      "overview": {
+        "title": "釋出紀錄位置",
+        "items": [
+          "已發布的 iPhone 和 iPad 版本說明可在 <a href=\"https://apps.apple.com/us/app/lanread/id6759909721\">App Store</a> 的「版本紀錄」檢視。",
+          "如需檢視精確程式碼差異，請檢視 <a href=\"https://github.com/leoguolabs/LanRead/commits/main\" target=\"_blank\" rel=\"noopener noreferrer\">main 分支提交歷史</a>。"
+        ]
+      },
+      "archive": {
+        "title": "2026 年 2 月",
+        "items": [
+          "落地頁統一為多語言頁尾導航，並使 Support/Changelog 結構一致。",
+          "最佳化 Privacy、Terms 與首頁在中/日/韓文案上的一致性。",
+          "頁尾新增 GitHub 直達入口，便於追蹤 issue 與版本。"
+        ]
+      },
+      "follow": {
+        "title": "如何跟進更新",
+        "items": [
+          "關注倉庫 <a href=\"https://github.com/leoguolabs/LanRead\" target=\"_blank\" rel=\"noopener noreferrer\">leoguolabs/LanRead</a>。",
+          "發現迴歸問題可在 <a href=\"/zh-hant/support.html\">支援頁面</a> 提供重現問題的步驟。",
+          "如涉及法律與資料政策變更，請同時檢視 <a href=\"/zh-hant/terms\">條款</a> 與 <a href=\"/zh-hant/privacy\">隱私</a>。"
+        ]
+      }
+    }
   }
 }

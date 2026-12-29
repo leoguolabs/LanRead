@@ -140,7 +140,7 @@ export function findStars(stars, query, normalized) {
   for (const star of stars) {
     const { book } = star;
     if (!words.every((word) => book.search.includes(word))) continue;
-    if (normalized(book.title) === query || normalized(book.zh) === query) exact.push(star);
+    if (normalized(book.title) === query || normalized(book.zh) === query || normalized(book.zhHant) === query) exact.push(star);
     else partial.push(star);
   }
   return exact.concat(partial);

@@ -55,7 +55,8 @@ def search_index(mtime):
 
 @lru_cache(maxsize=1)
 def _build_search_index(mtime):
-    return {work: normalized(" ".join([book["title"], book.get("zh", ""), *book["authors"],
+    return {work: normalized(" ".join([book["title"], book.get("zh", ""), book.get("zhHant", ""),
+                                       book.get("subtitle", ""), book.get("subtitleHant", ""), *book["authors"],
                                        *book.get("aliases", [])])) for work, book in catalog(mtime).items()}
 
 

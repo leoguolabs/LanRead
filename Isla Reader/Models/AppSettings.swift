@@ -114,6 +114,7 @@ public enum AppLanguage: String, CaseIterable {
     case system = "system"
     case en = "en"
     case zhHans = "zh-Hans"
+    case zhHant = "zh-Hant"
     case ja = "ja"
     case ko = "ko"
     case hi = "hi"
@@ -125,7 +126,9 @@ public enum AppLanguage: String, CaseIterable {
         case .en:
             return "English"
         case .zhHans:
-            return "中文"
+            return "简体中文"
+        case .zhHant:
+            return "繁體中文"
         case .ja:
             return "日本語"
         case .ko:
@@ -141,8 +144,8 @@ public enum AppLanguage: String, CaseIterable {
             return Locale.current
         case .en:
             return Locale(identifier: "en")
-        case .zhHans:
-            return Locale(identifier: "zh-Hans")
+        case .zhHans, .zhHant:
+            return Locale(identifier: rawValue)
         case .ja:
             return Locale(identifier: "ja")
         case .ko:
@@ -182,6 +185,8 @@ public enum AppLanguage: String, CaseIterable {
             return "English"
         case .zhHans:
             return "Simplified Chinese"
+        case .zhHant:
+            return "Traditional Chinese (use natural Taiwanese vocabulary and phrasing)"
         case .ja:
             return "Japanese"
         case .ko:
@@ -201,11 +206,17 @@ public enum AppLanguage: String, CaseIterable {
         ).rawValue
     }
 
+    var isChinese: Bool {
+        let language = resolved()
+        return language == .zhHans || language == .zhHant
+    }
+
     var privacyPolicyURL: URL {
         let language = resolved()
         let prefix = switch language {
         case .system, .en: ""
         case .zhHans: "/zh"
+        case .zhHant: "/zh-hant"
         case .ja, .ko, .hi: "/\(language.rawValue)"
         }
         return URL(string: "https://isla-reader.top\(prefix)/privacy")!
@@ -218,8 +229,12 @@ public enum AppLanguage: String, CaseIterable {
             return .en
         }
 
-        if normalized.hasPrefix("zh") {
-            return .zhHans
+        let subtags = normalized.split(whereSeparator: { $0 == "-" || $0 == "_" })
+        if subtags.first == "zh" {
+            // An explicit script takes precedence over the user's region.
+            if subtags.contains("hans") { return .zhHans }
+            if subtags.contains("hant") { return .zhHant }
+            return ["tw", "hk", "mo"].contains(subtags.dropFirst().first ?? "") ? .zhHant : .zhHans
         }
 
         if normalized.hasPrefix("ja") {

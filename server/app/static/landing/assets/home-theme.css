@@ -46,6 +46,9 @@
 @media (max-width: 560px) {
   .hero .arch-halo { inset-inline-end: 0; }
 }
+@media (max-width: 460px) {
+  header .brand { font-size: 0; gap: 0; }
+}
 @media (max-width: 420px) {
   header .nav { gap: 8px; padding-inline: 12px; }
   header .right { gap: 6px; }

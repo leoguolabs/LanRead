@@ -1,4 +1,4 @@
-"""Check the local guide catalog and optional live sitemap snapshot without crawling every page."""
+"""Check the guide catalog against local sitemaps and optional live XML snapshots."""
 
 import argparse
 import hashlib
@@ -24,15 +24,29 @@ def locations(xml):
     return urls
 
 
-def audit(snapshot):
+def audit(snapshot=None, snapshot_2=None):
+    if snapshot_2 and not snapshot:
+        raise ValueError("--snapshot-2 requires --snapshot")
     origin = discovery._site_origin()
     data = discovery.ROOT / "data"
     catalog = discovery.catalog((data / "books.json").stat().st_mtime_ns)
     manifest = discovery.dataset("guides.json")
-    generated = discovery.sitemap_guides(Request({"type": "http", "method": "GET"})).body
-    urls = locations(generated)
-    if snapshot and set(urls) != set(locations(snapshot.read_bytes())):
-        raise ValueError("Live and locally generated guide URLs differ")
+    shards = {}
+    for name in ("sitemap-guides.xml", "sitemap-guides-2.xml"):
+        request = Request({"type": "http", "method": "GET", "path": f"/discover/{name}", "headers": []})
+        shards[name] = set(locations(discovery.sitemap_guides(request).body))
+    shard_counts = {name: len(urls) for name, urls in shards.items()}
+    urls = set().union(*shards.values())
+    if len(urls) != sum(shard_counts.values()):
+        raise ValueError("Duplicate guide URLs across sitemaps")
+
+    if snapshot:
+        live = set(locations(snapshot.read_bytes()))
+        # A single file may also be a complete sitemap from before the split.
+        if live != shards["sitemap-guides.xml"] and (snapshot_2 or live != urls):
+            raise ValueError("Live and locally generated guide URLs differ in sitemap-guides.xml")
+    if snapshot_2 and set(locations(snapshot_2.read_bytes())) != shards["sitemap-guides-2.xml"]:
+        raise ValueError("Live and locally generated guide URLs differ in sitemap-guides-2.xml")
 
     expected = set()
     titles = Counter()
@@ -74,14 +88,16 @@ def audit(snapshot):
                 titles[lang, f'{chapter["chapterTitle"]} · {name} · {brand}'] += 1
                 descriptions[lang, discovery._trim_text(chapter["aiNarrative"])] += 1
                 counts["chapters"] += 1
-    if expected != set(urls):
+    if expected != urls:
         raise ValueError("Sitemap and published guide inventory differ")
     return {
         "origin": origin,
         "live_snapshot_checked": bool(snapshot),
+        "snapshot_files_checked": sum(bool(path) for path in (snapshot, snapshot_2)),
         "works": len(manifest),
         "urls": len(urls),
-        "remaining_urls_before_split": 50000 - len(urls),
+        "urls_by_sitemap": shard_counts,
+        "remaining_urls_before_split": 50000 - max(shard_counts.values()),
         "extra_identical_titles": counts["chapters"] - len(titles),
         "extra_identical_descriptions": counts["chapters"] - len(descriptions),
         **counts,
@@ -90,5 +106,7 @@ def audit(snapshot):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--snapshot", type=Path, help="Optional uncompressed sitemap-guides.xml")
-    print(json.dumps(audit(parser.parse_args().snapshot), indent=2))
+    parser.add_argument("--snapshot", type=Path, help="Uncompressed sitemap-guides.xml (first shard or legacy sitemap)")
+    parser.add_argument("--snapshot-2", type=Path, help="Also verify the uncompressed sitemap-guides-2.xml")
+    args = parser.parse_args()
+    print(json.dumps(audit(args.snapshot, args.snapshot_2), indent=2))

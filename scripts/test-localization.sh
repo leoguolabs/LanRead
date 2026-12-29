@@ -36,6 +36,14 @@ for folder in sorted(root.glob("*.lproj")):
     assert strings.keys() == english.keys(), f"{folder.name}: Localizable.strings keys differ from English"
     assert all(strings.values()), f"{folder.name}: empty localized value"
 
+traditional = read_strings(root / "zh-Hant.lproj/Localizable.strings")
+for key, value in english.items():
+    assert arguments(traditional[key]) == arguments(value), f"zh-Hant: format arguments differ for {key}"
+for scope in ("book", "chapter"):
+    prompt = traditional[f"ai.summary.{scope}.prompt.language"]
+    assert "繁體中文" in prompt and "臺灣" in prompt
+print(f"已验证 {len(traditional)} 个繁体中文界面键、格式参数和 AI 输出语言。")
+
 hindi = read_strings(root / "hi.lproj/Localizable.strings")
 for key, value in english.items():
     assert arguments(hindi[key]) == arguments(value), f"hi: format arguments differ for {key}"
@@ -62,7 +70,7 @@ echo ""
 echo "3. 切换到中文"
 echo "   - 进入 设置 (Settings)"
 echo "   - 点击 语言 (Language)"
-echo "   - 选择 '中文'"
+echo "   - 选择 '简体中文' 或 '繁體中文'"
 echo ""
 echo "4. 生成 AI 摘要（中文）"
 echo "   - 返回书架，点击刚导入的书籍"

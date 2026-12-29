@@ -95,7 +95,7 @@ def test_a7s_head_tags_injected_once_across_site_and_discover_without_leaking_se
             assert 'src="https://a7s.ai/js/a7s-privacy.js"' in resp.text
             assert "a7s_sk_super_secret_do_not_leak" not in resp.text
 
-        for prefix in ("", "/zh", "/ja", "/ko", "/hi"):
+        for prefix in ("", "/zh", "/zh-hant", "/ja", "/ko", "/hi"):
             privacy = client.get(f"{prefix}/privacy")
             assert privacy.status_code == 200
             assert "a7s.ai/" not in privacy.text and "seo-beacon.js" not in privacy.text
@@ -351,7 +351,7 @@ def test_client_scripts_wire_a7s_events_and_cache_versions_match():
     assert 'window.a7s("tool_complete"' in epub_local
     assert 'window.a7s("appstore_click"' in shelf_js
     assert "window.a7s(target, props)" in shelf_js
-    shelf_script = "./shelf.js?v=32"
+    shelf_script = "./shelf.js?v=33"
     assert f'src="{shelf_script}"' in discover_html
     assert f'"{shelf_script}"' in discover_sw
 

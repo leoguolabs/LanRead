@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
 from build_book_map import build_map
+from traditional_chinese import localize_book
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT.parent / "server/app/static/discover"
@@ -51,7 +52,7 @@ def subscription_files(site, base, catalog, date):
         locations.append(url(ui=language))
         locations.extend(url(ui=language, view=view) for view in lists)
 
-    # Tier-1 static sitemap fallback: published guides (all 5 langs) + top 2,000 high-signal books (en + zh-Hans)
+    # Tier-1 static sitemap fallback: published guides (all languages) + top 2,000 high-signal books (en + both Chinese scripts)
     guides_file = site / "data/guides.json"
     published_guides = json.loads(guides_file.read_bytes()) if guides_file.is_file() else {}
     for work, versions in sorted(published_guides.items()):
@@ -67,12 +68,14 @@ def subscription_files(site, base, catalog, date):
         if tier1_added < 2000 and (b.get("recommendations", 0) >= 10 or b.get("mentions", 0) >= 5):
             locations.append(url(ui="en", book=b["id"]))
             locations.append(url(ui="zh-Hans", book=b["id"]))
+            locations.append(url(ui="zh-Hant", book=b["id"]))
             tier1_added += 1
 
     for a in sorted(counts, key=counts.get, reverse=True)[:300]:
         if counts[a] >= 2:
             locations.append(url(ui="en", author=a))
             locations.append(url(ui="zh-Hans", author=a))
+            locations.append(url(ui="zh-Hant", author=a))
 
     for location in locations:
         entry = ET.SubElement(urls, "url")
@@ -94,7 +97,8 @@ def subscription_files(site, base, catalog, date):
             ET.SubElement(channel, tag).text = value
         for book in rising:
             item = ET.SubElement(channel, "item")
-            title = (book.get("zh") if language == "zh-Hans" else None) or book["title"]
+            title_key = {"zh-Hans": "zh", "zh-Hant": "zhHant"}.get(language, "title")
+            title = book.get(title_key) or book["title"]
             counts = copy["recommendationCounts"].format(recommended=book["recommendations"], readers=book["readers"])
             href = url(ui=language, book=book["id"])
             # Keep the historical RSS identity so existing subscribers do not see duplicate items.
@@ -148,6 +152,7 @@ def main():
         aliases = b.get("k", []) + pinyin.get(b["id"], [])
         if aliases:
             row["aliases"] = aliases
+        localize_book(row)
         catalog.append(row)
     catalog.sort(key=lambda b: (-b["recommendations"], -b["readers"], b["id"]))
     out = args.output

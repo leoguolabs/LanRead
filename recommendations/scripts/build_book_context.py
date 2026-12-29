@@ -10,6 +10,7 @@ import time
 
 import httpx
 
+from traditional_chinese import localize_bibliography
 from build_catalog import ROOT, SITE, SOURCE, write_json
 
 
@@ -41,6 +42,7 @@ def publish_context(books, cache, data):
         for field in ("summary", "summaryZh"):
             if field in bibliography:
                 bibliography[field] = summary_text(bibliography[field])
+        localize_bibliography(bibliography, book.get("topics", ()))
         if "isbn" in bibliography:
             isbn = re.sub(r"[-\s]", "", bibliography.pop("isbn")).upper()
             if valid_isbn(isbn):

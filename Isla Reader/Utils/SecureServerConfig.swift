@@ -18,11 +18,11 @@ enum SecureServerConfigError: LocalizedError {
         switch self {
         case .missing(let keys):
             let joined = keys.joined(separator: ", ")
-            return "安全服务器配置缺失：\(joined)"
+            return String(format: NSLocalizedString("server.config.missing_format", comment: ""), joined)
         case .invalidURL:
-            return "安全服务器地址无效"
+            return NSLocalizedString("server.config.invalid_url", comment: "")
         case .insecureURL:
-            return "安全服务器必须使用 HTTPS"
+            return NSLocalizedString("server.config.requires_https", comment: "")
         }
     }
 }

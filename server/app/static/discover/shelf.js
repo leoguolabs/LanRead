@@ -6,7 +6,7 @@ import {
   rate,
   searchable,
   selectBooks,
-} from "./collections.js?v=8";
+} from "./collections.js?v=9";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGES,
@@ -14,7 +14,7 @@ import {
   interfaceLanguage,
   message,
   resourceName,
-} from "./i18n.js";
+} from "./i18n.js?v=2";
 
 // Keep the server's page-specific metadata through initial localization and back navigation.
 const initialSearch = location.search;
@@ -40,7 +40,7 @@ const esc = (v) =>
       ],
   );
 const t = (key, values) => esc(msg(key, values));
-const title = (b) => (locale === DEFAULT_LANGUAGE && b.zh) || b.title;
+const title = (b) => (locale === "zh-Hant" && b.zhHant) || (locale === DEFAULT_LANGUAGE && b.zh) || b.title;
 const activePeriod = () => query().get("view") === "annual" ? "annual" : "quarterly";
 const recommendationCounts = (b) => b.periodCount
   ? msg(activePeriod() + "Count", { count: fmt(b.periodCount) })
@@ -130,7 +130,7 @@ function updateLanguageLinks() {
 }
 
 async function setLanguage(requested, ticket) {
-  const preferred = interfaceLanguage(requested, readLocal("language", ""));
+  const preferred = interfaceLanguage(requested, readLocal("language", ""), navigator.language);
   if (locale === preferred && translations) return;
   let language = preferred;
   const load = (code) => json("./locales/" + code + ".json");
@@ -717,7 +717,7 @@ function bookSynopsis(b, bibliography, note) {
       <p>${esc(note.summary)}</p><p>${esc(note.note)}</p>
       <a class="source-note" href="${esc(note.url)}">${esc(note.source)} ↗</a></section>`;
   }
-  const chinese = locale === DEFAULT_LANGUAGE && bibliography.summaryZh;
+  const chinese = locale === "zh-Hant" ? bibliography.summaryHant : locale === DEFAULT_LANGUAGE && bibliography.summaryZh;
   const summary = chinese || bibliography.summary || bibliography.summaryZh;
   if (!summary) return "";
   const limit = chinese || !bibliography.summary ? 220 : 520;
@@ -774,7 +774,7 @@ async function bookDetail(b, p, note, rankingRows) {
   const stats = { first: b.first, last: b.last, readers: fmt(b.readers), rate: fmt(Math.round(rate(b) * 100)), critics: fmt(b.critics) };
   const shard = await json("./data/context/" + partition(b.id) + ".json").catch(() => null);
   const bibliography = shard?.[b.id]?.bibliography || {};
-  const subtitle = (locale === DEFAULT_LANGUAGE && b.subtitle) || bibliography.subtitle;
+  const subtitle = (locale === "zh-Hant" && b.subtitleHant) || (locale === DEFAULT_LANGUAGE && b.subtitle) || bibliography.subtitle;
   return `<article class="detail">${heading(msg("details"))}
     <header class="book-head"><div class="book-jacket">${bookCover(b, true)}${coverCredit(b, "book-cover-credit")}</div>
     <div class="book-identity"><div class="book-titles"><h1>${esc(title(b))}</h1>
@@ -1038,7 +1038,7 @@ function mapPanel(star) {
 }
 
 async function mapView(p) {
-  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=3")]);
+  const [data, { mountMap }] = await Promise.all([json("./data/map.json"), import("./book-map.js?v=4")]);
   const groups = Object.keys(mapGroups);
   function mapStar([id, x, y, minZoom]) {
     const book = catalog.byID.get(id);

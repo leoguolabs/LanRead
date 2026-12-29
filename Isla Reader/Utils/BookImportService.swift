@@ -83,7 +83,7 @@ final class BookImportService: ObservableObject {
             await updateProgress(0.6)
             guard let booksDirectory = BookFileLocator.booksDirectory() else {
                 DebugLogger.error("BookImportService: 无法解析书籍目录")
-                throw BookImportError.saveError("无法创建书籍目录")
+                throw BookImportError.saveError(NSLocalizedString("library.import.error.directory", comment: ""))
             }
             DebugLogger.info("BookImportService: 书籍目录: \(booksDirectory.path)")
             try FileManager.default.createDirectory(at: booksDirectory, withIntermediateDirectories: true)

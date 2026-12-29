@@ -72,10 +72,17 @@ test("all interface languages translate the same controls, topics and placeholde
 
 test("explicit interface and edition preferences take precedence independently", () => {
   assert.equal(interfaceLanguage("ja", "hi"), "ja");
+  assert.equal(interfaceLanguage("zh-Hans-TW", "zh-Hant"), "zh-Hans");
+  assert.equal(interfaceLanguage("zh-Hant", "zh-Hans"), "zh-Hant");
+  assert.equal(interfaceLanguage(null, null, "zh_HK"), "zh-Hant");
+  assert.equal(interfaceLanguage(null, "zh-Hans", "zh-TW"), "zh-Hans");
   assert.equal(interfaceLanguage("unknown", "ko"), "ko");
   assert.equal(interfaceLanguage(null, null), "zh-Hans");
   const editions = catalog.guides.OL3267304W;
   assert.equal(chooseGuideLanguage(editions, null, "hi"), "hi");
+  assert.equal(chooseGuideLanguage(editions, null, "zh-Hant"), "zh-Hant");
+  assert.equal(chooseGuideLanguage(editions, "zh-Hans", "zh-Hant"), "zh-Hans");
+  assert.equal(chooseGuideLanguage(editions, "zh-TW", "en"), "zh-Hant");
   assert.equal(chooseGuideLanguage(editions, "ja", "en"), "ja");
   assert.equal(chooseGuideLanguage({en: editions.en}, null, "ja"), "en");
 });

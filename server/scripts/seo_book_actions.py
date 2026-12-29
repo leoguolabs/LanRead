@@ -50,7 +50,7 @@ def summarize(stream, start, end):
             continue
         domain, source = match.groups()
         language = event.get("lang")
-        if language not in ("en", "zh-Hans", "ja", "ko", "hi"):
+        if language not in ("en", "zh-Hans", "zh-Hant", "ja", "ko", "hi"):
             language = "unknown"
         totals[day, domain, source, language, book[1] if book else "", action] += 1
     print(f"Excluded {excluded} test events and {malformed} malformed lines", file=sys.stderr)

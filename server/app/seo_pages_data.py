@@ -39,6 +39,29 @@ SEO_NAV_LABELS: Dict[str, Dict[str, str]] = {
         "lanread_col": "LanRead 澜悦",
         "try_tools": "使用免费在线 EPUB 工具",
     },
+    "zh-hant": {
+        "home": "首頁",
+        "features": "核心功能",
+        "compare": "產品比較",
+        "tools": "免費工具",
+        "changelog": "版本紀錄",
+        "support": "使用說明",
+        "privacy": "隱私權",
+        "terms": "條款",
+        "download": "下載 App",
+        "download_full": "在 App Store 免費下載",
+        "github": "GitHub",
+        "related": "延伸閱讀與工具",
+        "faq": "常見問題",
+        "feature_col": "核心能力",
+        "lanread_col": "LanRead 瀾閱",
+        "try_tools": "使用免費線上 EPUB 工具",
+        "language": "介面語言",
+        "primary": "主要導覽",
+        "menu": "選單",
+        "breadcrumb": "目前位置",
+        "versus": "與",
+    },
     "ja": {
         "home": "ホーム",
         "features": "機能",
@@ -168,6 +191,28 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
                 {"q": "略读模式适合英文原版书或技术书吗？", "a": "非常适合。AI 摘要与略读输出支持多语言界面感知，能快速提炼外文长章节的核心结构与关键概念。"},
             ],
         },
+        "zh-hant": {
+            "title": "iOS AI EPUB 書籍摘要與章節略讀模式 — LanRead 瀾閱",
+            "description": "在 iPhone 或 iPad 上用 AI 導讀掌握全書大意，逐章查看重點、關鍵句和閱讀提問。選好想讀的章節，點一下就能回到原文。",
+            "kicker": "AI 伴讀與略讀模式",
+            "heading": "用 AI 摘要和略讀模式，<em>先掌握全書脈絡</em>。",
+            "lead": "翻開一本厚書，先看看作者想回答什麼問題。你可以逐章瀏覽重點和關鍵句，遇到想細讀的段落，點一下就能回到原文。",
+            "highlights": [
+                {"tag": "AI 全書摘要", "title": "閱讀前先看全書大意", "body": "AI 撰寫導讀時，你可以先讀已完成的段落。摘要會存到裝置上，下次開啟就能接著看。"},
+                {"tag": "逐章略讀模式", "title": "逐章查看重點、關鍵句和關鍵字", "body": "每一章都有幾個閱讀提問。先看看哪個問題引起你的興趣，再決定從哪裡讀起。"},
+                {"tag": "直達正文", "title": "從略讀卡片回到原文", "body": "看到值得細讀的論點，點一下就能開啟對應章節，畫下重點或寫註解。"},
+            ],
+            "workflow": [
+                {"step": "01", "title": "匯入 EPUB", "body": "從 iPhone 或 iPad 的「檔案」App 選書。瀾閱會辨識重複的檔案，並將書籍存到裝置上。"},
+                {"step": "02", "title": "閱讀 AI 導讀", "body": "開啟書籍，先看看全書在談什麼。瀾閱會自動儲存摘要。"},
+                {"step": "03", "title": "開啟略讀模式", "body": "逐章瀏覽重點、關鍵句、關鍵字和問題，挑選想細讀的章節。"},
+                {"step": "04", "title": "回到原文做筆記", "body": "開啟章節，畫下喜歡的句子、寫註解。連結 Notion 後，筆記也能自動同步。"},
+            ],
+            "faqs": [
+                {"q": "離線時也能看 AI 摘要嗎？", "a": "可以。已儲存的摘要可離線閱讀。若你允許分享 AI 所需的資料，瀾閱可能會在連上網路後於背景更新摘要。"},
+                {"q": "略讀模式適合英文原版書或技術書嗎？", "a": "可以。摘要和章節重點會依照你選擇的介面語言顯示。讀外文書時，可以先看繁體中文導讀，再對照原文。"},
+            ],
+        },
         "ja": {
             "title": "iPhone・iPad 向け AI EPUB 要約＆章別流し読みモード — LanRead",
             "description": "1ページ目の前に AI 読書ガイドを生成し、章ごとの構造ポイント・重要文・キーワードを把握して本文へ直接ジャンプできる iOS EPUB リーダー。",
@@ -280,6 +325,28 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
                 {"q": "离线划线后会不会同步失败或丢失？", "a": "不会。所有变更先保存在本地并进入带重试/退避机制的同步队列，恢复网络后自动完成同步。"},
             ],
         },
+        "zh-hant": {
+            "title": "EPUB 畫線與讀書筆記自動同步至 Notion 資料庫 — LanRead 瀾閱",
+            "description": "在 iPhone 或 iPad 上連結 Notion，選好頁面，瀾閱就會建立資料庫。離線時新增的畫線和筆記，會在恢復連線後同步。",
+            "kicker": "Notion 自動同步",
+            "heading": "把 EPUB 裡的畫線和筆記<em>同步到 Notion</em>。",
+            "lead": "在瀾閱連結 Notion，選好存放筆記的頁面。下次在書裡畫重點、寫註解，或把 AI 的解說存進筆記，瀾閱就會自動同步。",
+            "highlights": [
+                {"tag": "一次授權", "title": "挑一個頁面存放筆記", "body": "透過 Notion 授權後，選擇一個上層頁面。瀾閱會在該頁面下建立書籍和筆記資料庫。"},
+                {"tag": "離線閱讀", "title": "恢復連線後接著同步", "body": "在飛機或捷運上畫了重點，瀾閱會先把變更存在裝置上，連上網路後再試著同步。"},
+                {"tag": "AI 筆記", "title": "把譯文或解釋留在原句旁", "body": "將 AI 的回答加入畫線註解，日後在 Notion 搜尋時，就能一起看到原文和當時的筆記。"},
+            ],
+            "workflow": [
+                {"step": "01", "title": "連結 Notion", "body": "在瀾閱的「設定」中連結 Notion，選擇要授權的工作區和頁面。"},
+                {"step": "02", "title": "選擇上層頁面", "body": "指定要存放閱讀筆記的頁面，讓瀾閱建立資料庫。"},
+                {"step": "03", "title": "畫重點、做筆記", "body": "選取文字後可以畫線、合併多段畫線，也可以將 AI 的回答加入筆記。"},
+                {"step": "04", "title": "自動同步", "body": "瀾閱會在背景同步新增或修改的筆記。離線時，變更會先保留在裝置上。"},
+            ],
+            "faqs": [
+                {"q": "把 EPUB 筆記同步至 Notion 需要額外購買 Readwise 嗎？", "a": "不需要。瀾閱可直接連結 Notion，同步畫線和筆記。"},
+                {"q": "離線時新增的畫線何時會同步？", "a": "變更會先儲存在裝置上。恢復網路連線後，瀾閱會自動重試。"},
+            ],
+        },
         "ja": {
             "title": "EPUB ハイライト・読書メモを Notion へ自動同期 — LanRead",
             "description": "Notion OAuth で一度連携するだけで、iPhone・iPad の EPUB ハイライトやメモ、AI 解説をオフライン耐性のあるキューで Notion データベースへ自動同期。",
@@ -366,7 +433,7 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
                 {"step": "04", "title": "Insert into highlight note", "body": "Save the best explanations into your highlight notes with a single tap."},
             ],
             "faqs": [
-                {"q": "Does inline translation work for Hindi and other languages?", "a": "Yes. LanRead supports localized UI in English, Simplified Chinese, Japanese, Korean, and Hindi. Choose the target language for inline translation in Settings."},
+                {"q": "Does inline translation work for Hindi and other languages?", "a": "Yes. LanRead supports localized UI in English, Simplified Chinese, Traditional Chinese, Japanese, Korean, and Hindi. Choose the target language for inline translation in Settings."},
                 {"q": "Can I save AI translations directly into my book notes?", "a": "Yes. Every inline AI output can be inserted straight into the attached highlight note with one tap."},
             ],
         },
@@ -388,8 +455,30 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
                 {"step": "04", "title": "一键插入批注", "body": "觉得有帮助的解答直接写入笔记，随时回看或同步至 Notion。"},
             ],
             "faqs": [
-                {"q": "支持哪些语言的原版书阅读？", "a": "支持英文、中文、日文、韩文和印地语等多种语言的 EPUB 电子书。可在设置中选择划词翻译的目标语言。"},
+                {"q": "支持哪些语言的原版书阅读？", "a": "支持英文、简体中文、繁体中文、日文、韩文和印地语等多种语言的 EPUB 电子书。可在设置中选择划词翻译的目标语言。"},
                 {"q": "划词 AI 的结果可以保存下来吗？", "a": "可以。任何翻译、解释或问答结果都支持一键插入到对应高亮的笔记中。"},
+            ],
+        },
+        "zh-hant": {
+            "title": "外文原版書 EPUB 選取文字 AI 翻譯與語境解釋 — LanRead 瀾閱",
+            "description": "用 iPhone 或 iPad 閱讀英文、日文或韓文 EPUB，選取文字即可翻譯、查詢專有名詞或提問。你也可以把回答存進筆記，同步到 Notion。",
+            "kicker": "外文原版書伴讀",
+            "heading": "讀外文書，<em>留在書頁上</em>就能查。",
+            "lead": "在 EPUB 裡選取一句話，請 AI 依上下文翻譯。碰到陌生的典故，可以接著提問，把解釋存進筆記。",
+            "highlights": [
+                {"tag": "翻譯", "title": "看懂這個字在這裡的意思", "body": "遇到俚語、比喻或長句時，選取整句，讓 AI 依照前後文翻譯。"},
+                {"tag": "解釋與提問", "title": "留在書頁上查典故和術語", "body": "選好文字，點「解釋」或「提問」。如果還有疑問，可以接著問。"},
+                {"tag": "存入筆記", "title": "下次讀到這裡，還能看到解答", "body": "把譯文或回答加入畫線註解。已連結 Notion 的讀者還可以同步這則筆記。"},
+            ],
+            "workflow": [
+                {"step": "01", "title": "選取一句話", "body": "長按想查的句子或術語，也可以選擇先前的畫線。"},
+                {"step": "02", "title": "選擇翻譯、解釋或提問", "body": "從書頁下方選擇需要的 AI 功能。"},
+                {"step": "03", "title": "對照原文", "body": "看看譯文和解釋，對照前後文讀一遍。"},
+                {"step": "04", "title": "加入註解", "body": "將有幫助的回答存進筆記，方便日後複習或同步到 Notion。"},
+            ],
+            "faqs": [
+                {"q": "支援哪些語言的原版書閱讀？", "a": "支援英文、簡體中文、繁體中文、日文、韓文和印地語等多種語言的 EPUB 電子書。可在設定中指定翻譯所選文字時要使用的語言。"},
+                {"q": "可以儲存 AI 的回答嗎？", "a": "可以。翻譯、解釋和問答的結果都能加入對應的畫線註解。"},
             ],
         },
         "ja": {
@@ -454,7 +543,7 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
                 {"step": "04", "title": "हाइलाइट के नोट में जोड़ें", "body": "पसंदीदा व्याख्या एक टैप में हाइलाइट के नोट में सहेजें।"},
             ],
             "faqs": [
-                {"q": "क्या मैं हिन्दी सहित दूसरी भाषाओं की किताबों का अनुवाद कर सकता हूँ?", "a": "हाँ। LanRead का इंटरफ़ेस हिन्दी, अंग्रेज़ी, सरल चीनी, जापानी और कोरियाई में उपलब्ध है। चुने हुए अंश के अनुवाद की भाषा सेटिंग्स में चुनें।"},
+                {"q": "क्या मैं हिन्दी सहित दूसरी भाषाओं की किताबों का अनुवाद कर सकता हूँ?", "a": "हाँ। LanRead का इंटरफ़ेस हिन्दी, अंग्रेज़ी, सरल चीनी, पारंपरिक चीनी, जापानी और कोरियाई में उपलब्ध है। चुने हुए अंश के अनुवाद की भाषा सेटिंग्स में चुनें।"},
                 {"q": "क्या मैं AI का अनुवाद सीधे किताब के नोट में सहेज सकता हूँ?", "a": "हाँ। किसी भी AI जवाब को एक टैप में संबंधित हाइलाइट के नोट में जोड़ सकते हैं।"},
             ],
         },
@@ -502,6 +591,28 @@ FEATURE_PAGES: Dict[str, Dict[str, dict]] = {
             "faqs": [
                 {"q": "使用 LanRead 必须注册账号吗？", "a": "完全不需要。下载后即可直接导入本地 EPUB 开始阅读。"},
                 {"q": "如果以后想迁移数据怎么办？", "a": "可以导出包含高亮、笔记和阅读进度的 JSON 文件。请妥善保管导出的文件。"},
+            ],
+        },
+        "zh-hant": {
+            "title": "重視隱私權的開放原始碼 EPUB 閱讀器，書籍留在裝置上 — LanRead 瀾閱",
+            "description": "匯入的 EPUB 可以離線閱讀。載入書單、封面和導讀，以及檢查更新時需要聯網。從 iOS 版 1.1.0 起，瀾閱預設透過廣告支援免費使用並提供 ATT 與地區隱私權選項，AI 文字分享、Notion 同步和使用統計均為可選項。",
+            "kicker": "隱私權與資料管理",
+            "heading": "把 EPUB <em>留在自己的裝置上</em>。",
+            "lead": "不用註冊帳號就能閱讀匯入的 EPUB。自 iOS 版 1.1.0 起，瀾閱會在裝置上搜尋，不會儲存搜尋詞。",
+            "highlights": [
+                {"tag": "書庫", "title": "離線閱讀", "body": "匯入的 EPUB 檔案儲存在本機。允許 AI 資料共享後，App 會按功能需要向服務商傳送書籍資訊、文字和問題。連線 Notion 後，書籍資訊、閱讀進度、畫線和筆記可同步至你選擇的工作區。"},
+                {"tag": "需要網路的功能", "title": "什麼時候需要連上網路？", "body": "查看 AI 服務商資訊、檢查更新、載入書單、封面和導讀時都需要網路連線。廣告和使用統計也會用到網路。"},
+                {"tag": "隱私權選項", "title": "分別管理各項權限", "body": "自 iOS 版 1.1.0 起，瀾閱透過廣告維持免費服務，並提供 App 追蹤透明度（ATT）與地區隱私權選項。使用統計預設關閉，你可以在「設定」中開啟。"},
+            ],
+            "workflow": [
+                {"step": "01", "title": "管理自己的 EPUB", "body": "從「檔案」App 匯入沒有 DRM 保護的 EPUB，書籍會存放在裝置上。"},
+                {"step": "02", "title": "離線閱讀", "body": "沒有網路時，仍然可以調整排版、查看目錄、新增書籤、畫線和查看閱讀統計。"},
+                {"step": "03", "title": "選擇與 AI 或 Notion 共享的內容", "body": "連結 Notion 後，先前等待同步的變更可能會自動同步。你可以在「設定」中中斷連線。"},
+                {"step": "04", "title": "匯出或清除資料", "body": "你可以將閱讀資料匯出成 JSON 檔，也可以清除裝置上的資料。清除本機資料不會刪除 Notion 裡的副本，也無法撤回已傳送給其他服務的請求。"},
+            ],
+            "faqs": [
+                {"q": "使用 LanRead 必須註冊帳號嗎？", "a": "完全不需要。下載後即可直接匯入本機 EPUB 開始閱讀。"},
+                {"q": "如果以後想遷移資料怎麼辦？", "a": "可以匯出包含畫線、筆記和閱讀進度的 JSON 檔案。請妥善保管匯出的檔案。"},
             ],
         },
         "ja": {
@@ -626,6 +737,32 @@ COMPARE_PAGES: Dict[str, Dict[str, dict]] = {
             "faqs": [
                 {"q": "什么情况下选 LanRead 比 Readwise Reader 更合适？", "a": "如果你主要在 iPhone/iPad 读 EPUB 电子书、看重本地隐私、希望直接同步 Notion 且不想承担高额月费订阅，选 LanRead 最合适。"},
                 {"q": "什么情况下选 Readwise Reader？", "a": "如果你需要把 RSS、Newsletter、推特长文、YouTube 字幕和网页全部汇总到一个跨桌面端云收件箱中，Readwise Reader 更匹配。"},
+            ],
+        },
+        "zh-hant": {
+            "title": "LanRead 與 Readwise Reader 比較｜EPUB 閱讀、AI 導讀與 Notion 同步",
+            "description": "比較兩款 App 的訂閱方式、書庫儲存位置、AI 導讀、Notion 同步和 iOS 閱讀功能。",
+            "kicker": "產品比較",
+            "competitor": "Readwise Reader",
+            "heading": "LanRead 與 <em>Readwise Reader</em> 怎麼選？",
+            "lead": "想把文章和電子書集中起來稍後再讀，可以看看 Readwise Reader。若你常在 iPhone 或 iPad 上讀 EPUB，想先看導讀、略讀章節，再把筆記同步到 Notion，這裡整理了兩款 App 的差異。",
+            "rows": [
+                ("費用", "可在 App Store 免費下載，無須按月訂閱", "試用期結束後須付費訂閱"),
+                ("適合的閱讀內容", "在 iPhone、iPad 上閱讀 EPUB", "將 RSS、電子報、網頁和 PDF 集中管理"),
+                ("書庫位置", "書籍儲存在裝置上", "書庫儲存在雲端帳號中"),
+                ("AI 導讀與略讀", "AI 全書摘要和逐章略讀", "Ghostreader AI（需付費訂閱）"),
+                ("Notion 同步", "直接連結 Notion，恢復連線後自動重試", "透過 Readwise 外掛同步"),
+                ("鎖定畫面即時動態", "在動態島和鎖定畫面查看閱讀進度", "主要功能未列出鎖定畫面閱讀目標"),
+                ("原始碼", "iOS 和 Android 原始碼公開，採用 MIT 授權條款", "未公開原始碼"),
+            ],
+            "highlights": [
+                {"tag": "Notion 同步", "title": "直接同步閱讀筆記", "body": "在瀾閱裡連結 Notion，就能同步畫線與筆記，無須另外訂閱同步服務。"},
+                {"tag": "書頁排版", "title": "專心讀完手邊這本書", "body": "依照自己的習慣調整字型、行距和主題，下次開啟書籍時，從上回停下的地方接著讀。"},
+                {"tag": "本機書庫", "title": "匯出閱讀紀錄", "body": "匯入的 EPUB 可以離線閱讀。你也能將畫線、筆記和進度匯出成 JSON 檔。"},
+            ],
+            "faqs": [
+                {"q": "什麼時候適合用瀾閱？", "a": "如果你主要在 iPhone 或 iPad 上讀 EPUB，想把書留在裝置上，並直接將畫線和筆記同步到 Notion，可以選擇瀾閱。"},
+                {"q": "什麼時候適合用 Readwise Reader？", "a": "如果你想在不同裝置上集中閱讀 RSS、電子報、網頁和 YouTube 字幕，可以考慮 Readwise Reader。"},
             ],
         },
         "ja": {
@@ -756,6 +893,31 @@ COMPARE_PAGES: Dict[str, Dict[str, dict]] = {
                 {"q": "LanRead 也会把书存在本地吗？", "a": "是的，书库、高亮与进度全部本地保存在设备中。"},
             ],
         },
+        "zh-hant": {
+            "title": "LanRead 與 Apple Books 比較｜在 iPhone 和 iPad 上讀 EPUB",
+            "description": "比較兩款 App 閱讀 EPUB 時的摘要、略讀、翻譯、Notion 同步、摘錄卡片和閱讀統計功能。",
+            "kicker": "產品比較",
+            "competitor": "Apple Books",
+            "heading": "用 <em>Apple Books</em> 還是 LanRead 讀 EPUB？",
+            "lead": "兩款 App 都能在 iPhone 和 iPad 上讀 EPUB。這裡比較 AI 導讀、合併畫線、閱讀統計和 Notion 同步，方便你依照做筆記的習慣選擇。",
+            "rows": [
+                ("AI 全書摘要與略讀", "AI 全書摘要和逐章略讀", "不支援"),
+                ("選取文字翻譯與解釋", "結合語境的 AI 翻譯、概念解釋與提問", "僅基礎系統字典與單句翻譯"),
+                ("Notion 筆記同步", "內建 OAuth 自動同步至 Notion 資料庫", "不支援（只能手動逐一複製）"),
+                ("摘錄卡片", "合併多段畫線，製作分享卡片", "不支援"),
+                ("閱讀統計與動態島", "按週、月、年查看統計，鎖定畫面可顯示即時進度", "每日閱讀時間目標"),
+                ("資料匯出", "以 JSON 格式匯出閱讀資料", "批次匯出筆記的選項較少"),
+            ],
+            "highlights": [
+                {"tag": "閱讀進度", "title": "在鎖定畫面上看今天讀了多久", "body": "開啟即時動態，隨時查看今天的閱讀時間和目標進度。"},
+                {"tag": "畫線和筆記", "title": "收藏喜歡的句子", "body": "將畫線同步到 Notion，也可以把幾段摘錄做成一張卡片，分享給朋友。"},
+                {"tag": "外文閱讀", "title": "先看章節重點，再讀原文", "body": "讀到難懂的段落時，選取文字就能請 AI 依照前後文翻譯或解釋。"},
+            ],
+            "faqs": [
+                {"q": "原本在 Apple Books 裡讀的無 DRM EPUB 能匯入 LanRead 嗎？", "a": "可以。只要有未受 DRM 保護的 EPUB 檔，就能從「檔案」App 匯入。瀾閱會自動辨識重複的書。"},
+                {"q": "LanRead 也會把書存在本機嗎？", "a": "會。匯入的書籍、畫線和閱讀進度都會存在裝置上。"},
+            ],
+        },
         "ja": {
             "title": "LanRead vs Apple Books 比較 — AI・Notion 対応の iOS EPUB リーダー",
             "description": "Apple Books から LanRead に乗り換える理由を徹底比較：AI 読書ガイド、章別流し読み、文脈翻訳、Notion 自動同期、シェアカード、読書統計。",
@@ -881,6 +1043,31 @@ COMPARE_PAGES: Dict[str, Dict[str, dict]] = {
             "faqs": [
                 {"q": "LanRead 像 BookFusion 免费版那样限制导入 10 本书吗？", "a": "不会。LanRead 采用本地优先存储，不限制你的本地 EPUB 导入数量。"},
                 {"q": "什么时候更适合选 BookFusion？", "a": "如果你重度依赖 Calibre 插件并在网页端、iOS、Android 之间做云端书籍同步，BookFusion 很不错。"},
+            ],
+        },
+        "zh-hant": {
+            "title": "LanRead 與 BookFusion 比較｜書庫、AI 導讀和 Notion 同步",
+            "description": "比較兩款 App 的書籍儲存方式、免費版限制、AI 摘要、章節略讀和 Notion 同步。",
+            "kicker": "產品比較",
+            "competitor": "BookFusion",
+            "heading": "LanRead 與 <em>BookFusion</em> 的書庫和筆記功能",
+            "lead": "BookFusion 能跨平台同步書庫，也能搭配 Calibre 使用。瀾閱則讓你直接在 iPhone 或 iPad 匯入 EPUB、查看 AI 導讀和略讀章節，再將筆記同步至 Notion。",
+            "rows": [
+                ("內建 AI 摘要與略讀", "AI 全書摘要和逐章略讀", "未內建書籍略讀和 AI 問答功能"),
+                ("選取文字 AI 翻譯與提問", "選取文字即可翻譯、提問並儲存回答", "未內建"),
+                ("Notion 同步", "直接連結 Notion，恢復連線後自動重試", "須選用支援此功能的付費方案"),
+                ("匯入書籍數量", "依裝置可用空間而定", "免費版限制 10 本雲端書籍"),
+                ("費用", "App Store 免費下載", "部分功能須按月或按年訂閱"),
+                ("原始碼", "採用 MIT 授權條款", "未公開原始碼"),
+            ],
+            "highlights": [
+                {"tag": "儲存空間", "title": "依照裝置容量管理書庫", "body": "瀾閱將書籍存放在 iPhone 或 iPad 上，沒有另外設定匯入本數上限。"},
+                {"tag": "AI 伴讀", "title": "在書頁上翻譯和提問", "body": "先用略讀模式瀏覽章節，遇到難懂的句子，再選取文字請 AI 解釋。"},
+                {"tag": "Notion", "title": "直接同步筆記", "body": "完成授權、選好頁面後，瀾閱會建立資料庫並同步畫線和筆記。"},
+            ],
+            "faqs": [
+                {"q": "LanRead 像 BookFusion 免費版那樣限制匯入 10 本書嗎？", "a": "不會。LanRead 採用本機優先儲存，不限制你的本機 EPUB 匯入數量。"},
+                {"q": "什麼時候更適合選 BookFusion？", "a": "如果經常使用 Calibre 外掛，想讓不同裝置共用同一個雲端書庫，可以考慮 BookFusion。"},
             ],
         },
         "ja": {
@@ -1010,6 +1197,31 @@ COMPARE_PAGES: Dict[str, Dict[str, dict]] = {
                 {"q": "相比 Send-to-Kindle，直接用 LanRead 读 EPUB 有什么优势？", "a": "无需上传云端转码、保护个人书库隐私，且拥有 AI 摘要、略读模式、划词翻译与 Notion 自动同步。"},
             ],
         },
+        "zh-hant": {
+            "title": "LanRead 與 Kindle App 比較｜在 iPhone 上匯入和閱讀 EPUB",
+            "description": "從匯入 EPUB 到整理筆記，看看瀾閱與 Kindle App 在檔案轉換、章節導讀、翻譯和 Notion 同步方面的差異。",
+            "kicker": "產品比較",
+            "competitor": "Kindle App",
+            "heading": "自己的 EPUB，怎麼在 <em>Kindle App</em> 和瀾閱裡讀？",
+            "lead": "使用 Send to Kindle 時，EPUB 會先上傳並轉檔。瀾閱可以直接在 iPhone 或 iPad 上匯入 EPUB，另有 AI 導讀和 Notion 同步功能。",
+            "rows": [
+                ("匯入本機 EPUB", "從「檔案」App 直接匯入", "透過 Send to Kindle 上傳並轉檔"),
+                ("書庫管理", "在裝置上管理自己的 EPUB", "透過 Amazon 帳號管理 Kindle 書庫"),
+                ("AI 摘要與略讀", "AI 全書摘要和逐章略讀", "不支援"),
+                ("選取文字解釋與提問", "語境 AI 翻譯、概念解釋與自由問答", "僅字典與維基百科查詢"),
+                ("Notion 同步", "內建 OAuth 自動同步至 Notion", "不支援原生同步"),
+                ("首頁", "書架和閱讀進度", "書店推薦和購書連結"),
+            ],
+            "highlights": [
+                {"tag": "匯入 EPUB", "title": "直接開啟裝置上的檔案", "body": "瀾閱直接讀取標準 EPUB 檔案，匯入時無須先上傳或轉檔。"},
+                {"tag": "整理筆記", "title": "把畫線和 AI 解釋放在一起", "body": "將有用的回答加入畫線註解，連結 Notion 後就能一起同步。"},
+                {"tag": "書架", "title": "看看手邊還有哪些書", "body": "開啟瀾閱，就能看見正在讀的書、本週閱讀時間和每日目標進度。"},
+            ],
+            "faqs": [
+                {"q": "LanRead 支援直接開啟 Kindle 加密格式（AZW/KFX）嗎？", "a": "不支援。LanRead 專注於開放標準的無 DRM EPUB 電子書。"},
+                {"q": "用瀾閱直接閱讀 EPUB 有哪些好處？", "a": "你可以從裝置直接匯入 EPUB，使用 AI 摘要、章節略讀和翻譯，也能將筆記同步到 Notion。"},
+            ],
+        },
         "ja": {
             "title": "LanRead vs Kindle アプリ比較 — Send to Kindle 不要の iOS EPUB リーダー",
             "description": "LanRead と Kindle アプリを比較：クラウド変換なしで EPUB を直接読み込み、AI 要約・流し読み、Notion 自動同期、ストア非依存のローカル管理。",
@@ -1110,6 +1322,16 @@ TOOLS_HUB_META: Dict[str, dict] = {
         "cta_title": "想在 iPhone / iPad 上体验 AI 导读、略读模式与 Notion 自动同步？",
         "cta_sub": "免费下载 LanRead 澜悦，解锁完整的原生 EPUB 阅读体验。",
     },
+    "zh-hant": {
+        "title": "免費線上 EPUB 工具箱（全程在瀏覽器中處理，不上傳檔案）— LanRead 瀾閱",
+        "description": "在瀏覽器裡統計 EPUB 字數、估算閱讀時間、擷取封面或將章節轉成 Markdown。也能把喜歡的句子做成摘錄卡片，檔案都留在裝置上。",
+        "kicker": "全程在瀏覽器中處理 · 不會上傳檔案",
+        "heading": "免費的 <em>EPUB 工具箱</em>",
+        "lead": "從估算閱讀時間到擷取封面，所有步驟都在你的瀏覽器裡完成。書籍檔案會留在裝置上。",
+        "open_tool": "立即使用 →",
+        "cta_title": "想在 iPhone / iPad 上體驗 AI 導讀、略讀模式與 Notion 自動同步？",
+        "cta_sub": "免費下載瀾閱，隨時閱讀自己的 EPUB。",
+    },
     "ja": {
         "title": "無料オンライン EPUB ツール（ブラウザ完結・アップロード不要）— LanRead",
         "description": "ファイルを一切サーバーへ送信せずブラウザ内で完結する無料 EPUB ツール集：文字数・読了時間計算、メタデータ＆表紙抽出、EPUB→Markdown/Notion 変換、読書引用カード作成。",
@@ -1170,6 +1392,20 @@ TOOL_PAGES: Dict[str, Dict[str, dict]] = {
             "faqs": [
                 {"q": "拖入的 EPUB 书籍会上传到服务器吗？", "a": "完全不会。所有解包与章节文本统计均在你的浏览器本地内存中完成，断网也能运行。"},
                 {"q": "中英文混排的 EPUB 统计准确吗？", "a": "准确。工具会自动分别识别中日韩字符与英文单词，并按可调节的阅读速度估算读完耗时。"},
+            ],
+        },
+        "zh-hant": {
+            "card_tag": "統計工具",
+            "short_name": "EPUB 字數統計與閱讀時間估算",
+            "short_desc": "查看各章字數，依自己的閱讀速度估算讀完這本書需要多久。",
+            "title": "免費線上 EPUB 字數統計與閱讀時間估算器（不上傳檔案）— LanRead 瀾閱",
+            "description": "選擇 EPUB 檔案，在瀏覽器裡統計全書和各章的字數、估算閱讀時間，並將結果匯出成 Markdown 表格。",
+            "kicker": "免費工具，檔案不會上傳",
+            "heading": "算一算這本 EPUB <em>要讀多久</em>",
+            "lead": "拖入 .epub 檔案，查看全書字數和各章所占的比例。調整閱讀速度，就能估算讀完整本書或其中一章需要多久。",
+            "faqs": [
+                {"q": "拖入的 EPUB 書籍會上傳到伺服器嗎？", "a": "不會。瀏覽器會在你的裝置上解開 EPUB、讀取各章內容並統計字數。"},
+                {"q": "中英文混排時怎麼統計？", "a": "工具會分別計算中日韓文字的字數和英文單字數，再依照你設定的閱讀速度估算時間。"},
             ],
         },
         "ja": {
@@ -1250,6 +1486,20 @@ TOOL_PAGES: Dict[str, Dict[str, dict]] = {
                 {"q": "支持 EPUB 2 和 EPUB 3 的目录解析吗？", "a": "支持。内置解析器同时兼容 EPUB 3 nav 文档与 EPUB 2 toc.ncx，并支持一键复制目录为 Markdown。"},
             ],
         },
+        "zh-hant": {
+            "card_tag": "解析工具",
+            "short_name": "EPUB 書籍資訊與封面擷取器",
+            "short_desc": "查看書名、作者、ISBN、出版社和目錄，下載書中原有的封面圖片。",
+            "title": "免費線上 EPUB 書籍資訊、目錄檢視與封面擷取工具 — LanRead 瀾閱",
+            "description": "在瀏覽器裡查看 EPUB 的書名、作者、ISBN、出版社和語言，複製目錄或下載原始封面。檔案不會上傳。",
+            "kicker": "免費工具，檔案不會上傳",
+            "heading": "查看 EPUB 書籍資訊、目錄和<em>封面</em>",
+            "lead": "查看書名、作者和出版社等 OPF 資訊，下載書中的原始封面，或將完整目錄複製為 Markdown 清單。",
+            "faqs": [
+                {"q": "能下載書裡原有的封面嗎？", "a": "可以。如果 EPUB 有標示封面圖片，工具會從 OPF 清單中找出對應的檔案，讓你下載原圖。"},
+                {"q": "支援 EPUB 2 和 EPUB 3 的目錄解析嗎？", "a": "支援。工具會讀取 EPUB 3 的 nav 文件或 EPUB 2 的 toc.ncx 檔，也能將目錄複製成 Markdown 清單。"},
+            ],
+        },
         "ja": {
             "card_tag": "インスペクター",
             "short_name": "EPUB メタデータ＆表紙抽出",
@@ -1328,6 +1578,20 @@ TOOL_PAGES: Dict[str, Dict[str, dict]] = {
                 {"q": "可以只导出其中某几个章节吗？", "a": "可以。导入后支持按章节勾选，也支持一键全选并下载完整 .md 文件。"},
             ],
         },
+        "zh-hant": {
+            "card_tag": "轉換工具",
+            "short_name": "EPUB 轉 Markdown / Notion",
+            "short_desc": "選擇幾個章節或整本書，將轉好的 Markdown 貼到 Notion 或 Obsidian。",
+            "title": "免費線上 EPUB 轉 Markdown / Notion 匯出工具（本機不上傳）— LanRead 瀾閱",
+            "description": "在瀏覽器裡將未受 DRM 保護的 EPUB 轉成 Markdown，保留標題、段落與書籍資訊。可以只匯出部分章節，複製文字或下載 .md 檔。",
+            "kicker": "免費工具，檔案不會上傳",
+            "heading": "將 EPUB 章節轉成 <em>Markdown</em>",
+            "lead": "拖入未受 DRM 保護的 EPUB，勾選要匯出的章節。你可以複製文字貼到 Notion 或 Obsidian，也可以下載 .md 檔。",
+            "faqs": [
+                {"q": "轉好的 Markdown 怎麼用在 Notion 或 Obsidian？", "a": "複製後貼到 Notion，或把下載的 .md 檔存進 Obsidian 的筆記庫。匯出的內容包含標題、段落和檔案開頭的書籍資訊（Frontmatter）。"},
+                {"q": "可以只匯出其中某幾個章節嗎？", "a": "可以。匯入後勾選想保留的章節即可。也可以全選，將整本書存成一個 .md 檔。"},
+            ],
+        },
         "ja": {
             "card_tag": "変換ツール",
             "short_name": "EPUB → Markdown / Notion 変換",
@@ -1404,6 +1668,20 @@ TOOL_PAGES: Dict[str, Dict[str, dict]] = {
             "faqs": [
                 {"q": "支持小红书、朋友圈和 X 的图片比例吗？", "a": "支持。内置 1:1 方图、4:5 竖图（适合小红书与 Instagram）以及 9:16 海报比例，均以高清 PNG 本地渲染导出。"},
                 {"q": "在 iPhone 上可以直接从 EPUB 划线生成卡片吗？", "a": "可以。在 LanRead App 中支持多选合并高亮，直接一键生成并分享精美的读书卡片。"},
+            ],
+        },
+        "zh-hant": {
+            "card_tag": "製圖工具",
+            "short_name": "閱讀摘錄分享卡片產生器",
+            "short_desc": "把喜歡的段落做成摘錄卡片，選擇正方形或直式版面，再下載 PNG 圖片。",
+            "title": "免費線上閱讀摘錄分享卡片產生器（高畫質 PNG 匯出）— LanRead 瀾閱",
+            "description": "貼上書摘或筆記，從四款配色中挑選喜歡的樣式。可製作 1:1、4:5 或 9:16 的卡片，免費下載高畫質 PNG 圖片。",
+            "kicker": "免費線上卡片工坊",
+            "heading": "把喜歡的句子做成<em>摘錄卡片</em>",
+            "lead": "貼上摘錄，填入書名和作者，再挑選配色與長寬比。預覽後就能下載 PNG 圖片。",
+            "faqs": [
+                {"q": "支援小紅書、朋友圈和 X 的圖片比例嗎？", "a": "支援。你可以選擇 1:1 正方形、4:5 直式或 9:16 全螢幕版面。圖片會在裝置上製作，完成後即可下載 PNG 檔。"},
+                {"q": "在 iPhone 上可以直接從 EPUB 畫線產生卡片嗎？", "a": "可以。在瀾閱 App 裡選擇一段或多段畫線，就能製作摘錄卡片並分享。"},
             ],
         },
         "ja": {

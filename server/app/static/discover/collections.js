@@ -38,7 +38,9 @@ export function searchable(book) {
     [
       book.title,
       book.zh,
+      book.zhHant,
       book.subtitle,
+      book.subtitleHant,
       ...book.authors,
       ...(book.aliases || []),
     ].join(" "),

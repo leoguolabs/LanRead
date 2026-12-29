@@ -295,20 +295,24 @@ final class SkimmingModeService {
         return (try? JSONDecoder().decode([Int: SkimmingChapterSummary].self, from: Data(json.utf8))) ?? [:]
     }
 
-    func cachedSummary(for book: Book, chapter: SkimmingChapterMetadata) -> SkimmingChapterSummary? {
+    func cachedSummary(
+        for book: Book,
+        chapter: SkimmingChapterMetadata,
+        language: AppLanguage = AppSettings.shared.language.resolved()
+    ) -> SkimmingChapterSummary? {
         if book.fileFormat == PublishedReadingGuide.fileFormat {
             return publishedSummaries(for: book)[chapter.order]
         }
         cacheLock.lock(); defer { cacheLock.unlock() }
         
         // 首先检查内存缓存
-        let key = cacheKey(for: book, chapter: chapter)
+        let key = Self.cacheKey(bookID: book.id, chapterOrder: chapter.order, language: language)
         if let memoryCached = cache[key] {
             return memoryCached
         }
         
         // 如果内存中没有，从Core Data加载
-        if let persistedSummary = loadSummaryFromPersistence(for: book, chapter: chapter) {
+        if let persistedSummary = loadSummaryFromPersistence(for: book, key: key) {
             cache[key] = persistedSummary // 同时放入内存缓存
             return persistedSummary
         }
@@ -316,13 +320,18 @@ final class SkimmingModeService {
         return nil
     }
     
-    func store(summary: SkimmingChapterSummary, for book: Book, chapter: SkimmingChapterMetadata) {
+    func store(
+        summary: SkimmingChapterSummary,
+        for book: Book,
+        chapter: SkimmingChapterMetadata,
+        language: AppLanguage = AppSettings.shared.language.resolved()
+    ) {
         cacheLock.lock(); defer { cacheLock.unlock() }
-        let key = cacheKey(for: book, chapter: chapter)
+        let key = Self.cacheKey(bookID: book.id, chapterOrder: chapter.order, language: language)
         cache[key] = summary
         
         // 持久化到Core Data
-        saveSummaryToPersistence(summary, for: book, chapter: chapter)
+        saveSummaryToPersistence(summary, for: book, key: key)
     }
     
     func lastVisitedChapterIndex(for book: Book) -> Int? {
@@ -391,7 +400,9 @@ final class SkimmingModeService {
     }
     
     func generateSkimmingSummary(for book: Book, chapter: SkimmingChapterMetadata) async throws -> SkimmingChapterSummary {
-        if let cached = cachedSummary(for: book, chapter: chapter) {
+        // The reader may change languages while either AI request is in flight.
+        let language = AppSettings.shared.language.resolved()
+        if let cached = cachedSummary(for: book, chapter: chapter, language: language) {
             DebugLogger.info(
                 "SkimmingModeService: 略读流程[缓存命中] book=\(book.displayTitle), chapter=\(chapter.title), order=\(chapter.order)"
             )
@@ -431,13 +442,13 @@ final class SkimmingModeService {
             """
         )
         
-        let prompt = buildPrompt(book: book, chapter: chapter, context: context)
+        let prompt = buildPrompt(book: book, chapter: chapter, context: context, language: language)
 
         DebugLogger.info("SkimmingModeService: 提示词长度 = \(prompt.count) 字符")
         
         let response = try await callAIAPI(prompt: prompt, source: .skimming)
         let summary = try parseSummary(from: response, fallbackTitle: chapter.title)
-        store(summary: summary, for: book, chapter: chapter)
+        store(summary: summary, for: book, chapter: chapter, language: language)
         return summary
     }
     
@@ -586,8 +597,13 @@ final class SkimmingModeService {
         )
     }
 
-    func buildPrompt(book: Book, chapter: SkimmingChapterMetadata, context: SkimmingPromptContext) -> String {
-        let language = AppSettings.shared.language.aiOutputLanguageName()
+    func buildPrompt(
+        book: Book,
+        chapter: SkimmingChapterMetadata,
+        context: SkimmingPromptContext,
+        language outputLanguage: AppLanguage = AppSettings.shared.language.resolved()
+    ) -> String {
+        let language = outputLanguage.aiOutputLanguageName()
         
         let contextPolicy: String
         switch context.strategy {
@@ -723,7 +739,7 @@ final class SkimmingModeService {
             return true
         }
         
-        if line.range(of: #"^第\s*\d+\s*页$"#, options: .regularExpression) != nil {
+        if line.range(of: #"^第\s*\d+\s*[页頁]$"#, options: .regularExpression) != nil {
             return true
         }
         
@@ -856,10 +872,6 @@ final class SkimmingModeService {
         return "\(bookID.uuidString)-\(chapterOrder)-\(cacheLanguage)"
     }
 
-    private func cacheKey(for book: Book, chapter: SkimmingChapterMetadata) -> String {
-        Self.cacheKey(bookID: book.id, chapterOrder: chapter.order)
-    }
-    
     private func skimmingProgressKey(for book: Book) -> String {
         skimmingProgressKey(for: book.id)
     }
@@ -878,19 +890,18 @@ final class SkimmingModeService {
     
     // MARK: - Persistence Methods
     
-    private func loadSummaryFromPersistence(for book: Book, chapter: SkimmingChapterMetadata) -> SkimmingChapterSummary? {
+    private func loadSummaryFromPersistence(for book: Book, key: String) -> SkimmingChapterSummary? {
         guard let summariesJSON = book.skimmingSummaries,
               let data = summariesJSON.data(using: .utf8),
               let summariesDict = try? JSONDecoder().decode([String: SkimmingChapterSummary].self, from: data) else {
             return nil
         }
         
-        let key = cacheKey(for: book, chapter: chapter)
         return summariesDict[key]
     }
     
-    private func saveSummaryToPersistence(_ summary: SkimmingChapterSummary, for book: Book, chapter: SkimmingChapterMetadata) {
-        let context = PersistenceController.shared.container.viewContext
+    private func saveSummaryToPersistence(_ summary: SkimmingChapterSummary, for book: Book, key: String) {
+        guard let context = book.managedObjectContext else { return }
         
         context.perform {
             // 加载现有的摘要字典
@@ -902,7 +913,6 @@ final class SkimmingModeService {
             }
             
             // 添加新的摘要
-            let key = self.cacheKey(for: book, chapter: chapter)
             summariesDict[key] = summary
             
             // 序列化并保存
@@ -912,7 +922,7 @@ final class SkimmingModeService {
                 
                 do {
                     try context.save()
-                    DebugLogger.info("SkimmingModeService: 摘要已持久化 - \(chapter.title)")
+                    DebugLogger.info("SkimmingModeService: 摘要已持久化 - \(summary.chapterTitle)")
                 } catch {
                     DebugLogger.error("SkimmingModeService: 持久化失败 - \(error.localizedDescription)")
                 }

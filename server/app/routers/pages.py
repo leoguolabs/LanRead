@@ -127,9 +127,9 @@ _DATA_I_TAG_RE = re.compile(
 )
 
 
-@lru_cache(maxsize=1)
-def _hindi_home_copy() -> Dict[str, object]:
-    return json.loads((_LANDING_CONTENT_DIR / "home-hi.json").read_text(encoding="utf-8"))
+@lru_cache(maxsize=2)
+def _home_copy(code: str) -> Dict[str, object]:
+    return json.loads((_LANDING_CONTENT_DIR / f"home-{code}.json").read_text(encoding="utf-8"))
 
 
 def _apply_ssr_home_translations(html: str, translations: Dict[str, object]) -> str:
@@ -186,7 +186,7 @@ def _render_home(request: Request, lang: str) -> Response:
     app_href = app_store_url("home", code, settings.app_store_provider_token)
     meta = LANG_META[code]
     seo = HOME_SEO[code]
-    home_copy = _hindi_home_copy() if code == "hi" else _extract_home_translations().get(code, {})
+    home_copy = _home_copy(code) if code in {"hi", "zh-hant"} else _extract_home_translations().get(code, {})
     comparison = SEO_NAV_LABELS[code].get("versus", "vs")
 
     if request.method == "GET":
@@ -240,12 +240,18 @@ async def marketing_home(request: Request, lang: str = "en") -> Response:
     return _render_home(request, lang)
 
 
+@router.api_route("/zh-hant", methods=["GET", "HEAD"], include_in_schema=False)
 @router.api_route("/zh", methods=["GET", "HEAD"], include_in_schema=False)
 @router.api_route("/ja", methods=["GET", "HEAD"], include_in_schema=False)
 @router.api_route("/ko", methods=["GET", "HEAD"], include_in_schema=False)
 @router.api_route("/hi", methods=["GET", "HEAD"], include_in_schema=False)
 async def marketing_home_lang_redirect(request: Request) -> RedirectResponse:
     return RedirectResponse(url=f"{request.url.path}/", status_code=301)
+
+
+@router.api_route("/zh-hant/", methods=["GET", "HEAD"], response_class=HTMLResponse, include_in_schema=False)
+async def marketing_home_zh_hant(request: Request) -> Response:
+    return _render_home(request, "zh-hant")
 
 
 @router.api_route("/zh/", methods=["GET", "HEAD"], response_class=HTMLResponse, include_in_schema=False)
@@ -312,14 +318,18 @@ async def llms_txt(request: Request) -> Response:
         "## Languages\n\n"
         f"- [English Home]({base_url}/)\n"
         f"- [简体中文首页]({base_url}/zh/)\n"
+        f"- [繁體中文首頁]({base_url}/zh-hant/)\n"
         f"- [日本語ホーム]({base_url}/ja/)\n"
         f"- [한국어 홈]({base_url}/ko/)\n"
         f"- [हिन्दी होम]({base_url}/hi/)\n\n"
         "## Book Discovery & Multilingual Reading Guides\n\n"
-        f"- [LanRead Discover (English)]({base_url}/discover/?ui=en): 15,700+ books recommended in Hacker News discussions with 5-language full book and chapter reading guides.\n"
+        f"- [LanRead Discover (English)]({base_url}/discover/?ui=en): 15,700+ books recommended in Hacker News discussions with 6-language full book and chapter reading guides.\n"
         f"- [澜阅书单 (简体中文)]({base_url}/discover/?ui=zh-Hans): 按推荐人数、口碑、话题与年份挑书，支持全书导读与逐章略读。\n"
-        f"- [Guide Sitemap]({base_url}/discover/sitemap-guides.xml): Index of published multilingual reading guides and chapters.\n"
+        f"- [瀾閱書單（繁體中文）]({base_url}/discover/?ui=zh-Hant)\n"
+        f"- [Guide Sitemap]({base_url}/discover/sitemap-guides.xml): English, Simplified Chinese and Traditional Chinese reading guides and chapters.\n"
+        f"- [Guide Sitemap 2]({base_url}/discover/sitemap-guides-2.xml): Japanese, Korean and Hindi reading guides and chapters.\n"
         f"- [RSS Feed (English)]({base_url}/discover/feed.en.xml)\n"
+        f"- [RSS Feed (繁體中文)]({base_url}/discover/feed.zh-Hant.xml)\n"
         f"- [RSS Feed (简体中文)]({base_url}/discover/feed.xml)\n\n"
         "## Core Features\n\n"
         f"{feature_lines}\n\n"
@@ -349,6 +359,7 @@ async def sitemap_index_xml(request: Request) -> Response:
     children = (
         f"{base_url}/sitemap.xml",
         f"{base_url}/discover/sitemap-guides.xml",
+        f"{base_url}/discover/sitemap-guides-2.xml",
         f"{base_url}/discover/sitemap-hubs.xml",
         f"{base_url}/discover/sitemap-books.xml",
     )
@@ -428,7 +439,7 @@ async def app_ads_txt():
 @router.get("/content/{lang}.json", include_in_schema=False)
 async def marketing_copy(lang: str):
     """Serve localized landing copy used by the front-end language switcher."""
-    normalized = lang.lower()
+    normalized = normalize_lang(lang)
     if normalized not in _ALLOWED_LANDING_COPY_LANGS:
         normalized = "en"
 

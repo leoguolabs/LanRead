@@ -14,6 +14,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
+from .admin_locale import render_admin
 from .config import Settings, get_settings
 from .logging_utils import get_logger
 from .routers.metrics import require_dashboard_user
@@ -396,63 +397,89 @@ async def get_seo_summary(
     return summary
 
 
-@router.get("/metrics/seo", response_class=HTMLResponse, include_in_schema=False)
-async def seo_dashboard(
-    days: int = Query(default=30, ge=1, le=365),
-    _user: str = Depends(require_dashboard_user),
-    settings: Settings = Depends(get_settings),
-) -> HTMLResponse:
-    store = get_seo_analytics_store(settings.seo_analytics_file, settings.seo_analytics_max_events)
-    data = store.summarize(days=days)
-    totals = data["totals"]
-
-    def _rows(mapping: dict) -> str:
-        if not mapping:
-            return "<tr><td colspan='2' style='color:#8d909c'>No data yet</td></tr>"
-        return "".join(f"<tr><td>{k}</td><td><strong>{v}</strong></td></tr>" for k, v in mapping.items())
-
-    html = f"""<!DOCTYPE html>
-<html lang="en">
+SEO_DASHBOARD_HTML = """<!DOCTYPE html>
+<html lang="{{ lang }}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
-<title>LanRead SEO Baseline Dashboard</title>
+<title>{{ t("LanRead SEO Baseline Dashboard") }}</title>
 <style>
-  body {{ font-family: -apple-system, BlinkMacSystemFont, sans-serif; background:#0d0f14; color:#ece8df; margin:0; padding:32px; }}
-  .wrap {{ max-width:1080px; margin:0 auto; }}
-  h1 {{ margin:0 0 8px; font-size:28px; }}
-  .sub {{ color:#8d909c; margin-bottom:24px; }}
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:28px; }}
-  .card {{ background:#14171f; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:18px; }}
-  .card small {{ color:#8d909c; display:block; margin-bottom:6px; text-transform:uppercase; font-size:11px; letter-spacing:.08em; }}
-  .card strong {{ font-size:28px; color:#ffb547; }}
-  .tables {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }}
-  table {{ width:100%; border-collapse:collapse; background:#14171f; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.08); }}
-  th, td {{ padding:10px 14px; text-align:left; border-bottom:1px solid rgba(255,255,255,.06); font-size:14px; }}
-  th {{ color:#8d909c; font-weight:600; font-size:12px; text-transform:uppercase; }}
+  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background:#0d0f14; color:#ece8df; margin:0; padding:clamp(12px,4vw,32px); }
+  .wrap { max-width:1080px; margin:0 auto; }
+  h1 { margin:0 0 8px; font-size:28px; }
+  .sub { color:#8d909c; margin-bottom:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:28px; }
+  .card { background:#14171f; border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:18px; }
+  .card small { color:#8d909c; display:block; margin-bottom:6px; text-transform:uppercase; font-size:11px; letter-spacing:.08em; }
+  .card strong { font-size:28px; color:#ffb547; }
+  .tables { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:18px; }
+  table { width:100%; border-collapse:collapse; background:#14171f; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.08); }
+  th, td { padding:10px 14px; text-align:left; border-bottom:1px solid rgba(255,255,255,.06); font-size:14px; overflow-wrap:anywhere; }
+  th { color:#8d909c; font-weight:600; font-size:12px; text-transform:uppercase; }
+  nav { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:18px; }
+  nav a { color:#b5bbcb; }
+  nav a[aria-current="true"] { color:#ffb547; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>LanRead SEO Baseline ({days}d)</h1>
-  <p class="sub">First-party privacy-friendly telemetry · Zero PII · Generated {data["generated_at"]}</p>
+  <nav aria-label="{{ t('Language') }}">
+    <a href="?lang=en&amp;days={{ data.window_days }}" lang="en"{% if lang == "en" %} aria-current="true"{% endif %}>English</a>
+    <a href="?lang=zh-hant&amp;days={{ data.window_days }}" lang="zh-Hant"{% if lang == "zh-Hant" %} aria-current="true"{% endif %}>繁體中文</a>
+  </nav>
+  <h1>{{ t("LanRead SEO Baseline ({days}d)").format(days=data.window_days) }}</h1>
+  <p class="sub">{{ t("First-party privacy-friendly telemetry · Zero PII · Generated") }} {{ data.generated_at }}</p>
   <div class="grid">
-    <div class="card"><small>Pageviews</small><strong>{totals["pageviews"]}</strong></div>
-    <div class="card"><small>Google Organic</small><strong>{totals["google_organic_visits"]}</strong></div>
-    <div class="card"><small>AI Search</small><strong>{totals["ai_search_visits"]}</strong></div>
-    <div class="card"><small>Bot Crawls</small><strong>{totals["bot_crawls"]}</strong></div>
-    <div class="card"><small>App Store Clicks</small><strong>{totals["appstore_clicks"]}</strong></div>
-    <div class="card"><small>App Store CTR</small><strong>{totals["appstore_ctr_percent"]}%</strong></div>
+    <div class="card"><small>{{ t("Pageviews") }}</small><strong>{{ data.totals.pageviews }}</strong></div>
+    <div class="card"><small>{{ t("Google Organic") }}</small><strong>{{ data.totals.google_organic_visits }}</strong></div>
+    <div class="card"><small>{{ t("AI Search") }}</small><strong>{{ data.totals.ai_search_visits }}</strong></div>
+    <div class="card"><small>{{ t("Bot Crawls") }}</small><strong>{{ data.totals.bot_crawls }}</strong></div>
+    <div class="card"><small>{{ t("App Store Clicks") }}</small><strong>{{ data.totals.appstore_clicks }}</strong></div>
+    <div class="card"><small>{{ t("App Store CTR") }}</small><strong>{{ data.totals.appstore_ctr_percent }}%</strong></div>
   </div>
   <div class="tables">
-    <table><thead><tr><th>Section</th><th>Visits</th></tr></thead><tbody>{_rows(data["by_section"])}</tbody></table>
-    <table><thead><tr><th>Channel</th><th>Visits</th></tr></thead><tbody>{_rows(data["by_channel"])}</tbody></table>
-    <table><thead><tr><th>Language</th><th>Visits</th></tr></thead><tbody>{_rows(data["by_lang"])}</tbody></table>
-    <table><thead><tr><th>Top Pages</th><th>Visits</th></tr></thead><tbody>{_rows(data["top_pages"])}</tbody></table>
-    <table><thead><tr><th>Search Crawlers</th><th>Hits</th></tr></thead><tbody>{_rows(data["by_bot"])}</tbody></table>
+    {% for key, title, metric in [
+      ("by_section", "Section", "Visits"),
+      ("by_channel", "Channel", "Visits"),
+      ("by_lang", "Language", "Visits"),
+      ("top_pages", "Top Pages", "Visits"),
+      ("by_bot", "Search Crawlers", "Hits"),
+    ] %}
+    <table>
+      <thead><tr><th>{{ t(title) }}</th><th>{{ t(metric) }}</th></tr></thead>
+      <tbody>
+        {% for label, count in data[key].items() %}
+        <tr>
+          <td>{{ t(label) if key in ("by_section", "by_channel", "by_lang") else label }}</td>
+          <td><strong>{{ count }}</strong></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="2" style="color:#8d909c">{{ t("No data yet") }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endfor %}
   </div>
 </div>
 </body>
 </html>"""
-    return HTMLResponse(html, headers={"Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow"})
+
+
+@router.get("/metrics/seo", response_class=HTMLResponse, include_in_schema=False)
+async def seo_dashboard(
+    days: int = Query(default=30, ge=1, le=365),
+    lang: str = "en",
+    _user: str = Depends(require_dashboard_user),
+    settings: Settings = Depends(get_settings),
+) -> HTMLResponse:
+    store = get_seo_analytics_store(settings.seo_analytics_file, settings.seo_analytics_max_events)
+    response = render_admin(
+        SEO_DASHBOARD_HTML,
+        lang,
+        translations=("zh-hant",),
+        data=store.summarize(days=days),
+    )
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return response

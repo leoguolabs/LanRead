@@ -324,6 +324,9 @@ final class NotionAuthService: NSObject, ObservableObject {
 
         guard (200...299).contains(httpResponse.statusCode) else {
             if let errorResponse = try? decoder.decode(NotionFinalizeErrorResponse.self, from: data) {
+                if errorResponse.error == "session_expired" || errorResponse.error == "invalid_session" {
+                    throw NotionAuthError.finalizeFailed(errorResponse.error)
+                }
                 let message = errorResponse.errorDescription ?? errorResponse.message ?? errorResponse.error
                 throw NotionAuthError.finalizeFailed(message)
             }
@@ -441,7 +444,26 @@ enum NotionAuthError: LocalizedError, Equatable {
         case .missingSessionID:
             return NSLocalizedString("notion.auth.error.missing_session", comment: "")
         case .finalizeFailed(let message):
-            return String(format: NSLocalizedString("notion.session.error.server", comment: ""), message)
+            switch message {
+            case "session_expired", "Session not found or expired":
+                return NSLocalizedString("notion.auth.error.session_expired", comment: "")
+            case "invalid_session", "session_id is required":
+                return NSLocalizedString("notion.auth.error.missing_session", comment: "")
+            case "Invalid OAuth state":
+                return NSLocalizedString("notion.auth.error.state_verification_failed", comment: "")
+            case "Missing authorization code":
+                return NSLocalizedString("notion.auth.error.code_not_received", comment: "")
+            case "Server OAuth configuration is incomplete":
+                return NSLocalizedString("notion.auth.error.server_configuration", comment: "")
+            case "Failed to reach Notion API":
+                return NSLocalizedString("notion.auth.error.unreachable", comment: "")
+            case "Notion OAuth failed":
+                return NSLocalizedString("notion.auth.error.authorization_failed", comment: "")
+            case "Invalid response from Notion", "Notion response missing access_token":
+                return NSLocalizedString("notion.session.error.invalid_response", comment: "")
+            default:
+                return String(format: NSLocalizedString("notion.session.error.server", comment: ""), message)
+            }
         case .invalidFinalizeResponse:
             return NSLocalizedString("notion.session.error.invalid_response", comment: "")
         case .networkFailure(let reason):

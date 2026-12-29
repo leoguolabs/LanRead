@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 from textwrap import dedent
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
@@ -257,8 +258,8 @@ LANG_SECTIONS = [
     },
     {
         "code": "zh",
-        "nav": "中文",
-        "title": "LanRead 使用指南（中文）",
+        "nav": "简体中文",
+        "title": "LanRead 使用指南（简体中文）",
         "quick_start_title": "3 分钟上手",
         "quick_start_flow": "导入一本书 -> AI 梳理 -> 速读 -> 高亮与笔记 -> 同步到 Notion -> 分享",
         "tip": "小提示：这本书本身就是可操作演示。你可以随时高亮、写笔记，或选中文字让 AI 解释和翻译。",
@@ -929,6 +930,52 @@ LANG_SECTIONS = [
         ],
         "closing": "Buona lettura!",
     },
+    {
+        "code": "hi",
+        "nav": "हिन्दी",
+        "title": "LanRead इस्तेमाल करने की मार्गदर्शिका",
+        "source": "demo-hi.xhtml",
+    },
+    {
+        "code": "zh-Hant",
+        "nav": "繁體中文",
+        "title": "LanRead 使用指南（繁體中文）",
+        "quick_start_title": "三分鐘上手",
+        "quick_start_flow": "匯入 EPUB → 閱讀導讀 → 略讀章節 → 畫重點、寫筆記 → 分享或同步",
+        "tip": "現在就能試試看。長按這段文字，拖曳兩端的控制點選取一句話，再為它畫線或寫下筆記。",
+        "toc_title": "目錄",
+        "toc": [
+            "匯入第一本書",
+            "用全書導讀和章節略讀找出想讀的段落",
+            "畫線、寫筆記與加入書籤",
+            "翻譯、解釋與提問",
+            "同步到 Notion 或分享摘錄",
+            "調整閱讀設定和每日目標",
+        ],
+        "content": dedent("""
+            <h2>匯入第一本書</h2>
+            <p>打開「書架」，點選匯入書籍的按鈕，再從裝置上選取未受 DRM 保護的 EPUB 檔案。匯入後，即使沒有網路，也可以開啟這本書。</p>
+            <h2>先看全書導讀，再略讀章節</h2>
+            <p>想先了解一本書在談什麼，可以從 AI 導讀摘要開始。若想挑幾章細讀，切換到「略讀模式」，看看章節架構、關鍵字和閱讀提問，再回到原文。</p>
+            <p>使用線上 AI 功能前，請先看過資料分享說明。你可以選擇不分享，照樣閱讀已匯入的書。AI 的回答可能有誤，重要細節請回到原文確認。</p>
+            <h2>畫線、寫筆記與加入書籤</h2>
+            <p class="quote">有些句子，第一次讀時只覺得好聽。隔了幾年再讀，才發現它說中了自己的心事。</p>
+            <p>選取上面這段話，為它畫線，再寫下你想起的那本書。想日後直接翻回這一頁，也可以加個書籤。</p>
+            <h2>翻譯、解釋與提問</h2>
+            <p>在「設定」裡把翻譯目標語言設為「繁體中文」。選取下一句英文，點選「AI 翻譯」。若想了解句子的意思，也可以請 AI 解釋。</p>
+            <p class="quote">A familiar sentence can feel different when we return to it years later.</p>
+            <h2>同步到 Notion 或分享摘錄</h2>
+            <p>在「畫線與筆記」中選取一段摘錄，就能製作分享圖片。想把閱讀筆記整理到 Notion，請先在「設定」中連結帳號，授權並選擇要建立資料庫的頁面。</p>
+            <h2>調整閱讀設定和每日目標</h2>
+            <p>試著調大字型、拉開行距，再切換深色或淺色外觀。接著設定每天想讀幾分鐘，到「進度」查看這一週的閱讀時間。</p>
+        """).strip(),
+        "next_steps_title": "接下來可以試試",
+        "next_steps": [
+            "選一本想讀的書，先讀十分鐘。",
+            "畫下一句喜歡的話，寫下你為什麼想記住它。",
+        ],
+        "closing": "祝你閱讀愉快！",
+    },
 ]
 
 STYLE_CSS = """body {
@@ -997,11 +1044,11 @@ def xhtml_doc(lang_code: str, title: str, body: str) -> str:
 
 
 def chapter_body(section: dict[str, object]) -> str:
-    toc_items = "\n".join(f"      <li>{item}</li>" for item in section["toc"])
-    next_steps = "\n".join(f"      <li>{item}</li>" for item in section["next_steps"])
+    toc_items = "\n".join(f"      <li>{escape(item)}</li>" for item in section["toc"])
+    next_steps = "\n".join(f"      <li>{escape(item)}</li>" for item in section["next_steps"])
     return f"""    <h1>{section["title"]}</h1>
     <p class=\"kicker\"><strong>{section["quick_start_title"]}</strong></p>
-    <p class=\"flow\">{section["quick_start_flow"]}</p>
+    <p class=\"flow\">{escape(section["quick_start_flow"])}</p>
     <p class=\"note\">{section["tip"]}</p>
 
     <h2>{section["toc_title"]}</h2>
@@ -1121,7 +1168,10 @@ def build_epub(output_path: Path) -> None:
         archive.writestr("OEBPS/styles/style.css", STYLE_CSS, compress_type=ZIP_DEFLATED)
 
         for section in LANG_SECTIONS:
-            chapter = xhtml_doc(str(section["code"]), str(section["title"]), chapter_body(section))
+            if "source" in section:
+                chapter = Path(__file__).with_name(str(section["source"])).read_bytes()
+            else:
+                chapter = xhtml_doc(str(section["code"]), str(section["title"]), chapter_body(section))
             archive.writestr(
                 f'OEBPS/text/{section["code"]}.xhtml',
                 chapter,

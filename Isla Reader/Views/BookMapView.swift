@@ -354,7 +354,7 @@ private struct BookSky: View {
         let controls = CGRect(x: size.width - 146, y: size.height - bottom, width: 146, height: bottom)
         let expand = CGRect(x: size.width - 60, y: 0, width: 60, height: 60)
         let font = UIFont.systemFont(ofSize: 11, weight: .semibold)
-        let limit = copy.language.resolved() == .zhHans ? 9 : 17
+        let limit = copy.language.isChinese ? 9 : 17
         let maxLabels = max(4, min(20, Int(size.width * size.height / 18_000)))
         let focusArea = focus.flatMap { stars.points[$0] }.map {
             CGRect(x: $0.x - 15, y: $0.y - 15, width: 30, height: 30)

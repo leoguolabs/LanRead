@@ -143,7 +143,9 @@ struct BookMap {
             if Task.isCancelled { return [] }
             guard terms.allSatisfy({ searchText[index].contains($0) }) else { continue }
             let book = books[index]
-            if Self.normalized(book.title) == normalized || Self.normalized(book.zh ?? "") == normalized {
+            if Self.normalized(book.title) == normalized
+                || Self.normalized(book.zh ?? "") == normalized
+                || Self.normalized(book.zhHant ?? "") == normalized {
                 exact.append(book)
             } else {
                 partial.append(book)

@@ -14,7 +14,8 @@ GITHUB_ANDROID_URL = "https://github.com/leoguolabs/LanRead-Android"
 LANGUAGES: Tuple[Tuple[str, str, str, str, str], ...] = (
     # (code, short_label, full_label, html_lang / hreflang, og_locale)
     ("en", "EN", "English", "en", "en_US"),
-    ("zh", "中", "中文", "zh-Hans", "zh_CN"),
+    ("zh", "简", "简体中文", "zh-Hans", "zh_CN"),
+    ("zh-hant", "繁", "繁體中文", "zh-Hant", "zh_TW"),
     ("ja", "日", "日本語", "ja", "ja_JP"),
     ("ko", "한", "한국어", "ko", "ko_KR"),
     ("hi", "हि", "हिन्दी", "hi", "hi_IN"),
@@ -84,6 +85,30 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
             {
                 "q": "LanRead 是免费的吗？支持哪些设备？",
                 "a": "LanRead 可在 App Store 免费下载，支持 iPhone 与 iPad（iOS/iPadOS 16.0+），并在 GitHub 开源了 iOS 与 Android 版本代码。注：iOS / iPadOS 版暂未在中国大陆 App Store 上架。",
+            },
+        ],
+    },
+    "zh-hant": {
+        "title": "LanRead 瀾閱 — 支援 AI 導讀、選取文字翻譯與 Notion 同步的 iOS EPUB 閱讀器",
+        "description": "專為 iPhone 與 iPad 打造的本機優先 EPUB 閱讀器。支援AI 全書摘要、章節略讀模式、選取文字翻譯與解釋、畫線分享卡片、閱讀統計及 Notion 自動同步。",
+        "faq_kicker": "常見問題",
+        "faq_title": "開始<em>閱讀</em>前，你可能想了解的。",
+        "faqs": [
+            {
+                "q": "LanRead（瀾閱）和 Apple Books、Readwise Reader 有什麼區別？",
+                "a": "LanRead 專為 iPhone 與 iPad 原生打造，堅持本機優先：電子書與筆記儲存在你的裝置上，同時內建AI 全書摘要、逐章略讀模式、選取文字翻譯/解釋，以及一鍵同步至 Notion 資料庫。",
+            },
+            {
+                "q": "如何將 EPUB 畫線和讀書筆記自動同步至 Notion？",
+                "a": "在 App 內透過 Notion OAuth 授權連線一次並選擇上層頁面，LanRead 會自動建立閱讀資料庫，並透過支援離線重試的同步佇列將你的畫線與註解持續同步至 Notion。",
+            },
+            {
+                "q": "匯入的 EPUB 書籍會上傳到雲端伺服器嗎？",
+                "a": "匯入的 EPUB 檔案儲存在本機。允許 AI 資料共享後，App 會按功能需要向服務商傳送書籍資訊、文字和問題。連線 Notion 後，書籍資訊、閱讀進度、畫線和筆記可同步至你選擇的工作區。",
+            },
+            {
+                "q": "LanRead 是免費的嗎？支援哪些裝置？",
+                "a": "LanRead 可在 App Store 免費下載，支援 iPhone 與 iPad（iOS/iPadOS 16.0+），並在 GitHub 公開了 iOS 和 Android 版的原始碼。注：iOS / iPadOS 版暫未在中國大陸 App Store 上架。",
             },
         ],
     },
@@ -165,10 +190,15 @@ HOME_SEO: Dict[str, Dict[str, object]] = {
 def normalize_lang(lang: Optional[str]) -> str:
     if not lang:
         return "en"
-    code = lang.strip().lower()
+    code = lang.strip().lower().replace("_", "-")
     if code in LANG_META:
         return code
-    if code.startswith("zh"):
+    parts = code.split("-")
+    if parts[0] == "zh":
+        if "hans" in parts:
+            return "zh"
+        if "hant" in parts or any(region in parts for region in ("tw", "hk", "mo")):
+            return "zh-hant"
         return "zh"
     if code.startswith("ja"):
         return "ja"

@@ -41,6 +41,24 @@ struct AppLanguageTests {
     }
 
     @Test
+    func traditionalChineseUsesItsOwnScriptResourcesAndCache() {
+        let language = AppLanguage.zhHant
+        #expect(language.displayName == "繁體中文")
+        #expect(language.aiOutputLanguageName().contains("Traditional Chinese"))
+        #expect(language.cacheIdentifier() != AppLanguage.zhHans.cacheIdentifier())
+        #expect(language.privacyPolicyURL.path == "/zh-hant/privacy")
+        for identifier in ["zh-Hant", "zh_TW", "zh-HK", "zh-MO", "zh-Hant-CN"] {
+            #expect(AppLanguage.system.resolved(preferredLocalizations: [identifier]) == language)
+            #expect(AppLanguage.system.resolved(preferredLocalizations: ["Base"], localeIdentifier: identifier) == language)
+        }
+        for identifier in ["zh", "zh-CN", "zh-SG", "zh-Hans-TW"] {
+            #expect(AppLanguage.system.resolved(preferredLocalizations: [identifier]) == .zhHans)
+        }
+        #expect(LocalizationHelper.localizedString("tab.library", language: language) == "書架")
+        #expect(LocalizationHelper.localizedString("ai.summary.book.prompt.language", language: language).contains("繁體中文"))
+    }
+
+    @Test
     func hindiWorksAsAnExplicitAndSystemLanguage() {
         let language = AppLanguage.hi
         #expect(language.displayName == "हिन्दी")
@@ -71,6 +89,11 @@ struct AppLanguageTests {
         let service = AISummaryService.shared
         #expect(service.cachedSummary(for: book, language: .en)?.summary == book.aiSummary)
         #expect(service.cachedSummary(for: book, includingOutdated: true, language: .hi) == nil)
+
+        #expect(service.cachedSummary(for: book, includingOutdated: true, language: .zhHant) == nil)
+        book.aiKeyPoints = #"["Earlier point"]"#
+        #expect(service.cachedSummary(for: book, includingOutdated: true, language: .en)?.keyPoints == ["Earlier point"])
+        #expect(service.cachedSummary(for: book, includingOutdated: true, language: .zhHant) == nil)
 
         let chapter = Chapter(title: "सूरज", content: "पहली किरण से पहाड़ की चोटी पर उजाला फैलता है।",
                               htmlContent: "", order: 0)

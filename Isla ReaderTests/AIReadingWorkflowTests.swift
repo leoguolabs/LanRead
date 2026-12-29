@@ -91,8 +91,6 @@ struct AIReadingWorkflowTests {
 
     @Test @MainActor
     func skimmingPromptUsesEverySupportedLanguageWithoutLegacySections() {
-        let previousLanguage = AppSettings.shared.language
-        defer { AppSettings.shared.language = previousLanguage }
         let store = PersistenceController(inMemory: true)
         let book = Book(context: store.container.viewContext)
         book.title = "Lighthouse"
@@ -101,9 +99,10 @@ struct AIReadingWorkflowTests {
             strategy: .fullChapterFallback, chapterContent: chapter.content, decisionReason: "test",
             originalChapterLength: chapter.content.count, cleanedChapterLength: chapter.content.count
         )
-        for language in [AppLanguage.zhHans, .en, .ja, .ko, .hi] {
-            AppSettings.shared.language = language
-            let prompt = SkimmingModeService.shared.buildPrompt(book: book, chapter: chapter, context: context)
+        for language in [AppLanguage.zhHans, .zhHant, .en, .ja, .ko, .hi] {
+            let prompt = SkimmingModeService.shared.buildPrompt(
+                book: book, chapter: chapter, context: context, language: language
+            )
             #expect(prompt.contains("Use \(language.aiOutputLanguageName())."))
             #expect(prompt.contains(chapter.content))
             #expect(!prompt.contains(#""readingGoal":"#))
@@ -119,14 +118,20 @@ struct AIReadingWorkflowTests {
         book.id = UUID()
         book.title = "Unreachable source"
         book.aiSummary = "Earlier guide"
-        book.aiKeyPoints = #"["Earlier point"]"#
+        let previous = try JSONSerialization.data(withJSONObject: [
+            "sourceVersion": 0,
+            "keyPoints": ["Earlier point"],
+            "language": AppSettings.shared.language.cacheIdentifier()
+        ])
+        let savedKeyPoints = String(decoding: previous, as: UTF8.self)
+        book.aiKeyPoints = savedKeyPoints
         book.aiSummaryGeneratedAt = Date()
         let service = AISummaryService.shared
         #expect(service.cachedSummary(for: book) == nil)
         let fallback = try await service.generateSummary(for: book)
         #expect(fallback.summary == "Earlier guide")
         #expect(fallback.keyPoints == ["Earlier point"])
-        #expect(book.aiKeyPoints == #"["Earlier point"]"#)
+        #expect(book.aiKeyPoints == savedKeyPoints)
         #expect(service.cachedSummary(for: book) == nil)
     }
 
@@ -145,7 +150,9 @@ struct AIReadingWorkflowTests {
         book.createdAt = Date()
         book.updatedAt = book.createdAt
         book.aiSummary = "A rotating lens guides ships."
-        let details = AISummaryService.SavedGuideDetails(keyPoints: ["A visible beam"])
+        let details = AISummaryService.SavedGuideDetails(
+            keyPoints: ["A visible beam"], language: AppSettings.shared.language.cacheIdentifier()
+        )
         book.aiKeyPoints = String(decoding: try JSONEncoder().encode(details), as: UTF8.self)
         book.aiSummaryGeneratedAt = Date()
         book.metadata = #"[{"title":"The lens","content":"Glass lenses turn.","order":"0"}]"#
@@ -166,5 +173,28 @@ struct AIReadingWorkflowTests {
         #expect(guide.keyPoints == ["A visible beam"])
         let skim = try await SkimmingModeService.shared.generateSkimmingSummary(for: book, chapter: chapter)
         #expect(skim == skimmingSummary)
+
+        // A response can arrive after the user has switched scripts.
+        let service = SkimmingModeService.shared
+        let simplified = SkimmingChapterSummary(
+            chapterTitle: chapter.title, readingGoal: "", structure: [], keySentences: [],
+            keywords: [], inspectionQuestions: [], aiNarrative: "灯在转动。", estimatedMinutes: 1
+        )
+        let traditional = SkimmingChapterSummary(
+            chapterTitle: chapter.title, readingGoal: "", structure: [], keySentences: [],
+            keywords: [], inspectionQuestions: [], aiNarrative: "燈在轉動。", estimatedMinutes: 1
+        )
+        service.store(summary: traditional, for: book, chapter: chapter, language: .zhHant)
+        service.store(summary: simplified, for: book, chapter: chapter, language: .zhHans)
+        #expect(service.cachedSummary(for: book, chapter: chapter, language: .zhHant) == traditional)
+        #expect(service.cachedSummary(for: book, chapter: chapter, language: .zhHans) == simplified)
+        // Wait for both context saves, then read the main-queue object on the main actor.
+        await context.perform(schedule: .enqueued) {}
+        let persisted = try #require(book.skimmingSummaries)
+        let saved = try JSONDecoder().decode([String: SkimmingChapterSummary].self, from: Data(persisted.utf8))
+        let hantKey = SkimmingModeService.cacheKey(bookID: book.id, chapterOrder: chapter.order, language: .zhHant)
+        let hansKey = SkimmingModeService.cacheKey(bookID: book.id, chapterOrder: chapter.order, language: .zhHans)
+        #expect(saved[hantKey] == traditional)
+        #expect(saved[hansKey] == simplified)
     }
 }

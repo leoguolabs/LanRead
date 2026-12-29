@@ -113,7 +113,7 @@ struct RecommendationDetailView: View {
                         .font(.subheadline.weight(.semibold)).foregroundStyle(LanReadColors.accent)
                         .accessibilityIdentifier("recommendations.detail.period")
                 }
-                let subtitle = (language.resolved() == .zhHans ? book.subtitle : nil) ?? bibliography?.subtitle
+                let subtitle = book.displaySubtitle(in: language) ?? bibliography?.subtitle
                 if let subtitle, !subtitle.isEmpty {
                     Text(verbatim: subtitle).font(.subheadline.italic()).foregroundStyle(LanReadColors.secondary)
                 }
@@ -233,7 +233,7 @@ struct RecommendationDetailView: View {
     }
 
     private func introduction(_ synopsis: String) -> some View {
-        let chinese = language.resolved() == .zhHans || bibliography?.summary == nil
+        let chinese = language.isChinese || bibliography?.summary == nil
         let limit = chinese ? 145 : 330
         let shortened = synopsis.count > limit + 55
         let prefix = synopsis.prefix(limit)

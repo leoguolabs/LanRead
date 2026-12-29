@@ -85,6 +85,7 @@ def audit_site(base_url: str) -> dict:
     paths = [
         "/",
         "/zh/",
+        "/zh-hant/",
         "/ja/",
         "/ko/",
         "/hi/",
@@ -96,6 +97,7 @@ def audit_site(base_url: str) -> dict:
         "/discover/?ui=en",
         "/discover/?ui=en&book=OL3267304W",
         "/discover/?ui=zh-Hans&book=OL3267304W&read=1",
+        "/discover/?ui=zh-Hant&book=OL3267304W&read=1",
         "/discover/?ui=en&topic=programming",
     ]
     def _audit_page(path: str) -> dict:

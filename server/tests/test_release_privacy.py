@@ -135,7 +135,7 @@ def test_notion_callback_omits_provider_message_and_workspace(client, monkeypatc
     assert response.headers["referrer-policy"] == "no-referrer"
 
 
-@pytest.mark.parametrize("prefix", ["", "/zh", "/ja", "/ko", "/hi"])
+@pytest.mark.parametrize("prefix", ["", "/zh", "/zh-hant", "/ja", "/ko", "/hi"])
 def test_current_privacy_document(client, prefix):
     response = client.get(prefix + "/privacy")
     assert response.status_code == 200
@@ -148,7 +148,7 @@ def test_current_privacy_document(client, prefix):
     assert response.headers["cache-control"] == "no-store"
 
 
-@pytest.mark.parametrize("language", ["en", "zh", "ja", "ko", "hi"])
+@pytest.mark.parametrize("language", ["en", "zh", "zh-hant", "ja", "ko", "hi"])
 def test_site_privacy_summaries_cover_network_use_beyond_ai_and_notion(client, language):
     prefix = "" if language == "en" else f"/{language}"
     home = client.get(prefix + "/")

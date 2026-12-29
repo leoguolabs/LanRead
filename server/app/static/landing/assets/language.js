@@ -1,21 +1,28 @@
 const LanReadLanguage = (() => {
-  const languages = ["en", "zh", "ja", "ko", "hi"];
+  const languages = ["en", "zh", "zh-hant", "ja", "ko", "hi"];
+
+  function normalize(value) {
+    const parts = (value || "").toLowerCase().split(/[-_]/);
+    if (parts[0] !== "zh") return parts[0];
+    if (parts.includes("hans")) return "zh";
+    return parts.some((part) => ["hant", "tw", "hk", "mo"].includes(part)) ? "zh-hant" : "zh";
+  }
 
   function preferred(page) {
-    const query = new URLSearchParams(location.search).get("lang");
+    const query = normalize(new URLSearchParams(location.search).get("lang"));
     if (languages.includes(query)) return query;
 
     try {
       const keys = ["lr-lang", "lanread-lang"];
       if (page) keys.push("lanread-" + page + "-lang");
       for (const key of keys) {
-        const saved = localStorage.getItem(key);
+        const saved = normalize(localStorage.getItem(key));
         if (languages.includes(saved)) return saved;
       }
     } catch {
       // The page still works when browser storage is disabled.
     }
-    const browserLanguage = navigator.language.slice(0, 2);
+    const browserLanguage = normalize(navigator.language);
     return languages.includes(browserLanguage) ? browserLanguage : "en";
   }
 

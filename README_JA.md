@@ -11,7 +11,8 @@ LanRead は SwiftUI ベースの EPUB リーディングアプリです。AI に
 ## README 言語
 
 - English: [README.md](README.md)
-- 中文: [README_CN.md](README_CN.md)
+- [简体中文](README_CN.md)
+- [繁體中文](README_TW.md)
 - 日本語: [README_JA.md](README_JA.md)
 - 한국어: [README_KO.md](README_KO.md)
 - Español: [README_ES.md](README_ES.md)
@@ -23,7 +24,7 @@ LanRead は SwiftUI ベースの EPUB リーディングアプリです。AI に
 - 対応プラットフォーム: iOS/iPadOS 16.0+
 - Xcode プロジェクトの Marketing Version: `1.0.5`
 - インポート対応形式: `EPUB`（Files アプリ経由）
-- アプリ内 UI 言語: 英語、簡体字中国語、日本語、韓国語、ヒンディー語
+- アプリ内 UI 言語: 英語、簡体字中国語、繁体字中国語、日本語、韓国語、ヒンディー語
 - スクリプトのデフォルトシミュレータ（引数なし）: `iPhone 15 Pro`
 
 ## 実装済み機能
@@ -104,7 +105,7 @@ LanRead は SwiftUI ベースの EPUB リーディングアプリです。AI に
 │   ├── Models/
 │   ├── Utils/
 │   ├── Assets.xcassets/
-│   ├── *.lproj/                       # en/zh-Hans/ja/ko/hi
+│   ├── *.lproj/                       # en/zh-Hans/zh-Hant/ja/ko/hi
 │   └── Isla_Reader.xcdatamodeld/
 ├── Isla ReaderTests/                  # 単体テスト（Swift Testing）
 ├── Isla ReaderUITests/                # UI テスト（XCTest）

@@ -1236,7 +1236,7 @@ class EPubParser {
             return true
         }
 
-        let chineseNumerals = CharacterSet(charactersIn: "零〇一二三四五六七八九十百千万两壹贰叁肆伍陆柒捌玖拾佰仟")
+        let chineseNumerals = CharacterSet(charactersIn: "零〇一二三四五六七八九十百千万萬两兩壹贰貳叁參肆伍陆陸柒捌玖拾佰仟")
         if normalized.unicodeScalars.allSatisfy({ chineseNumerals.contains($0) }) {
             return true
         }

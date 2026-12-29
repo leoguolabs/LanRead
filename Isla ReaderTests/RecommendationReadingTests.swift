@@ -150,7 +150,7 @@ struct RecommendationReadingTests {
     func permanentlyFreeGuidesSkipAdsBeforeLoadingSavedFiles() throws {
         let policy = try #require(FreeGuidePolicy.shared)
         #expect(policy.works.count == 29)
-        #expect(Set(policy.messages.keys) == ["zh-Hans", "en", "ja", "ko", "hi"])
+        #expect(Set(policy.messages.keys) == ["zh-Hans", "zh-Hant", "en", "ja", "ko", "hi"])
         let store = PersistenceController(inMemory: true)
         let book = Book(context: store.container.viewContext)
         book.fileFormat = PublishedReadingGuide.fileFormat

@@ -7,6 +7,8 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     let id: String
     let title: String
     let zh: String?
+    let zhHant: String?
+    let subtitleHant: String?
     let authors: [String]
     let topics: [String]
     let readers: Int
@@ -27,7 +29,7 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     let aliases: [String]?
 
     private enum CodingKeys: String, CodingKey {
-        case id, title, zh, authors, topics, readers, recommendations, year, cover, openLibraryCover
+        case id, title, zh, zhHant, subtitleHant, authors, topics, readers, recommendations, year, cover, openLibraryCover
         case coverArtwork, subtitle, mentions, score, periodCount, aliases
         case guideVersions = "guides"
         case siteCover = "hasSiteCover"
@@ -40,7 +42,8 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     }
 
     var searchText: String {
-        let fields = [title, zh ?? "", subtitle ?? ""] + authors + (aliases ?? [])
+        let titles = [title, zh, zhHant, subtitle, subtitleHant].compactMap { $0 }
+        let fields = titles + authors + (aliases ?? [])
         return BookMap.normalized(fields.joined(separator: " "))
     }
 
@@ -57,7 +60,19 @@ struct RecommendedBook: Decodable, Identifiable, Hashable {
     }
 
     func displayTitle(in language: AppLanguage) -> String {
-        language.resolved() == .zhHans ? zh ?? title : title
+        switch language.resolved() {
+        case .zhHans: return zh ?? title
+        case .zhHant: return zhHant ?? title
+        default: return title
+        }
+    }
+
+    func displaySubtitle(in language: AppLanguage) -> String? {
+        switch language.resolved() {
+        case .zhHans: return subtitle
+        case .zhHant: return subtitleHant
+        default: return nil
+        }
     }
 }
 
@@ -317,7 +332,8 @@ struct GuideSelection: Equatable {
 
     static func resolve(_ versions: [String: String]?, preferred: String) -> Self? {
         guard let versions else { return nil }
-        for language in [preferred, "en", "zh-Hans"] + versions.keys.sorted() {
+        let fallback = preferred == "zh-Hant" ? ["zh-Hans", "en"] : ["en", "zh-Hans"]
+        for language in [preferred] + fallback + versions.keys.sorted() {
             if let digest = versions[language], digest.count == 64,
                digest.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) {
                 return Self(language: language, digest: digest)

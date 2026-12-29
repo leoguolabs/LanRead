@@ -46,6 +46,7 @@ final class DiscussionPreferences: ObservableObject {
         "kill yourself", "go die", "i will kill you", "fuck you", "fucking idiot",
         "child porn", "pornhub", "xxx video", "send nudes", "nsfw",
         "去死吧", "我要杀了你", "色情视频", "成人视频", "裸聊",
+        "我要殺了你", "色情影片", "成人影片", "色情視頻", "成人視頻",
         "死ね", "殺してやる", "アダルト動画", "죽어버려", "죽여버릴", "성인 동영상",
         "मर जा", "जान से मार दूँगा", "अश्लील वीडियो"
     ]

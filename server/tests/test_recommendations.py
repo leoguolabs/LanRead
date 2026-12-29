@@ -111,7 +111,7 @@ def test_public_catalog_and_native_api_use_the_same_work_and_guides():
 def test_free_guides_keep_their_terms_in_downloads_and_on_direct_chapter_links():
     policy = guide.free_guide_policy()
     assert len(policy["works"]) == 29
-    assert set(policy["messages"]) == {"zh-Hans", "en", "ja", "ko", "hi"}
+    assert set(policy["messages"]) == {"zh-Hans", "zh-Hant", "en", "ja", "ko", "hi"}
     with TestClient(site) as client:
         manifest = client.get("/data/guides.json").json()
         for work, source in policy["works"].items():
@@ -176,7 +176,7 @@ def test_multiple_publications_preserve_other_languages_and_reject_partial_guide
         list(pool.map(lambda g: guide.publish(g, tmp_path), docs))
     index = tmp_path / "data/guides.json"
     before = index.read_bytes()
-    assert set(json.loads(before)["OL88800W"]) == {"en", "zh-Hans", "ja", "ko", "hi"}
+    assert set(json.loads(before)["OL88800W"]) == {"en", "zh-Hans", "zh-Hant", "ja", "ko", "hi"}
     for invalid in [dict(docs[0], chapters=[]), dict(docs[0], workID="OL1W"), dict(docs[0], originalText="unpublished")]:
         with pytest.raises(ValueError):
             guide.publish(invalid, tmp_path)
@@ -212,6 +212,7 @@ def test_new_publication_rejects_incomplete_chapters_but_legacy_data_remains_rea
 
 @pytest.mark.parametrize(("language", "brand"), [
     ("zh-Hans", "澜阅书单"),
+    ("zh-Hant", "瀾閱書單"),
     ("en", "LanRead Booklists"),
     ("ja", "LanRead 読書リスト"),
     ("ko", "LanRead 추천 도서"),
@@ -224,8 +225,9 @@ def test_interface_language_reaches_html_feeds_and_reading_without_changing_an_e
         assert guide_page.headers["Content-Language"] == language
         assert f'<html lang="{language}">' in guide_page.text
         assert brand in guide_page.text
+        assert f'class="brand" href="?ui={language}"' in guide_page.text
         assert f'href="?ui={language}&amp;book=OL3267304W&amp;read=3" aria-current="true" data-site-language' in guide_page.text
-        official_prefix = {"zh-Hans": "/zh", "en": ""}.get(language, f"/{language}")
+        official_prefix = {"zh-Hans": "/zh", "zh-Hant": "/zh-hant", "en": ""}.get(language, f"/{language}")
         assert f'href="https://lanread.top{official_prefix}/" data-lanread-path="/"' in guide_page.text
         assert f'href="./manifest{suffix}.webmanifest"' in guide_page.text
         release = client.get("/data/guides.json").json()["OL3267304W"]

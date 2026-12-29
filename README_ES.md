@@ -11,7 +11,8 @@ LanRead es una app de lectura basada en SwiftUI, centrada en EPUB, comprensión 
 ## Idiomas del README
 
 - English: [README.md](README.md)
-- 中文: [README_CN.md](README_CN.md)
+- [简体中文](README_CN.md)
+- [繁體中文](README_TW.md)
 - 日本語: [README_JA.md](README_JA.md)
 - 한국어: [README_KO.md](README_KO.md)
 - Español: [README_ES.md](README_ES.md)
@@ -23,7 +24,7 @@ LanRead es una app de lectura basada en SwiftUI, centrada en EPUB, comprensión 
 - Plataforma objetivo: iOS/iPadOS 16.0+
 - Marketing Version en Xcode: `1.0.5`
 - Formato de importación principal: `EPUB` desde Files
-- Idiomas UI incluidos en la app: inglés, chino simplificado, japonés, coreano e hindi
+- Idiomas UI incluidos en la app: inglés, chino simplificado, chino tradicional, japonés, coreano e hindi
 - Simulador por defecto en scripts (si no se pasa argumento): `iPhone 15 Pro`
 
 ## Funcionalidades implementadas
@@ -104,7 +105,7 @@ LanRead es una app de lectura basada en SwiftUI, centrada en EPUB, comprensión 
 │   ├── Models/
 │   ├── Utils/
 │   ├── Assets.xcassets/
-│   ├── *.lproj/                       # en/zh-Hans/ja/ko/hi
+│   ├── *.lproj/                       # en/zh-Hans/zh-Hant/ja/ko/hi
 │   └── Isla_Reader.xcdatamodeld/
 ├── Isla ReaderTests/                  # tests unitarios (Swift Testing)
 ├── Isla ReaderUITests/                # pruebas UI (XCTest)

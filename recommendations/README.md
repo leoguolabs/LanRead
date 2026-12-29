@@ -1,5 +1,18 @@
 # 澜阅书单
 
+## 繁体中文
+
+书单、章节导读及 App 使用 `zh-Hant`，官网使用 `/zh-hant/`。简体中文仍使用 `zh-Hans` 和 `/zh/`。导读按语言独立发布，书名、关键词和释义应采用台湾常用说法，保留原书的章节顺序、外文专名和来源链接。若有简体版，请核对同章关键词与释义的对应关系。不要覆盖已校订的繁体稿。
+
+重建书目和内容简介前，需在构建环境安装 `OpenCC==1.4.2`，例如用 `uv run --with OpenCC==1.4.2` 运行原有构建命令。`traditional_chinese.py` 按书籍主题选词，生成 `zhHant`、`subtitleHant` 和 `summaryHant`。服务器直接读取生成的静态文件，不需要安装转换工具。
+
+从仓库根目录运行以下命令可为已有的简体导读生成繁体初稿。命令会检查原稿、重建授权说明、校验关键词和释义，遇到同名输出文件时停止。核对书名、专有名词和具体语境后，再按下文的发布流程处理。
+
+```sh
+uv run --with OpenCC==1.4.2 python recommendations/scripts/guide.py draft-zh-hant \
+  recommendations/guides/atomic-habits.zh-Hans.json --output /tmp/atomic-habits.zh-Hant.json
+```
+
 **[每本读一节](reading-notes/guide-batch-100-samples-2026-12-29.md)**　从《德古拉》里早到一小时的驿车读到《八十天环游地球》里路路通的家传表。100 本新书各选一节，末尾再读 6 本旧书，共 107 节中文导读。
 
 **[新增 100 本导读和全库关键词解读](reading-notes/guide-batch-100-2026-12-28.md)**　这批五语稿已写入本地书单，每种语言各 2,122 节。原有 317 本也补齐了关键词解读。现在本地共 417 本、2,085 篇导读、59,640 节略读，按章节和语言计有 237,750 条解读。下方各批数字和发布状态均为当时的记录。

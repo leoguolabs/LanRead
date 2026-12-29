@@ -216,6 +216,7 @@ ADMIN_PAGE_HTML = """<!DOCTYPE html>
   <main class="container">
     <nav aria-label="{{ t('Language') }}" style="display:flex;gap:12px;justify-content:flex-end;margin:12px 0">
         <a href="?lang=en" lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a>
+        <a href="?lang=zh-hant" lang="zh-Hant"{% if lang == 'zh-Hant' %} aria-current="true"{% endif %}>繁體中文</a>
         <a href="?lang=hi" lang="hi"{% if lang == 'hi' %} aria-current="true"{% endif %}>हिन्दी</a>
       </nav>
     <section class="card">

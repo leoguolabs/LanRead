@@ -110,11 +110,14 @@ extension Book: Identifiable {
     }
     
     var displayTitle: String {
-        return title.isEmpty ? "未知书籍" : title
+        return title.isEmpty ? NSLocalizedString("book.info.unknown_title", comment: "") : title
     }
     
     var displayAuthor: String {
-        return author?.isEmpty == false ? author! : "未知作者"
+        guard let author, !author.isEmpty else {
+            return NSLocalizedString("book.info.unknown_author", comment: "")
+        }
+        return author
     }
     
     var formattedFileSize: String {

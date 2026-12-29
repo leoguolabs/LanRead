@@ -502,6 +502,7 @@ class AISummaryService: ObservableObject {
     private var summaryLikeKeywords: [String] {
         [
             "前言", "序言", "序章", "导言", "引言", "内容提要", "提要", "摘要", "概述", "总论", "总览", "结语", "结论", "后记", "跋", "尾声", "附录",
+            "導言", "內容提要", "總論", "總覽", "結語", "結論", "後記", "尾聲", "附錄",
             "preface", "foreword", "prologue", "introduction", "abstract", "overview", "summary", "synopsis", "conclusion", "afterword", "epilogue",
             "acknowledg", "about this book", "final thoughts", "closing remarks",
             "まえがき", "はじめに", "序文", "序章", "導入", "要約", "概要", "結論", "終章", "あとがき", "エピローグ",
@@ -582,7 +583,7 @@ class AISummaryService: ObservableObject {
             return true
         }
         
-        if line.range(of: #"^第\s*\d+\s*页$"#, options: .regularExpression) != nil {
+        if line.range(of: #"^第\s*\d+\s*[页頁]$"#, options: .regularExpression) != nil {
             return true
         }
         
@@ -775,6 +776,16 @@ class AISummaryService: ObservableObject {
             3. **实用的人生智慧** - 提供面对挑战的实用建议
             """
             
+        case .zhHant:
+            return """
+            # 全書摘要
+
+            主角在人生的幾個轉折點上，重新思考自己珍惜的是什麼。面對挫折時，他如何看待自己，又如何與身邊的人相處？
+
+            • 成長過程中的選擇與取捨
+            • 面對困境時，如何保有希望
+            • 從人際關係中認識自己
+            """
         case .ja:
             return """
             これは個人の成長と自己発見に関する素晴らしい作品です。著者は生き生きとした物語を通じて、主人公の人生における様々な経験と気づきを描いています。本書は人間性の複雑さ、成長の必要性、そして困難に直面する際の勇気と知恵を深く探求しています。
@@ -877,8 +888,8 @@ class AISummaryService: ObservableObject {
         }
         if let cachedLanguage = details?.language {
             guard cachedLanguage == language.rawValue else { return nil }
-        } else if language == .hi {
-            // A guide saved before language tracking cannot be reused as Hindi.
+        } else if language == .hi || language == .zhHant {
+            // Older builds without language tracking never generated these editions.
             return nil
         }
         let freshSince = Calendar.current.date(byAdding: .day, value: -30, to: Date()) ?? Date()
@@ -909,7 +920,7 @@ class AISummaryService: ObservableObject {
         // 保存到Core Data
         guard let context = book.managedObjectContext else {
             DebugLogger.warning("AISummaryService: Book对象没有关联的managedObjectContext")
-            throw AISummaryError.apiError("Book对象没有关联的管理对象上下文")
+            throw AISummaryError.apiError(NSLocalizedString("ai.summary.error.save", comment: ""))
         }
         
         DebugLogger.info("AISummaryService: 准备保存到Core Data")
