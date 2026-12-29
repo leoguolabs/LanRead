@@ -134,14 +134,17 @@ extension ReadingProgress: Identifiable {
     }
     
     var formattedReadingTime: String {
-        let hours = totalReadingTime / 3600
-        let minutes = (totalReadingTime % 3600) / 60
-        
-        if hours > 0 {
-            return "\(hours)小时\(minutes)分钟"
-        } else {
-            return "\(minutes)分钟"
-        }
+        Self.formattedDuration(totalReadingTime, language: AppSettings.shared.language)
+    }
+
+    static func formattedDuration(_ seconds: Int64, language: AppLanguage) -> String {
+        let style = Duration.UnitsFormatStyle(
+            allowedUnits: [.hours, .minutes],
+            width: language.isChinese ? .abbreviated : .narrow,
+            zeroValueUnits: seconds >= 3600 ? .show(length: 1) : .hide,
+            fractionalPart: .hide(rounded: .down)
+        )
+        return Duration.seconds(seconds).formatted(style.locale(language.locale))
     }
     
     var isRecentlyRead: Bool {

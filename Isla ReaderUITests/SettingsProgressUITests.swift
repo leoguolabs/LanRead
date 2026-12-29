@@ -168,7 +168,7 @@ final class SettingsProgressUITests: XCTestCase {
         readingPreferences.tap()
         XCTAssertTrue(app.navigationBars["पढ़ने की प्राथमिकताएँ"].waitForExistence(timeout: 5))
         app.navigationBars.buttons.firstMatch.tap()
-        chooseLanguage("中文")
+        chooseLanguage("简体中文")
         XCTAssertTrue(app.tabBars.buttons["设置"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["书架"].exists)
         app.terminate()

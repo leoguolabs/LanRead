@@ -110,13 +110,13 @@ struct ReadingProgressView: View {
                     ], spacing: 16) {
                         StatCard(
                             title: "progress.detailed_reading_time",
-                            value: formatReadingTime(detailedSeconds),
+                            value: ReadingProgress.formattedDuration(detailedSeconds, language: appSettings.language),
                             icon: "clock"
                         )
 
                         StatCard(
                             title: "progress.skimming_reading_time",
-                            value: formatReadingTime(skimmingSeconds),
+                            value: ReadingProgress.formattedDuration(skimmingSeconds, language: appSettings.language),
                             icon: "bolt.horizontal.circle"
                         )
                         
@@ -226,17 +226,6 @@ struct ReadingProgressView: View {
             return Calendar.current.range(of: .day, in: .month, for: Date())?.count ?? 30
         case .year:
             return Calendar.current.range(of: .day, in: .year, for: Date())?.count ?? 365
-        }
-    }
-    
-    private func formatReadingTime(_ seconds: Int64) -> String {
-        let hours = seconds / 3600
-        let minutes = (seconds % 3600) / 60
-        
-        if hours > 0 {
-            return "\(hours)h \(minutes)m"
-        } else {
-            return "\(minutes)m"
         }
     }
     
@@ -425,6 +414,7 @@ struct ReadingGoalCard: View {
 }
 
 struct RecentReadingCard: View {
+    @Environment(\.locale) private var locale
     let progress: ReadingProgress
     let book: Book
     var onContinueReading: (() -> Void)? = nil
@@ -490,6 +480,7 @@ struct RecentReadingCard: View {
     
     private func formatLastRead(_ date: Date) -> String {
         let formatter = RelativeDateTimeFormatter()
+        formatter.locale = locale
         formatter.unitsStyle = .short
         return formatter.localizedString(for: date, relativeTo: Date())
     }

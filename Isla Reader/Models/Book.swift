@@ -110,7 +110,11 @@ extension Book: Identifiable {
     }
     
     var displayTitle: String {
-        return title.isEmpty ? NSLocalizedString("book.info.unknown_title", comment: "") : title
+        if title.isEmpty { return NSLocalizedString("book.info.unknown_title", comment: "") }
+        if fileFormat == PublishedReadingGuide.fileFormat {
+            return PublishedReadingGuide.displayTitle(title, in: AppSettings.shared.language)
+        }
+        return title
     }
     
     var displayAuthor: String {

@@ -260,6 +260,7 @@ private struct AchievementDetailView: View {
     @ObservedObject var store: AchievementStore
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     private var isUnlocked: Bool {
         store.isUnlocked(achievement)
@@ -290,7 +291,7 @@ private struct AchievementDetailView: View {
                     Label {
                         Text(String(
                             format: NSLocalizedString("achievement.earned_on.format", comment: ""),
-                            unlockedAt.formatted(date: .abbreviated, time: .omitted)
+                            unlockedAt.formatted(.dateTime.year().month().day().locale(locale))
                         ))
                     } icon: {
                         Image(systemName: "checkmark.seal.fill")

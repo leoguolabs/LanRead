@@ -74,7 +74,7 @@ struct LibraryView: View {
         // Apply search filter
         if !searchText.isEmpty {
             items = items.filter { item in
-                item.book.title.localizedCaseInsensitiveContains(searchText) ||
+                item.book.displayTitle.localizedCaseInsensitiveContains(searchText) ||
                 (item.book.author?.localizedCaseInsensitiveContains(searchText) ?? false)
             }
         }
@@ -969,6 +969,7 @@ struct BookInfoSheet: View {
     private func formattedDate(_ date: Date?) -> String {
         guard let date else { return NSLocalizedString("book.info.unknown", comment: "") }
         let formatter = DateFormatter()
+        formatter.locale = locale
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
         return formatter.string(from: date)
@@ -1899,7 +1900,7 @@ struct HighlightListSheet: View {
         metadataDateFormatter.formatOptions = [.withInternetDateTime]
 
         let displayDateFormatter = DateFormatter()
-        displayDateFormatter.locale = Locale.autoupdatingCurrent
+        displayDateFormatter.locale = appSettings.locale
         displayDateFormatter.dateStyle = .medium
         displayDateFormatter.timeStyle = .short
 

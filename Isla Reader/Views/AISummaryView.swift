@@ -437,9 +437,9 @@ struct AISummaryView: View {
     
     private func formatDate(_ date: Date) -> String {
         let formatter = DateFormatter()
+        formatter.locale = appSettings.locale
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
-        formatter.locale = .autoupdatingCurrent
         return formatter.string(from: date)
     }
 }

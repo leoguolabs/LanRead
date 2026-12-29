@@ -87,6 +87,7 @@ extension Bookmark: Identifiable {
     
     var formattedDate: String {
         let formatter = DateFormatter()
+        formatter.locale = AppSettings.shared.locale
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
         return formatter.string(from: createdAt)

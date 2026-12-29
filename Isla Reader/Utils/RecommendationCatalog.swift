@@ -229,6 +229,22 @@ struct RecommendationAPI {
 
 struct PublishedReadingGuide: Decodable {
     static let fileFormat = "lanread-guide"
+
+    // Saved editions include the interface label that was current when they were added.
+    // Keep the guide's own title and language intact when the interface changes.
+    private static let savedTitleSuffixes = AppLanguage.allCases.filter { $0 != .system }.map {
+        String(format: LocalizationHelper.localizedString("recommendations.guide.title", language: $0), "")
+    } + [" · 閱讀導讀"]
+
+    static func displayTitle(_ savedTitle: String, in language: AppLanguage) -> String {
+        guard let suffix = savedTitleSuffixes.first(where: { !$0.isEmpty && savedTitle.hasSuffix($0) }) else {
+            return savedTitle
+        }
+        let title = String(savedTitle.dropLast(suffix.count))
+        let format = LocalizationHelper.localizedString("recommendations.guide.title", language: language)
+        return String(format: format, title)
+    }
+
     let version: Int
     let workID: String
     let title: String

@@ -48,6 +48,7 @@ class AISummaryService: ObservableObject {
     private let summaryLikeChapterContentLimit = 700
     private let sampledChapterContentLimit = 500
     @MainActor private var refreshingBooks: Set<NSManagedObjectID> = []
+    @MainActor private var streamTask: Task<Void, Never>?
     
     private init() {}
 
@@ -153,35 +154,39 @@ class AISummaryService: ObservableObject {
         }
     }
     
-    func generateSummaryStream(for book: Book) -> AsyncThrowingStream<String, Error> {
-        let language = AppSettings.shared.language.resolved()
+    @MainActor
+    func generateSummaryStream(
+        for book: Book,
+        language: AppLanguage = AppSettings.shared.language.resolved()
+    ) -> AsyncThrowingStream<String, Error> {
         DebugLogger.info("AISummaryService: generateSummaryStream 调用")
         DebugLogger.info("AISummaryService: 书籍 = \(book.displayTitle)")
-        
+
+        // Only the latest stream may publish progress or replace the book's saved summary.
+        streamTask?.cancel()
         return AsyncThrowingStream { continuation in
-            Task { @MainActor in
-                do {
-                    DebugLogger.info("AISummaryService: 开始流式生成流程")
-                    
-                    await MainActor.run {
-                        isGenerating = true
-                        generationProgress = 0.0
-                        currentSummary = ""
-                        error = nil
-                        DebugLogger.info("AISummaryService: 状态已重置")
+            streamTask = Task { @MainActor in
+                defer {
+                    if !Task.isCancelled {
+                        isGenerating = false
+                        streamTask = nil
                     }
+                }
+                do {
+                    try Task.checkCancellation()
+                    DebugLogger.info("AISummaryService: 开始流式生成流程")
+                    isGenerating = true
+                    generationProgress = 0.0
+                    currentSummary = ""
+                    error = nil
                     
                     // 检查缓存
                     DebugLogger.info("AISummaryService: 检查是否有缓存的摘要")
                     if let cachedSummary = cachedSummary(for: book, language: language) {
                         DebugLogger.success("AISummaryService: 找到缓存的摘要，使用缓存")
                         // 模拟流式输出缓存的摘要
-                        await simulateStreamOutput(cachedSummary.summary, continuation: continuation)
+                        try await simulateStreamOutput(cachedSummary.summary, continuation: continuation)
                         continuation.finish()
-                        
-                        await MainActor.run {
-                            isGenerating = false
-                        }
                         return
                     }
                     
@@ -196,21 +201,17 @@ class AISummaryService: ObservableObject {
                     
                     // 生成摘要并流式输出
                     try await generateSummaryWithStream(book: book, chapters: chapters, language: language, continuation: continuation)
-                    
                     continuation.finish()
-                    
-                    await MainActor.run {
-                        isGenerating = false
-                        DebugLogger.success("AISummaryService: 流式生成完成，状态已更新")
-                    }
-                    
                 } catch {
+                    guard !Task.isCancelled, language == AppSettings.shared.language.resolved() else {
+                        continuation.finish()
+                        return
+                    }
                     DebugLogger.error("AISummaryService: 流式生成出错 - \(error.localizedDescription)")
                     DebugLogger.error("AISummaryService: 错误详情 - \(error)")
                     
                     self.error = error.localizedDescription
                     currentSummary = cachedSummary(for: book, includingOutdated: true, language: language)?.summary ?? ""
-                    isGenerating = false
                     continuation.finish(throwing: error)
                 }
             }
@@ -304,10 +305,18 @@ class AISummaryService: ObservableObject {
         DebugLogger.info("AISummaryService: 书籍 = \(book.displayTitle)")
         
         let fullSummary = try await generateBookSummaryRawResponse(title: book.displayTitle, author: book.displayAuthor, chapters: chapters, language: language)
+        guard language == AppSettings.shared.language.resolved() else { return }
         DebugLogger.success("AISummaryService: 流式API调用完成")
         DebugLogger.info("AISummaryService: 完整摘要长度 = \(fullSummary.count)")
         
-        await simulateStreamOutput(fullSummary, continuation: continuation)
+        try await simulateStreamOutput(fullSummary, continuation: continuation)
+        try Task.checkCancellation()
+        // Opening an already saved edition after a language change starts no replacement stream.
+        guard language == AppSettings.shared.language.resolved() else {
+            currentSummary = ""
+            generationProgress = 0
+            return
+        }
         DebugLogger.success("AISummaryService: 流式输出完成")
         
         // 解析与缓存生成的摘要（章节级摘要改为按需生成）
@@ -326,7 +335,8 @@ class AISummaryService: ObservableObject {
         DebugLogger.success("AISummaryService: 摘要已缓存到Core Data")
     }
     
-    private func simulateStreamOutput(_ text: String, continuation: AsyncThrowingStream<String, Error>.Continuation) async {
+    @MainActor
+    private func simulateStreamOutput(_ text: String, continuation: AsyncThrowingStream<String, Error>.Continuation) async throws {
         DebugLogger.info("AISummaryService: 开始模拟流式输出")
         DebugLogger.info("AISummaryService: 文本总长度 = \(text.count) 字符")
         
@@ -336,14 +346,11 @@ class AISummaryService: ObservableObject {
         var currentText = ""
         
         for (index, word) in words.enumerated() {
+            try Task.checkCancellation()
             currentText += word + " "
-            let textSnapshot = currentText
-            continuation.yield(textSnapshot)
-            
-            await MainActor.run {
-                currentSummary = textSnapshot
-                generationProgress = Double(index + 1) / Double(words.count)
-            }
+            currentSummary = currentText
+            generationProgress = Double(index + 1) / Double(words.count)
+            continuation.yield(currentText)
             
             // 每10个词输出一次进度日志
             if (index + 1) % 10 == 0 {
@@ -351,7 +358,7 @@ class AISummaryService: ObservableObject {
             }
             
             // 模拟网络延迟
-            try? await Task.sleep(nanoseconds: 50_000_000) // 50ms
+            try await Task.sleep(nanoseconds: 50_000_000) // 50ms
         }
         
         DebugLogger.success("AISummaryService: 流式输出完成")

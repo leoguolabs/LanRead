@@ -136,6 +136,40 @@ struct AIReadingWorkflowTests {
     }
 
     @Test @MainActor
+    func newSummaryStreamSupersedesEarlierChineseEdition() async throws {
+        let store = PersistenceController(inMemory: true)
+        let book = Book(context: store.container.viewContext)
+        book.id = UUID()
+        book.title = "Lighthouse"
+        book.fileFormat = "epub"
+        book.aiSummaryGeneratedAt = Date()
+        let service = AISummaryService.shared
+
+        func setCachedEdition(_ text: String, language: AppLanguage) throws {
+            let details = AISummaryService.SavedGuideDetails(keyPoints: [], language: language.rawValue)
+            book.aiKeyPoints = String(decoding: try JSONEncoder().encode(details), as: UTF8.self)
+            book.aiSummary = text
+        }
+
+        // Replay cached guides so the two streams overlap without real network requests.
+        try setCachedEdition("简体 旧摘要 还在 逐段 显示", language: .zhHans)
+        var earlier = service.generateSummaryStream(for: book, language: .zhHans).makeAsyncIterator()
+        let firstPart = try await earlier.next()
+        #expect(firstPart?.hasPrefix("简体") == true)
+
+        try setCachedEdition("繁體新摘要", language: .zhHant)
+        var latest = ""
+        for try await text in service.generateSummaryStream(for: book, language: .zhHant) {
+            latest = text
+        }
+        while try await earlier.next() != nil {}
+        #expect(latest.trimmingCharacters(in: .whitespaces) == "繁體新摘要")
+        #expect(service.currentSummary == latest)
+        #expect(!service.isGenerating)
+        #expect(service.error == nil)
+    }
+
+    @Test @MainActor
     func readsSavedGuideAndSkimmingChapterWithoutTheSourceFile() async throws {
         let persistence = PersistenceController(inMemory: true)
         let context = persistence.container.viewContext

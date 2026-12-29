@@ -48,6 +48,41 @@ private final class DiscoverFixture: URLProtocol {
 
 struct RecommendationReadingTests {
     @Test
+    func savedGuideTitleFollowsTheInterfaceWithoutTranslatingTheEdition() {
+        let title = "傲慢與偏見"
+        for label in ["Reading Guide", "閱讀導讀", "阅读导读", "導讀", "読書ガイド", "독서 가이드", "पठन मार्गदर्शिका"] {
+            let saved = "\(title) · \(label)"
+            #expect(PublishedReadingGuide.displayTitle(saved, in: .zhHant) == "傲慢與偏見 · 導讀")
+            #expect(PublishedReadingGuide.displayTitle(saved, in: .en) == "傲慢與偏見 · Reading Guide")
+        }
+        #expect(PublishedReadingGuide.displayTitle("原書 · 附錄", in: .en) == "原書 · 附錄")
+    }
+
+    @Test
+    func bundledSearchIndexIncludesTraditionalChineseTitlesAndSubtitles() throws {
+        struct Index: Decodable {
+            let books: [RecommendedBook]
+        }
+
+        let url = try #require(Bundle.main.url(forResource: "BookMapIndex", withExtension: "json"))
+        let books = try JSONDecoder().decode(Index.self, from: Data(contentsOf: url)).books
+        let habits = try #require(books.first { $0.id == "OL17930368W" })
+        #expect(habits.displayTitle(in: .zhHant) == "原子習慣")
+        #expect(habits.searchText.contains("原子習慣"))
+        #expect(habits.searchText.contains("掌控习惯"))
+        let sapiens = try #require(books.first { $0.id == "OL17075811W" })
+        let subtitle = try #require(sapiens.displaySubtitle(in: .zhHant))
+        #expect(subtitle.contains("人類大歷史"))
+        #expect(sapiens.searchText.contains(subtitle))
+
+        let timeMachine = try #require(books.first { $0.id == "OL52267W" })
+        #expect(timeMachine.displayTitle(in: .zhHant) == "時間機器")
+        let orwell = try #require(books.first { $0.id == "OL1168083W" })
+        #expect(orwell.searchText.contains("1984"))
+        #expect(orwell.searchText.contains("一九八四"))
+    }
+
+    @Test
     func adFreeGuideCreditsFollowTheDownloadedEdition() throws {
         let previous = try #require(FreeGuidePolicy.shared)
         for (workID, oldSource) in previous.works {

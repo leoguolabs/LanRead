@@ -14,8 +14,8 @@ def main():
     if layout.get("version") != 2 or len(ids) != len(layout["nodes"]) or ids != {book["id"] for book in books}:
         raise ValueError("Rebuild the full map with recommendations/scripts/build_book_map.py")
     fields = {
-        "id", "title", "zh", "aliases", "authors", "topics", "readers", "recommendations",
-        "year", "subtitle", "score", "mentions", "cover", "openLibraryCover", "coverArtwork",
+        "id", "title", "zh", "zhHant", "subtitle", "subtitleHant", "aliases", "authors", "topics",
+        "readers", "recommendations", "year", "score", "mentions", "cover", "openLibraryCover", "coverArtwork",
     }
     entries = [
         {key: value for key, value in book.items() if key in fields}

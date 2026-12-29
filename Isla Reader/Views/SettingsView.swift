@@ -80,6 +80,8 @@ struct SettingsView: View {
                         .accessibilityIdentifier("settings.translation.picker")
                     }
                 }
+                // Rebuild both menus so the unselected “Follow System” item uses the new interface language.
+                .id(appSettings.language)
                 .listRowBackground(LanReadColors.surface)
                 
                 // Reading Settings
