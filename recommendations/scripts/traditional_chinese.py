@@ -180,12 +180,24 @@ def taiwan_text(text, topics=()):
     return re.sub(r"(?<![外裡桌])面包", "麵包", converted)
 
 
-def localize_book(book):
+def add_guide_title(book, title):
+    if not title:
+        return
+    # A translated edition number alone (e.g. C++ Primer（第五版）) is not a translated title.
+    if not book.get("zhHant") and re.search(r"[\u3400-\u9fff]", title.partition("（")[0]):
+        book["zhHant"] = title
+    names = [book["title"], book.get("zh", ""), book.get("zhHant", ""), *book.get("aliases", [])]
+    if not any(title in name for name in names):
+        book.setdefault("aliases", []).append(title)
+
+
+def localize_book(book, guide_title=None):
     topics = book.get("topics", ())
     if book.get("zh"):
         book["zhHant"] = taiwan_text(book["zh"], topics)
     if book.get("subtitle"):
         book["subtitleHant"] = taiwan_text(book["subtitle"], topics)
+    add_guide_title(book, guide_title)
 
 
 def localize_bibliography(bibliography, topics=()):

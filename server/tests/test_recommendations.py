@@ -84,9 +84,11 @@ def test_discover_head_checks_book_status_without_rendering(monkeypatch):
 
 def test_public_catalog_and_native_api_use_the_same_work_and_guides():
     with TestClient(site) as client:
-        books = client.get("/data/books.json").json()
+        snapshot = client.get("/data/books.json")
+        books = snapshot.json()
         manifest = client.get("/data/guides.json").json()
         meta = client.get("/data/catalog.json").json()
+        assert meta["booksSHA256"] == hashlib.sha256(snapshot.content).hexdigest()
         assert len(set(b["id"] for b in books)) == meta["count"] == len(books)
         assert books == sorted(books, key=lambda b: (-b["recommendations"], -b["readers"], b["id"]))
         for work, languages in manifest.items():

@@ -6,6 +6,8 @@
 
 重建书目和内容简介前，需在构建环境安装 `OpenCC==1.4.2`，例如用 `uv run --with OpenCC==1.4.2` 运行原有构建命令。`traditional_chinese.py` 按书籍主题选词，生成 `zhHant`、`subtitleHant` 和 `summaryHant`。服务器直接读取生成的静态文件，不需要安装转换工具。
 
+构建书目时，`build_catalog.py` 会读取站点 `data/guides.json` 指向的已发布繁体导读，用导读标题补齐缺失的繁体书名，并将不同译名加入搜索别名。请一并发布 `books.json`、`featured.json`、`records/` 及 `catalog.json`。`catalog.json` 中的 `booksSHA256` 随书目内容更新，让旧版 iOS App 在内置索引过期时从网站加载新书目。
+
 从仓库根目录运行以下命令可为已有的简体导读生成繁体初稿。命令会检查原稿、重建授权说明、校验关键词和释义，遇到同名输出文件时停止。核对书名、专有名词和具体语境后，再按下文的发布流程处理。
 
 ```sh

@@ -1,5 +1,6 @@
 """Build the distributable book index from the public Hacker Books snapshot."""
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -22,6 +23,23 @@ def packed(value):
 def write_json(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(packed(value))
+
+
+def published_traditional_titles(directory):
+    """Use published editions only. Drafts may change before publication."""
+    manifest = directory / "guides.json"
+    if not manifest.is_file():
+        return {}
+    titles = {}
+    for work, editions in json.loads(manifest.read_bytes()).items():
+        digest = editions.get("zh-Hant")
+        if not digest:
+            continue
+        guide = json.loads((directory / "guides" / f"{digest}.json").read_bytes())
+        if guide["workID"] != work or guide["language"] != "zh-Hant":
+            raise ValueError(f"Incorrect Traditional Chinese edition for {work}")
+        titles[work] = guide["title"]
+    return titles
 
 
 def load_source(cache, name):
@@ -140,6 +158,7 @@ def main():
     pinyin = load("py-index")
     if len({b["id"] for b in books}) != len(books) or len(books) != meta["n_books"]:
         raise ValueError("Index count and source manifest disagree")
+    guide_titles = published_traditional_titles(SITE / "data")
     catalog = []
     for b in books:
         row = dict(id=b["id"], title=b["t"], authors=b.get("a", []), topics=b["tp"],
@@ -152,7 +171,7 @@ def main():
         aliases = b.get("k", []) + pinyin.get(b["id"], [])
         if aliases:
             row["aliases"] = aliases
-        localize_book(row)
+        localize_book(row, guide_titles.get(row["id"]))
         catalog.append(row)
     catalog.sort(key=lambda b: (-b["recommendations"], -b["readers"], b["id"]))
     out = args.output
@@ -167,7 +186,9 @@ def main():
         partitions[int(book["id"][2:-1]) % 100].append(book)
     for number, records in enumerate(partitions):
         write_json(out / "records" / f"{number:02d}.json", records)
+    # iOS compares this manifest with its bundled search index before using it.
     write_json(out / "catalog.json", {"version": 1, "date": meta["generated"], "count": len(catalog),
+               "booksSHA256": hashlib.sha256((out / "books.json").read_bytes()).hexdigest(),
                "mentions": meta["n_mentions"], "topics": topics, "lastYear": meta["last_year"]})
     related = load("co-index")
     write_json(out / "co-index.json", related)

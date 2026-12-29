@@ -8,7 +8,28 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from guide import free_guide_footer, traditional_draft
-from traditional_chinese import taiwan_text
+from traditional_chinese import add_guide_title, taiwan_text
+
+
+class GuideTitleTest(unittest.TestCase):
+    def test_adds_missing_translations_and_preserves_other_search_names(self):
+        book = {"title": "The Time Machine"}
+        add_guide_title(book, "時間機器")
+        self.assertEqual(book, {"title": "The Time Machine", "zhHant": "時間機器"})
+
+        book = {"title": "Nineteen Eighty-Four", "zhHant": "1984", "aliases": ["Orwell"]}
+        for _ in range(2):
+            add_guide_title(book, "一九八四")
+        self.assertEqual(book["zhHant"], "1984")
+        self.assertEqual(book["aliases"], ["Orwell", "一九八四"])
+
+        book = {"title": "Effective Java"}
+        add_guide_title(book, "Effective Java")
+        self.assertEqual(book, {"title": "Effective Java"})
+
+        book = {"title": "C++ Primer"}
+        add_guide_title(book, "C++ Primer（第五版）")
+        self.assertEqual(book, {"title": "C++ Primer", "aliases": ["C++ Primer（第五版）"]})
 
 
 @unittest.skipUnless(find_spec("opencc"), "Install the catalog build dependency OpenCC==1.4.2")
