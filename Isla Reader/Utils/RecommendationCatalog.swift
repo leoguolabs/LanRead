@@ -281,43 +281,52 @@ struct PublishedReadingGuide: Decodable {
     let keyPoints: [String]
     let chapters: [SkimmingChapterSummary]
 
+    static func chapterContent(
+        _ chapter: SkimmingChapterSummary, copy: BooklistCopy
+    ) -> (paragraphs: [String], html: String) {
+        var paragraphs: [String] = []
+        var body = ""
+
+        func appendSection(_ items: [String], heading: String? = nil) {
+            let entries = items.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+            guard !entries.isEmpty else { return }
+            if let heading {
+                paragraphs.append(heading)
+                body += "<h2>\(Self.escapeHTML(heading))</h2>"
+            }
+            for entry in entries {
+                paragraphs.append(entry)
+                body += "<p>\(Self.escapeHTML(entry))</p>"
+            }
+        }
+
+        appendSection([chapter.aiNarrative])
+        appendSection(chapter.structure.map { "\($0.label) — \($0.insight)" })
+        appendSection(chapter.keySentences, heading: copy["keyPoints"])
+        let keywords = chapter.keywords.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        if let explanations = chapter.keywordExplanations, !explanations.isEmpty, !keywords.isEmpty {
+            let heading = copy["readerKeywords"]
+            paragraphs.append(heading)
+            body += "<h2>\(Self.escapeHTML(heading))</h2>"
+            for term in keywords {
+                let explanation = explanations[term]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                let detail = explanation.isEmpty ? "" : "　" + explanation
+                paragraphs.append(term + detail)
+                body += "<p><strong>\(Self.escapeHTML(term))</strong>\(Self.escapeHTML(detail))</p>"
+            }
+        } else {
+            appendSection([keywords.joined(separator: " · ")], heading: copy["readerKeywords"])
+        }
+        appendSection(chapter.inspectionQuestions, heading: copy["questions"])
+
+        return (paragraphs, body)
+    }
+
     func readerMetadata(author: String?, rightsCopy: BooklistCopy? = nil) -> EPubMetadata {
         let copy = rightsCopy ?? BooklistCopy(language: AppLanguage(rawValue: language) ?? .system)
         let readingChapters = chapters.enumerated().map { index, chapter in
-            var paragraphs: [String] = []
-            var body = ""
-
-            func appendSection(_ items: [String], heading: String? = nil) {
-                let entries = items.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-                guard !entries.isEmpty else { return }
-                if let heading {
-                    paragraphs.append(heading)
-                    body += "<h2>\(Self.escapeHTML(heading))</h2>"
-                }
-                for entry in entries {
-                    paragraphs.append(entry)
-                    body += "<p>\(Self.escapeHTML(entry))</p>"
-                }
-            }
-
-            appendSection([chapter.aiNarrative])
-            appendSection(chapter.structure.map { "\($0.label) — \($0.insight)" })
-            appendSection(chapter.keySentences, heading: copy["keyPoints"])
-            let keywords = chapter.keywords.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
-            if let explanations = chapter.keywordExplanations, !explanations.isEmpty, !keywords.isEmpty {
-                let heading = copy["readerKeywords"]
-                paragraphs.append(heading)
-                body += "<h2>\(Self.escapeHTML(heading))</h2>"
-                for term in keywords {
-                    let explanation = explanations[term]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-                    let detail = explanation.isEmpty ? "" : "　" + explanation
-                    paragraphs.append(term + detail)
-                    body += "<p><strong>\(Self.escapeHTML(term))</strong>\(Self.escapeHTML(detail))</p>"
-                }
-            } else {
-                appendSection([keywords.joined(separator: " · ")], heading: copy["readerKeywords"])
-            }
-            appendSection(chapter.inspectionQuestions, heading: copy["questions"])
+            let content = Self.chapterContent(chapter, copy: copy)
+            var body = content.html
 
             if let rightsCopy {
                 let rights = GuideRights(copy: rightsCopy, title: title, author: author,
@@ -344,7 +353,7 @@ struct PublishedReadingGuide: Decodable {
                 <p><a href="\(href)">\(Self.escapeHTML(rights.report)) · \(GuideRights.email)</a></p>
                 """
             }
-            return Chapter(title: chapter.chapterTitle, content: paragraphs.joined(separator: "\n\n"),
+            return Chapter(title: chapter.chapterTitle, content: content.paragraphs.joined(separator: "\n\n"),
                            htmlContent: "<h1>\(Self.escapeHTML(chapter.chapterTitle))</h1>" + body,
                            order: index, sourceHref: "chapter-\(index).xhtml")
         }

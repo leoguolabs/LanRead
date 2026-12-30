@@ -2223,58 +2223,84 @@ struct ReaderWebView: UIViewRepresentable {
             return bestRect;
         }
 
-        function sanitizeSelectionTextForFootnotes(rawText) {
-            var text = typeof rawText === 'string' ? rawText : '';
-            if (!text) { return ''; }
+        function hasFootnoteHint(linkNode, forSelection = false) {
+            if (!linkNode) { return false; }
+            var attrs = '';
+            try {
+                attrs = [
+                    linkNode.getAttribute('epub:type') || '',
+                    linkNode.getAttribute('type') || '',
+                    linkNode.getAttribute('role') || '',
+                    linkNode.getAttribute('rel') || '',
+                    linkNode.className || ''
+                ].join(' ').toLowerCase();
+            } catch (e) {
+                attrs = '';
+            }
+            if (attrs.indexOf('noteref') >= 0 ||
+                attrs.indexOf('footnote') >= 0 ||
+                attrs.indexOf('doc-noteref') >= 0) {
+                return true;
+            }
 
-            // Remove superscript citation digits (e.g. ¹²³) attached to selected text.
-            text = text.replace(/(\\S)[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, '$1');
-            // Remove bracket citation markers attached to text (e.g. word[12], word(12)).
-            text = text.replace(/(\\S)(?:\\[\\s*\\d{1,3}\\s*\\]|\\(\\s*\\d{1,3}\\s*\\))/g, '$1');
-            // Remove attached citation lists (e.g. path.3,4,5,6).
-            text = text.replace(/(\\S)(?:\\d{1,3}\\s*[,，]\\s*)+\\d{1,3}(?=\\s|$|[)\\]}"'”’.,;:!?。！？；：])/g, '$1');
-            // Remove a single trailing citation marker when it follows sentence punctuation.
-            text = text.replace(/([^\\d][.!?。！？:;；])\\s*\\d{1,3}(?=\\s|$|[)\\]}"'”’.,;:!?。！？；：])/g, '$1');
-            // Clean separators left behind after stripping link markers.
-            text = text.replace(/(?:\\s*[,，]\\s*){2,}/g, ', ');
-            text = text.replace(/(^|[\\s(\\[{])[,，\\s]+(?=\\s|$|[)\\]}.,;:!?。！？；：])/g, '$1');
-            text = text.replace(/[ \\t]{2,}/g, ' ');
-            return text.trim();
+            // An ordinary link to a notes page can contain prose the reader selected.
+            if (forSelection && !linkNode.closest('sup,sub') &&
+                !/^[\\s\\d\\[\\]()⁰¹²³⁴⁵⁶⁷⁸⁹*†‡]+$/.test(linkNode.textContent)) {
+                return false;
+            }
+            var href = '';
+            try { href = (linkNode.getAttribute('href') || '').toLowerCase(); } catch (e) {}
+            if (href.indexOf('footnote') >= 0 || href.indexOf('fn') >= 0 || href.indexOf('note') >= 0) {
+                return true;
+            }
+            return false;
         }
 
+        // A cloned range has no layout. Read its block boundaries explicitly without
+        // inserting characters into the live document used for highlight offsets.
         function extractSelectionTextWithoutFootnoteLinks(range, fallbackText) {
-            var fallback = typeof fallbackText === 'string' ? fallbackText : '';
-            if (!range || typeof range.cloneContents !== 'function') {
-                return sanitizeSelectionTextForFootnotes(fallback);
-            }
-
-            var resolvedText = fallback;
+            if (!range) { return fallbackText; }
             try {
-                var fragment = range.cloneContents();
-                if (fragment && fragment.querySelectorAll) {
-                    var links = Array.from(fragment.querySelectorAll('a'));
-                    links.forEach(function(link) {
-                        if (!link || !hasFootnoteHint(link)) { return; }
-                        var parent = link.parentNode;
-                        if (parent && parent.nodeType === Node.ELEMENT_NODE) {
-                            var tagName = String(parent.tagName || '').toLowerCase();
-                            if ((tagName === 'sup' || tagName === 'sub') && parent.parentNode) {
-                                parent.parentNode.removeChild(parent);
-                                return;
-                            }
+                const fragment = range.cloneContents();
+                const blocks = 'p,h1,h2,h3,h4,h5,h6,div,section,article,blockquote,li,pre,dt,dd,figcaption,tr';
+                let text = '';
+                let pendingBreaks = 0;
+
+                function visit(node) {
+                    if (node.nodeType === Node.TEXT_NODE) {
+                        let value = node.data;
+                        if (pendingBreaks) {
+                            value = value.trimStart();
+                            if (!value) { return; }
+                            text = text.trimEnd();
+                            if (text) { text += '\\n'.repeat(pendingBreaks); }
+                            pendingBreaks = 0;
                         }
-                        if (parent) {
-                            parent.removeChild(link);
-                        }
-                    });
+                        text += value;
+                        return;
+                    }
+                    if (node.nodeType !== Node.ELEMENT_NODE || isIgnoredReaderNode(node)) { return; }
+                    if (node.matches('a') && hasFootnoteHint(node, true)) { return; }
+                    if (node.matches('br')) {
+                        pendingBreaks = Math.min(2, pendingBreaks + 1);
+                        return;
+                    }
+                    const block = node.matches(blocks);
+                    // Pagination splits a single paragraph into adjacent elements.
+                    if (block && !node.matches('.reader-generated-continuation')) {
+                        pendingBreaks = 2;
+                    }
+                    node.childNodes.forEach(visit);
+                    if (block && !node.nextElementSibling?.matches('.reader-generated-continuation')) {
+                        pendingBreaks = 2;
+                    }
                 }
-                resolvedText = fragment && typeof fragment.textContent === 'string'
-                    ? fragment.textContent
-                    : fallback;
+
+                fragment.childNodes.forEach(visit);
+                return text.trim();
             } catch (e) {
-                resolvedText = fallback;
+                return fallbackText;
             }
-            return sanitizeSelectionTextForFootnotes(resolvedText);
         }
 
         function serializeSelection() {
@@ -4411,34 +4437,6 @@ struct ReaderWebView: UIViewRepresentable {
                         return true;
                     }
                     current = current.parentElement;
-                }
-                return false;
-            }
-
-            function hasFootnoteHint(linkNode) {
-                if (!linkNode) { return false; }
-                var attrs = '';
-                try {
-                    attrs = [
-                        linkNode.getAttribute('epub:type') || '',
-                        linkNode.getAttribute('type') || '',
-                        linkNode.getAttribute('role') || '',
-                        linkNode.getAttribute('rel') || '',
-                        linkNode.className || ''
-                    ].join(' ').toLowerCase();
-                } catch (e) {
-                    attrs = '';
-                }
-                if (attrs.indexOf('noteref') >= 0 ||
-                    attrs.indexOf('footnote') >= 0 ||
-                    attrs.indexOf('doc-noteref') >= 0) {
-                    return true;
-                }
-
-                var href = '';
-                try { href = (linkNode.getAttribute('href') || '').toLowerCase(); } catch (e) {}
-                if (href.indexOf('footnote') >= 0 || href.indexOf('fn') >= 0 || href.indexOf('note') >= 0) {
-                    return true;
                 }
                 return false;
             }

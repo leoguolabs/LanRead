@@ -1630,20 +1630,7 @@ struct HighlightListSheet: View {
     }
 
     private func generateSharePreview(for highlight: Highlight) {
-        let payload = HighlightShareCardPayload.make(
-            highlightText: highlight.displayText,
-            noteText: noteText(for: highlight),
-            bookTitle: book.displayTitle,
-            chapterTitle: highlight.chapter,
-            chapterFallback: NSLocalizedString("highlight.list.unknown_chapter", comment: ""),
-            footerText: NSLocalizedString("highlight.share.footer", comment: ""),
-            footerSubtitleText: NSLocalizedString("highlight.share.footer_subtitle", comment: ""),
-            coverImageData: book.coverImageData,
-            profileDisplayName: appSettings.resolvedProfileDisplayName(
-                fallback: NSLocalizedString("settings.profile.default_display_name", comment: "")
-            ),
-            profileAvatarData: appSettings.profileAvatarData
-        )
+        let payload = HighlightShareCardPayload.make(for: highlight, appSettings: appSettings)
         let highlightObjectID = highlight.objectID
         generatingShareHighlightObjectID = highlightObjectID
         DebugLogger.info("HighlightListSheet: 开始生成分享图 - \(book.displayTitle)")

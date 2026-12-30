@@ -10,6 +10,23 @@ import UIKit
 
 struct HighlightShareCardRendererTests {
     @Test
+    func restoresOnlyMatchingGuideParagraphsAcrossInterfaceLanguages() {
+        let chapter = SkimmingChapterSummary(
+            chapterTitle: "One", readingGoal: "", structure: [],
+            keySentences: ["First 🐟.", "Second."], keywords: ["ocean", "fish"],
+            inspectionQuestions: ["Why?"], aiNarrative: "", estimatedMinutes: 1
+        )
+        let selected = "🐟.Second.关键词ocean · fish带着问题读Wh"
+        #expect(HighlightShareCardPayload.restoringParagraphs(
+            in: selected, chapter: chapter, language: .en
+        ) == "🐟.\n\nSecond.\n\n关键词\n\nocean · fish\n\n带着问题读\n\nWh")
+        let changed = "First 🐟.Changed."
+        #expect(HighlightShareCardPayload.restoringParagraphs(
+            in: changed, chapter: chapter, language: .zhHans
+        ) == changed)
+    }
+
+    @Test
     func payloadUsesFallbackChapterAndDropsEmptyNote() {
         let payload = HighlightShareCardPayload.make(
             highlightText: "  Build momentum every day.  ",

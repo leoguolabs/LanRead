@@ -9,7 +9,16 @@ import Foundation
 
 enum SelectionTextSanitizer {
     static func sanitizedForHighlightAndAI(_ rawText: String) -> String {
-        var text = rawText.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Citation patterns must never consume a paragraph break or the number
+        // at the beginning of the next line.
+        rawText.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+            .map { sanitizeLine(String($0)) }
+            .joined(separator: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    private static func sanitizeLine(_ line: String) -> String {
+        var text = line.trimmingCharacters(in: .whitespaces)
         guard !text.isEmpty else { return "" }
 
         // Remove superscript citation digits (e.g. ¹²³) attached to text.

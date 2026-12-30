@@ -10,6 +10,7 @@ import UIKit
 
 struct HighlightShareCardPayload: Sendable {
     let highlightText: String
+    let guideHeadings: Set<String>
     let noteText: String?
     let profileDisplayName: String
     let profileAvatarData: Data?
@@ -23,8 +24,73 @@ struct HighlightShareCardPayload: Sendable {
         "— \(bookTitle) · \(chapterTitle)"
     }
 
+    private static let localizedHeadings: Set<String> = Set(
+        AppLanguage.allCases.filter { $0 != .system }.flatMap { language in
+            let copy = BooklistCopy(language: language)
+            return [copy["keyPoints"], copy["readerKeywords"], copy["questions"]]
+        }
+    )
+
+    @MainActor
+    static func make(for highlight: Highlight, appSettings: AppSettings) -> Self {
+        let book = highlight.book
+        let isGuide = book.fileFormat == PublishedReadingGuide.fileFormat
+        var text = highlight.displayText
+        if isGuide, !highlight.isMergedFromHighlights, !text.contains("\n"),
+           let index = highlight.readingLocation?.chapterIndex,
+           let chapter = SkimmingModeService.shared.publishedSummaries(for: book)[index] {
+            text = restoringParagraphs(in: text, chapter: chapter, language: appSettings.language)
+        }
+        return make(
+            highlightText: text,
+            guideHeadings: isGuide ? Self.localizedHeadings : [],
+            noteText: highlight.note,
+            bookTitle: book.displayTitle,
+            chapterTitle: highlight.chapter,
+            chapterFallback: NSLocalizedString("highlight.list.unknown_chapter", comment: ""),
+            footerText: NSLocalizedString("highlight.share.footer", comment: ""),
+            footerSubtitleText: NSLocalizedString("highlight.share.footer_subtitle", comment: ""),
+            coverImageData: book.coverImageData,
+            profileDisplayName: appSettings.resolvedProfileDisplayName(
+                fallback: NSLocalizedString("settings.profile.default_display_name", comment: "")
+            ),
+            profileAvatarData: appSettings.profileAvatarData
+        )
+    }
+
+    // Older selections stored adjacent DOM text nodes without separators. Only
+    // restore boundaries when the original selection still matches the guide.
+    static func restoringParagraphs(
+        in text: String, chapter: SkimmingChapterSummary, language: AppLanguage
+    ) -> String {
+        guard !text.isEmpty else { return text }
+        let languages = [language.resolved()] + AppLanguage.allCases.filter {
+            $0 != .system && $0 != language.resolved()
+        }
+        for language in languages {
+            let content = PublishedReadingGuide.chapterContent(chapter, copy: BooklistCopy(language: language))
+            let paragraphs = [chapter.chapterTitle] + content.paragraphs
+            let flat = paragraphs.joined() as NSString
+            let match = flat.range(of: text, options: .literal)
+            guard match.location != NSNotFound else { continue }
+            guard match == flat.range(of: text, options: [.literal, .backwards]) else { return text }
+
+            var offset = 0
+            var selected: [String] = []
+            for paragraph in paragraphs {
+                let span = NSRange(location: offset, length: paragraph.utf16.count)
+                let overlap = NSIntersectionRange(span, match)
+                if overlap.length > 0 { selected.append(flat.substring(with: overlap)) }
+                offset = NSMaxRange(span)
+            }
+            return selected.joined(separator: "\n\n")
+        }
+        return text
+    }
+
     static func make(
         highlightText: String,
+        guideHeadings: Set<String> = [],
         noteText: String?,
         bookTitle: String,
         chapterTitle: String?,
@@ -37,6 +103,7 @@ struct HighlightShareCardPayload: Sendable {
     ) -> HighlightShareCardPayload {
         HighlightShareCardPayload(
             highlightText: normalizedHighlightText(highlightText),
+            guideHeadings: guideHeadings,
             noteText: normalizedNoteText(noteText),
             profileDisplayName: normalizedProfileDisplayName(profileDisplayName),
             profileAvatarData: profileAvatarData,
@@ -471,13 +538,33 @@ private struct HighlightShareCardView: View {
         }
     }
 
+    private var quotation: AttributedString {
+        guard !payload.guideHeadings.isEmpty else {
+            return AttributedString("“\(payload.highlightText)”")
+        }
+        var quote = AttributedString("“")
+        var followsHeading = false
+        for (index, paragraph) in payload.highlightText.components(separatedBy: "\n\n").enumerated() {
+            if index > 0 { quote += AttributedString(followsHeading ? "\n" : "\n\n") }
+            var part = AttributedString(paragraph)
+            followsHeading = payload.guideHeadings.contains(paragraph)
+            if followsHeading {
+                part.font = .system(size: 48, weight: .bold)
+                part.foregroundColor = attributionTextColor
+            }
+            quote += part
+        }
+        quote += AttributedString("”")
+        return quote
+    }
+
     private func cardContent(showLegacyFooter: Bool) -> some View {
         ZStack {
             backgroundGradient
 
             VStack(spacing: 36) {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("“\(payload.highlightText)”")
+                    Text(quotation)
                         .font(.system(size: 58, weight: .semibold, design: .serif))
                         .foregroundColor(highlightTextColor)
                         .lineSpacing(10)

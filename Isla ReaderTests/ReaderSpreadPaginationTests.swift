@@ -76,6 +76,49 @@ final class ReaderSpreadPaginationTests: XCTestCase {
         XCTAssertFalse(turn.isAnimating)
     }
 
+    func testSelectionKeepsBlocksAndLineBreaksWithoutMovingAnchors() async throws {
+        let ready = expectation(description: "Loaded selection fixture")
+        ready.assertForOverFulfill = false
+        let reader = ReaderWebView(
+            contentID: "selection-blocks",
+            htmlContent: """
+            <p>First <em>line</em>.<sup><a role="doc-noteref" href="#fn1">1</a></sup></p>
+            <p>12 <a href="notes.xhtml">readers</a></p><h2>关键词</h2><p><strong>ocean</strong> · fish<br>海洋</p>
+            """,
+            appSettings: .shared, isDarkMode: false, currentPageIndex: .constant(0),
+            totalPages: Binding(get: { 1 }, set: { _ in ready.fulfill() }),
+            selectionAction: .constant(nil), highlights: []
+        )
+        let (window, web) = try host(reader)
+        defer { window.isHidden = true }
+        await fulfillment(of: [ready], timeout: 10)
+        let result = try await web.evaluateJavaScript("""
+            (() => {
+                const root = getReaderBookRoot();
+                const range = document.createRange();
+                const first = root.querySelector('p');
+                const continuation = document.createElement('p');
+                continuation.className = 'reader-generated-continuation';
+                while (first.childNodes.length > 1) { continuation.appendChild(first.childNodes[1]); }
+                first.after(continuation);
+                range.setStart(first.firstChild, 2);
+                range.setEnd(root.querySelector('br').nextSibling, 1);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                const payload = serializeSelection();
+                return [payload.cleanedText,
+                        extractCleanedTextFromOffsets(payload.start, payload.end, buildTextSegments()),
+                        document.body.textContent.slice(payload.start, payload.end), range.toString()];
+            })()
+            """)
+        let values = try XCTUnwrap(result as? [String])
+        let expected = "rst line.\n\n12 readers\n\n关键词\n\nocean · fish\n海"
+        XCTAssertEqual(SelectionTextSanitizer.sanitizedForHighlightAndAI(values[0]), expected)
+        XCTAssertEqual(values[1], expected)
+        XCTAssertEqual(values[2], values[3])
+    }
+
     func testPortraitGuideCountsOnlyColumnsWithContent() async throws {
         let ready = expectation(description: "Paginated the guide")
         ready.assertForOverFulfill = false
