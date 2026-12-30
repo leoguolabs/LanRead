@@ -156,6 +156,12 @@ fi
 
 section "3) Privacy label + ATT consistency"
 
+if /usr/bin/python3 scripts/check-privacy-manifests.py; then
+    pass "Source privacy manifest passed tracking and data declaration checks"
+else
+    fail "Invalid source privacy manifest"
+fi
+
 has_admob=false
 has_att_call=false
 has_tracking_desc=false
@@ -324,10 +330,10 @@ if [ -f "$release_app/Info.plist" ]; then
             fail "Ad measurement startup must wait for user choice"
         fi
     fi
-    if plutil -lint "$release_app/PrivacyInfo.xcprivacy" >/dev/null 2>&1; then
-        pass "Release app includes a readable privacy manifest"
+    if /usr/bin/python3 scripts/check-privacy-manifests.py --app "$release_app"; then
+        pass "Release app and SDK privacy manifests and extension versions verified"
     else
-        fail "Release app privacy manifest is missing or malformed"
+        fail "Release privacy manifest or embedded bundle verification failed"
     fi
     if compgen -G "$release_app/*.md" >/dev/null || compgen -G "$release_app/LanReadIcon*.png" >/dev/null; then
         fail "Release app includes internal documentation or source icons"

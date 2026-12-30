@@ -17,6 +17,7 @@ resolve_workspace() {
 }
 
 workspace="$(resolve_workspace)"
+/usr/bin/python3 "$workspace/scripts/check-privacy-manifests.py"
 config_dir="$workspace/Config"
 config_file="$config_dir/AISecrets.xcconfig"
 
