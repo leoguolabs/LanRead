@@ -4,7 +4,7 @@
     "description": "How LanRead for iOS handles books, search, optional AI, ads, analytics and Notion sync, and how to change your choices.",
     "heading": "Privacy & Data Use",
     "lead": "This policy covers LanRead for iPhone and iPad and our services at lanread.top and isla-reader.top. You can read local books without an account. The new controls described here apply from iOS app version 1.1.0. Earlier versions are described separately.",
-    "updated": "Updated: 2026-12-28",
+    "updated": "Updated: 2026-12-30",
     "sections": {
       "principles": {
         "title": "Your library and search",
@@ -18,8 +18,9 @@
         "title": "Optional AI",
         "items": [
           "Online AI is optional and requires your separate permission before any reading text is shared with the AI provider. Choosing Don’t Allow stops new requests, including background refreshes. You can still read your books, published guides and saved results. Tracking and usage statistics are optional and never required to use AI.",
-          "The app can check the current provider, __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__), without sending reading content. Only after you allow AI sharing may it send the title, author, headings, chapter excerpts, selected text, questions, instructions, language and technical request details directly to this provider. This supports summaries, guided reading, translation, explanations and Q&A. Opening a saved summary may refresh it in the background.",
-          "The permission screen names the provider and processing region. With the US endpoint, storage is in the United States and inference can run in other countries. Alibaba Cloud normally keeps inputs and replies for up to 30 days. Legal and service security exceptions may extend this period. See <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud’s data retention policy</a>.",
+          "The app can check the current provider, __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__), without sending reading content. Only after you allow AI sharing may it send the title, author, headings, chapter excerpts, selected text, questions, instructions, language and technical request details to this provider through LanRead’s server. This supports summaries, guided reading, translation, explanations and Q&A. Opening a saved summary may refresh it in the background.",
+          "LanRead relays requests and replies without saving them. __AI_PROVIDER_NOTICE__ <a href=\"__AI_PROVIDER_POLICY__\" rel=\"noreferrer\">Provider data policy</a>",
+          "Older versions that show Alibaba Cloud send requests directly to DashScope. The permission screen names the provider and processing region. With the US endpoint, storage is in the United States and inference can run in other countries. Alibaba Cloud normally keeps inputs and replies for up to 30 days. Legal and service security exceptions may extend this period. See <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud’s data retention policy</a>.",
           "To prevent new requests, choose Don’t Allow under Settings → AI Data & Privacy. You can still read locally. Please avoid sending sensitive information or material you have no right to share."
         ]
       },
@@ -69,7 +70,7 @@
     "description": "澜阅 iOS 版如何处理书籍、搜索、AI、广告、使用统计和 Notion 同步数据，以及如何更改选择。",
     "heading": "隐私与数据使用",
     "lead": "本政策适用于澜阅 iPhone 和 iPad 版，以及 lanread.top 和 isla-reader.top 提供的配套服务。无需注册即可在本机阅读。下文的新开关从 iOS 版 1.1.0 起提供，旧版差异见后文。",
-    "updated": "更新日期：2026-12-28",
+    "updated": "更新日期：2026-12-30",
     "sections": {
       "principles": {
         "title": "书库与搜索",
@@ -83,8 +84,9 @@
         "title": "可选的 AI 功能",
         "items": [
           "在线 AI 为可选功能，仅在获得你单独的 AI 数据共享授权后才会发起新请求（包括后台刷新）。选择「不允许」后，App 会停止新的 AI 请求，你仍可阅读书籍、已发布的导读和已保存的结果。跟踪和使用统计均为可选项，拒绝不影响使用 AI。",
-          "App 可以在不发送阅读内容的情况下查询当前服务商 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。只有你同意后，设备才可能向该服务商直接发送书名、作者、章节标题及摘录、选中文字、提问、指令、语言和必要的技术信息，用于生成摘要、导读、翻译、解释和答疑。打开旧摘要时也可能在后台刷新。",
-          "授权页会显示服务商和处理地区。使用美国接入点时，数据存储在美国，推理计算可能在其他国家或地区进行。阿里云通常将输入和回复保留最多 30 天，法律或服务安全要求可能延长该期限。详见<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">阿里云数据保留政策</a>。",
+          "App 可以在不发送阅读内容的情况下查询当前服务商 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。只有你同意后，设备才可能通过澜阅服务器向该服务商发送书名、作者、章节标题及摘录、选中文字、提问、指令、语言和必要的技术信息，用于生成摘要、导读、翻译、解释和答疑。打开旧摘要时也可能在后台刷新。",
+          "澜阅服务器转发请求和回复，不保存其内容。 __AI_PROVIDER_NOTICE__ <a href=\"__AI_PROVIDER_POLICY__\" rel=\"noreferrer\">服务商数据政策</a>",
+          "授权页显示阿里云的旧版 App 仍直接向 DashScope 发送请求。授权页会显示服务商和处理地区。使用美国接入点时，数据存储在美国，推理计算可能在其他国家或地区进行。阿里云通常将输入和回复保留最多 30 天，法律或服务安全要求可能延长该期限。详见<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">阿里云数据保留政策</a>。",
           "如需停止新的内容请求，可在「设置」中的 AI 数据与隐私选项选择「不允许」。你仍可在本机阅读。请避免发送敏感信息或无权分享的内容。"
         ]
       },
@@ -134,7 +136,7 @@
     "description": "iOS 版 LanRead の書籍、検索、AI、広告、利用統計、Notion 同期に関するデータの扱いと設定方法をご案内します。",
     "heading": "プライバシーとデータ利用",
     "lead": "このポリシーは iPhone・iPad 版 LanRead と、lanread.top および isla-reader.top の関連サービスに適用されます。端末内の読書にアカウントは不要です。新しい設定は iOS 版 1.1.0 から利用できます。旧版との違いも下記に記載しています。",
-    "updated": "更新日：2026-12-28",
+    "updated": "更新日：2026-12-30",
     "sections": {
       "principles": {
         "title": "ライブラリと検索",
@@ -148,8 +150,9 @@
         "title": "任意の AI 機能",
         "items": [
           "オンライン AI は任意の機能であり、AI 提供元へのデータ共有を別途許可した場合のみ、バックグラウンド更新を含む新たなリクエストを送信します。許可を取り消すと新たな AI リクエストは停止し、書籍、公開ガイド、保存済みの結果は引き続き読めます。トラッキングと利用統計の共有は任意であり、AI の利用には不要です。",
-          "読書内容を送らずに、現在の事業者 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）を確認できます。許可した場合のみ、要約、ガイド、翻訳、解説、質問への回答のために、書名、著者、章の見出しや抜粋、選択した文、質問、指示、言語、必要な技術情報を端末から直接送ることがあります。過去に保存した要約を開くとバックグラウンドで更新する場合があります。",
-          "許可画面で事業者と処理地域を確認できます。米国の接続先では米国内にデータを保存し、推論は他国で行われることもあります。Alibaba Cloud は通常、入力と応答を最長 30 日間保管します。法律やサービスの安全上、延長される場合があります。<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud のデータ保持ポリシー</a>をご覧ください。",
+          "読書内容を送らずに、現在の事業者 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）を確認できます。許可した場合のみ、要約、ガイド、翻訳、解説、質問への回答のために、書名、著者、章の見出しや抜粋、選択した文、質問、指示、言語、必要な技術情報をLanRead のサーバー経由で送ることがあります。過去に保存した要約を開くとバックグラウンドで更新する場合があります。",
+          "LanRead のサーバーはリクエストと回答を中継し、内容を保存しません。 __AI_PROVIDER_NOTICE__ <a href=\"__AI_PROVIDER_POLICY__\" rel=\"noreferrer\">事業者のデータポリシー</a>",
+          "許可画面に Alibaba Cloud と表示される旧版では、端末から DashScope に直接送信します。許可画面で事業者と処理地域を確認できます。米国の接続先では米国内にデータを保存し、推論は他国で行われることもあります。Alibaba Cloud は通常、入力と応答を最長 30 日間保管します。法律やサービスの安全上、延長される場合があります。<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud のデータ保持ポリシー</a>をご覧ください。",
           "設定の AI データとプライバシーで「許可しない」を選ぶと新規送信が止まります。端末内の読書は続けられます。機密情報や共有する権利のない内容は送らないでください。"
         ]
       },
@@ -199,7 +202,7 @@
     "description": "iOS용 LanRead에서 책, 검색, AI, 광고, 사용 통계 및 Notion 동기화 데이터를 처리하는 방식과 설정 변경 방법을 안내합니다.",
     "heading": "개인정보 및 데이터 사용",
     "lead": "이 정책은 iPhone 및 iPad용 LanRead와 lanread.top 및 isla-reader.top의 관련 서비스에 적용됩니다. 계정 없이 기기에 있는 책을 읽을 수 있습니다. 새로운 설정은 iOS 앱 1.1.0부터 제공됩니다. 이전 버전의 차이점은 아래에서 설명합니다.",
-    "updated": "업데이트: 2026-12-28",
+    "updated": "업데이트: 2026-12-30",
     "sections": {
       "principles": {
         "title": "서재와 검색",
@@ -213,8 +216,9 @@
         "title": "선택적 AI 기능",
         "items": [
           "온라인 AI는 선택 기능이며, AI 제공사에 대한 데이터 공유를 별도로 허용한 경우에만 백그라운드 새로고침을 포함한 새 요청을 보냅니다. 허용을 철회하면 새 요청이 중단되며 책과 공개된 가이드, 저장된 결과는 계속 볼 수 있습니다. 추적과 사용 통계 공유는 선택 사항이며 AI 이용에 필요하지 않습니다.",
-          "앱은 읽은 내용을 전송하지 않고 현재 제공업체 __AI_PROVIDER_NAME__(__AI_PROVIDER_HOST__)를 확인합니다. 사용자가 허용한 후에만 기기에서 책 제목, 저자, 장 제목과 발췌문, 선택한 글, 질문, 지시문, 언어 및 필요한 기술 정보를 해당 업체로 직접 보낼 수 있습니다. 요약, 가이드, 번역, 설명 및 질의응답에 사용합니다. 이전에 저장한 요약을 열면 백그라운드에서 갱신할 수 있습니다.",
-          "권한 화면에서 제공업체와 처리 지역을 확인할 수 있습니다. 미국 접속점을 사용할 경우 미국에 데이터를 저장하며 다른 국가에서 추론을 수행할 수 있습니다. Alibaba Cloud는 일반적으로 입력과 응답을 최대 30일간 보관합니다. 법률 또는 서비스 보안상 기간이 연장될 수 있습니다. <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud의 데이터 보관 정책</a>을 참조하세요.",
+          "앱은 읽은 내용을 전송하지 않고 현재 제공업체 __AI_PROVIDER_NAME__(__AI_PROVIDER_HOST__)를 확인합니다. 사용자가 허용한 후에만 기기에서 책 제목, 저자, 장 제목과 발췌문, 선택한 글, 질문, 지시문, 언어 및 필요한 기술 정보를 LanRead 서버를 거쳐 해당 업체로 보낼 수 있습니다. 요약, 가이드, 번역, 설명 및 질의응답에 사용합니다. 이전에 저장한 요약을 열면 백그라운드에서 갱신할 수 있습니다.",
+          "LanRead 서버는 요청과 응답을 전달하며 내용을 저장하지 않습니다. __AI_PROVIDER_NOTICE__ <a href=\"__AI_PROVIDER_POLICY__\" rel=\"noreferrer\">제공업체 데이터 정책</a>",
+          "권한 화면에 Alibaba Cloud가 표시되는 이전 버전에서는 DashScope에 직접 요청을 보냅니다. 권한 화면에서 제공업체와 처리 지역을 확인할 수 있습니다. 미국 접속점을 사용할 경우 미국에 데이터를 저장하며 다른 국가에서 추론을 수행할 수 있습니다. Alibaba Cloud는 일반적으로 입력과 응답을 최대 30일간 보관합니다. 법률 또는 서비스 보안상 기간이 연장될 수 있습니다. <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud의 데이터 보관 정책</a>을 참조하세요.",
           "설정의 AI 데이터 및 개인 정보 보호에서 ‘허용 안 함’을 선택하면 새 전송이 중단됩니다. 계속해서 기기에 있는 책을 읽을 수 있습니다. 민감한 정보나 공유 권한이 없는 자료를 보내지 마세요."
         ]
       },
@@ -264,7 +268,7 @@
     "description": "जानें कि iOS के लिए LanRead किताबों, खोज, AI, विज्ञापनों, इस्तेमाल के आँकड़ों और Notion सिंक का डेटा कैसे संभालता है और आप अपने विकल्प कैसे बदल सकते हैं।",
     "heading": "गोपनीयता और डेटा का उपयोग",
     "lead": "यह नीति iPhone और iPad के लिए LanRead और lanread.top व isla-reader.top पर हमारी सेवाओं पर लागू होती है। डिवाइस पर पढ़ने के लिए खाता ज़रूरी नहीं है। नए विकल्प iOS ऐप के संस्करण 1.1.0 से उपलब्ध हैं। पुराने संस्करणों के अंतर नीचे दिए गए हैं।",
-    "updated": "अंतिम अपडेट: 2026-12-28",
+    "updated": "अंतिम अपडेट: 2026-12-30",
     "sections": {
       "principles": {
         "title": "लाइब्रेरी और खोज",
@@ -278,8 +282,9 @@
         "title": "वैकल्पिक AI सुविधाएँ",
         "items": [
           "ऑनलाइन AI वैकल्पिक है और AI सेवा के साथ सामग्री साझा करने की आपकी अलग अनुमति के बाद ही बैकग्राउंड अपडेट समेत नए अनुरोध भेजता है। अनुमति न देने पर नए अनुरोध रुक जाते हैं, और आप किताबें, प्रकाशित गाइड व सहेजे गए नतीजे पढ़ सकते हैं। ट्रैकिंग और इस्तेमाल के आँकड़े साझा करना वैकल्पिक है और AI के लिए ज़रूरी नहीं है।",
-          "ऐप आपकी पढ़ने की सामग्री भेजे बिना मौजूदा प्रदाता __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__) की पहचान देख सकता है। अनुमति के बाद ही आपका डिवाइस सारांश, गाइड, अनुवाद, व्याख्या और सवालों के जवाब के लिए किताब का नाम, लेखक, अध्याय के शीर्षक और अंश, चुना हुआ पाठ, सवाल, निर्देश, भाषा व ज़रूरी तकनीकी जानकारी प्रदाता को सीधे भेज सकता है। पहले सहेजा हुआ सारांश खोलने पर वह पृष्ठभूमि में अपडेट हो सकता है।",
-          "अनुमति स्क्रीन पर प्रदाता और डेटा संसाधित करने का क्षेत्र दिखता है। अमेरिकी सेवा का उपयोग करने पर डेटा अमेरिका में रखा जाता है और मॉडल की गणना दूसरे देशों में भी हो सकती है। Alibaba Cloud आम तौर पर इनपुट और जवाब अधिकतम 30 दिन रखता है। कानून या सेवा सुरक्षा के लिए अवधि बढ़ सकती है। <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud की डेटा रखने की नीति</a> देखें।",
+          "ऐप आपकी पढ़ने की सामग्री भेजे बिना मौजूदा प्रदाता __AI_PROVIDER_NAME__ (__AI_PROVIDER_HOST__) की पहचान देख सकता है। अनुमति के बाद ही आपका डिवाइस सारांश, गाइड, अनुवाद, व्याख्या और सवालों के जवाब के लिए किताब का नाम, लेखक, अध्याय के शीर्षक और अंश, चुना हुआ पाठ, सवाल, निर्देश, भाषा व ज़रूरी तकनीकी जानकारी LanRead के सर्वर के ज़रिए प्रदाता को भेज सकता है। पहले सहेजा हुआ सारांश खोलने पर वह पृष्ठभूमि में अपडेट हो सकता है।",
+          "LanRead का सर्वर अनुरोध और जवाब आगे भेजता है और उनकी सामग्री सहेजता नहीं है। __AI_PROVIDER_NOTICE__ <a href=\"__AI_PROVIDER_POLICY__\" rel=\"noreferrer\">प्रदाता की डेटा नीति</a>",
+          "जिन पुराने संस्करणों में अनुमति स्क्रीन पर Alibaba Cloud दिखता है, वे सीधे DashScope को अनुरोध भेजते हैं। अनुमति स्क्रीन पर प्रदाता और डेटा संसाधित करने का क्षेत्र दिखता है। अमेरिकी सेवा का उपयोग करने पर डेटा अमेरिका में रखा जाता है और मॉडल की गणना दूसरे देशों में भी हो सकती है। Alibaba Cloud आम तौर पर इनपुट और जवाब अधिकतम 30 दिन रखता है। कानून या सेवा सुरक्षा के लिए अवधि बढ़ सकती है। <a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">Alibaba Cloud की डेटा रखने की नीति</a> देखें।",
           "सेटिंग में AI डेटा और निजता के तहत ‘अनुमति न दें’ चुनने से नए अनुरोध रुक जाते हैं। डिवाइस पर पढ़ना जारी रहता है। संवेदनशील जानकारी या ऐसी सामग्री न भेजें जिसे साझा करने का अधिकार आपके पास नहीं है।"
         ]
       },
@@ -329,7 +334,7 @@
     "description": "瀾閱 iOS 版如何處理書籍、搜尋、AI、廣告、使用統計和 Notion 同步資料，以及如何更改選擇。",
     "heading": "隱私與資料使用",
     "lead": "本政策適用於瀾閱 iPhone 和 iPad 版，以及 lanread.top 和 isla-reader.top 提供的配套服務。無需註冊即可在本機閱讀。下文的新開關從 iOS 版 1.1.0 起提供，舊版差異見後文。",
-    "updated": "更新日期：2026-12-28",
+    "updated": "更新日期：2026-12-30",
     "sections": {
       "principles": {
         "title": "書庫與搜尋",
@@ -343,8 +348,9 @@
         "title": "可自行選用的 AI 功能",
         "items": [
           "線上 AI 為可自行選用的功能，僅在獲得你單獨的 AI 資料共享授權後才會送出新請求（包括背景重新整理）。選擇「不允許」後，App 會停止新的 AI 請求，你仍可閱讀書籍、已發布的導讀和已儲存的結果。追蹤和使用統計均為可選項，拒絕不影響使用 AI。",
-          "App 可以在不傳送閱讀內容的情況下查詢目前服務商 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。只有你同意後，裝置才可能向該服務商直接傳送書名、作者、章節標題及摘錄、選取文字、提問、指令、語言和必要的技術資訊，用於產生摘要、導讀、翻譯、解釋和問答。開啟舊摘要時也可能在背景重新整理。",
-          "授權頁會顯示服務商和處理地區。使用美國連線端點時，資料儲存在美國，推理計算可能在其他國家或地區進行。阿里雲通常將輸入和回覆最多保留 30 天，法律或服務安全要求可能延長該期限。詳見<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">阿里雲資料保留政策</a>。",
+          "App 可以在不傳送閱讀內容的情況下查詢目前服務商 __AI_PROVIDER_NAME__（__AI_PROVIDER_HOST__）。只有你同意後，裝置才可能透過瀾閱伺服器向該服務商傳送書名、作者、章節標題及摘錄、選取文字、提問、指令、語言和必要的技術資訊，用於產生摘要、導讀、翻譯、解釋和問答。開啟舊摘要時也可能在背景重新整理。",
+          "瀾閱伺服器轉送請求和回覆，不儲存其內容。 __AI_PROVIDER_NOTICE__ <a href=\"__AI_PROVIDER_POLICY__\" rel=\"noreferrer\">服務商資料政策</a>",
+          "授權頁顯示阿里雲的舊版 App 仍直接向 DashScope 傳送請求。授權頁會顯示服務商和處理地區。使用美國連線端點時，資料儲存在美國，推理計算可能在其他國家或地區進行。阿里雲通常將輸入和回覆最多保留 30 天，法律或服務安全要求可能延長該期限。詳見<a href=\"https://www.alibabacloud.com/help/en/model-studio/data-retention-policy/\" rel=\"noreferrer\">阿里雲資料保留政策</a>。",
           "如需停止新的內容請求，可在「設定 → AI 資料與隱私權」中選擇「不允許」。你仍可在本機閱讀。請避免傳送敏感資訊或無權分享的內容。"
         ]
       },

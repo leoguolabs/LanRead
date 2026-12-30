@@ -10,7 +10,6 @@
 "settings.ai_privacy.provider_label" = "Current third-party AI provider";
 "settings.ai_privacy.provider_loading" = "Loading provider information...";
 "settings.ai_privacy.provider_unknown" = "Unable to detect provider right now. See Privacy Policy for details.";
-"settings.ai_privacy.provider_location_format" = "Region details: %@";
 "settings.notifications" = "Notifications";
 "settings.about" = "About";
 "settings.support" = "Support";
@@ -458,12 +457,11 @@
 "ai.disclaimer" = "AI may generate incorrect information";
 "ai.consent.launch.title" = "AI Data Permission";
 "ai.consent.launch.intro" = "AI is optional. You can decline and keep reading.";
-"ai.consent.launch.usage" = "For summaries, chapter guides, translation and Q&A, your device may send the title, author, chapter headings and excerpts, selected text, questions and instructions directly to the provider below.";
+"ai.consent.launch.usage" = "For summaries, chapter guides, translation and Q&A, your device may send the title, author, chapter headings and excerpts, selected text, questions and instructions to the provider below through LanRead’s server.";
 "ai.consent.launch.location" = "LanRead temporarily verifies Apple’s signed app transaction to issue short-lived AI access. This check does not include your reading content.";
-"ai.consent.launch.third_party" = "When you open a saved summary, LanRead may refresh it in the background. Alibaba Cloud normally retains prompts and replies for up to 30 days. Legal or security exceptions may apply.";
+"ai.consent.launch.third_party" = "When you open a saved summary, LanRead may refresh it in the background. LanRead relays requests and replies without saving them.";
 "ai.consent.launch.third_party_provider_loading" = "Third-party AI provider: detecting...";
 "ai.consent.launch.third_party_provider_format" = "Third-party AI provider: %@";
-"ai.consent.launch.third_party_provider_location_format" = "Region details: %@";
 "ai.consent.launch.third_party_provider_unknown" = "Third-party AI provider: temporarily unavailable. Please review the Privacy Policy before enabling AI.";
 "ai.consent.launch.explicit_permission" = "Only share content you have permission to send. Avoid private information.";
 "ai.consent.launch.dont_show_again" = "Don't show this message again";
@@ -471,8 +469,6 @@
 "ai.consent.launch.manage_in_settings" = "You can review and update this permission later in Settings > AI Data & Privacy.";
 "ai.consent.launch.allow" = "Allow AI Data Sharing";
 "ai.consent.launch.decline" = "Don’t allow";
-"ai.provider.location.us" = "us: endpoint and data storage are both in the United States (Virginia), and model inference compute is dynamically scheduled globally.";
-"ai.provider.location.intl" = "intl: endpoint and data storage are both in Singapore, and model inference compute is dynamically scheduled globally (excluding mainland China).";
 
 // Notion OAuth
 "notion.connect" = "Connect Notion";

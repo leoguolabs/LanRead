@@ -79,8 +79,8 @@ fi
 
 # Provide safe defaults for local page/health validation.
 : "${ISLA_API_KEY:=local-dev-key}"
-: "${ISLA_API_ENDPOINT:=https://example.com/v1}"
-: "${ISLA_AI_MODEL:=qwen-flash}"
+: "${ISLA_API_ENDPOINT:=https://api.openai.com/v1}"
+: "${ISLA_AI_MODEL:=gpt-6.1-terra}"
 : "${ISLA_CLIENT_ID:=ios-LanRead}"
 : "${ISLA_CLIENT_SECRET:=local-dev-secret}"
 

@@ -10,7 +10,6 @@
 "settings.ai_privacy.provider_label" = "目前第三方 AI 服務商";
 "settings.ai_privacy.provider_loading" = "正在載入服務商資訊...";
 "settings.ai_privacy.provider_unknown" = "暫時無法辨識服務商，請先檢視隱私權政策。";
-"settings.ai_privacy.provider_location_format" = "服務地區：%@";
 "settings.notifications" = "通知提醒";
 "settings.about" = "關於";
 "settings.support" = "支援";
@@ -445,12 +444,11 @@
 "ai.disclaimer" = "AI 可能產生錯誤資訊";
 "ai.consent.launch.title" = "AI 資料權限提示";
 "ai.consent.launch.intro" = "AI 是可選功能。拒絕後仍可正常閱讀。";
-"ai.consent.launch.usage" = "為產生摘要、章節導讀、翻譯和問答，裝置可能把書名、作者、章節標題及摘錄、選取文字、問題和指令直接傳送給下方服務商。";
+"ai.consent.launch.usage" = "為產生摘要、章節導讀、翻譯和問答，裝置可能把書名、作者、章節標題及摘錄、選取文字、問題和指令透過瀾閱伺服器傳送給下方服務商。";
 "ai.consent.launch.location" = "瀾閱會暫時驗證 Apple 簽名的 App 交易憑證，用於簽發短期 AI 存取憑證。驗證不包含閱讀內容。";
-"ai.consent.launch.third_party" = "開啟已儲存的摘要時，瀾閱可能在背景更新它。阿里雲通常將輸入和回覆保留最多 30 天，法律或安全要求可能例外。";
+"ai.consent.launch.third_party" = "開啟已儲存的摘要時，瀾閱可能在背景更新摘要。瀾閱伺服器轉送請求和回覆，不儲存其內容。";
 "ai.consent.launch.third_party_provider_loading" = "第三方 AI 服務商：辨識中...";
 "ai.consent.launch.third_party_provider_format" = "第三方 AI 服務商：%@";
-"ai.consent.launch.third_party_provider_location_format" = "服務地區：%@";
 "ai.consent.launch.third_party_provider_unknown" = "第三方 AI 服務商：暫時無法辨識。啟用前請先檢視隱私權政策。";
 "ai.consent.launch.explicit_permission" = "只分享你有權傳送的內容，請勿輸入敏感資訊。";
 "ai.consent.launch.dont_show_again" = "不再提示";
@@ -458,8 +456,6 @@
 "ai.consent.launch.manage_in_settings" = "你可以稍後在「設定 > AI 資料與隱私權」中檢視並變更這項權限。";
 "ai.consent.launch.allow" = "同意並繼續";
 "ai.consent.launch.decline" = "不允許";
-"ai.provider.location.us" = "us：連線端點與資料儲存均位於美國維吉尼亞州，模型推論所需的運算資源由系統在全球動態調度。";
-"ai.provider.location.intl" = "intl：連線端點與資料儲存均位於新加坡，模型推論所需的運算資源由系統在全球動態調度（不含中國大陸）。";
 
 // Notion OAuth
 "notion.connect" = "連線 Notion";

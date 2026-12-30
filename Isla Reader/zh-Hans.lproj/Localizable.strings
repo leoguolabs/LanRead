@@ -10,7 +10,6 @@
 "settings.ai_privacy.provider_label" = "当前第三方 AI 提供方";
 "settings.ai_privacy.provider_loading" = "正在加载提供方信息...";
 "settings.ai_privacy.provider_unknown" = "暂时无法识别提供方，请先查看隐私政策。";
-"settings.ai_privacy.provider_location_format" = "地域说明：%@";
 "settings.notifications" = "通知提醒";
 "settings.about" = "关于";
 "settings.support" = "支持";
@@ -445,12 +444,11 @@
 "ai.disclaimer" = "AI 可能生成错误信息";
 "ai.consent.launch.title" = "AI 数据权限提示";
 "ai.consent.launch.intro" = "AI 是可选功能。拒绝后仍可正常阅读。";
-"ai.consent.launch.usage" = "为生成摘要、章节导读、翻译和答疑，设备可能把书名、作者、章节标题及摘录、选中文字、问题和指令直接发给下方服务商。";
+"ai.consent.launch.usage" = "为生成摘要、章节导读、翻译和答疑，设备可能把书名、作者、章节标题及摘录、选中文字、问题和指令通过澜阅服务器发给下方服务商。";
 "ai.consent.launch.location" = "澜阅会临时核验 Apple 签名的 App 交易凭据，用于签发短期 AI 访问凭据。验证不包含阅读内容。";
-"ai.consent.launch.third_party" = "打开已保存的摘要时，澜阅可能在后台更新它。阿里云通常将输入和回复保留最多 30 天，法律或安全要求可能例外。";
+"ai.consent.launch.third_party" = "打开已保存的摘要时，澜阅可能在后台更新它。澜阅服务器转发请求和回复，不保存其内容。";
 "ai.consent.launch.third_party_provider_loading" = "第三方 AI 提供方：识别中...";
 "ai.consent.launch.third_party_provider_format" = "第三方 AI 提供方：%@";
-"ai.consent.launch.third_party_provider_location_format" = "地域说明：%@";
 "ai.consent.launch.third_party_provider_unknown" = "第三方 AI 提供方：暂时无法识别。启用前请先查看隐私政策。";
 "ai.consent.launch.explicit_permission" = "只分享你有权发送的内容，请勿输入敏感信息。";
 "ai.consent.launch.dont_show_again" = "不再提示";
@@ -458,8 +456,6 @@
 "ai.consent.launch.manage_in_settings" = "你可以稍后在“设置 > AI 数据与隐私”中查看并修改该权限。";
 "ai.consent.launch.allow" = "同意并继续";
 "ai.consent.launch.decline" = "不允许";
-"ai.provider.location.us" = "us：接入点与数据存储均位于美国（弗吉尼亚）地域，模型推理计算资源在全球范围内动态调度。";
-"ai.provider.location.intl" = "intl：接入点与数据存储均位于新加坡地域，模型推理计算资源在全球范围内动态调度（不含中国内地）。";
 
 // Notion OAuth
 "notion.connect" = "连接 Notion";

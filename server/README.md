@@ -27,7 +27,7 @@ pip install -e .
 
 ```bash
 cp .env.example .env
-# 填写 ISLA_API_KEY、ISLA_API_ENDPOINT、ISLA_AI_MODEL、ISLA_CLIENT_ID、ISLA_CLIENT_SECRET，并指向 TLS 证书路径。
+# 填写 ISLA_AI_PROVIDER_FILE、ISLA_CLIENT_ID、ISLA_CLIENT_SECRET，并指向 TLS 证书路径。
 # 若需前端跨域，设置 ISLA_ALLOWED_ORIGINS 为逗号分隔值或 JSON 数组；留空/[] 则不启用 CORS。
 
 ```
@@ -67,16 +67,43 @@ uvicorn app.main:app --host 0.0.0.0 --port 8443 \
 
 ```bash
 curl --cacert certs/server.crt https://localhost:8443/health
-curl --cacert certs/server.crt https://localhost:8443/v1/ai/provider
+curl --cacert certs/server.crt https://localhost:8443/v2/ios/ai/provider
 ```
 
 ---
+
+## 动态配置 AI 供应商和模型
+
+把 [配置样例](ai-provider.example.json) 复制到仓库以外的私有目录，填写服务端密钥。生产文件由管理员持有，服务账号只读，权限为 0640。在服务端 `.env` 中设置 `ISLA_AI_PROVIDER_FILE=/etc/lanread/ai-provider.json`，首次启用或修改文件路径后重启 API 服务。此后每次请求读取同一份配置，处理中的请求沿用开始时的配置。
+
+在服务端工作目录中使用该服务的 Python 环境运行以下命令。只换模型时，确认供应商支持当前参数设置。
+
+```bash
+python -m app.configure_ai --model gpt-6.1-terra
+```
+
+更换供应商时准备完整的候选文件。填写真实服务商名称、API 基础地址、模型、密钥、数据政策链接和对应的保留说明。在隔离环境验证上游调用，再执行替换。
+
+```bash
+python -m app.configure_ai --config /secure/path/candidate.json
+```
+
+命令检查格式和权限，再原子替换文件。它不发起付费请求。可通过 `GET /v2/ios/ai/provider` 查看生效的名称、主机、模型、授权标识和各语言说明。回滚时用同一命令载入之前的私有配置。不要将密钥放入 Git 或命令参数。
+
+- `protocol` 可选 `openai`、`dashscope`、`compatible`。三种均使用 HTTPS、Bearer 认证和文本 Chat Completions 接口。`endpoint` 省略末尾的 `/chat/completions`。OpenAI 使用 `max_completion_tokens` 和 `store=false`。另两种使用 `max_tokens`，DashScope 还会关闭思考。协议不同的服务需要在服务端增加适配。
+- `reasoning_effort` 可省略。模型不接受温度参数时，将 `send_temperature` 设为 `false`。换供应商时移除只适用于原模型的选项。
+- `notices` 支持 en、zh-Hans、zh-Hant、ja、ko、hi，缺少翻译时显示必填的英文说明。名称、地址、隐私政策链接或说明变更后，旧票据收到 409，App 重新请求授权。只更换模型或轮换密钥时，已获授权的用户可以继续使用。
+- 配置文件不存在、不可读或格式错误时，新版 AI 接口返回 503。只有未设置文件路径的旧部署才使用 `ISLA_API_ENDPOINT`、`ISLA_AI_MODEL` 和 `ISLA_API_KEY` 静态 OpenAI 配置。
+- 迁移时先将原 DashScope 的密钥、地址和模型分别移到 `ISLA_LEGACY_API_KEY`、`ISLA_LEGACY_API_ENDPOINT` 和 `ISLA_LEGACY_AI_MODEL`。旧版只使用这组配置，缺少时会停止签发临时令牌。新版不会回退到旧服务。
+- AI 和统计票据分别保存在进程内。保持单进程运行，扩容前需要共享票据存储或会话亲和。重启后旧票据失效。
 
 ## 端点
 
 - `GET /health` — 健康检查。
 - `GET /privacy` 以及 `/zh/privacy`、`/ja/privacy`、`/ko/privacy`、`/hi/privacy` 按当前提供方展示政策，不载入站点分析脚本。
-- `GET /v1/ai/provider` 仅提供当前服务商主机名，用户确认前不申请令牌。
+- `GET /v2/ios/ai/provider` 用于授权前展示当前提供方及其数据处理说明。通过 Apple 安装验证后，`POST /v2/ios/ai/ticket` 签发仅用于 LanRead 转发接口的短期票据。
+- `POST /v2/ios/ai/chat/completions` 通过 Bearer 票据验证请求，只向已获授权的供应商转发文本，模型由服务端指定。限制请求大小和输出长度。转发时不携带 Apple 凭据或用户请求头。
+- 旧版使用 `GET /v1/ai/provider` 查询 DashScope 服务商。
 - `POST /v2/ios/ai` 接收 `signed_app_transaction`，使用 Apple 官方服务端库验证签名、环境和 Bundle ID。生产凭证另验 Apple App ID。令牌请求有效期最多 300 秒，返回的可用期扣除 15 秒余量。服务不可用时停止签发。
 - `POST /v2/ios/metrics` 使用同样的安装验证，返回有效期 15 分钟、仅可写入统计的随机票据。票据与凭证不建立持久映射。验证阶段不保存交易原文。iOS 默认不启用统计。
 - `POST /v1/keys/ai` 兼容旧客户端签名。该接口同样只返回临时令牌及服务地址、模型。
@@ -146,7 +173,7 @@ source .venv/bin/activate
 
 ```
 
-1. 确认 `.env` 已在 `server/` 目录且变量齐全（例如 `ISLA_API_ENDPOINT/ISLA_AI_MODEL/ISLA_API_KEY/ISLA_CLIENT_ID/ISLA_CLIENT_SECRET` 等）。
+1. 确认 `.env` 已在 `server/` 目录且变量齐全（例如 `ISLA_AI_PROVIDER_FILE/ISLA_CLIENT_ID/ISLA_CLIENT_SECRET` 等）。
 
 > systemd 模式下建议用 EnvironmentFile 显式加载 .env（见下文）。
 > 

@@ -790,28 +790,20 @@ final class SkimmingModeService {
             throw SkimmingModeError.apiError(error.localizedDescription)
         }
         
-        guard let url = URL(string: "\(config.endpoint)/chat/completions") else {
-            throw SkimmingModeError.apiError("Invalid API endpoint")
-        }
-        
-        var body: [String: Any] = [
-            "model": config.model,
+        let body: [String: Any] = [
             "messages": [["role": "user", "content": prompt]],
             "temperature": temperature,
-            "max_tokens": maxTokens
+            "max_completion_tokens": maxTokens
         ]
-        if AICompatibilityOptions.shouldExplicitlyDisableThinking(for: config.endpoint) {
-            body["enable_thinking"] = false
-        }
         
         guard let jsonData = try? JSONSerialization.data(withJSONObject: body) else {
             throw SkimmingModeError.apiError("Unable to encode request body")
         }
         
-        var request = URLRequest(url: url)
+        var request = URLRequest(url: config.completionURL)
         request.httpMethod = "POST"
         request.httpBody = jsonData
-        request.setValue("Bearer \(config.apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(config.ticket)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.timeoutInterval = 60
 

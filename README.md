@@ -71,7 +71,9 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 - Full local data reset (Core Data + imported book files + cached summaries)
 
 ### Security and Operations
-- AI discloses the current provider before consent. Verified installations receive temporary access. (`GET /v1/ai/provider`, `POST /v2/ios/ai`)
+- The app displays the provider returned by `GET /v2/ios/ai/provider`. After consent and Apple installation verification, it obtains a short-lived LanRead ticket from `POST /v2/ios/ai/ticket`. The app sends text only to LanRead.
+- Set `ISLA_AI_PROVIDER_FILE` to a private JSON file outside the repository. The server reads it on each request. Change the model without renewing consent. A change of provider, endpoint or privacy disclosure requires fresh consent before forwarding. See [server setup](server/README.md).
+- Older apps still need `ISLA_LEGACY_API_KEY`, `ISLA_LEGACY_API_ENDPOINT` and `ISLA_LEGACY_AI_MODEL` for DashScope temporary tokens.
 - Search runs on the device. Usage statistics are off by default.
 - App update prompt policy fetch (`/v1/app/update-policy`)
 - Optional metrics reporting to backend (`POST /v2/ios/metrics`, `POST /v1/metrics`)

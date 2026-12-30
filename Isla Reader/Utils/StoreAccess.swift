@@ -35,7 +35,7 @@ final class PrivateTransport: NSObject, URLSessionTaskDelegate {
 
 struct StoreAccess {
     enum Purpose: String {
-        case ai
+        case ai = "ai/ticket"
         case metrics
     }
 

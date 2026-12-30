@@ -85,32 +85,23 @@ final class ReadingAIService {
             throw ReadingAIError.api(error.localizedDescription)
         }
 
-        guard let url = URL(string: "\(config.endpoint)/chat/completions") else {
-            DebugLogger.error("ReadingAIService: 无效的AI端点")
-            throw ReadingAIError.invalidEndpoint
-        }
-
-        var requestBody: [String: Any] = [
-            "model": config.model,
+        let requestBody: [String: Any] = [
             "messages": [
                 ["role": "system", "content": "You are an assistant embedded in an eBook reader. Keep answers concise and reader-friendly."],
                 ["role": "user", "content": prompt]
             ],
             "temperature": temperature,
-            "max_tokens": maxTokens
+            "max_completion_tokens": maxTokens
         ]
-        if AICompatibilityOptions.shouldExplicitlyDisableThinking(for: config.endpoint) {
-            requestBody["enable_thinking"] = false
-        }
 
         guard let jsonData = try? JSONSerialization.data(withJSONObject: requestBody) else {
             DebugLogger.error("ReadingAIService: 请求体序列化失败")
             throw ReadingAIError.api("Invalid request body")
         }
 
-        var request = URLRequest(url: url)
+        var request = URLRequest(url: config.completionURL)
         request.httpMethod = "POST"
-        request.setValue("Bearer \(config.apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(config.ticket)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = jsonData
         request.timeoutInterval = 45.0
@@ -133,7 +124,6 @@ final class ReadingAIService {
             )
         }
 
-        DebugLogger.info("ReadingAIService: 发送AI请求 model=\(config.model)")
 
         do {
             let (data, response) = try await AIConfig.send(request, using: config)

@@ -33,15 +33,17 @@ class KeyResponse(BaseModel):
 @router.get("/v1/ai/provider")
 async def provider(settings: Settings = Depends(get_settings)) -> dict[str, str]:
     """Disclosure requires no authorization, model call or credential issuance."""
-    endpoint = urlsplit(settings.api_endpoint)
-    if endpoint.scheme != "https" or endpoint.hostname not in TOKEN_HOSTS:
+    endpoint = urlsplit(settings.legacy_api_endpoint)
+    if (not settings.legacy_api_key or not settings.legacy_ai_model
+            or endpoint.scheme != "https" or endpoint.hostname not in TOKEN_HOSTS):
         raise HTTPException(503, "AI provider unavailable")
     return {"host": endpoint.hostname}
 
 
 async def _temporary_key(settings: Settings, nonce: str) -> KeyResponse:
-    endpoint = urlsplit(settings.api_endpoint)
-    if (endpoint.scheme != "https" or endpoint.hostname not in TOKEN_HOSTS
+    endpoint = urlsplit(settings.legacy_api_endpoint)
+    if (not settings.legacy_api_key or not settings.legacy_ai_model
+            or endpoint.scheme != "https" or endpoint.hostname not in TOKEN_HOSTS
             or endpoint.username or endpoint.password or endpoint.port not in (None, 443)
             or endpoint.query or endpoint.fragment):
         raise HTTPException(503, "AI provider does not support temporary access")
@@ -52,13 +54,13 @@ async def _temporary_key(settings: Settings, nonce: str) -> KeyResponse:
             response = await client.post(
                 f"https://{endpoint.hostname}/api/v1/tokens",
                 params={"expire_in_seconds": lifetime},
-                headers={"Authorization": f"Bearer {settings.api_key}"},
+                headers={"Authorization": f"Bearer {settings.legacy_api_key}"},
             )
         response.raise_for_status()
         body = response.json()
         token = body["token"]
         remaining = int(body["expires_at"]) - int(time())
-        if (not isinstance(token, str) or not token.startswith("st-") or token == settings.api_key
+        if (not isinstance(token, str) or not token.startswith("st-") or token == settings.legacy_api_key
                 or not 20 < remaining <= lifetime + 10):
             raise ValueError("Invalid temporary credential")
     except (httpx.HTTPError, ValueError, TypeError, KeyError, OverflowError):
@@ -66,8 +68,8 @@ async def _temporary_key(settings: Settings, nonce: str) -> KeyResponse:
         raise HTTPException(503, "Temporary AI access is unavailable") from None
     return KeyResponse(
         api_key=token,
-        api_endpoint=settings.api_endpoint.rstrip("/"),
-        model=settings.ai_model,
+        api_endpoint=settings.legacy_api_endpoint.rstrip("/"),
+        model=settings.legacy_ai_model,
         expires_in=min(lifetime, remaining) - 15,
         issued_at=datetime.now(timezone.utc),
         nonce=nonce,

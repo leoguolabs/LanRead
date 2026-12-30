@@ -5,13 +5,13 @@ from functools import lru_cache
 from html import escape
 from pathlib import Path
 from typing import Dict
-from urllib.parse import urlparse
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from jinja2 import Environment, FileSystemLoader
 
 from ..discovery import locales as discovery_locales, render_footer
+from ..ai_provider import current_provider
 from ..config import get_settings
 from ..seo_analytics import record_page_hit
 from ..seo_meta import (
@@ -59,49 +59,6 @@ _ALLOWED_LANDING_COPY_LANGS = {code for code, *_ in LANGUAGES}
 _NON_DEFAULT_LANGS = _ALLOWED_LANDING_COPY_LANGS - {"en"}
 _PUBLIC_HTML_CACHE = "public, max-age=3600, stale-while-revalidate=86400"
 _templates = Environment(loader=FileSystemLoader(_LANDING_DIR), autoescape=True)
-
-
-def _infer_ai_provider_name(host: str) -> str:
-    normalized = host.lower()
-    if "azure" in normalized and "openai" in normalized:
-        return "Microsoft Azure OpenAI"
-    if "openai" in normalized:
-        return "OpenAI"
-    if "anthropic" in normalized:
-        return "Anthropic"
-    if "googleapis" in normalized or "gemini" in normalized or "generativelanguage" in normalized:
-        return "Google AI"
-    if "x.ai" in normalized or "xai" in normalized:
-        return "xAI"
-    if "deepseek" in normalized:
-        return "DeepSeek"
-    if "moonshot" in normalized or "kimi" in normalized:
-        return "Moonshot AI"
-    if "zhipu" in normalized:
-        return "Zhipu AI"
-    if "qianfan" in normalized or "wenxin" in normalized or "baidu" in normalized:
-        return "Baidu AI"
-    if "dashscope" in normalized or "aliyun" in normalized or "tongyi" in normalized:
-        return "Alibaba Cloud (DashScope)"
-    if "volcengine" in normalized or "doubao" in normalized:
-        return "Volcengine (Doubao)"
-    return "Custom AI Provider"
-
-
-def _current_ai_provider_context() -> tuple[str, str]:
-    try:
-        endpoint = get_settings().api_endpoint.strip()
-    except Exception:
-        return "Configured AI Provider", "configured endpoint"
-
-    if not endpoint:
-        return "Configured AI Provider", "configured endpoint"
-
-    host = urlparse(endpoint).hostname
-    if not host:
-        return "Configured AI Provider", "configured endpoint"
-
-    return _infer_ai_provider_name(host), host
 
 
 @lru_cache(maxsize=1)
@@ -568,8 +525,21 @@ def _document_response(request: Request, page: str, lang: str) -> Response:
         **_footer_context(code, app_href),
     )
     if page == "privacy":
-        provider, host = _current_ai_provider_context()
-        html = html.replace("__AI_PROVIDER_NAME__", escape(provider)).replace("__AI_PROVIDER_HOST__", escape(host))
+        try:
+            active = current_provider(settings)
+        except HTTPException:
+            # Keep the rest of the privacy document available during maintenance.
+            values = {"NAME": "—", "HOST": "—", "NOTICE": "", "POLICY": "#ai"}
+        else:
+            language = {"zh": "zh-Hans", "zh-hant": "zh-Hant"}.get(code, code)
+            values = {
+                "NAME": active.name,
+                "HOST": active.host,
+                "NOTICE": active.notices.get(language, active.notices["en"]),
+                "POLICY": active.policy_url,
+            }
+        html = re.sub(r"__AI_PROVIDER_(NAME|HOST|NOTICE|POLICY)__",
+                      lambda match: escape(values[match[1]]), html)
 
     headers = {
         "Content-Language": meta["hreflang"],

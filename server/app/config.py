@@ -31,9 +31,13 @@ def _parse_origins(value: Any) -> List[str]:
 
 
 class Settings(BaseSettings):
-    api_key: str
-    api_endpoint: str
-    ai_model: str
+    ai_provider_file: str = ""
+    api_key: str = Field(default="", repr=False)
+    legacy_api_key: str = Field(default="", repr=False)
+    legacy_api_endpoint: str = ""
+    legacy_ai_model: str = ""
+    api_endpoint: str = ""
+    ai_model: str = ""
     client_id: str
     client_secret: str
     metrics_ingest_token: Optional[str] = None

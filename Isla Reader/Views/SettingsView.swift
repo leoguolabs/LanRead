@@ -493,13 +493,7 @@ struct SettingsView: View {
                 if descriptor.isUnknown {
                     aiProviderDisplayText = NSLocalizedString("settings.ai_privacy.provider_unknown", comment: "")
                 } else {
-                    var disclosureText = descriptor.displayNameWithHost
-                    if let endpointLocation = descriptor.endpointLocation {
-                        let locationDescription = NSLocalizedString(endpointLocation.descriptionLocalizationKey, comment: "")
-                        let locationFormat = NSLocalizedString("settings.ai_privacy.provider_location_format", comment: "")
-                        disclosureText += "\n" + String(format: locationFormat, locationDescription)
-                    }
-                    aiProviderDisplayText = disclosureText
+                    aiProviderDisplayText = descriptor.displayNameWithHost + "\n" + descriptor.model
                 }
             }
         }

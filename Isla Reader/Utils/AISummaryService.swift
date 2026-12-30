@@ -648,29 +648,16 @@ class AISummaryService: ObservableObject {
         let config = try await AIConfig.current()
         
         DebugLogger.info("AISummaryService: ===== 开始调用AI API =====")
-        DebugLogger.info("AISummaryService: API端点 = \(config.endpoint)")
-        DebugLogger.info("AISummaryService: 模型 = \(config.model)")
-        DebugLogger.info("AISummaryService: API Key 已加载")
+        DebugLogger.info("AISummaryService: 临时访问凭证已加载")
         DebugLogger.info("AISummaryService: 提示词长度 = \(prompt.count) 字符")
         
-        // Construct the API request URL
-        guard let url = URL(string: "\(config.endpoint)/chat/completions") else {
-            DebugLogger.error("AISummaryService: 无效的API端点URL")
-            throw AISummaryError.apiError("Invalid API endpoint URL")
-        }
-        
-        // Prepare the request body
-        var requestBody: [String: Any] = [
-            "model": config.model,
+        let requestBody: [String: Any] = [
             "messages": [
                 ["role": "user", "content": prompt]
             ],
             "temperature": temperature,
-            "max_tokens": maxTokens
+            "max_completion_tokens": maxTokens
         ]
-        if AICompatibilityOptions.shouldExplicitlyDisableThinking(for: config.endpoint) {
-            requestBody["enable_thinking"] = false
-        }
         
         DebugLogger.info("AISummaryService: 准备API请求体")
         
@@ -680,9 +667,9 @@ class AISummaryService: ObservableObject {
         }
         
         // Create the URL request
-        var request = URLRequest(url: url)
+        var request = URLRequest(url: config.completionURL)
         request.httpMethod = "POST"
-        request.setValue("Bearer \(config.apiKey)", forHTTPHeaderField: "Authorization")
+        request.setValue("Bearer \(config.ticket)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = jsonData
         request.timeoutInterval = 60.0

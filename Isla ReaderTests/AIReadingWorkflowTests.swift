@@ -37,16 +37,16 @@ struct AIReadingWorkflowTests {
     @Test
     func usesNewProviderConfigurationWhenThePreviousOneExpires() async {
         let cache = SecureAIConfigCache()
-        let first = SecureAIConfiguration(apiKey: "test", endpoint: "https://example.invalid", model: "first")
-        let next = SecureAIConfiguration(apiKey: "test", endpoint: "https://example.invalid", model: "next")
+        let first = SecureAIConfiguration(ticket: "test", providerID: "first")
+        let next = SecureAIConfiguration(ticket: "test", providerID: "next")
         let issuedAt = Date(timeIntervalSince1970: 100)
         let expiry = issuedAt.addingTimeInterval(30)
         await cache.store(first, for: "session", issuedAt: issuedAt, expiresIn: 30)
-        #expect(await cache.cached(for: "session", at: issuedAt)?.model == "first")
+        #expect(await cache.cached(for: "session", at: issuedAt)?.providerID == "first")
         #expect(await cache.cached(for: "session", at: expiry) == nil)
         await cache.store(next, for: "session", issuedAt: expiry, expiresIn: 30)
         await cache.store(first, for: "session", issuedAt: issuedAt, expiresIn: 30)
-        #expect(await cache.cached(for: "session", at: expiry)?.model == "next")
+        #expect(await cache.cached(for: "session", at: expiry)?.providerID == "next")
     }
 
     @Test @MainActor

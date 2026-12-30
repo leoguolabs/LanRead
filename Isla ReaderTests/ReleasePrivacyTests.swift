@@ -3,6 +3,8 @@ import Foundation
 import Testing
 @testable import LanRead
 
+private let approvedProviderID = String(repeating: "a", count: 64)
+
 private final class PrivacyProtocol: URLProtocol {
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
@@ -26,7 +28,7 @@ private final class PrivacyProtocol: URLProtocol {
     }
 
     private func responseBody(for url: URL) throws -> Data {
-        if url.path.hasPrefix("/discover/") || url.path == "/v1/ai/provider" {
+        if url.path.hasPrefix("/discover/") || url.path == "/v2/ios/ai/provider" {
             #expect(request.httpMethod == "GET")
             #expect(request.httpBody == nil && request.httpBodyStream == nil)
             #expect(request.value(forHTTPHeaderField: "Authorization") == nil)
@@ -45,16 +47,19 @@ private final class PrivacyProtocol: URLProtocol {
             return Data(#"{"OL2W":{"en":"digest"}}"#.utf8)
         case "/discover/data/covers.json", "/discover/data/catalog.json":
             return Data("{}".utf8)
-        case "/v1/ai/provider":
-            return Data(#"{"host":"dashscope-us.aliyuncs.com"}"#.utf8)
-        case "/v2/ios/ai":
+        case "/v2/ios/ai/provider":
+            return try JSONSerialization.data(withJSONObject: [
+                "id": approvedProviderID, "name": "Example AI", "host": "api.example.org",
+                "model": "fixture", "notices": ["en": "Example terms"]
+            ])
+        case "/v2/ios/ai/ticket":
             #expect(request.httpMethod == "POST")
             #expect(request.value(forHTTPHeaderField: "Cache-Control") == "no-store")
             #expect(request.value(forHTTPHeaderField: "Authorization") == nil)
             let fixture = request.value(forHTTPHeaderField: "X-Fixture")
             return try JSONSerialization.data(withJSONObject: [
-                "api_key": fixture == "permanent" ? "invalid-permanent-key" : "st-test",
-                "api_endpoint": fixture == "change" ? "https://dashscope-intl.aliyuncs.com/v1" : "https://dashscope-us.aliyuncs.com/v1",
+                "ticket": fixture == "permanent" ? "invalid-permanent-key" : "lr-test",
+                "provider_id": fixture == "change" ? String(repeating: "b", count: 64) : approvedProviderID,
                 "model": "test", "expires_in": 60
             ])
         default:
@@ -177,27 +182,25 @@ struct ReleasePrivacyTests {
             "test-proof"
         }
         let service = SecureAPIKeyService(access: access, consent: consent)
-        let endpoint = "https://dashscope-us.aliyuncs.com/v1"
-        let host = "dashscope-us.aliyuncs.com"
         #expect(consent.currentGrant == nil)
         await #expect(throws: AIConfigError.permissionRequired) { try await service.fetchAIConfiguration() }
         // Declining regional ad storage or usage metrics never blocks AI once AI sharing is granted.
         defaults.set("0000000", forKey: "IABTCF_PurposeConsents")
         #expect(defaults.object(forKey: UsageMetricsReporter.grantKey) == nil)
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: host)
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: approvedProviderID)
         #expect(consent.isPermissionGranted())
         let original = try #require(consent.currentGrant)
         _ = try await service.fetchAIConfiguration()
         #expect(await service.cache.cached(for: original) != nil)
-        #expect(consent.permits(endpoint, grant: original))
+        #expect(consent.permits(approvedProviderID, grant: original))
         consent.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: true)
         #expect(consent.currentGrant == nil)
-        #expect(!consent.permits(endpoint, grant: original))
+        #expect(!consent.permits(approvedProviderID, grant: original))
         await #expect(throws: AIConfigError.permissionRequired) { try await service.fetchAIConfiguration() }
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: host)
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: approvedProviderID)
         let next = try #require(consent.currentGrant)
         #expect(next != original)
-        #expect(!consent.permits(endpoint, grant: original))
+        #expect(!consent.permits(approvedProviderID, grant: original))
         #expect(await service.cache.cached(for: next) == nil)
     }
 
@@ -207,12 +210,12 @@ struct ReleasePrivacyTests {
         let defaults = try #require(UserDefaults(suiteName: name))
         defer { defaults.removePersistentDomain(forName: name) }
         let consent = AIConsentManager(defaults: defaults)
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "dashscope-us.aliyuncs.com")
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: approvedProviderID)
         let grant = try #require(consent.currentGrant)
         let access = StoreAccess(transport: PrivateTransport(configuration: configuration("temporary"))) {
             await MainActor.run {
                 consent.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: true)
-                consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "dashscope-us.aliyuncs.com")
+                consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: approvedProviderID)
             }
             return "outdated-proof"
         }
@@ -241,7 +244,9 @@ struct ReleasePrivacyTests {
         let defaults = UserDefaults(suiteName: name)!
         defer { defaults.removePersistentDomain(forName: name) }
         defaults.set(true, forKey: "aiPrivacyPermissionGranted")
-        defaults.set(2, forKey: "aiPrivacyConsentVersion")
+        defaults.set(3, forKey: "aiPrivacyConsentVersion")
+        defaults.set("dashscope-us.aliyuncs.com", forKey: "aiPrivacyApprovedHost")
+        defaults.set("previous-grant", forKey: "aiPrivacyGrant")
         let consent = AIConsentManager(defaults: defaults)
         let access = StoreAccess(transport: PrivateTransport(configuration: configuration("disclosure"))) {
             Issue.record("The disclosure or denied state requested a proof")
@@ -251,36 +256,35 @@ struct ReleasePrivacyTests {
         let provider = try await service.provider()
         #expect(!consent.hasExplicitPermission())
         await #expect(throws: AIConfigError.self) { try await service.fetchAIConfiguration() }
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "untrusted.example")
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: "invalid")
         #expect(!consent.hasExplicitPermission())
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: provider.host)
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: provider.id)
         let grant = try #require(consent.currentGrant)
-        #expect(consent.permits("https://dashscope-us.aliyuncs.com/v1", grant: grant))
-        for invalid in ["http://dashscope-us.aliyuncs.com", "https://dashscope-intl.aliyuncs.com",
-                        "https://dashscope-us.aliyuncs.com.example.org", "https://user@dashscope-us.aliyuncs.com"] {
-            #expect(!consent.permits(invalid, grant: grant))
-        }
+        #expect(provider.name == "Example AI")
+        #expect(provider.host == "api.example.org")
+        #expect(consent.permits(provider.id, grant: grant))
+        #expect(!consent.permits(String(repeating: "b", count: 64), grant: grant))
         consent.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: true)
         #expect(!consent.hasExplicitPermission())
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: provider.host)
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: provider.id)
         #expect(consent.currentGrant != grant)
         consent.reset()
         #expect(!consent.hasExplicitPermission())
     }
 
     @Test(arguments: ["temporary", "permanent", "change"]) @MainActor
-    func acceptsOnlyTemporaryAccessForTheApprovedHost(_ fixture: String) async throws {
+    func acceptsOnlyTemporaryAccessForTheApprovedProvider(_ fixture: String) async throws {
         let name = UUID().uuidString
         let defaults = UserDefaults(suiteName: name)!
         defer { defaults.removePersistentDomain(forName: name) }
         let consent = AIConsentManager(defaults: defaults)
-        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, host: "dashscope-us.aliyuncs.com")
+        consent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: true, providerID: approvedProviderID)
         let grant = try #require(consent.currentGrant)
         let access = StoreAccess(transport: PrivateTransport(configuration: configuration(fixture))) { "test-proof" }
         let service = SecureAPIKeyService(access: access, consent: consent)
         if fixture == "temporary" {
             let result = try await service.fetchAIConfiguration()
-            #expect(result.apiKey == "st-test")
+            #expect(result.ticket == "lr-test")
             consent.reset()
             await #expect(throws: AIConfigError.self) { try await service.fetchAIConfiguration() }
         } else {

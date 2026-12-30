@@ -196,8 +196,8 @@ struct MainTabView: View {
             presentPendingRecommendationReader()
         }) {
             AIPrivacyLaunchConsentSheet(
-                onAllow: { dontShowAgain, host in
-                    aiConsentManager.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, host: host)
+                onAllow: { dontShowAgain, providerID in
+                    aiConsentManager.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, providerID: providerID)
                 },
                 onDecline: { dontShowAgain in
                     aiConsentManager.recordConsentDecision(granted: false, suppressFutureLaunchPrompt: dontShowAgain)
@@ -366,7 +366,7 @@ struct AIPrivacyLaunchConsentSheet: View {
         comment: ""
     )
 
-    @State private var approvedHost: String?
+    @State private var approvedProviderID: String?
     @State private var loadAttempt = 0
     @State private var loadFailed = false
 
@@ -417,7 +417,7 @@ struct AIPrivacyLaunchConsentSheet: View {
                         Button(localized("ai.summary.error.retry")) { loadAttempt += 1 }
                     }
                     Button(action: {
-                        if let approvedHost { onAllow(dontShowAgain, approvedHost) }
+                        if let approvedProviderID { onAllow(dontShowAgain, approvedProviderID) }
                     }) {
                         Text(localized("ai.consent.launch.allow"))
                             .font(.headline)
@@ -427,8 +427,8 @@ struct AIPrivacyLaunchConsentSheet: View {
                             .background(LanReadColors.accent, in: Capsule())
                     }
                     .buttonStyle(.plain)
-                    .disabled(approvedHost == nil)
-                    .opacity(approvedHost == nil ? 0.5 : 1)
+                    .disabled(approvedProviderID == nil)
+                    .opacity(approvedProviderID == nil ? 0.5 : 1)
                     .accessibilityIdentifier("ai.consent.allow")
 
                     Button(action: { onDecline(dontShowAgain) }) {
@@ -452,7 +452,7 @@ struct AIPrivacyLaunchConsentSheet: View {
         }
         .interactiveDismissDisabled(true)
         .task(id: loadAttempt) {
-            approvedHost = nil
+            approvedProviderID = nil
             loadFailed = false
             providerDisclosureText = localized("ai.consent.launch.third_party_provider_loading")
             let descriptor = await AIConfig.currentProviderDescriptor()
@@ -464,14 +464,8 @@ struct AIPrivacyLaunchConsentSheet: View {
             }
 
             let format = localized("ai.consent.launch.third_party_provider_format")
-            var disclosureText = String(format: format, descriptor.displayNameWithHost)
-            if let endpointLocation = descriptor.endpointLocation {
-                let locationDescription = localized(endpointLocation.descriptionLocalizationKey)
-                let locationFormat = localized("ai.consent.launch.third_party_provider_location_format")
-                disclosureText += "\n" + String(format: locationFormat, locationDescription)
-            }
-            providerDisclosureText = disclosureText
-            approvedHost = descriptor.host
+            providerDisclosureText = String(format: format, descriptor.displayNameWithHost) + "\n" + descriptor.notice
+            approvedProviderID = descriptor.id
         }
     }
 

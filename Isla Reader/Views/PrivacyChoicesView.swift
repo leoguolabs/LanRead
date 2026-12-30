@@ -31,8 +31,8 @@ struct OnlineAIAccessView: View {
             reason = aiConsent.accessError
         }) {
             AIPrivacyLaunchConsentSheet(
-                onAllow: { dontShowAgain, host in
-                    aiConsent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, host: host)
+                onAllow: { dontShowAgain, providerID in
+                    aiConsent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, providerID: providerID)
                     showingConsent = false
                 },
                 onDecline: { dontShowAgain in
@@ -121,8 +121,8 @@ struct PrivacyChoicesView: View {
         }
         .sheet(isPresented: $showingAIConsent) {
             AIPrivacyLaunchConsentSheet(
-                onAllow: { dontShowAgain, host in
-                    aiConsent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, host: host)
+                onAllow: { dontShowAgain, providerID in
+                    aiConsent.recordConsentDecision(granted: true, suppressFutureLaunchPrompt: dontShowAgain, providerID: providerID)
                     showingAIConsent = false
                 },
                 onDecline: { dontShowAgain in

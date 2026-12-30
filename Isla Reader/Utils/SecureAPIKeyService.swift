@@ -24,22 +24,16 @@ actor SecureAIConfigCache {
 }
 
 struct SecureAIConfiguration {
-    let apiKey: String
-    let endpoint: String
-    let model: String
+    let ticket: String
+    let providerID: String
 }
 
 struct SecureAPIKeyService {
     static let shared = SecureAPIKeyService()
 
-    private struct Provider: Decodable {
-        let host: String
-    }
-
-    private struct KeyResponse: Decodable {
-        let apiKey: String
-        let apiEndpoint: String
-        let model: String
+    private struct TicketResponse: Decodable {
+        let ticket: String
+        let providerId: String
         let expiresIn: Int
     }
 
@@ -48,36 +42,34 @@ struct SecureAPIKeyService {
     let cache = SecureAIConfigCache()
 
     func provider() async throws -> AIProviderDescriptor {
-        let url = try SecureServerConfig.current().baseURL.appendingPathComponent("v1/ai/provider")
+        let url = try SecureServerConfig.current().baseURL.appendingPathComponent("v2/ios/ai/provider")
         let (data, response) = try await access.transport.data(for: URLRequest(url: url, timeoutInterval: 8))
         guard (response as? HTTPURLResponse)?.statusCode == 200,
-              let provider = try? JSONDecoder().decode(Provider.self, from: data),
-              let descriptor = AIProviderDescriptor.from(endpoint: "https://\(provider.host)"),
-              descriptor.host == provider.host else { throw AIConfigError.unavailable }
+              let descriptor = try? JSONDecoder().decode(AIProviderDescriptor.self, from: data),
+              !descriptor.isUnknown else { throw AIConfigError.unavailable }
         return descriptor
     }
 
     func fetchAIConfiguration() async throws -> SecureAIConfiguration {
         let grant = try consent.requireOnlineAccess()
-        if let cached = await cache.cached(for: grant), consent.permits(cached.endpoint, grant: grant) {
+        if let cached = await cache.cached(for: grant), consent.permits(cached.providerID, grant: grant) {
             return cached
         }
 
         let start = Date()
-        let response: KeyResponse = try await access.request(.ai) { consent.currentGrant == grant }
-        guard consent.permits(response.apiEndpoint, grant: grant) else {
+        let response: TicketResponse = try await access.request(.ai) { consent.currentGrant == grant }
+        guard consent.permits(response.providerId, grant: grant) else {
             await consent.invalidateIfChanged(grant)
             throw AIConfigError.permissionRequired
         }
-        guard response.apiKey.hasPrefix("st-"), response.apiKey.count > 3, !response.model.isEmpty,
+        guard response.ticket.hasPrefix("lr-"), response.ticket.count > 3,
               (1...300).contains(response.expiresIn),
               start.addingTimeInterval(TimeInterval(response.expiresIn)) > Date() else {
             throw AIConfigError.unavailable
         }
         let config = SecureAIConfiguration(
-            apiKey: response.apiKey,
-            endpoint: response.apiEndpoint,
-            model: response.model
+            ticket: response.ticket,
+            providerID: response.providerId
         )
         await cache.store(config, for: grant, issuedAt: start, expiresIn: response.expiresIn)
         guard consent.currentGrant == grant else {

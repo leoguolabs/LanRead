@@ -15,7 +15,7 @@ from starlette.types import ASGIApp, Receive, Scope, Send
 from .config import Settings, get_settings
 from .logging_utils import configure_logging, get_logger
 from . import a7s_collector, discovery, seo_analytics
-from .routers import key, metrics, notion_oauth, pages, update_policy
+from .routers import ai, key, metrics, notion_oauth, pages, update_policy
 
 
 @asynccontextmanager
@@ -172,6 +172,7 @@ async def health(settings: Settings = Depends(get_settings)) -> dict:
 
 
 app.include_router(key.router)
+app.include_router(ai.router)
 app.include_router(metrics.router)
 app.include_router(seo_analytics.router)
 app.mount("/discover", discovery.site, name="recommended-books")

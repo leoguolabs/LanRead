@@ -14,7 +14,14 @@ from app.seo_analytics import SEOAnalyticsStore, SEOEvent, get_seo_analytics_sto
 
 @pytest.fixture(autouse=True)
 def _configure_test_env(monkeypatch: pytest.MonkeyPatch, tmp_path):
+    provider = tmp_path / "ai-provider.json"
+    provider.write_text(json.dumps({
+        "name": "Test provider", "endpoint": "https://example.com/v1", "api_key": "fixture",
+        "model": "test", "protocol": "compatible", "policy_url": "https://example.com/privacy",
+        "notices": {"en": "Test disclosure"},
+    }))
     env = {
+        "ISLA_AI_PROVIDER_FILE": str(provider),
         "ISLA_API_KEY": "sk-test",
         "ISLA_API_ENDPOINT": "https://example.com/v1",
         "ISLA_AI_MODEL": "gpt-test",

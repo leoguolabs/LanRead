@@ -10,7 +10,6 @@
 "settings.ai_privacy.provider_label" = "वर्तमान तृतीय-पक्ष AI प्रदाता";
 "settings.ai_privacy.provider_loading" = "प्रदाता की जानकारी लोड कर रहा है।";
 "settings.ai_privacy.provider_unknown" = "अभी प्रदाता का पता लगाने में असमर्थ। विवरण के लिए गोपनीयता नीति देखें।";
-"settings.ai_privacy.provider_location_format" = "क्षेत्र की जानकारी:%@";
 "settings.notifications" = "सूचनाएँ";
 "settings.about" = "परिचय";
 "settings.support" = "सहायता";
@@ -458,12 +457,11 @@
 "ai.disclaimer" = "AI गलत जानकारी उत्पन्न कर सकता है";
 "ai.consent.launch.title" = "AI डेटा की अनुमति";
 "ai.consent.launch.intro" = "AI वैकल्पिक है। मना करने पर भी आप पढ़ सकते हैं।";
-"ai.consent.launch.usage" = "सारांश, अध्याय की गाइड, अनुवाद और सवालों के जवाब के लिए डिवाइस किताब का नाम, लेखक, अध्याय के शीर्षक व अंश, चुना हुआ पाठ, सवाल और निर्देश नीचे बताए सेवा प्रदाता को सीधे भेज सकता है।";
+"ai.consent.launch.usage" = "सारांश, अध्याय की गाइड, अनुवाद और सवालों के जवाब के लिए डिवाइस किताब का नाम, लेखक, अध्याय के शीर्षक व अंश, चुना हुआ पाठ, सवाल और निर्देश LanRead के सर्वर के ज़रिए नीचे बताए सेवा प्रदाता को भेज सकता है।";
 "ai.consent.launch.location" = "थोड़े समय के लिए AI की पहुँच देने हेतु LanRead, Apple के हस्ताक्षर वाले ऐप लेन-देन का सत्यापन करता है। इस जाँच में आपकी पढ़ने की सामग्री शामिल नहीं होती।";
-"ai.consent.launch.third_party" = "सहेजा हुआ सारांश खोलने पर वह पृष्ठभूमि में अपडेट हो सकता है। Alibaba Cloud आम तौर पर इनपुट और जवाब 30 दिनों तक रखता है। कानूनी या सुरक्षा कारणों से अवधि बढ़ सकती है।";
+"ai.consent.launch.third_party" = "सहेजा हुआ सारांश खोलने पर वह पृष्ठभूमि में अपडेट हो सकता है। LanRead का सर्वर अनुरोध और जवाब आगे भेजता है और उनकी सामग्री सहेजता नहीं है।";
 "ai.consent.launch.third_party_provider_loading" = "तृतीय - पक्ष AI प्रदाता: पता लगाना।";
 "ai.consent.launch.third_party_provider_format" = "तृतीय-पक्ष AI प्रदाता:%@";
-"ai.consent.launch.third_party_provider_location_format" = "क्षेत्र की जानकारी:%@";
 "ai.consent.launch.third_party_provider_unknown" = "तृतीय-पक्ष AI प्रदाता की जानकारी अभी उपलब्ध नहीं है। AI चालू करने से पहले गोपनीयता नीति देखें।";
 "ai.consent.launch.explicit_permission" = "केवल वही सामग्री साझा करें जिसे भेजने की अनुमति है। निजी जानकारी न दें।";
 "ai.consent.launch.dont_show_again" = "यह संदेश फिर न दिखाएँ";
@@ -471,8 +469,6 @@
 "ai.consent.launch.manage_in_settings" = "यह अनुमति बाद में सेटिंग्स > AI डेटा और गोपनीयता में देख या बदल सकते हैं।";
 "ai.consent.launch.allow" = "AI डेटा साझा करने दें";
 "ai.consent.launch.decline" = "अनुमति न दें";
-"ai.provider.location.us" = "अंतिम बिंदु और डेटा भंडारण दोनों संयुक्त राज्य अमेरिका में हैं ( वर्जिनिया और मॉडल अनुमान गणना वैश्विक स्तर पर गतिशील रूप से निर्धारित है।";
-"ai.provider.location.intl" = "अंत बिंदु और डेटा भंडारण दोनों सिंगापुर में हैं और मॉडल अनुमान गणना वैश्विक स्तर पर गतिशील रूप से निर्धारित की गई है ( मुख्य भूमि चीन को छोड़कर )।";
 
 // Notion OAuth
 "notion.connect" = "Notion जोड़ें";
