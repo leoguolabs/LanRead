@@ -6,7 +6,7 @@
 
 重建书目和内容简介前，需在构建环境安装 `OpenCC==1.4.2`，例如用 `uv run --with OpenCC==1.4.2` 运行原有构建命令。`traditional_chinese.py` 按书籍主题选词，生成 `zhHant`、`subtitleHant` 和 `summaryHant`。服务器直接读取生成的静态文件，不需要安装转换工具。
 
-构建书目时，`build_catalog.py` 会读取站点 `data/guides.json` 指向的已发布繁体导读，用导读标题补齐缺失的繁体书名，并将不同译名加入搜索别名。请一并发布 `books.json`、`featured.json`、`records/` 及 `catalog.json`。`catalog.json` 中的 `booksSHA256` 随书目内容更新，让旧版 iOS App 在内置索引过期时从网站加载新书目。
+构建书目时，`build_catalog.py` 会读取站点 `data/guides.json` 指向的已发布繁体导读，用导读标题补齐缺失的繁体书名，并将不同译名加入搜索别名。[校订书名](catalog-titles.json)按作品编号保存本批核过的简体书名和其他语言的搜索别名。重建时先应用校订的简体书名，再补充导读译名，保留原有检索入口。请一并发布 `books.json`、`featured.json`、`records/` 及 `catalog.json`。`catalog.json` 中的 `booksSHA256` 随书目内容更新，让旧版 iOS App 在内置索引过期时从网站加载新书目。
 
 从仓库根目录运行以下命令可为已有的简体导读生成繁体初稿。命令会检查原稿、重建授权说明、校验关键词和释义，遇到同名输出文件时停止。核对书名、专有名词和具体语境后，再按下文的发布流程处理。
 
@@ -15,9 +15,13 @@ uv run --with OpenCC==1.4.2 python recommendations/scripts/guide.py draft-zh-han
   recommendations/guides/atomic-habits.zh-Hans.json --output /tmp/atomic-habits.zh-Hant.json
 ```
 
+**[30 本书，六语导读](reading-notes/guide-batch-30-2026-12-29.md)**　[15 组对读](reading-notes/guide-batch-30-samples-2026-12-29.md)里，洛克哈特留给读者的立方体，在《街斗数学》里拆成了六座棱锥。每本选一节，另附[底本和校读记录](reading-notes/guide-batch-30-crosschecks-2026-12-29.md)。
+
+2026 年 12 月 30 日，本地新增 30 本、180 篇导读，每种语言各 1,038 节。合计 447 本、2,682 篇六语导读、77,796 节略读和 304,052 条关键词解读。以下各批保留当时的语言范围和发布状态。
+
 **[每本读一节](reading-notes/guide-batch-100-samples-2026-12-29.md)**　从《德古拉》里早到一小时的驿车读到《八十天环游地球》里路路通的家传表。100 本新书各选一节，末尾再读 6 本旧书，共 107 节中文导读。
 
-**[新增 100 本导读和全库关键词解读](reading-notes/guide-batch-100-2026-12-28.md)**　这批五语稿已写入本地书单，每种语言各 2,122 节。原有 317 本也补齐了关键词解读。现在本地共 417 本、2,085 篇导读、59,640 节略读，按章节和语言计有 237,750 条解读。下方各批数字和发布状态均为当时的记录。
+**[新增 100 本导读和全库关键词解读](reading-notes/guide-batch-100-2026-12-28.md)**　这批五语稿已写入本地书单，每种语言各 2,122 节。原有 317 本也补齐了关键词解读。当时本地共 417 本、2,085 篇导读、59,640 节略读，按章节和语言计有 237,750 条解读。下方各批数字和发布状态均为当时的记录。
 
 **[七本试读与交接记录](reading-notes/handoff-seven-2026-12-14.md)**　总榜前 2,000 本中已有 204 本在本地书单提供五语稿。下次接手请按作品编号核对未完成项。
 

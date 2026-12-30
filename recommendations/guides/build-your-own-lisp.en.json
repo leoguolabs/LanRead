@@ -1,0 +1,440 @@
+{
+  "version": 1,
+  "workID": "OL28961721W",
+  "language": "en",
+  "title": "Build Your Own Lisp",
+  "edition": "Daniel Holden, Build Your Own Lisp · English web edition · Chapters 1–16 and Appendix A",
+  "summary": "Put a plus sign ahead of two numbers. How does the computer know to add them? Daniel Holden puts you on the other side of the screen, writing the program that recognizes the sign, finds the numbers and delivers an answer.\n\nLisp takes its name from list processing. An ordered collection can represent data or a program waiting to run. Holden builds a small dialect called Lispy in C. Once Lispy can read lists, you can start teaching it new tricks in its own language.\n\nLanRead adapted the following background material for this guide and added examples and questions based on the edition listed above.\nWikipedia contributors\nLisp (programming language)\nhttps://en.wikipedia.org/w/index.php?oldid=1391030460\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+  "keyPoints": [
+    "The first prompt just repeats your words.",
+    "In this dialect, the choice of brackets affects when an expression runs.",
+    "The appendix replaces a borrowed parser to show what it was doing."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "1. Who makes the rules?",
+      "keySentences": [
+        "Holden assumes some programming experience.",
+        "He invented this dialect for the book.",
+        "He invites readers to change its behavior."
+      ],
+      "keywords": [
+        "Implementation language",
+        "List",
+        "Dialect"
+      ],
+      "keywordExplanations": {
+        "Implementation language": "C is the language used to write the program that understands Lisp.",
+        "List": "An ordered sequence can contain a whole calculation. A nested list can represent one step inside it.",
+        "Dialect": "The rules of this little Lisp may differ from those of another Lisp you know."
+      },
+      "inspectionQuestions": [
+        "What work lies outside the thousand lines?",
+        "Which expression would expose a change in an evaluation rule?"
+      ],
+      "aiNarrative": "Daniel Holden sets himself a limit of under a thousand lines of C for a working language. He immediately admits to some creative accounting. A library will take care of an early part of the job.\n\nHe chooses Lisp. A list can hold a calculation, with another list tucked inside for a smaller calculation. The reader has two jobs now. How should C store that list? What should the new language do with it?\n\nTry typing out a familiar example. Notice where your fingers hesitate over a line your eyes sailed past. If you want a different rule there, you get to change it.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2. Why is the old greeting still there?",
+      "keySentences": [
+        "The example selects the C99 standard.",
+        "puts prints a string followed by a newline.",
+        "Returning 0 from main reports success."
+      ],
+      "keywords": [
+        "Source file",
+        "Compiler",
+        "Debugging"
+      ],
+      "keywordExplanations": {
+        "Source file": "The editor saves C text here. An older program may keep running even after that text changes.",
+        "Compiler": "It processes the source under a chosen standard. Here the build command also produces an executable.",
+        "Debugging": "Printing values at several points lets the last visible message narrow the search."
+      },
+      "inspectionQuestions": [
+        "How could you tell which build ran?",
+        "What clues distinguish a failed build from a crash?"
+      ],
+      "aiNarrative": "You change the greeting to include your name, save the file and run the program. It still greets the whole world. You open the source again. Your name is right there.\n\nThere are two files in play. The editor saved hello_world.c. The computer ran the executable from the previous build. Compile successfully again and the new greeting arrives in the terminal.\n\nIf the compiler fills the screen with complaints, start with the first one. A missing symbol can throw it off for several lines. A program that starts and crashes calls for a different clue. How far did it run?",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3. Counting to ten or counting ten times?",
+      "keySentences": [
+        "The while loop tests before entering its body.",
+        "This for loop increments after each pass.",
+        "A dot picks out one coordinate of a point."
+      ],
+      "keywords": [
+        "Counter",
+        "Return value",
+        "Structure"
+      ],
+      "keywordExplanations": {
+        "Counter": "This variable records the loop’s progress. Its value need not equal the number of passes.",
+        "Return value": "The addition function hands 28 back to its caller.",
+        "Structure": "It keeps x and y together as one point and lets you change them separately."
+      },
+      "inspectionQuestions": [
+        "Which loop prints a line with its counter at 10?",
+        "What would you need to keep to recover both addends later?"
+      ],
+      "aiNarrative": "Two loops print the same number of lines. The first counts down from 10, subtracting one after each line. At zero the test fails. The second starts at precisely the number the first left out.\n\nPrint the counter too and the columns look different. The second stops at 9. Change “less than 10” to “less than or equal to 10” and you get an extra line.\n\nElsewhere in the chapter two numbers meet two different fates. A function adds 10 and 18 and hands back one integer. A point needs to keep both coordinates. A structure gives each a name.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4. Press the left arrow",
+      "keySentences": [
+        "The original array has 2,048 character slots.",
+        "fputs keeps the prompt on the input line.",
+        "Conditional compilation selects substitute functions for Windows."
+      ],
+      "keywords": [
+        "Interactive loop",
+        "Input buffer",
+        "Ownership"
+      ],
+      "keywordExplanations": {
+        "Interactive loop": "It reads and responds repeatedly. The evaluation step is still missing.",
+        "Input buffer": "The first version stores characters in a fixed array with room left for the string terminator.",
+        "Ownership": "Here readline allocates space and the caller releases it after use."
+      },
+      "inspectionQuestions": [
+        "Why does changing the reader affect the printer?",
+        "What if the call to free sat after the infinite loop?"
+      ],
+      "aiNarrative": "You missed a letter. Press the left arrow to go back and the terminal in the book spits out a row of odd symbols. The little mimic can read a line but it can't help you edit one.\n\nWith editline, the arrows work and you can recall earlier input. Now why are two lines running together? The new reader strips off the final newline.\n\nRestore the newline when printing, and one job remains. Reading used to refill the same array. Now each call hands you fresh memory. Give it back before starting the next round.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5. The dog says nothing",
+      "keySentences": [
+        "The example calls four words adjectives and five nouns.",
+        "mpc can combine C functions into a parser.",
+        "It can also read the same rules as text."
+      ],
+      "keywords": [
+        "Rewrite rule",
+        "Grammar",
+        "Zero or more"
+      ],
+      "keywordExplanations": {
+        "Rewrite rule": "It replaces part of a sentence with an allowed structure, such as two nouns joined by “and.”",
+        "Grammar": "It specifies which arrangements count. Here an adjective starts each phrase.",
+        "Zero or more": "The star lets the entire phrase disappear or repeat."
+      },
+      "inspectionQuestions": [
+        "How many sentences have exactly two phrases?",
+        "How can finitely many rules allow an unlimited number of phrases?"
+      ],
+      "aiNarrative": "A cat walks across the carpet. Replace the cat with a cat and a dog. Now replace that cat with a cat and a mouse. A reusable rule saves you from memorizing every possible sentence.\n\nHolden invents a grammar for a Shiba Inu. Four words can open a phrase and five can finish it. That gives twenty pairs. A phrase can have another phrase after it.\n\nThe best test sentence has length zero. The grammar allows zero or more phrases, so silence counts. Change the star to a plus and the dog has to speak.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6. Three letters stop a division",
+      "keySentences": [
+        "An operator precedes its operands.",
+        "The outer operation needs at least one argument.",
+        "Parentheses mark the extent of an inner calculation."
+      ],
+      "keywords": [
+        "Prefix notation",
+        "Regular expression",
+        "Parse tree"
+      ],
+      "keywordExplanations": {
+        "Prefix notation": "The operator appears first, followed by the values it acts on.",
+        "Regular expression": "The number pattern permits a minus and requires at least one digit.",
+        "Parse tree": "Branches record which items belong together, keeping the multiplication inside the sum."
+      },
+      "inspectionQuestions": [
+        "What clue would vanish if the parser accepted just a valid beginning?",
+        "Can a minus sign alone count as an integer?"
+      ],
+      "aiNarrative": "Try a division. Type a slash, a space and then 1dog. The reader recognizes the slash and the digit 1. It points to the fourth character, d.\n\nThe grammar accounts for the entire line. An integer may have a leading minus. A calculation in parentheses may sit inside another calculation. There is nowhere for those three letters to go.\n\nGive it a valid sum instead, five plus the product of two twos. Out comes a tree. Both twos belong to the multiplication branch. Someone still has to do the arithmetic to get nine.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7. Subtraction has to wait",
+      "keySentences": [
+        "Holden rehearses recursion by counting nodes.",
+        "A C long holds the running result.",
+        "Successive subtractions proceed in order."
+      ],
+      "keywords": [
+        "Recursion",
+        "Base case",
+        "Accumulator"
+      ],
+      "keywordExplanations": {
+        "Recursion": "The evaluator treats each subexpression as another tree to evaluate.",
+        "Base case": "A number node has no smaller calculation inside. Reading the integer completes the call.",
+        "Accumulator": "It starts with the first operand’s value and incorporates one more at a time."
+      },
+      "inspectionQuestions": [
+        "Which step changes if you exchange the two branches?",
+        "How do the trees for (10 − 3) − 2 and 10 − (3 − 2) differ?"
+      ],
+      "aiNarrative": "A minus sign sits at the top. Its first argument is ten times ten. Its second is the sum of three ones. Subtraction has to wait for both answers.\n\nWhenever the evaluator meets a smaller tree, it gives itself the same job again. A leaf marked as a number ends that descent. The evaluator reads the digits as an integer. The multiplication branch returns 100 and the addition branch returns 3.\n\nThis time the screen shows just 97. The program still built the tree we used to see in full. Now it can release it.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8. Can I ask another question?",
+      "keySentences": [
+        "A valid expression can fail during evaluation.",
+        "Division checks its second operand first.",
+        "Integer conversion checks the range of long separately."
+      ],
+      "keywords": [
+        "Type tag",
+        "Error propagation",
+        "Range error"
+      ],
+      "keywordExplanations": {
+        "Type tag": "It identifies which field of the structure carries a meaningful result.",
+        "Error propagation": "An outer sum returns the inner division’s error rather than computing a spurious total.",
+        "Range error": "A perfectly legal string of digits can be too large for the chosen integer type."
+      },
+      "inspectionQuestions": [
+        "Why would returning zero on failure cause trouble?",
+        "What should the outer sum print if one of its terms divides by zero?"
+      ],
+      "aiNarrative": "Divide ten by zero. The digits are fine. No parenthesis is missing. The parser lets it through and the old program crashes in Holden’s demonstration before it can explain a thing.\n\nHolden changes the evaluator’s promise. Check a tag on the returned value to see whether to read a number or an error code. An outer operation that receives an error passes it along.\n\nTry again. A message identifies the zero divisor and the prompt reappears. Change zero to two and you get five. That second calculation shows the program survived the first.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "9. An empty line gets a value",
+      "keySentences": [
+        "Reading and evaluation are now separate.",
+        "Empty and single-item lists get separate cases.",
+        "A slash on its own returns the symbol itself."
+      ],
+      "keywords": [
+        "S-expression",
+        "Pointer",
+        "Recursive cleanup"
+      ],
+      "keywordExplanations": {
+        "S-expression": "In this version parentheses collect items for evaluation according to their count and contents.",
+        "Pointer": "A list stores the addresses of its children, so a child can itself be a list of unknown size.",
+        "Recursive cleanup": "Deleting a list also frees each child it owns, by the same rule at every level."
+      },
+      "inspectionQuestions": [
+        "Why do 5 and (5) agree at this stage?",
+        "When does a leading number followed by another item cause an error?"
+      ],
+      "aiNarrative": "Press Enter without typing anything. Lispy prints a pair of empty parentheses. Enter a lone 5 inside parentheses and it gives you the 5 back, unwrapped.\n\nThe program now reads numbers, symbols and smaller lists into a list of its own. Evaluation comes later. An empty list stays put. A single item yields its value. For several items it evaluates the children and checks for a symbol at the front.\n\nRelease only the outer list and the values inside may become unreachable. Deleting a list means following its pointers and cleaning up the children too.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10. Do only the first sum",
+      "keySentences": [
+        "tail drops the first item.",
+        "join concatenates lists in order.",
+        "A C macro collects repeated argument checks."
+      ],
+      "keywords": [
+        "Q-expression",
+        "head",
+        "eval"
+      ],
+      "keywordExplanations": {
+        "Q-expression": "Braces in Lispy keep their contents untouched for now.",
+        "head": "It takes the first item and keeps a list around it.",
+        "eval": "It evaluates a quoted list as an S-expression. This is when the selected sum runs."
+      },
+      "inspectionQuestions": [
+        "Does head give you 3, a sum or a list containing a sum?",
+        "What extra work would you do by evaluating both sums before choosing?"
+      ],
+      "aiNarrative": "Put two sums inside braces, one plus two and ten plus twenty. Both come back untouched. How do you do just the first sum without ever working out the second?\n\nApply head first. You still have a list in braces, but there is only one calculation inside it. Hand that list to eval and a 3 finally appears.\n\nThe braces give you time to select and join pieces of code. Holden calls the result a Q-expression. Look for the idea of quotation in other Lisps, though the punctuation may differ.",
+      "estimatedMinutes": 2,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11. Put the names in a list too",
+      "keySentences": [
+        "Position pairs each name with a value.",
+        "A lookup returns a copy.",
+        "def rejects mismatched counts of names and values."
+      ],
+      "keywords": [
+        "Environment",
+        "Binding",
+        "Unbound symbol"
+      ],
+      "keywordExplanations": {
+        "Environment": "It keeps the current name-value pairs for the interpreter to look up.",
+        "Binding": "Pair a name with a value. Bind it again and the same lookup yields a new value.",
+        "Unbound symbol": "A name with no entry. Including it in the error message can reveal a typo."
+      },
+      "inspectionQuestions": [
+        "Why can arglist itself go without braces this time?",
+        "If x and y trade places on the list, who gets 3?"
+      ],
+      "aiNarrative": "Set x to 100 and y to 200. Together they make 300. Now try to set x to 3. Hand over a bare x and the eager evaluator turns it into 100 on the way.\n\nProtect the name in braces so def knows which entry to change. One name fits, so why not several? Holden stores the four names a, b, x and y together as arglist.\n\nHe uses the list to assign 1, 2, 3 and 4. Ask for x again and it gets the third number. Even the plus sign has an entry pointing to its function.",
+      "estimatedMinutes": 2,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12. One argument short",
+      "keySentences": [
+        "Quoted lists can hold both parameters and body.",
+        "Lookup continues in a parent environment if necessary.",
+        "The & symbol collects remaining arguments into a list."
+      ],
+      "keywords": [
+        "Formal parameter",
+        "Local environment",
+        "Partial application"
+      ],
+      "keywordExplanations": {
+        "Formal parameter": "A name reserved for an input. Only y remains unbound after the first call.",
+        "Local environment": "The function keeps known values here, including that first 10.",
+        "Partial application": "Supplying some arguments yields a function waiting for the rest."
+      },
+      "inspectionQuestions": [
+        "Why does the body mention x when only y is missing?",
+        "What if the next argument is zero?"
+      ],
+      "aiNarrative": "A function multiplies x by y and adds x back in. Give it 10 and 20 and you get 210. Give it just 10 and Lispy hands back something that can wait.\n\nOnly y remains in the parameter list on screen. Yet the formula still mentions x. Where did the 10 go? The first call stored it in the function’s own environment. Only y needs a value now.\n\nName this unfinished computation. Give it 50 next time and you get 510. That same 10 is available for repeated use. Supplying part of the input has produced a more specialized function.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "13. Stop counting at the empty list",
+      "keySentences": [
+        "Comparisons yield 1 or 0.",
+        "Nested lists can be checked for equality item by item.",
+        "Reversing an empty list returns an empty list."
+      ],
+      "keywords": [
+        "Branch",
+        "Recursive call",
+        "Base case"
+      ],
+      "keywordExplanations": {
+        "Branch": "The if function uses the first value to select one of two pieces of code.",
+        "Recursive call": "The length function asks itself about a list one item shorter.",
+        "Base case": "An empty list has length zero. No smaller question is needed."
+      },
+      "inspectionQuestions": [
+        "Why put both branches in braces?",
+        "Where do length and reversal stop, and what does each return there?"
+      ],
+      "aiNarrative": "To find a list’s length, take off the first item and add one to the length of the rest. What if the list you receive is already empty?\n\nLispy’s if takes a test and two jobs wrapped in braces. An empty list calls for just the answer zero. Only a nonempty list calls for removing the first item and asking the same length function to count again.\n\nTry three items. The list shrinks to two, one and none. The zero travels back, gaining one at each stop. Run both jobs too soon and you would try to take the tail of an empty list.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "14. What if the first calculation in the file fails?",
+      "keySentences": [
+        "Strings get their own type.",
+        "Outside a string a semicolon starts a comment extending to the line end.",
+        "The program also accepts filenames at startup."
+      ],
+      "keywords": [
+        "String",
+        "Comment",
+        "Loading"
+      ],
+      "keywordExplanations": {
+        "String": "Double quotes enclose text that can contain spaces, useful for naming files.",
+        "Comment": "A note for a human reader that the code reader skips.",
+        "Loading": "After parsing the file, load submits its expressions to the evaluator one at a time."
+      },
+      "inspectionQuestions": [
+        "Why protect a space inside a filename?",
+        "How would a missing closing parenthesis and a division by zero affect the next expression differently?"
+      ],
+      "aiNarrative": "Yesterday you taught Lispy a handful of functions. Restart it today and you have to teach them all over again. Saving the definitions in a file would help, once Lispy can read the filename.\n\nA filename may contain spaces. Double quotes keep them inside one string. Now load gets text and the interpreter has no reason to look up a variable by that name.\n\nA file also differs from a single calculation. The entire file must parse first. Only then does evaluation proceed expression by expression. If the first calculation fails during evaluation, Lispy reports it and tries the second.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "15. Multiply no numbers",
+      "keySentences": [
+        "map applies one function to every item.",
+        "A failed filter test contributes nothing to the result.",
+        "The library uses select to check the cases for Fibonacci numbers."
+      ],
+      "keywords": [
+        "Left fold",
+        "Initial value",
+        "Filter"
+      ],
+      "keywordExplanations": {
+        "Left fold": "It incorporates each item from the left into one running result.",
+        "Initial value": "The starting number is also the answer when there are no items.",
+        "Filter": "Of 5, 2, 11, −7, 8 and 1, it keeps the passing values in order."
+      },
+      "inspectionQuestions": [
+        "What if a product also started at zero on a nonempty list?",
+        "Where would 2 go if the test included equality?"
+      ],
+      "aiNarrative": "Take an empty list. Its sum is zero, yet its product is one. Where did that one come from when we never took a number out?\n\nThe answer arrived with the call to the fold. Addition sets off with zero, multiplication with one. Each step combines the running result with the next item. On reaching an empty list the function hands back whatever it holds.\n\nWe can now extend the language in Lispy itself. The library’s filter keeps just the items strictly greater than two in one example. Six numbers become 5, 11 and 8, still in their original order.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "16. Two names for one list",
+      "keySentences": [
+        "The chapter proposes optional projects.",
+        "The current environment searches names one by one.",
+        "A memory pool can reduce requests for small allocations."
+      ],
+      "keywords": [
+        "Shared reference",
+        "Mark and sweep",
+        "Tail call optimization"
+      ],
+      "keywordExplanations": {
+        "Shared reference": "Two names lead to one value. Avoiding copies raises a shared lifetime problem.",
+        "Mark and sweep": "Trace reachable objects from live roots and reclaim the space left over.",
+        "Tail call optimization": "When nothing remains after a call, reusing the current call’s space becomes an option."
+      },
+      "inspectionQuestions": [
+        "What else might still lead to the same list?",
+        "Why would faster name lookup leave the lifetime question open?"
+      ],
+      "aiNarrative": "Suppose two names refer to a very large list. The book’s implementation makes copies. Dispose of one copy and the other survives. Could both names share a single list to save that copying?\n\nSaving space changes the rules for deletion. Remove the first name and the second can still reach the list. Free the list at that point and the next lookup is in trouble.\n\nHolden leaves this as a design project. Start from live values and follow references, marking every object within reach. Reclaim the unmarked ones afterwards. Lispy as built here has yet to take on this job.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "Appendix A. Where do we resume after a closing bracket?",
+      "keySentences": [
+        "The reader skips whitespace and comments separately.",
+        "Premature end of input calls for a missing-delimiter error.",
+        "Removing mpc also means including headers it once supplied."
+      ],
+      "keywords": [
+        "Current position",
+        "Delimiter",
+        "Escaping"
+      ],
+      "keywordExplanations": {
+        "Current position": "The amount of input already consumed links the inner and outer readers.",
+        "Delimiter": "The opening bracket determines what character the inner call must wait for.",
+        "Escaping": "Quotes and newlines have a written representation. Reading and printing convert in opposite directions."
+      },
+      "inspectionQuestions": [
+        "What if a nested call reported success without a position?",
+        "How could a quote inside a string avoid ending it?"
+      ],
+      "aiNarrative": "Time to return the parser borrowed at the start. We used to give mpc a grammar and receive a tree. Now we keep a position in the input and begin at the first character.\n\nAn opening bracket sends a fresh call inside with instructions on where to stop. On finding the matching bracket it leaves the contents in a list and returns the position just beyond the bracket. The outer reader resumes there.\n\nQuotes change the rules again. A backslash and an n can stand for one newline. Reading combines them, printing separates them. That gives us a chance to read the output back in.",
+      "estimatedMinutes": 3,
+      "structure": []
+    }
+  ]
+}

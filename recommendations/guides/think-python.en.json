@@ -1,0 +1,490 @@
+{
+  "version": 1,
+  "workID": "OL16976951W",
+  "language": "en",
+  "title": "Think Python",
+  "edition": "Allen B. Downey, Think Python · Third Edition · 2024 · online Jupyter notebooks",
+  "summary": "Ten kilometers in 42 minutes and 42 seconds. What was the pace per mile? A calculator will handle that first chapter exercise. To let a program do it for a different runner tomorrow, which numbers deserve names?\n\nAllen Downey, a former computer science professor at Olin College of Engineering, asks beginners to learn two languages at once. One is Python. The other lets you explain a program to a person. In the third edition each chapter is a Jupyter notebook. Stop a few paragraphs in, change a number and test your prediction.\n\nLanRead adapted the following background material for this guide and added examples and questions based on the edition listed above.\nWikipedia contributors\nAllen B. Downey\nhttps://en.wikipedia.org/w/index.php?oldid=1340765382\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+  "keyPoints": [
+    "Arithmetic and functions give way to word lists, novels and playing cards.",
+    "Diagrams help trace the value each name referred to when an error occurred.",
+    "Downey welcomes questions for virtual assistants and shows how to check answers with automated tests."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "1. Why won’t 126 divide by three?",
+      "keySentences": [
+        "Ordinary division gives a float here.",
+        "Two asterisks mean exponentiation.",
+        "The enclosing quotes do not count toward a string’s length."
+      ],
+      "keywords": [
+        "Type",
+        "Expression",
+        "Concatenation"
+      ],
+      "keywordExplanations": {
+        "Type": "A value’s kind determines the operations available to it.",
+        "Expression": "Something the interpreter can evaluate to a value. A number alone qualifies.",
+        "Concatenation": "Join pieces of text in order. Any spaces are yours to supply."
+      },
+      "inspectionQuestions": [
+        "How does multiplying by four differ for a number and a string?",
+        "How could you check that the commas did not give you one integer?"
+      ],
+      "aiNarrative": "Put quotation marks around 126 and it sounds much the same when you read it aloud. Divide it by three and Python stops with a type error. Ask type what it sees. You have handed over three characters.\n\nTry a different operation. Multiply a short string by four and you get four copies joined together, spaces and all. For division, have int read those digits as an integer first. The result is 42.0.\n\nPause at one million. Insert a comma every three digits as you might on paper. No error. Before looking at the output, guess how many numbers Python read.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2. Give the race time a name",
+      "keySentences": [
+        "Assignment evaluates the right side first.",
+        "By default print puts a space between values.",
+        "Comments are good places for units and reasons."
+      ],
+      "keywords": [
+        "State diagram",
+        "Assignment statement",
+        "Semantic error"
+      ],
+      "keywordExplanations": {
+        "State diagram": "Draw the connections between names and values at a particular moment.",
+        "Assignment statement": "Make a name refer to the result just computed.",
+        "Semantic error": "A program runs to completion while doing something other than what you intended."
+      },
+      "inspectionQuestions": [
+        "Which arrow changes first for another runner?",
+        "What small example would expose the faulty average formula?"
+      ],
+      "aiNarrative": "Convert minutes to seconds, add the remaining 42 seconds and give the resulting 2562 a name, seconds. The notebook stays quiet when the statement runs. Type the name in the next cell and the number comes back.\n\nDraw an arrow from the name to the value. Convert ten kilometers to miles and draw a second arrow. Which number should divide which? Try writing units beside the arrows.\n\nA check on meaning also catches a bad average. Divide three by two before adding one and the machine cheerfully gives you 2.5. It takes a person to notice the missing parentheses.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3. Two lines appear and cat disappears",
+      "keySentences": [
+        "Defining a function leaves its body waiting.",
+        "Even a call with no arguments needs parentheses.",
+        "A local name belongs to a particular scope."
+      ],
+      "keywords": [
+        "Parameter",
+        "Stack frame",
+        "Traceback"
+      ],
+      "keywordExplanations": {
+        "Parameter": "A local name that receives a value at call time.",
+        "Stack frame": "A record of one active call, including its local variables.",
+        "Traceback": "The chain of calls leading to the error appears alongside the failure."
+      },
+      "inspectionQuestions": [
+        "Why can’t the second function see cat while the first is still active?",
+        "Which function joins the pieces and which repeats the line?"
+      ],
+      "aiNarrative": "Split a line of a song in two. A function called cat_twice takes the pieces, joins them under the name cat and passes the result to print_twice. Two lines appear. Try to look up cat outside the function and Python has never heard of it.\n\nDraw a box for each call. The first holds two parameters and cat. In the second the same text goes by a different name. The value made the trip. The original name stayed behind.\n\nDowney deliberately has the second function look for cat. Now even the printing fails. Trace the error back to the line that called the failing function.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4. Thirty straight edges in a circle",
+      "keySentences": [
+        "Each step changes the turtle’s position.",
+        "Keyword arguments can identify the side length.",
+        "A polygon, an arc and a circle suggest a snail."
+      ],
+      "keywords": [
+        "Interface",
+        "Generalization",
+        "Refactoring"
+      ],
+      "keywordExplanations": {
+        "Interface": "An agreement about what callers supply and what the function does.",
+        "Generalization": "Replace a fixed length or count with a parameter to draw more shapes.",
+        "Refactoring": "Reorganize working code while preserving what it draws."
+      },
+      "inspectionQuestions": [
+        "Where would the turtle stop after seven unchanged square steps?",
+        "If callers supply just a radius, who should decide the step count?"
+      ],
+      "aiNarrative": "Ask the turtle to walk forward and turn left ninety degrees, four times. A square appears. Changing four to seven will not give a regular heptagon on its own. Divide a whole turn among seven corners as well.\n\nFor a circle, compute the circumference from the radius and cut it into thirty lengths. The turtle draws a regular thirty-sided polygon. On a big circle the corners show. A tiny one costs many little steps.\n\nAn arc need not come full circle. Downey hands the count, length and turn to a polyline function. Both polygons and arcs can use it. A circle asks for a full 360-degree arc.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5. Count down from three in four calls",
+      "keySentences": [
+        "A negative input also triggers immediate liftoff.",
+        "Each call owns its n.",
+        "Passing the same positive number repeatedly hits the recursion limit."
+      ],
+      "keywords": [
+        "Conditional branch",
+        "Recursion",
+        "Base case"
+      ],
+      "keywordExplanations": {
+        "Conditional branch": "A comparison selects the block of statements to execute.",
+        "Recursion": "A function delegates a smaller version of the task to a fresh call to itself.",
+        "Base case": "A case the function handles directly, without calling itself again."
+      },
+      "inspectionQuestions": [
+        "After moving the number display, what comes out first?",
+        "Which box finishes first and how can you tell?"
+      ],
+      "aiNarrative": "The screen shows three, two, one and an announcement of liftoff. Draw a box for each call to the countdown function. Three boxes hold three, two and one. Who made the announcement?\n\nThere is a fourth box holding zero. Each call asks whether its number is already zero or below. If the number is positive, it announces the count and passes one less to another call. Then it waits.\n\nThe zero call makes no further call to countdown. When it announces liftoff, the waiting calls finish one by one. Move the number display after the recursive call and replay the scene in your head.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6. Five on the screen, nothing in hand",
+      "keySentences": [
+        "A return ends the current call.",
+        "Falling off the end yields None.",
+        "Testing a positive and a negative can miss zero."
+      ],
+      "keywords": [
+        "Return value",
+        "Incremental development",
+        "Scaffolding"
+      ],
+      "keywordExplanations": {
+        "Return value": "The result delivered to a caller, available for further work.",
+        "Incremental development": "Add a small step and check against a known answer each time.",
+        "Scaffolding": "Temporary output for inspecting intermediate results can come down after verification."
+      },
+      "inspectionQuestions": [
+        "How could another calculation distinguish display from return?",
+        "With the sum of squares correct, which two things would you check next?"
+      ],
+      "aiNarrative": "How far is it from (1, 2) to (4, 6)? Three steps across and four up suggest five in a straight line. Downey chooses a test you can solve without a computer.\n\nFirst have the function report the two differences. Check them, square and add, and look for 25 before taking a square root. When 5.0 appears, assign the result of the call to a variable. The variable holds None.\n\nThe last line merely showed the answer to a person. Change it to return so the next calculation gets five. Now check the absolute value function. Zero slips between two conditions.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7. Can b rule out a vowel in banana?",
+      "keySentences": [
+        "The example converts both inputs to lowercase.",
+        "Apple contains none of x, y or z.",
+        "The book’s test helper stays quiet on success."
+      ],
+      "keywords": [
+        "Linear search",
+        "Early return",
+        "Doctest"
+      ],
+      "keywordExplanations": {
+        "Linear search": "Check candidates in order and stop at a hit.",
+        "Early return": "End a call as soon as the evidence settles the answer.",
+        "Doctest": "Run the calls in a function’s documentation and compare with the answers shown there."
+      },
+      "inspectionQuestions": [
+        "What mistake would tests on words beginning with vowels miss?",
+        "What does the answer outside the loop give for an empty word?"
+      ],
+      "aiNarrative": "Does banana contain a vowel? The first letter, b, misses. A faulty version immediately says no. The letter a is just one step away, but the program will never get there.\n\nThink about the two answers separately. One a is enough for yes. To say no you must make it all the way through the word. Leave the positive answer inside the loop and move the negative one out a level.\n\nPut searches involving banana and apple in the function description, expected results included. After an edit, doctest will try them. Move that line back deliberately. Which example complains?",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8. Did Jonathan turn up 199 or 200 times?",
+      "keySentences": [
+        "The cleaned example has 15,499 lines.",
+        "String replacement produces a new string.",
+        "A failed regular expression search returns None."
+      ],
+      "keywords": [
+        "File position",
+        "Match",
+        "Optional character"
+      ],
+      "keywordExplanations": {
+        "File position": "The reader remembers how far it has got, so the next loop can resume.",
+        "Match": "A stretch of text fitting a pattern. You can ask where it starts and ends.",
+        "Optional character": "A question mark after u allows that u to occur once or not at all."
+      },
+      "inspectionQuestions": [
+        "Can the two totals tell you how many lines mention the name twice?",
+        "How could you catch unwanted changes inside longer words?"
+      ],
+      "aiNarrative": "Before renaming a character in Dracula, leave the ebook notices outside. The first loop stops when it reaches the start marker. A second picks up at the reader’s current position and copies the story.\n\nThe cleaned file has 199 lines mentioning Jonathan. Use count on each line and add up the occurrences. Now it is 200. A line that says the name twice still got only one vote before.\n\nWrite the new name Thomas to a separate file and try spelling changes too. An optional u will find both colour and color. Watch for a match inside the longer word coloured.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "9. You changed b. Why did a change too?",
+      "keySentences": [
+        "List indices start at zero.",
+        "The is operator checks object identity.",
+        "A string does not let you replace one character in place."
+      ],
+      "keywords": [
+        "Mutability",
+        "Alias",
+        "Pop"
+      ],
+      "keywordExplanations": {
+        "Mutability": "An item can change while the object stays the same.",
+        "Alias": "Another name for one object. A change through either name is visible through both.",
+        "Pop": "Remove an item at a position and hand it back to the caller."
+      },
+      "inspectionQuestions": [
+        "How many arrows and boxes represent the independent lists?",
+        "What could you pass if the original letters must stay intact?"
+      ],
+      "aiNarrative": "Write out a list containing 1, 2 and 3 twice, giving each a name. Compare the contents and they are equal. Ask if the two lists are the very same object and the answer is no. Draw two boxes.\n\nStart again. This time assign a directly to b. Use b to change the first item to 5. Now a starts with 5 too. Two arrows end at the same box.\n\nPassing a list of letters to a function makes the same picture. The function removes and returns the first letter, a. Outside, just b and c remain. Look for promises about inputs when you read function descriptions.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10. A counter for each letter",
+      "keySentences": [
+        "Keys are unique.",
+        "Different letters can have equal counts.",
+        "The example starts with answers for zero and one."
+      ],
+      "keywords": [
+        "Mapping",
+        "Counter",
+        "Memoization"
+      ],
+      "keywordExplanations": {
+        "Mapping": "Supply a key and retrieve its associated value.",
+        "Counter": "Create an entry on the first encounter and update it on later ones.",
+        "Memoization": "Keep results under their inputs so repeated questions become lookups."
+      },
+      "inspectionQuestions": [
+        "How does checking 2 as a key differ from checking it as a value?",
+        "What savings survive if every call starts a fresh memo dictionary?"
+      ],
+      "aiNarrative": "Count letters in brontosaurus. When b first appears, give it a one. Each time a familiar letter comes along, look up its old count and put it back one higher. The dictionary began without a single letter in it.\n\nIs 2 in the dictionary? The operator in checks keys. To see which letters occur twice, inspect the values beside them. The next chapter will turn this question around.\n\nThe ledger can store answers too. Before computing a Fibonacci number, look up its index. Two paths from index four reach index two. The later visitor can take the answer straight from the ledger.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11. One answer, a quotient and a remainder",
+      "keySentences": [
+        "Tuple positions cannot be reassigned.",
+        "A one-element tuple needs a comma in its literal form.",
+        "Zip pairs corresponding elements of two sequences."
+      ],
+      "keywords": [
+        "Tuple",
+        "Unpacking",
+        "Dictionary inversion"
+      ],
+      "keywordExplanations": {
+        "Tuple": "An immutable sequence keeping a group of values in order.",
+        "Unpacking": "Distribute a group of values among names in order.",
+        "Dictionary inversion": "Look up old keys using old values, collecting all answers when several keys qualify."
+      },
+      "inspectionQuestions": [
+        "How could you check that the quotient and remainder landed in the right places?",
+        "Why use a list for the count 2 as well?"
+      ],
+      "aiNarrative": "Seven divided by three gives two with one left over. The function divmod bundles the numbers in that order into a tuple. Line up two names on the left and each gets one. Reverse the names and Python will not warn you.\n\nDictionary items also arrive in pairs. Turn the letter counts for parrot around. The r occurs twice. Four letters occur once. Use a count as the new key and store one letter at a time. Which ones survive?\n\nGive the count 1 a list and append each newcomer. You still unpack two values at a time. The inverted table can now return four letters at once.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12. Seven slips of paper after going",
+      "keySentences": [
+        "The word “of” precedes “the” 178 times.",
+        "Tuples of words can be dictionary keys.",
+        "Repeated successors get extra chances."
+      ],
+      "keywords": [
+        "Sliding window",
+        "Bigram",
+        "Markov chain"
+      ],
+      "keywordExplanations": {
+        "Sliding window": "Keep a short span, carrying part of it forward to the next step.",
+        "Bigram": "Two adjacent words in order. Reversing distinct words gives a different entry.",
+        "Markov chain": "Here the record for the current word alone guides the next choice."
+      },
+      "inspectionQuestions": [
+        "How would removing duplicates change the odds for to?",
+        "Which joins might a two-word history rule out?"
+      ],
+      "aiNarrative": "Split Dr. Jekyll and Mr. Hyde at whitespace alone and the dictionary has 6,040 distinct forms. Check the longest. Some carry punctuation and some ought to come apart. Those decisions shape the pairs you count next.\n\nSlide a two-word window forward. Record the pair, drop the first word and keep the second for its new neighbor. Consecutive pairs share a word.\n\nNow look up the successors of going. Three of the seven slips say to. Pick a slip uniformly and to still has better odds than east. Look up the chosen word next. Nearby words sound plausible, with nobody looking after the paragraph.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "13. Two months, two files named photo1",
+      "keySentences": [
+        "Reassigning a key replaces its caption.",
+        "The configuration includes jpg and jpeg.",
+        "Directory order can vary by system."
+      ],
+      "keywords": [
+        "Relative path",
+        "Persistence",
+        "Binary mode"
+      ],
+      "keywordExplanations": {
+        "Relative path": "Describe the location from an agreed starting point. The month distinguishes equal filenames.",
+        "Persistence": "Keyed records can be reopened after the program ends.",
+        "Binary mode": "Read bytes without trying to interpret the picture as text."
+      },
+      "inspectionQuestions": [
+        "Which comparison recognizes the same file after a rename?",
+        "What needs attention after a move if the path is the key?"
+      ],
+      "aiNarrative": "January has a photo1.jpg. March has one too. Give a close-up of a cat’s nose a caption under the filename alone and the next photo could displace it.\n\nDowney includes the month directory in the key. A shelf keeps the captions. A readable YAML file records where to search and which extensions to accept. When the program starts again, both kinds of information have a home.\n\nFinding duplicates is a different question. Walk the directory and descend into each subdirectory. Neither name nor location settles whether the contents match. Read two images as bytes to compare them directly.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "14. The film ends at ten seventy-two",
+      "keySentences": [
+        "Time has three attributes here.",
+        "Adding a duration can leave the start intact by creating a new object.",
+        "Division by sixty leaves an integer remainder from zero to 59."
+      ],
+      "keywords": [
+        "Class",
+        "Attribute",
+        "Base sixty"
+      ],
+      "keywordExplanations": {
+        "Class": "A shared representation for a kind of value, here called Time.",
+        "Attribute": "A named piece of data attached to an object, such as minutes.",
+        "Base sixty": "Sixty units make one of the next size up, as with seconds, minutes and hours."
+      },
+      "inspectionQuestions": [
+        "Why did the 9:20 test let the error through?",
+        "In the first division of 3,661, what units do the quotient and remainder have?"
+      ],
+      "aiNarrative": "Showtime moves from 9:20 to 9:40. The film still runs one hour and 32 minutes. Add each column separately and the display says ten seventy-two. The earlier screening happened to need no carry.\n\nExchange sixty minutes for an hour and the show ends at 11:12. Now supply the running time as 92 minutes. Forty plus 92 makes 132. One carry still leaves 72 minutes.\n\nTurn hours, minutes and seconds into total seconds and let integer addition work. Two calls to divmod get you back. Check the round trip with one hour, one minute, one second and 3,661.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "15. How does a plus sign know showtime?",
+      "keySentences": [
+        "Hours, minutes and seconds have defaults.",
+        "The comparison uses both totals in seconds.",
+        "Addition here produces a new Time."
+      ],
+      "keywords": [
+        "Instance method",
+        "Static method",
+        "Operator overloading"
+      ],
+      "keywordExplanations": {
+        "Instance method": "An operation on a particular object, available inside it as self.",
+        "Static method": "Here the class houses a conversion callable without supplying an instance.",
+        "Operator overloading": "Defining __add__ tells the plus sign how to handle two Time objects."
+      },
+      "inspectionQuestions": [
+        "If the seconds are correct but the display is wrong, which method would you inspect?",
+        "Why can conversion from seconds start without a time object?"
+      ],
+      "aiNarrative": "Given a start at 9:40, ask whether the end is later by putting is_after after the end time and the start in parentheses. In English the result almost reads like a question.\n\nThe object that moved to the left of the dot goes by self inside the method. Some jobs need no existing object. To make the start time from 34,800 seconds, ask the Time class directly.\n\nThree small steps remain. Create a duration, add it and display the answer. Follow initialization, addition and text conversion in turn to see how 11:12 reached the screen.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "16. Two rectangles share a corner",
+      "keySentences": [
+        "The shared corner moves from (30, 20) to (60, 40).",
+        "Checking just the outer objects misses the shared point.",
+        "Lines and rectangles both offer draw."
+      ],
+      "keywords": [
+        "Shallow copy",
+        "Deep copy",
+        "Polymorphism"
+      ],
+      "keywordExplanations": {
+        "Shallow copy": "The outer object gets a copy that still refers to the same point.",
+        "Deep copy": "Follow references to copy inner objects, separating the corner points here.",
+        "Polymorphism": "The same drawing request invokes different behavior for lines and rectangles."
+      },
+      "inspectionQuestions": [
+        "Which identity check would predict the problem before the move?",
+        "What if you replaced the corner with a new point instead of moving it?"
+      ],
+      "aiNarrative": "Copy a rectangle. Add sixty to the copy’s width and forty to its height. The original stands still. Now slide the copy down and to the right. Both rectangles come along. Was the copying only half done?\n\nCheck the rectangles. They are distinct. Follow the arrows marked corner one step further and they meet at a single point. Moving that point is precisely how the method moves a rectangle.\n\nStart over and copy the point too. Move the first box and grow the second independently. Put lines and boxes in one list and ask each to draw itself.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "17. Can five cards test a bridge hand?",
+      "keySentences": [
+        "Card instances share suit names.",
+        "Cards can move between hands.",
+        "An ace scores four and a jack one."
+      ],
+      "keywords": [
+        "Inheritance",
+        "Override",
+        "Specialization"
+      ],
+      "keywordExplanations": {
+        "Inheritance": "Hand can reuse the operations for taking and putting cards defined by Deck.",
+        "Override": "The child replaces initialization to start a hand with an empty list.",
+        "Specialization": "BridgeHand keeps ordinary hand behavior and adds scoring specific to bridge."
+      },
+      "inspectionQuestions": [
+        "Why can this scoring test start with five cards?",
+        "What if receiving a card suddenly required two arguments?"
+      ],
+      "aiNarrative": "The queen of diamonds starts as two numbers, suit 1 and rank 12. Each card remembers its own pair. The whole class shares the tables for reading the numbers aloud.\n\nA deck can give and receive cards. So can a player’s hand. Hand inherits those actions from Deck but supplies its own beginning, a player label and an empty list. Dealing means taking from here and putting there.\n\nA bridge hand adds high-card points. A normal hand has thirteen cards. The test uses five. A king of hearts scores three, a queen of diamonds two. Two tens and a four add nothing. Five points, easily checked.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "18. What vanishes when banana shrinks to three letters?",
+      "keySentences": [
+        "Sets forget multiplicity.",
+        "Counter can list the most common items first.",
+        "A generator expression supplies judgments as needed."
+      ],
+      "keywords": [
+        "Multiset",
+        "Default dictionary",
+        "Short-circuit evaluation"
+      ],
+      "keywordExplanations": {
+        "Multiset": "A collection that remembers how many copies of each item it contains.",
+        "Default dictionary": "With list as a factory, looking up a missing key by subscript makes a fresh list.",
+        "Short-circuit evaluation": "Once the outcome is settled the remaining generator items can go unchecked."
+      },
+      "inspectionQuestions": [
+        "What string has the same set of letters as banana but different counts?",
+        "To check all required letters, do you loop over the word or the requirements?"
+      ],
+      "aiNarrative": "Give banana to a set and three distinct letters remain, a, b and n. Enough to check for forbidden letters. To decide whether two words rearrange into each other, the missing copies matter.\n\nSwitch to Counter. You still have three a’s, two n’s and one b. Ask for the absent d and you get zero. Compare that result with the counting loop from Chapter 10.\n\nThe old searches return too, this time with any and all. One awaits the first success. A single failure settles the other. To read either short program, circle the collection it actually walks through.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "19. Close the book and tell the duck",
+      "keySentences": [
+        "Data structures and algorithms are a suggested next step.",
+        "Both doctest and unittest can preserve repeatable checks.",
+        "Local and remote Python groups offer company."
+      ],
+      "keywords": [
+        "Rubber duck debugging",
+        "Retreat",
+        "Automated test"
+      ],
+      "keywordExplanations": {
+        "Rubber duck debugging": "Describe a problem from the beginning. Finding the words helps check your understanding.",
+        "Retreat": "Temporarily undo recent changes and rebuild from something that works.",
+        "Automated test": "Keep a checkable expectation alongside the program to run again after changes."
+      },
+      "inspectionQuestions": [
+        "Which example would you show a listener first when explaining an error?",
+        "With code completion active, which test would you still design yourself?"
+      ],
+      "aiNarrative": "Take dictionaries and functions into Think Stats or Think Bayes. There are routes into modeling motion and complex systems too. Downey particularly recommends trying Racket or Elixir for a different way of thinking about programs.\n\nBefore leaving, he brings back the rubber duck from Chapter 12. Explain a problem so somebody else could follow it and you may hear the mistake before finishing the question. Writing to a virtual assistant can have that value too.\n\nFor the next larger program, keep a small working version. Test each addition. If you get stuck, know where you can retreat and which tests still work.",
+      "estimatedMinutes": 3,
+      "structure": []
+    }
+  ]
+}

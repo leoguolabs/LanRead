@@ -9,7 +9,7 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
 from build_book_map import build_map
-from traditional_chinese import localize_book
+from traditional_chinese import add_guide_title, localize_book
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT.parent / "server/app/static/discover"
@@ -159,6 +159,7 @@ def main():
     if len({b["id"] for b in books}) != len(books) or len(books) != meta["n_books"]:
         raise ValueError("Index count and source manifest disagree")
     guide_titles = published_traditional_titles(SITE / "data")
+    reviewed_titles = json.loads((ROOT / "catalog-titles.json").read_bytes())
     catalog = []
     for b in books:
         row = dict(id=b["id"], title=b["t"], authors=b.get("a", []), topics=b["tp"],
@@ -171,7 +172,12 @@ def main():
         aliases = b.get("k", []) + pinyin.get(b["id"], [])
         if aliases:
             row["aliases"] = aliases
+        reviewed = reviewed_titles.get(row["id"], {})
+        if reviewed.get("zh"):
+            row["zh"] = reviewed["zh"]
         localize_book(row, guide_titles.get(row["id"]))
+        for title in reviewed.get("aliases", []):
+            add_guide_title(row, title)
         catalog.append(row)
     catalog.sort(key=lambda b: (-b["recommendations"], -b["readers"], b["id"]))
     out = args.output

@@ -1,0 +1,415 @@
+{
+  "version": 1,
+  "workID": "OL13844288W",
+  "language": "en",
+  "title": "Street-Fighting Mathematics",
+  "edition": "Sanjoy Mahajan, Street-Fighting Mathematics · MIT Press, 2010 · foreword by Carver A. Mead",
+  "summary": "How many children in the United States haven’t had a second birthday yet? Halfway through his estimate, Sanjoy Mahajan trims life expectancy from eighty years to seventy-five. The answer gets better.\n\nPhysicist Enrico Fermi had a gift for finding the size of an answer with scarcely any data. Problems named for him ask you to give reasons for the guesses along the way. In this book, which grew out of a short course at MIT, that habit follows you into integrals, fluid mechanics and geometry.\n\nLanRead adapted the following background material for this guide and added examples and questions based on the edition listed above.\nWikipedia contributors\nFermi problem\nhttps://en.wikipedia.org/w/index.php?oldid=1391421484\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+  "keyPoints": [
+    "Before comparing two numbers, ask what each one measures.",
+    "Pushing a single variable to an extreme can rule out several answers at once.",
+    "The last challenge takes more than one kind of guess."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "Foreword and preface · When to cover the next line",
+      "keySentences": [
+        "The two writers draw on their own experiences of teaching.",
+        "The short course brought together first-year students and advanced graduate students.",
+        "Mahajan likes a trick that earns its keep in two settings."
+      ],
+      "keywords": [
+        "Rough estimate",
+        "Marginal question",
+        "Numbered problem"
+      ],
+      "keywordExplanations": {
+        "Rough estimate": "A wide margin of error still leaves room to reject a design that misses by much more.",
+        "Marginal question": "It gives you the pause a tutor might offer before going on.",
+        "Numbered problem": "A shaded exercise may extend the example or ask you to explain an apparent paradox."
+      },
+      "inspectionQuestions": [
+        "What result would make you drop a design immediately?",
+        "If your guess missed, how would you distinguish faulty arithmetic from a missing assumption?"
+      ],
+      "aiNarrative": "Carver Mead singles out a set of fluid equations so forbidding that he wouldn’t attempt a solution himself. What delights him is how much Mahajan can extract from them without solving the whole problem.\n\nMahajan imagines an engineer considering a circuit. Even a calculation good only to a factor of two might rule the design out. The time saved could go into a more promising circuit.\n\nWatch the margins. At a little right-pointing triangle, cover the next lines and try the next step. An answer follows. Shaded, numbered problems are for taking away. You might want several more tools before you come back.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§1.1–1.2 · Trade a year for a week",
+      "keySentences": [
+        "Mahajan quotes the figures to test an argument.",
+        "Annual revenue and annual output at least pass the dimensional test. Their definitions still matter.",
+        "Writing “h feet” makes h itself a bare number."
+      ],
+      "keywords": [
+        "Stock",
+        "Flow",
+        "Dimension"
+      ],
+      "keywordExplanations": {
+        "Stock": "A firm’s net worth can be reported at a particular instant.",
+        "Flow": "A week’s production and a year’s production need a common time basis for comparison.",
+        "Dimension": "In meters or feet, a speed is length divided by time. That requirement constrains how h and g combine."
+      },
+      "inspectionQuestions": [
+        "What must you assume about output to multiply the annual figure by ten?",
+        "What changes if the ball gets a push at the start?"
+      ],
+      "aiNarrative": "In an old comparison Exxon is worth $119 billion against Nigeria’s GDP of $99 billion. Two words have gone missing from the second figure. Per year. Report a week’s output or a decade’s, and you can make either side look bigger.\n\nNow drop a ball from rest, ignoring drag. Given only height h and gravitational acceleration g, build a speed. Only g supplies time, and it supplies two powers in the denominator. Take its square root.\n\nMultiply by the square root of h to fix the length. Four times the height means twice the impact speed. Dimensions can’t tell us about the extra factor of √2 in the exact answer.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§1.3–2.1 · A bell gets thinner",
+      "keySentences": [
+        "The height at zero stays at one.",
+        "As α grows, the bell narrows and the area approaches zero.",
+        "Setting α to zero leaves infinite area under a horizontal line."
+      ],
+      "keywords": [
+        "Dimensionless exponent",
+        "Definite integral",
+        "Trapezoidal approximation"
+      ],
+      "keywordExplanations": {
+        "Dimensionless exponent": "Inverse length squared in α makes αx² a pure number.",
+        "Definite integral": "After adding the contributions from all the narrow strips over fixed limits, no wandering x remains.",
+        "Trapezoidal approximation": "Replace the curve between two sample points by a straight line. The area of each piece is easy to compute."
+      },
+      "inspectionQuestions": [
+        "How can the area in this picture have just one dimension of length?",
+        "Why might a wrong multiplier survive both extreme tests?"
+      ],
+      "aiNarrative": "Lay the x-axis on the floor so x has length. The curve has height e^(−αx²), with α positive. Its exponent can’t carry meters, so α must cancel two powers of length. The tiny dx at the end of the integral is still a length.\n\nIntegrate over the whole line. The x disappears. Only α remains to build a length from, so quadrupling α must halve the area. Chapter 2 takes up the missing multiplier.\n\nSet α to one. Trapezoids between −10 and 10 give an area settling near 1.77245. Square it and π comes into view. That’s a route to guessing √(π/α). A proof would take more.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§2.2–2.3 · Six pyramids in a cube",
+      "keySentences": [
+        "Flattening and rounding test different features.",
+        "Turning the solid upside down must preserve its volume.",
+        "An exercise asks for a check by integration."
+      ],
+      "keywords": [
+        "Semiaxis",
+        "Frustum",
+        "Cross term"
+      ],
+      "keywordExplanations": {
+        "Semiaxis": "Measure from the center to the end of a principal axis. Equal semiaxes give a circle.",
+        "Frustum": "Cut the tip off a pyramid parallel to its base. The piece left has similar faces at the two ends.",
+        "Cross term": "The term ab multiplies the two side lengths. Try a=b=h=3. The cube has volume 27. Leave out ab and the formula gives just 18. The missing 9 is hab/3."
+      },
+      "inspectionQuestions": [
+        "Why can’t tests with either a or b zero detect the ab term?",
+        "With a cube of side 2, what is the volume of each pyramid?"
+      ],
+      "aiNarrative": "Call the semiaxes of an ellipse a and b. An area of 2ab looks plausible. Shrink either axis to zero and the area vanishes. But make them equal and you have a circle. Its formula wants π in place of 2.\n\nNow take two parallel square ends with sides a and b, a height h apart. Average their areas and multiply by h? Shrink the top to a point and that gives a pyramid of volume hb²/2.\n\nJoin a cube’s center to its corners. Each of six identical pyramids, half an edge high, has volume hb²/3. Try including ab. The equal-ends test now gives h(a²+ab+b²)/3.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§2.4–2.5 · A cone in each hand",
+      "keySentences": [
+        "The book supplies templates.",
+        "Paper area and frontal area grow in the same proportion.",
+        "The high Reynolds number approximation deserves a fresh look for a pollen grain."
+      ],
+      "keywords": [
+        "Reynolds number",
+        "Frontal area",
+        "Terminal speed"
+      ],
+      "keywordExplanations": {
+        "Reynolds number": "Speed times a characteristic length divided by kinematic viscosity helps identify a suitable drag estimate.",
+        "Frontal area": "Looking along the direction of travel, the cone blocks a circle.",
+        "Terminal speed": "When the upward drag balances weight the cone stops gaining speed. It keeps moving down."
+      },
+      "inspectionQuestions": [
+        "Which step changes if you keep the dimensions but switch to heavier paper?",
+        "Does nesting four cones quadruple the area facing the air?"
+      ],
+      "aiNarrative": "Make two cones of the same shape from the same paper. Double the height and width of one. Drop them point down. With four times the paper and four times the weight, how much sooner should the big one land?\n\nFor cones this size Mahajan estimates a Reynolds number around ten thousand. Here drag scales roughly with frontal area and the square of speed. At the same speed the big cone gets four times the drag too.\n\nWhen drag balances weight, area cancels. Much the same terminal speed, then. Mahajan tries it overhead. Two meters in about two seconds, landings within a tenth of a second. What if four small cones nest together?",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§3.1–3.2 · Why seventy-five instead of eighty?",
+      "keySentences": [
+        "The age rectangle still has area 300 million.",
+        "Another rule measures width at 1/e of peak height.",
+        "In the integral for n! the peak occurs at t equal to n."
+      ],
+      "keywords": [
+        "Lumping",
+        "Full width at half maximum",
+        "Stirling’s approximation"
+      ],
+      "keywordExplanations": {
+        "Lumping": "Trading the wavy curve for a rectangle reduces integration to multiplication.",
+        "Full width at half maximum": "Take the entire span between the two points at half the peak’s height.",
+        "Stirling’s approximation": "For the factorial integral the peak supplies (n/e)ⁿ, and the width contributes a factor of √n."
+      },
+      "inspectionQuestions": [
+        "How far would the estimate move if you stuck with eighty?",
+        "Which assumption would a sudden baby boom upset?"
+      ],
+      "aiNarrative": "Line Americans up by age, with the under-twos on the left. How many in those first two rows? Mahajan smooths the jagged population curve into a rectangle. Everyone lives to the same age. Each age has the same head count.\n\nTake the book’s 2008 total of about 300 million. Replace eighty years by seventy-five to make the division easy. Four million per year of age, eight million babies. The comparison figure is 7.98 million. The errors help each other out.\n\nFor a single peak, use its height. What about width? Spectroscopists measure halfway up. In estimating a factorial, height and width each supply a piece of Stirling’s formula.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§3.3–3.4 · Lift the parabola a hundred units",
+      "keySentences": [
+        "Starting on the curve at x zero protects against vertical shifts.",
+        "The comparison uses typical magnitudes, not instantaneous readings.",
+        "Back at the cone this method identifies the Reynolds number as a ratio of inertial to viscous terms."
+      ],
+      "keywords": [
+        "Secant",
+        "Characteristic time",
+        "Angular frequency"
+      ],
+      "keywordExplanations": {
+        "Secant": "The average change between two points on a curve estimates a local slope. The choice of points matters.",
+        "Characteristic time": "For the block it’s a typical time to cover a distance comparable to the amplitude.",
+        "Angular frequency": "One oscillation advances the phase by 2π radians. Divide by the period to compare rates."
+      },
+      "inspectionQuestions": [
+        "Would that starting point survive a shift a hundred units to the right?",
+        "What happens to the period if you quadruple the mass but keep the spring?"
+      ],
+      "aiNarrative": "At x equal to one, the tangent to y=x² has slope two. Raise the curve a hundred units. The tangent hasn’t turned. But a line from the origin to our point now has slope 101 instead of one. Bad starting point.\n\nAsk how far across you must go to see an appreciable change. For a block on a spring, take a displacement about one amplitude. Divide by the square of the time for that trip to estimate acceleration.\n\nThe restoring force grows in proportion to displacement. Match it against mass times acceleration and the amplitude cancels. The rough estimate √(k/m) for the ideal spring’s angular frequency is exact.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§3.5–3.6 · Where does a pendulum linger?",
+      "keySentences": [
+        "For tiny swings the period approaches 2π√(length/g).",
+        "The leading fractional correction varies as the square of maximum angle.",
+        "The angle goes in as radians."
+      ],
+      "keywords": [
+        "Amplitude",
+        "Effective gravity",
+        "Bounds"
+      ],
+      "keywordExplanations": {
+        "Amplitude": "Here it’s the largest angle the rod makes with the downward vertical.",
+        "Effective gravity": "Freezing the angle-dependent factor at the endpoint is like moving a small pendulum to a planet with weaker gravity.",
+        "Bounds": "Assigning center or endpoint conditions to the entire trip yields a short and a long reference period."
+      },
+      "inspectionQuestions": [
+        "What variable disappears in the ideal spring model?",
+        "Would pictures near the bottom overstate or understate the average speed?"
+      ],
+      "aiNarrative": "Does a higher swing take just as long? Go all the way up. Imagine a bob on a rigid rod, balanced exactly above the pivot and released from rest. You could wait all evening for a round trip.\n\nTreating the pendulum as a small-angle spring gives too short a period. Give it the weaker effective restoring action of the endpoint for the entire swing and you get too long a period.\n\nWhich way to lean? The bob races through the bottom and slows to a stop at each end. Mahajan nudges the correction coefficient from the midpoint 1/24 toward the high end, guessing 1/18. The series gives 1/16.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§4.1–4.2 · A garden in a semicircle",
+      "keySentences": [
+        "Count the corner tile once.",
+        "The arithmetic mean appears as the radius.",
+        "The two means agree when the altitude meets the center."
+      ],
+      "keywords": [
+        "Figurate numbers",
+        "Geometric mean",
+        "Equality case"
+      ],
+      "keywordExplanations": {
+        "Figurate numbers": "A pattern of tiles shows where each addend comes from by the shape of a new layer.",
+        "Geometric mean": "The square root of ab is the height from the right angle to the hypotenuse.",
+        "Equality case": "Only when a equals b can the altitude reach the radius, giving the largest rectangle for this perimeter."
+      },
+      "inspectionQuestions": [
+        "How many tiles make the fourth layer?",
+        "Would the same picture work unchanged if a wall supplied one side?"
+      ],
+      "aiNarrative": "Bend three tiles around one tile and you have a two-by-two square. Fit five around that. Each new odd number adds one row and one column. Read the edge after n layers to see why the sum is n².\n\nLay a right triangle on its hypotenuse. The altitude divides the base into a and b. Similar triangles give the altitude squared as ab. Draw a semicircle on the hypotenuse. The altitude can’t exceed the radius.\n\nLet a and b be adjacent sides of a rectangular garden. A fixed length of fence fixes the radius. Maximize ab by reaching the top of the semicircle. The garden is square.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§4.3–4.4 · Cutting a triangle in half",
+      "keySentences": [
+        "Dividing the arguments means subtracting the logarithms.",
+        "After rewriting, the one-term estimate misses by less than five percent.",
+        "The angle of sixty degrees makes the arc a sixth of a circle."
+      ],
+      "keywords": [
+        "Convergence",
+        "Bisecting path",
+        "Isoperimetric theorem"
+      ],
+      "keywordExplanations": {
+        "Convergence": "Replacing one by plus or minus one third makes higher powers of x shrink fast.",
+        "Bisecting path": "The two areas must match. The cut can bend or curve.",
+        "Isoperimetric theorem": "The circle encloses a given area with the shortest perimeter. Tiling relates a short arc to the entire boundary."
+      },
+      "inspectionQuestions": [
+        "Why does keeping the second term of each logarithm still give two thirds?",
+        "How much longer than the horizontal cut is an altitude?"
+      ],
+      "aiNarrative": "The first term of ln(1+x) puts ln 2 at one, far from 0.693. Write two as four thirds divided by two thirds. Now the two logarithms use x values of plus and minus one third. Keep just the first term of each and subtract. Already we’re at two thirds.\n\nWhat’s the shortest equal-area cut across an equilateral triangle of side one? A horizontal cut takes about 0.707. Two segments can manage 0.681. How about more bends?\n\nCenter an arc on a vertex. A length near 0.673 does the job. Six copies tile a regular hexagon and the arcs close into a circle, the shortest boundary for its area.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§4.5–4.6 · Push the scraps to the right",
+      "keySentences": [
+        "The right-endpoint steps stand above the rising curve.",
+        "Replacing each curved edge with a chord costs accuracy.",
+        "The remaining constant e differs from Stirling’s √(2π) by about eight percent."
+      ],
+      "keywords": [
+        "Staircase",
+        "Triangle correction",
+        "Exponentiation"
+      ],
+      "keywordExplanations": {
+        "Staircase": "Each unit-wide step trades an addend for an area.",
+        "Triangle correction": "Half the rise between levels times the width estimates the overhang on each step.",
+        "Exponentiation": "Each term added in the logarithm becomes a factor in the product."
+      },
+      "inspectionQuestions": [
+        "Would left endpoints put the steps above or below the curve?",
+        "Why does adding half of ln n become multiplying by √n?"
+      ],
+      "aiNarrative": "Back to n!, this time without a peak. Taking logs turns the product into a sum from ln 1 through ln n. Make each term the height of a unit-wide step. Its top right corner touches the logarithm curve.\n\nIntegrating under the curve leaves out the little piece of each step above the curve. Straighten their curved edges, then pair each triangle with an upside-down copy. Hold your right hand at the end and push all those tiny rectangles against it.\n\nThey stack from zero to ln n. Halve that for the doubling. Exponentiate and there’s √n again. Last chapter it came from the width of a peak.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§5.1–5.3 · The missing corner",
+      "keySentences": [
+        "Mahajan gives “few” the value √10.",
+        "The audio estimate sets aside overheads such as error correction.",
+        "Writing 1/13 as 8/104 puts the denominator within four percent of a hundred."
+      ],
+      "keywords": [
+        "Order of magnitude",
+        "Fractional change",
+        "Linear approximation"
+      ],
+      "keywordExplanations": {
+        "Order of magnitude": "Collecting powers of ten gets the decimal point roughly into place.",
+        "Fractional change": "Compare 0.15 to three and 0.21 to seven. The resulting proportions can be added for a first approximation.",
+        "Linear approximation": "Keep the individual effects alone. With many factors the interactions you discard can overwhelm them."
+      },
+      "inspectionQuestions": [
+        "What percentage of the original rectangle is the corner?",
+        "Why is 1.001 so much kinder at the same exponent?"
+      ],
+      "aiNarrative": "How many bits for an hour of stereo music? Multiply seconds by about 44,000 samples per second by 32 bits for both channels together. Set aside powers of ten. Call each remaining factor, 3.6, 4.4 and 3.2, a “few.” Two fews multiply to about ten.\n\nFor finer work try 3.15 times 7.21. Start at 21. One side grew by five percent and the other by three. Add eight percent to get 22.68. A rectangle shows the tiny corner you left out.\n\nCareful with repetition. Counting only the hundred separate increases in 1.1 to the hundredth gives eleven. The actual value approaches fourteen thousand.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§5.4–5.6 · Some of those four seconds belong to the sound",
+      "keySentences": [
+        "The well model ignores air resistance.",
+        "The second pass borrows the depth from the first.",
+        "The added Gaussian tails contribute very little area."
+      ],
+      "keywords": [
+        "Successive approximation",
+        "Dominant term",
+        "Gaussian approximation"
+      ],
+      "keywordExplanations": {
+        "Successive approximation": "Each depth refines the next fall time. Here the errors alternate in sign.",
+        "Dominant term": "The falling stone accounts for most of the wait, giving us a first estimate.",
+        "Gaussian approximation": "Cosine starts just below one near zero. A high power shapes it into a narrow peak with a familiar integral."
+      },
+      "inspectionQuestions": [
+        "Which way would the next depth move if you used 71 meters for the sound trip?",
+        "What happens to the peak width at power ten thousand?"
+      ],
+      "aiNarrative": "A splash comes four seconds after a stone is released. Put gravity at ten meters per second squared. Give the stone all four seconds and you get eighty meters. Too deep. Sound needs time to get back.\n\nAt 340 meters per second it takes about 0.24 seconds to travel eighty meters. Subtract that and try again. About 71 meters. Now we’ve subtracted too much. Page 92 gives 71.56 meters. Recalculating with the stated inputs gives about 71.78. Both lie between our guesses.\n\nFor the integral of cosine to the hundredth between −π/2 and π/2, almost everything happens near zero. The old bell is back. Use e^(−50t²), stretch the limits to infinity, and guess about 0.25.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§6.1–6.2 · Paper methane loses a hydrogen",
+      "keySentences": [
+        "The flat molecule is an imaginary model.",
+        "Three planes make at most eight regions.",
+        "Three lines make at most seven regions in a plane, an early warning against doubling."
+      ],
+      "keywords": [
+        "Analogy",
+        "Centroid",
+        "Recurrence"
+      ],
+      "keywordExplanations": {
+        "Analogy": "Losing a bond saves the crucial relation among the angles.",
+        "Centroid": "With equal weight at each vertex and three zero heights, the mean is a quarter of the fourth height.",
+        "Recurrence": "The pieces on the new plane count the additional regions in space."
+      },
+      "inspectionQuestions": [
+        "Would choosing another hydrogen as the top change the ratio?",
+        "Could five parallel planes yield twenty-six regions?"
+      ],
+      "aiNarrative": "Spread methane’s four bonds evenly on paper. Some pairs make right angles, others a straight line. Mahajan drops a hydrogen. Three bonds now meet pairwise at 120 degrees. What he wants to preserve is equal angles.\n\nBack in a regular tetrahedron, three hydrogens lie on the base and one at height h. Carbon sits at the average position, h/4 above the base. The split of one to three suggests a cosine of −1/3, an angle near 109.47 degrees.\n\nHow many regions can five planes make? On the fifth, the previous four leave lines making at most eleven pieces. Each splits an old region. Add eleven to fifteen for twenty-six.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§6.3 · Undoing a running total",
+      "keySentences": [
+        "The graph of f(x+1) shifts one unit left from f(x).",
+        "Neighboring totals lose any shared additive constant on subtraction.",
+        "A straight line has matching end slopes and zero higher derivatives."
+      ],
+      "keywords": [
+        "Operator",
+        "Finite difference",
+        "Euler–Maclaurin formula"
+      ],
+      "keywordExplanations": {
+        "Operator": "It takes a function and returns another. A shift and a derivative both qualify.",
+        "Finite difference": "Advance one step and subtract the old value from the new one to unpack a running sum.",
+        "Euler–Maclaurin formula": "For sufficiently smooth functions an integral supplies the main term and endpoint values and derivatives refine the sum."
+      },
+      "inspectionQuestions": [
+        "Which entries would you subtract if you kept evening totals instead?",
+        "Where did the left endpoint’s half share go in the sum from ln 1 to ln n?"
+      ],
+      "aiNarrative": "Record the running total each morning. What came in yesterday? Subtract yesterday morning’s figure from today’s. Sum a sequence and then take differences this way and you get a single entry back.\n\nIntegration and differentiation make a similar pair for continuous change. Following that analogy, Mahajan rewrites a sum as area under a curve plus corrections at the ends. Even the slopes there get a say.\n\nAdd the integers from zero through n. The area is a triangle of base and height n. Put back n/2 and there’s n(n+1)/2. Turn back to the staircase in Chapter 4. Those scraps pushed to the right have a place in the new formula.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "§§6.4–6.5 · How did positive terms turn negative?",
+      "keySentences": [
+        "The first positive root sits just before 3π/2.",
+        "Zero is a triple root excluded from the sum.",
+        "Numerical checks accompany the polynomial analogy."
+      ],
+      "keywords": [
+        "Asymptote",
+        "Paired roots",
+        "Limit of the analogy"
+      ],
+      "keywordExplanations": {
+        "Asymptote": "The vertical lines approached by the tangent curve give starting estimates for the intersections.",
+        "Paired roots": "Combining opposite roots introduces squares into the factors. Their expansion reveals a sum of reciprocal squares.",
+        "Limit of the analogy": "Extending a coefficient rule from finite polynomials to infinite expansions needs justification even when the number looks right."
+      },
+      "inspectionQuestions": [
+        "Why spend precision on the first two terms before the tail?",
+        "Could the new function gain a root wherever cosine vanishes?"
+      ],
+      "aiNarrative": "Draw y=x across the tangent curve. For each intersection to the right of zero, square its x-coordinate and take the reciprocal. Add them all. The first root lies farthest from its vertical asymptote and contributes the largest term. Refine that one and the next. The estimate reaches 0.09978.\n\nOne tenth? Why so tidy? Reading the sum off coefficients, as with a polynomial, gives negative two fifths for tan x−x. Every term was positive.\n\nTangent blows up where a polynomial stays finite. Switch to sin x−x cos x. Same roots, no poles. Now the coefficient points to one tenth. A parting exercise gets the right answer by faulty reasoning.",
+      "estimatedMinutes": 3,
+      "structure": []
+    }
+  ]
+}

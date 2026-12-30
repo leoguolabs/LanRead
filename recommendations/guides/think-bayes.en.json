@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "workID": "OL17581315W",
+  "language": "en",
+  "title": "Think Bayes",
+  "edition": "Allen B. Downey, Think Bayes · Second Edition · online Jupyter notebooks",
+  "summary": "You see one locomotive, numbered 60. How many engines does the railroad own? If a friend guesses twice as many as you do, ask how big a railroad they had in mind to begin with.\n\nBayesian inference expresses your starting judgment as a probability distribution. Each new clue shifts weight toward hypotheses that would more readily produce it. Allen Downey lays out the arithmetic in Python notebooks. Change one assumption and see which answers move the most.\n\nLanRead adapted the following background material for this guide and added examples and questions based on the edition listed above.\nWikipedia contributors\nBayesian inference\nhttps://en.wikipedia.org/w/index.php?oldid=1393012986\nThe adaptation uses the original license. Share further adaptations under the same license.\nCC BY-SA 4.0\nhttps://creativecommons.org/licenses/by-sa/4.0/",
+  "keyPoints": [
+    "A single table suffices for early puzzles. Later problems call for sampling and simulation.",
+    "Predicting a soccer match starts with deciding how much of the scoring process to leave out.",
+    "The second edition suits readers comfortable reading Python and tinkering with examples."
+  ],
+  "chapters": [
+    {
+      "chapterTitle": "1. One group, two percentages",
+      "keySentences": [
+        "Industry code 6870 marks the group.",
+        "A mean of truth values gives a fraction.",
+        "Total probability needs groups with no gaps or overlaps."
+      ],
+      "keywords": [
+        "Conjunction",
+        "Conditional probability",
+        "Mutual exclusion"
+      ],
+      "keywordExplanations": {
+        "Conjunction": "Both tests must hold for a single record.",
+        "Conditional probability": "Restrict the population before computing a proportion.",
+        "Mutual exclusion": "No person belongs to both groups, so the counts can be added directly."
+      },
+      "inspectionQuestions": [
+        "What restriction does the second description add for Linda?",
+        "Which records would you select first to reproduce 77%?"
+      ],
+      "aiNarrative": "Read about Linda’s interest in social justice and it’s tempting to give her an extra role. But among the bank tellers who fit the description, how could counting only feminist activists give you more people?\n\nDowney hands you survey records to do some counting yourself. Of 728 respondents in banking and related activities, about 77% were women. Turn the question around and only about 2% of women in the survey worked in that industry.\n\nCircle the people counted in the numerator each time. Same people, different denominators. When you reach Bayes’s theorem, look for the factor that changes the denominator.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "2. A taste of vanilla",
+      "keySentences": [
+        "The joint weights total 0.625.",
+        "With dice each row represents a side count.",
+        "Under the stated rules switching wins two times in three."
+      ],
+      "keywords": [
+        "Prior",
+        "Likelihood",
+        "Normalization"
+      ],
+      "keywordExplanations": {
+        "Prior": "The chance of each bowl before learning the flavor.",
+        "Likelihood": "Assuming a particular bowl, the probability of drawing vanilla.",
+        "Normalization": "Divide the weights by their total so the results sum to one."
+      },
+      "inspectionQuestions": [
+        "Why can’t vanilla eliminate bowl two?",
+        "Which row changes if the host always opens three when free to choose?"
+      ],
+      "aiNarrative": "Two bowls hold forty cookies apiece. Thirty in the first are vanilla, twenty in the second. Pick a bowl at random and then a cookie. You taste vanilla. How far above half would you put the chance of having picked the first bowl?\n\nGive each bowl a row. Multiply the starting half by three quarters and by one half respectively, giving 0.375 and 0.25. Divide both by their sum. Bowl one now has 60%.\n\nThe three doors game adds a row. Ask about the host’s habits first. With the car behind your door, number one, he has two choices. With it behind two he must open three.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "3. Why bowl 67 comes out on top",
+      "keySentences": [
+        "There are 101 hypotheses to share the probability.",
+        "Each round starts with the previous posterior.",
+        "The likelihoods of the two flavors add to one for each bowl."
+      ],
+      "keywords": [
+        "Probability mass function",
+        "Uniform prior",
+        "Maximum a posteriori estimate"
+      ],
+      "keywordExplanations": {
+        "Probability mass function": "Pairs each discrete candidate value with its probability.",
+        "Uniform prior": "Every number starts with one part in 101.",
+        "Maximum a posteriori estimate": "The candidate carrying the most weight after updating."
+      },
+      "inspectionQuestions": [
+        "How does the second vanilla change the shape?",
+        "Is 67 a bowl number or the probability of that bowl?"
+      ],
+      "aiNarrative": "Number the bowls from zero to a hundred, each number giving the percentage of vanilla cookies inside. Start them all even. One vanilla cookie knocks out zero and sends a hundred to the top.\n\nPut each cookie back after drawing it. You get another vanilla, then chocolate. Before doing any arithmetic, look at the tallest bar so far. That one has to disappear.\n\nPlot the results. Bowl 67 peaks just above its neighbor 66. Run a finger down both slopes of the hill. Three cookies have left plenty of other bowls in contention.",
+      "estimatedMinutes": 2,
+      "structure": []
+    },
+    {
+      "chapterTitle": "4. An upright euro spins 250 times",
+      "keySentences": [
+        "There were 110 tails.",
+        "A binomial distribution handles the count in one go.",
+        "These observations reduce the difference due to the two priors."
+      ],
+      "keywords": [
+        "Parameter",
+        "Binomial likelihood",
+        "Triangle prior"
+      ],
+      "keywordExplanations": {
+        "Parameter": "The unknown chance of heads is the quantity to estimate.",
+        "Binomial likelihood": "The chance of exactly 140 heads assuming independent spins with fixed probability.",
+        "Triangle prior": "The largest starting weight goes to one half, with less toward either extreme."
+      },
+      "inspectionQuestions": [
+        "Why was a uniform prior given in the bowl problem?",
+        "Would the curves be so close after just five spins?"
+      ],
+      "aiNarrative": "A Belgian one-euro coin spun on edge 250 times came up heads 140 times. Reuse the graph from the cookie bowls. On the horizontal axis put the coin’s chance of coming up heads on each spin.\n\nStart the candidates level. The updated curve peaks at 0.56. Now suppose most coins ought to be close to fair. Give the starting graph a triangular shape with a high middle and low ends.\n\nOverlay the two updated curves. This time they almost coincide. Tempted to declare the coin biased? Reread the original question. Finding a likely value still leaves two competing accounts to compare.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "5. Locomotive 60 passes by",
+      "keySentences": [
+        "The first posterior mean is about 333.",
+        "The new sightings raise the floor to ninety.",
+        "The last fleet calculation gives a median of 113."
+      ],
+      "keywords": [
+        "Sensitivity",
+        "Power law prior",
+        "Credible interval"
+      ],
+      "keywordExplanations": {
+        "Sensitivity": "Redo the calculation with several caps to see how much the result shifts.",
+        "Power law prior": "Here the starting weight is proportional to the reciprocal of fleet size.",
+        "Credible interval": "Leave a small share at either end of the posterior and report the range between."
+      },
+      "inspectionQuestions": [
+        "Why are the mode and mean so far apart?",
+        "What assumption fails if 60 serves only this route and passes often?"
+      ],
+      "aiNarrative": "The railroad numbers engines consecutively from one. Seeing number 60 tells you it has at least sixty. If every engine is equally likely to pass, the bigger the fleet the smaller your chance of seeing that particular one.\n\nGive every fleet size from one to a thousand equal starting weight. After the update the likeliest number is sixty, yet the mean exceeds three hundred. Cover half the long tail on the right and see why.\n\nNow spot 30 and 90. Allow for small companies being more common than large ones. Raising the cap from 500 to 2,000 now moves the mean only from about 131 to 134.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "6. Three to one and a pair of dice",
+      "keySentences": [
+        "Odds of 1.5 mean a probability of 60%.",
+        "The second draw lowers the odds for bowl one to three quarters.",
+        "Three six-sided dice total three to eighteen."
+      ],
+      "keywords": [
+        "Odds",
+        "Likelihood ratio",
+        "Distribution of a sum"
+      ],
+      "keywordExplanations": {
+        "Odds": "Divide the chance of an event by the chance it fails to happen.",
+        "Likelihood ratio": "Divide the probabilities of the same evidence under the two hypotheses.",
+        "Distribution of a sum": "Multiply probabilities for independent pairs and add by total."
+      },
+      "inspectionQuestions": [
+        "What evidence would leave the odds unchanged?",
+        "Add another die. Which totals get contributions from the six squares for seven?"
+      ],
+      "aiNarrative": "A team with a three-quarter chance of winning has odds of three to one in a contest with no draws. Revisit the cookies in that notation. Start even. Vanilla multiplies the odds for the first bowl by 1.5.\n\nReplace the cookie and draw chocolate. Halve the previous number. Each clue supplies a multiplier. You can work forward or look back to see where the second bowl took the lead.\n\nFor two dice draw a six-by-six grid. Six squares on a diagonal give seven. Just one gives two. Collect the probabilities for equal totals and a triangle emerges.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "7. Keep the best three of four",
+      "keySentences": [
+        "The best possible score remains eighteen.",
+        "A minimum above a threshold puts all six above it.",
+        "The two dice have equal selection chances."
+      ],
+      "keywords": [
+        "Cumulative distribution function",
+        "Complementary cumulative probability",
+        "Mixture"
+      ],
+      "keywordExplanations": {
+        "Cumulative distribution function": "Accumulates probability through and including a threshold.",
+        "Complementary cumulative probability": "Subtract the cumulative probability from one to leave only values strictly above.",
+        "Mixture": "Weight each die’s outcome distribution by its chance of being picked."
+      },
+      "inspectionQuestions": [
+        "How does the cumulative probability for one score give it for the maximum?",
+        "Why is one more common than six?"
+      ],
+      "aiNarrative": "Roll one, two, three, four and record a strength score of nine. Downey runs ten thousand trials, sorts each row and adds just the last three dice. Compared with rolling three outright, the lowest score has become harder to get.\n\nGenerate six attributes independently that way. Want to know if the strongest tops fifteen? Turn it around. For even the maximum to stay at or below fifteen, which six things must happen together?\n\nNow choose at random between a four-sided die and a six-sided die. A six has only one chance in twelve. If you got ten, check whether you rolled both.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "8. Four goals to two. What about a rematch?",
+      "keySentences": [
+        "Strength here concerns this particular matchup.",
+        "The model holds scoring rates steady throughout play.",
+        "The estimated draw probability is about 16.5%."
+      ],
+      "keywords": [
+        "Poisson distribution",
+        "Gamma distribution",
+        "Exponential distribution"
+      ],
+      "keywordExplanations": {
+        "Poisson distribution": "Gives probabilities for goal counts at a given rate.",
+        "Gamma distribution": "Supplies starting weights for nonnegative scoring rates.",
+        "Exponential distribution": "Describes how long one waits between goals in the same process."
+      },
+      "inspectionQuestions": [
+        "What assumption would defending a lead upset?",
+        "Why would copying 75% overstate the rematch chance?"
+      ],
+      "aiNarrative": "France beat Croatia four to two in the 2018 World Cup final. From that one match would you give France the higher scoring rate? Would you feel equally confident about France winning if the teams played again tomorrow?\n\nBoth sides start with a distribution averaging about 1.4 goals per game. Their goals move the mean rates to about 2.7 and 1.7. France has roughly a three-in-four chance of having the higher rate.\n\nEven a known rate leaves room for surprises. Mixing over possible rates gives France about 57% to win outright. Give France half the draws and it reaches about 65%.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "9. Guess 23,000, bid 21,000",
+      "keySentences": [
+        "A dollar over loses.",
+        "A close enough winning bid can earn both collections.",
+        "The first simulated player’s best win probability is about 61%."
+      ],
+      "keywords": [
+        "Estimation error",
+        "Kernel density estimation",
+        "Expected gain"
+      ],
+      "keywordExplanations": {
+        "Estimation error": "Your private guess less the actual price, possibly negative.",
+        "Kernel density estimation": "Smooths individual past prices into a curve that weights possible values.",
+        "Expected gain": "Average the prize values of possible outcomes using their probabilities."
+      },
+      "inspectionQuestions": [
+        "Why leave a gap between guess and bid?",
+        "Which curve needs recomputing if the double prize goes away?"
+      ],
+      "aiNarrative": "A game show asks contestants to price a collection of prizes. One player bids $21,500, just $78 low, and takes home the other player’s prizes too. The other bid went over and lost outright.\n\nYour turn. Looking at the prizes, you guess $23,000. Downey combines a distribution of past prices with a model of guessing errors. The posterior mean comes in higher, near $26,000.\n\nBefore speaking, consider the rules and your opponent. In the model a bid of $21,000 wins most often. For the greatest average value of prizes, slide a finger one step right along the graph to $22,000.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "10. Who said 56% first?",
+      "keySentences": [
+        "Define bias before comparing hypotheses.",
+        "Emphasizing values near half weakens the evidence for fairness here.",
+        "A fixed difficulty gives uneven precision across ability levels."
+      ],
+      "keywords": [
+        "Bayes factor",
+        "Thompson sampling",
+        "Adaptive test"
+      ],
+      "keywordExplanations": {
+        "Bayes factor": "The ratio of the probabilities of the same data under two hypotheses.",
+        "Thompson sampling": "Draw once from each machine’s posterior and try the one with the highest draw.",
+        "Adaptive test": "Earlier responses guide the choice of difficulty for the next item."
+      },
+      "inspectionQuestions": [
+        "Why can’t the best fit stand for every alternative?",
+        "What could a harder question distinguish after a string of correct answers?"
+      ],
+      "aiNarrative": "The euro returns. Suppose someone had predicted a 56% chance of heads. Exactly 140 heads in 250 spins would be about six times as likely under that prediction as under a fair coin.\n\nThe catch is the timing. We picked 56% after seeing the count. Give equal weight to every grid value except one half and average their likelihoods. Now the evidence leans toward fairness.\n\nThe second half asks which evidence to collect next. Which of four machines to try? How hard a question to ask? Another easy answer from an excellent student tells you very little.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "11. All we know is A is taller",
+      "keySentences": [
+        "The heights start independent.",
+        "Both estimates narrow a little after comparison.",
+        "B must now fall below 170 centimeters."
+      ],
+      "keywords": [
+        "Joint distribution",
+        "Marginal distribution",
+        "Conditional posterior"
+      ],
+      "keywordExplanations": {
+        "Joint distribution": "Each cell carries a pair of candidate heights and its probability.",
+        "Marginal distribution": "Sum over all heights of the other person to leave one person’s distribution.",
+        "Conditional posterior": "After the comparison, fix A’s measured height and redistribute probability among B’s remaining possibilities."
+      },
+      "inspectionQuestions": [
+        "Why remove the diagonal too?",
+        "How does selecting one column differ from combining all columns?"
+      ],
+      "aiNarrative": "Two men have yet to be measured. Give each a height distribution centered at 178 centimeters. Spread the two across a square table. Every cell hides a pair of heights, one for A and one for B.\n\nSomeone tells you A is taller. Cross out the diagonal of equal heights and the entire half where B is taller. Add up the surviving cells down each column and A’s profile emerges.\n\nAfter normalization the means are about 182.4 and 173.6 centimeters. Now measure A. Just 170. Hold a finger on that column. Where must B’s distribution stop?",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "12. Measure the penguin’s bill too",
+      "keySentences": [
+        "The first method gets 324 right.",
+        "The joint model still calls this one a Chinstrap.",
+        "Accuracy here uses the original data."
+      ],
+      "keywords": [
+        "Naive Bayes",
+        "Covariance",
+        "Multivariate normal distribution"
+      ],
+      "keywordExplanations": {
+        "Naive Bayes": "Treat the two measurements as independent given the species.",
+        "Covariance": "Tracks the direction and extent of joint deviations from the two means.",
+        "Multivariate normal distribution": "Elliptical contours for each species show where pairs of measurements tend to fall."
+      },
+      "inspectionQuestions": [
+        "Why ask about correlation within each species?",
+        "Can we quote 95.3% for a new set of birds?"
+      ],
+      "aiNarrative": "A penguin has a 193 millimeter flipper. Start the three species even and consult the measurement distributions. Gentoo looks unlikely already. Adélie and Chinstrap are still running close.\n\nMeasure the ridge of the bill too. It’s 48 millimeters long. Using those measurements separately gives Chinstrap over 99% of the weight. But within a species, might longer flippers tend to go with longer bills?\n\nDowney puts both measurements on one plot and lets the contours tilt. On these 342 penguins with measurements, accuracy rises from about 94.7% to 95.3%. All that extra work buys two birds.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "13. Ten points for a reading program",
+      "keySentences": [
+        "Subtract control from treatment.",
+        "A normal distribution approximates each group’s scores.",
+        "Simulated samples check the distributions of statistics."
+      ],
+      "keywords": [
+        "Population mean",
+        "Distribution of differences",
+        "Summary statistics"
+      ],
+      "keywordExplanations": {
+        "Population mean": "The average sought for all students under the same conditions.",
+        "Distribution of differences": "Combine pairs of possible means according to the gap they give.",
+        "Summary statistics": "A few numbers such as size, mean and standard deviation that describe a set of records."
+      },
+      "inspectionQuestions": [
+        "Why can overlapping scores still suggest a positive difference in means?",
+        "What would readers miss if you reported just ten points?"
+      ],
+      "aiNarrative": "Elementary pupils who tried new reading activities seem to score higher, though the scores overlap considerably. Comparing two children won’t tell us much about the difference between population means.\n\nEach group brings two unknowns, the average and the spread. Use each pupil’s score to weight pairs of those values. Extract the distribution of each group’s mean and subtract the candidate means in pairs.\n\nThe difference centers near ten points with a 90% credible interval from 2.4 to 17.4. What if you receive only group sizes, means and standard deviations? In the book’s second calculation both curves for the means spread a little wider.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "14. Count the dogs still waiting",
+      "keySentences": [
+        "The shelter records are simulated.",
+        "The lamp experiment starts with fifty new bulbs.",
+        "The revised mean is about 1,407 hours."
+      ],
+      "keywords": [
+        "Right censoring",
+        "Survival function",
+        "Interval censoring"
+      ],
+      "keywordExplanations": {
+        "Right censoring": "A wait is known only to exceed its observed length.",
+        "Survival function": "The chance an event has yet to happen by a given time.",
+        "Interval censoring": "Failure is known to fall between two checks."
+      },
+      "inspectionQuestions": [
+        "Do early and late arrivals still waiting at week eight tell us the same thing?",
+        "Why subtract the cumulative probabilities at the two checks?"
+      ],
+      "aiNarrative": "Ten dogs arrive during eight weeks of observation at a shelter. Three are still waiting for homes when the study ends. You don’t know their eventual length of stay. You do know how long each has waited since arrival.\n\nCount only dogs who leave and long waits can vanish from the record. Downey lets each dog still waiting contribute evidence by asking how likely a longer wait would be under the model.\n\nLight bulbs give a different kind of incomplete time. Inspect every twelve hours and a dead bulb might have gone out hours ago. Using the probability between checks lowers the estimated mean lifetime by about six hours.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "15. Four familiar bears",
+      "keySentences": [
+        "Nineteen appear only in round one.",
+        "Fifteen appear only in round two.",
+        "Two proofreaders may have different chances of spotting an error."
+      ],
+      "keywords": [
+        "Recapture",
+        "Hypergeometric distribution",
+        "Detection probability"
+      ],
+      "keywordExplanations": {
+        "Recapture": "Observing a previously identified individual again.",
+        "Hypergeometric distribution": "Counts marked individuals in a sample drawn without replacement from a finite population.",
+        "Detection probability": "The chance a bear makes the list in one round."
+      },
+      "inspectionQuestions": [
+        "Would four repeats be harder to explain in a very large population?",
+        "What assumption would a bear returning to the same spot challenge?"
+      ],
+      "aiNarrative": "The first survey identifies 23 grizzlies and the second 19, with four in both. Merge the lists and you stop at 38. To guess how many never made either list, go back to those four familiar bears.\n\nSuppose there are exactly a hundred bears. The first group accounts for 23%. Pick nineteen at random from a hundred. What’s the chance of meeting exactly four old friends? Try another total.\n\nUsing the overlap gives a mode of 109 but a mean near 174. Add an unknown detection probability, equal across two independent rounds, and the mean drops to about 139.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "16. Plot the launches without damage too",
+      "keySentences": [
+        "The temperature scale is Fahrenheit.",
+        "Temperatures are centered near 70 degrees.",
+        "Shading spans the fifth to 95th percentiles at each temperature."
+      ],
+      "keywords": [
+        "Log odds",
+        "Intercept",
+        "Extrapolation"
+      ],
+      "keywordExplanations": {
+        "Log odds": "Take the log of the probability of damage divided by that of no damage.",
+        "Intercept": "Log odds at the centering temperature.",
+        "Extrapolation": "Extend a fitted relationship beyond the observed temperatures."
+      },
+      "inspectionQuestions": [
+        "What question becomes impossible if we drop the zeros?",
+        "Where does the prediction lean especially heavily on model form?"
+      ],
+      "aiNarrative": "Downey opens records of shuttle launches before Challenger. Of 23 usable flights, seven have O-ring damage. Plot just those seven and you lose sight of flights at the same temperatures that had no damage.\n\nRecord a zero or one for every launch. For each degree of warming, the model changes the log odds of damage by a fixed amount. Convert back to probabilities and the line bends into a curve.\n\nFollow the graph to 31 degrees Fahrenheit. Pause and find the nearest observation. It’s a long way off. Even a probability band pressed against the top depends here on an assumption about shape.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "17. The blizzard he remembers",
+      "keySentences": [
+        "The snowfall graph centers years on 1994.",
+        "The 90% interval for slope spans about 0.1 to 0.9 inches per year.",
+        "The target pace is about 13.1 miles per hour."
+      ],
+      "keywords": [
+        "Slope",
+        "Residual",
+        "Linear interpolation"
+      ],
+      "keywordExplanations": {
+        "Slope": "Change in expected snowfall along the line for a year’s advance.",
+        "Residual": "Observed annual total minus its fitted value.",
+        "Linear interpolation": "Locate the target crossing along a straight segment between neighboring predictions."
+      },
+      "inspectionQuestions": [
+        "What can missing months do to annual totals?",
+        "Why might a slight tilt move the crossing by years?"
+      ],
+      "aiNarrative": "Downey remembers 1978. No snowblower at home, so he and his brother had to shovel a long driveway. Surely it snowed more in his childhood? He finds the Blue Hill Observatory records and adds up snowfall by year.\n\nRemove two incomplete years at the ends and 52 points remain. The fitted line climbs, with a posterior mean slope near half an inch per year. One unforgettable winter and half a century point different ways.\n\nNow plot men’s marathon record speeds and find the crossing with two-hour pace. The book’s model then gave a median year of 2036. How long could speed keep climbing in a straight line?",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "18. Where do four goals go?",
+      "keySentences": [
+        "Gamma uses shape and rate here.",
+        "One more game adds one to the rate parameter.",
+        "The animal counts are three, two and one respectively."
+      ],
+      "keywords": [
+        "Conjugate prior",
+        "Beta distribution",
+        "Dirichlet distribution"
+      ],
+      "keywordExplanations": {
+        "Conjugate prior": "Updating with the chosen likelihood keeps the distribution in the same family.",
+        "Beta distribution": "With binomial counts its parameters accumulate successes and failures separately.",
+        "Dirichlet distribution": "Assigns probabilities to combinations of category proportions summing to one."
+      },
+      "inspectionQuestions": [
+        "Which entry changes after a goalless game?",
+        "What might comparing only the means miss?"
+      ],
+      "aiNarrative": "Remember France’s four goals? This time the scoring rate needs no finely divided grid. Open a record with just two entries, initially 1.4 and 1. Add four goals to the first and one game to the second.\n\nDivide 5.4 by 2 and the mean rate is back at 2.7. More interesting, lay the entire updated gamma curve over the old grid result. They are almost indistinguishable.\n\nFor the coin, heads and tails each have an entry. At a wildlife reserve lions, tigers and bears get one apiece. Recognize how prior and model fit and a few additions specify the new distribution.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "19. Mark four goals as observed",
+      "keySentences": [
+        "The grid is cheaper in the single-parameter match.",
+        "Early tuning draws are discarded.",
+        "The multiple regression table gives 89% credible intervals."
+      ],
+      "keywords": [
+        "Markov chain Monte Carlo",
+        "Prior predictive distribution",
+        "Multiple regression"
+      ],
+      "keywordExplanations": {
+        "Markov chain Monte Carlo": "Generate dependent sequences of draws whose retained samples approximate a target distribution.",
+        "Prior predictive distribution": "Possible goal counts generated before giving the model a score.",
+        "Multiple regression": "Include factors together to examine each association while accounting for the others."
+      },
+      "inspectionQuestions": [
+        "Before marking four goals, what was being simulated?",
+        "Does the generosity interval establish a positive association?"
+      ],
+      "aiNarrative": "Last time two additions sufficed. Now Downey brings in PyMC. First let the model invent a match. Draw a scoring rate and then a goal count at that rate. The output contains plenty of games France never played.\n\nNow mark the goal count as observed and enter four. Sampling targets the possible rates left after seeing that score. Put the predictions beside the old grid results for a check.\n\nThe harder work comes with happiness data. Six factors including income and social support enter together. Find generosity in the table. The interval for its coefficient crosses zero.",
+      "estimatedMinutes": 3,
+      "structure": []
+    },
+    {
+      "chapterTitle": "20. Eleven socks and no pair",
+      "keySentences": [
+        "Each style occurs at most twice.",
+        "The prior mean is thirty socks.",
+        "This run gives a 90% interval from 27 to 74 socks."
+      ],
+      "keywords": [
+        "Generative model",
+        "Acceptance criterion",
+        "Approximate Bayesian computation"
+      ],
+      "keywordExplanations": {
+        "Generative model": "Build a load to sample from using its size and pairing pattern.",
+        "Acceptance criterion": "Here the eleven numbers drawn must all differ.",
+        "Approximate Bayesian computation": "Run simulations and compare them with observations, using retained parameter draws to sketch the posterior."
+      },
+      "inspectionQuestions": [
+        "Why keep the drawn socks out?",
+        "If every sock had a mate, what is the least possible total?"
+      ],
+      "aiNarrative": "Pull eleven socks from the laundry and somehow none match. Is it an enormous load or were a lot of socks odd to begin with? The final exercise builds both possibilities into a simulation.\n\nGenerate a load from your starting beliefs. Give mates the same number. Pick eleven socks at random without putting any back. One repeated number and this trial fails to reproduce what you saw.\n\nKeep the matching loads and look back at their total sizes. The book’s run gives a median of 44 socks. An earlier section allowed partial credit. Which extra loads might survive if you admitted one pair?",
+      "estimatedMinutes": 3,
+      "structure": []
+    }
+  ]
+}
