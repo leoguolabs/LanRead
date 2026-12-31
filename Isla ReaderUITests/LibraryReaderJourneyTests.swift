@@ -361,6 +361,15 @@ final class LibraryReaderJourneyTests: XCTestCase {
                        "Expected \(value), found \(String(describing: element.value))", file: file, line: line)
     }
 
+    private func selectSpeechOption(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        let option = app.buttons[label]
+        // A SwiftUI menu can expose a button before its opening animation accepts taps.
+        XCTAssertTrue(option.waitForExistence(timeout: 8), "Missing \(label)", file: file, line: line)
+        XCTAssertTrue(option.wait(for: \.isHittable, toEqual: true, timeout: 5), file: file, line: line)
+        option.tap()
+        XCTAssertTrue(option.waitForNonExistence(timeout: 5), "Menu still shows \(label)", file: file, line: line)
+    }
+
     func testReadAloudMandarinPlaybackAndControls() throws {
         openSampleReader()
         tap(app.buttons["目录"])
@@ -389,11 +398,11 @@ final class LibraryReaderJourneyTests: XCTestCase {
         let originalSpeed = try XCTUnwrap(speed.value as? String)
         let newSpeed = originalSpeed == "1.25×" ? "1.5×" : "1.25×"
         tap(speed)
-        tap(app.buttons[newSpeed])
+        selectSpeechOption(newSpeed)
         expectSpeechValue(newSpeed, on: speed)
         let newVoice = originalVoice == "Lin" ? "Wei" : "Lin"
         tap(voice)
-        tap(app.buttons[newVoice])
+        selectSpeechOption(newVoice)
         expectSpeechValue(newVoice, on: voice)
         let position = try XCTUnwrap(paused.value as? String)
         tap(app.buttons["reader.speech.next"])
@@ -412,10 +421,10 @@ final class LibraryReaderJourneyTests: XCTestCase {
         captureSpeech("Resumed from background")
         tap(playing)
         tap(voice)
-        tap(app.buttons[originalVoice])
+        selectSpeechOption(originalVoice)
         expectSpeechValue(originalVoice, on: voice)
         tap(speed)
-        tap(app.buttons[originalSpeed])
+        selectSpeechOption(originalSpeed)
         expectSpeechValue(originalSpeed, on: speed)
         tap(app.buttons["reader.speech.stop"])
         XCTAssertTrue(footer.waitForExistence(timeout: 5))
@@ -467,13 +476,13 @@ final class LibraryReaderJourneyTests: XCTestCase {
         let speed = app.buttons["reader.speech.speed"]
         let originalSpeed = try XCTUnwrap(speed.value as? String)
         tap(speed)
-        tap(app.buttons["2×"])
+        selectSpeechOption("2×")
         expectSpeechValue("2×", on: speed)
         XCTAssertTrue(first.wait(for: \.isHittable, toEqual: false, timeout: 55))
         tap(playing)
         captureSpeech("Followed text onto next page")
         tap(speed)
-        tap(app.buttons[originalSpeed])
+        selectSpeechOption(originalSpeed)
         expectSpeechValue(originalSpeed, on: speed)
         tap(app.buttons["reader.speech.stop"])
         XCTAssertTrue(footer.waitForExistence(timeout: 5))
