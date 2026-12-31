@@ -108,6 +108,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     private var isPaginationReady = false
     private var lastAppliedTOCNavigationToken: Int = -1
     private var lastAppliedHighlightNavigationToken: Int = -1
+    private var pageExcerptTask: Task<Void, Never>?
     private var lastHandledSelectionActionID: UUID?
     private var pendingHTMLLoadToken: Int = 0
     private var needsHighlightSync = true
@@ -220,9 +221,11 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
                         isPaginationReady = true
                         parent.totalPages = value
                         parent.currentPageIndex = page
+                        schedulePageExcerpt()
                         if let offset = dict["offset"] as? Int { parent.onReadingOffset?(page, offset) }
                     } else if type == "readingOffset" {
                         parent.spreadTurn?.reveal(chapter: parent.contentID, page: value)
+                        schedulePageExcerpt()
                         if let offset = dict["offset"] as? Int { parent.onReadingOffset?(value, offset) }
                     }
                 }
@@ -653,6 +656,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     func updateParent(_ newParent: ReaderWebView) {
         let layoutChanged = parent.layout != newParent.layout
         let activityChanged = parent.isActive != newParent.isActive
+        let excerptChanged = (parent.onPageText == nil) != (newParent.onPageText == nil)
         self.parent = newParent
         if layoutChanged && isLoaded {
             isPaginationReady = false
@@ -662,6 +666,21 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
             isResolvingInteractionPage = false
             lastDisplayedPageIndex = newParent.layout.firstPage(containing: newParent.currentPageIndex)
             scrollToCurrentPage(on: webView)
+        }
+        if activityChanged || excerptChanged { schedulePageExcerpt() }
+    }
+
+    // Avoid inspecting preloaded chapters or pages the user simply flips past.
+    private func schedulePageExcerpt() {
+        pageExcerptTask?.cancel()
+        guard parent.isActive, parent.onPageText != nil, isPaginationReady else { return }
+        pageExcerptTask = Task { @MainActor [weak self] in
+            try? await Task.sleep(nanoseconds: 300_000_000)
+            guard !Task.isCancelled, let self, let webView, isPaginationReady, parent.isActive,
+                  let payload = try? await webView.evaluateJavaScript(ReadingPassageScript.visiblePage) as? [String: Any],
+                  !Task.isCancelled, parent.isActive, let page = payload["page"] as? Int,
+                  page == parent.currentPageIndex, let text = payload["text"] as? String else { return }
+            parent.onPageText?(page, text)
         }
     }
 
@@ -701,6 +720,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
 
     // Reset flags when reloading HTML content
     func prepareForNewLoad() {
+        pageExcerptTask?.cancel()
         pendingHTMLLoadToken += 1
         self.didApplyPagination = false
         self.isLoaded = false
@@ -775,6 +795,17 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         guard parent.isActive, let webView, isLoaded, isPaginationReady else { return }
         guard parent.highlightNavigationToken != lastAppliedHighlightNavigationToken else { return }
         lastAppliedHighlightNavigationToken = parent.highlightNavigationToken
+        if let term = parent.highlightSearchText, !term.isEmpty {
+            let token = parent.highlightNavigationToken
+            let load = pendingHTMLLoadToken
+            webView.callAsyncJavaScript(ReadingPassageScript.search, arguments: ["term": term], in: nil, in: .page) { [weak self] result in
+                guard let self, self.parent.isActive, self.pendingHTMLLoadToken == load,
+                      self.parent.highlightNavigationToken == token,
+                      case .success(let value) = result, let page = value as? Int else { return }
+                self.navigateToPage(page, on: webView)
+            }
+            return
+        }
         guard let offset = parent.highlightTextOffset else { return }
         DebugLogger.info("[HighlightNav] 开始执行 navigateToTextOffset, offset=\(offset)")
         navigateToTextOffset(offset, on: webView)
@@ -804,20 +835,17 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
                 }
 
                 guard let pageIndex else { return }
-                let clamped: Int
-                if self.parent.totalPages > 0 {
-                    let maxPage = max(self.parent.totalPages - 1, 0)
-                    clamped = max(0, min(pageIndex, maxPage))
-                } else {
-                    clamped = max(0, pageIndex)
-                }
-                DebugLogger.info("[HighlightNav] 导航结果: JS页码=\(pageIndex), clamped=\(clamped), totalPages=\(self.parent.totalPages), 之前页码=\(self.parent.currentPageIndex)")
-                self.lastDisplayedPageIndex = clamped
-                self.updateCurrentPageIndex(clamped)
-                self.scroll(to: clamped, on: webView)
-                DebugLogger.info("[HighlightNav] 已定位到高亮所在页 \(clamped)")
+                self.navigateToPage(pageIndex, on: webView)
             }
         }
+    }
+
+    private func navigateToPage(_ page: Int, on webView: WKWebView) {
+        let clamped = max(0, min(page, parent.totalPages > 0 ? parent.totalPages - 1 : page))
+        lastDisplayedPageIndex = clamped
+        updateCurrentPageIndex(clamped)
+        scroll(to: clamped, on: webView)
+        DebugLogger.info("[HighlightNav] 已定位到第 \(clamped + 1) 页")
     }
 
     private func normalizedFragment(_ fragment: String?) -> String? {
@@ -1063,6 +1091,7 @@ struct ReaderWebView: UIViewRepresentable {
     var opensAtEnd = false
     var readingOffset: Int?
     var onReadingOffset: ((Int, Int) -> Void)?
+    var onPageText: ((Int, String) -> Void)?
     @Binding var currentPageIndex: Int
     @Binding var totalPages: Int
     @Binding var selectionAction: ReaderSelectionAction?
@@ -1070,6 +1099,7 @@ struct ReaderWebView: UIViewRepresentable {
     var tocNavigationFragment: String?
     var tocNavigationToken: Int = 0
     var highlightTextOffset: Int?
+    var highlightSearchText: String?
     var highlightNavigationToken: Int = 0
     var pageTurnStyle: PageTurnAnimationStyle = .fade
     var spreadTurn: SpreadPageTurn?
@@ -1344,6 +1374,11 @@ struct ReaderWebView: UIViewRepresentable {
             padding: 0;
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        ::highlight(lanread-search) {
+            color: var(--reader-accent);
+            text-decoration: underline;
         }
 
         html, body {
@@ -3403,10 +3438,9 @@ struct ReaderWebView: UIViewRepresentable {
             return splitCount;
         }
 
-        function firstReadingOffset(page) {
-            const segments = buildTextSegments();
+        function firstReadingOffset(page, segments = buildTextSegments(), candidates = segments) {
             const root = getReaderBookRoot();
-            const words = segments.filter(segment => root.contains(segment.node) && segment.node.textContent.trim());
+            const words = candidates.filter(segment => root.contains(segment.node) && segment.node.textContent.trim());
             // A text node may span several pages. Find the first such node, then the character.
             let low = 0;
             let high = words.length;

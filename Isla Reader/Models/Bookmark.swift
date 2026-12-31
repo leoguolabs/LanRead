@@ -39,19 +39,22 @@ struct BookmarkLocation: Hashable {
     let chapterTitle: String?
     let textOffset: Int?
     let tocFragment: String?
+    let searchText: String?
 
     init(
         chapterIndex: Int,
         pageIndex: Int,
         chapterTitle: String?,
         textOffset: Int? = nil,
-        tocFragment: String? = nil
+        tocFragment: String? = nil,
+        searchText: String? = nil
     ) {
         self.chapterIndex = chapterIndex
         self.pageIndex = pageIndex
         self.chapterTitle = chapterTitle
         self.textOffset = textOffset
         self.tocFragment = tocFragment
+        self.searchText = searchText
     }
 }
 

@@ -171,6 +171,7 @@ final class DataResetService {
     
     private func clearUserDefaults(bookIds: [UUID]) {
         let defaults = UserDefaults.standard
+        defaults.removeObject(forKey: DailyHighlightReview.storageKey)
         for key in AppSettings.persistedKeys {
             defaults.removeObject(forKey: key)
         }

@@ -31,7 +31,8 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 
 ### Reading and Library
 - EPUB import (with duplicate detection by SHA-256 checksum)
-- Library search, favorite flag, and status filters (`Want to Read`, `Reading`, `Paused`, `Finished`)
+- Search titles, authors, highlights, notes, annotations, and saved guides in the library. Choose **Search book text too** to include chapters from imported EPUBs.
+- Favorites and reading status filters (`Want to Read`, `Reading`, `Paused`, `Finished`) apply to all search results.
 - Book details panel (metadata, file info, progress)
 - Highlight multi-select merge and share-image card export
 - Reader with:
@@ -39,6 +40,7 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
   - tap/swipe page turning
   - per-chapter pagination state
   - reading theme/typography controls
+  - a **Related highlights** shortcut in the footer when other books share keywords with the current page. Previewing another passage preserves your place.
   - bookmark add/delete and bookmark list
   - text highlights and notes
   - highlight jump-back navigation
@@ -58,6 +60,7 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 
 ### Progress, Reminder, and Live Activity
 - Reading progress dashboard (week/month/year)
+- Review up to three highlights a day. **Revisit tomorrow** prioritizes a highlight the next day. **Got it** sets it aside for at least a week. Review history stays on the device.
 - Reading time and goal achievement stats
 - Daily reading reminder notifications
 - Live Activity updates for daily reading progress (iOS 16.1+)

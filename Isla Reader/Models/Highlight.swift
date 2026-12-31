@@ -14,11 +14,16 @@ public class Highlight: NSManagedObject {
     
 }
 
-private struct HighlightSelectionAnchor: Codable {
+struct ReadingSelectionAnchor: Codable {
     let chapterIndex: Int
     let pageIndex: Int
     let offset: Int?
     let mergedFromHighlights: Bool?
+
+    func location(chapter: String?) -> BookmarkLocation {
+        BookmarkLocation(chapterIndex: max(0, chapterIndex), pageIndex: max(0, pageIndex),
+                         chapterTitle: chapter, textOffset: offset)
+    }
 }
 
 extension Highlight {
@@ -61,7 +66,7 @@ extension Highlight: Identifiable {
     var isMergedFromHighlights: Bool {
         guard let data = startPosition.data(using: .utf8) else { return false }
 
-        if let anchor = try? JSONDecoder().decode(HighlightSelectionAnchor.self, from: data) {
+        if let anchor = try? JSONDecoder().decode(ReadingSelectionAnchor.self, from: data) {
             return anchor.mergedFromHighlights == true
         }
 
@@ -117,13 +122,8 @@ extension Highlight: Identifiable {
             return nil
         }
 
-        if let anchor = try? JSONDecoder().decode(HighlightSelectionAnchor.self, from: data) {
-            let location = BookmarkLocation(
-                chapterIndex: max(anchor.chapterIndex, 0),
-                pageIndex: max(anchor.pageIndex, 0),
-                chapterTitle: chapter,
-                textOffset: anchor.offset
-            )
+        if let anchor = try? JSONDecoder().decode(ReadingSelectionAnchor.self, from: data) {
+            let location = anchor.location(chapter: chapter)
             DebugLogger.info("[HighlightNav] readingLocation 解码成功: chapter=\(location.chapterIndex), page=\(location.pageIndex), textOffset=\(location.textOffset.map(String.init) ?? "nil")")
             return location
         }
