@@ -92,8 +92,10 @@ def build_runtime(work):
         settings = work / "lanread.cmake"
         settings.write_text('set(NEUTTS_JAPANESE OFF CACHE BOOL "Use iOS voice for Japanese" FORCE)\n')
         env = dict(os.environ, NEUTTS_TELEMETRY_URL="", NEUTTS_TELEMETRY_DEFAULT="-1",
-                   IPHONEOS_DEPLOYMENT_TARGET="16.0",
-                   CMAKE_TOOLCHAIN_FILE=str(settings))
+                   IOS_MIN="16.0", CMAKE_TOOLCHAIN_FILE=str(settings))
+        # ICU runs macOS tools before cross-compiling. Let build_apple.sh select each SDK.
+        env.pop("IPHONEOS_DEPLOYMENT_TARGET", None)
+        env.pop("SDKROOT", None)
         run(runtime / "scripts/build_apple.sh", "--slices", "ios ios-sim", cwd=runtime, env=env)
         if not all(ready(*item) for item in slices):
             raise SystemExit("NeuTTS build did not produce both offline slices with usage reporting disabled.")
