@@ -175,6 +175,8 @@ struct SkimmingModeView: View {
                     .font(.title2)
                     .foregroundColor(LanReadColors.secondary)
             }
+            .accessibilityLabel(Text("common.close"))
+            .accessibilityIdentifier("skimming.close")
             
             Spacer()
             

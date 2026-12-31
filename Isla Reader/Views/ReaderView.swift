@@ -141,6 +141,8 @@ struct ReaderView: View {
     @State private var pageLayout = ReaderPageLayout.single
     @State private var chapterToOpenAtEnd: Int?
     @State private var readingAnchor: (chapter: Int, page: Int, offset: Int)?
+    @State private var relatedIndex: RelatedHighlightIndex?
+    @State private var visibleExcerpt: (chapter: Int, page: Int, text: String)?
     @State private var chapterPageIndices: [Int] = []
     @State private var chapterTotalPages: [Int] = []
     @State private var chapterPageCountsMeasured: [Bool] = []
@@ -167,6 +169,18 @@ struct ReaderView: View {
         .navigationBarHidden(true)
         .preferredColorScheme(appSettings.theme.colorScheme)
         .statusBar(hidden: pageLayout == .spread || !showingToolbar)
+        .task(id: book.objectID) {
+            guard let coordinator = viewContext.persistentStoreCoordinator else { return }
+            do {
+                let index = try await RelatedHighlightIndex.load(
+                    excluding: book.objectID, language: appSettings.language.resolved(), coordinator: coordinator
+                )
+                guard !Task.isCancelled else { return }
+                relatedIndex = index.isEmpty ? nil : index
+            } catch {
+                if !Task.isCancelled { DebugLogger.warning("ReaderView: could not load related highlights") }
+            }
+        }
         .achievementCelebrationHost(priority: 30)
         .sheet(isPresented: $showingTableOfContents) {
             TableOfContentsView(
@@ -370,6 +384,12 @@ struct ReaderView: View {
                     .accessibilityHidden(true)
             }
 
+            if !readAloud.isActive, !showingToolbar, selectedTextInfo == nil, let relatedIndex {
+                ReaderRelatedHighlights(index: relatedIndex, pageText: visiblePageText)
+                    .padding(.trailing, 16)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            }
+
             // Elegant toolbar overlay
             VStack(spacing: 0) {
                 if showingToolbar {
@@ -439,6 +459,12 @@ struct ReaderView: View {
         showingHighlightAskComposer
     }
 
+    private var visiblePageText: String {
+        guard let visibleExcerpt, visibleExcerpt.chapter == currentChapterIndex,
+              visibleExcerpt.page == safeChapterPageIndex(currentChapterIndex) else { return "" }
+        return visibleExcerpt.text
+    }
+
     private func chapterRenderer(index: Int) -> some View {
         let chapter = chapters[index]
         let activeTOCNavigation = pendingTOCNavigation?.chapterIndex == index ? pendingTOCNavigation : nil
@@ -460,6 +486,10 @@ struct ReaderView: View {
                 guard index == currentChapterIndex else { return }
                 readingAnchor = (index, page, offset)
                 if chapterToOpenAtEnd == index { chapterToOpenAtEnd = nil }
+            },
+            onPageText: relatedIndex == nil || readAloud.isActive ? nil : { page, text in
+                guard index == currentChapterIndex else { return }
+                visibleExcerpt = (index, page, text)
             },
             currentPageIndex: Binding(
                 get: {
@@ -487,6 +517,7 @@ struct ReaderView: View {
             tocNavigationFragment: activeTOCNavigation?.fragment,
             tocNavigationToken: activeTOCNavigation?.token ?? 0,
             highlightTextOffset: activeHighlightNavigation?.textOffset,
+            highlightSearchText: activeHighlightNavigation?.searchText,
             highlightNavigationToken: activeHighlightNavigation?.token ?? 0,
             pageTurnStyle: pageTurnAnimationStyle,
             spreadTurn: pageLayout == .spread && index == currentChapterIndex ? spreadTurn : nil,
@@ -2746,12 +2777,14 @@ struct ReaderView: View {
             pendingTOCNavigation = nil
         }
 
-        if let textOffset = location.textOffset {
+        if location.textOffset != nil || location.searchText != nil {
+            let textOffset = location.textOffset ?? 0
             highlightNavigationToken += 1
             pendingHighlightNavigation = HighlightNavigationRequest(
                 chapterIndex: targetChapter,
                 textOffset: textOffset,
-                token: highlightNavigationToken
+                token: highlightNavigationToken,
+                searchText: location.searchText
             )
             DebugLogger.info("[HighlightNav] applyInitialLocationIfAvailable: 已设置 pendingHighlightNavigation, token=\(highlightNavigationToken), textOffset=\(textOffset)")
         }
@@ -3639,6 +3672,7 @@ private struct HighlightNavigationRequest: Equatable {
     let chapterIndex: Int
     let textOffset: Int
     let token: Int
+    var searchText: String?
 }
 
 private struct LinkTargetPreviewSheet: View {

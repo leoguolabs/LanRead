@@ -249,6 +249,39 @@ final class ReaderSpreadPaginationTests: XCTestCase {
         add(attachment)
     }
 
+    func testRecallUsesOnlyVisibleWordsAndFindsAMatchAcrossInlineMarkup() async throws {
+        let ready = expectation(description: "Paginated the search fixture")
+        ready.assertForOverFulfill = false
+        let reader = ReaderWebView(
+            contentID: "reading-passage-offsets",
+            htmlContent: """
+            <p>First page<span hidden>Café lighthouse</span></p>
+            <p style="display:none">Hidden words</p>
+            <p style="break-before:column">📚 Café <em>light</em>house<a role="doc-noteref" href="#fn">note</a></p>
+            """,
+            appSettings: .shared, isDarkMode: false, layout: .single, currentPageIndex: .constant(0),
+            totalPages: Binding(get: { 1 }, set: { _ in ready.fulfill() }),
+            selectionAction: .constant(nil), highlights: []
+        )
+        let (window, web) = try host(reader, width: 375, height: 680)
+        defer { window.isHidden = true }
+        await fulfillment(of: [ready], timeout: 10)
+        let before = try await web.evaluateJavaScript("document.body.textContent") as? String
+        let first = try await web.evaluateJavaScript(ReadingPassageScript.visiblePage) as? [String: Any]
+        XCTAssertEqual((first?["text"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), "First page")
+        let page: Any? = try await withCheckedThrowingContinuation { continuation in
+            web.callAsyncJavaScript(ReadingPassageScript.search, arguments: ["term": "CAFE LIGHTHOUSE"], in: nil, in: .page) {
+                continuation.resume(with: $0)
+            }
+        }
+        XCTAssertEqual(page as? Int, 1)
+        _ = try await web.evaluateJavaScript("scrollToPage(1, false, 'test')")
+        let second = try await web.evaluateJavaScript(ReadingPassageScript.visiblePage) as? [String: Any]
+        XCTAssertEqual((second?["text"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), "📚 Café lighthouse")
+        let after = try await web.evaluateJavaScript("document.body.textContent") as? String
+        XCTAssertEqual(before, after)
+    }
+
     private func host(_ reader: ReaderWebView, width: CGFloat = 1000, height: CGFloat = 650) throws -> (UIWindow, WKWebView) {
         let host = UIHostingController(rootView: reader.frame(width: width, height: height))
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)

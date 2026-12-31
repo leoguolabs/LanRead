@@ -68,30 +68,34 @@ struct LibraryView: View {
     @State private var pendingLibraryRemoval: PendingLibraryRemoval? = nil
     @State private var activeAlert: LibraryAlert? = nil
     
-    private var filteredBooks: [LibraryItem] {
-        var items = Array(libraryItems).filter { !$0.isDeleted }
-        
-        // Apply search filter
-        if !searchText.isEmpty {
-            items = items.filter { item in
-                item.book.displayTitle.localizedCaseInsensitiveContains(searchText) ||
-                (item.book.author?.localizedCaseInsensitiveContains(searchText) ?? false)
-            }
-        }
-        
-        // Apply filter type
-        switch selectedFilter {
-        case .all:
-            break
-        case .favorites:
-            items = items.filter { $0.isFavorite }
-        case .status(let status):
-            items = items.filter { $0.status == status }
-        }
-        
-        return items
+    @State private var selectedPassage: LibraryPassageSelection?
+
+    private var query: String {
+        searchText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
-    
+
+    private var eligibleBooks: [LibraryItem] {
+        let items = libraryItems.filter { !$0.isDeleted }
+        switch selectedFilter {
+        case .all: return items
+        case .favorites: return items.filter { $0.isFavorite }
+        case .status(let status): return items.filter { $0.status == status }
+        }
+    }
+
+    private var filteredBooks: [LibraryItem] {
+        let term = query
+        guard !term.isEmpty else { return eligibleBooks }
+        return eligibleBooks.filter {
+            ReadingPassage.contains($0.book.displayTitle, term) || ReadingPassage.contains($0.book.author, term)
+        }
+    }
+
+    private func clearFilters() {
+        searchText = ""
+        selectedFilter = .all
+    }
+
     private var cardWidth: CGFloat {
         typeSize.isAccessibilitySize ? 260 : ResponsiveLayout.cardWidth(for: horizontalSizeClass)
     }
@@ -101,6 +105,59 @@ struct LibraryView: View {
         return [GridItem(.adaptive(minimum: cardWidth), spacing: spacing)]
     }
     
+    private var bookGrid: some View {
+        LazyVGrid(columns: columns, spacing: 20) {
+            ForEach(filteredBooks, id: \.objectID) { item in
+                BookCardView(libraryItem: item, cardWidth: cardWidth, onTap: {
+                    withResolvedBook(from: item, actionName: "书籍卡片点击") { book in
+                        DebugLogger.info("LibraryView: 书籍卡片点击")
+                        DebugLogger.info("LibraryView: 点击的书籍 = \(book.displayTitle)")
+                        presentAISummary(for: book, source: "library_card_tap")
+                        DebugLogger.info("LibraryView: 已触发 AI 摘要展示")
+                    }
+                }, onSkim: {
+                    withResolvedBook(from: item, actionName: "进入略读模式") { book in
+                        DebugLogger.info("LibraryView: 进入略读模式 - \(book.displayTitle)")
+                        bookForSkimming = book
+                    }
+                }, onShowBookmarks: {
+                    withResolvedBook(from: item, actionName: "查看书签") { book in
+                        DebugLogger.info("LibraryView: 查看书签 - \(book.displayTitle)")
+                        bookForBookmarks = book
+                    }
+                }, onShowHighlights: {
+                    withResolvedBook(from: item, actionName: "查看高亮与笔记") { book in
+                        DebugLogger.info("LibraryView: 查看高亮与笔记 - \(book.displayTitle)")
+                        bookForHighlights = book
+                    }
+                }, onShowInfo: {
+                    guard let libraryItem = resolveLibraryItem(by: item.objectID) else {
+                        DebugLogger.warning("LibraryView: 查看书籍信息失败，LibraryItem 已失效，刷新列表")
+                        refreshData()
+                        return
+                    }
+                    DebugLogger.info("LibraryView: 查看书籍信息 - \(libraryItem.book.displayTitle)")
+                    libraryItemForInfo = libraryItem
+                }, onContinueReading: {
+                    withResolvedBook(from: item, actionName: "继续阅读") { book in
+                        continueReading(book)
+                    }
+                }, onToggleFavorite: {
+                    toggleFavorite(for: item)
+                }, onRemoveFromLibrary: {
+                    let title = resolveBook(from: item, actionName: "准备移除书籍")?.displayTitle
+                        ?? NSLocalizedString("book.info.unknown", comment: "")
+                    pendingLibraryRemoval = PendingLibraryRemoval(
+                        id: item.objectID,
+                        title: title
+                    )
+                })
+            }
+        }
+        .padding()
+        .id(refreshID)
+    }
+
     private var libraryTitle: some ToolbarContent {
         ToolbarItem(placement: .navigationBarLeading) {
             Text("library.title")
@@ -141,7 +198,17 @@ struct LibraryView: View {
                             .textFieldStyle(PlainTextFieldStyle())
                             .autocorrectionDisabled()
                             .textInputAutocapitalization(.never)
+                            .submitLabel(.search)
+                            .accessibilityIdentifier("library.search")
                             .privacySensitive()
+                        if !searchText.isEmpty {
+                            Button { searchText = "" } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(LanReadColors.secondary)
+                            }
+                            .accessibilityLabel(Text("passage.clear"))
+                            .accessibilityIdentifier("library.search.clear")
+                        }
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
@@ -161,70 +228,24 @@ struct LibraryView: View {
                 .padding(.horizontal)
                 .padding(.top, 8)
                 
-                // Content
-                if filteredBooks.isEmpty {
-                    if libraryItems.isEmpty {
-                        EmptyLibraryView(onAction: handleAddBookTapped)
-                    } else {
-                        EmptyLibraryView(isFiltered: true) {
-                            searchText = ""
-                            selectedFilter = .all
-                        }
-                    }
+                if libraryItems.isEmpty {
+                    EmptyLibraryView(onAction: handleAddBookTapped)
+                } else if !query.isEmpty {
+                    LibrarySearchResults(
+                        term: query,
+                        books: eligibleBooks.map { $0.book.objectID },
+                        hasBookHits: !filteredBooks.isEmpty,
+                        reset: clearFilters,
+                        selection: $selectedPassage
+                    ) { bookGrid }
+                } else if filteredBooks.isEmpty {
+                    EmptyLibraryView(isFiltered: true, onAction: clearFilters)
                 } else {
-                    ScrollView {
-                        LazyVGrid(columns: columns, spacing: 20) {
-                            ForEach(filteredBooks, id: \.objectID) { item in
-                                BookCardView(libraryItem: item, cardWidth: cardWidth, onTap: {
-                                    withResolvedBook(from: item, actionName: "书籍卡片点击") { book in
-                                        DebugLogger.info("LibraryView: 书籍卡片点击")
-                                        DebugLogger.info("LibraryView: 点击的书籍 = \(book.displayTitle)")
-                                        presentAISummary(for: book, source: "library_card_tap")
-                                        DebugLogger.info("LibraryView: 已触发 AI 摘要展示")
-                                    }
-                                }, onSkim: {
-                                    withResolvedBook(from: item, actionName: "进入略读模式") { book in
-                                        DebugLogger.info("LibraryView: 进入略读模式 - \(book.displayTitle)")
-                                        bookForSkimming = book
-                                    }
-                                }, onShowBookmarks: {
-                                    withResolvedBook(from: item, actionName: "查看书签") { book in
-                                        DebugLogger.info("LibraryView: 查看书签 - \(book.displayTitle)")
-                                        bookForBookmarks = book
-                                    }
-                                }, onShowHighlights: {
-                                    withResolvedBook(from: item, actionName: "查看高亮与笔记") { book in
-                                        DebugLogger.info("LibraryView: 查看高亮与笔记 - \(book.displayTitle)")
-                                        bookForHighlights = book
-                                    }
-                                }, onShowInfo: {
-                                    guard let libraryItem = resolveLibraryItem(by: item.objectID) else {
-                                        DebugLogger.warning("LibraryView: 查看书籍信息失败，LibraryItem 已失效，刷新列表")
-                                        refreshData()
-                                        return
-                                    }
-                                    DebugLogger.info("LibraryView: 查看书籍信息 - \(libraryItem.book.displayTitle)")
-                                    libraryItemForInfo = libraryItem
-                                }, onContinueReading: {
-                                    withResolvedBook(from: item, actionName: "继续阅读") { book in
-                                        continueReading(book)
-                                    }
-                                }, onToggleFavorite: {
-                                    toggleFavorite(for: item)
-                                }, onRemoveFromLibrary: {
-                                    let title = resolveBook(from: item, actionName: "准备移除书籍")?.displayTitle
-                                        ?? NSLocalizedString("book.info.unknown", comment: "")
-                                    pendingLibraryRemoval = PendingLibraryRemoval(
-                                        id: item.objectID,
-                                        title: title
-                                    )
-                                })
-                            }
-                        }
-                        .padding()
-                        .id(refreshID)
-                    }
+                    ScrollView { bookGrid }
                 }
+            }
+            .sheet(item: $selectedPassage) { hit in
+                NavigationStack { ReadingPassageView(passage: hit.passage, term: hit.term) }
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
                 searchText = ""

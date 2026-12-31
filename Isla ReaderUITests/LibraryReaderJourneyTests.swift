@@ -171,7 +171,7 @@ final class LibraryReaderJourneyTests: XCTestCase {
 
     func testSearchAuthorNoMatchesAndReset() {
         XCTAssertTrue(sample.waitForExistence(timeout: 12))
-        let search = app.textFields["Search books or authors"]
+        let search = app.textFields["library.search"]
         tap(search)
         search.typeText("LanRead Team")
         XCTAssertTrue(sample.exists)
@@ -185,7 +185,7 @@ final class LibraryReaderJourneyTests: XCTestCase {
     func testLibraryTitleAndImportShareRowAboveSearch() {
         let title = app.staticTexts["library.title"]
         let add = app.buttons["library.import"]
-        let search = app.textFields["Search books or authors"]
+        let search = app.textFields["library.search"]
         XCTAssertTrue(title.waitForExistence(timeout: 8))
         XCTAssertTrue(add.isHittable)
         XCTAssertEqual(title.label, "Library")

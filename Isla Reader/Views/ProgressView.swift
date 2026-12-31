@@ -94,6 +94,15 @@ struct ReadingProgressView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
+                    let reviewable = highlights.filter {
+                        !$0.isDeleted && !$0.book.isDeleted && $0.book.libraryItem != nil
+                            && !GuideRestrictions.isHidden($0.book) && !$0.selectedText.isEmpty
+                    }
+                    if !reviewable.isEmpty {
+                        DailyHighlightCard(highlights: reviewable)
+                            .padding(.horizontal)
+                    }
+
                     // Time Range Picker
                     Picker(NSLocalizedString("progress.time_range", comment: ""), selection: $selectedTimeRange) {
                         ForEach(TimeRange.allCases, id: \.rawValue) { range in

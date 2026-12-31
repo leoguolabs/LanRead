@@ -207,7 +207,11 @@ final class SkimmingModeService {
     }
     
     private func decodeChaptersFromMetadata(_ book: Book) throws -> [SkimmingChapterMetadata] {
-        guard let metadataString = book.metadata,
+        try Self.storedChapters(book.metadata)
+    }
+
+    static func storedChapters(_ metadata: String?) throws -> [SkimmingChapterMetadata] {
+        guard let metadataString = metadata,
               let data = metadataString.data(using: .utf8) else {
             throw SkimmingModeError.metadataMissing
         }
