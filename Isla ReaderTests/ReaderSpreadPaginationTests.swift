@@ -119,6 +119,39 @@ final class ReaderSpreadPaginationTests: XCTestCase {
         XCTAssertEqual(values[2], values[3])
     }
 
+    func testReadAloudUsesCurrentPageAndPreservesSelectionOffsetsAroundHiddenNotes() async throws {
+        let ready = expectation(description: "Paginated the speech fixture")
+        ready.assertForOverFulfill = false
+        let reader = ReaderWebView(
+            contentID: "speech-offsets",
+            htmlContent: """
+            <p>Page one<span hidden>Hidden</span><br>Still page one.</p>
+            <p style="display:none">Invisible</p>
+            <p style="break-before:column">📚 在<em>这里</em>读书。<sup><a role="doc-noteref" href="#fn1">1</a></sup>下一句。</p>
+            """,
+            appSettings: .shared, isDarkMode: false, layout: .single, currentPageIndex: .constant(0),
+            totalPages: Binding(get: { 1 }, set: { _ in ready.fulfill() }),
+            selectionAction: .constant(nil), highlights: []
+        )
+        let (window, web) = try host(reader, width: 375, height: 680)
+        defer { window.isHidden = true }
+        await fulfillment(of: [ready], timeout: 10)
+        let result = try await web.evaluateJavaScript("""
+            (() => {
+                const before = document.body.textContent;
+                scrollToPage(1, false, 'test');
+                const blocks = readAloudBlocks(null, null);
+                const start = before.indexOf('这里');
+                const selection = readAloudBlocks(start, start + 4);
+                const page = markReadAloud(start, start + 4);
+                markReadAloud(null, null);
+                return [blocks.map(b => b.text).join('').trim(), selection[0].text,
+                        String(page), String(before === document.body.textContent)];
+            })()
+            """)
+        XCTAssertEqual(result as? [String], ["📚 在这里读书。 下一句。", "这里读书", "1", "true"])
+    }
+
     func testPortraitGuideCountsOnlyColumnsWithContent() async throws {
         let ready = expectation(description: "Paginated the guide")
         ready.assertForOverFulfill = false

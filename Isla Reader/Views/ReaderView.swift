@@ -16,6 +16,7 @@ struct ReaderView: View {
     
     @FetchRequest private var bookmarks: FetchedResults<Bookmark>
     @StateObject private var appSettings = AppSettings.shared
+    @StateObject private var readAloud = ReadAloudPlayer()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.managedObjectContext) private var viewContext
     @Environment(\.colorScheme) private var systemColorScheme
@@ -220,6 +221,7 @@ struct ReaderView: View {
             syncLiveActivityReadingProgressIfNeeded(reason: "onAppear")
         }
         .onDisappear {
+            readAloud.stop()
             singleTurn.cancel()
             // Save reading progress when view disappears (e.g., user navigates back)
             stopReadingHeartbeat()
@@ -232,7 +234,21 @@ struct ReaderView: View {
             if newPhase != .active { singleTurn.cancel() }
             handleScenePhaseChange(newPhase)
         }
-        .onChange(of: currentChapterIndex) { _ in
+        .onChange(of: readAloud.chapterIndex) { chapter in
+            guard let chapter, chapters.indices.contains(chapter), chapter != currentChapterIndex else { return }
+            ensurePageArrays()
+            chapterToOpenAtEnd = nil
+            currentTOCFragment = nil
+            pendingTOCNavigation = nil
+            pendingHighlightNavigation = nil
+            setChapterPageIndex(chapter, 0)
+            currentChapterIndex = chapter
+        }
+        .onChange(of: readAloud.errorMessage) { message in
+            if let message { showHint(message) }
+        }
+        .onChange(of: currentChapterIndex) { chapter in
+            if readAloud.chapterIndex != chapter { readAloud.stop() }
             // Save progress when chapter changes
             saveReadingProgress()
             reportChapterOpenMetric()
@@ -367,6 +383,10 @@ struct ReaderView: View {
                     bottomToolbar
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
+                if readAloud.isActive && selectedTextInfo == nil {
+                    ReadAloudControls(player: readAloud)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
             .animation(.spring(response: 0.35, dampingFraction: 0.86), value: showingToolbar)
         }
@@ -447,7 +467,12 @@ struct ReaderView: View {
                     return index < currentChapterIndex ? pageLayout.firstPage(containing: safeChapterTotalPages(index) - 1) : 0
                 },
                 set: { newValue in
-                    if index == currentChapterIndex { setChapterPageIndex(index, newValue) }
+                    guard index == currentChapterIndex else { return }
+                    let previousPage = safeChapterPageIndex(index)
+                    setChapterPageIndex(index, newValue)
+                    if readAloud.isActive && previousPage != safeChapterPageIndex(index) {
+                        saveReadingProgress()
+                    }
                 }
             ),
             totalPages: Binding(
@@ -500,6 +525,9 @@ struct ReaderView: View {
                         canContinueToNextPage: info.canContinueToNextPage,
                         isSplitParagraphTailRegion: info.isSplitParagraphTailRegion
                     )
+                    if readAloud.isActive && readAloud.state != .paused {
+                        readAloud.togglePlayback()
+                    }
                     selectedTextInfo = updatedInfo
                     let feedback = UISelectionFeedbackGenerator()
                     feedback.selectionChanged()
@@ -510,6 +538,11 @@ struct ReaderView: View {
             },
             onContentLinkTap: { info in
                 handleContentLinkTap(info, sourceChapterIndex: index)
+            },
+            readAloudRequest: readAloud.request?.chapter == index ? readAloud.request : nil,
+            spokenRange: readAloud.chapterIndex == index ? readAloud.passage?.range : nil,
+            onReadAloudText: { request, blocks in
+                readAloud.receive(blocks, for: request)
             }
         )
     }
@@ -563,7 +596,7 @@ struct ReaderView: View {
                 .accessibilityHidden(true)
             }
             
-            if safeChapterTotalPages(index) > 1 || pageLayout == .spread {
+            if !readAloud.isActive && (safeChapterTotalPages(index) > 1 || pageLayout == .spread) {
                 let firstPage = pageLayout.firstPage(containing: safeChapterPageIndex(index))
                 let total = safeChapterTotalPages(index)
                 VStack(spacing: 0) {
@@ -638,6 +671,7 @@ struct ReaderView: View {
     }
 
     private func handleTOCSelection(chapterIndex: Int, fragment: String?) {
+        readAloud.stop()
         let normalizedFragment = normalizeTOCFragment(fragment)
         currentChapterIndex = chapterIndex
         currentTOCFragment = normalizedFragment
@@ -715,6 +749,7 @@ struct ReaderView: View {
 
         if isSameChapter && normalizedFragment == nil { return }
 
+        readAloud.stop()
         if !isSameChapter {
             ensurePageArrays()
             setChapterPageIndex(chapterIndex, 0)
@@ -1001,6 +1036,25 @@ struct ReaderView: View {
         )
     }
     
+    private func startReadAloud(selection: SelectedTextInfo? = nil) {
+        var range: NSRange?
+        if let selection {
+            guard selection.startOffset >= 0, selection.endOffset > selection.startOffset else {
+                showHint(NSLocalizedString("reader.selection.required", comment: ""))
+                return
+            }
+            range = NSRange(location: selection.startOffset, length: selection.endOffset - selection.startOffset)
+            lastSelectionInteractionTime = Date()
+        }
+        pendingTapWorkItem?.cancel()
+        pendingSelectionClearWorkItem?.cancel()
+        selectedTextInfo = nil
+        showingToolbar = false
+        pageTurnAnimationStyle = .fade
+        readAloud.start(chapters: chapters, chapter: currentChapterIndex, title: book.displayTitle,
+                        language: book.language, selection: range)
+    }
+
     private var bottomToolbar: some View {
         VStack(spacing: 16) {
             // Chapter progress indicator
@@ -1036,6 +1090,11 @@ struct ReaderView: View {
             
             // Action buttons
             HStack(spacing: 0) {
+                if !readAloud.isActive {
+                    toolbarButton(icon: "headphones", action: { startReadAloud() })
+                        .accessibilityLabel(Text("reader.speech.start"))
+                        .accessibilityIdentifier("reader.speech.start")
+                }
                 toolbarButton(icon: currentBookmark == nil ? "bookmark" : "bookmark.fill", action: { toggleBookmark() }, isActive: currentBookmark != nil)
                     .accessibilityLabel(currentBookmark == nil ? Text("bookmark.add") : Text("bookmark.remove"))
                 toolbarButton(icon: "highlighter", action: { openHighlightsAndNotes() })
@@ -1119,13 +1178,21 @@ struct ReaderView: View {
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
+                HStack(spacing: 8) {
                     selectionActionButton(
                         title: NSLocalizedString("reader.highlight.action", comment: ""),
                         systemImage: "highlighter",
                         tint: LanReadColors.accent,
                         action: { commitHighlight(note: nil) }
                     )
+
+                    selectionActionButton(
+                        title: NSLocalizedString("reader.speech.selection", comment: ""),
+                        systemImage: "speaker.wave.2.fill",
+                        tint: LanReadColors.accent,
+                        action: { startReadAloud(selection: info) }
+                    )
+                    .accessibilityIdentifier("reader.speech.selection")
 
                     selectionActionButton(
                         title: NSLocalizedString("reader.note.add", comment: ""),
@@ -1344,7 +1411,7 @@ struct ReaderView: View {
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundColor(LanReadColors.ink)
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 11)
             .padding(.vertical, 12)
             .background(
                 Capsule(style: .continuous)
@@ -1477,6 +1544,7 @@ struct ReaderView: View {
     }
 
     private func navigateTo(location: BookmarkLocation) {
+        readAloud.stop()
         guard !chapters.isEmpty else {
             DebugLogger.warning("[HighlightNav] navigateTo: chapters 为空，跳过")
             return
@@ -3045,6 +3113,7 @@ struct ReaderView: View {
             return false
         }
 
+        readAloud.stop()
         if source == .tap && showingToolbar {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.86)) {
                 showingToolbar = false
@@ -3173,6 +3242,7 @@ struct ReaderView: View {
             if didEnterBackgroundWhileVisible {
                 didEnterBackgroundWhileVisible = false
                 reloadCurrentChapterIfNeeded(reason: "scenePhase.active")
+                readAloud.restoreReadingPosition()
             }
             // Resume tracking when app becomes active
             if !isActivelyReading {

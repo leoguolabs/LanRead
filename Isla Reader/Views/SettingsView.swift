@@ -1212,6 +1212,12 @@ struct AboutView: View {
                     Text(NSLocalizedString("app.about.subtitle", comment: ""))
                         .font(.caption)
                         .foregroundColor(LanReadColors.secondary)
+
+                    NavigationLink("reader.speech.licenses") {
+                        ReadAloudLicensesView()
+                    }
+                    .font(.footnote)
+                    .foregroundStyle(LanReadColors.accent)
                 }
                 
                 Spacer()

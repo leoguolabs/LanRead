@@ -42,6 +42,7 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
   - 书签增删与书签列表
   - 文本高亮与笔记
   - 从高亮列表跳转回原文位置
+  - 从当前页或选段离线朗读，逐句高亮，支持切换音色、调节语速、后台播放与锁屏控制
 
 ### AI 功能
 - AI 开始阅读导读摘要（缓存到 Core Data）
@@ -121,6 +122,7 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
 - Xcode 15+
 - iOS 模拟器运行时（推荐设备：`iPhone 16`；不传设备参数时脚本默认 `iPhone 15 Pro`）
 - macOS 命令行工具
+- 构建离线朗读需要 Apple 芯片的 Mac、CMake 3.21+ 和 [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) 的读取权限。
 - 后端可选：Python 3.11+
 
 ### 1）克隆并打开工程
@@ -128,8 +130,14 @@ LanRead 是一款基于 SwiftUI 的阅读应用，聚焦 EPUB 阅读、AI 辅助
 ```bash
 git clone https://github.com/leoguolabs/LanRead.git
 cd LanRead
+hf auth login
+python3 scripts/prepare-neutts.py
 open "Isla Reader.xcodeproj"
 ```
+
+首次构建前，在 Hugging Face 模型页同意许可。已登录的本机可以跳过 `hf auth login`。准备脚本会校验模型文件、构建真机与 arm64 模拟器引擎，再将资源放到 Git 忽略的 `Vendor/NeuTTS`。更新模型版本或资源目录缺失时重新运行即可。Xcode Cloud 的 `ci_post_clone.sh` 会自动执行此脚本，需要配置有模型读取权限的只读密钥 `HF_TOKEN`。不要将令牌写进 App 或 Xcode 构建设置。
+
+在阅读页轻点屏幕中央，点击耳机即可从当前页开始。长按选中文字后点「朗读选段」，读到选段末尾自动停止。普通话、英语、法语、德语、意大利语、韩语、葡萄牙语和西班牙语共内置 18 个音色。日语、印地语等其他语言使用设备上可用的 iOS 语音。朗读在本机完成，已关闭 NeuTTS 使用统计。手动翻页或退出阅读器会结束朗读。
 
 ### 2）配置应用
 
@@ -216,4 +224,4 @@ uvicorn app.main:app --host 0.0.0.0 --port 8443 --no-access-log --ssl-keyfile ce
 
 ## 许可证
 
-MIT，详见 [LICENSE](LICENSE)。
+LanRead 代码遵循 [MIT 许可](LICENSE)。内置的朗读引擎和模型单独遵循 [NeuTTS Open License 1.1](https://github.com/neuphonic/neutts/blob/dfd1c3c88297c190f69ca6b7f7b3431373a211fa/LICENSE)，包含商业使用年收入限制。发布前请核对该许可及音色来源声明。

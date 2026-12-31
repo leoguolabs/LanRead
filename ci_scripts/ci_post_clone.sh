@@ -18,6 +18,12 @@ resolve_workspace() {
 
 workspace="$(resolve_workspace)"
 /usr/bin/python3 "$workspace/scripts/check-privacy-manifests.py"
+if ! command -v cmake >/dev/null 2>&1; then
+    /usr/bin/python3 -m venv "$workspace/build/speech-tools"
+    "$workspace/build/speech-tools/bin/python" -m pip install 'cmake==3.31.10'
+    export PATH="$workspace/build/speech-tools/bin:$PATH"
+fi
+/usr/bin/python3 "$workspace/scripts/prepare-neutts.py"
 config_dir="$workspace/Config"
 config_file="$config_dir/AISecrets.xcconfig"
 

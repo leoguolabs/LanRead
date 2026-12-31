@@ -118,6 +118,8 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
     private var lastSelectionVisualNudgeTimestamp: CFTimeInterval = 0
     private var splitTailNudgeDirection: CGFloat = 1
     private var lastObservedReloadToken: Int?
+    private var lastSpeechRequestID: UUID?
+    private var markedSpeechRange: NSRange?
     
     init(_ parent: ReaderWebView) {
         self.parent = parent
@@ -221,6 +223,7 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
                         parent.totalPages = value
                         parent.currentPageIndex = page
                         if let offset = dict["offset"] as? Int { parent.onReadingOffset?(page, offset) }
+                        updateReadAloud(refreshMarker: true)
                     } else if type == "readingOffset" {
                         parent.spreadTurn?.reveal(chapter: parent.contentID, page: value)
                         if let offset = dict["offset"] as? Int { parent.onReadingOffset?(value, offset) }
@@ -708,10 +711,42 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
         self.isAnimatingFade = false
         self.isResolvingInteractionPage = false
         self.pendingPageIndex = nil
+        lastSpeechRequestID = nil
+        markedSpeechRange = nil
         isTouchingContent = false
         needsHighlightSync = true
         isApplyingHighlights = false
         lastAppliedSelectionMaintenanceSuspended = nil
+    }
+
+    func updateReadAloud(refreshMarker: Bool = false) {
+        guard let webView, isLoaded, isPaginationReady, !isApplyingHighlights else { return }
+        if parent.isActive, let request = parent.readAloudRequest, lastSpeechRequestID != request.id {
+            lastSpeechRequestID = request.id
+            let start = request.selection.map { String($0.location) } ?? (request.fromBeginning ? "0" : "null")
+            let end = request.selection.map { String(NSMaxRange($0)) } ?? "null"
+            webView.evaluateJavaScript("readAloudBlocks(\(start), \(end))") { [weak self] value, _ in
+                guard let self, self.parent.isActive, self.lastSpeechRequestID == request.id,
+                      self.parent.readAloudRequest?.id == request.id else { return }
+                let blocks = (value as? [[String: Any]])?.compactMap { entry -> ReadAloudBlock? in
+                    guard let text = entry["text"] as? String, let offset = entry["offset"] as? Int else {
+                        return nil
+                    }
+                    return ReadAloudBlock(text: text, offset: offset)
+                }
+                self.parent.onReadAloudText?(request, blocks)
+            }
+        }
+
+        let range = parent.isActive ? parent.spokenRange : nil
+        guard markedSpeechRange != range || (refreshMarker && range != nil) else { return }
+        markedSpeechRange = range
+        let arguments = range.map { "\($0.location), \(NSMaxRange($0))" } ?? "null, null"
+        webView.evaluateJavaScript("markReadAloud(\(arguments))") { [weak self] value, _ in
+            guard let self, let range, let page = value as? Int, self.parent.isActive,
+                  self.parent.spokenRange == range, self.markedSpeechRange == range else { return }
+            self.updateCurrentPageIndex(min(page, max(0, self.parent.totalPages - 1)))
+        }
     }
 
     func updateHighlights(_ highlights: [ReaderHighlight]) {
@@ -1027,11 +1062,13 @@ class WebViewCoordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler
             self.isApplyingHighlights = false
             if let error {
                 DebugLogger.error("ReaderWebView: 同步高亮失败 - \(error.localizedDescription)")
+                self.updateReadAloud()
                 return
             }
 
             if self.pendingHighlights == snapshot {
                 self.needsHighlightSync = false
+                self.updateReadAloud(refreshMarker: true)
             } else {
                 self.needsHighlightSync = true
                 self.applyHighlightsIfReady(on: webView)
@@ -1082,6 +1119,9 @@ struct ReaderWebView: UIViewRepresentable {
     var onHighlightTap: ((HighlightTapInfo) -> Void)?
     var onContentLinkTap: ((ReaderLinkTapInfo) -> Void)?
     var onLoadFinished: (() -> Void)?
+    var readAloudRequest: ReadAloudRequest?
+    var spokenRange: NSRange?
+    var onReadAloudText: ((ReadAloudRequest, [ReadAloudBlock]?) -> Void)?
 
     static func clearRenderedHTML() {
         renderedHTMLCache.removeAllObjects()
@@ -1299,6 +1339,7 @@ struct ReaderWebView: UIViewRepresentable {
             _ = context.coordinator.animateToCurrentPageIfChanged(on: webView)
             context.coordinator.applyTOCNavigationIfNeeded(on: webView)
             context.coordinator.applyHighlightNavigationIfNeeded(on: webView)
+            context.coordinator.updateReadAloud()
         }
 
         context.coordinator.performSelectionActionIfNeeded(selectionAction, on: webView)
@@ -1337,6 +1378,10 @@ struct ReaderWebView: UIViewRepresentable {
             --reader-selection: \(linkColor)38;
             --reader-page-margin: \(pageMargin)px;
             --reader-vertical-padding: 20px;
+        }
+
+        ::highlight(lanread-speech) {
+            background-color: var(--reader-selection);
         }
 
         * {
@@ -1644,6 +1689,8 @@ struct ReaderWebView: UIViewRepresentable {
     private func getJavaScriptCode() -> String {
         let isIPhoneIdiom = UIDevice.current.userInterfaceIdiom == .phone
         return """
+        \(ReadAloudScript.source)
+
         function normalizeColor(colorHex) {
             if (!colorHex) return '#ffe38f';
             if (colorHex.startsWith('#')) { return colorHex; }
@@ -3403,10 +3450,9 @@ struct ReaderWebView: UIViewRepresentable {
             return splitCount;
         }
 
-        function firstReadingOffset(page) {
-            const segments = buildTextSegments();
+        function firstReadingOffset(page, segments = buildTextSegments(), candidates = segments) {
             const root = getReaderBookRoot();
-            const words = segments.filter(segment => root.contains(segment.node) && segment.node.textContent.trim());
+            const words = candidates.filter(segment => root.contains(segment.node) && segment.node.textContent.trim());
             // A text node may span several pages. Find the first such node, then the character.
             let low = 0;
             let high = words.length;

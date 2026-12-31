@@ -42,6 +42,7 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
   - bookmark add/delete and bookmark list
   - text highlights and notes
   - highlight jump-back navigation
+  - offline read-aloud from the visible page or selected text, with sentence highlighting, voice and speed controls, background playback and lock-screen controls
 
 ### AI Features
 - AI start-reading summary (cached to Core Data)
@@ -123,6 +124,7 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 - Xcode 15+
 - iOS Simulator runtime (recommended device: `iPhone 16`; scripts default to `iPhone 15 Pro` when omitted)
 - macOS with command line tools
+- For offline speech, use an Apple silicon Mac with CMake 3.21+ and authorized read access to [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1).
 - Optional for backend: Python 3.11+
 
 ### 1) Clone and open
@@ -130,8 +132,14 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
 ```bash
 git clone https://github.com/leoguolabs/LanRead.git
 cd LanRead
+hf auth login
+python3 scripts/prepare-neutts.py
 open "Isla Reader.xcodeproj"
 ```
+
+Accept the model terms on Hugging Face before the first build. If already signed in, skip `hf auth login`. The script checks the model files, builds the iOS and arm64 simulator runtime, and stages them in the gitignored `Vendor/NeuTTS` folder. Repeat after a version change or if the folder is missing. Xcode Cloud runs it in `ci_post_clone.sh` and needs a read-only `HF_TOKEN` secret with access to this model. Keep that token out of the app and its build settings.
+
+In a book, tap the center and choose the headphones, or select text and choose **Speak**. The app includes 18 voices for Mandarin, English, French, German, Italian, Korean, Portuguese and Spanish. It uses available iOS voices for other languages, including Japanese and Hindi. Speech runs locally with NeuTTS usage reporting disabled. A manual page turn or leaving the reader ends playback.
 
 ### 2) Configure the app
 
@@ -225,4 +233,4 @@ Report bugs or request features in [GitHub Issues](https://github.com/leoguolabs
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+LanRead code is under [MIT](LICENSE). The bundled speech runtime and model have a separate [NeuTTS Open License 1.1](https://github.com/neuphonic/neutts/blob/dfd1c3c88297c190f69ca6b7f7b3431373a211fa/LICENSE) with a commercial revenue threshold. Review that license and the voice credits before distribution.

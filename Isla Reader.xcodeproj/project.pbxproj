@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FA2210013020011200000001 /* NeuTTS.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA2210013020011200000002 /* NeuTTS.xcframework */; };
+		FA2210013020011200000003 /* NeuTTS.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = FA2210013020011200000002 /* NeuTTS.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		FA2210013020011200000004 /* ReadAloudAssets in Resources */ = {isa = PBXBuildFile; fileRef = FA2210013020011200000005 /* ReadAloudAssets */; };
 		B5C272E12F7F7E8C00F7B830 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = B5C272E22F7F7E8C00F7B830 /* GoogleMobileAds */; };
 		D10200022FABC00000000001 /* ReadingReminderLiveActivityExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D10200012FABC00000000001 /* ReadingReminderLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E31A000B2FABC00000000001 /* locales in Resources */ = {isa = PBXBuildFile; fileRef = E31A000C2FABC00000000001 /* locales */; };
@@ -37,6 +40,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		FA2210013020011200000006 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				FA2210013020011200000003 /* NeuTTS.xcframework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D10200092FABC00000000001 /* Embed App Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -51,6 +65,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		FA2210013020011200000002 /* NeuTTS.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = NeuTTS.xcframework; path = Vendor/NeuTTS/NeuTTS.xcframework; sourceTree = SOURCE_ROOT; };
+		FA2210013020011200000005 /* ReadAloudAssets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ReadAloudAssets; path = Vendor/NeuTTS/ReadAloudAssets; sourceTree = SOURCE_ROOT; };
 		CA285BAF2E714BCF008BE112 /* LanRead.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LanRead.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA285BC32E714BD2008BE112 /* LanReadTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LanReadTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CA285BCD2E714BD2008BE112 /* LanReadUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LanReadUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -128,6 +144,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B5C272E12F7F7E8C00F7B830 /* GoogleMobileAds in Frameworks */,
+				FA2210013020011200000001 /* NeuTTS.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -159,6 +176,8 @@
 			isa = PBXGroup;
 			children = (
 				CA285BB12E714BCF008BE112 /* Isla Reader */,
+				FA2210013020011200000002 /* NeuTTS.xcframework */,
+				FA2210013020011200000005 /* ReadAloudAssets */,
 				E31A000C2FABC00000000001 /* locales */,
 				CA285BC62E714BD2008BE112 /* Isla ReaderTests */,
 				CA285BD02E714BD2008BE112 /* Isla ReaderUITests */,
@@ -200,6 +219,7 @@
 				CA285BAC2E714BCF008BE112 /* Frameworks */,
 				CA285BAD2E714BCF008BE112 /* Resources */,
 				BE1D00012FABC00000000001 /* Build book map index */,
+				FA2210013020011200000006 /* Embed Frameworks */,
 				D10200092FABC00000000001 /* Embed App Extensions */,
 			);
 			buildRules = (
@@ -348,6 +368,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E31A000B2FABC00000000001 /* locales in Resources */,
+				FA2210013020011200000004 /* ReadAloudAssets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

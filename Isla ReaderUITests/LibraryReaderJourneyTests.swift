@@ -4,16 +4,25 @@ import Vision
 @MainActor
 final class LibraryReaderJourneyTests: XCTestCase {
     private let app = XCUIApplication()
+    private var usesChineseReader: Bool { name.contains("testReadAloudMandarinPlaybackAndControls") }
 
     override func setUpWithError() throws {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
         if name.contains("testSystemHindiDisplaysImportAndReadsBundledGuide") {
             app.launchArguments += ["-AppleLanguages", "(hi)", "-AppleLocale", "hi_IN", "-app_language", "system"]
+        } else if usesChineseReader {
+            app.launchArguments += ["-AppleLanguages", "(zh-Hans)", "-AppleLocale", "zh_CN", "-app_language", "zh-Hans"]
         } else {
             app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-app_language", "en"]
         }
+        if name.contains("testReadAloud") {
+            // Keep the offline journey independent of the device owner's online AI choices.
+            app.launchArguments += ["-aiPrivacyPermissionGranted", "NO", "-aiPrivacySuppressLaunchPrompt", "YES",
+                                    "-aiPrivacyConsentVersion", "5"]
+        }
         app.launch()
+        if name.contains("testReadAloud") { return }
         let decline = app.buttons["ai.consent.decline"]
         if decline.waitForExistence(timeout: 3) { decline.tap() }
     }
@@ -227,6 +236,11 @@ final class LibraryReaderJourneyTests: XCTestCase {
     }
 
     private func openSampleReader(showToolbar: Bool = true) {
+        if name.contains("testReadAloud"), !sample.waitForExistence(timeout: 5) || !sample.isHittable {
+            let search = app.textFields[usesChineseReader ? "搜索书籍或作者" : "Search books or authors"]
+            tap(search)
+            search.typeText("LanRead Quick Start")
+        }
         tap(sample)
         tap(app.buttons["ai.summary.start_reading"])
         let achievement = app.buttons["achievement.celebration.continue"].firstMatch
@@ -332,6 +346,139 @@ final class LibraryReaderJourneyTests: XCTestCase {
             let moved = NSPredicate(format: "label != %@", before)
             XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: moved, object: footer)], timeout: 5), .completed)
         }
+    }
+
+    private func captureSpeech(_ name: String) {
+        let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
+    }
+
+    private func expectSpeechValue(_ value: String, on element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        let updated = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [updated], timeout: 5), .completed,
+                       "Expected \(value), found \(String(describing: element.value))", file: file, line: line)
+    }
+
+    func testReadAloudMandarinPlaybackAndControls() throws {
+        openSampleReader()
+        tap(app.buttons["目录"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "使用指南（简体中文）")).firstMatch)
+        let web = app.webViews.firstMatch
+        let footer = app.staticTexts["reader.page.0"]
+        XCTAssertTrue(footer.waitForExistence(timeout: 10))
+        if app.buttons["reader.back"].exists {
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
+        returnToFirstPage(in: web, footer: footer)
+        showReaderToolbar()
+        XCTAssertEqual(app.buttons["reader.speech.start"].label, "朗读")
+        captureSpeech("Reader toolbar")
+        tap(app.buttons["reader.speech.start"])
+        let playing = app.buttons["reader.speech.playing"]
+        let paused = app.buttons["reader.speech.paused"]
+        let voice = app.buttons["reader.speech.voice"]
+        let speed = app.buttons["reader.speech.speed"]
+        XCTAssertTrue(playing.waitForExistence(timeout: 30))
+        let originalVoice = try XCTUnwrap(voice.value as? String)
+        XCTAssertTrue(["Lin", "Wei", "Jun"].contains(originalVoice))
+        captureSpeech("Mandarin playback")
+        tap(playing)
+        XCTAssertTrue(paused.waitForExistence(timeout: 5))
+        let originalSpeed = try XCTUnwrap(speed.value as? String)
+        let newSpeed = originalSpeed == "1.25×" ? "1.5×" : "1.25×"
+        tap(speed)
+        tap(app.buttons[newSpeed])
+        expectSpeechValue(newSpeed, on: speed)
+        let newVoice = originalVoice == "Lin" ? "Wei" : "Lin"
+        tap(voice)
+        tap(app.buttons[newVoice])
+        expectSpeechValue(newVoice, on: voice)
+        let position = try XCTUnwrap(paused.value as? String)
+        tap(app.buttons["reader.speech.next"])
+        XCTAssertNotEqual(paused.value as? String, position)
+        tap(app.buttons["reader.speech.previous"])
+        XCTAssertEqual(paused.value as? String, position)
+        tap(paused)
+        XCTAssertTrue(playing.waitForExistence(timeout: 20))
+        XCTAssertEqual(voice.value as? String, newVoice)
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5))
+        XCTAssertFalse(app.wait(for: .runningBackgroundSuspended, timeout: 8))
+        app.activate()
+        XCTAssertTrue(playing.waitForExistence(timeout: 20))
+        XCTAssertNotEqual(playing.value as? String, position)
+        captureSpeech("Resumed from background")
+        tap(playing)
+        tap(voice)
+        tap(app.buttons[originalVoice])
+        expectSpeechValue(originalVoice, on: voice)
+        tap(speed)
+        tap(app.buttons[originalSpeed])
+        expectSpeechValue(originalSpeed, on: speed)
+        tap(app.buttons["reader.speech.stop"])
+        XCTAssertTrue(footer.waitForExistence(timeout: 5))
+    }
+
+    func testReadAloudSelectionStopsAtEndAndManualTurnStopsPlayback() {
+        openEnglishChapterForSwipeTests()
+        let web = app.webViews.firstMatch
+        let footer = app.staticTexts["reader.page.0"]
+        returnToFirstPage(in: web, footer: footer)
+        let passage = web.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "This sample is interactive")).firstMatch
+        XCTAssertTrue(passage.waitForExistence(timeout: 8))
+        let start = passage.coordinate(withNormalizedOffset: CGVector(dx: 0.24, dy: 0.12))
+        let end = passage.coordinate(withNormalizedOffset: CGVector(dx: 0.75, dy: 0.8))
+        start.press(forDuration: 0.8, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.2)
+        let selection = app.buttons["reader.speech.selection"]
+        XCTAssertTrue(selection.waitForExistence(timeout: 6))
+        captureSpeech("Selection actions")
+        tap(selection)
+        let stop = app.buttons["reader.speech.stop"]
+        XCTAssertTrue(app.buttons["reader.speech.playing"].waitForExistence(timeout: 8))
+        captureSpeech("Reading selection")
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 30))
+        XCTAssertTrue(footer.waitForExistence(timeout: 5))
+        showReaderToolbar()
+        tap(app.buttons["reader.speech.start"])
+        XCTAssertTrue(app.buttons["reader.speech.playing"].waitForExistence(timeout: 25))
+        let voice = app.buttons["reader.speech.voice"]
+        XCTAssertTrue(["Nora", "Arthur"].contains(voice.value as? String ?? ""))
+        captureSpeech("English playback")
+        web.swipeLeft()
+        XCTAssertTrue(stop.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(footer.waitForExistence(timeout: 5))
+        XCTAssertFalse(footer.label.hasPrefix("1 / "))
+    }
+
+    func testReadAloudFollowsTheNextPage() throws {
+        try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
+        openEnglishChapterForSwipeTests()
+        let web = app.webViews.firstMatch
+        let footer = app.staticTexts["reader.page.0"]
+        returnToFirstPage(in: web, footer: footer)
+        let first = web.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "3-minute start")).firstMatch
+        XCTAssertTrue(first.isHittable)
+        showReaderToolbar()
+        tap(app.buttons["reader.speech.start"])
+        let playing = app.buttons["reader.speech.playing"]
+        XCTAssertTrue(playing.waitForExistence(timeout: 25))
+        let speed = app.buttons["reader.speech.speed"]
+        let originalSpeed = try XCTUnwrap(speed.value as? String)
+        tap(speed)
+        tap(app.buttons["2×"])
+        expectSpeechValue("2×", on: speed)
+        XCTAssertTrue(first.wait(for: \.isHittable, toEqual: false, timeout: 55))
+        tap(playing)
+        captureSpeech("Followed text onto next page")
+        tap(speed)
+        tap(app.buttons[originalSpeed])
+        expectSpeechValue(originalSpeed, on: speed)
+        tap(app.buttons["reader.speech.stop"])
+        XCTAssertTrue(footer.waitForExistence(timeout: 5))
+        XCTAssertTrue(footer.label.hasPrefix("2 / "), footer.label)
+        returnToFirstPage(in: web, footer: footer)
     }
 
     func testReaderSwipeDirectionAndTextSelection() {
