@@ -329,7 +329,7 @@ final class RecommendationLayoutUITests: XCTestCase {
         hide.tap()
         XCTAssertTrue(menu.waitForNonExistence(timeout: 5))
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.tabBars.buttons["设置"].tap()
+        app.tabBars.buttons["我的"].tap()
         let hiddenAuthors = app.buttons["settings.discussions.hidden"]
         for _ in 0..<8 where !hiddenAuthors.isHittable { app.swipeUp() }
         XCTAssertTrue(hiddenAuthors.isHittable)
@@ -337,7 +337,7 @@ final class RecommendationLayoutUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["vlan121"].waitForExistence(timeout: 5))
         app.buttons["取消隐藏"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["vlan121"].waitForNonExistence(timeout: 5))
-        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 5))
         XCTAssertFalse(hiddenAuthors.exists)
     }
     #endif

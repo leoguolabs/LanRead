@@ -1,6 +1,7 @@
 "tab.library" = "書架";
-"tab.progress" = "進度";
-"tab.settings" = "設定";
+"tab.journal" = "精選";
+"tab.me" = "我的";
+"settings.general" = "一般設定";
 "reading.settings.title" = "閱讀設定";
 "settings.data_and_sync" = "資料與同步";
 "settings.ai_privacy.section" = "AI 資料與隱私權";
@@ -87,6 +88,7 @@
 "progress.goal_achievement" = "目標達成";
 "progress.recent_reads" = "最近閱讀";
 "progress.title" = "閱讀統計";
+"progress.today.format" = "今日已讀 %d 分鐘，目標 %d 分鐘";
 "progress.daily_goal.title" = "閱讀目標";
 "common.minutes" = "分鐘";
 "progress.goal_achieved" = "達成目標！";
@@ -488,7 +490,7 @@
 "ai.consent.launch.explicit_permission" = "只分享你有權傳送的內容，請勿輸入敏感資訊。";
 "ai.consent.launch.dont_show_again" = "不再提示";
 "ai.consent.launch.privacy_policy_link" = "檢視隱私權政策";
-"ai.consent.launch.manage_in_settings" = "你可以稍後在「設定 > AI 資料與隱私權」中檢視並變更這項權限。";
+"ai.consent.launch.manage_in_settings" = "你可以稍後在「我的 > AI 資料與隱私權」中檢視並變更這項權限。";
 "ai.consent.launch.allow" = "同意並繼續";
 "ai.consent.launch.decline" = "不允許";
 
@@ -566,8 +568,7 @@
 "notion.api.error.token_read_format" = "Notion token 讀取失敗: %@";
 "notion.page.error.invalid_page_id" = "Notion 頁面 ID 無效";
 "notion.page.error.missing_page_id" = "Notion 建立頁面失敗：回應中缺少頁面 ID";
-"notion.sync.error.database_not_initialized" = "Notion 資料庫未初始化，請先在設定中完成初始化";
-"settings.profile.section" = "個人資料";
+"notion.sync.error.database_not_initialized" = "Notion 資料庫尚未初始化，請在「我的 > 連線 Notion」中完成設定。";
 "settings.profile.title" = "個人資料";
 "settings.profile.display_name" = "顯示名稱";
 "settings.profile.display_name.placeholder" = "輸入你的顯示名稱";
@@ -646,3 +647,178 @@
 "notion.auth.error.server_configuration" = "伺服器缺少 Notion 授權設定。";
 "notion.auth.error.unreachable" = "目前無法連上 Notion，請稍後再試。";
 "notion.auth.error.authorization_failed" = "Notion 授權失敗，請再試一次。";
+
+/* Journal */
+"journal.columns" = "專欄";
+"journal.gallery" = "圖庫";
+"journal.search" = "搜尋";
+"journal.search.columns" = "搜尋作者、專欄或文章";
+"journal.search.gallery" = "搜尋作品或藝術家";
+"journal.saved" = "已收藏";
+"journal.save" = "收藏文章";
+"journal.unsave" = "取消收藏";
+"journal.showAll" = "查看全部";
+"journal.follow" = "追蹤";
+"journal.following" = "追蹤中";
+"journal.unfollow" = "取消追蹤";
+"journal.topic.history" = "歷史";
+"journal.topic.humanities" = "人文";
+"journal.topic.art" = "藝術";
+"journal.topic.science" = "科學";
+"journal.topic.technology" = "科技";
+"journal.topic.business" = "商業";
+"journal.topic.culture" = "文化";
+"journal.topic.design" = "設計";
+"journal.topic.psychology" = "心理";
+"journal.topic.nature" = "自然";
+"journal.kind" = "來源類型";
+"journal.kind.newsletter" = "電子報";
+"journal.kind.blog" = "部落格";
+"journal.filters" = "排序與篩選";
+"journal.order" = "專欄排序";
+"journal.order.featured" = "編輯精選";
+"journal.order.subscribers" = "訂閱數優先";
+"journal.order.approval" = "好評率優先";
+"journal.order.latest" = "最新文章";
+"journal.empty.saved" = "點文章旁的書籤，就能在這裡找到它。";
+"journal.empty.following" = "追蹤專欄後，就能在這裡看到它的文章。";
+"journal.empty.results" = "找不到符合條件的文章";
+"journal.cached" = "無法重新整理，顯示上次的精選。";
+"journal.unavailable" = "目前沒有可用的專欄。";
+"journal.details" = "查看文章與來源";
+"journal.original" = "閱讀原文";
+"journal.readers" = "讀者 %@+";
+"journal.subscribers" = "訂閱者 %@+";
+"journal.approval" = "好評率 %@%% · %@ 則評價";
+"journal.evidence" = "來源查核於 %@";
+"journal.license" = "內容授權";
+"journal.report" = "回報連結或版權問題";
+"journal.about" = "關於精選";
+"journal.about.selection" = "我們從不同領域挑選作者。人數指刊物公開的訂閱數或讀者規模，只有訂閱數用於訂閱排序。多數刊物未公布可比較的好評率。";
+"journal.about.links" = "文章會在原網站開啟，部分內容可能需要訂閱。圖庫選自大都會藝術博物館開放取用的公眾領域館藏。";
+"journal.about.privacy" = "搜尋、追蹤和收藏資料都留在本機。追蹤專欄不會替你訂閱電子報。";
+
+/* Journal gallery */
+"journal.gallery.topic.all" = "全部";
+"journal.gallery.topic.places" = "風景";
+"journal.gallery.topic.people" = "人物";
+"journal.gallery.topic.nature" = "自然";
+"journal.gallery.topic.crafts" = "工藝";
+"journal.gallery.topic.history" = "歷史";
+"journal.gallery.topic.science" = "科學";
+"journal.gallery.unavailable" = "暫時無法載入圖庫。";
+"journal.gallery.no_saves" = "輕點作品上的書籤，即可收藏到這裡。";
+"journal.gallery.no_results" = "找不到符合條件的作品。";
+"journal.gallery.clear_topic" = "查看所有主題";
+"journal.gallery.save" = "收藏作品";
+"journal.gallery.remove" = "取消收藏";
+"journal.gallery.original" = "開啟高解析度原圖";
+"journal.gallery.source" = "大都會藝術博物館";
+
+"journal.gallery.45434.title" = "神奈川沖浪裏";
+"journal.gallery.45434.byline" = "葛飾北齋 · 約 1830–1832 年";
+"journal.gallery.45434.caption" = "右側的小船上方，遠處富士山的雪頂和眼前的一朵浪花幾乎同形。";
+
+"journal.gallery.436532.title" = "戴草帽的自畫像";
+"journal.gallery.436532.byline" = "文森·梵谷 · 1887 年";
+"journal.gallery.436532.caption" = "細短的筆觸沿著帽簷轉彎，到了鬍鬚處，方向突然變了。";
+
+"journal.gallery.451263.title" = "河烏與群鳥";
+"journal.gallery.451263.byline" = "曼蘇爾 · 約 1610–1615 年";
+"journal.gallery.451263.caption" = "金色枝葉圍住一段河岸。兩隻鳥立在石上，水裡還露出一截深色的尾巴。";
+
+"journal.gallery.435809.title" = "收割者";
+"journal.gallery.435809.byline" = "老彼得·布勒哲爾 · 1565 年";
+"journal.gallery.435809.caption" = "順著麥田裡割出的小徑看過去，一邊有人揮鐮，一邊有人在樹蔭下吃飯。";
+
+"journal.gallery.193606.title" = "機械天球儀";
+"journal.gallery.193606.byline" = "格哈德·埃莫澤 · 1579 年";
+"journal.gallery.193606.caption" = "一匹飛馬背負整片星空。放大銀色球面，可以看到細密的星座刻紋。";
+
+"journal.gallery.436528.title" = "鳶尾花";
+"journal.gallery.436528.byline" = "文森·梵谷 · 1890 年";
+"journal.gallery.436528.caption" = "藍色花朵幾乎伸到畫面兩端，到了瓶口，花莖又緊緊攏在一起。";
+
+"journal.gallery.55433.title" = "大橋驟雨";
+"journal.gallery.55433.byline" = "歌川廣重 · 1857 年";
+"journal.gallery.55433.caption" = "橋面斜斜向上，密密的雨絲從另一個方向切過來。";
+
+"journal.gallery.544227.title" = "河馬威廉";
+"journal.gallery.544227.byline" = "古埃及 · 約西元前 1961–1878 年";
+"journal.gallery.544227.caption" = "小河馬背上畫著深色的水生植物，彷彿把河流也帶在身上。";
+
+"journal.gallery.438817.title" = "舞蹈課";
+"journal.gallery.438817.byline" = "愛德加·竇加 · 1874 年";
+"journal.gallery.438817.caption" = "有人抬起手臂練舞，前景的舞者卻在攤開的樂譜旁低下了頭。";
+
+"journal.gallery.291531.title" = "海藻藍曬圖";
+"journal.gallery.291531.byline" = "安娜·阿特金斯 · 約 1853 年";
+"journal.gallery.291531.caption" = "海藻在藍色紙頁上留下淺淺的剪影，最細的分枝幾乎融進了紙裡。";
+
+"journal.gallery.9402.title" = "法夫里爾玻璃花瓶";
+"journal.gallery.9402.byline" = "路易斯·蒂芬妮設計 · 1893–1896 年";
+"journal.gallery.9402.caption" = "琥珀色條紋在瓶腰處聚攏，又順著圓鼓鼓的瓶身向下散開。";
+
+"journal.gallery.437853.title" = "從安康聖母教堂看威尼斯";
+"journal.gallery.437853.byline" = "約瑟夫·泰納 · 約 1835 年";
+"journal.gallery.437853.caption" = "兩岸的建築漸漸隱入亮光，近處一艘深色貢多拉卻格外分明。";
+
+"journal.gallery.36459.title" = "孔雀芙蓉圖";
+"journal.gallery.36459.byline" = "邊魯 · 14 世紀中期";
+"journal.gallery.36459.caption" = "孔雀單足站立，正要邁步。芙蓉花上方，兩隻小鳥已經飛了起來。";
+
+"journal.gallery.436105.title" = "蘇格拉底之死";
+"journal.gallery.436105.byline" = "賈克-路易·大衛 · 1787 年";
+"journal.gallery.436105.caption" = "一隻手朝上指，另一隻手伸向杯子。指尖和杯沿之間，還留著一線空隙。";
+
+"journal.gallery.451800.title" = "孔雀紋盤";
+"journal.gallery.451800.byline" = "土耳其 · 17 世紀初";
+"journal.gallery.451800.caption" = "盤沿的一圈小漩渦，呼應著孔雀尾羽上的圓形眼斑。";
+
+"journal.gallery.283070.title" = "巴黎林蔭大道";
+"journal.gallery.283070.byline" = "威廉·亨利·福克斯·塔爾博特 · 1843 年";
+"journal.gallery.283070.caption" = "從攝影師的高處望下去，安靜的街道上，一頂店鋪遮篷和一輛小馬車清晰可見。";
+
+"journal.gallery.923639.title" = "星盤";
+"journal.gallery.923639.byline" = "雷吉奧蒙塔努斯 · 1462 年";
+"journal.gallery.923639.caption" = "一根直尺橫過密密的弧線。放大這幅星圖，能看到沿著曲線排列的小字。";
+
+"journal.gallery.435882.title" = "蘋果與報春花";
+"journal.gallery.435882.byline" = "保羅·塞尚 · 約 1890 年";
+"journal.gallery.435882.caption" = "蘋果嵌在白布的褶皺裡，上方留出大片藍綠色的牆面。";
+
+"journal.gallery.37279.title" = "歡宴圖";
+"journal.gallery.37279.byline" = "喜多川歌麿 · 約 1805 年";
+"journal.gallery.37279.caption" = "長長的琴身橫在畫面中央，兩旁的人紛紛轉向樂手。";
+
+"journal.gallery.444508.title" = "孔雀紋長頸瓶";
+"journal.gallery.444508.byline" = "伊朗 · 17 世紀";
+"journal.gallery.444508.caption" = "沿著深藍釉面上的枝葉細看，葉叢中藏著一隻開屏的孔雀。";
+
+"journal.gallery.547802.title" = "丹鐸神廟";
+"journal.gallery.547802.byline" = "努比亞 · 最晚於西元 10 年建成";
+"journal.gallery.547802.caption" = "石門與神廟之間留著一段距離，天光落在兩者之間狹長的石面上。";
+
+"journal.gallery.285922.title" = "野茴香";
+"journal.gallery.285922.byline" = "威廉·亨利·福克斯·塔爾博特 · 1841–1842 年";
+"journal.gallery.285922.caption" = "從畫面下緣順著淺色的莖往上看，幾次分叉之後，眼前已是一團細白的絲線。";
+
+"journal.gallery.12127.title" = "X 夫人";
+"journal.gallery.12127.byline" = "約翰·辛格·薩金特 · 1883–1884 年";
+"journal.gallery.12127.caption" = "她的臉轉向畫面右方。另一側，只有幾根手指的指尖輕輕抵著桌面。";
+
+"journal.gallery.313241.title" = "馬雅紋飾器皿";
+"journal.gallery.313241.byline" = "馬雅文化 · 6–9 世紀";
+"journal.gallery.313241.caption" = "一圈小方格沿著器口排開。再往下，相似的方格拐了幾道彎，像一級級臺階。";
+
+"journal.gallery.42315.title" = "粉彩花鳥紋盤";
+"journal.gallery.42315.byline" = "中國 · 約 1730–1750 年";
+"journal.gallery.42315.caption" = "綠鳥停在細枝高處，枝頭兩朵白花幾乎和瓷盤融為一體。";
+
+/* Journal */
+"journal.popular" = "只看原站熱門文章";
+"journal.popular.source" = "查看原站熱門榜";
+
+/* Journal */
+"journal.topic.food" = "飲食";
+"journal.survey" = "%1$@ 年調查中，%2$@%% 的受訪者給了 8–10 分（滿分 10 分）";

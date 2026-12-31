@@ -70,7 +70,7 @@ LanRead 当前使用以下安全闭环：
 
 ## UI 状态机
 
-Settings -> Data & Sync 使用 `NotionSessionManager` 状态机驱动：
+Me > Data & Sync 使用 `NotionSessionManager` 状态机驱动：
 
 - `Disconnected`
 - `Connecting`（授权 + Finalize 期间）

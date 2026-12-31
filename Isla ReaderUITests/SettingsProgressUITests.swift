@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 @MainActor
@@ -6,7 +7,7 @@ final class SettingsProgressUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        XCUIDevice.shared.orientation = .portrait
+        XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .pad ? .landscapeLeft : .portrait
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         if !name.contains("testSelectedLanguageChangesNavigationAndSurvivesRelaunch") {
             app.launchArguments += ["-app_language", "en"]
@@ -20,13 +21,10 @@ final class SettingsProgressUITests: XCTestCase {
         if decline.waitForExistence(timeout: 4) { decline.tap() }
     }
 
-    private func openSettings() {
-        let settings = app.tabBars.buttons.matching(NSPredicate(
-            format: "identifier == %@ OR label IN %@",
-            "gearshape", ["Settings", "设置", "設定", "설정", "सेटिंग्स"]
-        )).firstMatch
-        XCTAssertTrue(settings.waitForExistence(timeout: 10))
-        settings.tap()
+    private func openMe() {
+        let me = app.meTab
+        XCTAssertTrue(me.waitForExistence(timeout: 10))
+        me.tap()
     }
 
     private func reveal(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
@@ -42,7 +40,7 @@ final class SettingsProgressUITests: XCTestCase {
     #if targetEnvironment(simulator)
     func testAdsAndAnalyticsSettingsShowReportEntryAndMetricsStartOff() throws {
         func openChoices() {
-            openSettings()
+            openMe()
             let preferences = app.buttons["settings.privacy.choices"]
             reveal(preferences)
             preferences.tap()
@@ -68,7 +66,7 @@ final class SettingsProgressUITests: XCTestCase {
     #endif
 
     func testVersionMatchesReleaseInSettingsAndAbout() throws {
-        openSettings()
+        openMe()
         let version = app.staticTexts["settings.version"]
         reveal(version)
         let expectedVersion = try XCTUnwrap(Bundle(for: Self.self).object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
@@ -80,9 +78,14 @@ final class SettingsProgressUITests: XCTestCase {
     }
 
     func testProgressRangesAndBadgeGallery() {
-        let progress = app.tabBars.buttons["Progress"]
-        XCTAssertTrue(progress.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.mainNavigationButtons["Journal"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.tabBars.buttons["Progress"].exists)
+        openMe()
+        let progress = app.buttons["me.progress"]
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        XCTAssertTrue(progress.label.contains("Today"))
         progress.tap()
+        XCTAssertTrue(app.navigationBars["Progress"].waitForExistence(timeout: 5))
         for range in ["This Month", "This Year", "This Week"] {
             let segment = app.segmentedControls.buttons[range]
             XCTAssertTrue(segment.waitForExistence(timeout: 4))
@@ -94,10 +97,16 @@ final class SettingsProgressUITests: XCTestCase {
         gallery.tap()
         XCTAssertTrue(app.scrollViews["achievement.gallery"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["achievement.badge.first_steps"].exists)
+
+        app.navigationBars["Badge Hall"].buttons["BackButton"].tap()
+        XCTAssertTrue(app.navigationBars["Progress"].waitForExistence(timeout: 5))
+        app.navigationBars["Progress"].buttons["BackButton"].tap()
+        XCTAssertTrue(app.navigationBars["Me"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["settings.language.picker"].waitForExistence(timeout: 5))
     }
 
     func testProfileNamePersistsAndReadingPreferencesOpen() {
-        openSettings()
+        openMe()
         let profile = app.descendants(matching: .any).matching(identifier: "settings.profile").firstMatch
         XCTAssertTrue(profile.waitForExistence(timeout: 5))
         profile.tap()
@@ -110,12 +119,12 @@ final class SettingsProgressUITests: XCTestCase {
         field.typeText("LanRead QA")
         app.terminate()
         launch()
-        openSettings()
+        openMe()
         XCTAssertTrue(profile.waitForExistence(timeout: 5))
         profile.tap()
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         XCTAssertEqual(field.value as? String, "LanRead QA")
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["BackButton"].firstMatch.tap()
         let readingPreferences = app.buttons["Reading Preferences"]
         reveal(readingPreferences)
         readingPreferences.tap()
@@ -124,7 +133,7 @@ final class SettingsProgressUITests: XCTestCase {
     }
 
     func testSelectedLanguageChangesNavigationAndSurvivesRelaunch() {
-        openSettings()
+        openMe()
         let picker = app.buttons["settings.language.picker"]
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
         func chooseLanguage(_ title: String) {
@@ -143,11 +152,11 @@ final class SettingsProgressUITests: XCTestCase {
             option.tap()
         }
         chooseLanguage("English")
-        XCTAssertTrue(app.tabBars.buttons["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["Me"].waitForExistence(timeout: 5))
         chooseLanguage("हिन्दी")
-        XCTAssertTrue(app.tabBars.buttons["सेटिंग्स"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.tabBars.buttons["लाइब्रेरी"].exists)
-        XCTAssertTrue(app.tabBars.buttons["प्रगति"].exists)
+        XCTAssertTrue(app.mainNavigationButtons["मैं"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["लाइब्रेरी"].exists)
+        XCTAssertTrue(app.mainNavigationButtons["जर्नल"].exists)
         let translationPicker = app.buttons["settings.translation.picker"]
         translationPicker.tap()
         let hindiTranslation = app.buttons.matching(NSPredicate(format: "label == %@", "हिन्दी"))
@@ -160,27 +169,27 @@ final class SettingsProgressUITests: XCTestCase {
         hindiTranslation.tap()
         app.terminate()
         launch()
-        openSettings()
-        XCTAssertTrue(app.navigationBars["सेटिंग्स"].waitForExistence(timeout: 5))
+        openMe()
+        XCTAssertTrue(app.navigationBars["मैं"].waitForExistence(timeout: 5))
         XCTAssertTrue(translationPicker.label.contains("हिन्दी"))
         let readingPreferences = app.buttons["पढ़ने की प्राथमिकताएँ"]
         reveal(readingPreferences)
         readingPreferences.tap()
         XCTAssertTrue(app.navigationBars["पढ़ने की प्राथमिकताएँ"].waitForExistence(timeout: 5))
-        app.navigationBars.buttons.firstMatch.tap()
+        app.navigationBars.buttons["BackButton"].firstMatch.tap()
         chooseLanguage("简体中文")
-        XCTAssertTrue(app.tabBars.buttons["设置"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.tabBars.buttons["书架"].exists)
+        XCTAssertTrue(app.mainNavigationButtons["我的"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["书架"].exists)
         app.terminate()
         launch()
-        app.tabBars.buttons["设置"].tap()
-        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
+        app.mainNavigationButtons["我的"].tap()
+        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 5))
         chooseLanguage("跟随系统")
-        XCTAssertTrue(app.tabBars.buttons["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["Me"].waitForExistence(timeout: 5))
     }
 
     func testReminderCanBeEnabledAndDisabled() throws {
-        openSettings()
+        openMe()
         let toggle = app.switches["settings.reminder.toggle"].firstMatch
         reveal(toggle)
         let switchControl = toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
@@ -205,7 +214,7 @@ final class SettingsProgressUITests: XCTestCase {
     }
 
     func testNotionConsentCanBeCancelled() throws {
-        openSettings()
+        openMe()
         let notion = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Connect Notion")).firstMatch
         reveal(notion)
         try XCTSkipUnless(notion.label.contains("Not connected"), "Requires a disconnected test profile")
@@ -223,7 +232,7 @@ final class SettingsProgressUITests: XCTestCase {
     }
 
     func testExportCacheAndCancelClear() {
-        openSettings()
+        openMe()
         let data = app.buttons["Data Management"]
         reveal(data)
         data.tap()

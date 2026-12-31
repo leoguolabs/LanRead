@@ -10,6 +10,8 @@ import unicodedata
 from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Route
 
+from .journal import journal
+
 ROOT = Path(__file__).parent / "static/discover"
 DATA = ROOT / "data"
 NO_STORE = {"Cache-Control": "no-store"}
@@ -129,6 +131,7 @@ def download_guide(request):
 
 
 routes = [
+    Route("/api/v1/journal", journal),
     Route("/api/v1/books", list_books),
     Route("/api/v1/books/{work}", book_detail),
     Route("/api/v1/guides/{digest}", download_guide),

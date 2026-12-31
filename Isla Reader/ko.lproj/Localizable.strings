@@ -1,6 +1,7 @@
 "tab.library" = "서가";
-"tab.progress" = "진행";
-"tab.settings" = "설정";
+"tab.journal" = "저널";
+"tab.me" = "마이";
+"settings.general" = "일반 설정";
 "reading.settings.title" = "읽기 설정";
 "settings.data_and_sync" = "데이터 및 동기화";
 "settings.ai_privacy.section" = "AI 데이터 및 개인정보";
@@ -87,6 +88,7 @@
 "progress.goal_achievement" = "목표 달성";
 "progress.recent_reads" = "최근 읽기";
 "progress.title" = "읽기 통계";
+"progress.today.format" = "오늘 읽은 시간 %d분 · 목표 %d분";
 "progress.daily_goal.title" = "읽기 목표";
 "common.minutes" = "분";
 "progress.goal_achieved" = "목표 달성!";
@@ -488,7 +490,7 @@
 "ai.consent.launch.explicit_permission" = "보낼 권한이 있는 내용만 공유하세요. 개인 정보는 입력하지 마세요.";
 "ai.consent.launch.dont_show_again" = "이 메시지를 다시 표시하지 않기";
 "ai.consent.launch.privacy_policy_link" = "개인정보 처리방침 보기";
-"ai.consent.launch.manage_in_settings" = "이 권한은 나중에 설정 > AI 데이터 및 개인정보에서 변경할 수 있습니다.";
+"ai.consent.launch.manage_in_settings" = "이 권한은 나중에 마이 > AI 데이터 및 개인정보에서 확인하고 변경할 수 있습니다.";
 "ai.consent.launch.allow" = "AI 데이터 공유 허용";
 "ai.consent.launch.decline" = "허용 안 함";
 
@@ -566,8 +568,7 @@
 "notion.api.error.token_read_format" = "Notion 토큰을 읽지 못했습니다: %@";
 "notion.page.error.invalid_page_id" = "Notion 페이지 ID가 올바르지 않습니다.";
 "notion.page.error.missing_page_id" = "Notion 페이지 생성 실패: 응답에 페이지 ID가 없습니다.";
-"notion.sync.error.database_not_initialized" = "Notion 데이터베이스가 초기화되지 않았습니다. 먼저 설정에서 초기화해 주세요.";
-"settings.profile.section" = "프로필";
+"notion.sync.error.database_not_initialized" = "Notion 데이터베이스가 설정되지 않았습니다. 마이 > Notion 연결에서 설정을 완료해 주세요.";
 "settings.profile.title" = "프로필";
 "settings.profile.display_name" = "표시 이름";
 "settings.profile.display_name.placeholder" = "표시 이름 입력";
@@ -646,3 +647,178 @@
 "notion.auth.error.server_configuration" = "서버에 Notion 인증 설정이 없습니다.";
 "notion.auth.error.unreachable" = "Notion에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.";
 "notion.auth.error.authorization_failed" = "Notion 인증에 실패했습니다. 다시 시도해 주세요.";
+
+/* Journal */
+"journal.columns" = "칼럼";
+"journal.gallery" = "갤러리";
+"journal.search" = "검색";
+"journal.search.columns" = "저자, 칼럼, 글 검색";
+"journal.search.gallery" = "작품 또는 작가 검색";
+"journal.saved" = "저장됨";
+"journal.save" = "글 저장";
+"journal.unsave" = "저장 취소";
+"journal.showAll" = "모두 보기";
+"journal.follow" = "팔로우";
+"journal.following" = "팔로잉";
+"journal.unfollow" = "팔로우 취소";
+"journal.topic.history" = "역사";
+"journal.topic.humanities" = "인문";
+"journal.topic.art" = "예술";
+"journal.topic.science" = "과학";
+"journal.topic.technology" = "기술";
+"journal.topic.business" = "비즈니스";
+"journal.topic.culture" = "문화";
+"journal.topic.design" = "디자인";
+"journal.topic.psychology" = "심리학";
+"journal.topic.nature" = "자연";
+"journal.kind" = "출처";
+"journal.kind.newsletter" = "뉴스레터";
+"journal.kind.blog" = "블로그";
+"journal.filters" = "정렬 및 필터";
+"journal.order" = "칼럼 정렬";
+"journal.order.featured" = "에디터 추천";
+"journal.order.subscribers" = "구독자 많은 순";
+"journal.order.approval" = "긍정 평가순";
+"journal.order.latest" = "최신 글순";
+"journal.empty.saved" = "글 옆의 책갈피를 누르면 여기에 저장돼요.";
+"journal.empty.following" = "팔로우한 칼럼의 글이 여기에 표시돼요.";
+"journal.empty.results" = "일치하는 글이 없습니다";
+"journal.cached" = "새로 고칠 수 없어 이전 목록을 표시합니다.";
+"journal.unavailable" = "지금은 볼 수 있는 칼럼이 없습니다.";
+"journal.details" = "글 및 출처 보기";
+"journal.original" = "원문 읽기";
+"journal.readers" = "독자 %@명 이상";
+"journal.subscribers" = "구독자 %@명 이상";
+"journal.approval" = "긍정 평가 %@%% · 평가 %@개";
+"journal.evidence" = "출처 확인일 %@";
+"journal.license" = "콘텐츠 라이선스";
+"journal.report" = "링크 또는 저작권 문제 신고";
+"journal.about" = "저널 소개";
+"journal.about.selection" = "여러 분야의 필자를 선정했습니다. 인원은 매체가 공개한 구독자 또는 독자 수이며 구독자 수만 정렬에 사용합니다. 대부분의 매체는 비교 가능한 긍정 평가율을 공개하지 않습니다.";
+"journal.about.links" = "글은 원래 사이트에서 열리며 구독이 필요할 수 있습니다. 갤러리는 메트로폴리탄 미술관이 공개한 퍼블릭 도메인 작품을 소개합니다.";
+"journal.about.privacy" = "검색, 팔로우, 저장 정보는 이 기기에만 남습니다. 칼럼을 팔로우해도 이메일 구독이 시작되지 않습니다.";
+
+/* Journal gallery */
+"journal.gallery.topic.all" = "전체";
+"journal.gallery.topic.places" = "풍경";
+"journal.gallery.topic.people" = "인물";
+"journal.gallery.topic.nature" = "자연";
+"journal.gallery.topic.crafts" = "공예";
+"journal.gallery.topic.history" = "역사";
+"journal.gallery.topic.science" = "과학";
+"journal.gallery.unavailable" = "갤러리를 불러올 수 없습니다.";
+"journal.gallery.no_saves" = "작품의 책갈피를 누르면 여기에 저장됩니다.";
+"journal.gallery.no_results" = "조건에 맞는 작품이 없습니다.";
+"journal.gallery.clear_topic" = "모든 주제 보기";
+"journal.gallery.save" = "작품 저장";
+"journal.gallery.remove" = "작품 저장 해제";
+"journal.gallery.original" = "고해상도 원본 열기";
+"journal.gallery.source" = "메트로폴리탄 미술관";
+
+"journal.gallery.45434.title" = "가나가와 앞바다의 파도";
+"journal.gallery.45434.byline" = "가쓰시카 호쿠사이 · 1830~1832년경";
+"journal.gallery.45434.caption" = "오른쪽 배 위로 보이는 후지산의 눈 덮인 봉우리가 앞쪽의 하얀 물결과 닮았습니다.";
+
+"journal.gallery.436532.title" = "밀짚모자를 쓴 자화상";
+"journal.gallery.436532.byline" = "빈센트 반 고흐 · 1887년";
+"journal.gallery.436532.caption" = "모자챙을 따라 휘어진 짧은 붓질이 수염에 이르러 방향을 확 바꿉니다.";
+
+"journal.gallery.451263.title" = "물까마귀와 다른 새들";
+"journal.gallery.451263.byline" = "만수르 · 1610~1615년경";
+"journal.gallery.451263.caption" = "금빛 잎으로 둘러싸인 강가에 새 두 마리가 바위 위에 서 있고 물 밖으로 검은 꼬리가 보입니다.";
+
+"journal.gallery.435809.title" = "추수하는 사람들";
+"journal.gallery.435809.byline" = "피터르 브뤼헐 1세 · 1565년";
+"journal.gallery.435809.caption" = "밀밭에 난 길을 따라가면 낫을 든 사람들 너머로 나무 그늘에서 식사하는 이들이 보입니다.";
+
+"journal.gallery.193606.title" = "시계 장치가 달린 천구의";
+"journal.gallery.193606.byline" = "게르하르트 에모저 · 1579년";
+"journal.gallery.193606.caption" = "날개 달린 말이 밤하늘을 등에 이고 있습니다. 은빛 구 위에는 별자리들이 섬세하게 새겨져 있습니다.";
+
+"journal.gallery.436528.title" = "붓꽃";
+"journal.gallery.436528.byline" = "빈센트 반 고흐 · 1890년";
+"journal.gallery.436528.caption" = "화면 양 끝까지 뻗은 푸른 꽃들의 줄기가 좁은 꽃병 입구에 모입니다.";
+
+"journal.gallery.55433.title" = "오하시 다리에 쏟아지는 소나기";
+"journal.gallery.55433.byline" = "우타가와 히로시게 · 1857년";
+"journal.gallery.55433.caption" = "화면을 비스듬히 가로지르는 다리 위로 반대 방향에서 가느다란 빗줄기가 쏟아집니다.";
+
+"journal.gallery.544227.title" = "하마 윌리엄";
+"journal.gallery.544227.byline" = "고대 이집트 · 기원전 1961~1878년경";
+"journal.gallery.544227.caption" = "푸른 하마의 등을 가로지르는 짙은 수초 무늬가 강의 풍경을 떠올리게 합니다.";
+
+"journal.gallery.438817.title" = "무용 수업";
+"journal.gallery.438817.byline" = "에드가르 드가 · 1874년";
+"journal.gallery.438817.caption" = "한 무용수가 팔을 올리는 동안 앞쪽의 다른 무용수는 펼쳐진 악보 옆에서 고개를 숙입니다.";
+
+"journal.gallery.291531.title" = "해조류 청사진";
+"journal.gallery.291531.byline" = "애나 앳킨스 · 1853년경";
+"journal.gallery.291531.caption" = "푸른 종이에 남은 해조류의 옅은 윤곽에서 가느다란 줄기 끝은 종이에 스며들 듯 희미해집니다.";
+
+"journal.gallery.9402.title" = "파브릴 유리 화병";
+"journal.gallery.9402.byline" = "루이스 C. 티파니 디자인 · 1893~1896년";
+"journal.gallery.9402.caption" = "호박색 줄무늬가 잘록한 허리에서 모였다가 둥근 아랫부분을 따라 다시 퍼집니다.";
+
+"journal.gallery.437853.title" = "살루테 성당에서 바라본 베네치아";
+"journal.gallery.437853.byline" = "J. M. W. 터너 · 1835년경";
+"journal.gallery.437853.caption" = "양쪽 강변 건물이 빛 속에 희미해지는 사이 앞쪽에 짙은 색 곤돌라 한 척이 선명하게 보입니다.";
+
+"journal.gallery.36459.title" = "공작과 부용";
+"journal.gallery.36459.byline" = "변로 · 14세기 중반";
+"journal.gallery.36459.caption" = "암컷 공작은 한 발로 서 있고 부용꽃 위로는 작은 새 두 마리가 이미 날고 있습니다.";
+
+"journal.gallery.436105.title" = "소크라테스의 죽음";
+"journal.gallery.436105.byline" = "자크루이 다비드 · 1787년";
+"journal.gallery.436105.caption" = "한 손은 위를 가리키고 다른 손은 잔으로 향합니다. 손끝과 잔 사이에는 아직 작은 틈이 남아 있습니다.";
+
+"journal.gallery.451800.title" = "공작 무늬 접시";
+"journal.gallery.451800.byline" = "튀르키예 · 17세기 초";
+"journal.gallery.451800.caption" = "접시 가장자리의 작은 소용돌이가 공작 꼬리의 둥근 눈 무늬와 닮았습니다.";
+
+"journal.gallery.283070.title" = "파리의 대로";
+"journal.gallery.283070.byline" = "윌리엄 헨리 폭스 탤벗 · 1843년";
+"journal.gallery.283070.caption" = "위에서 내려다본 한산한 거리에 가게 차양과 작은 마차 한 대가 보입니다.";
+
+"journal.gallery.923639.title" = "아스트롤라베";
+"journal.gallery.923639.byline" = "레기오몬타누스 · 1462년";
+"journal.gallery.923639.caption" = "곧은 자가 수많은 호를 가로지르고 별자리 지도의 곡선을 따라 작은 글씨가 이어집니다.";
+
+"journal.gallery.435882.title" = "사과와 앵초";
+"journal.gallery.435882.byline" = "폴 세잔 · 1890년경";
+"journal.gallery.435882.caption" = "흰 천 주름 사이에 사과들이 놓이고 그 위로 청록색 벽이 넓게 펼쳐집니다.";
+
+"journal.gallery.37279.title" = "즐거운 저녁 연회";
+"journal.gallery.37279.byline" = "기타가와 우타마로 · 1805년경";
+"journal.gallery.37279.caption" = "화면 가운데로 긴 악기가 뻗어 있고 양옆의 사람들이 연주자를 향해 고개를 돌립니다.";
+
+"journal.gallery.444508.title" = "공작 무늬 긴목병";
+"journal.gallery.444508.byline" = "이란 · 17세기";
+"journal.gallery.444508.caption" = "짙푸른 유약 위의 나뭇잎을 따라가면 그 사이로 꼬리를 펼친 공작이 보입니다.";
+
+"journal.gallery.547802.title" = "덴두르 신전";
+"journal.gallery.547802.byline" = "누비아 · 서기 10년까지 완공";
+"journal.gallery.547802.caption" = "신전과 떨어져 서 있는 석문 사이로 햇빛이 들어와 좁은 돌바닥을 비춥니다.";
+
+"journal.gallery.285922.title" = "야생 회향";
+"journal.gallery.285922.byline" = "윌리엄 헨리 폭스 탤벗 · 1841~1842년";
+"journal.gallery.285922.caption" = "아래쪽의 흰 줄기를 따라가 보세요. 몇 번 갈라진 후에는 가느다란 흰 실처럼 얽혀 있습니다.";
+
+"journal.gallery.12127.title" = "마담 X";
+"journal.gallery.12127.byline" = "존 싱어 사전트 · 1883~1884년";
+"journal.gallery.12127.caption" = "얼굴은 화면 오른쪽을 향합니다. 반대편에서는 손끝만 살짝 탁자에 닿아 있습니다.";
+
+"journal.gallery.313241.title" = "마야의 그릇";
+"journal.gallery.313241.byline" = "마야 문화 · 6~9세기";
+"journal.gallery.313241.caption" = "작은 사각 무늬가 그릇 가장자리를 빙 두르고 아래쪽에서는 같은 모양이 계단처럼 꺾여 이어집니다.";
+
+"journal.gallery.42315.title" = "꽃과 새 무늬 접시";
+"journal.gallery.42315.byline" = "중국 · 1730~1750년경";
+"journal.gallery.42315.caption" = "가느다란 가지 끝에 초록 새가 앉았습니다. 흰 꽃 두 송이는 자기의 흰빛과 하나가 된 듯합니다.";
+
+/* Journal */
+"journal.popular" = "인기 글만 보기";
+"journal.popular.source" = "원문 사이트 인기 목록";
+
+/* Journal */
+"journal.topic.food" = "음식";
+"journal.survey" = "%1$@년 설문에서 %2$@%%가 10점 만점에 8점 이상을 줬어요";

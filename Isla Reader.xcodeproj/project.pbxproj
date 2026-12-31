@@ -12,6 +12,7 @@
 		FA2210013020011200000004 /* ReadAloudAssets in Resources */ = {isa = PBXBuildFile; fileRef = FA2210013020011200000005 /* ReadAloudAssets */; };
 		B5C272E12F7F7E8C00F7B830 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = B5C272E22F7F7E8C00F7B830 /* GoogleMobileAds */; };
 		D10200022FABC00000000001 /* ReadingReminderLiveActivityExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D10200012FABC00000000001 /* ReadingReminderLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A19F000B2FABC00000000001 /* JournalCatalog.json in Resources */ = {isa = PBXBuildFile; fileRef = A19F000C2FABC00000000001 /* JournalCatalog.json */; };
 		E31A000B2FABC00000000001 /* locales in Resources */ = {isa = PBXBuildFile; fileRef = E31A000C2FABC00000000001 /* locales */; };
 /* End PBXBuildFile section */
 
@@ -74,6 +75,7 @@
 		CACEA1012F1A000100000002 /* AISecrets.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = AISecrets.xcconfig.example; sourceTree = "<group>"; };
 		CACEA1032F1A000100000004 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		D10200012FABC00000000001 /* ReadingReminderLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ReadingReminderLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A19F000C2FABC00000000001 /* JournalCatalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = JournalCatalog.json; path = server/app/JournalCatalog.json; sourceTree = SOURCE_ROOT; };
 		E31A000C2FABC00000000001 /* locales */ = {isa = PBXFileReference; lastKnownFileType = folder; name = locales; path = server/app/static/discover/locales; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
@@ -178,6 +180,7 @@
 				CA285BB12E714BCF008BE112 /* Isla Reader */,
 				FA2210013020011200000002 /* NeuTTS.xcframework */,
 				FA2210013020011200000005 /* ReadAloudAssets */,
+				A19F000C2FABC00000000001 /* JournalCatalog.json */,
 				E31A000C2FABC00000000001 /* locales */,
 				CA285BC62E714BD2008BE112 /* Isla ReaderTests */,
 				CA285BD02E714BD2008BE112 /* Isla ReaderUITests */,
@@ -367,6 +370,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A19F000B2FABC00000000001 /* JournalCatalog.json in Resources */,
 				E31A000B2FABC00000000001 /* locales in Resources */,
 				FA2210013020011200000004 /* ReadAloudAssets in Resources */,
 			);

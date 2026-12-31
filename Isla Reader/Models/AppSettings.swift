@@ -289,12 +289,16 @@ class AppSettings: ObservableObject {
     static let defaultReadingReminderMinutesSinceMidnight =
         ReadingReminderConstants.defaultReminderHour * 60 + ReadingReminderConstants.defaultReminderMinute
 
+    static let journalLibraryKey = "journal.library"
     static let recommendationLayoutKey = "recommendations.layout"
+    static let journalGallerySavedKey = "journal.gallery.saved"
     static let persistedKeys = [
         "app_language",
         "translation_language",
         "app_theme",
         recommendationLayoutKey,
+        journalLibraryKey,
+        journalGallerySavedKey,
         "reading_font_size",
         "reading_font",
         "line_spacing",

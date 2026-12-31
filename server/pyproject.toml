@@ -16,7 +16,7 @@ dependencies = [
 packages = ["app", "app.routers"]
 
 [tool.setuptools.package-data]
-app = ["apple_roots/*.cer"]
+app = ["apple_roots/*.cer", "JournalCatalog.json"]
 
 [build-system]
 requires = ["setuptools>=61.0"]

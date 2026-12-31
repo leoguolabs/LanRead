@@ -1,6 +1,7 @@
 "tab.library" = "Library";
-"tab.progress" = "Progress";
-"tab.settings" = "Settings";
+"tab.journal" = "Journal";
+"tab.me" = "Me";
+"settings.general" = "General Settings";
 "reading.settings.title" = "Reading Settings";
 "settings.data_and_sync" = "Data & Sync";
 "settings.ai_privacy.section" = "AI Data & Privacy";
@@ -87,6 +88,7 @@
 "progress.goal_achievement" = "Goal Achievement";
 "progress.recent_reads" = "Recently Read";
 "progress.title" = "Progress";
+"progress.today.format" = "Today · %d of %d min";
 "progress.daily_goal.title" = "Reading Goal";
 "common.minutes" = "minutes";
 "progress.goal_achieved" = "Goal Achieved!";
@@ -262,7 +264,6 @@
 "settings.highlight_sort.by_modified_time" = "By Modified Time";
 "settings.highlight_sort.subtitle_format" = "Current: %@";
 "settings.highlight_sort.sync_note" = "New highlights and notes are added to Notion in this order.";
-"settings.profile.section" = "Profile";
 "settings.profile.title" = "Profile";
 "settings.profile.display_name" = "Display Name";
 "settings.profile.display_name.placeholder" = "Enter your display name";
@@ -501,7 +502,7 @@
 "ai.consent.launch.explicit_permission" = "Only share content you have permission to send. Avoid private information.";
 "ai.consent.launch.dont_show_again" = "Don't show this message again";
 "ai.consent.launch.privacy_policy_link" = "Review Privacy Policy";
-"ai.consent.launch.manage_in_settings" = "You can review and update this permission later in Settings > AI Data & Privacy.";
+"ai.consent.launch.manage_in_settings" = "You can review or change this permission in Me > AI Data & Privacy.";
 "ai.consent.launch.allow" = "Allow AI Data Sharing";
 "ai.consent.launch.decline" = "Don’t allow";
 
@@ -579,7 +580,7 @@
 "notion.api.error.token_read_format" = "Failed to read Notion token: %@";
 "notion.page.error.invalid_page_id" = "Invalid Notion page ID.";
 "notion.page.error.missing_page_id" = "Notion page creation failed: response missing page ID.";
-"notion.sync.error.database_not_initialized" = "Notion database is not initialized. Please initialize it in Settings first.";
+"notion.sync.error.database_not_initialized" = "The Notion database is not set up. Go to Me > Connect Notion to finish setup.";
 
 /* Recommended books and locally published reading guides */
 "recommendations.booklists" = "LanRead Booklists";
@@ -646,3 +647,178 @@
 "notion.auth.error.server_configuration" = "The server is missing Notion authorization settings.";
 "notion.auth.error.unreachable" = "Could not reach Notion. Please try again later.";
 "notion.auth.error.authorization_failed" = "Notion authorization failed. Please try again.";
+
+/* Journal */
+"journal.columns" = "Columns";
+"journal.gallery" = "Gallery";
+"journal.search" = "Search";
+"journal.search.columns" = "Author, column or article";
+"journal.search.gallery" = "Artwork or artist";
+"journal.saved" = "Saved";
+"journal.save" = "Save article";
+"journal.unsave" = "Remove from saved";
+"journal.showAll" = "Show all";
+"journal.follow" = "Follow";
+"journal.following" = "Following";
+"journal.unfollow" = "Unfollow";
+"journal.topic.history" = "History";
+"journal.topic.humanities" = "Humanities";
+"journal.topic.art" = "Art";
+"journal.topic.science" = "Science";
+"journal.topic.technology" = "Technology";
+"journal.topic.business" = "Business";
+"journal.topic.culture" = "Culture";
+"journal.topic.design" = "Design";
+"journal.topic.psychology" = "Psychology";
+"journal.topic.nature" = "Nature";
+"journal.kind" = "Source";
+"journal.kind.newsletter" = "Newsletter";
+"journal.kind.blog" = "Blog";
+"journal.filters" = "Sort and filter";
+"journal.order" = "Sort columns";
+"journal.order.featured" = "Editor’s picks";
+"journal.order.subscribers" = "Most subscribers";
+"journal.order.approval" = "Highest approval";
+"journal.order.latest" = "Newest articles";
+"journal.empty.saved" = "Save an article with the bookmark button.";
+"journal.empty.following" = "Follow a column to see its articles here.";
+"journal.empty.results" = "No matching articles";
+"journal.cached" = "Couldn’t refresh. Showing the last available selection.";
+"journal.unavailable" = "No columns available right now.";
+"journal.details" = "Show articles and sources";
+"journal.original" = "Read original";
+"journal.readers" = "%@+ readers";
+"journal.subscribers" = "%@+ subscribers";
+"journal.approval" = "%@%% positive · %@ ratings";
+"journal.evidence" = "Source checked %@";
+"journal.license" = "Content license";
+"journal.report" = "Report a link or rights issue";
+"journal.about" = "About Journal";
+"journal.about.selection" = "We choose writers across disciplines. Counts refer to a publication’s reported subscribers or readers. Only subscriber counts affect subscriber sorting. Most publishers don’t report comparable positive ratings.";
+"journal.about.links" = "Articles open on the original site, where access may require a subscription. The gallery features public domain works from The Metropolitan Museum of Art’s Open Access collection.";
+"journal.about.privacy" = "Searches, follows and bookmarks stay on this device. Following a column here won’t sign you up for email.";
+
+/* Journal gallery */
+"journal.gallery.topic.all" = "All";
+"journal.gallery.topic.places" = "Places";
+"journal.gallery.topic.people" = "People";
+"journal.gallery.topic.nature" = "Nature";
+"journal.gallery.topic.crafts" = "Craft";
+"journal.gallery.topic.history" = "History";
+"journal.gallery.topic.science" = "Science";
+"journal.gallery.unavailable" = "The gallery couldn’t be loaded.";
+"journal.gallery.no_saves" = "Tap the bookmark on a work to save it here.";
+"journal.gallery.no_results" = "No works match your search and filters.";
+"journal.gallery.clear_topic" = "Show all topics";
+"journal.gallery.save" = "Save artwork";
+"journal.gallery.remove" = "Remove saved artwork";
+"journal.gallery.original" = "Open full resolution";
+"journal.gallery.source" = "The Metropolitan Museum of Art";
+
+"journal.gallery.45434.title" = "The Great Wave";
+"journal.gallery.45434.byline" = "Katsushika Hokusai · c. 1830–32";
+"journal.gallery.45434.caption" = "Just above the boat on the right, the snowy peak of Mount Fuji echoes a much closer crest of foam.";
+
+"journal.gallery.436532.title" = "Self-Portrait with a Straw Hat";
+"journal.gallery.436532.byline" = "Vincent van Gogh · 1887";
+"journal.gallery.436532.caption" = "Short strokes curve along the hat brim, then turn sharply to trace the beard.";
+
+"journal.gallery.451263.title" = "Diving Dipper and Other Birds";
+"journal.gallery.451263.byline" = "Mansur · c. 1610–15";
+"journal.gallery.451263.caption" = "Gold leaves frame a riverbank. Two birds stand on rocks while a dark tail sticks up from the water.";
+
+"journal.gallery.435809.title" = "The Harvesters";
+"journal.gallery.435809.byline" = "Pieter Bruegel the Elder · 1565";
+"journal.gallery.435809.caption" = "Follow the path cut through the wheat. It leads from the workers to a meal in the shade.";
+
+"journal.gallery.193606.title" = "Clockwork Celestial Globe";
+"journal.gallery.193606.byline" = "Gerhard Emmoser · 1579";
+"journal.gallery.193606.caption" = "A winged horse carries the sky on its back. Fine engraved figures cover the silver sphere.";
+
+"journal.gallery.436528.title" = "Irises";
+"journal.gallery.436528.byline" = "Vincent van Gogh · 1890";
+"journal.gallery.436528.caption" = "The flowers spread almost to both edges. Only the narrow neck of the vase holds them together.";
+
+"journal.gallery.55433.title" = "Sudden Shower over Shin-Ōhashi Bridge";
+"journal.gallery.55433.byline" = "Utagawa Hiroshige · 1857";
+"journal.gallery.55433.caption" = "The bridge rises diagonally across the print. Thin lines of rain cut across it in the opposite direction.";
+
+"journal.gallery.544227.title" = "William the Hippo";
+"journal.gallery.544227.byline" = "Egypt · c. 1961–1878 BCE";
+"journal.gallery.544227.caption" = "Dark water plants stretch across the blue back of this small hippo, bringing the river with it.";
+
+"journal.gallery.438817.title" = "The Dance Class";
+"journal.gallery.438817.byline" = "Edgar Degas · 1874";
+"journal.gallery.438817.caption" = "One dancer raises her arm. In the foreground, another lowers her head beside an open score.";
+
+"journal.gallery.291531.title" = "Griffithsia multifida";
+"journal.gallery.291531.byline" = "Anna Atkins · c. 1853";
+"journal.gallery.291531.caption" = "A seaweed specimen left a pale silhouette on blue paper. Its finest branches almost disappear into the page.";
+
+"journal.gallery.9402.title" = "Favrile Glass Vase";
+"journal.gallery.9402.byline" = "Louis C. Tiffany · 1893–96";
+"journal.gallery.9402.caption" = "Amber streaks follow the glass as it narrows at the waist and opens into a round base.";
+
+"journal.gallery.437853.title" = "Venice from the Salute";
+"journal.gallery.437853.byline" = "J. M. W. Turner · c. 1835";
+"journal.gallery.437853.caption" = "The buildings on both banks fade into light. A single dark gondola holds the eye in the foreground.";
+
+"journal.gallery.36459.title" = "Peahen and Hibiscus";
+"journal.gallery.36459.byline" = "Bian Lu · mid-14th century";
+"journal.gallery.36459.caption" = "The peahen is balanced on one foot. Above the blossoms, two small birds are already in flight.";
+
+"journal.gallery.436105.title" = "The Death of Socrates";
+"journal.gallery.436105.byline" = "Jacques Louis David · 1787";
+"journal.gallery.436105.caption" = "One hand reaches for the cup while the other points upward. A sliver of space still separates his fingers from the rim.";
+
+"journal.gallery.451800.title" = "Peacock Dish";
+"journal.gallery.451800.byline" = "Türkiye · early 17th century";
+"journal.gallery.451800.caption" = "Small spirals around the rim pick up the round eyes in the peacock’s tail.";
+
+"journal.gallery.283070.title" = "The Boulevards at Paris";
+"journal.gallery.283070.byline" = "William Henry Fox Talbot · 1843";
+"journal.gallery.283070.caption" = "A shop awning and a small carriage stand out in the quiet street below the photographer.";
+
+"journal.gallery.923639.title" = "Astrolabe";
+"journal.gallery.923639.byline" = "Regiomontanus · 1462";
+"journal.gallery.923639.caption" = "A straight rule cuts across a web of arcs. Tiny letters follow the curves of this map of the sky.";
+
+"journal.gallery.435882.title" = "Apples and Primroses";
+"journal.gallery.435882.byline" = "Paul Cézanne · c. 1890";
+"journal.gallery.435882.caption" = "The apples rest in the folds of a white cloth. A blue-green wall fills the open space above them.";
+
+"journal.gallery.37279.title" = "A Merry Evening Party";
+"journal.gallery.37279.byline" = "Kitagawa Utamaro · c. 1805";
+"journal.gallery.37279.caption" = "A long instrument stretches across the middle of the print. The listeners turn toward the musicians.";
+
+"journal.gallery.444508.title" = "Peacock Bottle";
+"journal.gallery.444508.byline" = "Iran · 17th century";
+"journal.gallery.444508.caption" = "Trace the dark leaves across the deep blue glaze. A peacock with its tail spread is hiding among them.";
+
+"journal.gallery.547802.title" = "The Temple of Dendur";
+"journal.gallery.547802.byline" = "Nubia · by 10 CE";
+"journal.gallery.547802.caption" = "The gateway stands apart from the temple. Between them, daylight falls on a narrow strip of stone.";
+
+"journal.gallery.285922.title" = "Wild Fennel";
+"journal.gallery.285922.byline" = "William Henry Fox Talbot · 1841–42";
+"journal.gallery.285922.caption" = "Follow the pale stem from the lower edge. A few forks later it becomes a tangle of fine white threads.";
+
+"journal.gallery.12127.title" = "Madame X";
+"journal.gallery.12127.byline" = "John Singer Sargent · 1883–84";
+"journal.gallery.12127.caption" = "Her face turns to the right. On the opposite side, just the tips of her fingers rest on the table.";
+
+"journal.gallery.313241.title" = "Maya Vessel";
+"journal.gallery.313241.byline" = "Maya · 6th–9th century";
+"journal.gallery.313241.caption" = "A band of small rectangles runs around the rim. Farther down, the same shapes turn corners like steps.";
+
+"journal.gallery.42315.title" = "Dish with Bird and Flowers";
+"journal.gallery.42315.byline" = "China · c. 1730–50";
+"journal.gallery.42315.caption" = "A green bird perches high on a thin stem. Two white flowers almost disappear into the pale porcelain.";
+
+/* Journal */
+"journal.popular" = "Popular articles only";
+"journal.popular.source" = "On the publisher’s popular list";
+
+/* Journal */
+"journal.topic.food" = "Food";
+"journal.survey" = "%1$@ survey · %2$@%% gave it 8–10 out of 10";

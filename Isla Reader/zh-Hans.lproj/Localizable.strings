@@ -1,6 +1,7 @@
 "tab.library" = "书架";
-"tab.progress" = "进度";
-"tab.settings" = "设置";
+"tab.journal" = "精选";
+"tab.me" = "我的";
+"settings.general" = "通用设置";
 "reading.settings.title" = "阅读设置";
 "settings.data_and_sync" = "数据与同步";
 "settings.ai_privacy.section" = "AI 数据与隐私";
@@ -87,6 +88,7 @@
 "progress.goal_achievement" = "目标达成";
 "progress.recent_reads" = "最近阅读";
 "progress.title" = "阅读统计";
+"progress.today.format" = "今日已读 %d 分钟，目标 %d 分钟";
 "progress.daily_goal.title" = "阅读目标";
 "common.minutes" = "分钟";
 "progress.goal_achieved" = "目标达成!";
@@ -488,7 +490,7 @@
 "ai.consent.launch.explicit_permission" = "只分享你有权发送的内容，请勿输入敏感信息。";
 "ai.consent.launch.dont_show_again" = "不再提示";
 "ai.consent.launch.privacy_policy_link" = "查看隐私政策";
-"ai.consent.launch.manage_in_settings" = "你可以稍后在“设置 > AI 数据与隐私”中查看并修改该权限。";
+"ai.consent.launch.manage_in_settings" = "你可以稍后在“我的 > AI 数据与隐私”中查看并修改该权限。";
 "ai.consent.launch.allow" = "同意并继续";
 "ai.consent.launch.decline" = "不允许";
 
@@ -566,8 +568,7 @@
 "notion.api.error.token_read_format" = "Notion token 读取失败: %@";
 "notion.page.error.invalid_page_id" = "Notion 页面 ID 无效";
 "notion.page.error.missing_page_id" = "Notion 创建页面失败：响应中缺少页面 ID";
-"notion.sync.error.database_not_initialized" = "Notion 数据库未初始化，请先在设置中完成初始化";
-"settings.profile.section" = "个人资料";
+"notion.sync.error.database_not_initialized" = "Notion 数据库尚未初始化，请在“我的 > 连接 Notion”中完成设置。";
 "settings.profile.title" = "个人资料";
 "settings.profile.display_name" = "显示名称";
 "settings.profile.display_name.placeholder" = "输入你的显示名称";
@@ -646,3 +647,178 @@
 "notion.auth.error.server_configuration" = "服务器缺少 Notion 授权配置。";
 "notion.auth.error.unreachable" = "暂时无法连接 Notion，请稍后再试。";
 "notion.auth.error.authorization_failed" = "Notion 授权失败，请重试。";
+
+/* Journal */
+"journal.columns" = "专栏";
+"journal.gallery" = "图库";
+"journal.search" = "搜索";
+"journal.search.columns" = "搜索作者、专栏或文章";
+"journal.search.gallery" = "搜索作品或艺术家";
+"journal.saved" = "已收藏";
+"journal.save" = "收藏文章";
+"journal.unsave" = "取消收藏";
+"journal.showAll" = "查看全部";
+"journal.follow" = "关注";
+"journal.following" = "已关注";
+"journal.unfollow" = "取消关注";
+"journal.topic.history" = "历史";
+"journal.topic.humanities" = "人文";
+"journal.topic.art" = "艺术";
+"journal.topic.science" = "科学";
+"journal.topic.technology" = "科技";
+"journal.topic.business" = "商业";
+"journal.topic.culture" = "文化";
+"journal.topic.design" = "设计";
+"journal.topic.psychology" = "心理";
+"journal.topic.nature" = "自然";
+"journal.kind" = "来源类型";
+"journal.kind.newsletter" = "邮件通讯";
+"journal.kind.blog" = "博客";
+"journal.filters" = "排序与筛选";
+"journal.order" = "专栏排序";
+"journal.order.featured" = "编辑精选";
+"journal.order.subscribers" = "订阅量优先";
+"journal.order.approval" = "好评率优先";
+"journal.order.latest" = "最新文章";
+"journal.empty.saved" = "点文章旁的书签，就能在这里找到它。";
+"journal.empty.following" = "关注专栏后，就能在这里看到它的文章。";
+"journal.empty.results" = "没有符合条件的文章";
+"journal.cached" = "刷新失败，已显示上次的精选。";
+"journal.unavailable" = "暂时没有可用专栏。";
+"journal.details" = "查看文章和来源";
+"journal.original" = "阅读原文";
+"journal.readers" = "读者 %@+";
+"journal.subscribers" = "订阅者 %@+";
+"journal.approval" = "好评率 %@%% · %@ 条评价";
+"journal.evidence" = "来源核对于 %@";
+"journal.license" = "内容许可";
+"journal.report" = "反馈链接或版权问题";
+"journal.about" = "关于精选";
+"journal.about.selection" = "我们从不同领域挑选作者。人数指刊物公开的订阅量或读者规模，只有订阅量参与订阅排序。多数刊物没有公布可比较的好评率。";
+"journal.about.links" = "文章在原站打开，部分内容可能需要订阅。图库选自大都会艺术博物馆开放获取的公共领域馆藏。";
+"journal.about.privacy" = "搜索、关注和收藏都留在本机。关注专栏不会替你订阅邮件。";
+
+/* Journal gallery */
+"journal.gallery.topic.all" = "全部";
+"journal.gallery.topic.places" = "风景";
+"journal.gallery.topic.people" = "人物";
+"journal.gallery.topic.nature" = "自然";
+"journal.gallery.topic.crafts" = "工艺";
+"journal.gallery.topic.history" = "历史";
+"journal.gallery.topic.science" = "科学";
+"journal.gallery.unavailable" = "暂时无法载入图库。";
+"journal.gallery.no_saves" = "轻点作品上的书签，即可收藏到这里。";
+"journal.gallery.no_results" = "没有找到符合条件的作品。";
+"journal.gallery.clear_topic" = "查看全部主题";
+"journal.gallery.save" = "收藏作品";
+"journal.gallery.remove" = "取消收藏";
+"journal.gallery.original" = "打开高清原图";
+"journal.gallery.source" = "大都会艺术博物馆";
+
+"journal.gallery.45434.title" = "神奈川冲浪里";
+"journal.gallery.45434.byline" = "葛饰北斋 · 约 1830–1832 年";
+"journal.gallery.45434.caption" = "右侧的小船上方，远处富士山的雪顶和眼前的一朵浪花几乎同形。";
+
+"journal.gallery.436532.title" = "戴草帽的自画像";
+"journal.gallery.436532.byline" = "文森特·梵高 · 1887 年";
+"journal.gallery.436532.caption" = "细短的笔触沿着帽檐转弯，到了胡须处，方向突然变了。";
+
+"journal.gallery.451263.title" = "河乌与群鸟";
+"journal.gallery.451263.byline" = "曼苏尔 · 约 1610–1615 年";
+"journal.gallery.451263.caption" = "金色枝叶围住一段河岸。两只鸟立在石上，水里还露出一截深色的尾巴。";
+
+"journal.gallery.435809.title" = "收割者";
+"journal.gallery.435809.byline" = "老彼得·勃鲁盖尔 · 1565 年";
+"journal.gallery.435809.caption" = "顺着麦田里割出的小径看过去，一边有人挥镰，一边有人在树荫下吃饭。";
+
+"journal.gallery.193606.title" = "机械天球仪";
+"journal.gallery.193606.byline" = "格哈德·埃莫泽 · 1579 年";
+"journal.gallery.193606.caption" = "一匹飞马背负整片星空。放大银色球面，可以看到细密的星座刻纹。";
+
+"journal.gallery.436528.title" = "鸢尾花";
+"journal.gallery.436528.byline" = "文森特·梵高 · 1890 年";
+"journal.gallery.436528.caption" = "蓝色花朵几乎伸到画面两端，到了瓶口，花茎又紧紧拢在一起。";
+
+"journal.gallery.55433.title" = "大桥骤雨";
+"journal.gallery.55433.byline" = "歌川广重 · 1857 年";
+"journal.gallery.55433.caption" = "桥面斜斜向上，密密的雨丝从另一个方向切过来。";
+
+"journal.gallery.544227.title" = "河马威廉";
+"journal.gallery.544227.byline" = "古埃及 · 约公元前 1961–1878 年";
+"journal.gallery.544227.caption" = "小河马背上画着深色的水生植物，仿佛把河流也带在身上。";
+
+"journal.gallery.438817.title" = "舞蹈课";
+"journal.gallery.438817.byline" = "埃德加·德加 · 1874 年";
+"journal.gallery.438817.caption" = "有人抬起手臂练舞，前景的舞者却在摊开的乐谱旁低下了头。";
+
+"journal.gallery.291531.title" = "海藻蓝晒图";
+"journal.gallery.291531.byline" = "安娜·阿特金斯 · 约 1853 年";
+"journal.gallery.291531.caption" = "海藻在蓝色纸页上留下浅浅的剪影，最细的分枝几乎融进了纸里。";
+
+"journal.gallery.9402.title" = "法夫里尔玻璃花瓶";
+"journal.gallery.9402.byline" = "路易斯·蒂芙尼设计 · 1893–1896 年";
+"journal.gallery.9402.caption" = "琥珀色条纹在瓶腰处聚拢，又顺着圆鼓鼓的瓶身向下散开。";
+
+"journal.gallery.437853.title" = "从安康圣母教堂看威尼斯";
+"journal.gallery.437853.byline" = "约瑟夫·透纳 · 约 1835 年";
+"journal.gallery.437853.caption" = "两岸的建筑渐渐隐入亮光，近处一艘深色贡多拉却格外分明。";
+
+"journal.gallery.36459.title" = "孔雀芙蓉图";
+"journal.gallery.36459.byline" = "边鲁 · 14 世纪中期";
+"journal.gallery.36459.caption" = "孔雀单足站立，正要迈步。芙蓉花上方，两只小鸟已经飞了起来。";
+
+"journal.gallery.436105.title" = "苏格拉底之死";
+"journal.gallery.436105.byline" = "雅克-路易·大卫 · 1787 年";
+"journal.gallery.436105.caption" = "一只手朝上指，另一只手伸向杯子。指尖和杯沿之间，还留着一线空隙。";
+
+"journal.gallery.451800.title" = "孔雀纹盘";
+"journal.gallery.451800.byline" = "土耳其 · 17 世纪初";
+"journal.gallery.451800.caption" = "盘沿的一圈小漩涡，呼应着孔雀尾羽上的圆形眼斑。";
+
+"journal.gallery.283070.title" = "巴黎林荫大道";
+"journal.gallery.283070.byline" = "威廉·亨利·福克斯·塔尔博特 · 1843 年";
+"journal.gallery.283070.caption" = "从摄影师的高处望下去，安静的街道上，一顶店铺遮篷和一辆小马车清晰可见。";
+
+"journal.gallery.923639.title" = "星盘";
+"journal.gallery.923639.byline" = "雷吉奥蒙塔努斯 · 1462 年";
+"journal.gallery.923639.caption" = "一根直尺横过密密的弧线。放大这幅星图，能看到沿着曲线排列的小字。";
+
+"journal.gallery.435882.title" = "苹果与报春花";
+"journal.gallery.435882.byline" = "保罗·塞尚 · 约 1890 年";
+"journal.gallery.435882.caption" = "苹果嵌在白布的褶皱里，上方留出大块蓝绿色的墙面。";
+
+"journal.gallery.37279.title" = "欢宴图";
+"journal.gallery.37279.byline" = "喜多川歌麿 · 约 1805 年";
+"journal.gallery.37279.caption" = "长长的琴身横在画面中央，两旁的人纷纷转向乐手。";
+
+"journal.gallery.444508.title" = "孔雀纹长颈瓶";
+"journal.gallery.444508.byline" = "伊朗 · 17 世纪";
+"journal.gallery.444508.caption" = "沿着深蓝釉面上的枝叶细看，叶丛中藏着一只开屏的孔雀。";
+
+"journal.gallery.547802.title" = "丹铎神庙";
+"journal.gallery.547802.byline" = "努比亚 · 最迟于公元 10 年建成";
+"journal.gallery.547802.caption" = "石门与神庙之间留着一段距离，天光落在两者之间狭长的石面上。";
+
+"journal.gallery.285922.title" = "野茴香";
+"journal.gallery.285922.byline" = "威廉·亨利·福克斯·塔尔博特 · 1841–1842 年";
+"journal.gallery.285922.caption" = "从画面下沿顺着浅色的茎往上看，几次分叉之后，眼前已是一团细白的丝线。";
+
+"journal.gallery.12127.title" = "X 夫人";
+"journal.gallery.12127.byline" = "约翰·辛格·萨金特 · 1883–1884 年";
+"journal.gallery.12127.caption" = "她的脸转向画面右方。另一侧，只有几根手指的指尖轻轻抵着桌面。";
+
+"journal.gallery.313241.title" = "玛雅纹饰器皿";
+"journal.gallery.313241.byline" = "玛雅文化 · 6–9 世纪";
+"journal.gallery.313241.caption" = "一圈小方格沿着器口排开。再往下，相似的方格拐了几道弯，像一级级台阶。";
+
+"journal.gallery.42315.title" = "粉彩花鸟纹盘";
+"journal.gallery.42315.byline" = "中国 · 约 1730–1750 年";
+"journal.gallery.42315.caption" = "绿鸟停在细枝高处，枝头两朵白花几乎和瓷盘融为一体。";
+
+/* Journal */
+"journal.popular" = "只看原站热门文章";
+"journal.popular.source" = "查看原站热门榜";
+
+/* Journal */
+"journal.topic.food" = "饮食";
+"journal.survey" = "%1$@ 年调查中，%2$@%% 的受访者给出 8–10 分（满分 10 分）";

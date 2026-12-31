@@ -59,8 +59,14 @@ LanRead is an EPUB reader for iPhone and iPad, built with SwiftUI. Import books,
   - structure points, key sentences, keywords, guiding questions
   - jump from skimming directly into full reader location
 
+### Journal
+
+- Browse newsletters and blogs by topic, follow columns, save articles, and open the publisher's original page. Following a column never signs you up for email.
+- Sort the catalog by disclosed subscriber counts or filter for articles on publishers' popular lists. [Selection criteria and source records](docs/journal-sources.md) distinguish subscribers, readers, and survey results.
+- Explore [The Met's open-access works](docs/journal-gallery.md) offline in Gallery. Searches, follows, and bookmarks stay on the device.
+
 ### Progress, Reminder, and Live Activity
-- Reading progress dashboard (week/month/year)
+- Check today's reading goal in **Me**. Open **Progress** for weekly, monthly, and yearly stats.
 - Review up to three highlights a day. **Revisit tomorrow** prioritizes a highlight the next day. **Got it** sets it aside for at least a week. Review history stays on the device.
 - Reading time and goal achievement stats
 - Daily reading reminder notifications
@@ -217,9 +223,9 @@ See full server deployment/security details in [server/README.md](server/README.
 - Core reading data is stored locally on device (Core Data + local EPUB files).
 - AI calls and Notion sync require network.
 - Before any AI request is sent, LanRead asks for explicit consent and discloses the current third-party AI provider in-app.
-- AI permission and provider details are always available in `Settings > AI Data & Privacy`.
+- AI permission and provider details are always available in `Me > AI Data & Privacy`.
 - No account is required for local reading features.
-- You control export/import/reset from Settings.
+- Export, import, or reset your data in `Me > Data Management`.
 
 ## Feedback
 

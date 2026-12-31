@@ -56,8 +56,12 @@ LanRead ist eine SwiftUI-Lese-App mit Fokus auf EPUB, KI-gestütztem Verständni
   - Strukturpunkte, Schlüsselsätze, Keywords, Prüfungsfragen
   - Direkter Sprung vom Skimming in die entsprechende Leseposition
 
+### Journal
+- Unter **Columns** kannst du Newsletter und Blogs nach Thema durchsuchen, Kolumnen folgen und Artikel zum Lesen auf der Originalseite speichern.
+- Unter **Gallery** kannst du frei zugängliche Werke des Met offline ansehen. Suchanfragen, gefolgte Kolumnen und Lesezeichen bleiben auf deinem Gerät.
+
 ### Fortschritt, Erinnerung, Live Activity
-- Fortschritts-Dashboard (Woche/Monat/Jahr)
+- Unter `Me > Progress` findest du deine Lesestatistik für die aktuelle Woche, den Monat und das Jahr.
 - Statistiken zu Lesezeit und Zielerreichung
 - Tägliche Leseerinnerung per Notification
 - Live-Activity-Updates für den Tagesfortschritt (iOS 16.1+)
@@ -202,7 +206,7 @@ Details: [server/README.md](server/README.md)
 - Lesedaten werden standardmäßig lokal gespeichert (Core Data + lokale EPUB-Dateien).
 - KI- und Notion-Sync-Funktionen benötigen Netzwerk.
 - Für lokale Lesefunktionen ist kein Konto erforderlich.
-- Export/Import/Reset in den Einstellungen verfügbar.
+- Unter `Me > Data Management` kannst du deine Daten exportieren, importieren oder zurücksetzen.
 
 ## Verwandte Dokumente
 

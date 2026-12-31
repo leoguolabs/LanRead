@@ -103,7 +103,7 @@ LANG_SECTIONS = [
             <h2>8. Connect Notion for automatic sync</h2>
             <p>Turn reading output into a searchable long-term knowledge base.</p>
             <ol>
-              <li>Open <strong>Settings</strong>.</li>
+              <li>Open <strong>Me</strong>.</li>
               <li>Find the <strong>Notion</strong> entry.</li>
               <li>Authorize and choose a destination page/database.</li>
             </ol>
@@ -117,6 +117,7 @@ LANG_SECTIONS = [
               <li>Night reading: dark theme.</li>
               <li>Day reading: light theme.</li>
               <li>Adjust typography and spacing to reduce fatigue.</li>
+              <li>Open <strong>Me</strong> to check today’s reading goal. Tap <strong>Progress</strong> for weekly, monthly, and yearly stats.</li>
             </ul>
 
             <h2>10. Closing: build your reading knowledge base</h2>
@@ -224,7 +225,7 @@ LANG_SECTIONS = [
 
             <h2>8. Notion連携で自動同期</h2>
             <ol>
-              <li><strong>Settings</strong> を開く。</li>
+              <li><strong>マイページ</strong>を開く。</li>
               <li><strong>Notion</strong> 連携を選択。</li>
               <li>認証後、同期先ページ/DBを指定。</li>
             </ol>
@@ -235,6 +236,7 @@ LANG_SECTIONS = [
               <li>夜はダークテーマ。</li>
               <li>日中はライトテーマ。</li>
               <li>フォントや余白を調整して疲れを減らす。</li>
+              <li>「マイページ」で今日の目標を確認し、「読書統計」で週・月・年ごとの読書時間を見る。</li>
             </ul>
 
             <h2>10. まとめ: 読書成果を知識として残す</h2>
@@ -273,7 +275,7 @@ LANG_SECTIONS = [
             "6. 选中文字让 AI 解释与翻译",
             "7. Highlights & Notes（精美汇总与分享）",
             "8. 连接 Notion，自动同步高亮与笔记",
-            "9. 主题与外观：在设置中切换阅读主题",
+            "9. 在“我的”中调整阅读主题与外观",
             "10. 结束语：把阅读成果沉淀成你的知识库",
         ],
         "content": dedent(
@@ -346,19 +348,20 @@ LANG_SECTIONS = [
             <h2>8. 连接 Notion，自动同步高亮与笔记</h2>
             <p>如果你想把阅读成果长期沉淀，LanRead 提供 Notion 自动同步。</p>
             <ol>
-              <li>打开 <strong>Settings（设置）</strong>。</li>
-              <li>进入 <strong>Notion</strong> 相关入口。</li>
+              <li>打开<strong>我的</strong>。</li>
+              <li>点按<strong>连接 Notion</strong>。</li>
               <li>按引导完成授权。</li>
               <li>选择或创建用于存放读书笔记的页面/数据库。</li>
             </ol>
             <p>同步后你可以在 Notion 按关键词、标签和主题进行检索与复盘。</p>
 
-            <h2>9. 主题与外观：在设置中切换阅读主题</h2>
+            <h2>9. 在“我的”中调整阅读主题与外观</h2>
             <p>每个人的阅读习惯不同，你可以按场景调整主题与排版。</p>
             <ul>
               <li>夜间阅读：使用深色主题。</li>
               <li>白天阅读：使用浅色主题。</li>
               <li>按需调整字体和行距，降低阅读疲劳。</li>
+              <li>在“我的”查看今日阅读目标，点按“阅读统计”查看本周、本月或今年的阅读时长。</li>
             </ul>
 
             <h2>10. 结束语：把阅读成果沉淀成你的知识库</h2>
@@ -462,7 +465,7 @@ LANG_SECTIONS = [
 
             <h2>8. Notion 연결 및 자동 동기화</h2>
             <ol>
-              <li><strong>Settings</strong> 열기.</li>
+              <li><strong>마이</strong> 열기.</li>
               <li><strong>Notion</strong> 항목 선택.</li>
               <li>권한 승인 후 대상 페이지/DB 지정.</li>
             </ol>
@@ -473,6 +476,7 @@ LANG_SECTIONS = [
               <li>야간: 다크 테마.</li>
               <li>주간: 라이트 테마.</li>
               <li>글꼴/줄간격 조정으로 피로도 감소.</li>
+              <li>마이에서 오늘의 목표를 확인하고 읽기 통계에서 주간, 월간, 연간 독서 시간 확인하기.</li>
             </ul>
 
             <h2>10. 마무리: 읽기 결과를 지식으로 축적</h2>
@@ -571,7 +575,7 @@ LANG_SECTIONS = [
 
             <h2>8. Conectar Notion para sincronización automática</h2>
             <ol>
-              <li>Abre <strong>Settings</strong>.</li>
+              <li>Abre <strong>Me</strong>.</li>
               <li>Entra en <strong>Notion</strong>.</li>
               <li>Autoriza y selecciona la base de destino.</li>
             </ol>
@@ -680,7 +684,7 @@ LANG_SECTIONS = [
 
             <h2>8. Notion verbinden und automatisch synchronisieren</h2>
             <ol>
-              <li><strong>Settings</strong> öffnen.</li>
+              <li><strong>Me</strong> öffnen.</li>
               <li><strong>Notion</strong> auswählen.</li>
               <li>Autorisieren und Zielseite/DB festlegen.</li>
             </ol>
@@ -789,7 +793,7 @@ LANG_SECTIONS = [
 
             <h2>8. Connecter Notion et synchroniser automatiquement</h2>
             <ol>
-              <li>Ouvrir <strong>Settings</strong>.</li>
+              <li>Ouvrir <strong>Me</strong>.</li>
               <li>Entrer dans <strong>Notion</strong>.</li>
               <li>Autoriser puis choisir la destination.</li>
             </ol>
@@ -898,7 +902,7 @@ LANG_SECTIONS = [
 
             <h2>8. Collega Notion e sincronizza automaticamente</h2>
             <ol>
-              <li>Apri <strong>Settings</strong>.</li>
+              <li>Apri <strong>Me</strong>.</li>
               <li>Entra nella sezione <strong>Notion</strong>.</li>
               <li>Autorizza e scegli pagina/database di destinazione.</li>
             </ol>
@@ -962,12 +966,12 @@ LANG_SECTIONS = [
             <p class="quote">有些句子，第一次讀時只覺得好聽。隔了幾年再讀，才發現它說中了自己的心事。</p>
             <p>選取上面這段話，為它畫線，再寫下你想起的那本書。想日後直接翻回這一頁，也可以加個書籤。</p>
             <h2>翻譯、解釋與提問</h2>
-            <p>在「設定」裡把翻譯目標語言設為「繁體中文」。選取下一句英文，點選「AI 翻譯」。若想了解句子的意思，也可以請 AI 解釋。</p>
+            <p>在「我的」裡把翻譯目標語言設為「繁體中文」。選取下一句英文，點選「AI 翻譯」。若想了解句子的意思，也可以請 AI 解釋。</p>
             <p class="quote">A familiar sentence can feel different when we return to it years later.</p>
             <h2>同步到 Notion 或分享摘錄</h2>
-            <p>在「畫線與筆記」中選取一段摘錄，就能製作分享圖片。想把閱讀筆記整理到 Notion，請先在「設定」中連結帳號，授權並選擇要建立資料庫的頁面。</p>
+            <p>在「畫線與筆記」中選取一段摘錄，就能製作分享圖片。想把閱讀筆記整理到 Notion，請先在「我的」中連結帳號，授權並選擇要建立資料庫的頁面。</p>
             <h2>調整閱讀設定和每日目標</h2>
-            <p>試著調大字型、拉開行距，再切換深色或淺色外觀。接著設定每天想讀幾分鐘，到「進度」查看這一週的閱讀時間。</p>
+            <p>試著調大字型、拉開行距，再切換深色或淺色外觀。接著設定每天想讀幾分鐘，到「我的」點選「閱讀統計」，查看本週、本月或今年的閱讀時間。</p>
         """).strip(),
         "next_steps_title": "接下來可以試試",
         "next_steps": [

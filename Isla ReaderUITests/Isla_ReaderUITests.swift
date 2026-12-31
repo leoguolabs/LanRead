@@ -5,6 +5,7 @@
 //  Created by 郭亮 on 2025/9/10.
 //
 
+import UIKit
 import XCTest
 
 final class Isla_ReaderUITests: XCTestCase {
@@ -33,10 +34,12 @@ final class Isla_ReaderUITests: XCTestCase {
 
     @MainActor
     func testFirstReadingUnlocksAchievementBadge() throws {
+        XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .pad ? .landscapeLeft : .portrait
         let app = XCUIApplication()
         app.launchArguments += [
             "-AppleLanguages", "(zh-Hans)",
-            "-AppleLocale", "zh_CN"
+            "-AppleLocale", "zh_CN",
+            "-app_language", "zh-Hans"
         ]
         app.launch()
 
@@ -70,9 +73,13 @@ final class Isla_ReaderUITests: XCTestCase {
             declineConsent.tap()
         }
 
-        let progressTab = app.tabBars.buttons["进度"]
-        XCTAssertTrue(progressTab.waitForExistence(timeout: 5), "Progress tab should be available")
-        progressTab.tap()
+        let me = app.meTab
+        XCTAssertTrue(me.waitForExistence(timeout: 5))
+        me.tap()
+        let progress = app.buttons["me.progress"]
+        XCTAssertTrue(progress.waitForExistence(timeout: 5))
+        progress.tap()
+        XCTAssertTrue(app.navigationBars["阅读统计"].waitForExistence(timeout: 5))
 
         XCTAssertFalse(
             celebration.waitForExistence(timeout: 2),
@@ -80,7 +87,8 @@ final class Isla_ReaderUITests: XCTestCase {
         )
 
         let viewAll = app.buttons["achievement.view_all"]
-        XCTAssertTrue(viewAll.waitForExistence(timeout: 5), "Badge summary should be visible on Progress")
+        for _ in 0..<4 where !viewAll.isHittable { app.swipeUp() }
+        XCTAssertTrue(viewAll.isHittable, "Badge summary should be visible on Progress")
         viewAll.tap()
 
         let gallery = app.scrollViews["achievement.gallery"]
@@ -97,5 +105,19 @@ final class Isla_ReaderUITests: XCTestCase {
         measure(metrics: [XCTApplicationLaunchMetric()]) {
             XCUIApplication().launch()
         }
+    }
+}
+
+@MainActor
+extension XCUIApplication {
+    var mainNavigationButtons: XCUIElementQuery {
+        tabBars.firstMatch.exists ? tabBars.buttons : buttons
+    }
+
+    var meTab: XCUIElement {
+        mainNavigationButtons.matching(NSPredicate(
+            format: "identifier == %@ OR label IN %@",
+            "person.crop.circle", ["Me", "我的", "マイページ", "마이", "मैं"]
+        )).firstMatch
     }
 }

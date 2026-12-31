@@ -1,6 +1,7 @@
 "tab.library" = "本棚";
-"tab.progress" = "進捗";
-"tab.settings" = "設定";
+"tab.journal" = "ジャーナル";
+"tab.me" = "マイページ";
+"settings.general" = "一般設定";
 "reading.settings.title" = "読書設定";
 "settings.data_and_sync" = "データと同期";
 "settings.ai_privacy.section" = "AI データとプライバシー";
@@ -87,6 +88,7 @@
 "progress.goal_achievement" = "目標達成";
 "progress.recent_reads" = "最近の読書";
 "progress.title" = "読書統計";
+"progress.today.format" = "今日の読書 %d 分 · 目標 %d 分";
 "progress.daily_goal.title" = "読書目標";
 "common.minutes" = "分";
 "progress.goal_achieved" = "目標達成!";
@@ -488,7 +490,7 @@
 "ai.consent.launch.explicit_permission" = "送信する権利のある内容だけを共有し、個人情報は入力しないでください。";
 "ai.consent.launch.dont_show_again" = "今後このメッセージを表示しない";
 "ai.consent.launch.privacy_policy_link" = "プライバシーポリシーを確認";
-"ai.consent.launch.manage_in_settings" = "この許可は後で「設定 > AI データとプライバシー」から変更できます。";
+"ai.consent.launch.manage_in_settings" = "この許可は後で「マイページ > AI データとプライバシー」から確認・変更できます。";
 "ai.consent.launch.allow" = "AIデータ共有を許可";
 "ai.consent.launch.decline" = "許可しない";
 
@@ -566,8 +568,7 @@
 "notion.api.error.token_read_format" = "Notion トークンの読み取りに失敗しました: %@";
 "notion.page.error.invalid_page_id" = "Notion ページ ID が無効です。";
 "notion.page.error.missing_page_id" = "Notion ページの作成に失敗しました：応答にページ ID がありません。";
-"notion.sync.error.database_not_initialized" = "Notion データベースが未初期化です。先に設定で初期化してください。";
-"settings.profile.section" = "プロフィール";
+"notion.sync.error.database_not_initialized" = "Notion データベースが未設定です。「マイページ > Notion に接続」から設定してください。";
 "settings.profile.title" = "プロフィール";
 "settings.profile.display_name" = "表示名";
 "settings.profile.display_name.placeholder" = "表示名を入力";
@@ -646,3 +647,178 @@
 "notion.auth.error.server_configuration" = "サーバーに Notion 認証の設定がありません。";
 "notion.auth.error.unreachable" = "Notion に接続できません。しばらくしてからもう一度お試しください。";
 "notion.auth.error.authorization_failed" = "Notion の認証に失敗しました。もう一度お試しください。";
+
+/* Journal */
+"journal.columns" = "コラム";
+"journal.gallery" = "ギャラリー";
+"journal.search" = "検索";
+"journal.search.columns" = "著者、コラム、記事を検索";
+"journal.search.gallery" = "作品や作家を検索";
+"journal.saved" = "保存済み";
+"journal.save" = "記事を保存";
+"journal.unsave" = "保存を解除";
+"journal.showAll" = "すべて表示";
+"journal.follow" = "フォロー";
+"journal.following" = "フォロー中";
+"journal.unfollow" = "フォローを解除";
+"journal.topic.history" = "歴史";
+"journal.topic.humanities" = "人文";
+"journal.topic.art" = "アート";
+"journal.topic.science" = "科学";
+"journal.topic.technology" = "テクノロジー";
+"journal.topic.business" = "ビジネス";
+"journal.topic.culture" = "文化";
+"journal.topic.design" = "デザイン";
+"journal.topic.psychology" = "心理学";
+"journal.topic.nature" = "自然";
+"journal.kind" = "掲載元";
+"journal.kind.newsletter" = "ニュースレター";
+"journal.kind.blog" = "ブログ";
+"journal.filters" = "並べ替えと絞り込み";
+"journal.order" = "コラムの並べ替え";
+"journal.order.featured" = "編集部のおすすめ";
+"journal.order.subscribers" = "購読者数順";
+"journal.order.approval" = "高評価率順";
+"journal.order.latest" = "新着記事順";
+"journal.empty.saved" = "記事の横のしおりをタップすると、ここに保存されます。";
+"journal.empty.following" = "フォローしたコラムの記事がここに表示されます。";
+"journal.empty.results" = "該当する記事がありません";
+"journal.cached" = "更新できないため、前回の記事を表示しています。";
+"journal.unavailable" = "現在表示できるコラムはありません。";
+"journal.details" = "記事と出典を表示";
+"journal.original" = "原文を読む";
+"journal.readers" = "読者 %@ 以上";
+"journal.subscribers" = "購読者 %@ 以上";
+"journal.approval" = "高評価率 %@%%・%@ 件";
+"journal.evidence" = "出典確認日 %@";
+"journal.license" = "利用許諾";
+"journal.report" = "リンクや権利の問題を報告";
+"journal.about" = "ジャーナルについて";
+"journal.about.selection" = "各分野から書き手を選びました。人数は媒体公表の購読者数または読者数で、並べ替えには購読者数のみを使います。多くの媒体は比較可能な高評価率を公開していません。";
+"journal.about.links" = "記事は配信元で開きます。購読が必要な場合があります。ギャラリーではメトロポリタン美術館がオープンアクセスで公開するパブリックドメイン作品を紹介します。";
+"journal.about.privacy" = "検索、フォロー、保存はこの端末内で完結します。フォローしてもメールは届きません。";
+
+/* Journal gallery */
+"journal.gallery.topic.all" = "すべて";
+"journal.gallery.topic.places" = "風景";
+"journal.gallery.topic.people" = "人物";
+"journal.gallery.topic.nature" = "自然";
+"journal.gallery.topic.crafts" = "工芸";
+"journal.gallery.topic.history" = "歴史";
+"journal.gallery.topic.science" = "科学";
+"journal.gallery.unavailable" = "ギャラリーを読み込めませんでした。";
+"journal.gallery.no_saves" = "作品のしおりをタップすると、ここに保存されます。";
+"journal.gallery.no_results" = "条件に合う作品がありません。";
+"journal.gallery.clear_topic" = "すべてのテーマを表示";
+"journal.gallery.save" = "作品を保存";
+"journal.gallery.remove" = "作品の保存を解除";
+"journal.gallery.original" = "高解像度で開く";
+"journal.gallery.source" = "メトロポリタン美術館";
+
+"journal.gallery.45434.title" = "神奈川沖浪裏";
+"journal.gallery.45434.byline" = "葛飾北斎 · 1830〜32年頃";
+"journal.gallery.45434.caption" = "右の舟の上に見える富士の雪と、手前の波の白い頂がよく似ています。";
+
+"journal.gallery.436532.title" = "麦わら帽子の自画像";
+"journal.gallery.436532.byline" = "フィンセント・ファン・ゴッホ · 1887年";
+"journal.gallery.436532.caption" = "帽子のつばに沿って曲がる短い筆跡が、ひげの辺りで急に向きを変えます。";
+
+"journal.gallery.451263.title" = "カワガラスと鳥たち";
+"journal.gallery.451263.byline" = "マンスール · 1610〜15年頃";
+"journal.gallery.451263.caption" = "金の草花に囲まれた川辺。岩には二羽の鳥が立ち、水面から黒い尾がのぞいています。";
+
+"journal.gallery.435809.title" = "収穫する人々";
+"journal.gallery.435809.byline" = "ピーテル・ブリューゲル（父） · 1565年";
+"journal.gallery.435809.caption" = "麦畑の刈り跡をたどると、鎌を振るう人々から木陰の食事の輪へと目が移ります。";
+
+"journal.gallery.193606.title" = "機械式天球儀";
+"journal.gallery.193606.byline" = "ゲルハルト・エンモーザー · 1579年";
+"journal.gallery.193606.caption" = "翼のある馬が星空を背負っています。銀色の球面には星座の姿が細かく刻まれています。";
+
+"journal.gallery.436528.title" = "アイリス";
+"journal.gallery.436528.byline" = "フィンセント・ファン・ゴッホ · 1890年";
+"journal.gallery.436528.caption" = "画面の両端まで広がる青い花々の茎が、花瓶の口できゅっとまとまっています。";
+
+"journal.gallery.55433.title" = "大はしあたけの夕立";
+"journal.gallery.55433.byline" = "歌川広重 · 1857年";
+"journal.gallery.55433.caption" = "版画を斜めに横切る橋に、逆の方向から細い雨の線が重なります。";
+
+"journal.gallery.544227.title" = "カバのウィリアム";
+"journal.gallery.544227.byline" = "古代エジプト · 紀元前1961〜1878年頃";
+"journal.gallery.544227.caption" = "青いカバの背には水草が描かれ、川の景色をまとっているようです。";
+
+"journal.gallery.438817.title" = "ダンス教室";
+"journal.gallery.438817.byline" = "エドガー・ドガ · 1874年";
+"journal.gallery.438817.caption" = "一人が腕を上げる一方で、手前の踊り子は開いた楽譜のそばでうつむいています。";
+
+"journal.gallery.291531.title" = "海藻の青写真";
+"journal.gallery.291531.byline" = "アンナ・アトキンス · 1853年頃";
+"journal.gallery.291531.caption" = "青い紙に海藻の白い影が残り、細い枝先は紙に溶け込むようです。";
+
+"journal.gallery.9402.title" = "ファブリルガラスの花瓶";
+"journal.gallery.9402.byline" = "ルイス・C・ティファニー設計 · 1893〜96年";
+"journal.gallery.9402.caption" = "琥珀色の筋がくびれで寄り合い、丸みを帯びた下部で再び広がります。";
+
+"journal.gallery.437853.title" = "サルーテ聖堂から見たヴェネツィア";
+"journal.gallery.437853.byline" = "J・M・W・ターナー · 1835年頃";
+"journal.gallery.437853.caption" = "両岸の建物が光に溶けるなか、手前の黒いゴンドラがくっきりと目に留まります。";
+
+"journal.gallery.36459.title" = "孔雀芙蓉図";
+"journal.gallery.36459.byline" = "辺魯 · 14世紀半ば";
+"journal.gallery.36459.caption" = "雌のクジャクが片足で立ち、芙蓉の上では二羽の小鳥がすでに飛んでいます。";
+
+"journal.gallery.436105.title" = "ソクラテスの死";
+"journal.gallery.436105.byline" = "ジャック＝ルイ・ダヴィッド · 1787年";
+"journal.gallery.436105.caption" = "片手は天を指し、もう一方は杯へ。指先と杯の縁にはまだわずかな隙間があります。";
+
+"journal.gallery.451800.title" = "孔雀文の皿";
+"journal.gallery.451800.byline" = "トルコ · 17世紀初め";
+"journal.gallery.451800.caption" = "皿の縁の小さな渦巻きが、クジャクの尾の丸い目玉模様と響き合います。";
+
+"journal.gallery.283070.title" = "パリの大通り";
+"journal.gallery.283070.byline" = "ウィリアム・ヘンリー・フォックス・タルボット · 1843年";
+"journal.gallery.283070.caption" = "高い位置から見下ろした静かな通りに、店の日よけと小さな馬車が見えます。";
+
+"journal.gallery.923639.title" = "アストロラーベ";
+"journal.gallery.923639.byline" = "レギオモンタヌス · 1462年";
+"journal.gallery.923639.caption" = "直線の定規が無数の弧を横切り、星図の曲線に沿って小さな文字が並びます。";
+
+"journal.gallery.435882.title" = "リンゴとプリムラ";
+"journal.gallery.435882.byline" = "ポール・セザンヌ · 1890年頃";
+"journal.gallery.435882.caption" = "白い布のひだにリンゴが収まり、その上に青緑の壁が大きく広がります。";
+
+"journal.gallery.37279.title" = "宴のひととき";
+"journal.gallery.37279.byline" = "喜多川歌麿 · 1805年頃";
+"journal.gallery.37279.caption" = "画面の中央に長い琴が置かれ、両側の人たちが奏者に顔を向けています。";
+
+"journal.gallery.444508.title" = "孔雀文の長頸瓶";
+"journal.gallery.444508.byline" = "イラン · 17世紀";
+"journal.gallery.444508.caption" = "深い青の釉薬に浮かぶ葉をたどると、その中に尾を広げたクジャクが見えてきます。";
+
+"journal.gallery.547802.title" = "デンドゥール神殿";
+"journal.gallery.547802.byline" = "ヌビア · 紀元10年までに完成";
+"journal.gallery.547802.caption" = "石の門は神殿から少し離れ、その間の細長い石畳に自然光が差し込んでいます。";
+
+"journal.gallery.285922.title" = "野生のウイキョウ";
+"journal.gallery.285922.byline" = "ウィリアム・ヘンリー・フォックス・タルボット · 1841〜42年";
+"journal.gallery.285922.caption" = "下端の白い茎をたどると、何度か枝分かれした先で細い糸が絡み合うように見えます。";
+
+"journal.gallery.12127.title" = "マダムX";
+"journal.gallery.12127.byline" = "ジョン・シンガー・サージェント · 1883〜84年";
+"journal.gallery.12127.caption" = "顔は画面の右を向き、反対側では指先だけがそっとテーブルに触れています。";
+
+"journal.gallery.313241.title" = "マヤの容器";
+"journal.gallery.313241.byline" = "マヤ文化 · 6〜9世紀";
+"journal.gallery.313241.caption" = "小さな四角が口縁を一周し、その下では同じ形が階段のように折れ曲がります。";
+
+"journal.gallery.42315.title" = "花鳥文の皿";
+"journal.gallery.42315.byline" = "中国 · 1730〜50年頃";
+"journal.gallery.42315.caption" = "細い枝の先に緑の鳥がとまり、二輪の白い花は白磁の色に溶け込むようです。";
+
+/* Journal */
+"journal.popular" = "人気記事のみ";
+"journal.popular.source" = "掲載元の人気記事一覧";
+
+/* Journal */
+"journal.topic.food" = "食文化";
+"journal.survey" = "%1$@年の調査で%2$@%%が10点満点で8点以上と回答";

@@ -9,7 +9,7 @@ import SwiftUI
 import CoreData
 
 private enum MainTab: String, CaseIterable, Hashable {
-    case library, recommendations, progress, settings
+    case library, recommendations, journal, me
 
     var label: String { NSLocalizedString("tab." + rawValue, comment: "") }
 
@@ -17,8 +17,8 @@ private enum MainTab: String, CaseIterable, Hashable {
         switch self {
         case .library: return "books.vertical"
         case .recommendations: return "text.book.closed"
-        case .progress: return "chart.line.uptrend.xyaxis"
-        case .settings: return "gearshape"
+        case .journal: return "newspaper"
+        case .me: return "person.crop.circle"
         }
     }
 }
@@ -291,8 +291,8 @@ struct MainTabView: View {
         case .library: LibraryView()
         case .recommendations:
             RecommendationsView(link: $recommendationLink, openReader: openRecommendationReader)
-        case .progress: ReadingProgressView()
-        case .settings: SettingsView()
+        case .journal: JournalView()
+        case .me: SettingsView()
         }
     }
 

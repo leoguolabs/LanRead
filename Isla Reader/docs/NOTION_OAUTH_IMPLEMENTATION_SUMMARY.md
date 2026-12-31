@@ -18,7 +18,7 @@
    - App 启动时恢复 Keychain 会话并同步 UI 状态
 
 3. `Isla Reader/Views/SettingsView.swift`
-   - Settings 中 Data & Sync 的 Notion 入口
+   - “我的 > 数据与同步”中的 Notion 入口
    - 展示当前 Workspace 名称与 Icon
 
 4. `Isla Reader/Info.plist`

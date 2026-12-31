@@ -14,6 +14,9 @@ struct SettingsView: View {
     @StateObject private var aiConsentManager = AIConsentManager.shared
     @ObservedObject private var discussions = DiscussionPreferences.shared
     @EnvironmentObject private var notionSessionManager: NotionSessionManager
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var locale
+    @State private var minutesReadToday = 0
     @State private var showingAbout = false
     @State private var showingDataManagement = false
     @State private var showingNotionAuth = false
@@ -25,31 +28,9 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section(NSLocalizedString("settings.profile.section", comment: "")) {
-                    NavigationLink(destination: ProfileSettingsView()) {
-                        HStack(spacing: settingsRowIconSpacing) {
-                            SettingsProfileAvatarView(
-                                avatarData: appSettings.profileAvatarData,
-                                displayName: resolvedProfileDisplayName,
-                                size: 30
-                            )
+                profileSection
 
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(NSLocalizedString("settings.profile.title", comment: ""))
-                                    .foregroundColor(LanReadColors.ink)
-                                Text(resolvedProfileDisplayName)
-                                    .font(.caption)
-                                    .foregroundColor(LanReadColors.secondary)
-                                    .lineLimit(1)
-                            }
-                        }
-                    }
-                    .accessibilityIdentifier("settings.profile")
-                }
-                .listRowBackground(LanReadColors.surface)
-
-                // Language
-                Section(NSLocalizedString("settings.language", comment: "")) {
+                Section(NSLocalizedString("settings.general", comment: "")) {
                     HStack {
                         settingsRowLabel(
                             NSLocalizedString("settings.language", comment: ""),
@@ -290,14 +271,14 @@ struct SettingsView: View {
                 .listRowBackground(LanReadColors.surface)
             }
             .lanReadList()
-            .navigationTitle(NSLocalizedString("tab.settings", comment: ""))
+            .navigationTitle(NSLocalizedString("tab.me", comment: ""))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.large)
             #endif
             .sheet(isPresented: $showingAbout) {
                 AboutView()
             }
-            .sheet(isPresented: $showingDataManagement) {
+            .sheet(isPresented: $showingDataManagement, onDismiss: refreshReadingTime) {
                 DataManagementView()
             }
             .sheet(isPresented: $showingNotionAuth) {
@@ -311,6 +292,7 @@ struct SettingsView: View {
                 )
             }
             .onAppear {
+                refreshReadingTime()
                 loadAIProviderDisclosure()
                 Task {
                     let hasPermission = await ReadingReminderService.shared.refreshReminderIfNeeded(
@@ -330,6 +312,12 @@ struct SettingsView: View {
                         }
                     }
                 }
+            }
+            .onChange(of: scenePhase) { phase in
+                if phase == .active { refreshReadingTime() }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+                refreshReadingTime()
             }
             .onChange(of: appSettings.isReadingReminderEnabled) { isEnabled in
                 Task {
@@ -395,6 +383,73 @@ struct SettingsView: View {
                 }
             }
         }
+    }
+
+    private var profileSection: some View {
+        let goal = appSettings.dailyReadingGoal
+        let fraction = goal > 0 ? min(1, Double(minutesReadToday) / Double(goal)) : 0
+        let today = String(
+            format: NSLocalizedString("progress.today.format", comment: "Minutes read today and daily goal"),
+            locale: locale,
+            minutesReadToday, goal
+        )
+        return Section {
+            NavigationLink {
+                ProfileSettingsView()
+            } label: {
+                HStack(spacing: settingsRowIconSpacing) {
+                    SettingsProfileAvatarView(
+                        avatarData: appSettings.profileAvatarData,
+                        displayName: resolvedProfileDisplayName,
+                        size: 44
+                    )
+                    .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(resolvedProfileDisplayName)
+                            .font(.headline)
+                            .foregroundStyle(LanReadColors.ink)
+                            .lineLimit(2)
+                        Text("settings.profile.title")
+                            .font(.subheadline)
+                            .foregroundStyle(LanReadColors.secondary)
+                    }
+                }
+                .padding(.vertical, 6)
+            }
+            .accessibilityIdentifier("settings.profile")
+
+            NavigationLink {
+                ReadingProgressView()
+            } label: {
+                HStack(spacing: settingsRowIconSpacing) {
+                    Gauge(value: fraction) {
+                        Text("progress.daily_goal.title")
+                    } currentValueLabel: {
+                        Image(systemName: fraction == 1 ? "checkmark" : "chart.line.uptrend.xyaxis")
+                    }
+                    .gaugeStyle(.accessoryCircularCapacity)
+                    .tint(fraction == 1 ? LanReadColors.success : LanReadColors.accent)
+                    .scaleEffect(0.76)
+                    .frame(width: 44, height: 44)
+                    .accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("progress.title")
+                            .font(.headline)
+                            .foregroundStyle(LanReadColors.ink)
+                        Text(today)
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(LanReadColors.secondary)
+                    }
+                }
+                .padding(.vertical, 6)
+            }
+            .accessibilityIdentifier("me.progress")
+        }
+        .listRowBackground(LanReadColors.surface)
+    }
+
+    private func refreshReadingTime() {
+        minutesReadToday = ReadingDailyStatsStore.shared.todayReadingMinutes()
     }
 
     private var reminderTimeBinding: Binding<Date> {

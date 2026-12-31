@@ -11,7 +11,7 @@ This checklist and template align with App Store Review Guidelines 5.1.1(i) and 
   - which third-party AI provider receives the data (provider name + endpoint host),
   - explicit opt-in action before any request is sent.
 - If consent is not granted, AI requests are blocked.
-- Users can review and change consent in `Settings > AI Data & Privacy`.
+- Users can review and change consent in `Me > AI Data & Privacy`.
 - The consent sheet includes a direct Privacy Policy link.
 
 ## App Review Information (App Store Connect) Template
@@ -22,7 +22,7 @@ Use this in **App Store Connect > App Review Information > Notes**:
 For AI features, LanRead asks for explicit consent before any AI request is sent.
 
 How to verify quickly:
-1) Open app launch or Settings > AI Data & Privacy.
+1) Launch LanRead or go to Me > AI Data & Privacy > AI Data Permission.
 2) The consent screen shows data categories, purpose, and third-party recipient identity (provider name + endpoint host) before sharing.
 3) Decline blocks AI requests; Allow enables AI requests.
 
@@ -33,7 +33,7 @@ Data sent (only after user consent and user action):
 
 Third-party recipient disclosure:
 - Recipient identity is shown in-app before sharing: current third-party AI provider name + endpoint host.
-- The same disclosure is available in Settings > AI Data & Privacy.
+- The same disclosure is available in Me > AI Data & Privacy.
 - Privacy policy also describes AI recipient and handling scope.
 
 Data use and retention:
@@ -60,7 +60,7 @@ Thank you for the feedback. We have updated the app to comply with Guidelines 5.
 2) The consent screen clearly identifies the third-party AI recipient (provider name + endpoint host) before sharing.
 3) The screen explains data categories, purpose of processing, and explicit opt-in requirement.
 4) AI requests are blocked until permission is granted.
-5) Users can review and change AI data permission anytime in Settings > AI Data & Privacy.
+5) Users can review and change AI data permission anytime in Me > AI Data & Privacy.
 6) Our privacy policy now explicitly describes:
    - what AI-related data is sent,
    - how the data is used,

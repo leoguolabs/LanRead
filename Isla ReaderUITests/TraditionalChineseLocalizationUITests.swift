@@ -25,34 +25,36 @@ final class TraditionalChineseLocalizationUITests: XCTestCase {
         // Keep app_language out of the launch arguments so the second launch reads the saved choice.
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         launch()
-        openSettings()
+        tap(app.meTab)
         choose("English", in: languagePicker)
-        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Me"].waitForExistence(timeout: 5))
 
         choose("繁體中文", in: languagePicker)
-        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 5))
-        XCTAssertTrue(navigationButtons["書架"].waitForExistence(timeout: 5))
-        XCTAssertTrue(navigationButtons["推薦"].exists)
+        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["書架"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["推薦"].exists)
+        XCTAssertTrue(app.mainNavigationButtons["精選"].exists)
         choose("繁體中文", in: translationPicker)
         capture("Traditional Chinese settings")
 
         app.terminate()
         launch()
-        XCTAssertTrue(navigationButtons["書架"].waitForExistence(timeout: 8))
-        openSettings()
-        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["書架"].waitForExistence(timeout: 8))
+        tap(app.meTab)
+        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons[translationPicker].label.contains("繁體中文"))
 
         choose("简体中文", in: languagePicker)
-        XCTAssertTrue(app.navigationBars["设置"].waitForExistence(timeout: 5))
-        XCTAssertTrue(navigationButtons["书架"].waitForExistence(timeout: 5))
-        XCTAssertTrue(navigationButtons["推荐"].exists)
+        XCTAssertTrue(app.navigationBars["我的"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["书架"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["推荐"].exists)
+        XCTAssertTrue(app.mainNavigationButtons["精选"].exists)
         XCTAssertTrue(app.buttons[translationPicker].label.contains("繁體中文"))
         capture("Simplified interface with Traditional translation")
 
         choose("跟随系统", in: translationPicker)
         choose("跟随系统", in: languagePicker)
-        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Me"].waitForExistence(timeout: 5))
     }
 
     func testSystemTraditionalChineseReadsBundledGuide() {
@@ -61,7 +63,7 @@ final class TraditionalChineseLocalizationUITests: XCTestCase {
             "-app_language", "system", "-bundled_sample_book_seeded_v1", "NO"
         ]
         launch()
-        XCTAssertTrue(navigationButtons["書架"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.mainNavigationButtons["書架"].waitForExistence(timeout: 8))
         tap(app.buttons["library.import"])
         XCTAssertTrue(app.staticTexts["從「檔案」或其他 App 匯入 EPUB 電子書。"].waitForExistence(timeout: 5))
         tap(app.buttons["取消"])
@@ -92,10 +94,6 @@ final class TraditionalChineseLocalizationUITests: XCTestCase {
         capture("Traditional Chinese sample chapter")
     }
 
-    private var navigationButtons: XCUIElementQuery {
-        app.tabBars.firstMatch.exists ? app.tabBars.buttons : app.buttons
-    }
-
     private func capture(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
@@ -111,14 +109,6 @@ final class TraditionalChineseLocalizationUITests: XCTestCase {
             format: "label IN %@", ["Later", "稍后", "稍後", "あとで", "나중에", "बाद में"]
         )).firstMatch
         if later.exists { later.tap() }
-    }
-
-    private func openSettings() {
-        let settings = navigationButtons.matching(NSPredicate(
-            format: "identifier == %@ OR label IN %@",
-            "gearshape", ["Settings", "设置", "設定", "설정", "सेटिंग्स"]
-        )).firstMatch
-        tap(settings)
     }
 
     private func choose(_ language: String, in pickerID: String) {

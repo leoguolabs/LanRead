@@ -91,128 +91,126 @@ struct ReadingProgressView: View {
         let progressSum = entries.reduce(0.0) { $0 + $1.progress.progressPercentage }
         let averageProgress = entries.isEmpty ? 0 : progressSum / Double(entries.count)
 
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 24) {
-                    let reviewable = highlights.filter {
-                        !$0.isDeleted && !$0.book.isDeleted && $0.book.libraryItem != nil
-                            && !GuideRestrictions.isHidden($0.book) && !$0.selectedText.isEmpty
-                    }
-                    if !reviewable.isEmpty {
-                        DailyHighlightCard(highlights: reviewable)
-                            .padding(.horizontal)
-                    }
+        ScrollView {
+            VStack(spacing: 24) {
+                let reviewable = highlights.filter {
+                    !$0.isDeleted && !$0.book.isDeleted && $0.book.libraryItem != nil
+                        && !GuideRestrictions.isHidden($0.book) && !$0.selectedText.isEmpty
+                }
+                if !reviewable.isEmpty {
+                    DailyHighlightCard(highlights: reviewable)
+                        .padding(.horizontal)
+                }
 
-                    // Time Range Picker
-                    Picker(NSLocalizedString("progress.time_range", comment: ""), selection: $selectedTimeRange) {
-                        ForEach(TimeRange.allCases, id: \.rawValue) { range in
-                            Text(range.displayNameKey).tag(range)
+                // Time Range Picker
+                Picker(NSLocalizedString("progress.time_range", comment: ""), selection: $selectedTimeRange) {
+                    ForEach(TimeRange.allCases, id: \.rawValue) { range in
+                        Text(range.displayNameKey).tag(range)
+                    }
+                }
+                .pickerStyle(SegmentedPickerStyle())
+                .padding(.horizontal)
+
+                // Statistics Cards
+                LazyVGrid(columns: [
+                    GridItem(.flexible()),
+                    GridItem(.flexible())
+                ], spacing: 16) {
+                    StatCard(
+                        title: "progress.detailed_reading_time",
+                        value: ReadingProgress.formattedDuration(detailedSeconds, language: appSettings.language),
+                        icon: "clock"
+                    )
+
+                    StatCard(
+                        title: "progress.skimming_reading_time",
+                        value: ReadingProgress.formattedDuration(skimmingSeconds, language: appSettings.language),
+                        icon: "bolt.horizontal.circle"
+                    )
+
+                    StatCard(
+                        title: "progress.average_progress",
+                        value: String(format: "%.1f%%", averageProgress * 100),
+                        icon: "chart.line.uptrend.xyaxis"
+                    )
+
+                    StatCard(
+                        title: "progress.books_read",
+                        value: "\(entries.count)",
+                        icon: "books.vertical"
+                    )
+
+                    StatCard(
+                        title: "progress.completed_books",
+                        value: "\(entries.filter(isCompleted).count)",
+                        icon: "checkmark.seal"
+                    )
+
+                    StatCard(
+                        title: "progress.goal_achievement",
+                        value: goalAchievementText(totalMinutes: totalMinutes),
+                        icon: "target"
+                    )
+                }
+                .padding(.horizontal)
+
+                // Reading Goal Section
+                ReadingGoalCard(
+                    dailyGoal: appSettings.dailyReadingGoal,
+                    currentProgress: totalMinutes,
+                    timeRange: selectedTimeRange
+                )
+                .padding(.horizontal)
+
+                AchievementSummarySection(
+                    metrics: achievementMetrics,
+                    store: achievementStore
+                )
+                .padding(.horizontal)
+
+                // Recent Reading Activity
+                if !readableEntries.isEmpty {
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack {
+                            Text(NSLocalizedString("progress.recent_reads", comment: ""))
+                                .font(.headline)
+                                .fontWeight(.semibold)
+                            Spacer()
+                        }
+                        .padding(.horizontal)
+
+                        ForEach(readableEntries.prefix(5)) { entry in
+                            RecentReadingCard(
+                                progress: entry.progress,
+                                book: entry.book,
+                                onContinueReading: {
+                                    continueReading(entry.book)
+                                }
+                            )
+                                .padding(.horizontal)
                         }
                     }
-                    .pickerStyle(SegmentedPickerStyle())
-                    .padding(.horizontal)
-                    
-                    // Statistics Cards
-                    LazyVGrid(columns: [
-                        GridItem(.flexible()),
-                        GridItem(.flexible())
-                    ], spacing: 16) {
-                        StatCard(
-                            title: "progress.detailed_reading_time",
-                            value: ReadingProgress.formattedDuration(detailedSeconds, language: appSettings.language),
-                            icon: "clock"
-                        )
-
-                        StatCard(
-                            title: "progress.skimming_reading_time",
-                            value: ReadingProgress.formattedDuration(skimmingSeconds, language: appSettings.language),
-                            icon: "bolt.horizontal.circle"
-                        )
-                        
-                        StatCard(
-                            title: "progress.average_progress",
-                            value: String(format: "%.1f%%", averageProgress * 100),
-                            icon: "chart.line.uptrend.xyaxis"
-                        )
-                        
-                        StatCard(
-                            title: "progress.books_read",
-                            value: "\(entries.count)",
-                            icon: "books.vertical"
-                        )
-
-                        StatCard(
-                            title: "progress.completed_books",
-                            value: "\(entries.filter(isCompleted).count)",
-                            icon: "checkmark.seal"
-                        )
-                        
-                        StatCard(
-                            title: "progress.goal_achievement",
-                            value: goalAchievementText(totalMinutes: totalMinutes),
-                            icon: "target"
-                        )
-                    }
-                    .padding(.horizontal)
-                    
-                    // Reading Goal Section
-                    ReadingGoalCard(
-                        dailyGoal: appSettings.dailyReadingGoal,
-                        currentProgress: totalMinutes,
-                        timeRange: selectedTimeRange
-                    )
-                    .padding(.horizontal)
-
-                    AchievementSummarySection(
-                        metrics: achievementMetrics,
-                        store: achievementStore
-                    )
-                    .padding(.horizontal)
-                    
-                    // Recent Reading Activity
-                    if !readableEntries.isEmpty {
-                        VStack(alignment: .leading, spacing: 16) {
-                            HStack {
-                                Text(NSLocalizedString("progress.recent_reads", comment: ""))
-                                    .font(.headline)
-                                    .fontWeight(.semibold)
-                                Spacer()
-                            }
-                            .padding(.horizontal)
-                            
-                            ForEach(readableEntries.prefix(5)) { entry in
-                                RecentReadingCard(
-                                    progress: entry.progress,
-                                    book: entry.book,
-                                    onContinueReading: {
-                                        continueReading(entry.book)
-                                    }
-                                )
-                                    .padding(.horizontal)
-                            }
-                        }
-                    }
-                    
-                    Spacer(minLength: 100)
                 }
-                .padding(.vertical)
+
+                Spacer(minLength: 100)
             }
-            .lanReadPage()
-            .navigationTitle(NSLocalizedString("progress.title", comment: ""))
-            #if os(iOS)
-            .navigationBarTitleDisplayMode(.large)
-            #endif
-            .fullScreenCover(item: $readerLaunchTarget) { target in
-                NavigationStack {
-                    ReaderView(book: target.book, initialLocation: target.location)
-                        .navigationBarHidden(true)
-                }
-                .environment(\.managedObjectContext, viewContext)
+            .padding(.vertical)
+        }
+        .lanReadPage()
+        .navigationTitle(NSLocalizedString("progress.title", comment: ""))
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+        .fullScreenCover(item: $readerLaunchTarget) { target in
+            NavigationStack {
+                ReaderView(book: target.book, initialLocation: target.location)
+                    .navigationBarHidden(true)
             }
-            .onAppear {
-                cleanupInvalidReadingProgresses()
-                migrateLegacyReadingTimeBucketsIfNeeded()
-            }
+            .environment(\.managedObjectContext, viewContext)
+        }
+        .onAppear {
+            cleanupInvalidReadingProgresses()
+            migrateLegacyReadingTimeBucketsIfNeeded()
         }
     }
     
@@ -496,6 +494,8 @@ struct RecentReadingCard: View {
 }
 
 #Preview {
-    ReadingProgressView()
-        .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
+    NavigationStack {
+        ReadingProgressView()
+    }
+    .environment(\.managedObjectContext, PersistenceController.preview.container.viewContext)
 }

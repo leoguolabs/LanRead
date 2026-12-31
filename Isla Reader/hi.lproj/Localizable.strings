@@ -1,6 +1,7 @@
 "tab.library" = "लाइब्रेरी";
-"tab.progress" = "प्रगति";
-"tab.settings" = "सेटिंग्स";
+"tab.journal" = "जर्नल";
+"tab.me" = "मैं";
+"settings.general" = "सामान्य सेटिंग्स";
 "reading.settings.title" = "पढ़ने की सेटिंग्स";
 "settings.data_and_sync" = "डेटा और सिंक";
 "settings.ai_privacy.section" = "AI डेटा और गोपनीयता";
@@ -87,6 +88,7 @@
 "progress.goal_achievement" = "लक्ष्य प्राप्ति";
 "progress.recent_reads" = "हाल ही में पढ़ें";
 "progress.title" = "प्रगति";
+"progress.today.format" = "आज %d मिनट पढ़े · लक्ष्य %d मिनट";
 "progress.daily_goal.title" = "पढ़ने का लक्ष्य";
 "common.minutes" = "मिनट";
 "progress.goal_achieved" = "लक्ष्य हासिल किया गया";
@@ -262,7 +264,6 @@
 "settings.highlight_sort.by_modified_time" = "संशोधित समय के अनुसार";
 "settings.highlight_sort.subtitle_format" = "वर्तमान:%@";
 "settings.highlight_sort.sync_note" = "Notion में नए हाइलाइट और नोट इसी क्रम में जोड़े जाते हैं।";
-"settings.profile.section" = "प्रोफ़ाइल";
 "settings.profile.title" = "प्रोफ़ाइल";
 "settings.profile.display_name" = "प्रदर्शन नाम";
 "settings.profile.display_name.placeholder" = "अपना प्रदर्शन नाम दर्ज करें";
@@ -501,7 +502,7 @@
 "ai.consent.launch.explicit_permission" = "केवल वही सामग्री साझा करें जिसे भेजने की अनुमति है। निजी जानकारी न दें।";
 "ai.consent.launch.dont_show_again" = "यह संदेश फिर न दिखाएँ";
 "ai.consent.launch.privacy_policy_link" = "गोपनीयता नीति देखें";
-"ai.consent.launch.manage_in_settings" = "यह अनुमति बाद में सेटिंग्स > AI डेटा और गोपनीयता में देख या बदल सकते हैं।";
+"ai.consent.launch.manage_in_settings" = "आप बाद में “मैं > AI डेटा और गोपनीयता” में यह अनुमति देख या बदल सकते हैं।";
 "ai.consent.launch.allow" = "AI डेटा साझा करने दें";
 "ai.consent.launch.decline" = "अनुमति न दें";
 
@@ -579,7 +580,7 @@
 "notion.api.error.token_read_format" = "Notion टोकन पढ़ा नहीं जा सका:%@";
 "notion.page.error.invalid_page_id" = "अमान्य Notion पृष्ठ आईडी।";
 "notion.page.error.missing_page_id" = "Notion पृष्ठ निर्माण विफल: प्रतिक्रिया गायब पृष्ठ आईडी।";
-"notion.sync.error.database_not_initialized" = "Notion डेटाबेस आरंभ नहीं किया गया है। कृपया इसे पहले सेटिंग्स में आरंभ करें।";
+"notion.sync.error.database_not_initialized" = "Notion डेटाबेस तैयार नहीं है। “मैं > Notion जोड़ें” में सेटअप पूरा करें।";
 
 /* Recommended books and locally published reading guides */
 "recommendations.booklists" = "LanRead पुस्तक सूची";
@@ -646,3 +647,178 @@
 "notion.auth.error.server_configuration" = "सर्वर पर Notion की अनुमति से जुड़ी सेटिंग उपलब्ध नहीं हैं।";
 "notion.auth.error.unreachable" = "अभी Notion से कनेक्ट नहीं हो सका। कृपया बाद में फिर से कोशिश करें।";
 "notion.auth.error.authorization_failed" = "Notion से अनुमति नहीं मिली। कृपया फिर से कोशिश करें।";
+
+/* Journal */
+"journal.columns" = "कॉलम";
+"journal.gallery" = "गैलरी";
+"journal.search" = "खोजें";
+"journal.search.columns" = "लेखक, कॉलम या लेख खोजें";
+"journal.search.gallery" = "कलाकृति या कलाकार खोजें";
+"journal.saved" = "सहेजे गए";
+"journal.save" = "लेख सहेजें";
+"journal.unsave" = "सहेजे गए से हटाएँ";
+"journal.showAll" = "सभी दिखाएँ";
+"journal.follow" = "फ़ॉलो करें";
+"journal.following" = "फ़ॉलो किए गए";
+"journal.unfollow" = "फ़ॉलो करना बंद करें";
+"journal.topic.history" = "इतिहास";
+"journal.topic.humanities" = "मानविकी";
+"journal.topic.art" = "कला";
+"journal.topic.science" = "विज्ञान";
+"journal.topic.technology" = "तकनीक";
+"journal.topic.business" = "व्यवसाय";
+"journal.topic.culture" = "संस्कृति";
+"journal.topic.design" = "डिज़ाइन";
+"journal.topic.psychology" = "मनोविज्ञान";
+"journal.topic.nature" = "प्रकृति";
+"journal.kind" = "स्रोत";
+"journal.kind.newsletter" = "न्यूज़लेटर";
+"journal.kind.blog" = "ब्लॉग";
+"journal.filters" = "क्रम और फ़िल्टर";
+"journal.order" = "कॉलम का क्रम";
+"journal.order.featured" = "संपादक की पसंद";
+"journal.order.subscribers" = "सबसे ज़्यादा सदस्य";
+"journal.order.approval" = "सबसे ज़्यादा सकारात्मक रेटिंग";
+"journal.order.latest" = "नए लेख पहले";
+"journal.empty.saved" = "लेख को यहाँ सहेजने के लिए बुकमार्क पर टैप करें।";
+"journal.empty.following" = "फ़ॉलो किए गए कॉलम के लेख यहाँ दिखेंगे।";
+"journal.empty.results" = "कोई मेल खाता लेख नहीं मिला";
+"journal.cached" = "रीफ़्रेश नहीं हो सका। पिछला चयन दिख रहा है।";
+"journal.unavailable" = "अभी कोई कॉलम उपलब्ध नहीं है।";
+"journal.details" = "लेख और स्रोत देखें";
+"journal.original" = "मूल लेख पढ़ें";
+"journal.readers" = "%@+ पाठक";
+"journal.subscribers" = "%@+ सदस्य";
+"journal.approval" = "%@%% सकारात्मक · %@ रेटिंग";
+"journal.evidence" = "स्रोत की जाँच %@";
+"journal.license" = "सामग्री का लाइसेंस";
+"journal.report" = "लिंक या अधिकार की समस्या बताएँ";
+"journal.about" = "जर्नल के बारे में";
+"journal.about.selection" = "हम अलग-अलग क्षेत्रों के लेखक चुनते हैं। संख्याएँ प्रकाशन द्वारा बताए गए सदस्यों या पाठकों की हैं। क्रम के लिए केवल सदस्य गिने जाते हैं। ज़्यादातर प्रकाशन तुलना योग्य सकारात्मक रेटिंग नहीं बताते।";
+"journal.about.links" = "लेख मूल साइट पर खुलते हैं जहाँ सदस्यता ज़रूरी हो सकती है। गैलरी में मेट्रोपॉलिटन म्यूज़ियम ऑफ़ आर्ट के ओपन ऐक्सेस संग्रह की सार्वजनिक डोमेन की कृतियाँ हैं।";
+"journal.about.privacy" = "खोज, फ़ॉलो और बुकमार्क इसी डिवाइस पर रहते हैं। कॉलम फ़ॉलो करने से ईमेल की सदस्यता शुरू नहीं होती।";
+
+/* Journal gallery */
+"journal.gallery.topic.all" = "सभी";
+"journal.gallery.topic.places" = "दृश्य";
+"journal.gallery.topic.people" = "लोग";
+"journal.gallery.topic.nature" = "प्रकृति";
+"journal.gallery.topic.crafts" = "शिल्प";
+"journal.gallery.topic.history" = "इतिहास";
+"journal.gallery.topic.science" = "विज्ञान";
+"journal.gallery.unavailable" = "गैलरी लोड नहीं हो सकी।";
+"journal.gallery.no_saves" = "किसी कृति को यहाँ सहेजने के लिए उसका बुकमार्क दबाएँ।";
+"journal.gallery.no_results" = "इन शर्तों से मेल खाती कोई कृति नहीं मिली।";
+"journal.gallery.clear_topic" = "सभी विषय देखें";
+"journal.gallery.save" = "कृति सहेजें";
+"journal.gallery.remove" = "सहेजी गई कृति हटाएँ";
+"journal.gallery.original" = "मूल चित्र खोलें";
+"journal.gallery.source" = "मेट्रोपॉलिटन म्यूज़ियम ऑफ़ आर्ट";
+
+"journal.gallery.45434.title" = "कानागावा की विशाल लहर";
+"journal.gallery.45434.byline" = "कात्सुशिका होकुसाई · लगभग 1830–32";
+"journal.gallery.45434.caption" = "दाईं ओर की नाव के ठीक ऊपर फ़ूजी पर्वत की बर्फ़ीली चोटी का आकार सामने उठते सफ़ेद झाग से मिलता है।";
+
+"journal.gallery.436532.title" = "पुआल की टोपी में आत्मचित्र";
+"journal.gallery.436532.byline" = "विन्सेंट वैन गॉख · 1887";
+"journal.gallery.436532.caption" = "टोपी के किनारे पर ब्रश की छोटी लकीरें मुड़ती हैं और दाढ़ी पर पहुँचते ही उनकी दिशा बदल जाती है।";
+
+"journal.gallery.451263.title" = "डिपर और दूसरे पक्षी";
+"journal.gallery.451263.byline" = "मंसूर · लगभग 1610–15";
+"journal.gallery.451263.caption" = "सुनहरी पत्तियों से घिरे नदी किनारे पर दो पक्षी चट्टानों पर खड़े हैं। पानी से एक गहरे रंग की पूँछ झाँक रही है।";
+
+"journal.gallery.435809.title" = "फ़सल काटते लोग";
+"journal.gallery.435809.byline" = "पीटर ब्रूगल द एल्डर · 1565";
+"journal.gallery.435809.caption" = "गेहूँ के बीच कटी पगडंडी खेत में काम करते लोगों से पेड़ की छाँव में खाना खाते समूह तक जाती है।";
+
+"journal.gallery.193606.title" = "घड़ी से चलने वाला खगोलीय गोला";
+"journal.gallery.193606.byline" = "गेरहार्ड एमोसर · 1579";
+"journal.gallery.193606.caption" = "एक पंखों वाला घोड़ा अपनी पीठ पर आसमान उठाए है। चाँदी जैसे गोले पर बारीक आकृतियाँ उकेरी गई हैं।";
+
+"journal.gallery.436528.title" = "आइरिस के फूल";
+"journal.gallery.436528.byline" = "विन्सेंट वैन गॉख · 1890";
+"journal.gallery.436528.caption" = "नीले फूल चित्र के दोनों किनारों तक फैले हैं, फिर भी उनके डंठल फूलदान के छोटे से मुँह में समा जाते हैं।";
+
+"journal.gallery.55433.title" = "शिन-ओहाशी पुल पर अचानक बारिश";
+"journal.gallery.55433.byline" = "उतागावा हिरोशिगे · 1857";
+"journal.gallery.55433.caption" = "पुल एक ओर तिरछा ऊपर उठता है। बारिश की महीन लकीरें उसे दूसरी दिशा से काटती हैं。";
+
+"journal.gallery.544227.title" = "दरियाई घोड़ा विलियम";
+"journal.gallery.544227.byline" = "प्राचीन मिस्र · लगभग 1961–1878 ईसा पूर्व";
+"journal.gallery.544227.caption" = "इस छोटे दरियाई घोड़े की नीली पीठ पर गहरे रंग की जल वनस्पतियाँ हैं, जैसे यह नदी को साथ ले आया हो।";
+
+"journal.gallery.438817.title" = "नृत्य की कक्षा";
+"journal.gallery.438817.byline" = "एडगर डेगा · 1874";
+"journal.gallery.438817.caption" = "एक नर्तकी हाथ उठाती है। सामने दूसरी नर्तकी खुले संगीतपत्र के पास सिर झुकाए खड़ी है।";
+
+"journal.gallery.291531.title" = "समुद्री शैवाल का सायनोटाइप";
+"journal.gallery.291531.byline" = "ऐना ऐटकिन्स · लगभग 1853";
+"journal.gallery.291531.caption" = "नीले काग़ज़ पर समुद्री शैवाल की हल्की छाप है। इसकी सबसे बारीक शाखाएँ पन्ने में घुलती दिखती हैं।";
+
+"journal.gallery.9402.title" = "फ़ैवराइल काँच का फूलदान";
+"journal.gallery.9402.byline" = "लुई सी. टिफ़नी की डिज़ाइन · 1893–96";
+"journal.gallery.9402.caption" = "अंबर रंग की धारियाँ फूलदान की पतली कमर पर सिमटती हैं और गोल निचले हिस्से पर फिर फैल जाती हैं।";
+
+"journal.gallery.437853.title" = "सालूते गिरजाघर से वेनिस";
+"journal.gallery.437853.byline" = "जे. एम. डब्ल्यू. टर्नर · लगभग 1835";
+"journal.gallery.437853.caption" = "दोनों किनारों की इमारतें रोशनी में धुँधली हो जाती हैं। सामने एक गहरे रंग की गोंडोला नज़र खींचती है।";
+
+"journal.gallery.36459.title" = "मोरनी और गुड़हल";
+"journal.gallery.36459.byline" = "बियान लू · 14वीं सदी का मध्य";
+"journal.gallery.36459.caption" = "मोरनी एक पैर पर संतुलन बनाए खड़ी है। फूलों के ऊपर दो छोटे पक्षी उड़ रहे हैं।";
+
+"journal.gallery.436105.title" = "सुकरात की मृत्यु";
+"journal.gallery.436105.byline" = "जाक लुई दाविद · 1787";
+"journal.gallery.436105.caption" = "एक हाथ ऊपर की ओर इशारा करता है, दूसरा प्याले की ओर बढ़ता है। उँगलियों और प्याले के किनारे के बीच ज़रा सी दूरी बाकी है।";
+
+"journal.gallery.451800.title" = "मोर वाली थाली";
+"journal.gallery.451800.byline" = "तुर्किये · 17वीं सदी की शुरुआत";
+"journal.gallery.451800.caption" = "थाली के किनारे की छोटी घुमावदार आकृतियाँ मोर की पूँछ के गोल निशानों से मिलती हैं।";
+
+"journal.gallery.283070.title" = "पेरिस की चौड़ी सड़कें";
+"journal.gallery.283070.byline" = "विलियम हेनरी फ़ॉक्स टॉलबट · 1843";
+"journal.gallery.283070.caption" = "ऊपर से खींची गई इस तस्वीर में शांत सड़क पर दुकान का शामियाना और एक छोटी बग्घी साफ़ दिखती हैं।";
+
+"journal.gallery.923639.title" = "अस्त्रोलैब";
+"journal.gallery.923639.byline" = "रेगियोमॉन्टानस · 1462";
+"journal.gallery.923639.caption" = "चापों के जाल पर एक सीधी पट्टी है। आकाश के इस मानचित्र की वक्र रेखाओं के साथ बारीक अक्षर उकेरे गए हैं।";
+
+"journal.gallery.435882.title" = "सेब और प्रिमरोज़";
+"journal.gallery.435882.byline" = "पॉल सेज़ान · लगभग 1890";
+"journal.gallery.435882.caption" = "सफ़ेद कपड़े की सिलवटों में सेब रखे हैं। उनके ऊपर की खुली जगह में नीली-हरी दीवार दिखती है।";
+
+"journal.gallery.37279.title" = "शाम की महफ़िल";
+"journal.gallery.37279.byline" = "कितागावा उतामारो · लगभग 1805";
+"journal.gallery.37279.caption" = "चित्र के बीचोंबीच एक लंबा वाद्य है। दोनों ओर बैठे लोग संगीतकारों की तरफ़ मुड़े हैं।";
+
+"journal.gallery.444508.title" = "मोर के चित्र वाली सुराही";
+"journal.gallery.444508.byline" = "ईरान · 17वीं सदी";
+"journal.gallery.444508.caption" = "गहरे नीले रंग पर बनी पत्तियों को ध्यान से देखें। उनके बीच पंख फैलाए एक मोर छिपा है।";
+
+"journal.gallery.547802.title" = "देंदूर का मंदिर";
+"journal.gallery.547802.byline" = "नूबिया · 10 ईस्वी तक निर्मित";
+"journal.gallery.547802.caption" = "द्वार मंदिर से कुछ दूरी पर खड़ा है। बीच में पत्थर की एक पतली पट्टी पर दिन की रोशनी पड़ती है।";
+
+"journal.gallery.285922.title" = "जंगली सौंफ़";
+"journal.gallery.285922.byline" = "विलियम हेनरी फ़ॉक्स टॉलबट · 1841–42";
+"journal.gallery.285922.caption" = "नीचे से सफ़ेद डंठल के साथ नज़र ऊपर ले जाएँ। कुछ शाखाओं में बँटते ही यह महीन सफ़ेद धागों के जाल में बदल जाता है।";
+
+"journal.gallery.12127.title" = "मादाम एक्स";
+"journal.gallery.12127.byline" = "जॉन सिंगर सार्जेंट · 1883–84";
+"journal.gallery.12127.caption" = "उनका चेहरा दाईं ओर मुड़ा है। दूसरी ओर मेज़ पर उनकी उँगलियों के सिरे भर टिके हैं।";
+
+"journal.gallery.313241.title" = "माया पात्र";
+"journal.gallery.313241.byline" = "माया सभ्यता · छठी से नौवीं सदी";
+"journal.gallery.313241.caption" = "किनारे पर छोटे आयतों की एक कतार है। नीचे यही आकृतियाँ सीढ़ियों की तरह मुड़ती हैं।";
+
+"journal.gallery.42315.title" = "फूल और चिड़िया वाली थाली";
+"journal.gallery.42315.byline" = "चीन · लगभग 1730–50";
+"journal.gallery.42315.caption" = "एक हरी चिड़िया पतली शाखा पर बैठी है। दो सफ़ेद फूल चीनी मिट्टी की सफ़ेदी में लगभग घुल जाते हैं।";
+
+/* Journal */
+"journal.popular" = "केवल लोकप्रिय लेख";
+"journal.popular.source" = "प्रकाशक की लोकप्रिय सूची";
+
+/* Journal */
+"journal.topic.food" = "खानपान";
+"journal.survey" = "%1$@ के सर्वे में %2$@%% ने 10 में से 8 या अधिक अंक दिए";

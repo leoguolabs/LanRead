@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 
 @MainActor
@@ -6,27 +7,27 @@ final class HindiLocalizationUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
-        XCUIDevice.shared.orientation = .portrait
+        XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .pad ? .landscapeLeft : .portrait
     }
 
     func testHindiSelectionPersistsAfterRelaunch() {
         app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         launch()
-        tap(app.tabBars.buttons["gearshape"])
+        tap(app.meTab)
         chooseLanguage("हिन्दी")
-        XCTAssertTrue(app.tabBars.buttons["लाइब्रेरी"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.mainNavigationButtons["लाइब्रेरी"].waitForExistence(timeout: 5))
 
         app.terminate()
         launch()
-        tap(app.tabBars.buttons["सेटिंग्स"])
-        XCTAssertTrue(app.navigationBars["सेटिंग्स"].exists)
+        tap(app.mainNavigationButtons["मैं"])
+        XCTAssertTrue(app.navigationBars["मैं"].exists)
         chooseLanguage("सिस्टम के अनुसार")
     }
 
     func testSystemHindiOpensBundledHindiGuide() {
         app.launchArguments += ["-AppleLanguages", "(hi)", "-AppleLocale", "hi_IN", "-app_language", "system"]
         launch()
-        XCTAssertTrue(app.tabBars.buttons["लाइब्रेरी"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.mainNavigationButtons["लाइब्रेरी"].waitForExistence(timeout: 8))
         tap(app.buttons["library.import"])
         XCTAssertTrue(app.staticTexts["Files या किसी दूसरे ऐप से EPUB किताबें आयात करें।"].exists)
         tap(app.buttons["रद्द करें"])
